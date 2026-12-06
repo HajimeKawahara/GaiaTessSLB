@@ -1,0 +1,149 @@
+{
+  "recorded_at_utc": "2026-12-06T23:30:11.364648+00:00",
+  "comparison_target": "SLB0 = KOI-3278",
+  "candidate_posterior": "mceg/evidence/20261207/conditional_posterior.json",
+  "kruse_agol_2014": {
+    "source": "https://arxiv.org/pdf/1404.4379",
+    "doi": "10.1126/science.1251999",
+    "inspected_scope": "Table 1 (PDF page 5) and relevant discovery/method text.",
+    "interval": "Published median and 68.3% bounds; approximate pulse amplitude from text.",
+    "values": {
+      "period": {
+        "median": 88.18052,
+        "plus": 0.00025,
+        "minus": 0.00027,
+        "unit": "day"
+      },
+      "m1": {
+        "median": 1.042,
+        "plus": 0.028,
+        "minus": 0.058,
+        "unit": "Msun"
+      },
+      "r1": {
+        "median": 0.964,
+        "plus": 0.034,
+        "minus": 0.054,
+        "unit": "Rsun"
+      },
+      "t1": {
+        "median": 5568,
+        "plus": 40,
+        "minus": 38,
+        "unit": "K"
+      },
+      "m2": {
+        "median": 0.634,
+        "plus": 0.047,
+        "minus": 0.055,
+        "unit": "Msun"
+      },
+      "rwd_solar": {
+        "median": 0.01166,
+        "plus": 0.00069,
+        "minus": 0.00056,
+        "unit": "Rsun"
+      },
+      "t2": {
+        "median": 9960,
+        "plus": 700,
+        "minus": 760,
+        "unit": "K"
+      },
+      "semimajor_axis_au": {
+        "median": 0.4605,
+        "plus": 0.0064,
+        "minus": 0.0103,
+        "unit": "au"
+      },
+      "flux_ratio_kepler": {
+        "median": 0.001127,
+        "plus": 3.9e-05,
+        "minus": 3.9e-05,
+        "unit": null
+      },
+      "distance_pc": {
+        "median": 808,
+        "plus": 36,
+        "minus": 49,
+        "unit": "pc"
+      },
+      "primary_orbit_mas": {
+        "median": 0.2169,
+        "plus": 0.0076,
+        "minus": 0.0072,
+        "unit": "mas"
+      },
+      "predicted_K_kms": {
+        "median": 21.53,
+        "plus": 0.96,
+        "minus": 0.98,
+        "unit": "km/s"
+      },
+      "primary_peak_ppm": {
+        "median": 1000,
+        "plus": null,
+        "minus": null,
+        "unit": "ppm; approximate, Kepler"
+      }
+    }
+  },
+  "yahalomi_2019": {
+    "source": "https://arxiv.org/pdf/1904.11063",
+    "doi": "10.3847/1538-4357/ab2649",
+    "inspected_scope": "Abstract, joint model description, and Table 6 Brewer column (PDF page 13).",
+    "method": "RV + Kepler + primary spectroscopy/isochrones; WD mass and radius not fixed by a WD mass-radius relation.",
+    "values": {
+      "m1": {
+        "median": 0.911,
+        "plus": 0.023,
+        "minus": 0.026,
+        "unit": "Msun"
+      },
+      "r1": {
+        "median": 0.861,
+        "plus": 0.028,
+        "minus": 0.023,
+        "unit": "Rsun"
+      },
+      "t1": {
+        "median": 5384,
+        "plus": 45,
+        "minus": 44,
+        "unit": "K"
+      },
+      "m2": {
+        "median": 0.525,
+        "plus": 0.0082,
+        "minus": 0.0089,
+        "unit": "Msun"
+      },
+      "rwd_solar": {
+        "median": 0.0111,
+        "plus": 0.0026,
+        "minus": 0.0048,
+        "unit": "Rsun"
+      }
+    }
+  },
+  "candidate_to_2014_period_ratio": 0.9027321661048281,
+  "candidate_distance_pc_quantiles": {
+    "q16": 122.4532285786282,
+    "median": 122.76391043365429,
+    "q84": 123.06340427603894
+  },
+  "distance_ratio_2014_koi_to_candidate": 6.581738860759654,
+  "photocentre_to_2014_primary_angular_axis_ratio": 6.0385091264664235,
+  "interpretation": [
+    "Both descriptions have a Sun-like primary, an approximately 80-day orbit and approximately 0.1% lensing pulses.",
+    "The candidate is about 6.6 times closer than the 2014 KOI-3278 distance estimate, with about six times larger angular reflex motion.",
+    "The candidate WD may be cooler; the approximately 2000 K difference is not highly significant and temperature models differ.",
+    "Agreement with the 2014 WD mass must be qualified by the 2019 revision to 0.5250 Msun, driven mainly by primary-star parameter revisions."
+  ],
+  "limitations": [
+    "TESS and Kepler passbands and exposure integrations differ; pulse/eclipsing depths are not common-band comparisons.",
+    "Candidate WD radius is imposed by its cooling grid, whereas the 2019 comparison fits WD radius independently.",
+    "The angular-axis ratio compares the candidate photocentre with the 2014 predicted primary barycentric orbit; these are close only for optically faint WDs.",
+    "No inference that the two systems share an evolutionary history or that this candidate is confirmed follows."
+  ]
+}

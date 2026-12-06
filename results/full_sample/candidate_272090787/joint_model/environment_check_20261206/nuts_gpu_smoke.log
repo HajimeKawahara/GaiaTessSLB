@@ -1,0 +1,10 @@
+DEVICE [CudaDevice(id=0)]
+Initial potential = -20880.908073; all 21 gradients finite
+{
+  "status": "Execution smoke test; not posterior inference",
+  "divergences": 0,
+  "mean_accept_probability": 0.9999503016502714,
+  "tree_depth_limit_hits": 20,
+  "elapsed_seconds": 77.12793739512563
+}
+VALIDATION {"scope": "Current host GPU real-data NUTS execution only; a short run cannot establish posterior convergence.", "jax_devices": ["cuda:0"], "jax_enable_x64": true, "warmup": 20, "samples_per_chain": 20, "chains": 1, "parameters": 21, "finite_parameter_draws": true, "finite_energies": true, "all_parameter_bounds_satisfied": true, "divergences": 0, "tree_depth_limit_hits": 20, "mean_accept_probability": 0.9999503016502714, "retained_num_steps_min": 15, "retained_num_steps_max": 15, "sampler_elapsed_seconds": 77.12793739512563, "total_wall_seconds_including_import_and_initial_gradient_compilation": 107.1421414911747, "posterior_convergence_established": false, "versions": {"jax": "0.10.0", "jaxlib": "0.10.0", "jaxoplanet": "0.2.0", "numpyro": "0.21.0"}, "sha256": {"nuts_gpu_smoke_summary.json": "d9da86ab860ea0026eb1797d1aa07cc0f64d9732f6d0296d66b04902c8e87a6f", "nuts_gpu_smoke_samples.npz": "36fc8539fabac7e2b1e5aa23f14121f039ed6f4f7a9a70cb72b029801d2addda"}, "transferred_files_changed": [], "passed": true}

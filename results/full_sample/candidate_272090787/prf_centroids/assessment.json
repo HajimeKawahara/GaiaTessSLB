@@ -1,0 +1,91 @@
+{
+  "source_id": "5213080743808714112",
+  "tic_id": "272090787",
+  "method_reference": "https://arxiv.org/abs/1801.07874",
+  "method": "Adaptation of Appendix A.1: fit the detector-specific TESS PRF plus a plane to signed in-minus-out difference images and to the event-masked sector mean. Inject signals at 67 other times per event to assess localization scatter.",
+  "events": 17,
+  "primary_events": 10,
+  "secondary_events": 7,
+  "mocks_per_event": 67,
+  "primary_conclusion": "The four blind pulses and six forced epochs are consistent with the sector-mean centroid at the scatter measured by the injections. No significant displaced source is established.",
+  "blind_primary_comparison": {
+    "sectors": [
+      6,
+      27,
+      39,
+      97
+    ],
+    "mean_offset_arcsec": [
+      1.2556923499011519,
+      -2.1827794156226927
+    ],
+    "mock_mean_median_arcsec": [
+      0.8570672010116551,
+      -0.26702107033874634
+    ],
+    "mock_mean_std_arcsec": [
+      3.0801405666853117,
+      3.472338815241158
+    ],
+    "mock_mean_radius95_arcsec": 7.752583681281758,
+    "empirical_radial_tail_fraction": 0.7158568286342731,
+    "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+  },
+  "all_primary_comparison": {
+    "sectors": [
+      6,
+      12,
+      27,
+      30,
+      33,
+      36,
+      39,
+      65,
+      94,
+      97
+    ],
+    "mean_offset_arcsec": [
+      0.7561026903905613,
+      -2.1674633417415756
+    ],
+    "mock_mean_median_arcsec": [
+      0.7818341868583274,
+      0.013506069668382276
+    ],
+    "mock_mean_std_arcsec": [
+      1.7126564187437747,
+      1.8298370493171483
+    ],
+    "mock_mean_radius95_arcsec": 4.4339114173671454,
+    "empirical_radial_tail_fraction": 0.40471905618876225,
+    "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+  },
+  "secondary_conclusion": "S11 and S34 have core fading, with centroid offsets of 0.20 and 0.35 pixels. The remaining epochs are weak or affected by image structure. S37 and S87 reach the fitting boundary and cannot identify a physical source. A common origin for all secondary features is not established.",
+  "invalid_localizations": [
+    "secondary_s0037",
+    "secondary_s0087"
+  ],
+  "nearby_bright_star": {
+    "tic_id": "272090791",
+    "gaia_source_id": "5213080743808714880",
+    "Tmag": 12.769,
+    "east_arcsec": 12.168587853552138,
+    "north_arcsec": 23.72471763878103,
+    "separation_arcsec": 26.663397333976487
+  },
+  "neighbour_interpretation": "The primary centroids cluster near the target rather than the bright star about 27 arcsec northeast. This is not a calibrated exclusion of all blends.",
+  "limitations": [
+    "A single PRF describes the sector-mean image; unresolved neighbours can bias this reference. No multi-source deblending fit was made.",
+    "The injections use the fitted PRF and assumed amplitudes of 1000 ppm for pulses and 325 ppm for fading. They do not calibrate PRF-model errors.",
+    "The 67 injection windows per event may overlap in time. Their empirical ranks are localization diagnostics, not detection p-values or false-alarm probabilities.",
+    "Secondary group means in summary.json include boundary solutions and must not be interpreted as source positions.",
+    "Absolute PRF/WCS systematics are not calibrated. The secondary feature remains tentative."
+  ],
+  "artifacts": {
+    "centroids": "centroid_summary.csv",
+    "comparison": "centroid_offsets_zoom.png",
+    "field": "field_centroids.png",
+    "images": "difference_montage.png",
+    "validation": "validation.json"
+  }
+}

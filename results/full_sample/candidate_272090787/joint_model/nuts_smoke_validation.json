@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "Real-data NUTS execution only; all 20 retained draws reached the deliberately small tree-depth limit, so this does not validate posterior mixing.",
+  "chains": 1,
+  "warmup": 20,
+  "samples_per_chain": 20,
+  "parameters": 21,
+  "finite_states_and_energies": true,
+  "all_parameter_bounds_satisfied": true,
+  "divergences": 0,
+  "tree_depth_limit_hits": 20,
+  "sha256": {
+    "nuts_smoke_summary.json": "902c2857701a55a4f4d8bd5faa8494232e7ce96c645615feca2da368136218c9",
+    "nuts_smoke_samples.npz": "81411fecbb4f9cfd1ae8d2ec76975333e4f3982094d303f8fc7056d3a2130fb6"
+  }
+}

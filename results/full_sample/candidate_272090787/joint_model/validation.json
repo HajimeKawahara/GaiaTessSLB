@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "metrics": {
+    "radial_48_vs_384_max_error_ppm": 0.005171949313265145,
+    "exposure_31_vs_127_max_error_ppm_by_minutes": {
+      "10": 0.015154276278295242,
+      "30": 0.11541754973976026
+    },
+    "binary_light_travel_primary_shift_seconds": -52.672894643910695,
+    "binary_light_travel_secondary_minus_half_period_seconds": 105.34578928413794,
+    "rv_geometric_derivative_max_error_kms": 7.142656244241152e-09,
+    "temperature_coupling_test_K": [
+      6000.0,
+      20000.0
+    ],
+    "temperature_coupling_primary_ppm": [
+      1135.4668925329659,
+      1101.3696698511933
+    ],
+    "temperature_coupling_secondary_ppm": [
+      224.72847845522725,
+      3756.691253870237
+    ],
+    "small_occultor_overlap_max_error_ppm": 0.00036469229968815603,
+    "all_overlap_max_error_ppm": 0.042876117545276315
+  },
+  "limitations": [
+    "Numerical ppm convergence is conditional on the small-Einstein-radius inverted-transit approximation; exact finite-source lensing was not tested.",
+    "Exposure-convergence scan uses the representative TIC 272090787 parameters, not a global parameter-space guarantee."
+  ],
+  "code_sha256": {
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+    "joint_slb/test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed"
+  }
+}

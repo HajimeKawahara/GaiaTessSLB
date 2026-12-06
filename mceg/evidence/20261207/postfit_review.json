@@ -1,0 +1,28 @@
+{
+  "reviewed_at_utc": "2026-12-06T23:30:11.364648+00:00",
+  "scope": "Read-only audit of existing saved evidence; no new fit or forward-model test run.",
+  "result": "passed",
+  "retained_chains": 4,
+  "retained_draws_per_chain": 1000,
+  "parameters_checked": 37,
+  "maximum_absolute_quantile_error": 0.0,
+  "max_rhat_rank": 1.0039328160868977,
+  "min_ess_bulk": 914.9289319867806,
+  "min_ess_tail": 763.3467646395326,
+  "divergences": 0,
+  "tree_depth_limit_hits": 0,
+  "reflection_evidence_ratio_recomputed": 0.7378962457614793,
+  "all_raw_states_and_potential_energies_finite": true,
+  "original_subject_source_hashes_match": true,
+  "sampler_and_analysis_hashes_match": true,
+  "w3_input_hashes_match": true,
+  "epoch_astrometry_flag_verified": true,
+  "original_samples_and_scientific_model_modified": false,
+  "evidence_paths": [
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json",
+    "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv"
+  ],
+  "note": "Good within-mode diagnostics do not establish global mixing, physical adequacy or BFMI."
+}

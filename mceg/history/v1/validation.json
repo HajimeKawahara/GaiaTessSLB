@@ -1,0 +1,209 @@
+{
+  "checked_utc": "2026-12-06T11:20:01.046556+00:00",
+  "schema": "0.6",
+  "mceg_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "commands": [
+    {
+      "command": [
+        "mceg",
+        "mceg/contracts/joint_slb.yaml"
+      ],
+      "exit_code": 0,
+      "output": "VALID mceg/contracts/joint_slb.yaml (structure only)"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb.yaml",
+        "--assessment",
+        "coupling_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "coupling_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb.yaml",
+        "--assessment",
+        "physical_review",
+        "--require-handling",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "physical_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "graph",
+        "mceg/contracts/joint_slb.yaml",
+        "--root",
+        ".",
+        "--provider",
+        "GaiaTessSLB"
+      ],
+      "exit_code": 0,
+      "output": "graph.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb.yaml",
+        "--model",
+        "joint_slb",
+        "--format",
+        "json",
+        "--output",
+        "mceg/mathematical_model.json"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/mathematical_model.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb.yaml",
+        "--model",
+        "joint_slb",
+        "--format",
+        "tex",
+        "--output",
+        "mceg/model_definition.tex"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/model_definition.tex"
+    }
+  ],
+  "checks": {
+    "coupling": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "3/6 evidence records have complete declared source traces",
+        "details": [
+          "cooling_grid: source_not_fully_inspected",
+          "implementation_definition: comparison_not_checked",
+          "kawahara2018: source_not_fully_inspected"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "29/29 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "7/7 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@1: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=joint_coupling; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "Source inspection shows the common M2/T2 pair controls WD radius, lens strength and emitted flux; the same orbit drives the TESS, RV and Gaia predictions.",
+          "The 14 numerical checks and 3081 grid-node checks passed on their documented snapshots; conditional test coverage does not establish global physical adequacy."
+        ]
+      }
+    ],
+    "physical": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "0/3 evidence records have complete declared source traces",
+        "details": [
+          "candidate_observations: primary_source_not_identified",
+          "cooling_grid: source_not_fully_inspected",
+          "passband_definition: primary_source_not_identified"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "29/29 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "7/7 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "handling_coverage",
+        "status": "PASS",
+        "message": "1/1 unresolved assessments have recorded handling",
+        "details": [
+          "Handling records do not establish scientific support or resolve an Assessment.",
+          "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+          "physical_review: unknown; subject=joint_v1; context=tic272090787; follow_ups=physical_calibration; decisions=none"
+        ]
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@1: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "UNKNOWN",
+        "message": "Stored support: unknown; claim=physical_adequacy; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The secondary signal is tentative and WD temperature depends on the assumed atmosphere and cooling family.",
+          "No independent calibration establishes unbiased parameter inference under the adopted systematics model."
+        ]
+      }
+    ]
+  },
+  "selected_file_hashes_matched": 29,
+  "graph_nodes": 207,
+  "graph_edges": 529,
+  "equations": 24,
+  "quantities": 68,
+  "scope": "MCEG structural and recorded-file integrity checks. Numerical implementation support is limited to the cited tests. Physical adequacy and full scientific source comparisons remain unknown.",
+  "artifact_sha256": {
+    "contracts/joint_slb.yaml": "7d52e7bf06242b4138d97a73535f52cf9bb30835e244e6f0cc341ebde3ffc1a3",
+    "graph.json": "558db3bbab67dd7db33f7f3c22372b7d610320f382623170cd479f441688f74a",
+    "mathematical_model.json": "d60b5a1ca212426a5dd437a83c45618de3dcead90bc797feb7f3b130c0ae1f62",
+    "model_definition.tex": "a4092c51d3f9e6470b35a667319c316501f7b6fe7209774ad9153d9ec9cf14ac",
+    "coupling_check.json": "2683254a287476d4d0c7022f698cf6bd0915bdb73f3ee1e1a980ae3b66d60838",
+    "physical_check.json": "f4b76d45a7b523d22d178d270da78dc0f807b0829c8b4e78e640df65178fcd98"
+  }
+}

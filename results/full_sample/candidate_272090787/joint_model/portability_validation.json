@@ -1,0 +1,54 @@
+{
+  "relocated_root": "/tmp/gaiatess_nuts_portability_copy",
+  "source_modules_loaded_from_copy": true,
+  "external_science_inputs_required": false,
+  "validation_scope": "Imports, full data loading, likelihood construction, and finite RV prediction in the copied tree; no repeated NUTS run or GPU validation.",
+  "loads": [
+    {
+      "include_other": false,
+      "events": 12,
+      "photometry_points": 3456,
+      "rv_points": 40
+    },
+    {
+      "include_other": true,
+      "events": 18,
+      "photometry_points": 5003,
+      "rv_points": 40
+    }
+  ],
+  "mceg_checks": [
+    {
+      "name": "structure",
+      "status": "PASS",
+      "message": "v0.6 structure and local references are consistent"
+    },
+    {
+      "name": "source_audit",
+      "status": "UNKNOWN",
+      "message": "2/5 evidence records have complete declared source traces"
+    },
+    {
+      "name": "selected_files",
+      "status": "PASS",
+      "message": "34/34 recorded hashes match"
+    },
+    {
+      "name": "artifact_hashes",
+      "status": "PASS",
+      "message": "6/6 recorded hashes match"
+    },
+    {
+      "name": "mathematical_model_definitions",
+      "status": "PASS",
+      "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence"
+    },
+    {
+      "name": "recorded_support",
+      "status": "PASS",
+      "message": "Stored support: supported; claim=joint_coupling; origin=reviewed"
+    }
+  ],
+  "gpu_tested": false,
+  "runtime_dependencies": "Python packages and a compatible GPU driver/runtime must be installed on the destination; they are not copied from the local CPU virtual environment."
+}

@@ -1,0 +1,430 @@
+{
+  "source_id": "5213080743808714112",
+  "tic_id": "272090787",
+  "input_epochs": 40,
+  "valid_epochs": 40,
+  "deblended_or_reblended_epochs": 10,
+  "time_span_days": 1955.662687976379,
+  "dates_utc": [
+    "2014-08-25T10:17:04.168",
+    "2020-01-02T02:11:18.408"
+  ],
+  "rv_range_kms": [
+    26.866316,
+    71.24607
+  ],
+  "median_epoch_error_kms": 0.7854044,
+  "time_handling": "obs_time_rv + 2455197.5 is already barycentric JD(TCB); convert TCB to TDB. Do not add the Roemer correction again.",
+  "rv_handling": "Use published calibrated radial_velocity and radial_velocity_error; no second barycentric/systematic correction.",
+  "datamodel": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_parameters_single.html",
+  "periodogram_peaks": [
+    {
+      "period_days": 79.57018911087694,
+      "power": 0.9966595781009242
+    },
+    {
+      "period_days": 51.904863369701914,
+      "power": 0.6266033814987604
+    },
+    {
+      "period_days": 22.536431916858035,
+      "power": 0.4959823967120135
+    },
+    {
+      "period_days": 2.744489937734685,
+      "power": 0.45723912492876034
+    },
+    {
+      "period_days": 2.5238335759127044,
+      "power": 0.444645524128752
+    },
+    {
+      "period_days": 4.30215147578653,
+      "power": 0.4368382177289441
+    },
+    {
+      "period_days": 2.411189915936635,
+      "power": 0.4142810141512923
+    },
+    {
+      "period_days": 1.2430497964277134,
+      "power": 0.41003680705182133
+    }
+  ],
+  "parameter_order": [
+    "period_days",
+    "mean_longitude_at_primary_epoch_rad",
+    "K_kms",
+    "gamma_kms",
+    "e_cos_omega",
+    "e_sin_omega"
+  ],
+  "circular": {
+    "parameters": [
+      79.61721651105212,
+      1.5702012236449066,
+      22.053098081696543,
+      49.69525120826963
+    ],
+    "errors": [
+      0.014458075753071795,
+      0.01005841474159634,
+      0.1871836603601194,
+      0.1280321793720482
+    ],
+    "covariance": [
+      [
+        0.00020903595448156257,
+        -9.240309433574914e-05,
+        -0.00011255023484348423,
+        0.00020955294379662048
+      ],
+      [
+        -9.240309433574914e-05,
+        0.00010117170711396256,
+        2.0540525773158758e-05,
+        -0.00021635111907944597
+      ],
+      [
+        -0.00011255023484348422,
+        2.054052577315876e-05,
+        0.03503772270581254,
+        0.002636374869119417
+      ],
+      [
+        0.0002095529437966205,
+        -0.000216351119079446,
+        0.0026363748691194174,
+        0.016392238954756326
+      ]
+    ],
+    "chi2": 36.634234236203426,
+    "dof": 36,
+    "reduced_chi2": 1.0176176176723173,
+    "bic": 51.38975205265917,
+    "residual_rms_kms": 0.7635526166204263,
+    "success": true
+  },
+  "eccentric": {
+    "parameters": [
+      79.61547718570858,
+      1.5720948485297024,
+      22.09367322720818,
+      49.70808730246098,
+      0.007033470387900605,
+      -0.0008368880620030301
+    ],
+    "errors": [
+      0.015116532664679723,
+      0.010762093935858141,
+      0.19939697143538251,
+      0.13164132478772406,
+      0.009924666993271632,
+      0.008693840771623367
+    ],
+    "covariance": [
+      [
+        0.00022850955980232906,
+        -0.00010717614665936512,
+        -0.0002999260099032469,
+        0.00016070232557259434,
+        -3.205080974096999e-05,
+        -2.3780286388120815e-05
+      ],
+      [
+        -0.0001071761466593651,
+        0.00011582266588423458,
+        0.00020434161247200028,
+        -0.00016840080473044843,
+        3.194199075533582e-05,
+        2.0653539783053203e-05
+      ],
+      [
+        -0.0002999260099032472,
+        0.00020434161247200072,
+        0.039759152217602754,
+        0.0037624978566323498,
+        0.0005653657383145487,
+        0.0001879470167303732
+      ],
+      [
+        0.0001607023255725943,
+        -0.00016840080473044838,
+        0.0037624978566323498,
+        0.017329438391867055,
+        0.00017392646420204505,
+        4.579592776523417e-05
+      ],
+      [
+        -3.2050809740969975e-05,
+        3.194199075533582e-05,
+        0.0005653657383145472,
+        0.00017392646420204505,
+        9.849901492733539e-05,
+        3.4525384406787826e-05
+      ],
+      [
+        -2.378028638812083e-05,
+        2.0653539783053213e-05,
+        0.000187947016730375,
+        4.579592776523435e-05,
+        3.4525384406787854e-05,
+        7.558286736234079e-05
+      ]
+    ],
+    "chi2": 35.924160775985676,
+    "dof": 34,
+    "reduced_chi2": 1.0565929639995788,
+    "bic": 58.057437500669295,
+    "residual_rms_kms": 0.7548214543715523,
+    "success": true
+  },
+  "delta_bic_eccentric_minus_circular": 6.6676854480101255,
+  "eccentricity_best": 0.0070830845911790345,
+  "adopted_model": "Circular: the extra eccentricity parameters do not improve the fit enough to justify them.",
+  "bootstrap_samples": 500,
+  "bootstrap_parameter_intervals": {
+    "period_days": {
+      "p16": 79.60292459076044,
+      "median": 79.61628618921964,
+      "p84": 79.62939913148688
+    },
+    "longitude_rad": {
+      "p16": 1.5608125634215886,
+      "median": 1.5701721235667914,
+      "p84": 1.5801927696020637
+    },
+    "K_kms": {
+      "p16": 21.850235369623515,
+      "median": 22.03954395460788,
+      "p84": 22.233552577942113
+    },
+    "gamma_kms": {
+      "p16": 49.57029827043094,
+      "median": 49.68948672575743,
+      "p84": 49.81968631460728
+    }
+  },
+  "circular_conjunctions": {
+    "primary_epoch_btjd": 1488.7697078346207,
+    "primary_offset_days": 0.007540833832327589,
+    "secondary_epoch_btjd": 1528.5783160901467,
+    "secondary_phase_on_tess_ephemeris": 0.5001887370635716
+  },
+  "eccentric_conjunctions": {
+    "primary_epoch_btjd": 1488.5673577325376,
+    "primary_offset_days": -0.19480926825067113,
+    "secondary_epoch_btjd": 1528.731583459185,
+    "secondary_phase_on_tess_ephemeris": 0.5021141520900302
+  },
+  "circular_conjunction_intervals": {
+    "primary_epoch_btjd": {
+      "p16": 1488.6431103793107,
+      "median": 1488.770075581846,
+      "p84": 1488.8886747154538
+    },
+    "primary_offset_days": {
+      "p16": -0.11905662147786106,
+      "median": 0.007908581057458725,
+      "p84": 0.12650771466560548
+    },
+    "secondary_epoch_btjd": {
+      "p16": 1528.4481917537466,
+      "median": 1528.575380569245,
+      "p84": 1528.6979507147996
+    },
+    "secondary_phase_on_tess_ephemeris": {
+      "p16": 0.4985540554337844,
+      "median": 0.5001518597028507,
+      "p84": 0.5016916421205093
+    }
+  },
+  "eccentric_conjunction_intervals": {
+    "primary_epoch_btjd": {
+      "p16": 1488.2726059305805,
+      "median": 1488.5827951874444,
+      "p84": 1488.866156212336
+    },
+    "primary_offset_days": {
+      "p16": -0.48956107020783873,
+      "median": -0.1793718133440113,
+      "p84": 0.10398921154756537
+    },
+    "secondary_epoch_btjd": {
+      "p16": 1528.5139748045763,
+      "median": 1528.750865209182,
+      "p84": 1528.9674495624213
+    },
+    "secondary_phase_on_tess_ephemeris": {
+      "p16": 0.4993804523070921,
+      "median": 0.5023563782821641,
+      "p84": 0.5050772103212292
+    }
+  },
+  "conjunction_convention": "Positive RV is receding. A dark lens in front of the primary corresponds to the primary at its far conjunction and a descending RV crossing for a circular orbit.",
+  "fixed_period_checks": [
+    {
+      "label": "TESS",
+      "period_days": 79.60225038873266,
+      "chi2": 37.72226543342478,
+      "dof": 37,
+      "parameters": [
+        79.60225038873266,
+        1.5768585786986404,
+        22.060267627615627,
+        49.679973039687475
+      ],
+      "conjunctions": {
+        "primary_epoch_btjd": 1488.685363775932,
+        "primary_offset_days": -0.07680322485634691,
+        "secondary_epoch_btjd": 1528.4864889702983,
+        "secondary_phase_on_tess_ephemeris": 0.4990351626432509
+      }
+    },
+    {
+      "label": "Gaia_astrometry",
+      "period_days": 79.56693599625054,
+      "chi2": 48.951767670988836,
+      "dof": 37,
+      "parameters": [
+        79.56693599625054,
+        1.592673966516367,
+        22.07017413711956,
+        49.6422290775393
+      ],
+      "conjunctions": {
+        "primary_epoch_btjd": 1488.4851201408974,
+        "primary_offset_days": -0.2770468598909825,
+        "secondary_epoch_btjd": 1528.2685881390225,
+        "secondary_phase_on_tess_ephemeris": 0.4962977924029425
+      }
+    }
+  ],
+  "quality_sensitivity": [
+    {
+      "label": "without_deblended_or_reblended",
+      "n": 30,
+      "parameters": [
+        79.62162890728504,
+        1.5696753401700287,
+        22.067313697099163,
+        49.697616705064256
+      ],
+      "errors": [
+        0.01989377279488867,
+        0.011527409576885674,
+        0.236262396127063,
+        0.16182938926964757
+      ],
+      "covariance": [
+        [
+          0.0003957621960146525,
+          -0.00012417187630288875,
+          -0.00014921617123167893,
+          0.0005074114187157018
+        ],
+        [
+          -0.00012417187630288875,
+          0.00013288117155327555,
+          -0.00011232503153346663,
+          -0.00035482211802733825
+        ],
+        [
+          -0.00014921617123167888,
+          -0.00011232503153346665,
+          0.05581991982370124,
+          0.005757372033427583
+        ],
+        [
+          0.0005074114187157019,
+          -0.00035482211802733825,
+          0.005757372033427583,
+          0.026188751231387124
+        ]
+      ],
+      "chi2": 33.07535377709708,
+      "dof": 26,
+      "reduced_chi2": 1.2721289914268108,
+      "bic": 46.6801433037457,
+      "residual_rms_kms": 0.8204995963768448,
+      "success": true
+    },
+    {
+      "label": "without_nonzero_outlier_status",
+      "n": 38,
+      "parameters": [
+        79.61756960731243,
+        1.5702005652931352,
+        22.049622161971808,
+        49.69957526530732
+      ],
+      "errors": [
+        0.015261689385466034,
+        0.010337946741205754,
+        0.19251585309404137,
+        0.13199940183902448
+      ],
+      "covariance": [
+        [
+          0.0002329191628984466,
+          -9.908459281545764e-05,
+          -0.00015543438269430222,
+          0.00020792269373938327
+        ],
+        [
+          -9.908459281545765e-05,
+          0.00010687314282400665,
+          2.5865772818251278e-05,
+          -0.00022483616103101154
+        ],
+        [
+          -0.00015543438269430222,
+          2.5865772818251278e-05,
+          0.03706235369252652,
+          0.0027428428574207287
+        ],
+        [
+          0.00020792269373938325,
+          -0.0002248361610310115,
+          0.0027428428574207283,
+          0.01742384208586026
+        ]
+      ],
+      "chi2": 36.45498244085511,
+      "dof": 34,
+      "reduced_chi2": 1.0722053659075033,
+      "bic": 51.005327079760654,
+      "residual_rms_kms": 0.7727659655903096,
+      "success": true
+    }
+  ],
+  "mass_function_msun": 0.0884785623430292,
+  "mass_function_interval": {
+    "p16": 0.08605024668197334,
+    "median": 0.08830431147774814,
+    "p84": 0.09065892324576733
+  },
+  "primary_mass_msun": 1.031027,
+  "inclination_deg": 89.92257292145028,
+  "companion_mass_msun": 0.6232939831308875,
+  "companion_mass_fixed_primary_interval": {
+    "p16": 0.6156301720231194,
+    "median": 0.6227473099858443,
+    "p84": 0.6300928660383731
+  },
+  "companion_mass_with_15pct_primary_mass_floor": {
+    "p16": 0.5746849268027727,
+    "median": 0.6238758346713817,
+    "p84": 0.6684976934517123
+  },
+  "primary_orbit_semimajor_axis_au": 0.1613932837020606,
+  "gaia_photocenter_semimajor_axis_au": 0.1606351911307047,
+  "limitations": [
+    "RV data constrain a mass function, not the companion spectral type.",
+    "The adopted inclination and primary mass are external catalogue estimates; the 15% primary-mass floor is an assumption.",
+    "No joint Gaia astrometric refit or full physical TESS pulse fit was performed.",
+    "Bootstrap uncertainties are conditional on the orbit family and independent Gaussian measurement errors.",
+    "Light-travel delays within the binary and the tiny departure from exactly edge-on conjunction timing are neglected.",
+    "Gaia NSS and these RVs are not fully independent products; no combined formal significance is claimed."
+  ]
+}

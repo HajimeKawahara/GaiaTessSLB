@@ -1,0 +1,73 @@
+{
+  "tic_id": "272090787",
+  "gaia_source_id": "5213080743808714112",
+  "aliases": {
+    "TYC": "9385-01210-1",
+    "TWOMASS": "07425931-7711196",
+    "ALLWISE": "J074259.31-771119.2",
+    "UCAC": "065-006420"
+  },
+  "interpretation": "Solar-like G-type dwarf inferred from catalogue temperature, radius and gravity; no measured spectral type retrieved.",
+  "ra_deg": 115.74719130977996,
+  "dec_deg": -77.18863482450332,
+  "coordinates": "07h42m59.33s -77d11m19.09s",
+  "constellation": "Chamaleon",
+  "gaia": {
+    "phot_g_mean_mag": 10.5404625,
+    "bp_rp": 0.9146328,
+    "teff": 5522.1094,
+    "logg": 4.4996,
+    "mh": 0.3636,
+    "ag": 0.0291,
+    "mass_flame": 1.031027,
+    "mass_flame_lower": 0.99890375,
+    "mass_flame_upper": 1.0601696,
+    "radius_flame": 0.9394093,
+    "radius_flame_lower": 0.9182621,
+    "radius_flame_upper": 0.9559226,
+    "parallax": 8.084252031770927,
+    "parallax_error": 0.0060505015,
+    "tentative_parallax_bias": -0.05854868854033104
+  },
+  "tic": {
+    "Tmag": 10.0452,
+    "Vmag": 10.618,
+    "Teff": 5787,
+    "e_Teff": 133.452,
+    "logg": 4.47739,
+    "e_logg": 0.0766099,
+    "mass": 1.04,
+    "e_mass": 0.133382,
+    "rad": 0.974662,
+    "e_rad": 0.0475855,
+    "lumclass": "DWARF",
+    "contratio": 0.0608113222
+  },
+  "orbit": {
+    "solution_type": "Orbital",
+    "period": 79.56693599625054,
+    "period_error": 0.011664981,
+    "eccentricity": 0.010234129060744768,
+    "eccentricity_error": 0.01141502,
+    "inclination": 89.92257292145028,
+    "inclination_error": 0.39040908,
+    "semi_major_axis": 1.3080203500464387,
+    "semi_major_axis_error": 0.007947421
+  },
+  "distance_uncorrected_pc": 123.69728158771186,
+  "distance_bias_corrected_pc": 122.8078684899678,
+  "derived_luminosity_lsun": 0.7393063666313282,
+  "conditional_dark_companion_mass_msun": 0.619727461277,
+  "caveats": [
+    "Stellar parameters are catalogue model estimates; single-star assumptions may be affected by binary light.",
+    "Gaia mh is [M/H], not an independently measured spectroscopic [Fe/H].",
+    "The parallax bias is treated as fixed; systematic distance uncertainty is not propagated.",
+    "The companion mass assumes negligible companion light and the adopted primary mass; it does not establish a WD.",
+    "TIC uses an older temperature estimate of 5787 K; neither catalogue substitutes for a stellar spectrum.",
+    "SIMBAD queries did not yield a usable record; spectral type, literature status and novelty remain unestablished."
+  ],
+  "input_files": [
+    "data/raw/full_main_assembled.csv",
+    "data/raw/mast/tic_5213080743808714112.json"
+  ]
+}

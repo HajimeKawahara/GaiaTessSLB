@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "tests_run": 5,
+  "metrics": {
+    "component_differences_jax_minus_numpy": {
+      "phot": 4.907415132038295e-06,
+      "rv": 8.100187187665142e-13,
+      "gaia": 0.0,
+      "gaia_chi2": -1.7763568394002505e-15,
+      "rv_chi2": -1.6271428648906294e-12
+    },
+    "relative_finite_difference_errors": {
+      "h": 0.00017640265266259217,
+      "k": 1.288356929850649e-07,
+      "period": 1.8687362842869065e-05,
+      "m2": 3.723776520086741e-07,
+      "t2": 5.089999653141929e-08,
+      "log_red_amp": 1.7580356915351236e-09,
+      "log_red_tau": 1.2779534231700008e-08,
+      "log_phot_jitter": 2.5965977031305717e-09
+    },
+    "circular_potential": -20799.325030941876,
+    "all_21_gradients_finite_at_circular_orbit": true,
+    "dense_marginal_loglike_error": 1.3301360013429075e-11,
+    "masked_ou_max_relative_error": 5.064036877809258e-16,
+    "logit_jacobian_error": 0.0
+  },
+  "scope": "Likelihood/gradient implementation validation; no posterior convergence claim.",
+  "code_sha256": {
+    "jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "test_jax_likelihood.py": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00"
+  }
+}

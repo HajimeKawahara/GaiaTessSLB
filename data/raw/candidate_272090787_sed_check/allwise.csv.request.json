@@ -1,0 +1,16 @@
+{
+  "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT designation,ra,dec,w1mpro,w1sigmpro,w1snr,w2mpro,w2sigmpro,w2snr,w3mpro,w3sigmpro,w3snr,w4mpro,w4sigmpro,w4snr,ph_qual,cc_flags,ext_flg,w3rchi2,nb,na FROM allwise_p3as_psd WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',115.74719130977996,-77.18863482450332,0.001388888889))",
+    "MAXREC": "20"
+  },
+  "requested_at_utc": "2026-12-06T22:33:32.367140+00:00",
+  "final_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+designation%2Cra%2Cdec%2Cw1mpro%2Cw1sigmpro%2Cw1snr%2Cw2mpro%2Cw2sigmpro%2Cw2snr%2Cw3mpro%2Cw3sigmpro%2Cw3snr%2Cw4mpro%2Cw4sigmpro%2Cw4snr%2Cph_qual%2Ccc_flags%2Cext_flg%2Cw3rchi2%2Cnb%2Cna+FROM+allwise_p3as_psd+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C115.74719130977996%2C-77.18863482450332%2C0.001388888889%29%29&MAXREC=20",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "bytes": 282,
+  "sha256": "d5e0d469488315e8ce89486698bb429b20751fc2ac93b167050e63f4b409b397"
+}

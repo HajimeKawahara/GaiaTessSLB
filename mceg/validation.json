@@ -1,0 +1,1022 @@
+{
+  "checked_utc": "2026-12-06T23:32:36.249824+00:00",
+  "schema": "0.6",
+  "active_contract": "contracts/joint_slb_jax.yaml",
+  "mathematical_model_revision": "2",
+  "mceg_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "validator_source": "/tmp/gaiatessslb-mceg-reader-6ec17655/mceg-6ec17655c20e3afa36dd0ef3a1685647a491d475/src",
+  "validator_environment": {
+    "mceg": "0.1.1",
+    "pydantic": "2.13.3",
+    "PyYAML": "6.0.2"
+  },
+  "commands": [
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "mceg/contracts/joint_slb_jax.yaml"
+      ],
+      "exit_code": 0,
+      "output": "VALID mceg/contracts/joint_slb_jax.yaml (structure only)"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "coupling_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "coupling_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "physical_review",
+        "--root",
+        ".",
+        "--json",
+        "--require-handling"
+      ],
+      "exit_code": 0,
+      "output": "physical_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "sampling_review",
+        "--root",
+        ".",
+        "--json",
+        "--require-handling"
+      ],
+      "exit_code": 0,
+      "output": "sampling_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "nuts_execution_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "nuts_execution_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "production_diagnostics_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "production_diagnostics_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "reflection_reconstruction_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "reflection_reconstruction_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "conditional_parameter_summary_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "conditional_parameter_summary_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "w3_consistency_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "w3_consistency_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "epoch_data_status_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "epoch_data_status_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "slb0_comparison_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "slb0_comparison_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--decision",
+        "exploratory_closures",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "exploratory_closures_decision_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--decision",
+        "jax_backend",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "jax_backend_decision_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--decision",
+        "report_conditional_posterior",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "report_conditional_posterior_decision_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--decision",
+        "sed_external_only",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "sed_external_only_decision_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--decision",
+        "astrometry_schedule",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "astrometry_schedule_decision_check.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "graph",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--root",
+        ".",
+        "--provider",
+        "GaiaTessSLB"
+      ],
+      "exit_code": 0,
+      "output": "graph.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--model",
+        "joint_slb",
+        "--revision",
+        "2",
+        "--format",
+        "json",
+        "--output",
+        "mceg/mathematical_model.json"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/mathematical_model.json"
+    },
+    {
+      "command": [
+        "/home/kawahara/miniconda3/bin/python",
+        "-m",
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--model",
+        "joint_slb",
+        "--revision",
+        "2",
+        "--format",
+        "tex",
+        "--output",
+        "mceg/model_definition.tex"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/model_definition.tex"
+    }
+  ],
+  "checks": {
+    "coupling_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "2/5 evidence records have complete declared source traces",
+        "details": [
+          "cooling_grid: source_not_fully_inspected",
+          "implementation_definition: comparison_not_checked",
+          "kawahara2018: source_not_fully_inspected"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "6/6 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=joint_coupling; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The 11 recorded JAX checks passed on the pinned implementation: representative flux parity is 0.00471 ppm and RV parity is below 1e-12 km/s.",
+          "All 21 potential gradients are finite at the tested circular orbit. Selected finite-difference gradient relative errors are at most 1.77e-4 in these checks.",
+          "The bounded-coordinate target retains the existing physical prior and includes its affine-logit Jacobian once. These statements do not establish posterior convergence."
+        ]
+      }
+    ],
+    "physical_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "6/7 evidence records have complete declared source traces",
+        "details": [
+          "candidate_observations: primary_source_not_identified"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "24/24 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "handling_coverage",
+        "status": "PASS",
+        "message": "1/1 unresolved assessments have recorded handling",
+        "details": [
+          "Handling records do not establish scientific support or resolve an Assessment.",
+          "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+          "physical_review: unknown; subject=jax_v2_production_gpu; context=nuts_gpu_4x1000; follow_ups=physical_calibration,epoch_astrometry_joint_fit,astrometry_gain_and_primary_constraints; decisions=sed_external_only@1,astrometry_schedule@1"
+        ]
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "UNKNOWN",
+        "message": "Stored support: unknown; claim=physical_adequacy; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The conditional fit describes the selected data; whitened photometric chi2/N=0.99698 and RV RMS=0.776 km/s are descriptive, not calibrated validation p-values.",
+          "W3 non-excess is compatible with the WD contribution, but no absolute SED/atmosphere fit or WD/secondary confirmation follows.",
+          "Primary/WD mass correlation is 0.99457; the 2-day OU-timescale prior and atmosphere/grid/blending choices still need sensitivity checks.",
+          "Gaia remains a six-dimensional catalogue Gaussian, with a period difference of 3.125 catalogue formal errors; epoch data exist but are not retrieved."
+        ]
+      }
+    ],
+    "sampling_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "4/4 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "14/14 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "handling_coverage",
+        "status": "PASS",
+        "message": "1/1 unresolved assessments have recorded handling",
+        "details": [
+          "Handling records do not establish scientific support or resolve an Assessment.",
+          "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+          "sampling_review: unknown; subject=jax_v2_production_gpu; context=nuts_gpu_4x1000; follow_ups=posterior_sampling; decisions=report_conditional_posterior@1"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "UNKNOWN",
+        "message": "Stored support: unknown; claim=posterior_convergence; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The four production chains have good within-mode rank-R-hat/ESS and no divergences or depth saturation.",
+          "All direct chains have cos(i)>0; importance reconstruction quantifies the reflected mode but is not observed direct inter-mode mixing.",
+          "The alternative Gaia node branch, noise/primary-prior sensitivities and E-BFMI remain unassessed; global scientific convergence therefore remains unknown."
+        ]
+      }
+    ],
+    "nuts_execution_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "2/2 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "6/6 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=nuts_execution; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The 20 retained draws and potential energies are finite and satisfy all 21 parameter bounds; no divergence was recorded.",
+          "Every retained transition reached the imposed depth-4 limit. This is not evidence of posterior mixing or convergence."
+        ]
+      }
+    ],
+    "production_diagnostics_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "3/3 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "11/11 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=production_diagnostics; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "4 x 1000 retained draws; zero divergences and zero depth-limit hits; max rank R-hat 1.00393, min bulk/tail ESS 914.93/763.35.",
+          "All chains remain in cos(i)>0. E-BFMI is unavailable because total Hamiltonian energy was not saved."
+        ]
+      }
+    ],
+    "reflection_reconstruction_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "4/4 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "14/14 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=reflection_reconstruction; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "Negative-mode probability 0.42459; Z-/Z+ 0.73790; Kish ESS 3902.94; PSIS k -0.0249.",
+          "Photometry, RV and physical prior are invariant under cos(i) reflection. The other discrete Gaia node branch remains untested."
+        ]
+      }
+    ],
+    "conditional_parameter_summary_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "3/3 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "11/11 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=conditional_parameter_summary; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "P=79.6033918 d, Mwd=0.63731 (+0.04655/-0.04474) Msun, Twd=7931.5 (+1078.8/-1012.3) K, Rwd=0.0121900 Rsun.",
+          "The sampled-mode and importance-mixed physical summaries are nearly equal; physical adequacy and WD/secondary confirmation remain unresolved.",
+          "Original NumPyro interval labels are not treated as equal-tailed percentiles; the analysis recomputes those quantiles from draws."
+        ]
+      }
+    ],
+    "w3_consistency_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "4/4 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "15/15 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=w3_consistency; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "W3=8.940 +/- 0.024 mag; predicted WD brightening is only 0.000267 mag (about 0.011 times the photometric error).",
+          "The W3 WD contribution is approximately 0.0246%; this adds negligible direct WD sensitivity and does not require adding SED to this conditional fit."
+        ]
+      }
+    ],
+    "epoch_data_status_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "1/1 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "4/4 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=epoch_data_status; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "Completed asynchronous TAP returns source_id 5213080743808714112 and has_epoch_astrometry=true.",
+          "DataLink DATAMODEL_GAIA, DATAMODEL_STANDARD and metadata requests returned 503; no downloaded epoch measurements or epoch refit exist."
+        ]
+      }
+    ],
+    "slb0_comparison_review": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "3/6 evidence records have complete declared source traces",
+        "details": [
+          "kruse_agol_2014: source_not_fully_inspected",
+          "slb0_parameter_comparison: comparison_not_checked",
+          "yahalomi_2019: source_not_fully_inspected"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "12/12 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=slb0_comparison; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The systems have similar orbital periods and pulse amplitudes; the candidate distance is about one sixth of the 2014 KOI-3278 estimate.",
+          "The 2014 apparent WD-mass agreement is qualified by the 2019 revision; Kepler/TESS depths and imposed/independently fitted WD radii are distinguished."
+        ]
+      }
+    ],
+    "exploratory_closures": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "No evidence recorded for this selection",
+        "details": []
+      },
+      {
+        "name": "decision_basis",
+        "status": "UNKNOWN",
+        "message": "Decision exploratory_closures@1: no basis references recorded",
+        "details": [
+          "Record fingerprints only; selection, implementation and scientific support are not inferred."
+        ],
+        "decision": {
+          "id": "exploratory_closures",
+          "revision": "1"
+        },
+        "digest_profile": "mceg-json-v1",
+        "pins": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "UNKNOWN",
+        "message": "No file hashes recorded for this selection",
+        "details": []
+      }
+    ],
+    "jax_backend": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "No evidence recorded for this selection",
+        "details": []
+      },
+      {
+        "name": "decision_basis",
+        "status": "UNKNOWN",
+        "message": "Decision jax_backend@1: no basis references recorded",
+        "details": [
+          "Record fingerprints only; selection, implementation and scientific support are not inferred."
+        ],
+        "decision": {
+          "id": "jax_backend",
+          "revision": "1"
+        },
+        "digest_profile": "mceg-json-v1",
+        "pins": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "UNKNOWN",
+        "message": "No file hashes recorded for this selection",
+        "details": []
+      }
+    ],
+    "report_conditional_posterior": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "4/4 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "decision_basis",
+        "status": "PASS",
+        "message": "Decision report_conditional_posterior@1: 3/3 basis snapshots match",
+        "details": [
+          "Record fingerprints only; selection, implementation and scientific support are not inferred."
+        ],
+        "decision": {
+          "id": "report_conditional_posterior",
+          "revision": "1"
+        },
+        "digest_profile": "mceg-json-v1",
+        "pins": [
+          {
+            "kind": "assessment",
+            "id": "production_diagnostics_review",
+            "expected_sha256": "79530cde8b9f1a8ab2a469c47e0a015dbd3551a922fb7e9b51ebcb6536fa96fc",
+            "actual_sha256": "79530cde8b9f1a8ab2a469c47e0a015dbd3551a922fb7e9b51ebcb6536fa96fc",
+            "status": "PASS"
+          },
+          {
+            "kind": "assessment",
+            "id": "reflection_reconstruction_review",
+            "expected_sha256": "e38cff51d8ecda7cbc97a78f46d4a724275f14e0165406bd73282c2de10a64bc",
+            "actual_sha256": "e38cff51d8ecda7cbc97a78f46d4a724275f14e0165406bd73282c2de10a64bc",
+            "status": "PASS"
+          },
+          {
+            "kind": "assessment",
+            "id": "sampling_review",
+            "expected_sha256": "5044fe5b6cfafc7d1edb53fd26f73987fb9d5388c8f2a9d94fa99f1af1bb54a6",
+            "actual_sha256": "5044fe5b6cfafc7d1edb53fd26f73987fb9d5388c8f2a9d94fa99f1af1bb54a6",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "14/14 recorded hashes match",
+        "details": []
+      }
+    ],
+    "sed_external_only": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "6/12 evidence records have complete declared source traces",
+        "details": [
+          "candidate_observations: primary_source_not_identified",
+          "cooling_grid: source_not_fully_inspected",
+          "implementation_definition: comparison_not_checked",
+          "jaxoplanet_kernel: source_not_fully_inspected",
+          "kawahara2018: source_not_fully_inspected",
+          "passband_definition: primary_source_not_identified"
+        ]
+      },
+      {
+        "name": "decision_basis",
+        "status": "PASS",
+        "message": "Decision sed_external_only@1: 2/2 basis snapshots match",
+        "details": [
+          "Record fingerprints only; selection, implementation and scientific support are not inferred."
+        ],
+        "decision": {
+          "id": "sed_external_only",
+          "revision": "1"
+        },
+        "digest_profile": "mceg-json-v1",
+        "pins": [
+          {
+            "kind": "assessment",
+            "id": "w3_consistency_review",
+            "expected_sha256": "35f00cf54cf8f8b18d23af7c762a73aae8d9b481b0fd33f2d5efeeb9f5ad8e6c",
+            "actual_sha256": "35f00cf54cf8f8b18d23af7c762a73aae8d9b481b0fd33f2d5efeeb9f5ad8e6c",
+            "status": "PASS"
+          },
+          {
+            "kind": "assessment",
+            "id": "physical_review",
+            "expected_sha256": "e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b",
+            "actual_sha256": "e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "25/25 recorded hashes match",
+        "details": []
+      }
+    ],
+    "astrometry_schedule": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "6/12 evidence records have complete declared source traces",
+        "details": [
+          "candidate_observations: primary_source_not_identified",
+          "cooling_grid: source_not_fully_inspected",
+          "implementation_definition: comparison_not_checked",
+          "jaxoplanet_kernel: source_not_fully_inspected",
+          "kawahara2018: source_not_fully_inspected",
+          "passband_definition: primary_source_not_identified"
+        ]
+      },
+      {
+        "name": "decision_basis",
+        "status": "PASS",
+        "message": "Decision astrometry_schedule@1: 3/3 basis snapshots match",
+        "details": [
+          "Record fingerprints only; selection, implementation and scientific support are not inferred."
+        ],
+        "decision": {
+          "id": "astrometry_schedule",
+          "revision": "1"
+        },
+        "digest_profile": "mceg-json-v1",
+        "pins": [
+          {
+            "kind": "assessment",
+            "id": "epoch_data_status_review",
+            "expected_sha256": "f71be93be70ed312efc11616a0b0e14ec68db2cbe676d9e114131aa7506597fb",
+            "actual_sha256": "f71be93be70ed312efc11616a0b0e14ec68db2cbe676d9e114131aa7506597fb",
+            "status": "PASS"
+          },
+          {
+            "kind": "evidence",
+            "id": "astrometry_precision_reasoning",
+            "expected_sha256": "6d5185638454b3f53ad41a67ae85f6829829f163b40f9858a60bea562840682e",
+            "actual_sha256": "6d5185638454b3f53ad41a67ae85f6829829f163b40f9858a60bea562840682e",
+            "status": "PASS"
+          },
+          {
+            "kind": "assessment",
+            "id": "physical_review",
+            "expected_sha256": "e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b",
+            "actual_sha256": "e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "37/37 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "25/25 recorded hashes match",
+        "details": []
+      }
+    ]
+  },
+  "scope": "Structure, declared dependencies, artifact hashes and mathematical-model fingerprints; support judgments are explicitly reviewed, not inferred from check exit codes.",
+  "postfit_audit": "evidence/20261207/postfit_review.json",
+  "scientific_status": {
+    "within_mode_diagnostics": "supported",
+    "global_posterior_convergence": "unknown",
+    "physical_adequacy": "unknown",
+    "epoch_data_downloaded": false
+  }
+}

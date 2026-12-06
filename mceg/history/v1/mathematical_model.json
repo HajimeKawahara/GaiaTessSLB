@@ -1,0 +1,3061 @@
+{
+  "format": "mceg_mathematical_graph_v1",
+  "directed": false,
+  "contract": "gaiatessslb.tic272090787.joint",
+  "model": {
+    "id": "joint_slb",
+    "revision": "1",
+    "description": "Finite-temperature WD self-lensing binary with jointly coupled flux, dynamics and photocentre predictions.",
+    "scope": "Adopted exploratory model; parameter definitions, source-specific units, approximations and likelihood normalization are explicit. The graph is a declaration, not an automatically executable solver."
+  },
+  "sha256": "0ecd1dbecdedf102cf5cca086759548426435e2a54b2dfb2d1dd2ebc69607d37",
+  "interpretation": "Declared symbol incidence only; no execution order or scientific support is inferred.",
+  "nodes": [
+    {
+      "id": "quantity:Cg",
+      "type": "quantity",
+      "alias": "Cg",
+      "role": "input",
+      "definition": {
+        "id": "Cg",
+        "revision": "1",
+        "latex": "C_G",
+        "description": "Full transformed Gaia catalogue covariance.",
+        "unit": "mixed^2",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:Cphot",
+      "type": "quantity",
+      "alias": "Cphot",
+      "role": "derived",
+      "definition": {
+        "id": "Cphot",
+        "revision": "1",
+        "latex": "C_f",
+        "description": "Per-window covariance including white and exponential correlated noise.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:Crv",
+      "type": "quantity",
+      "alias": "Crv",
+      "role": "derived",
+      "definition": {
+        "id": "Crv",
+        "revision": "1",
+        "latex": "C_v",
+        "description": "Independent RV covariance including jitter.",
+        "unit": "km^2 s^-2",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:Ctotal",
+      "type": "quantity",
+      "alias": "Ctotal",
+      "role": "derived",
+      "definition": {
+        "id": "Ctotal",
+        "revision": "1",
+        "latex": "\\widetilde C_f",
+        "description": "Photometric covariance after marginalizing the Gaussian local baseline coefficients.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:E",
+      "type": "quantity",
+      "alias": "E",
+      "role": "derived",
+      "definition": {
+        "id": "E",
+        "revision": "1",
+        "latex": "E",
+        "description": "Eccentric anomaly.",
+        "unit": "rad",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:K",
+      "type": "quantity",
+      "alias": "K",
+      "role": "derived",
+      "definition": {
+        "id": "K",
+        "revision": "1",
+        "latex": "K_1",
+        "description": "Primary radial-velocity semi-amplitude.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:RE",
+      "type": "quantity",
+      "alias": "RE",
+      "role": "derived",
+      "definition": {
+        "id": "RE",
+        "revision": "1",
+        "latex": "R_E",
+        "description": "Einstein radius projected to the source plane.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:a",
+      "type": "quantity",
+      "alias": "a",
+      "role": "derived",
+      "definition": {
+        "id": "a",
+        "revision": "1",
+        "latex": "a",
+        "description": "Relative semimajor axis.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:a0",
+      "type": "quantity",
+      "alias": "a0",
+      "role": "derived",
+      "definition": {
+        "id": "a0",
+        "revision": "1",
+        "latex": "a_0",
+        "description": "Gaia G photocentre semimajor axis.",
+        "unit": "mas",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:baseline",
+      "type": "quantity",
+      "alias": "baseline",
+      "role": "derived",
+      "definition": {
+        "id": "baseline",
+        "revision": "1",
+        "latex": "\\boldsymbol{\\beta}",
+        "description": "Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.",
+        "unit": "mixed",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:cosi",
+      "type": "quantity",
+      "alias": "cosi",
+      "role": "parameter",
+      "definition": {
+        "id": "cosi",
+        "revision": "1",
+        "latex": "\\cos i",
+        "description": "Cosine of orbital inclination.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:d",
+      "type": "quantity",
+      "alias": "d",
+      "role": "derived",
+      "definition": {
+        "id": "d",
+        "revision": "1",
+        "latex": "d",
+        "description": "Apparent projected separation from retarded component positions.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:d_geo",
+      "type": "quantity",
+      "alias": "d_geo",
+      "role": "derived",
+      "definition": {
+        "id": "d_geo",
+        "revision": "1",
+        "latex": "d_{\rm geo}",
+        "description": "Instantaneous projected component separation.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:e",
+      "type": "quantity",
+      "alias": "e",
+      "role": "derived",
+      "definition": {
+        "id": "e",
+        "revision": "1",
+        "latex": "e",
+        "description": "Orbital eccentricity.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:ellgaia",
+      "type": "quantity",
+      "alias": "ellgaia",
+      "role": "derived",
+      "definition": {
+        "id": "ellgaia",
+        "revision": "1",
+        "latex": "\\log L_G",
+        "description": "Gaussian transformed Gaia orbital-solution log likelihood.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:ellphot",
+      "type": "quantity",
+      "alias": "ellphot",
+      "role": "derived",
+      "definition": {
+        "id": "ellphot",
+        "revision": "1",
+        "latex": "\\log L_f",
+        "description": "Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:ellrv",
+      "type": "quantity",
+      "alias": "ellrv",
+      "role": "derived",
+      "definition": {
+        "id": "ellrv",
+        "revision": "1",
+        "latex": "\\log L_v",
+        "description": "Gaussian epoch-RV log likelihood.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:ephot",
+      "type": "quantity",
+      "alias": "ephot",
+      "role": "input",
+      "definition": {
+        "id": "ephot",
+        "revision": "1",
+        "latex": "\\boldsymbol{\\sigma}_f",
+        "description": "Photometric point standard errors.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:erv",
+      "type": "quantity",
+      "alias": "erv",
+      "role": "input",
+      "definition": {
+        "id": "erv",
+        "revision": "1",
+        "latex": "\\boldsymbol{\\sigma}_v",
+        "description": "Published epoch radial velocity standard errors.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:exposure",
+      "type": "quantity",
+      "alias": "exposure",
+      "role": "input",
+      "definition": {
+        "id": "exposure",
+        "revision": "1",
+        "latex": "\\Delta t",
+        "description": "Exposure duration for the photometric datum.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:flux",
+      "type": "quantity",
+      "alias": "flux",
+      "role": "derived",
+      "definition": {
+        "id": "flux",
+        "revision": "1",
+        "latex": "f",
+        "description": "Instantaneous normalized TESS binary plus contaminating flux.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:gamma",
+      "type": "quantity",
+      "alias": "gamma",
+      "role": "parameter",
+      "definition": {
+        "id": "gamma",
+        "revision": "1",
+        "latex": "\\gamma",
+        "description": "Systemic radial velocity.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:gmodel",
+      "type": "quantity",
+      "alias": "gmodel",
+      "role": "derived",
+      "definition": {
+        "id": "gmodel",
+        "revision": "1",
+        "latex": "\\boldsymbol{g}",
+        "description": "Predicted nonsingular astrometric catalogue vector.",
+        "unit": "mixed",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:gobs",
+      "type": "quantity",
+      "alias": "gobs",
+      "role": "input",
+      "definition": {
+        "id": "gobs",
+        "revision": "1",
+        "latex": "\\widehat{\\boldsymbol{g}}",
+        "description": "Observed transformed Gaia solution vector; order and units in data metadata.",
+        "unit": "mixed",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:gscale",
+      "type": "quantity",
+      "alias": "gscale",
+      "role": "input",
+      "definition": {
+        "id": "gscale",
+        "revision": "1",
+        "latex": "s_G",
+        "description": "User-selected Gaia covariance inflation factor.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:h",
+      "type": "quantity",
+      "alias": "h",
+      "role": "parameter",
+      "definition": {
+        "id": "h",
+        "revision": "1",
+        "latex": "h",
+        "description": "Eccentricity times cosine of primary argument of periastron.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:integrated",
+      "type": "quantity",
+      "alias": "integrated",
+      "role": "derived",
+      "definition": {
+        "id": "integrated",
+        "revision": "1",
+        "latex": "f_{\rm exp}",
+        "description": "Exposure-integrated normalized TESS flux.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:jphot",
+      "type": "quantity",
+      "alias": "jphot",
+      "role": "parameter",
+      "definition": {
+        "id": "jphot",
+        "revision": "1",
+        "latex": "s_f",
+        "description": "Additional normalized photometric white-noise standard deviation.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:jrv",
+      "type": "quantity",
+      "alias": "jrv",
+      "role": "parameter",
+      "definition": {
+        "id": "jrv",
+        "revision": "1",
+        "latex": "s_v",
+        "description": "Additional RV white-noise standard deviation.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:k",
+      "type": "quantity",
+      "alias": "k",
+      "role": "parameter",
+      "definition": {
+        "id": "k",
+        "revision": "1",
+        "latex": "k",
+        "description": "Eccentricity times sine of primary argument of periastron.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:lG",
+      "type": "quantity",
+      "alias": "lG",
+      "role": "derived",
+      "definition": {
+        "id": "lG",
+        "revision": "1",
+        "latex": "\\ell_G",
+        "description": "Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:lT",
+      "type": "quantity",
+      "alias": "lT",
+      "role": "derived",
+      "definition": {
+        "id": "lT",
+        "revision": "1",
+        "latex": "\\ell_T",
+        "description": "Out-of-eclipse WD-to-primary photon flux ratio in TESS.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:lambda0",
+      "type": "quantity",
+      "alias": "lambda0",
+      "role": "parameter",
+      "definition": {
+        "id": "lambda0",
+        "revision": "1",
+        "latex": "\\lambda_0",
+        "description": "Primary mean longitude at reference epoch.",
+        "unit": "rad",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:logpost",
+      "type": "quantity",
+      "alias": "logpost",
+      "role": "derived",
+      "definition": {
+        "id": "logpost",
+        "revision": "1",
+        "latex": "\\log p",
+        "description": "Joint log posterior up to a parameter-independent constant.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:logprior",
+      "type": "quantity",
+      "alias": "logprior",
+      "role": "derived",
+      "definition": {
+        "id": "logprior",
+        "revision": "1",
+        "latex": "\\log\\pi",
+        "description": "Adopted parameter prior log density in the fitted coordinates.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:m1",
+      "type": "quantity",
+      "alias": "m1",
+      "role": "parameter",
+      "definition": {
+        "id": "m1",
+        "revision": "1",
+        "latex": "M_1",
+        "description": "Primary stellar mass.",
+        "unit": "M_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:m2",
+      "type": "quantity",
+      "alias": "m2",
+      "role": "parameter",
+      "definition": {
+        "id": "m2",
+        "revision": "1",
+        "latex": "M_2",
+        "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+        "unit": "M_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:node",
+      "type": "quantity",
+      "alias": "node",
+      "role": "parameter",
+      "definition": {
+        "id": "node",
+        "revision": "1",
+        "latex": "\\Omega",
+        "description": "Longitude of ascending node in the adopted astrometric convention.",
+        "unit": "rad",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:nu",
+      "type": "quantity",
+      "alias": "nu",
+      "role": "derived",
+      "definition": {
+        "id": "nu",
+        "revision": "1",
+        "latex": "\\nu",
+        "description": "True anomaly of the primary.",
+        "unit": "rad",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:omega",
+      "type": "quantity",
+      "alias": "omega",
+      "role": "derived",
+      "definition": {
+        "id": "omega",
+        "revision": "1",
+        "latex": "\\omega",
+        "description": "Argument of periastron of the primary.",
+        "unit": "rad",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:parallax",
+      "type": "quantity",
+      "alias": "parallax",
+      "role": "parameter",
+      "definition": {
+        "id": "parallax",
+        "revision": "1",
+        "latex": "\\varpi",
+        "description": "True parallax.",
+        "unit": "mas",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:pbias",
+      "type": "quantity",
+      "alias": "pbias",
+      "role": "parameter",
+      "definition": {
+        "id": "pbias",
+        "revision": "1",
+        "latex": "b_\\varpi",
+        "description": "Additive catalogue parallax bias.",
+        "unit": "mas",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:period",
+      "type": "quantity",
+      "alias": "period",
+      "role": "parameter",
+      "definition": {
+        "id": "period",
+        "revision": "1",
+        "latex": "P",
+        "description": "Orbital period.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:photmean",
+      "type": "quantity",
+      "alias": "photmean",
+      "role": "derived",
+      "definition": {
+        "id": "photmean",
+        "revision": "1",
+        "latex": "\\boldsymbol{\\mu}",
+        "description": "Conditional photometric mean before integrating over local baseline coefficients.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:photobs",
+      "type": "quantity",
+      "alias": "photobs",
+      "role": "input",
+      "definition": {
+        "id": "photobs",
+        "revision": "1",
+        "latex": "\\boldsymbol{y}",
+        "description": "Observed normalized per-window TESS photometry.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:position1",
+      "type": "quantity",
+      "alias": "position1",
+      "role": "derived",
+      "definition": {
+        "id": "position1",
+        "revision": "1",
+        "latex": "\\boldsymbol x_1",
+        "description": "Primary barycentric apparent position evaluated at its retarded time.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:position2",
+      "type": "quantity",
+      "alias": "position2",
+      "role": "derived",
+      "definition": {
+        "id": "position2",
+        "revision": "1",
+        "latex": "\\boldsymbol x_2",
+        "description": "WD barycentric apparent position evaluated at its retarded time.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:q1",
+      "type": "quantity",
+      "alias": "q1",
+      "role": "parameter",
+      "definition": {
+        "id": "q1",
+        "revision": "1",
+        "latex": "q_1",
+        "description": "Kipping quadratic limb-darkening parameter.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:q2",
+      "type": "quantity",
+      "alias": "q2",
+      "role": "parameter",
+      "definition": {
+        "id": "q2",
+        "revision": "1",
+        "latex": "q_2",
+        "description": "Kipping quadratic limb-darkening parameter.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:r1",
+      "type": "quantity",
+      "alias": "r1",
+      "role": "parameter",
+      "definition": {
+        "id": "r1",
+        "revision": "1",
+        "latex": "R_1",
+        "description": "Primary stellar photospheric radius.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:r2",
+      "type": "quantity",
+      "alias": "r2",
+      "role": "derived",
+      "definition": {
+        "id": "r2",
+        "revision": "1",
+        "latex": "R_2",
+        "description": "WD radius interpolated from the finite-temperature cooling grid.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:redamp",
+      "type": "quantity",
+      "alias": "redamp",
+      "role": "parameter",
+      "definition": {
+        "id": "redamp",
+        "revision": "1",
+        "latex": "A_r",
+        "description": "Correlated photometric noise amplitude.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:redtau",
+      "type": "quantity",
+      "alias": "redtau",
+      "role": "parameter",
+      "definition": {
+        "id": "redtau",
+        "revision": "1",
+        "latex": "\\tau_r",
+        "description": "Exponential photometric correlation timescale.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:relative_vector",
+      "type": "quantity",
+      "alias": "relative_vector",
+      "role": "derived",
+      "definition": {
+        "id": "relative_vector",
+        "revision": "1",
+        "latex": "\\boldsymbol r",
+        "description": "Instantaneous relative orbit vector pointing along the primary position, with sky axes North, East and line-of-sight away.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:rv",
+      "type": "quantity",
+      "alias": "rv",
+      "role": "derived",
+      "definition": {
+        "id": "rv",
+        "revision": "1",
+        "latex": "v_1",
+        "description": "Predicted primary radial velocity; positive means receding.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:rvobs",
+      "type": "quantity",
+      "alias": "rvobs",
+      "role": "input",
+      "definition": {
+        "id": "rvobs",
+        "revision": "1",
+        "latex": "\\boldsymbol{v}_{\\rm obs}",
+        "description": "Calibrated Gaia epoch radial velocities.",
+        "unit": "km s^-1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:sep",
+      "type": "quantity",
+      "alias": "sep",
+      "role": "derived",
+      "definition": {
+        "id": "sep",
+        "revision": "1",
+        "latex": "r",
+        "description": "Three-dimensional component separation.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:t1",
+      "type": "quantity",
+      "alias": "t1",
+      "role": "parameter",
+      "definition": {
+        "id": "t1",
+        "revision": "1",
+        "latex": "T_1",
+        "description": "Primary effective temperature.",
+        "unit": "K",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:t1em",
+      "type": "quantity",
+      "alias": "t1em",
+      "role": "derived",
+      "definition": {
+        "id": "t1em",
+        "revision": "1",
+        "latex": "t_{1,\rm em}",
+        "description": "Retarded primary emission time for the observed datum.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:t2",
+      "type": "quantity",
+      "alias": "t2",
+      "role": "parameter",
+      "definition": {
+        "id": "t2",
+        "revision": "1",
+        "latex": "T_2",
+        "description": "WD effective temperature, shared by the radius grid and flux ratios.",
+        "unit": "K",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:t2em",
+      "type": "quantity",
+      "alias": "t2em",
+      "role": "derived",
+      "definition": {
+        "id": "t2em",
+        "revision": "1",
+        "latex": "t_{2,\rm em}",
+        "description": "Retarded WD emission time for the observed datum.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:third",
+      "type": "quantity",
+      "alias": "third",
+      "role": "parameter",
+      "definition": {
+        "id": "third",
+        "revision": "1",
+        "latex": "c_3",
+        "description": "Residual third light divided by the total unobscured binary flux in TESS.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:time",
+      "type": "quantity",
+      "alias": "time",
+      "role": "coordinate",
+      "definition": {
+        "id": "time",
+        "revision": "1",
+        "latex": "t",
+        "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:tref",
+      "type": "quantity",
+      "alias": "tref",
+      "role": "input",
+      "definition": {
+        "id": "tref",
+        "revision": "1",
+        "latex": "t_0",
+        "description": "Reference epoch BTJD 1488.762167.",
+        "unit": "day",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:u1",
+      "type": "quantity",
+      "alias": "u1",
+      "role": "derived",
+      "definition": {
+        "id": "u1",
+        "revision": "1",
+        "latex": "u_1",
+        "description": "Primary linear limb-darkening coefficient.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:u2",
+      "type": "quantity",
+      "alias": "u2",
+      "role": "derived",
+      "definition": {
+        "id": "u2",
+        "revision": "1",
+        "latex": "u_2",
+        "description": "Primary quadratic limb-darkening coefficient.",
+        "unit": "1",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:z",
+      "type": "quantity",
+      "alias": "z",
+      "role": "derived",
+      "definition": {
+        "id": "z",
+        "revision": "1",
+        "latex": "z",
+        "description": "Apparent line-of-sight separation from retarded component positions; positive when the WD is foreground.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "quantity:z_geo",
+      "type": "quantity",
+      "alias": "z_geo",
+      "role": "derived",
+      "definition": {
+        "id": "z_geo",
+        "revision": "1",
+        "latex": "z_{\rm geo}",
+        "description": "Instantaneous line-of-sight relative separation; positive for primary far conjunction.",
+        "unit": "R_sun",
+        "domain": "The same unresolved binary and adopted orbit.",
+        "coordinates": []
+      }
+    },
+    {
+      "id": "relation:baseline_marginalization",
+      "type": "relation",
+      "instance": "baseline_marginalization",
+      "kind": "distribution",
+      "role": "Analytically integrate the Gaussian local baseline coefficients.",
+      "equation": {
+        "id": "baseline_marginalization",
+        "revision": "1",
+        "latex": "\\boldsymbol y\\sim\\mathcal N(\\boldsymbol f_{\\rm exp},\\widetilde C_f),\\qquad \\widetilde C_f=C_f+0.02^2XX^T,\\qquad X_{ij}=f_{{\\rm exp},i}(t_i-t_c)^j",
+        "description": "Analytically integrate the Gaussian local baseline coefficients.",
+        "scope": "The implementation uses OU innovations plus the Woodbury identity and matrix determinant lemma, retaining parameter-dependent normalization.",
+        "symbols": {
+          "photobs": {
+            "latex": "\\boldsymbol{y}",
+            "description": "Observed normalized per-window TESS photometry.",
+            "unit": "1"
+          },
+          "integrated": {
+            "latex": "f_{\rm exp}",
+            "description": "Exposure-integrated normalized TESS flux.",
+            "unit": "1"
+          },
+          "Ctotal": {
+            "latex": "\\widetilde C_f",
+            "description": "Photometric covariance after marginalizing the Gaussian local baseline coefficients.",
+            "unit": "1"
+          },
+          "Cphot": {
+            "latex": "C_f",
+            "description": "Per-window covariance including white and exponential correlated noise.",
+            "unit": "1"
+          },
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:baseline_profile",
+      "type": "relation",
+      "instance": "baseline_profile",
+      "kind": "distribution",
+      "role": "Gaussian local multiplicative quadratic baseline model.",
+      "equation": {
+        "id": "baseline_profile",
+        "revision": "1",
+        "latex": "\\mu_i=f_{{\\rm exp},i}+\\sum_{j=0}^2X_{ij}\\beta_j,\\quad X_{ij}=f_{{\\rm exp},i}(t_i-t_c)^j,\\quad\\beta_j\\sim\\mathcal N(0,0.02^2)",
+        "description": "Gaussian local multiplicative quadratic baseline model.",
+        "scope": "t_c is the stored event-window center. The numeric standard deviation 0.02 applies in day-based polynomial coordinates (units 1, day^-1, day^-2). Coefficients are marginalized, not fitted as independent physical parameters.",
+        "symbols": {
+          "photmean": {
+            "latex": "\\boldsymbol{\\mu}",
+            "description": "Conditional photometric mean before integrating over local baseline coefficients.",
+            "unit": "1"
+          },
+          "integrated": {
+            "latex": "f_{\rm exp}",
+            "description": "Exposure-integrated normalized TESS flux.",
+            "unit": "1"
+          },
+          "baseline": {
+            "latex": "\\boldsymbol{\\beta}",
+            "description": "Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.",
+            "unit": "mixed"
+          },
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:eccentricity",
+      "type": "relation",
+      "instance": "eccentricity",
+      "kind": "equation",
+      "role": "Nonsingular fitted eccentricity coordinates.",
+      "equation": {
+        "id": "eccentricity",
+        "revision": "1",
+        "latex": "e=\\sqrt{h^2+k^2},\\qquad \\omega=\\operatorname{atan2}(k,h)",
+        "description": "Nonsingular fitted eccentricity coordinates.",
+        "scope": "h and k describe the primary orbit, not the relative WD argument of periastron.",
+        "symbols": {
+          "h": {
+            "latex": "h",
+            "description": "Eccentricity times cosine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "k": {
+            "latex": "k",
+            "description": "Eccentricity times sine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "e": {
+            "latex": "e",
+            "description": "Orbital eccentricity.",
+            "unit": "1"
+          },
+          "omega": {
+            "latex": "\\omega",
+            "description": "Argument of periastron of the primary.",
+            "unit": "rad"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:einstein_radius",
+      "type": "relation",
+      "instance": "einstein_radius",
+      "kind": "equation",
+      "role": "Source-plane Einstein radius.",
+      "equation": {
+        "id": "einstein_radius",
+        "revision": "1",
+        "latex": "R_E^2=\\frac{4G_*M_2\\max(z,0)}{c_*^2}",
+        "description": "Source-plane Einstein radius.",
+        "scope": "c_* is c in R_sun day^-1; source and lens are at almost the same distance from the observer.",
+        "symbols": {
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "z": {
+            "latex": "z",
+            "description": "Positive line-of-sight separation when the WD is in front.",
+            "unit": "R_sun"
+          },
+          "RE": {
+            "latex": "R_E",
+            "description": "Einstein radius projected to the source plane.",
+            "unit": "R_sun"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "kawahara2018",
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:exposure_integration",
+      "type": "relation",
+      "instance": "exposure_integration",
+      "kind": "equation",
+      "role": "Finite exposure integration.",
+      "equation": {
+        "id": "exposure_integration",
+        "revision": "1",
+        "latex": "f_{\\rm exp}(t)=\\frac1{\\Delta t}\\int_{t-\\Delta t/2}^{t+\\Delta t/2}f(t^\\prime)\\,dt^\\prime",
+        "description": "Finite exposure integration.",
+        "scope": "Implementation uses configurable quadrature/oversampling; convergence is a numerical verification question.",
+        "symbols": {
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          },
+          "exposure": {
+            "latex": "\\Delta t",
+            "description": "Exposure duration for the photometric datum.",
+            "unit": "day"
+          },
+          "flux": {
+            "latex": "f",
+            "description": "Instantaneous normalized TESS binary plus contaminating flux.",
+            "unit": "1"
+          },
+          "integrated": {
+            "latex": "f_{\rm exp}",
+            "description": "Exposure-integrated normalized TESS flux.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:gaia_likelihood",
+      "type": "relation",
+      "instance": "gaia_likelihood",
+      "kind": "distribution",
+      "role": "Full-covariance Gaussian Gaia catalogue constraint.",
+      "equation": {
+        "id": "gaia_likelihood",
+        "revision": "1",
+        "latex": "\\log L_G=-\\frac12\\left[(H\\Delta\\boldsymbol g)^T(s_G^2HC_GH^T)^{-1}(H\\Delta\\boldsymbol g)+\\log|s_G^2HC_GH^T|+n_G\\log(2\\pi)\\right],\\quad\\Delta\\boldsymbol g=\\boldsymbol g-\\widehat{\\boldsymbol g}",
+        "description": "Full-covariance Gaussian Gaia catalogue constraint.",
+        "scope": "Default H selects [parallax,a0,inclination,node,period,lambda_ref], retaining their full marginal 6x6 covariance; h/k are omitted because a low-eccentricity linear Gaussian transform is not calibrated. Optional full mode selects all eight dimensions. This is not an epoch-astrometry refit.",
+        "symbols": {
+          "ellgaia": {
+            "latex": "\\log L_G",
+            "description": "Gaussian transformed Gaia orbital-solution log likelihood.",
+            "unit": "1"
+          },
+          "gmodel": {
+            "latex": "\\boldsymbol{g}",
+            "description": "Predicted nonsingular astrometric catalogue vector.",
+            "unit": "mixed"
+          },
+          "gobs": {
+            "latex": "\\widehat{\\boldsymbol{g}}",
+            "description": "Observed transformed Gaia solution vector; order and units in data metadata.",
+            "unit": "mixed"
+          },
+          "Cg": {
+            "latex": "C_G",
+            "description": "Full transformed Gaia catalogue covariance.",
+            "unit": "mixed^2"
+          },
+          "gscale": {
+            "latex": "s_G",
+            "description": "User-selected Gaia covariance inflation factor.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:gaia_vector",
+      "type": "relation",
+      "instance": "gaia_vector",
+      "kind": "equation",
+      "role": "Nonsingular Gaia catalogue observable vector.",
+      "equation": {
+        "id": "gaia_vector",
+        "revision": "1",
+        "latex": "\\boldsymbol g=\\left(\\varpi+b_\\varpi,a_0,\\arccos(\\cos i),\\Omega,h,k,P,\\lambda_{\\rm ref}\\right)",
+        "description": "Nonsingular Gaia catalogue observable vector.",
+        "scope": "lambda_ref is propagated from lambda0 at tref to the documented Gaia reference epoch. The node/periastron ambiguity is evaluated by separate branches. Angular residuals are wrapped.",
+        "symbols": {
+          "gmodel": {
+            "latex": "\\boldsymbol{g}",
+            "description": "Predicted nonsingular astrometric catalogue vector.",
+            "unit": "mixed"
+          },
+          "parallax": {
+            "latex": "\\varpi",
+            "description": "True parallax.",
+            "unit": "mas"
+          },
+          "pbias": {
+            "latex": "b_\\varpi",
+            "description": "Additive catalogue parallax bias.",
+            "unit": "mas"
+          },
+          "a0": {
+            "latex": "a_0",
+            "description": "Gaia G photocentre semimajor axis.",
+            "unit": "mas"
+          },
+          "cosi": {
+            "latex": "\\cos i",
+            "description": "Cosine of orbital inclination.",
+            "unit": "1"
+          },
+          "node": {
+            "latex": "\\Omega",
+            "description": "Longitude of ascending node in the adopted astrometric convention.",
+            "unit": "rad"
+          },
+          "h": {
+            "latex": "h",
+            "description": "Eccentricity times cosine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "k": {
+            "latex": "k",
+            "description": "Eccentricity times sine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "period": {
+            "latex": "P",
+            "description": "Orbital period.",
+            "unit": "day"
+          },
+          "lambda0": {
+            "latex": "\\lambda_0",
+            "description": "Primary mean longitude at reference epoch.",
+            "unit": "rad"
+          },
+          "tref": {
+            "latex": "t_0",
+            "description": "Reference epoch BTJD 1488.762167.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:geometry",
+      "type": "relation",
+      "instance": "geometry",
+      "kind": "equation",
+      "role": "Common separation and conjunction geometry.",
+      "equation": {
+        "id": "geometry",
+        "revision": "1",
+        "latex": "r=a(1-e\\cos E),\\quad z_{\\rm geo}=r\\sqrt{1-\\cos^2i}\\sin(\\nu+\\omega),\\quad d_{\\rm geo}=\\sqrt{r^2-z_{\\rm geo}^2}",
+        "description": "Common separation and conjunction geometry.",
+        "scope": "Instantaneous geometry before binary light-travel correction.",
+        "symbols": {
+          "a": {
+            "latex": "a",
+            "description": "Relative semimajor axis.",
+            "unit": "R_sun"
+          },
+          "e": {
+            "latex": "e",
+            "description": "Orbital eccentricity.",
+            "unit": "1"
+          },
+          "E": {
+            "latex": "E",
+            "description": "Eccentric anomaly.",
+            "unit": "rad"
+          },
+          "nu": {
+            "latex": "\\nu",
+            "description": "True anomaly of the primary.",
+            "unit": "rad"
+          },
+          "omega": {
+            "latex": "\\omega",
+            "description": "Argument of periastron of the primary.",
+            "unit": "rad"
+          },
+          "cosi": {
+            "latex": "\\cos i",
+            "description": "Cosine of orbital inclination.",
+            "unit": "1"
+          },
+          "sep": {
+            "latex": "r",
+            "description": "Three-dimensional component separation.",
+            "unit": "R_sun"
+          },
+          "z_geo": {
+            "latex": "z_{\rm geo}",
+            "description": "Instantaneous line-of-sight relative separation; positive for primary far conjunction.",
+            "unit": "R_sun"
+          },
+          "d_geo": {
+            "latex": "d_{\rm geo}",
+            "description": "Instantaneous projected component separation.",
+            "unit": "R_sun"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:kepler_phase",
+      "type": "relation",
+      "instance": "kepler_phase",
+      "kind": "equation",
+      "role": "Shared Kepler phase.",
+      "equation": {
+        "id": "kepler_phase",
+        "revision": "1",
+        "latex": "E-e\\sin E=\\frac{2\\pi(t-t_0)}{P}+\\lambda_0-\\omega,\\qquad \\nu=2\\operatorname{atan2}\\left(\\sqrt{1+e}\\sin\\frac E2,\\sqrt{1-e}\\cos\\frac E2\\right)",
+        "description": "Shared Kepler phase.",
+        "scope": "Times in BJD(TDB); anomalies may be wrapped by multiples of 2 pi without changing predictions.",
+        "symbols": {
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          },
+          "tref": {
+            "latex": "t_0",
+            "description": "Reference epoch BTJD 1488.762167.",
+            "unit": "day"
+          },
+          "period": {
+            "latex": "P",
+            "description": "Orbital period.",
+            "unit": "day"
+          },
+          "lambda0": {
+            "latex": "\\lambda_0",
+            "description": "Primary mean longitude at reference epoch.",
+            "unit": "rad"
+          },
+          "omega": {
+            "latex": "\\omega",
+            "description": "Argument of periastron of the primary.",
+            "unit": "rad"
+          },
+          "e": {
+            "latex": "e",
+            "description": "Orbital eccentricity.",
+            "unit": "1"
+          },
+          "E": {
+            "latex": "E",
+            "description": "Eccentric anomaly.",
+            "unit": "rad"
+          },
+          "nu": {
+            "latex": "\\nu",
+            "description": "True anomaly of the primary.",
+            "unit": "rad"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:kepler_scale",
+      "type": "relation",
+      "instance": "kepler_scale",
+      "kind": "equation",
+      "role": "Two-body orbit scale.",
+      "equation": {
+        "id": "kepler_scale",
+        "revision": "1",
+        "latex": "a^3=\\frac{G_* (M_1+M_2)P^2}{4\\pi^2}",
+        "description": "Two-body orbit scale.",
+        "scope": "G_* is G expressed in R_sun^3 M_sun^-1 day^-2; constants are unit-converted in code.",
+        "symbols": {
+          "m1": {
+            "latex": "M_1",
+            "description": "Primary stellar mass.",
+            "unit": "M_sun"
+          },
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "period": {
+            "latex": "P",
+            "description": "Orbital period.",
+            "unit": "day"
+          },
+          "a": {
+            "latex": "a",
+            "description": "Relative semimajor axis.",
+            "unit": "R_sun"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:limb_darkening",
+      "type": "relation",
+      "instance": "limb_darkening",
+      "kind": "equation",
+      "role": "Quadratic primary limb darkening.",
+      "equation": {
+        "id": "limb_darkening",
+        "revision": "1",
+        "latex": "u_1=2\\sqrt{q_1}q_2,\\qquad u_2=\\sqrt{q_1}(1-2q_2)",
+        "description": "Quadratic primary limb darkening.",
+        "scope": "q1 and q2 each lie in [0,1]; WD occultation uses a uniform disk.",
+        "symbols": {
+          "q1": {
+            "latex": "q_1",
+            "description": "Kipping quadratic limb-darkening parameter.",
+            "unit": "1"
+          },
+          "q2": {
+            "latex": "q_2",
+            "description": "Kipping quadratic limb-darkening parameter.",
+            "unit": "1"
+          },
+          "u1": {
+            "latex": "u_1",
+            "description": "Primary linear limb-darkening coefficient.",
+            "unit": "1"
+          },
+          "u2": {
+            "latex": "u_2",
+            "description": "Primary quadratic limb-darkening coefficient.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:oriented_orbit",
+      "type": "relation",
+      "instance": "oriented_orbit",
+      "kind": "equation",
+      "role": "Orient the primary-direction orbit in North, East and receding coordinates.",
+      "equation": {
+        "id": "oriented_orbit",
+        "revision": "1",
+        "latex": "\\boldsymbol r=a\\left(\\begin{array}{c}\\cos\\Omega X-\\sin\\Omega\\cos i\\,Y\\\\\\sin\\Omega X+\\cos\\Omega\\cos i\\,Y\\\\\\sqrt{1-\\cos^2i}\\,Y\\end{array}\\right),\\quad X=\\cos\\omega(\\cos E-e)-\\sin\\omega\\sqrt{1-e^2}\\sin E,\\quad Y=\\sin\\omega(\\cos E-e)+\\cos\\omega\\sqrt{1-e^2}\\sin E",
+        "description": "Orient the primary-direction orbit in North, East and receding coordinates.",
+        "scope": "All arguments refer to the same emission time when used below. Code evaluates dimensionless positions and multiplies by AU; these definitions use converted solar radii.",
+        "symbols": {
+          "relative_vector": {
+            "latex": "\\boldsymbol r",
+            "description": "Instantaneous relative orbit vector pointing along the primary position, with sky axes North, East and line-of-sight away.",
+            "unit": "R_sun"
+          },
+          "a": {
+            "latex": "a",
+            "description": "Relative semimajor axis.",
+            "unit": "R_sun"
+          },
+          "node": {
+            "latex": "\\Omega",
+            "description": "Longitude of ascending node in the adopted astrometric convention.",
+            "unit": "rad"
+          },
+          "cosi": {
+            "latex": "\\cos i",
+            "description": "Cosine of orbital inclination.",
+            "unit": "1"
+          },
+          "omega": {
+            "latex": "\\omega",
+            "description": "Argument of periastron of the primary.",
+            "unit": "rad"
+          },
+          "E": {
+            "latex": "E",
+            "description": "Eccentric anomaly.",
+            "unit": "rad"
+          },
+          "e": {
+            "latex": "e",
+            "description": "Orbital eccentricity.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:parameter_priors",
+      "type": "relation",
+      "instance": "parameter_priors",
+      "kind": "distribution",
+      "role": "Declared priors and fitted-coordinate Jacobians.",
+      "equation": {
+        "id": "parameter_priors",
+        "revision": "1",
+        "latex": "\\pi\\propto\\mathcal N(M_1;\\mu_M,\\sigma_M^2)\\mathcal N(R_1;\\mu_R,\\sigma_R^2)\\mathcal N(T_1;\\mu_T,\\sigma_T^2)\\mathcal N(b_\\varpi;b_0,0.02^2)\\operatorname{HN}(c_3;0.03)\\operatorname{HN}(s_v;1)\\operatorname{HN}(s_f;10^{-3})\\operatorname{HN}(A_r;2\\times10^{-3})\\frac1{T_2}\\,\\pi_{\\rm bounds}",
+        "description": "Declared priors and fitted-coordinate Jacobians.",
+        "scope": "TIC mass/radius Gaussian errors have 15% floors; TIC temperature error has a 200 K floor. Parallax-bias uncertainty is an assumed 0.02 mas. Uniform h,k independently on [-0.10,0.10] means p(e) proportional to e below 0.1, then a taper near the square corners; it is not uniform e. The separate e<0.15 check is redundant within these bounds. Uniform cosi and q1/q2 within implementation bounds; uniform log T2 and log correlation time. Positive noise amplitudes use log coordinates with +log(amplitude) Jacobians. SPECS supplies additional finite search bounds.",
+        "symbols": {
+          "logprior": {
+            "latex": "\\log\\pi",
+            "description": "Adopted parameter prior log density in the fitted coordinates.",
+            "unit": "1"
+          },
+          "m1": {
+            "latex": "M_1",
+            "description": "Primary stellar mass.",
+            "unit": "M_sun"
+          },
+          "r1": {
+            "latex": "R_1",
+            "description": "Primary stellar photospheric radius.",
+            "unit": "R_sun"
+          },
+          "t1": {
+            "latex": "T_1",
+            "description": "Primary effective temperature.",
+            "unit": "K"
+          },
+          "pbias": {
+            "latex": "b_\\varpi",
+            "description": "Additive catalogue parallax bias.",
+            "unit": "mas"
+          },
+          "third": {
+            "latex": "c_3",
+            "description": "Residual third light divided by the total unobscured binary flux in TESS.",
+            "unit": "1"
+          },
+          "jrv": {
+            "latex": "s_v",
+            "description": "Additional RV white-noise standard deviation.",
+            "unit": "km s^-1"
+          },
+          "jphot": {
+            "latex": "s_f",
+            "description": "Additional normalized photometric white-noise standard deviation.",
+            "unit": "1"
+          },
+          "redamp": {
+            "latex": "A_r",
+            "description": "Correlated photometric noise amplitude.",
+            "unit": "1"
+          },
+          "t2": {
+            "latex": "T_2",
+            "description": "WD effective temperature, shared by the radius grid and flux ratios.",
+            "unit": "K"
+          },
+          "h": {
+            "latex": "h",
+            "description": "Eccentricity times cosine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "k": {
+            "latex": "k",
+            "description": "Eccentricity times sine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "cosi": {
+            "latex": "\\cos i",
+            "description": "Cosine of orbital inclination.",
+            "unit": "1"
+          },
+          "q1": {
+            "latex": "q_1",
+            "description": "Kipping quadratic limb-darkening parameter.",
+            "unit": "1"
+          },
+          "q2": {
+            "latex": "q_2",
+            "description": "Kipping quadratic limb-darkening parameter.",
+            "unit": "1"
+          },
+          "redtau": {
+            "latex": "\\tau_r",
+            "description": "Exponential photometric correlation timescale.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:passband_ratios",
+      "type": "relation",
+      "instance": "passband_ratios",
+      "kind": "equation",
+      "role": "Photon-weighted blackbody passband flux ratios.",
+      "equation": {
+        "id": "passband_ratios",
+        "revision": "1",
+        "latex": "\\ell_b=\\left(\\frac{R_2}{R_1}\\right)^2\\frac{\\int \\lambda S_b(\\lambda)B_\\lambda(T_2)\\,d\\lambda}{\\int \\lambda S_b(\\lambda)B_\\lambda(T_1)\\,d\\lambda},\\qquad b\\in\\{T,G\\}",
+        "description": "Photon-weighted blackbody passband flux ratios.",
+        "scope": "SVO TESS.Red and Gaia DR3 G responses; the latter is a DR4 G proxy. Distinct lT/lG quantities are not equated.",
+        "symbols": {
+          "r1": {
+            "latex": "R_1",
+            "description": "Primary stellar photospheric radius.",
+            "unit": "R_sun"
+          },
+          "r2": {
+            "latex": "R_2",
+            "description": "WD radius interpolated from the finite-temperature cooling grid.",
+            "unit": "R_sun"
+          },
+          "t1": {
+            "latex": "T_1",
+            "description": "Primary effective temperature.",
+            "unit": "K"
+          },
+          "t2": {
+            "latex": "T_2",
+            "description": "WD effective temperature, shared by the radius grid and flux ratios.",
+            "unit": "K"
+          },
+          "lT": {
+            "latex": "\\ell_T",
+            "description": "Out-of-eclipse WD-to-primary photon flux ratio in TESS.",
+            "unit": "1"
+          },
+          "lG": {
+            "latex": "\\ell_G",
+            "description": "Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [
+          "Blackbody spectra for both stars; no atmosphere lines or extinction."
+        ],
+        "evidence": [
+          "passband_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:phot_likelihood",
+      "type": "relation",
+      "instance": "phot_likelihood",
+      "kind": "distribution",
+      "role": "Normalized Gaussian photometric likelihood.",
+      "equation": {
+        "id": "phot_likelihood",
+        "revision": "1",
+        "latex": "\\log L_f=-\\frac12\\sum_w\\left[(\\boldsymbol y_w-\\boldsymbol f_{{\\rm exp},w})^T\\widetilde C_{f,w}^{-1}(\\boldsymbol y_w-\\boldsymbol f_{{\\rm exp},w})+\\log|\\widetilde C_{f,w}|+n_w\\log(2\\pi)\\right]",
+        "description": "Normalized Gaussian photometric likelihood.",
+        "scope": "Every selected TESS window enters once; derived amplitudes or secondary S/N estimates are not added as independent data.",
+        "symbols": {
+          "ellphot": {
+            "latex": "\\log L_f",
+            "description": "Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.",
+            "unit": "1"
+          },
+          "photobs": {
+            "latex": "\\boldsymbol{y}",
+            "description": "Observed normalized per-window TESS photometry.",
+            "unit": "1"
+          },
+          "integrated": {
+            "latex": "f_{\rm exp}",
+            "description": "Exposure-integrated normalized TESS flux.",
+            "unit": "1"
+          },
+          "Ctotal": {
+            "latex": "\\widetilde C_f",
+            "description": "Photometric covariance after marginalizing the Gaussian local baseline coefficients.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:phot_noise",
+      "type": "relation",
+      "instance": "phot_noise",
+      "kind": "equation",
+      "role": "Per-window white plus exponentially correlated photometric noise.",
+      "equation": {
+        "id": "phot_noise",
+        "revision": "1",
+        "latex": "(C_f)_{ij}=(\\sigma_{f,i}^2+s_f^2)\\delta_{ij}+A_r^2\\exp[-|t_i-t_j|/\\tau_r]",
+        "description": "Per-window white plus exponentially correlated photometric noise.",
+        "scope": "Windows are conditionally independent; hyperparameters may be shared. Correlation is not a calibrated description of all TESS systematics.",
+        "symbols": {
+          "Cphot": {
+            "latex": "C_f",
+            "description": "Per-window covariance including white and exponential correlated noise.",
+            "unit": "1"
+          },
+          "ephot": {
+            "latex": "\\boldsymbol{\\sigma}_f",
+            "description": "Photometric point standard errors.",
+            "unit": "1"
+          },
+          "jphot": {
+            "latex": "s_f",
+            "description": "Additional normalized photometric white-noise standard deviation.",
+            "unit": "1"
+          },
+          "redamp": {
+            "latex": "A_r",
+            "description": "Correlated photometric noise amplitude.",
+            "unit": "1"
+          },
+          "redtau": {
+            "latex": "\\tau_r",
+            "description": "Exponential photometric correlation timescale.",
+            "unit": "day"
+          },
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:photocentre",
+      "type": "relation",
+      "instance": "photocentre",
+      "kind": "equation",
+      "role": "Luminous-companion Gaia photocentre orbit.",
+      "equation": {
+        "id": "photocentre",
+        "revision": "1",
+        "latex": "a_0=\\varpi\\frac{a}{\\mathrm{AU}/R_\\odot}\\left|\\frac{M_2}{M_1+M_2}-\\frac{\\ell_G}{1+\\ell_G}\\right|",
+        "description": "Luminous-companion Gaia photocentre orbit.",
+        "scope": "Photocentre is not identified with the primary orbit when companion G light is nonzero.",
+        "symbols": {
+          "a0": {
+            "latex": "a_0",
+            "description": "Gaia G photocentre semimajor axis.",
+            "unit": "mas"
+          },
+          "parallax": {
+            "latex": "\\varpi",
+            "description": "True parallax.",
+            "unit": "mas"
+          },
+          "a": {
+            "latex": "a",
+            "description": "Relative semimajor axis.",
+            "unit": "R_sun"
+          },
+          "m1": {
+            "latex": "M_1",
+            "description": "Primary stellar mass.",
+            "unit": "M_sun"
+          },
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "lG": {
+            "latex": "\\ell_G",
+            "description": "Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:posterior",
+      "type": "relation",
+      "instance": "posterior",
+      "kind": "distribution",
+      "role": "Joint objective in shared physical parameters.",
+      "equation": {
+        "id": "posterior",
+        "revision": "1",
+        "latex": "\\log p=\\log L_f+\\log L_v+\\log L_G+\\log\\pi",
+        "description": "Joint objective in shared physical parameters.",
+        "scope": "Prior densities and parameter bounds are specified by the versioned fit implementation and configuration. Separate discrete astrometric branches must be compared.",
+        "symbols": {
+          "logpost": {
+            "latex": "\\log p",
+            "description": "Joint log posterior up to a parameter-independent constant.",
+            "unit": "1"
+          },
+          "ellphot": {
+            "latex": "\\log L_f",
+            "description": "Gaussian photometric log likelihood with local baselines profiled.",
+            "unit": "1"
+          },
+          "ellrv": {
+            "latex": "\\log L_v",
+            "description": "Gaussian epoch-RV log likelihood.",
+            "unit": "1"
+          },
+          "ellgaia": {
+            "latex": "\\log L_G",
+            "description": "Gaussian transformed Gaia orbital-solution log likelihood.",
+            "unit": "1"
+          },
+          "logprior": {
+            "latex": "\\log\\pi",
+            "description": "Adopted parameter prior log density in the fitted coordinates.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:pulse_and_eclipse",
+      "type": "relation",
+      "instance": "pulse_and_eclipse",
+      "kind": "equation",
+      "role": "Self-lensing pulse, WD transit and secondary occultation in one light curve.",
+      "equation": {
+        "id": "pulse_and_eclipse",
+        "revision": "1",
+        "latex": "f(t)=1+\\frac{{\\bf1}_{z>0}\\left[2D(d/R_1,R_E/R_1;u_1,u_2)-D(d/R_1,R_2/R_1;u_1,u_2)\\right]-{\\bf1}_{z<0}\\ell_T O(d;R_1,R_2)}{(1+\\ell_T)(1+c_3)}",
+        "description": "Self-lensing pulse, WD transit and secondary occultation in one light curve.",
+        "scope": "D is the fractional flux blocked by a dark disk on the limb-darkened primary; O is the obscured fraction of the uniform WD disk. This is the small-Einstein-radius inverted-transit approximation, not exact finite-source ray tracing.",
+        "symbols": {
+          "flux": {
+            "latex": "f",
+            "description": "Instantaneous normalized TESS binary plus contaminating flux.",
+            "unit": "1"
+          },
+          "z": {
+            "latex": "z",
+            "description": "Positive line-of-sight separation when the WD is in front.",
+            "unit": "R_sun"
+          },
+          "d": {
+            "latex": "d",
+            "description": "Sky-plane component separation.",
+            "unit": "R_sun"
+          },
+          "r1": {
+            "latex": "R_1",
+            "description": "Primary stellar photospheric radius.",
+            "unit": "R_sun"
+          },
+          "r2": {
+            "latex": "R_2",
+            "description": "WD radius interpolated from the finite-temperature cooling grid.",
+            "unit": "R_sun"
+          },
+          "RE": {
+            "latex": "R_E",
+            "description": "Einstein radius projected to the source plane.",
+            "unit": "R_sun"
+          },
+          "u1": {
+            "latex": "u_1",
+            "description": "Primary linear limb-darkening coefficient.",
+            "unit": "1"
+          },
+          "u2": {
+            "latex": "u_2",
+            "description": "Primary quadratic limb-darkening coefficient.",
+            "unit": "1"
+          },
+          "lT": {
+            "latex": "\\ell_T",
+            "description": "Out-of-eclipse WD-to-primary photon flux ratio in TESS.",
+            "unit": "1"
+          },
+          "third": {
+            "latex": "c_3",
+            "description": "Residual third light divided by the total unobscured binary flux in TESS.",
+            "unit": "1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "kawahara2018",
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:retarded_geometry",
+      "type": "relation",
+      "instance": "retarded_geometry",
+      "kind": "equation",
+      "role": "First-order binary light-travel correction to apparent component positions.",
+      "equation": {
+        "id": "retarded_geometry",
+        "revision": "1",
+        "latex": "t_{j,\\rm em}=t-\\frac{x_{j,z}}{c_*},\\quad \\boldsymbol x_1=\\frac{M_2}{M_1+M_2}\\boldsymbol r(t_{1,\\rm em}),\\quad \\boldsymbol x_2=-\\frac{M_1}{M_1+M_2}\\boldsymbol r(t_{2,\\rm em}),\\quad z=(\\boldsymbol x_1-\\boldsymbol x_2)_z,\\quad d=| (\\boldsymbol x_1-\\boldsymbol x_2)_\\perp |",
+        "description": "First-order binary light-travel correction to apparent component positions.",
+        "scope": "Three fixed-point iterations are used by default. This is an apparent-position approximation, not relativistic photon ray tracing.",
+        "symbols": {
+          "time": {
+            "latex": "t",
+            "description": "Barycentric observation time, BJD(TDB) minus 2457000.",
+            "unit": "day"
+          },
+          "t1em": {
+            "latex": "t_{1,\rm em}",
+            "description": "Retarded primary emission time for the observed datum.",
+            "unit": "day"
+          },
+          "t2em": {
+            "latex": "t_{2,\rm em}",
+            "description": "Retarded WD emission time for the observed datum.",
+            "unit": "day"
+          },
+          "position1": {
+            "latex": "\\boldsymbol x_1",
+            "description": "Primary barycentric apparent position evaluated at its retarded time.",
+            "unit": "R_sun"
+          },
+          "position2": {
+            "latex": "\\boldsymbol x_2",
+            "description": "WD barycentric apparent position evaluated at its retarded time.",
+            "unit": "R_sun"
+          },
+          "relative_vector": {
+            "latex": "\\boldsymbol r",
+            "description": "Instantaneous relative orbit vector pointing along the primary position, with sky axes North, East and line-of-sight away.",
+            "unit": "R_sun"
+          },
+          "m1": {
+            "latex": "M_1",
+            "description": "Primary stellar mass.",
+            "unit": "M_sun"
+          },
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "z": {
+            "latex": "z",
+            "description": "Apparent line-of-sight separation from retarded component positions; positive when the WD is foreground.",
+            "unit": "R_sun"
+          },
+          "d": {
+            "latex": "d",
+            "description": "Apparent projected separation from retarded component positions.",
+            "unit": "R_sun"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:rv_likelihood",
+      "type": "relation",
+      "instance": "rv_likelihood",
+      "kind": "distribution",
+      "role": "Normalized Gaussian epoch RV likelihood.",
+      "equation": {
+        "id": "rv_likelihood",
+        "revision": "1",
+        "latex": "\\log L_v=-\\frac12\\left[(\\boldsymbol v_{\\rm obs}-\\boldsymbol v_1)^TC_v^{-1}(\\boldsymbol v_{\\rm obs}-\\boldsymbol v_1)+\\log|C_v|+n_v\\log(2\\pi)\\right]",
+        "description": "Normalized Gaussian epoch RV likelihood.",
+        "scope": "40 valid Gaia epoch RVs; same RVs are not additionally entered through fitted K, mass function, or an RV orbital summary.",
+        "symbols": {
+          "ellrv": {
+            "latex": "\\log L_v",
+            "description": "Gaussian epoch-RV log likelihood.",
+            "unit": "1"
+          },
+          "rvobs": {
+            "latex": "\\boldsymbol{v}_{\\rm obs}",
+            "description": "Calibrated Gaia epoch radial velocities.",
+            "unit": "km s^-1"
+          },
+          "rv": {
+            "latex": "v_1",
+            "description": "Predicted primary radial velocity; positive means receding.",
+            "unit": "km s^-1"
+          },
+          "Crv": {
+            "latex": "C_v",
+            "description": "Independent RV covariance including jitter.",
+            "unit": "km^2 s^-2"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:rv_noise",
+      "type": "relation",
+      "instance": "rv_noise",
+      "kind": "equation",
+      "role": "Epoch RV noise and jitter.",
+      "equation": {
+        "id": "rv_noise",
+        "revision": "1",
+        "latex": "(C_v)_{ij}=(\\sigma_{v,i}^2+s_v^2)\\delta_{ij}",
+        "description": "Epoch RV noise and jitter.",
+        "scope": "Published valid epoch errors with an additional fitted nonnegative jitter.",
+        "symbols": {
+          "Crv": {
+            "latex": "C_v",
+            "description": "Independent RV covariance including jitter.",
+            "unit": "km^2 s^-2"
+          },
+          "erv": {
+            "latex": "\\boldsymbol{\\sigma}_v",
+            "description": "Published epoch radial velocity standard errors.",
+            "unit": "km s^-1"
+          },
+          "jrv": {
+            "latex": "s_v",
+            "description": "Additional RV white-noise standard deviation.",
+            "unit": "km s^-1"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:rv_orbit",
+      "type": "relation",
+      "instance": "rv_orbit",
+      "kind": "equation",
+      "role": "Primary epoch RV from the same physical masses and orbit.",
+      "equation": {
+        "id": "rv_orbit",
+        "revision": "1",
+        "latex": "K_1=\\frac{2\\pi a}{P}\\frac{M_2}{M_1+M_2}\\frac{\\sqrt{1-\\cos^2 i}}{\\sqrt{1-e^2}}\\eta,\\qquad v_1=\\gamma+K_1[\\cos(\\nu+\\omega)+h]",
+        "description": "Primary epoch RV from the same physical masses and orbit.",
+        "scope": "eta converts R_sun day^-1 to km s^-1. No RV-derived mass-function prior is added to these same data. The true anomaly in the RV prediction is evaluated at the primary retarded emission time t1em by default.",
+        "symbols": {
+          "rv": {
+            "latex": "v_1",
+            "description": "Predicted primary radial velocity; positive means receding.",
+            "unit": "km s^-1"
+          },
+          "gamma": {
+            "latex": "\\gamma",
+            "description": "Systemic radial velocity.",
+            "unit": "km s^-1"
+          },
+          "K": {
+            "latex": "K_1",
+            "description": "Primary radial-velocity semi-amplitude.",
+            "unit": "km s^-1"
+          },
+          "a": {
+            "latex": "a",
+            "description": "Relative semimajor axis.",
+            "unit": "R_sun"
+          },
+          "period": {
+            "latex": "P",
+            "description": "Orbital period.",
+            "unit": "day"
+          },
+          "m1": {
+            "latex": "M_1",
+            "description": "Primary stellar mass.",
+            "unit": "M_sun"
+          },
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "cosi": {
+            "latex": "\\cos i",
+            "description": "Cosine of orbital inclination.",
+            "unit": "1"
+          },
+          "e": {
+            "latex": "e",
+            "description": "Orbital eccentricity.",
+            "unit": "1"
+          },
+          "nu": {
+            "latex": "\\nu",
+            "description": "True anomaly of the primary.",
+            "unit": "rad"
+          },
+          "omega": {
+            "latex": "\\omega",
+            "description": "Argument of periastron of the primary.",
+            "unit": "rad"
+          },
+          "h": {
+            "latex": "h",
+            "description": "Eccentricity times cosine of primary argument of periastron.",
+            "unit": "1"
+          },
+          "t1em": {
+            "latex": "t_{1,\rm em}",
+            "description": "Retarded primary emission time for the observed datum.",
+            "unit": "day"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "implementation_definition"
+        ]
+      }
+    },
+    {
+      "id": "relation:wd_radius",
+      "type": "relation",
+      "instance": "wd_radius",
+      "kind": "equation",
+      "role": "Finite-temperature WD radius closure.",
+      "equation": {
+        "id": "wd_radius",
+        "revision": "1",
+        "latex": "R_2=R_{\\rm CO,H}(M_2,T_2)",
+        "description": "Finite-temperature WD radius closure.",
+        "scope": "Montreal CO thick-H cooling tracks; log-radius interpolation described in wd.py. No extrapolation.",
+        "symbols": {
+          "m2": {
+            "latex": "M_2",
+            "description": "WD mass, shared by the cooling grid, lens, RV and astrometry.",
+            "unit": "M_sun"
+          },
+          "t2": {
+            "latex": "T_2",
+            "description": "WD effective temperature, shared by the radius grid and flux ratios.",
+            "unit": "K"
+          },
+          "r2": {
+            "latex": "R_2",
+            "description": "WD radius interpolated from the finite-temperature cooling grid.",
+            "unit": "R_sun"
+          }
+        },
+        "assumptions": [],
+        "evidence": [
+          "cooling_grid"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "quantity": "quantity:Cphot",
+      "relation": "relation:baseline_marginalization",
+      "symbol": "Cphot"
+    },
+    {
+      "quantity": "quantity:Ctotal",
+      "relation": "relation:baseline_marginalization",
+      "symbol": "Ctotal"
+    },
+    {
+      "quantity": "quantity:integrated",
+      "relation": "relation:baseline_marginalization",
+      "symbol": "integrated"
+    },
+    {
+      "quantity": "quantity:photobs",
+      "relation": "relation:baseline_marginalization",
+      "symbol": "photobs"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:baseline_marginalization",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:baseline",
+      "relation": "relation:baseline_profile",
+      "symbol": "baseline"
+    },
+    {
+      "quantity": "quantity:integrated",
+      "relation": "relation:baseline_profile",
+      "symbol": "integrated"
+    },
+    {
+      "quantity": "quantity:photmean",
+      "relation": "relation:baseline_profile",
+      "symbol": "photmean"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:baseline_profile",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:e",
+      "relation": "relation:eccentricity",
+      "symbol": "e"
+    },
+    {
+      "quantity": "quantity:h",
+      "relation": "relation:eccentricity",
+      "symbol": "h"
+    },
+    {
+      "quantity": "quantity:k",
+      "relation": "relation:eccentricity",
+      "symbol": "k"
+    },
+    {
+      "quantity": "quantity:omega",
+      "relation": "relation:eccentricity",
+      "symbol": "omega"
+    },
+    {
+      "quantity": "quantity:RE",
+      "relation": "relation:einstein_radius",
+      "symbol": "RE"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:einstein_radius",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:z",
+      "relation": "relation:einstein_radius",
+      "symbol": "z"
+    },
+    {
+      "quantity": "quantity:exposure",
+      "relation": "relation:exposure_integration",
+      "symbol": "exposure"
+    },
+    {
+      "quantity": "quantity:flux",
+      "relation": "relation:exposure_integration",
+      "symbol": "flux"
+    },
+    {
+      "quantity": "quantity:integrated",
+      "relation": "relation:exposure_integration",
+      "symbol": "integrated"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:exposure_integration",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:Cg",
+      "relation": "relation:gaia_likelihood",
+      "symbol": "Cg"
+    },
+    {
+      "quantity": "quantity:ellgaia",
+      "relation": "relation:gaia_likelihood",
+      "symbol": "ellgaia"
+    },
+    {
+      "quantity": "quantity:gmodel",
+      "relation": "relation:gaia_likelihood",
+      "symbol": "gmodel"
+    },
+    {
+      "quantity": "quantity:gobs",
+      "relation": "relation:gaia_likelihood",
+      "symbol": "gobs"
+    },
+    {
+      "quantity": "quantity:gscale",
+      "relation": "relation:gaia_likelihood",
+      "symbol": "gscale"
+    },
+    {
+      "quantity": "quantity:a0",
+      "relation": "relation:gaia_vector",
+      "symbol": "a0"
+    },
+    {
+      "quantity": "quantity:cosi",
+      "relation": "relation:gaia_vector",
+      "symbol": "cosi"
+    },
+    {
+      "quantity": "quantity:gmodel",
+      "relation": "relation:gaia_vector",
+      "symbol": "gmodel"
+    },
+    {
+      "quantity": "quantity:h",
+      "relation": "relation:gaia_vector",
+      "symbol": "h"
+    },
+    {
+      "quantity": "quantity:k",
+      "relation": "relation:gaia_vector",
+      "symbol": "k"
+    },
+    {
+      "quantity": "quantity:lambda0",
+      "relation": "relation:gaia_vector",
+      "symbol": "lambda0"
+    },
+    {
+      "quantity": "quantity:node",
+      "relation": "relation:gaia_vector",
+      "symbol": "node"
+    },
+    {
+      "quantity": "quantity:parallax",
+      "relation": "relation:gaia_vector",
+      "symbol": "parallax"
+    },
+    {
+      "quantity": "quantity:pbias",
+      "relation": "relation:gaia_vector",
+      "symbol": "pbias"
+    },
+    {
+      "quantity": "quantity:period",
+      "relation": "relation:gaia_vector",
+      "symbol": "period"
+    },
+    {
+      "quantity": "quantity:tref",
+      "relation": "relation:gaia_vector",
+      "symbol": "tref"
+    },
+    {
+      "quantity": "quantity:E",
+      "relation": "relation:geometry",
+      "symbol": "E"
+    },
+    {
+      "quantity": "quantity:a",
+      "relation": "relation:geometry",
+      "symbol": "a"
+    },
+    {
+      "quantity": "quantity:cosi",
+      "relation": "relation:geometry",
+      "symbol": "cosi"
+    },
+    {
+      "quantity": "quantity:d_geo",
+      "relation": "relation:geometry",
+      "symbol": "d_geo"
+    },
+    {
+      "quantity": "quantity:e",
+      "relation": "relation:geometry",
+      "symbol": "e"
+    },
+    {
+      "quantity": "quantity:nu",
+      "relation": "relation:geometry",
+      "symbol": "nu"
+    },
+    {
+      "quantity": "quantity:omega",
+      "relation": "relation:geometry",
+      "symbol": "omega"
+    },
+    {
+      "quantity": "quantity:sep",
+      "relation": "relation:geometry",
+      "symbol": "sep"
+    },
+    {
+      "quantity": "quantity:z_geo",
+      "relation": "relation:geometry",
+      "symbol": "z_geo"
+    },
+    {
+      "quantity": "quantity:E",
+      "relation": "relation:kepler_phase",
+      "symbol": "E"
+    },
+    {
+      "quantity": "quantity:e",
+      "relation": "relation:kepler_phase",
+      "symbol": "e"
+    },
+    {
+      "quantity": "quantity:lambda0",
+      "relation": "relation:kepler_phase",
+      "symbol": "lambda0"
+    },
+    {
+      "quantity": "quantity:nu",
+      "relation": "relation:kepler_phase",
+      "symbol": "nu"
+    },
+    {
+      "quantity": "quantity:omega",
+      "relation": "relation:kepler_phase",
+      "symbol": "omega"
+    },
+    {
+      "quantity": "quantity:period",
+      "relation": "relation:kepler_phase",
+      "symbol": "period"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:kepler_phase",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:tref",
+      "relation": "relation:kepler_phase",
+      "symbol": "tref"
+    },
+    {
+      "quantity": "quantity:a",
+      "relation": "relation:kepler_scale",
+      "symbol": "a"
+    },
+    {
+      "quantity": "quantity:m1",
+      "relation": "relation:kepler_scale",
+      "symbol": "m1"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:kepler_scale",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:period",
+      "relation": "relation:kepler_scale",
+      "symbol": "period"
+    },
+    {
+      "quantity": "quantity:q1",
+      "relation": "relation:limb_darkening",
+      "symbol": "q1"
+    },
+    {
+      "quantity": "quantity:q2",
+      "relation": "relation:limb_darkening",
+      "symbol": "q2"
+    },
+    {
+      "quantity": "quantity:u1",
+      "relation": "relation:limb_darkening",
+      "symbol": "u1"
+    },
+    {
+      "quantity": "quantity:u2",
+      "relation": "relation:limb_darkening",
+      "symbol": "u2"
+    },
+    {
+      "quantity": "quantity:E",
+      "relation": "relation:oriented_orbit",
+      "symbol": "E"
+    },
+    {
+      "quantity": "quantity:a",
+      "relation": "relation:oriented_orbit",
+      "symbol": "a"
+    },
+    {
+      "quantity": "quantity:cosi",
+      "relation": "relation:oriented_orbit",
+      "symbol": "cosi"
+    },
+    {
+      "quantity": "quantity:e",
+      "relation": "relation:oriented_orbit",
+      "symbol": "e"
+    },
+    {
+      "quantity": "quantity:node",
+      "relation": "relation:oriented_orbit",
+      "symbol": "node"
+    },
+    {
+      "quantity": "quantity:omega",
+      "relation": "relation:oriented_orbit",
+      "symbol": "omega"
+    },
+    {
+      "quantity": "quantity:relative_vector",
+      "relation": "relation:oriented_orbit",
+      "symbol": "relative_vector"
+    },
+    {
+      "quantity": "quantity:cosi",
+      "relation": "relation:parameter_priors",
+      "symbol": "cosi"
+    },
+    {
+      "quantity": "quantity:h",
+      "relation": "relation:parameter_priors",
+      "symbol": "h"
+    },
+    {
+      "quantity": "quantity:jphot",
+      "relation": "relation:parameter_priors",
+      "symbol": "jphot"
+    },
+    {
+      "quantity": "quantity:jrv",
+      "relation": "relation:parameter_priors",
+      "symbol": "jrv"
+    },
+    {
+      "quantity": "quantity:k",
+      "relation": "relation:parameter_priors",
+      "symbol": "k"
+    },
+    {
+      "quantity": "quantity:logprior",
+      "relation": "relation:parameter_priors",
+      "symbol": "logprior"
+    },
+    {
+      "quantity": "quantity:m1",
+      "relation": "relation:parameter_priors",
+      "symbol": "m1"
+    },
+    {
+      "quantity": "quantity:pbias",
+      "relation": "relation:parameter_priors",
+      "symbol": "pbias"
+    },
+    {
+      "quantity": "quantity:q1",
+      "relation": "relation:parameter_priors",
+      "symbol": "q1"
+    },
+    {
+      "quantity": "quantity:q2",
+      "relation": "relation:parameter_priors",
+      "symbol": "q2"
+    },
+    {
+      "quantity": "quantity:r1",
+      "relation": "relation:parameter_priors",
+      "symbol": "r1"
+    },
+    {
+      "quantity": "quantity:redamp",
+      "relation": "relation:parameter_priors",
+      "symbol": "redamp"
+    },
+    {
+      "quantity": "quantity:redtau",
+      "relation": "relation:parameter_priors",
+      "symbol": "redtau"
+    },
+    {
+      "quantity": "quantity:t1",
+      "relation": "relation:parameter_priors",
+      "symbol": "t1"
+    },
+    {
+      "quantity": "quantity:t2",
+      "relation": "relation:parameter_priors",
+      "symbol": "t2"
+    },
+    {
+      "quantity": "quantity:third",
+      "relation": "relation:parameter_priors",
+      "symbol": "third"
+    },
+    {
+      "quantity": "quantity:lG",
+      "relation": "relation:passband_ratios",
+      "symbol": "lG"
+    },
+    {
+      "quantity": "quantity:lT",
+      "relation": "relation:passband_ratios",
+      "symbol": "lT"
+    },
+    {
+      "quantity": "quantity:r1",
+      "relation": "relation:passband_ratios",
+      "symbol": "r1"
+    },
+    {
+      "quantity": "quantity:r2",
+      "relation": "relation:passband_ratios",
+      "symbol": "r2"
+    },
+    {
+      "quantity": "quantity:t1",
+      "relation": "relation:passband_ratios",
+      "symbol": "t1"
+    },
+    {
+      "quantity": "quantity:t2",
+      "relation": "relation:passband_ratios",
+      "symbol": "t2"
+    },
+    {
+      "quantity": "quantity:Ctotal",
+      "relation": "relation:phot_likelihood",
+      "symbol": "Ctotal"
+    },
+    {
+      "quantity": "quantity:ellphot",
+      "relation": "relation:phot_likelihood",
+      "symbol": "ellphot"
+    },
+    {
+      "quantity": "quantity:integrated",
+      "relation": "relation:phot_likelihood",
+      "symbol": "integrated"
+    },
+    {
+      "quantity": "quantity:photobs",
+      "relation": "relation:phot_likelihood",
+      "symbol": "photobs"
+    },
+    {
+      "quantity": "quantity:Cphot",
+      "relation": "relation:phot_noise",
+      "symbol": "Cphot"
+    },
+    {
+      "quantity": "quantity:ephot",
+      "relation": "relation:phot_noise",
+      "symbol": "ephot"
+    },
+    {
+      "quantity": "quantity:jphot",
+      "relation": "relation:phot_noise",
+      "symbol": "jphot"
+    },
+    {
+      "quantity": "quantity:redamp",
+      "relation": "relation:phot_noise",
+      "symbol": "redamp"
+    },
+    {
+      "quantity": "quantity:redtau",
+      "relation": "relation:phot_noise",
+      "symbol": "redtau"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:phot_noise",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:a",
+      "relation": "relation:photocentre",
+      "symbol": "a"
+    },
+    {
+      "quantity": "quantity:a0",
+      "relation": "relation:photocentre",
+      "symbol": "a0"
+    },
+    {
+      "quantity": "quantity:lG",
+      "relation": "relation:photocentre",
+      "symbol": "lG"
+    },
+    {
+      "quantity": "quantity:m1",
+      "relation": "relation:photocentre",
+      "symbol": "m1"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:photocentre",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:parallax",
+      "relation": "relation:photocentre",
+      "symbol": "parallax"
+    },
+    {
+      "quantity": "quantity:ellgaia",
+      "relation": "relation:posterior",
+      "symbol": "ellgaia"
+    },
+    {
+      "quantity": "quantity:ellphot",
+      "relation": "relation:posterior",
+      "symbol": "ellphot"
+    },
+    {
+      "quantity": "quantity:ellrv",
+      "relation": "relation:posterior",
+      "symbol": "ellrv"
+    },
+    {
+      "quantity": "quantity:logpost",
+      "relation": "relation:posterior",
+      "symbol": "logpost"
+    },
+    {
+      "quantity": "quantity:logprior",
+      "relation": "relation:posterior",
+      "symbol": "logprior"
+    },
+    {
+      "quantity": "quantity:RE",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "RE"
+    },
+    {
+      "quantity": "quantity:d",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "d"
+    },
+    {
+      "quantity": "quantity:flux",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "flux"
+    },
+    {
+      "quantity": "quantity:lT",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "lT"
+    },
+    {
+      "quantity": "quantity:r1",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "r1"
+    },
+    {
+      "quantity": "quantity:r2",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "r2"
+    },
+    {
+      "quantity": "quantity:third",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "third"
+    },
+    {
+      "quantity": "quantity:u1",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "u1"
+    },
+    {
+      "quantity": "quantity:u2",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "u2"
+    },
+    {
+      "quantity": "quantity:z",
+      "relation": "relation:pulse_and_eclipse",
+      "symbol": "z"
+    },
+    {
+      "quantity": "quantity:d",
+      "relation": "relation:retarded_geometry",
+      "symbol": "d"
+    },
+    {
+      "quantity": "quantity:m1",
+      "relation": "relation:retarded_geometry",
+      "symbol": "m1"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:retarded_geometry",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:position1",
+      "relation": "relation:retarded_geometry",
+      "symbol": "position1"
+    },
+    {
+      "quantity": "quantity:position2",
+      "relation": "relation:retarded_geometry",
+      "symbol": "position2"
+    },
+    {
+      "quantity": "quantity:relative_vector",
+      "relation": "relation:retarded_geometry",
+      "symbol": "relative_vector"
+    },
+    {
+      "quantity": "quantity:t1em",
+      "relation": "relation:retarded_geometry",
+      "symbol": "t1em"
+    },
+    {
+      "quantity": "quantity:t2em",
+      "relation": "relation:retarded_geometry",
+      "symbol": "t2em"
+    },
+    {
+      "quantity": "quantity:time",
+      "relation": "relation:retarded_geometry",
+      "symbol": "time"
+    },
+    {
+      "quantity": "quantity:z",
+      "relation": "relation:retarded_geometry",
+      "symbol": "z"
+    },
+    {
+      "quantity": "quantity:Crv",
+      "relation": "relation:rv_likelihood",
+      "symbol": "Crv"
+    },
+    {
+      "quantity": "quantity:ellrv",
+      "relation": "relation:rv_likelihood",
+      "symbol": "ellrv"
+    },
+    {
+      "quantity": "quantity:rv",
+      "relation": "relation:rv_likelihood",
+      "symbol": "rv"
+    },
+    {
+      "quantity": "quantity:rvobs",
+      "relation": "relation:rv_likelihood",
+      "symbol": "rvobs"
+    },
+    {
+      "quantity": "quantity:Crv",
+      "relation": "relation:rv_noise",
+      "symbol": "Crv"
+    },
+    {
+      "quantity": "quantity:erv",
+      "relation": "relation:rv_noise",
+      "symbol": "erv"
+    },
+    {
+      "quantity": "quantity:jrv",
+      "relation": "relation:rv_noise",
+      "symbol": "jrv"
+    },
+    {
+      "quantity": "quantity:K",
+      "relation": "relation:rv_orbit",
+      "symbol": "K"
+    },
+    {
+      "quantity": "quantity:a",
+      "relation": "relation:rv_orbit",
+      "symbol": "a"
+    },
+    {
+      "quantity": "quantity:cosi",
+      "relation": "relation:rv_orbit",
+      "symbol": "cosi"
+    },
+    {
+      "quantity": "quantity:e",
+      "relation": "relation:rv_orbit",
+      "symbol": "e"
+    },
+    {
+      "quantity": "quantity:gamma",
+      "relation": "relation:rv_orbit",
+      "symbol": "gamma"
+    },
+    {
+      "quantity": "quantity:h",
+      "relation": "relation:rv_orbit",
+      "symbol": "h"
+    },
+    {
+      "quantity": "quantity:m1",
+      "relation": "relation:rv_orbit",
+      "symbol": "m1"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:rv_orbit",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:nu",
+      "relation": "relation:rv_orbit",
+      "symbol": "nu"
+    },
+    {
+      "quantity": "quantity:omega",
+      "relation": "relation:rv_orbit",
+      "symbol": "omega"
+    },
+    {
+      "quantity": "quantity:period",
+      "relation": "relation:rv_orbit",
+      "symbol": "period"
+    },
+    {
+      "quantity": "quantity:rv",
+      "relation": "relation:rv_orbit",
+      "symbol": "rv"
+    },
+    {
+      "quantity": "quantity:t1em",
+      "relation": "relation:rv_orbit",
+      "symbol": "t1em"
+    },
+    {
+      "quantity": "quantity:m2",
+      "relation": "relation:wd_radius",
+      "symbol": "m2"
+    },
+    {
+      "quantity": "quantity:r2",
+      "relation": "relation:wd_radius",
+      "symbol": "r2"
+    },
+    {
+      "quantity": "quantity:t2",
+      "relation": "relation:wd_radius",
+      "symbol": "t2"
+    }
+  ]
+}

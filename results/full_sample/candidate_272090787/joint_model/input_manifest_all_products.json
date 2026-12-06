@@ -1,0 +1,416 @@
+{
+  "source_id": "5213080743808714112",
+  "selection_ephemeris": {
+    "epoch_btjd": 1488.7621670007884,
+    "period_days": 79.60225038873266
+  },
+  "include_other": true,
+  "bin_minutes": 10.0,
+  "window_days": 1.0,
+  "event_count": 18,
+  "photometry_points": 5003,
+  "rv_points": 40,
+  "input_files": {
+    "epoch_rv": {
+      "path": "results/full_sample/candidate_272090787/epoch_rv/epoch_rv.csv",
+      "sha256": "562fd12828ac8431c894d1c56ff72d1953d80574395067f4ed6972c7611ec3ec"
+    },
+    "stellar_parameters": {
+      "path": "results/full_sample/candidate_272090787/star_parameters.json",
+      "sha256": "503d30f324f3af9b676636a96956f16cd725a24c6cf41be44cf5ab3b167891f4"
+    }
+  },
+  "selected": [
+    {
+      "sector": 6,
+      "path": "data/raw/lightcurves/tess2018349182500-s0006-0000000272090787-0126-s_lc.fits",
+      "sha256": "cd45e3251a13faa6c32bbc066495acf8fb25cb1793c648f71f5b86a11feaf8cc",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 0,
+          "points": 288,
+          "center_btjd": 1488.7621670007884
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15430.48828125,
+      "crowdsap": 0.93576163,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 11,
+      "path": "data/raw/lightcurves/tess2019112060037-s0011-0000000272090787-0143-s_lc.fits",
+      "sha256": "32da5b284969f7fd5259d04aae3e2c4172d35a54905b275e5d687a178aaf398a",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 1,
+          "points": 288,
+          "center_btjd": 1608.1655425838874
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15532.5458984375,
+      "crowdsap": 0.93420488,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 12,
+      "path": "data/raw/lightcurves/tess2019140104343-s0012-0000000272090787-0144-s_lc.fits",
+      "sha256": "1ea97297751008ec9c566a7ee60b21792c72c96ef33b6292542c8071d9ffeabd",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 2,
+          "points": 288,
+          "center_btjd": 1647.9666677782536
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15773.509765625,
+      "crowdsap": 0.94559562,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 27,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0027_tess_v1_lc.fits",
+      "sha256": "cfb1075654ad05339a1aec666c97d6055b4c6713a6cd429644cb7ed9991a6ac8",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 7,
+          "points": 288,
+          "center_btjd": 2045.977919721917
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15530.6767578125,
+      "crowdsap": 0.94228363,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 30,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0030_tess_v1_lc.fits",
+      "sha256": "4fa56dea9332193dd9ab1fde140db98135306620af4eb3ec20e96321112eb468",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 8,
+          "points": 288,
+          "center_btjd": 2125.5801701106498
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15392.0703125,
+      "crowdsap": 0.95382941,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 33,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0033_tess_v1_lc.fits",
+      "sha256": "2c0577e809b7547c061831182c3b6c116472f77ac0ea5e0b1dbc710308109d4a",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 9,
+          "points": 288,
+          "center_btjd": 2205.1824204993823
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15394.4013671875,
+      "crowdsap": 0.93650758,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 34,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0034_tess_v1_lc.fits",
+      "sha256": "63a05c5ba35baef6870345ef5df8351f705a0bee620c5c71d68ce5d3aad9cd84",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 9,
+          "points": 288,
+          "center_btjd": 2244.9835456937485
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15450.06640625,
+      "crowdsap": 0.93940687,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 36,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0036_tess_v1_lc.fits",
+      "sha256": "ec843f5e02e3681e8a60d0e872265f04b2345c79509a118022d8240f169855e1",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 10,
+          "points": 288,
+          "center_btjd": 2284.784670888115
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15371.9580078125,
+      "crowdsap": 0.93910146,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 37,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0037_tess_v1_lc.fits",
+      "sha256": "2d33b6d4269021219ed39b75087631bfa025d387d6ff040a797cd9cc718ed1d2",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 10,
+          "points": 288,
+          "center_btjd": 2324.5857960824815
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15158.048828125,
+      "crowdsap": 0.93182528,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 39,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0039_tess_v1_lc.fits",
+      "sha256": "6df29c4ad5234d1bd6918efbc251848b463391159da2404d11ea52889b84b3e0",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 11,
+          "points": 288,
+          "center_btjd": 2364.3869212768477
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15902.27734375,
+      "crowdsap": 0.93894857,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 65,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0065_tess_v1_lc.fits",
+      "sha256": "dc629496764526fa9416dbba6e5dff7dfbaee466917e55a09d284e23573e58de",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 20,
+          "points": 288,
+          "center_btjd": 3080.8071747754416
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15359.8046875,
+      "crowdsap": 0.95422339,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 66,
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0066_tess_v1_lc.fits",
+      "sha256": "0738979ea7c4f1aa7ebc08a68f2b0be90fe19c38e9e72562f69d96206451f194",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 20,
+          "points": 288,
+          "center_btjd": 3120.608299969808
+        }
+      ],
+      "column": "PDCSAP_FLUX",
+      "error_column": "PDCSAP_FLUX_ERR",
+      "normalization": 15569.4013671875,
+      "crowdsap": 0.94556212,
+      "timesys": "TDB",
+      "dilution_note": "PDCSAP crowding correction already applied; do not multiply by CROWDSAP again."
+    },
+    {
+      "sector": 87,
+      "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0087-0000000272090787_tess_v01_lc.fits",
+      "sha256": "e457c43c90d6e43ad637b511d4b6e23eee7bc09c70488c03cd302e0be422005b",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 27,
+          "points": 288,
+          "center_btjd": 3677.8240526909362
+        }
+      ],
+      "column": "FLUX",
+      "error_column": null,
+      "normalization": 1.0001862049102783,
+      "crowdsap": null,
+      "timesys": "TDB assumed from TESS product convention",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    },
+    {
+      "sector": 88,
+      "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0088-0000000272090787_tess_v01_lc.fits",
+      "sha256": "fd99ab019e052906f7e8c0dad81884851690b7c5d676b152ffc2e7794b35a6d2",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 28,
+          "points": 167,
+          "center_btjd": 3717.625177885303
+        }
+      ],
+      "column": "FLUX",
+      "error_column": null,
+      "normalization": 0.9999217391014099,
+      "crowdsap": null,
+      "timesys": "TDB assumed from TESS product convention",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    },
+    {
+      "sector": 90,
+      "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0090-0000000272090787_tess_v01_lc.fits",
+      "sha256": "397b42c57d313609cc94f7b3e69f8d97384549aaaf91f9fc8333ee9da91883f6",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 28,
+          "points": 288,
+          "center_btjd": 3757.426303079669
+        }
+      ],
+      "column": "FLUX",
+      "error_column": null,
+      "normalization": 0.9999181628227234,
+      "crowdsap": null,
+      "timesys": "TDB assumed from TESS product convention",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    },
+    {
+      "sector": 93,
+      "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0093-0000000272090787_tess_v01_lc.fits",
+      "sha256": "ad08c875480e7ec2bc475000149f4d642eae976710421b31eaeafccbe21e368e",
+      "events": [
+        {
+          "kind": "secondary",
+          "cycle": 29,
+          "points": 257,
+          "center_btjd": 3837.0285534684017
+        }
+      ],
+      "column": "FLUX",
+      "error_column": null,
+      "normalization": 1.000124454498291,
+      "crowdsap": null,
+      "timesys": "TDB assumed from TESS product convention",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    },
+    {
+      "sector": 94,
+      "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0094-0000000272090787_tess_v01_lc.fits",
+      "sha256": "bef182afe9d242ecfbffc54e50549fba623c31239f3f876f7b8a80b6b7e06786",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 30,
+          "points": 259,
+          "center_btjd": 3876.829678662768
+        }
+      ],
+      "column": "FLUX",
+      "error_column": null,
+      "normalization": 0.9999656081199646,
+      "crowdsap": null,
+      "timesys": "TDB assumed from TESS product convention",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    },
+    {
+      "sector": 97,
+      "path": "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0097-0000000272090787_tess_v01_llc.fits",
+      "sha256": "b801f6a48a33f2035409500d5e21db45615672b60f22a8a29ec6aac67d00e158",
+      "events": [
+        {
+          "kind": "primary",
+          "cycle": 31,
+          "points": 288,
+          "center_btjd": 3956.431929051501
+        }
+      ],
+      "column": "SYS_RM_FLUX",
+      "error_column": null,
+      "normalization": 0.9992157220840454,
+      "crowdsap": null,
+      "timesys": "TDB",
+      "dilution_note": "Dilution/attenuation not calibrated for this product."
+    }
+  ],
+  "excluded": [
+    {
+      "sector": 63,
+      "kind": "secondary",
+      "cycle": 19,
+      "reason": "Insufficient predicted-event coverage."
+    },
+    {
+      "sector": 64,
+      "kind": "secondary",
+      "cycle": 19,
+      "reason": "Insufficient predicted-event coverage."
+    }
+  ],
+  "gaia": {
+    "order": [
+      "parallax_mas",
+      "a0_mas",
+      "inclination_rad",
+      "node_rad",
+      "h",
+      "k",
+      "period_days",
+      "lambda_ref_rad"
+    ],
+    "solution_type": "Orbital",
+    "reference_btjd": 936.8747706403956,
+    "reference_jd_tcb": 2457936.875,
+    "parallax_bias_mas": -0.05854868854033104,
+    "campbell_order": [
+      "parallax",
+      "semi_major_axis",
+      "inclination",
+      "pos_ascending_node",
+      "eccentricity",
+      "arg_periastron",
+      "period",
+      "t_periastron"
+    ],
+    "source_id": "5213080743808714112",
+    "doc": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_two_body_orbit.html",
+    "path": "data/raw/full_main_assembled.csv",
+    "sha256": "ee76b000e90601a6726fb7c48090988e3b849342547d13a98d207a16d79b2349",
+    "convention": "Photocentre orbit; for beta_G < mass fraction B it follows the primary. Node ambiguity maps (node,h,k,lambda) to (node+pi,-h,-k,lambda+pi).",
+    "caveat": "First-order Gaussian transformation of the full Campbell covariance; not a calibrated posterior at low eccentricity. No RA/Dec/proper-motion constraints are imposed, so their covariance submatrix is marginalized. The loader supplies the central parallax-bias estimate; the likelihood is responsible for its nuisance parameter and uncertainty."
+  },
+  "independence": "Gaia solution_type=Orbital is astrometry-only; no catalogue RV orbit or RV-derived mass is added as another datum. The joint fitter uses approximate TIC primary-star priors; Gaia-FLAME mass estimates are not added as another prior. Catalogue stellar estimates can share underlying data and are not guaranteed independent.",
+  "error_policy": "Use propagated pipeline errors when available; otherwise use robust out-of-event scatter. ooe_sigma is diagnostic; caller supplies jitter/correlated-noise likelihood. No in-event clipping.",
+  "exposure_policy": "Average of native contiguous exposures represented by a single box from first exposure start to last exposure end; bins with internal cadence gaps are rejected."
+}

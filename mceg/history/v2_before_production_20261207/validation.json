@@ -1,0 +1,339 @@
+{
+  "checked_utc": "2026-12-06T11:45:29.460330+00:00",
+  "schema": "0.6",
+  "active_contract": "contracts/joint_slb_jax.yaml",
+  "mathematical_model_revision": "2",
+  "mceg_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "commands": [
+    {
+      "command": [
+        "mceg",
+        "mceg/contracts/joint_slb_jax.yaml"
+      ],
+      "exit_code": 0,
+      "output": "VALID mceg/contracts/joint_slb_jax.yaml (structure only)"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "coupling_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "coupling_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "physical_review",
+        "--root",
+        ".",
+        "--json",
+        "--require-handling"
+      ],
+      "exit_code": 0,
+      "output": "physical_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "sampling_review",
+        "--root",
+        ".",
+        "--json",
+        "--require-handling"
+      ],
+      "exit_code": 0,
+      "output": "sampling_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "check",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--assessment",
+        "nuts_execution_review",
+        "--root",
+        ".",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "nuts_execution_check.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "graph",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--root",
+        ".",
+        "--provider",
+        "GaiaTessSLB"
+      ],
+      "exit_code": 0,
+      "output": "graph.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--model",
+        "joint_slb",
+        "--revision",
+        "2",
+        "--format",
+        "json",
+        "--output",
+        "mceg/mathematical_model.json"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/mathematical_model.json"
+    },
+    {
+      "command": [
+        "mceg",
+        "model",
+        "mceg/contracts/joint_slb_jax.yaml",
+        "--model",
+        "joint_slb",
+        "--revision",
+        "2",
+        "--format",
+        "tex",
+        "--output",
+        "mceg/model_definition.tex"
+      ],
+      "exit_code": 0,
+      "output": "WROTE mceg/model_definition.tex"
+    }
+  ],
+  "checks": {
+    "coupling": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "2/5 evidence records have complete declared source traces",
+        "details": [
+          "cooling_grid: source_not_fully_inspected",
+          "implementation_definition: comparison_not_checked",
+          "kawahara2018: source_not_fully_inspected"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "6/6 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=joint_coupling; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The 11 recorded JAX checks passed on the pinned implementation: representative flux parity is 0.00471 ppm and RV parity is below 1e-12 km/s.",
+          "All 21 potential gradients are finite at the tested circular orbit. Selected finite-difference gradient relative errors are at most 1.77e-4 in these checks.",
+          "The bounded-coordinate target retains the existing physical prior and includes its affine-logit Jacobian once. These statements do not establish posterior convergence."
+        ]
+      }
+    ],
+    "physical": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "UNKNOWN",
+        "message": "0/3 evidence records have complete declared source traces",
+        "details": [
+          "candidate_observations: primary_source_not_identified",
+          "cooling_grid: source_not_fully_inspected",
+          "passband_definition: primary_source_not_identified"
+        ]
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "5/5 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "handling_coverage",
+        "status": "PASS",
+        "message": "1/1 unresolved assessments have recorded handling",
+        "details": [
+          "Handling records do not establish scientific support or resolve an Assessment.",
+          "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+          "physical_review: unknown; subject=jax_v2; context=tic272090787_jax; follow_ups=physical_calibration; decisions=none"
+        ]
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "UNKNOWN",
+        "message": "Stored support: unknown; claim=physical_adequacy; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The secondary signal is tentative and WD temperature depends on the assumed atmosphere and cooling family.",
+          "No independent calibration establishes unbiased parameter inference under the adopted systematics model."
+        ]
+      }
+    ],
+    "sampling": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "2/2 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "6/6 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "handling_coverage",
+        "status": "PASS",
+        "message": "1/1 unresolved assessments have recorded handling",
+        "details": [
+          "Handling records do not establish scientific support or resolve an Assessment.",
+          "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+          "sampling_review: unknown; subject=jax_v2; context=tic272090787_jax; follow_ups=posterior_sampling; decisions=none"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "UNKNOWN",
+        "message": "Stored support: unknown; claim=posterior_convergence; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "Only one chain with 20 warmup steps and 20 retained draws was run for execution validation.",
+          "All 20 retained transitions hit the depth-4 limit; no valid multi-chain R-hat or sufficient exploration was established.",
+          "The absence of divergences in this short run does not establish scientific posterior convergence."
+        ]
+      }
+    ],
+    "nuts_execution": [
+      {
+        "name": "structure",
+        "status": "PASS",
+        "message": "v0.6 structure and local references are consistent",
+        "details": []
+      },
+      {
+        "name": "source_audit",
+        "status": "PASS",
+        "message": "2/2 evidence records have complete declared source traces",
+        "details": []
+      },
+      {
+        "name": "selected_files",
+        "status": "PASS",
+        "message": "34/34 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "artifact_hashes",
+        "status": "PASS",
+        "message": "6/6 recorded hashes match",
+        "details": []
+      },
+      {
+        "name": "mathematical_model_definitions",
+        "status": "PASS",
+        "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence",
+        "details": [
+          "joint_slb@2: mathematical model snapshot matches"
+        ]
+      },
+      {
+        "name": "recorded_support",
+        "status": "PASS",
+        "message": "Stored support: supported; claim=nuts_execution; origin=reviewed",
+        "details": [
+          "Recorded judgment only; no new support evaluation.",
+          "The 20 retained draws and potential energies are finite and satisfy all 21 parameter bounds; no divergence was recorded.",
+          "Every retained transition reached the imposed depth-4 limit. This is not evidence of posterior mixing or convergence."
+        ]
+      }
+    ]
+  },
+  "selected_jax_file_hashes_matched": 34,
+  "preserved_original_contract_and_archive": true,
+  "equations": 28,
+  "quantities": 71,
+  "graph_nodes": 237,
+  "graph_edges": 624,
+  "scope": "MCEG structural/file-integrity checks, 11 scoped JAX tests, and a separately limited NUTS execution check. Physical adequacy and posterior convergence remain unknown.",
+  "artifact_sha256": {
+    "contracts/joint_slb_jax.yaml": "4f46cfdfca4b4c6bce01ff546de50dce633be3921d8b8cec0e256819c036e883",
+    "graph.json": "03849913da2701a8474aac8588a1b74e0f5d0dfab7101d25e58120ea5ac6a71c",
+    "mathematical_model.json": "e6d1ec8e05d11e7080e7d4f5454af156acbd00844366a3a13aadbcf594bb6c83",
+    "model_definition.tex": "8f160f8681c52e0fe6d68c4a5fb21b4a6fdbee2c7ccaa182f52b0751fc901612",
+    "coupling_check.json": "43fb3bb473ccd9790dad3a8bd0d3fd9e0bee218f859934db1878c8bce4b26a7e",
+    "physical_check.json": "bbe87d22bcf0dc178da0cdffd54a72c3cb8acfb29bb9f2ee0f5570cfe981347c",
+    "sampling_check.json": "13304768af3464335a7c509f546ac5ee50b1bfc630f9e8612ac96df15ecdddf7",
+    "nuts_execution_check.json": "85a3446e25af144b0a521afd6d563c45a40d2550d46bb3622ef4c5eca222ecb5"
+  }
+}

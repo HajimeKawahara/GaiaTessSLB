@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-12-06T23:32:36.249824+00:00",
+  "upstream_repository": "https://github.com/HajimeKawahara/mceg",
+  "upstream_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "core_version": "0.1.1",
+  "contract_schema": "0.6",
+  "local_old_checkout_commit": "d7a6958d483721b4863ca2928955554b7930a5f1",
+  "note": "Used the same pinned upstream commit as the previous record, fetched by immutable commit into /tmp. The installed older sibling reader was not modified. No claim that upstream main was checked again.",
+  "validator_environment": {
+    "mceg": "0.1.1",
+    "pydantic": "2.13.3",
+    "PyYAML": "6.0.2"
+  },
+  "contract_sha256": "8f53c9ec0195cf37c4a3689931b68d66233a8b652eff89e8234e11b312ddde39",
+  "numerical_evidence": "Historical 11-case parity/gradient and 20/20 smoke records plus independently checked GPU runtime, 4x1000 production draws, scoped rank diagnostics, physical-density reflection and W3 consistency. Global convergence and physical adequacy remain unknown.",
+  "active_contract": "contracts/joint_slb_jax.yaml",
+  "mathematical_model_revision": "2",
+  "previous_record": "history/v2_before_production_20261207/toolchain.json",
+  "production_runtime": "evidence/20261207/production_runtime.json",
+  "validator_source_receipt": {
+    "url": "https://codeload.github.com/HajimeKawahara/mceg/tar.gz/6ec17655c20e3afa36dd0ef3a1685647a491d475",
+    "commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+    "bytes": 1850496,
+    "sha256": "3e09439ed35ca8e6efa8e35e9784db5f639a9e779899ea76c96ca56c1958d48f"
+  }
+}

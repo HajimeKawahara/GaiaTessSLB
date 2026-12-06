@@ -1,0 +1,15 @@
+{
+  "name": "tap_service_availability",
+  "url": "https://gea.esac.esa.int/tap-server/tap/availability",
+  "params": {},
+  "requested_at_utc": "2026-12-06T23:11:14.205611+00:00",
+  "final_url": "https://gea.esac.esa.int/tap-server/tap/availability",
+  "http_status": 200,
+  "content_type": "text/xml;charset=UTF-8",
+  "bytes": 362,
+  "elapsed_seconds": 1.591575,
+  "sha256": "b8122f451f17658e127b2220cc3d11c949cf7d72a560e9cb8890d5307d31323d",
+  "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/tap_service_availability.xml",
+  "retry_after": null,
+  "text_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<availability xmlns=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0 http://www.ivoa.net/xml/VOSIAvailability/v1.0\">\n\t<available>true</available>\n\t<note>service is accepting queries</note>\n</availability>"
+}

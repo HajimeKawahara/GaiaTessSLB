@@ -1,0 +1,27 @@
+{
+  "grid_node_tests": 3081,
+  "maximum_relative_node_error": 0.0,
+  "extrapolation_rejection_cases": 5,
+  "equal_temperature_area_ratio": "passed in TESS and G",
+  "photon_flux_temperature_monotonicity": "passed",
+  "mass_msun": 0.6233,
+  "temperatures_K": [
+    3000,
+    6000,
+    10000,
+    20000,
+    40000
+  ],
+  "radii_solar": [
+    0.011973316230109044,
+    0.012227971590238822,
+    0.012502817401629365,
+    0.013094496667385077,
+    0.014438845316414881
+  ],
+  "example_secondary_depth_ppm_at_10000K": {
+    "TESS": 942.3526676919764,
+    "G": 1385.4867783093302
+  },
+  "wd_code_sha256": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b"
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Installed dependency versions for the JAX v2 implementation checks; scientific adequacy and posterior convergence are separate assessments.",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "jaxoplanet": "0.2.0",
+    "numpyro": "0.22.0",
+    "equinox": "0.13.8"
+  },
+  "precision": "jax_enable_x64=True",
+  "transit_kernel": "jaxoplanet.core.limb_dark.light_curve",
+  "kernel_order": 40,
+  "exposure_quadrature_points": 31
+}

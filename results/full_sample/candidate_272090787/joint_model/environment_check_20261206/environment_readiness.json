@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-06T12:30:20.971536+00:00",
+  "conclusion": "Existing joint SLB NUTS implementation executes on this host A100 GPU with project .venv-nuts. Production posterior inference has not been run.",
+  "target": {
+    "tic": "272090787",
+    "gaia_source_id": "5213080743808714112",
+    "classification": "unconfirmed SLB candidate; model assumes a WD companion"
+  },
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB, 80901 MiB, 580.126.09",
+    "available_cpu_threads": 64,
+    "disk_free_bytes": 2590003200
+  },
+  "execution_context": "The restricted command sandbox exposes no CUDA device. The host GPU is healthy and was tested using approved require_escalated commands. No GPU driver modification was needed.",
+  "python_executable": "/home/kawahara/GaiaTessSLB/.venv-nuts/bin/python",
+  "environment_strategy": "Project .venv-nuts inherits existing system packages; only jaxoplanet 0.2.0 installed locally. This differs from requirements.txt.",
+  "versions": {
+    "numpy": "2.1.0",
+    "scipy": "1.17.1",
+    "astropy": "7.0.1",
+    "matplotlib": "3.10.1",
+    "jax": "0.10.0",
+    "jaxlib": "0.10.0",
+    "jax-cuda12-plugin": "0.10.0",
+    "jax-cuda12-pjrt": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "numpyro": "0.21.0",
+    "equinox": "0.13.8"
+  },
+  "requirements_txt_exactly_reproduced": false,
+  "data_loads": [
+    {
+      "include_other": false,
+      "event_count": 12,
+      "photometry_points": 3456,
+      "rv_points": 40
+    },
+    {
+      "include_other": true,
+      "event_count": 18,
+      "photometry_points": 5003,
+      "rv_points": 40
+    }
+  ],
+  "transfer_files": 142,
+  "input_manifest_hash_checks": {
+    "entries_checked": 36,
+    "mismatches": 0
+  },
+  "numerical_validation": {
+    "tests": 11,
+    "passed": true,
+    "report": "runtime_validation.json"
+  },
+  "nuts_execution_validation": {
+    "scope": "Current host GPU real-data NUTS execution only; a short run cannot establish posterior convergence.",
+    "jax_devices": [
+      "cuda:0"
+    ],
+    "jax_enable_x64": true,
+    "warmup": 20,
+    "samples_per_chain": 20,
+    "chains": 1,
+    "parameters": 21,
+    "finite_parameter_draws": true,
+    "finite_energies": true,
+    "all_parameter_bounds_satisfied": true,
+    "divergences": 0,
+    "tree_depth_limit_hits": 20,
+    "mean_accept_probability": 0.9999503016502714,
+    "retained_num_steps_min": 15,
+    "retained_num_steps_max": 15,
+    "sampler_elapsed_seconds": 77.12793739512563,
+    "total_wall_seconds_including_import_and_initial_gradient_compilation": 107.1421414911747,
+    "posterior_convergence_established": false,
+    "versions": {
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpyro": "0.21.0"
+    },
+    "sha256": {
+      "nuts_gpu_smoke_summary.json": "d9da86ab860ea0026eb1797d1aa07cc0f64d9732f6d0296d66b04902c8e87a6f",
+      "nuts_gpu_smoke_samples.npz": "36fc8539fabac7e2b1e5aa23f14121f039ed6f4f7a9a70cb72b029801d2addda"
+    },
+    "transferred_files_changed": [],
+    "passed": true
+  },
+  "source_code_or_transferred_artifacts_changed": false,
+  "full_sampling_command_from_project_root": "env -u LD_LIBRARY_PATH JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-nuts/bin/python -m joint_slb.jax_fit --warmup 1000 --samples 1000 --chains 4 --target-accept 0.9 --max-tree-depth 10 --output nuts_gpu",
+  "full_sampling_command_executed": false,
+  "chain_method": "sequential",
+  "followup_for_scientific_posterior": [
+    "Use adequate warmup, retained samples and multiple chains; inspect R-hat, ESS, divergences and tree-depth saturation.",
+    "All 20 smoke draws reached the deliberately small depth-4 limit, so smoke ESS and parameter intervals are not scientific estimates.",
+    "The existing MAP initializes the red-noise timescale at its 2-day upper prior bound; assess noise and baseline prior sensitivity.",
+    "Consider the alternate Gaia node branch separately and retain existing WD atmosphere / Gaia summary / candidate-validation caveats."
+  ],
+  "reference_for_runtime_environment": "https://docs.jax.dev/en/latest/installation.html#nvidia-gpu",
+  "artifacts": [
+    "runtime_validation.json",
+    "runtime_validation.log",
+    "nuts_gpu_smoke_summary.json",
+    "nuts_gpu_smoke_samples.npz",
+    "nuts_gpu_smoke_validation.json",
+    "nuts_gpu_smoke.log",
+    "validate_runtime.py",
+    "run_nuts_probe.py"
+  ]
+}

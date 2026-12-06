@@ -1,0 +1,21 @@
+{
+  "name": "availability_async_submit",
+  "method": "POST",
+  "url": "https://gea.esac.esa.int/tap-server/tap/async",
+  "requested_at_utc": "2026-12-06T23:12:50.508630+00:00",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=5213080743808714112",
+    "MAXREC": "2",
+    "PHASE": "RUN"
+  },
+  "http_status": 303,
+  "content_type": "text/plain;charset=UTF-8",
+  "bytes": 95,
+  "location": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O",
+  "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_submit.http303.txt",
+  "sha256": "d8a1b5db9d75e02bc1ccdd2d7ae4f3687132d004ad8ec8d2a616b709d1eef6cb",
+  "text_excerpt": "Location: https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O "
+}

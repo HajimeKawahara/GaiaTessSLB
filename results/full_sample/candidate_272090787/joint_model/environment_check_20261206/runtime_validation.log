@@ -1,0 +1,19 @@
+RUNTIME {"python_executable": "/home/kawahara/GaiaTessSLB/.venv-nuts/bin/python", "versions": {"numpy": "2.1.0", "scipy": "1.17.1", "astropy": "7.0.1", "matplotlib": "3.10.1", "jax": "0.10.0", "jaxlib": "0.10.0", "jax-cuda12-plugin": "0.10.0", "jax-cuda12-pjrt": "0.10.0", "jaxoplanet": "0.2.0", "numpyro": "0.21.0", "equinox": "0.13.8"}, "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB, 80901 MiB, 580.126.09", "jax_devices": ["cuda:0"], "jax_enable_x64": true}
+DATA [{"include_other": false, "event_count": 12, "photometry_points": 3456, "rv_points": 40}, {"include_other": true, "event_count": 18, "photometry_points": 5003, "rv_points": 40}]
+test_00_first_call_jitted_then_separate_gradient (joint_slb.test_jax_model.JaxForwardValidation.test_00_first_call_jitted_then_separate_gradient) ... ok
+test_contact_and_central_gradients (joint_slb.test_jax_model.JaxForwardValidation.test_contact_and_central_gradients) ... ok
+test_eccentricity_origin_gradient_against_finite_difference (joint_slb.test_jax_model.JaxForwardValidation.test_eccentricity_origin_gradient_against_finite_difference) ... ok
+test_lightcurve_parity_primary_secondary (joint_slb.test_jax_model.JaxForwardValidation.test_lightcurve_parity_primary_secondary) ... ok
+test_orbit_rv_parity_including_circular (joint_slb.test_jax_model.JaxForwardValidation.test_orbit_rv_parity_including_circular) ... ok
+test_wd_interpolation_and_knots (joint_slb.test_jax_model.JaxForwardValidation.test_wd_interpolation_and_knots) ... ok
+test_components_against_reference (joint_slb.test_jax_likelihood.JaxLikelihoodValidation.test_components_against_reference) ... ok
+test_jit_potential_gradients_and_finite_differences (joint_slb.test_jax_likelihood.JaxLikelihoodValidation.test_jit_potential_gradients_and_finite_differences) ... ok
+test_marginalization_matches_dense (joint_slb.test_jax_likelihood.JaxLikelihoodValidation.test_marginalization_matches_dense) ... ok
+test_masked_ou_matches_dense (joint_slb.test_jax_likelihood.JaxLikelihoodValidation.test_masked_ou_matches_dense) ... ok
+test_prior_and_coordinate_jacobian (joint_slb.test_jax_likelihood.JaxLikelihoodValidation.test_prior_and_coordinate_jacobian) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 91.293s
+
+OK
+RESULT {"tests_run": 11, "tests_passed": true, "validation_elapsed_seconds": 91.29361741989851, "transferred_files_changed": []}

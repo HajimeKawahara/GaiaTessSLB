@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-06T23:30:11.364648+00:00",
+  "mathematical_model_revision": "2",
+  "scope": "Production GPU runtime from the saved sampler summary and preflight compatibility receipt.",
+  "production_versions": {
+    "jax": "0.10.0",
+    "jaxlib": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "numpyro": "0.21.0"
+  },
+  "preflight_versions": {
+    "numpy": "2.1.0",
+    "scipy": "1.17.1",
+    "astropy": "7.0.1",
+    "matplotlib": "3.10.1",
+    "jax": "0.10.0",
+    "jaxlib": "0.10.0",
+    "jax-cuda12-plugin": "0.10.0",
+    "jax-cuda12-pjrt": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "numpyro": "0.21.0",
+    "equinox": "0.13.8"
+  },
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:50:58) [GCC 12.3.0]",
+  "python_executable": "/home/kawahara/GaiaTessSLB/.venv-nuts/bin/python",
+  "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB, 80901 MiB, 580.126.09",
+  "devices": [
+    "cuda:0"
+  ],
+  "precision": "float64",
+  "environment_strategy": "Project .venv-nuts inherits existing system packages; only jaxoplanet 0.2.0 installed locally. This differs from requirements.txt.",
+  "requirements_txt_exactly_reproduced": false,
+  "command": "./run_nuts.sh",
+  "seed": 272090787,
+  "warmup": 1000,
+  "samples_per_chain": 1000,
+  "chains": 4,
+  "chain_method": "sequential",
+  "max_tree_depth": 10,
+  "target_accept": 0.9,
+  "elapsed_seconds": 13430.505843635648,
+  "preflight_tests": 11,
+  "preflight_tests_passed": true,
+  "sources": [
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json",
+    "results/full_sample/candidate_272090787/joint_model/environment_check_20261206/runtime_validation.json"
+  ],
+  "note": "The older mceg/jax_runtime.json remains the record of its original checks, not this production environment."
+}

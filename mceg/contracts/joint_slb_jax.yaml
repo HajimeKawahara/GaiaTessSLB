@@ -1,0 +1,3582 @@
+schema_version: '0.6'
+model:
+  id: gaiatessslb.tic272090787.joint_jax
+  name: TIC 272090787 differentiable JAX/jaxoplanet joint model
+  description: Version 2 implements the shared float64 JAX/jaxoplanet model and NumPyro NUTS target. The active
+    evidence includes the 4-chain GPU run, scoped posterior diagnostics, inclination reflection, W3 consistency,
+    SLB0 comparison and epoch-astrometry retrieval status. Global convergence and physical adequacy remain unresolved.
+  implementation:
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:joint-slb-jax-v2
+    entry_points:
+    - joint_slb/jax_model.py:radius_solar
+    - joint_slb/jax_model.py:light_curve
+    - joint_slb/jax_model.py:radial_velocity
+    - joint_slb/jax_model.py:orbit
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_likelihood
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_prior
+    - joint_slb/jax_fit.py:JaxJointLikelihood.potential
+    - joint_slb/jax_fit.py:unconstrained_to_physical
+    - joint_slb/jax_fit.py:main
+assumptions:
+- statement: An isolated two-body Kepler orbit describes the observed luminous primary and putative WD; no tertiary
+    dynamical perturbation is modelled.
+  evidence:
+  - implementation_definition
+- statement: The WD radius is determined by the same WD mass and effective temperature used by the lens and passband
+    flux calculations.
+  evidence:
+  - implementation_definition
+- statement: The same TESS exposures are used once; pulse-depth/secondary-depth summaries and the RV-only mass inference
+    are not additional data.
+  evidence:
+  - implementation_definition
+- statement: Primary lensing uses the small-Einstein-radius inverted-transit approximation; both stars are spherical.
+  evidence:
+  - implementation_definition
+- statement: Conditional photometry, RV and Gaia astrometric-summary likelihood factors neglect unknown cross-product
+    covariance.
+  evidence:
+  - implementation_definition
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Bounds and interpolation domain used by the exploratory implementation.
+  conditions:
+  - Finite positive masses, radii, period and temperatures; eccentricity below one.
+  - WD evaluation remains within the cached Montreal tracks; interpolation rejects extrapolation.
+  - Actual parameter bounds and units are part of the selected implementation and fit configuration.
+  - Gaia uses the primary-photocentre branch beta_G < M2/(M1+M2); the opposite luminous-dominated branch is rejected.
+  evidence:
+  - implementation_definition
+  - cooling_grid
+- kind: scientific_applicability
+  status: unknown
+  description: Accuracy for this candidate and its possible secondary eclipse has not been established by a full
+    independent physical validation.
+  conditions: []
+  evidence:
+  - candidate_observations
+limitations:
+- statement: Blackbody passband ratios can bias WD temperature; Gaia DR3 G is used as a proxy for DR4 G.
+  evidence:
+  - implementation_definition
+- statement: A CO thick-H cooling model excludes helium-core and alternative envelope/composition models.
+  evidence:
+  - implementation_definition
+- statement: The approximate lens profile, exposure quadrature and occultation integration require scoped numerical
+    convergence checks.
+  evidence:
+  - implementation_definition
+- statement: The fitted local noise model does not by itself validate the tentative secondary signal or remove blend
+    degeneracies.
+  evidence:
+  - implementation_definition
+- statement: The Gaia catalogue orbit and covariance are compressed summaries. Unknown systematic errors and cross-data
+    covariance are not recovered from them.
+  evidence:
+  - implementation_definition
+- statement: Gaussian baseline-coefficient priors are analytically marginalized; the adopted polynomial basis and
+    0.02 scale are modelling choices.
+  evidence:
+  - implementation_definition
+- statement: Binary light travel uses retarded apparent positions. Global beaming, reflection and tidal variation
+    are not fitted in this event-window model.
+  evidence:
+  - implementation_definition
+- statement: The h/k linear Gaussian transform is inaccurate near the measured low eccentricity; the default constraint
+    marginalizes these two components out. Full-eight mode is a sensitivity option, not a validated alternative.
+  evidence:
+  - input_audit
+- statement: WD interpolation is continuous and piecewise differentiable. Derivative changes at cooling-grid knots
+    remain; a differentiable implementation is not a globally smooth physical model.
+  evidence:
+  - implementation_definition
+- statement: The impact-norm square root uses the exact positive value with a finite zero tangent at the symmetric
+    zero limit. Contact points, branch cuts and exact zero diagnostics require separate numerical interpretation;
+    no generic flux smoothing is introduced.
+  evidence:
+  - implementation_definition
+- statement: NumPyro samples one fixed Gaia ambiguity branch at a time. A short NUTS smoke run cannot establish
+    posterior convergence, effective sample size or global mode weights.
+  evidence:
+  - implementation_definition
+- statement: The production chains all sampled cos(i)>0 at Gaia branch 0; importance reflection is conditional reconstruction,
+    not direct global mixing.
+  evidence:
+  - production_posterior
+  - inclination_reflection_weights
+- statement: W3 is an external blackbody WD-contrast check; no absolute SED likelihood or infrared third-light model
+    was fitted.
+  evidence:
+  - w3_external_check
+- statement: Epoch astrometry is flagged available, but the recorded DataLink requests failed with 503. The current
+    likelihood still uses catalogue astrometry.
+  evidence:
+  - epoch_astrometry_check
+claims:
+- id: joint_coupling
+  revision: '2'
+  kind: numerical_verification
+  statement: The JAX model preserves the shared physical quantities and priors, matches the NumPy reference on the
+    recorded cases, and has finite validated gradients for the tested HMC coordinates.
+  scope: Only the recorded parity and gradient cases, including a circular orbit and representative event windows;
+    no guarantee of globally smooth derivatives or complete posterior exploration.
+  mathematical_models:
+  - id: joint_slb
+    revision: '2'
+- id: physical_adequacy
+  revision: '2'
+  kind: physical_validation
+  statement: The adopted closures and noise models are accurate enough for unbiased WD temperature and mass inference
+    for TIC 272090787.
+  scope: This target, selected TESS windows, Gaia epoch RVs and compressed Gaia astrometry.
+  mathematical_models:
+  - id: joint_slb
+    revision: '2'
+- id: posterior_convergence
+  revision: '2'
+  kind: numerical_verification
+  statement: Posterior sampling has adequately explored the adopted target distribution and discrete astrometric
+    alternatives for scientific inference.
+  scope: Requires appropriately long independent chains, convergence diagnostics, divergence review and mode comparison;
+    execution smoke checks do not establish this.
+- id: nuts_execution
+  revision: '2'
+  kind: numerical_verification
+  statement: The pinned JAX potential can be executed by NumPyro NUTS on the selected real data, producing finite
+    bounded draws in the recorded smoke run.
+  scope: Only the one-chain 20-warmup/20-draw execution at depth 4; all trajectories hit the depth limit, so no
+    mixing or scientific-inference conclusion follows.
+  mathematical_models:
+  - id: joint_slb
+    revision: '2'
+- id: production_diagnostics
+  revision: '1'
+  kind: numerical_verification
+  statement: The saved production chains meet the recorded rank-R-hat/ESS and divergence/depth diagnostics within
+    the sampled mode.
+  scope: Only cos(i)>0, Gaia branch 0, adopted finite-temperature WD model and priors.
+- id: reflection_reconstruction
+  revision: '1'
+  kind: numerical_verification
+  statement: The reflected inclination mode can be reconstructed by the recorded physical-density importance ratios
+    at the selected Gaia branch.
+  scope: Conditional on positive-mode coverage and the exact reflection invariance checks; not global sampling.
+- id: conditional_parameter_summary
+  revision: '1'
+  kind: numerical_verification
+  statement: The reported parameter intervals faithfully summarize the saved conditional WD posterior.
+  scope: Equal-tailed 16/50/84 percentiles in the sampled mode; no atmosphere/selection/model-systematic uncertainty
+    added.
+- id: w3_consistency
+  revision: '1'
+  kind: numerical_verification
+  statement: The adopted WD posterior is compatible with the stated absence of a significant W3 excess at the precision
+    of the retrieved AllWISE W3 measurement.
+  scope: Only the WD contribution under the blackbody approximation; no claim that the full stellar SED or alternative
+    companions have been validated.
+- id: epoch_data_status
+  revision: '1'
+  kind: numerical_verification
+  statement: The source has a published epoch-astrometry availability flag, while its actual epoch product remains
+    unavailable to this workspace.
+  scope: The recorded 2026-12-07 check; not a continuing availability guarantee.
+- id: slb0_comparison
+  revision: '1'
+  kind: numerical_verification
+  statement: The documented comparison uses the correct discovery-era and revised KOI-3278 parameter sets with explicit
+    methodological limitations.
+  scope: Literature values and approximate descriptive comparisons; not a physical validation of this candidate.
+evidence:
+- id: implementation_definition
+  kind: implementation
+  summary: Differentiable shared forward model, pure-JAX likelihood, transformed-coordinate potential and NumPyro
+    NUTS runner.
+  sources:
+  - joint_slb/jax_model.py
+  - joint_slb/jax_fit.py
+  scope: Code defines the adopted approximations; existence is not proof of correctness.
+  provenance:
+    role: implementation
+    location: joint_slb/jax_model.py and joint_slb/jax_fit.py
+    inspection: inspected
+    note: Reviewed pure-JAX parameter paths, nonsingular orbit, jaxoplanet kernel, array-only OU likelihood, physical
+      prior and affine-logit density Jacobian. New parity/gradient evidence is separate from v1.
+    derived_from:
+    - evidence: kawahara2018
+      comparison: not_checked
+      note: Scientific motivation/source family is recorded; equivalence to all details of the original publication
+        is not claimed.
+    - evidence: cooling_grid
+      comparison: not_checked
+      note: Scientific motivation/source family is recorded; equivalence to all details of the original publication
+        is not claimed.
+- id: cooling_grid
+  kind: literature
+  summary: Montreal finite-temperature CO-core thick-H evolutionary cooling sequences with tabulated radius.
+  sources:
+  - https://www.astro.umontreal.ca/~bergeron/CoolingModels/
+  - data/raw/wd_model/provenance.json
+  - https://doi.org/10.3847/1538-4357/abafbe
+  scope: Mass-radius-temperature closure for the chosen composition and envelope. Equimassic CO core, q_He=1e-2
+    and q_H=1e-4. The implemented subgrid spans 0.4-1.2 solar masses and 3000-40000 K.
+  provenance:
+    role: primary
+    location: Montreal Cooling Models, Bedard et al. (2020) sequences
+    inspection: partial
+    note: Retrieved grid files and provenance are inspected; the model family is a deliberate assumption, not an
+      empirical calibration for this object.
+  artifacts:
+  - source: data/raw/wd_model/provenance.json
+    sha256: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+- id: passband_definition
+  kind: implementation
+  summary: Photon-weighted blackbody integrals over cached TESS and Gaia G response curves.
+  sources:
+  - joint_slb/jax_model.py
+  - data/raw/wd_model/provenance.json
+  scope: Explicit approximate conversion from component temperature and radius to passband flux ratio.
+  provenance:
+    role: implementation
+    location: joint_slb/jax_model.py:surface_photon_flux
+    inspection: inspected
+    note: Photon-weighting and the cached response integral were inspected. Accuracy of a blackbody spectrum for
+      these stars remains uncalibrated.
+- id: kawahara2018
+  kind: literature
+  summary: Section III.2 motivates joint lensing and RV modelling; Appendix C discusses temperature-dependent Montreal
+    WD mass-radius relations.
+  sources:
+  - https://arxiv.org/abs/1801.07874
+  - https://arxiv.org/html/1801.07874v1#A3
+  scope: Methodological reference; the present TESS model has its own data selection and approximations.
+  provenance:
+    role: primary
+    location: Kawahara et al. 2018, Discovery of Three Self-lensing Binaries from Kepler
+    inspection: partial
+    note: Referenced method; this record does not claim independent reproduction of every published equation.
+- id: candidate_observations
+  kind: observation
+  summary: Existing target-level photometric, pixel-localization and epoch-RV analyses retain an unconfirmed self-lensing
+    candidate and tentative secondary feature.
+  sources:
+  - results/full_sample/candidate_272090787/assessment.json
+  - results/full_sample/candidate_272090787/epoch_rv/rv_summary.json
+  - results/full_sample/candidate_272090787/secondary/secondary_assessment.json
+  - results/full_sample/candidate_272090787/prf_centroids/assessment.json
+  scope: Exploratory observed consistency, not independent validation of WD atmosphere or joint model accuracy.
+  provenance:
+    role: secondary
+    location: results/full_sample/candidate_272090787/
+    inspection: inspected
+    note: Local reductions and candidate assessments were inspected; they are derived products, not independent
+      new observations.
+  artifacts:
+  - source: results/full_sample/candidate_272090787/assessment.json
+    sha256: 8e407984af436eef7e3860b7c3b55d381cad488480ccd30a96cc68c3ac4fb595
+  - source: results/full_sample/candidate_272090787/epoch_rv/rv_summary.json
+    sha256: 1cee09c6525d85d01030ec476b15e501d40603f3bf0b44e94d4b7e1d27446881
+  - source: results/full_sample/candidate_272090787/secondary/secondary_assessment.json
+    sha256: afcf240463260fbcb86a60a8c2f638bc009f6058a1715a2e44700ab1a172c1d1
+  - source: results/full_sample/candidate_272090787/prf_centroids/assessment.json
+    sha256: df9e16d7451a236663b844f68f9474da0bf0ceab4d107c6d528c34ad61938622
+- id: input_audit
+  kind: numerical_test
+  summary: Gaia covariance transformation, low-eccentricity Gaussian audit, time units and deduplicated photometry/RV
+    input accounting.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/input_validation.json
+  - results/full_sample/candidate_272090787/joint_model/input_manifest.json
+  - results/full_sample/candidate_272090787/joint_model/input_gaia.json
+  scope: The default dataset contains 12 TESS event windows (3456 points) and 40 RV epochs. The full Gaia Campbell
+    covariance is transformed then marginalized to six default dimensions. The audit does not establish an exact
+    Gaia likelihood.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/input_validation.json
+    sha256: a6aaad595a503a368aecc85d14d4c5eadebaba96cd0dea8526a338f7e743e1dc
+  - source: results/full_sample/candidate_272090787/joint_model/input_manifest.json
+    sha256: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+  - source: results/full_sample/candidate_272090787/joint_model/input_gaia.json
+    sha256: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/input_validation.json
+    inspection: inspected
+    note: The complete saved transformation/accounting receipt was inspected. Its Monte Carlo audit remains a check
+      of a supplied Gaussian approximation, not an exact Gaia posterior; a full execution-environment receipt is
+      not supplied.
+- id: joint_test_run
+  kind: numerical_test
+  summary: Historical NumPy implementation verification, retained only as a reference for the new backend.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/validation.json
+  - results/full_sample/candidate_272090787/joint_model/likelihood_validation.json
+  - joint_slb/test_model.py
+  - joint_slb/test_likelihood.py
+  scope: Version 1 evidence; not a new JAX test execution. See the separately recorded JAX checks.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/validation.json
+    sha256: 8e09051e0db3b0a3ac604d8251af62f553dcc433879cc1da97d355831e86cacd
+  - source: results/full_sample/candidate_272090787/joint_model/likelihood_validation.json
+    sha256: b9253eac4148125cf3208832263bb646c679e5bae64c3dafb553e31fbc62972e
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/validation.json
+    inspection: inspected
+    note: Inspected the original saved numerical receipt and the relevant implementation; the support is restricted
+      to the declared test cases. Receipt hashes identify the inspected evidence.
+- id: wd_grid_test_run
+  kind: numerical_test
+  summary: 3081 exact grid-node interpolation checks, rejection of extrapolation, equal-temperature area-ratio and
+    monotonic photon-flux checks.
+  sources:
+  - data/raw/wd_model/validation.json
+  scope: Numerical interpolation and blackbody integration checks; not validation of the adopted CO/H physics for
+    this candidate.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: data/raw/wd_model/validation.json
+    sha256: e0d04a05c6c707bd55c4d29e98ba78aecdd1fdd5aa5772fa34bf0fa833d5abf0
+  provenance:
+    role: primary
+    location: data/raw/wd_model/validation.json
+    inspection: inspected
+    note: Inspected the original saved numerical receipt and the relevant implementation; the support is restricted
+      to the declared test cases. Receipt hashes identify the inspected evidence.
+- id: jaxoplanet_kernel
+  kind: implementation
+  summary: jaxoplanet 0.2.0 polynomial limb-darkening kernel returns fractional flux deficit; its negation supplies
+    the positive blocked-flux function used by both transit and inverted-transit lensing.
+  sources:
+  - https://jax.exoplanet.codes/en/latest/autoapi/jaxoplanet/core/limb_dark/
+  - https://github.com/exoplanet-dev/jaxoplanet
+  - joint_slb/jax_model.py
+  scope: Library API and adopted kernel choice, order 40; this does not validate the self-lensing approximation
+    itself.
+  provenance:
+    role: primary
+    location: jaxoplanet.core.limb_dark.light_curve, installed version 0.2.0
+    inspection: partial
+    note: The public API documentation and wrapper were inspected; full upstream algorithm verification is not claimed.
+- id: numpy_history
+  kind: implementation
+  summary: Unchanged version 1 contract, source snapshot, tests and archived exports.
+  sources:
+  - mceg/contracts/joint_slb.yaml
+  - mceg/history/v1/archive_manifest.json
+  scope: Preserved implementation history; original support is not transferred to the JAX backend.
+  provenance:
+    role: primary
+    location: mceg/history/v1/
+    inspection: inspected
+    note: Original bytes were archived before the new implementation record was created.
+  artifacts:
+  - source: mceg/contracts/joint_slb.yaml
+    sha256: 7d52e7bf06242b4138d97a73535f52cf9bb30835e244e6f0cc341ebde3ffc1a3
+  - source: mceg/history/v1/archive_manifest.json
+    sha256: 8ddd712dcbde722c93d14b2790e976dfa25222cf25a10f59e43bef688f07a34c
+- id: jax_test_run
+  kind: numerical_test
+  summary: Eleven passing JAX forward-model, reference-parity and likelihood/gradient checks.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/jax_model_validation.json
+  - results/full_sample/candidate_272090787/joint_model/jax_likelihood_validation.json
+  - joint_slb/test_jax_model.py
+  - joint_slb/test_jax_likelihood.py
+  - mceg/jax_runtime.json
+  scope: Six forward-model and five likelihood checks. Includes JIT-first/gradient safety, reference parity, circular
+    h/k derivatives, representative contact derivatives, WD-grid knots, OU masking and dense Gaussian baseline equivalence,
+    21 finite circular-orbit potential gradients, finite differences for selected coordinates, and exact affine-logit
+    Jacobian. This does not establish global smoothness, full parameter-space accuracy or NUTS convergence.
+  result: passed
+  subject: jax_v2
+  context: tic272090787_jax
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/jax_model_validation.json
+    sha256: e1fca6be36da5a4e57a1dc9280416ea5120d2668aadd930c8a34417b6a9d17e6
+  - source: results/full_sample/candidate_272090787/joint_model/jax_likelihood_validation.json
+    sha256: f9a99865261db768aac579629273f8bd7b007dcdd52c67e642d97927ae92f463
+  - source: mceg/jax_runtime.json
+    sha256: 85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed
+  provenance:
+    role: primary
+    location: The original saved JAX test receipts and source snapshot.
+    inspection: inspected
+    note: Actual test outcomes and metrics were inspected, and all receipt source hashes were checked against the
+      final implementation.
+- id: nuts_smoke
+  kind: numerical_test
+  summary: Real-data NumPyro NUTS execution completed with finite states and energies and bounded parameters.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/nuts_smoke_summary.json
+  - results/full_sample/candidate_272090787/joint_model/nuts_smoke_validation.json
+  - results/full_sample/candidate_272090787/joint_model/nuts_smoke_samples.npz
+  scope: One chain, 20 warmup and 20 retained draws, maximum tree depth 4. Zero divergences; mean acceptance probability
+    0.9999503. All 20 retained transitions hit the deliberately small depth limit. This supports execution only,
+    not mixing, convergence, effective sample size or scientific parameter estimates.
+  result: passed
+  subject: jax_v2
+  context: nuts_smoke_20_20
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_smoke_summary.json
+    sha256: 902c2857701a55a4f4d8bd5faa8494232e7ce96c645615feca2da368136218c9
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_smoke_validation.json
+    sha256: 3de4e498b2f4f8bc4da4af989a2ae7d7fd028a602709595eae111f86707e8966
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_smoke_samples.npz
+    sha256: 81411fecbb4f9cfd1ae8d2ec76975333e4f3982094d303f8fc7056d3a2130fb6
+  provenance:
+    role: primary
+    location: Original NUTS samples, summary and independent finite/bounds check receipt.
+    inspection: inspected
+    note: The saved source hashes and sample/summary hashes were verified. Finite states and bounds are recorded
+      separately from the intentionally unresolved convergence question.
+- id: gpu_runtime_validation
+  kind: numerical_test
+  summary: The actual production GPU environment passed the existing 11 numerical checks.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/environment_check_20261206/runtime_validation.json
+  - mceg/evidence/20261207/production_runtime.json
+  scope: Saved preflight JAX 0.10.0 / NumPyro 0.21.0 checks; separately reviewed from the historical dependency
+    set.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/environment_check_20261206/runtime_validation.json;
+      mceg/evidence/20261207/production_runtime.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+  result: passed
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/environment_check_20261206/runtime_validation.json
+    sha256: 74908ae77c9b5d4d88231427d2a565f6ecf704dbcb0cf6c49d4f65d482bc3acf
+  - source: mceg/evidence/20261207/production_runtime.json
+    sha256: 3c01cec61b9329b845867ea4efd34d99580ed0b21b51d9138c43a51984db26c4
+- id: production_nuts
+  kind: numerical_test
+  summary: Four chains, 1000 warmup and 1000 retained draws each; finite outputs, zero divergences and zero tree-depth
+    limit hits.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz
+  - mceg/evidence/20261207/production_runtime.json
+  - mceg/evidence/20261207/postfit_review.json
+  scope: Recorded execution at Gaia branch 0. Total Hamiltonian energy was not stored; E-BFMI cannot be reconstructed.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json; results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz;
+      mceg/evidence/20261207/production_runtime.json; mceg/evidence/20261207/postfit_review.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: gpu_runtime_validation
+      comparison: consistent
+      note: Checked against the declared local result.
+  result: passed
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json
+    sha256: 5c5d8d111d0f371f8f791ea17ce693808c094be8df3364ddfbd623bc8624a538
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz
+    sha256: 961ba6ae94857f60c58b3266664aafe4e8f98e1e8b4140cebe94a8b376f5be27
+  - source: mceg/evidence/20261207/production_runtime.json
+    sha256: 3c01cec61b9329b845867ea4efd34d99580ed0b21b51d9138c43a51984db26c4
+  - source: mceg/evidence/20261207/postfit_review.json
+    sha256: 08d28bead3f72bf74395cadc2462618bdba3479377c2969bc8587ab4146e44e0
+- id: production_posterior
+  kind: numerical_test
+  summary: Rank R-hat <= 1.00394, bulk ESS >= 914.9, tail ESS >= 763.3; equal-tailed parameter intervals audited
+    from 4000 draws.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary.csv
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/derived_samples.npz
+  - mceg/evidence/20261207/conditional_posterior.json
+  - mceg/evidence/20261207/postfit_review.json
+  scope: Diagnostics and intervals apply to the sampled positive-cos(i) mode. Conditional physical inference, not
+    WD confirmation or global convergence.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json; results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary.csv;
+      results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/derived_samples.npz; mceg/evidence/20261207/conditional_posterior.json;
+      mceg/evidence/20261207/postfit_review.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: production_nuts
+      comparison: consistent
+      note: Checked against the declared local result.
+  result: passed
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json
+    sha256: 08ef3362dd0b91a3abcc1a4b69353494513151c9556c538eaabd95c32d4cd862
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary.csv
+    sha256: adcd31e97a42c4869ae2d409cf094b9be7249a0ebe36ff5f41f04e060326cd0b
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/derived_samples.npz
+    sha256: ac350a261b89fa1b61815ab29cd4e0d932c72241d8928532c072f233c2444de2
+  - source: mceg/evidence/20261207/conditional_posterior.json
+    sha256: 8fffcd7dcad65c9c538f4f7bba90db1b6182d0a9bae794c78aa7597a998b90fc
+  - source: mceg/evidence/20261207/postfit_review.json
+    sha256: 08d28bead3f72bf74395cadc2462618bdba3479377c2969bc8587ab4146e44e0
+- id: inclination_reflection_weights
+  kind: numerical_test
+  summary: Physical-density importance reconstruction gives negative-cos(i) probability 0.42459, Kish ESS 3902.94
+    and PSIS k -0.0249.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/inclination_reflection_weights.npz
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary_mirror_mixture.csv
+  - mceg/evidence/20261207/conditional_posterior.json
+  scope: At fixed Gaia branch 0; exact photometry/RV/prior reflection checks and Gaia density ratios. No direct
+    MCMC mode crossing or alternate node branch sampling.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/inclination_reflection_weights.npz;
+      results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary_mirror_mixture.csv;
+      mceg/evidence/20261207/conditional_posterior.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: production_posterior
+      comparison: consistent
+      note: Checked against the declared local result.
+  result: passed
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/inclination_reflection_weights.npz
+    sha256: abae8d6269c59cf46e1f90c080a3b943fb4af51df025b75902db68673f8d6552
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_summary_mirror_mixture.csv
+    sha256: 698dd3def0ad7ffbd70f10e2affb5b9b53e07b7083e558f65e67f05023e589eb
+  - source: mceg/evidence/20261207/conditional_posterior.json
+    sha256: 8fffcd7dcad65c9c538f4f7bba90db1b6182d0a9bae794c78aa7597a998b90fc
+- id: w3_external_check
+  kind: numerical_test
+  summary: WD-to-primary W3 flux ratio 0.00024598 is far below the approximately 0.0221 measurement fractional uncertainty.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json
+  - joint_slb/check_w3.py
+  - data/raw/candidate_272090787_sed_check/allwise.csv
+  - data/raw/candidate_272090787_sed_check/wise_w3_response.xml
+  scope: Blackbody W3 energy-response integral over the existing posterior; not an absolute SED fit or an infrared
+    model for TESS third light.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json; joint_slb/check_w3.py;
+      data/raw/candidate_272090787_sed_check/allwise.csv; data/raw/candidate_272090787_sed_check/wise_w3_response.xml
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: production_posterior
+      comparison: consistent
+      note: Checked against the declared local result.
+  result: passed
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json
+    sha256: 8647239eb9f302b08e7906052193a2cd03c73e63b2eddc55048b85203e85cb78
+  - source: joint_slb/check_w3.py
+    sha256: 4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8
+  - source: data/raw/candidate_272090787_sed_check/allwise.csv
+    sha256: d5e0d469488315e8ce89486698bb429b20751fc2ac93b167050e63f4b409b397
+  - source: data/raw/candidate_272090787_sed_check/wise_w3_response.xml
+    sha256: 2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6
+- id: epoch_astrometry_check
+  kind: numerical_test
+  summary: The availability/status audit verifies has_epoch_astrometry=true and failed DataLink product/metadata
+    requests (HTTP 503).
+  sources:
+  - mceg/evidence/20261207/epoch_astrometry_status.json
+  - data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json
+  - data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv
+  - mceg/evidence/20261207/postfit_review.json
+  scope: The status audit passed; product retrieval did not. Status at the recorded 2026-12-07 check only. No epoch
+    astrometry was downloaded and no epoch likelihood was implemented.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: mceg/evidence/20261207/epoch_astrometry_status.json; data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json;
+      data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv;
+      mceg/evidence/20261207/postfit_review.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+  result: passed
+  artifacts:
+  - source: mceg/evidence/20261207/epoch_astrometry_status.json
+    sha256: eaf76a0a588f008f0b99d35d040c2d634e3d0af058fadf2009ce5fb60d7df553
+  - source: data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json
+    sha256: 3d01070d25aa0a4b05d98ab8e1fdcecb0bdb639f0918c381bfcc9bac7c5a1bf1
+  - source: data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv
+    sha256: 136040295c67bd51db2247733e3f106989851c48c8a0ccabd2892cccdfe03fa5
+  - source: mceg/evidence/20261207/postfit_review.json
+    sha256: 08d28bead3f72bf74395cadc2462618bdba3479377c2969bc8587ab4146e44e0
+- id: astrometry_precision_reasoning
+  kind: theory
+  summary: At fixed mass function, dMwd/dMprimary=0.3293; primary-mass uncertainty alone gives approximately 0.0469
+    Msun WD uncertainty.
+  sources:
+  - mceg/evidence/20261207/astrometry_priority.json
+  scope: Local analytic sensitivity under the faint-WD and nearly edge-on assumptions; no measured epoch-versus-catalogue
+    precision gain.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: mceg/evidence/20261207/astrometry_priority.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: production_posterior
+      comparison: consistent
+      note: Checked against the declared local result.
+    - evidence: epoch_astrometry_check
+      comparison: consistent
+      note: Checked against the declared local result.
+  artifacts:
+  - source: mceg/evidence/20261207/astrometry_priority.json
+    sha256: a2fd935ca4cab2bbc9fcd1fdfd06feadea83b82a7a8d2ac57b7e8ba3a9b56d09
+- id: kruse_agol_2014
+  kind: literature
+  summary: KOI-3278 discovery parameters, including the original 0.634 Msun WD mass.
+  sources:
+  - https://arxiv.org/pdf/1404.4379
+  scope: Table 1 and selected discovery/model text only; not a complete paper audit.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: https://arxiv.org/pdf/1404.4379
+    inspection: partial
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+  artifacts: []
+- id: yahalomi_2019
+  kind: literature
+  summary: KOI-3278 joint RV/light-curve analysis revises the WD mass to 0.5250 (+0.0082/-0.0089) Msun in the Brewer
+    case.
+  sources:
+  - https://arxiv.org/pdf/1904.11063
+  scope: Abstract, joint-model section and Table 6 Brewer column; not a complete paper audit.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: https://arxiv.org/pdf/1904.11063
+    inspection: partial
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+  artifacts: []
+- id: slb0_parameter_comparison
+  kind: benchmark
+  summary: Candidate/KOI-3278 comparison includes both the 2014 discovery and the 2019 spectroscopic/RV revision.
+  sources:
+  - mceg/evidence/20261207/slb0_comparison.json
+  scope: Literature comparison with bandpass, radius-model and conditional-candidate caveats; not a shared-evolution
+    claim.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  provenance:
+    role: primary
+    location: mceg/evidence/20261207/slb0_comparison.json
+    inspection: inspected
+    note: Reviewed the stated artifacts and their scope; hashes identify the saved evidence.
+    derived_from:
+    - evidence: production_posterior
+      comparison: consistent
+      note: Checked against the declared local result.
+    - evidence: kruse_agol_2014
+      comparison: not_checked
+      note: Only the cited publication tables/sections were inspected; a full-source comparison was not performed.
+    - evidence: yahalomi_2019
+      comparison: not_checked
+      note: Only the cited publication tables/sections were inspected; a full-source comparison was not performed.
+  result: passed
+  artifacts:
+  - source: mceg/evidence/20261207/slb0_comparison.json
+    sha256: ddcc05e0cb3abb234f38135b00f5664f40b07b7514f6b95a6b7b93877fd472ac
+subjects:
+- id: joint_v1
+  implementation:
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:joint-slb-v1
+    entry_points:
+    - joint_slb/model.py:light_curve
+    - joint_slb/model.py:radial_velocity
+    - joint_slb/model.py:derived
+    - joint_slb/fit.py:JointLikelihood.log_likelihood
+    - joint_slb/fit.py:JointLikelihood.log_prior
+    - joint_slb/wd.py:radius_solar
+  selected_files:
+    joint_slb/__init__.py: 35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/test_likelihood.py: 567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322
+    joint_slb/test_model.py: b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    data/raw/wd_model/seq_040_thick.txt: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+    data/raw/wd_model/seq_045_thick.txt: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+    data/raw/wd_model/seq_050_thick.txt: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+    data/raw/wd_model/seq_055_thick.txt: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+    data/raw/wd_model/seq_060_thick.txt: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+    data/raw/wd_model/seq_065_thick.txt: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+    data/raw/wd_model/seq_070_thick.txt: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+    data/raw/wd_model/seq_075_thick.txt: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+    data/raw/wd_model/seq_080_thick.txt: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+    data/raw/wd_model/seq_085_thick.txt: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+    data/raw/wd_model/seq_090_thick.txt: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+    data/raw/wd_model/seq_095_thick.txt: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+    data/raw/wd_model/seq_100_thick.txt: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+    data/raw/wd_model/seq_105_thick.txt: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+    data/raw/wd_model/seq_110_thick.txt: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+    data/raw/wd_model/seq_115_thick.txt: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+    data/raw/wd_model/seq_120_thick.txt: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+    data/raw/wd_model/gaia_g_response.xml: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+    data/raw/wd_model/tess_response.xml: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+    data/raw/wd_model/provenance.json: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+    results/full_sample/candidate_272090787/joint_model/input_manifest.json: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+    results/full_sample/candidate_272090787/joint_model/input_gaia.json: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+- id: jax_v2
+  implementation:
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:joint-slb-jax-v2
+    entry_points:
+    - joint_slb/jax_model.py:radius_solar
+    - joint_slb/jax_model.py:light_curve
+    - joint_slb/jax_model.py:radial_velocity
+    - joint_slb/jax_model.py:orbit
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_likelihood
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_prior
+    - joint_slb/jax_fit.py:JaxJointLikelihood.potential
+    - joint_slb/jax_fit.py:unconstrained_to_physical
+    - joint_slb/jax_fit.py:main
+  selected_files:
+    joint_slb/__init__.py: 35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/test_likelihood.py: 567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322
+    joint_slb/test_model.py: b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    data/raw/wd_model/seq_040_thick.txt: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+    data/raw/wd_model/seq_045_thick.txt: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+    data/raw/wd_model/seq_050_thick.txt: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+    data/raw/wd_model/seq_055_thick.txt: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+    data/raw/wd_model/seq_060_thick.txt: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+    data/raw/wd_model/seq_065_thick.txt: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+    data/raw/wd_model/seq_070_thick.txt: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+    data/raw/wd_model/seq_075_thick.txt: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+    data/raw/wd_model/seq_080_thick.txt: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+    data/raw/wd_model/seq_085_thick.txt: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+    data/raw/wd_model/seq_090_thick.txt: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+    data/raw/wd_model/seq_095_thick.txt: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+    data/raw/wd_model/seq_100_thick.txt: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+    data/raw/wd_model/seq_105_thick.txt: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+    data/raw/wd_model/seq_110_thick.txt: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+    data/raw/wd_model/seq_115_thick.txt: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+    data/raw/wd_model/seq_120_thick.txt: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+    data/raw/wd_model/gaia_g_response.xml: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+    data/raw/wd_model/tess_response.xml: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+    data/raw/wd_model/provenance.json: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+    results/full_sample/candidate_272090787/joint_model/input_manifest.json: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+    results/full_sample/candidate_272090787/joint_model/input_gaia.json: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+    joint_slb/jax_model.py: 956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909
+    joint_slb/jax_fit.py: d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef
+    joint_slb/test_jax_model.py: b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa
+    joint_slb/test_jax_likelihood.py: ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00
+    mceg/jax_runtime.json: 85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed
+- id: jax_v2_production_gpu
+  implementation:
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:joint-slb-jax-v2-production-gpu-20261207
+    entry_points:
+    - joint_slb/jax_model.py:radius_solar
+    - joint_slb/jax_model.py:light_curve
+    - joint_slb/jax_model.py:radial_velocity
+    - joint_slb/jax_model.py:orbit
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_likelihood
+    - joint_slb/jax_fit.py:JaxJointLikelihood.log_prior
+    - joint_slb/jax_fit.py:JaxJointLikelihood.potential
+    - joint_slb/jax_fit.py:unconstrained_to_physical
+    - joint_slb/jax_fit.py:main
+  selected_files:
+    joint_slb/__init__.py: 35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/test_likelihood.py: 567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322
+    joint_slb/test_model.py: b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    data/raw/wd_model/seq_040_thick.txt: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+    data/raw/wd_model/seq_045_thick.txt: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+    data/raw/wd_model/seq_050_thick.txt: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+    data/raw/wd_model/seq_055_thick.txt: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+    data/raw/wd_model/seq_060_thick.txt: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+    data/raw/wd_model/seq_065_thick.txt: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+    data/raw/wd_model/seq_070_thick.txt: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+    data/raw/wd_model/seq_075_thick.txt: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+    data/raw/wd_model/seq_080_thick.txt: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+    data/raw/wd_model/seq_085_thick.txt: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+    data/raw/wd_model/seq_090_thick.txt: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+    data/raw/wd_model/seq_095_thick.txt: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+    data/raw/wd_model/seq_100_thick.txt: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+    data/raw/wd_model/seq_105_thick.txt: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+    data/raw/wd_model/seq_110_thick.txt: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+    data/raw/wd_model/seq_115_thick.txt: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+    data/raw/wd_model/seq_120_thick.txt: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+    data/raw/wd_model/gaia_g_response.xml: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+    data/raw/wd_model/tess_response.xml: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+    data/raw/wd_model/provenance.json: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+    results/full_sample/candidate_272090787/joint_model/input_manifest.json: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+    results/full_sample/candidate_272090787/joint_model/input_gaia.json: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+    joint_slb/jax_model.py: 956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909
+    joint_slb/jax_fit.py: d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef
+    joint_slb/test_jax_model.py: b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa
+    joint_slb/test_jax_likelihood.py: ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00
+    mceg/evidence/20261207/production_runtime.json: 3c01cec61b9329b845867ea4efd34d99580ed0b21b51d9138c43a51984db26c4
+    run_nuts.sh: 2bcb6678aa87b622e05e5d1741e2f1919b47322cb19b86aeecde97a5eb8df10d
+    joint_slb/analyze_nuts.py: 6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c
+    joint_slb/check_w3.py: 4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8
+contexts:
+- id: tic272090787
+  scope: Exploratory inference for Gaia source 5213080743808714112; use actual selected datasets and provenance.
+  settings:
+    tic_id: '272090787'
+    gaia_source_id: '5213080743808714112'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    gaia_default: Six-dimensional marginal with h/k excluded; full eight-dimensional option is an uncalibrated sensitivity
+      check.
+    binary_light_time: true
+    baseline_prior_std: 0.02
+- id: tic272090787_jax
+  scope: Exploratory inference for Gaia source 5213080743808714112; use actual selected datasets and provenance.
+  settings:
+    tic_id: '272090787'
+    gaia_source_id: '5213080743808714112'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    gaia_default: Six-dimensional marginal with h/k excluded; full eight-dimensional option is an uncalibrated sensitivity
+      check.
+    binary_light_time: true
+    baseline_prior_std: 0.02
+    jax_float64: true
+    transit_kernel: jaxoplanet.core.limb_dark.light_curve
+    jaxoplanet_version: 0.2.0
+    sampler: NumPyro NUTS with explicit potential_fn
+- id: nuts_smoke_20_20
+  scope: One real-data NUTS execution smoke test; not a posterior-convergence experiment.
+  settings:
+    tic_id: '272090787'
+    gaia_source_id: '5213080743808714112'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    gaia_default: Six-dimensional marginal with h/k excluded; full eight-dimensional option is an uncalibrated sensitivity
+      check.
+    binary_light_time: true
+    baseline_prior_std: 0.02
+    jax_float64: true
+    transit_kernel: jaxoplanet.core.limb_dark.light_curve
+    jaxoplanet_version: 0.2.0
+    sampler: NumPyro NUTS with explicit potential_fn
+    seed: 272090787
+    warmup: 20
+    samples_per_chain: 20
+    chains: 1
+    max_tree_depth: 4
+    target_accept: 0.9
+    gaia_branch: 0
+    gaia_full: false
+    gaia_scale: 1.0
+    include_other: false
+- id: nuts_gpu_4x1000
+  scope: Saved production posterior and post-fit checks; fixed Gaia branch 0, direct cos(i)>0 draws, conditional
+    WD model.
+  settings:
+    tic_id: '272090787'
+    gaia_source_id: '5213080743808714112'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    gaia_default: Six-dimensional marginal with h/k excluded; full eight-dimensional option is an uncalibrated sensitivity
+      check.
+    binary_light_time: true
+    baseline_prior_std: 0.02
+    jax_float64: true
+    transit_kernel: jaxoplanet.core.limb_dark.light_curve
+    jaxoplanet_version: 0.2.0
+    sampler: NumPyro NUTS with explicit potential_fn
+    seed: 272090787
+    warmup: 1000
+    samples_per_chain: 1000
+    chains: 4
+    max_tree_depth: 10
+    target_accept: 0.9
+    gaia_branch: 0
+    gaia_full: false
+    gaia_scale: 1.0
+    include_other: false
+    chain_method: sequential
+    backend: CUDA A100
+    jax_version: 0.10.0
+    numpyro_version: 0.21.0
+    sed_in_likelihood: false
+    epoch_astrometry_in_likelihood: false
+equations:
+- id: wd_radius
+  revision: '2'
+  latex: R_2=R_{\rm CO,H}(M_2,T_2)
+  description: Finite-temperature WD radius closure.
+  scope: Montreal CO thick-H cooling tracks; log-radius interpolation described in wd.py. No extrapolation. JAX
+    out-of-grid values are NaN rather than silently extrapolated; bounded sampling stays inside the interpolation
+    domain. Derivatives change at grid knots.
+  symbols:
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+  evidence:
+  - cooling_grid
+  assumptions: []
+- id: passband_ratios
+  revision: '2'
+  latex: \ell_b=\left(\frac{R_2}{R_1}\right)^2\frac{\int \lambda S_b(\lambda)B_\lambda(T_2)\,d\lambda}{\int \lambda
+    S_b(\lambda)B_\lambda(T_1)\,d\lambda},\qquad b\in\{T,G\}
+  description: Photon-weighted blackbody passband flux ratios.
+  scope: SVO TESS.Red and Gaia DR3 G responses; the latter is a DR4 G proxy. Distinct lT/lG quantities are not equated.
+  symbols:
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+    t1:
+      latex: T_1
+      description: Primary effective temperature.
+      unit: K
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    lT:
+      latex: \ell_T
+      description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+      unit: '1'
+    lG:
+      latex: \ell_G
+      description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+      unit: '1'
+  evidence:
+  - passband_definition
+  assumptions:
+  - Blackbody spectra for both stars; no atmosphere lines or extinction.
+- id: kepler_scale
+  revision: '2'
+  latex: a^3=\frac{G_* (M_1+M_2)P^2}{4\pi^2}
+  description: Two-body orbit scale.
+  scope: G_* is G expressed in R_sun^3 M_sun^-1 day^-2; constants are unit-converted in code.
+  symbols:
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: eccentricity
+  revision: '2'
+  latex: e^2=h^2+k^2
+  description: Nonsingular fitted eccentricity coordinates.
+  scope: Eccentricity is a diagnostic. Physical predictions do not use atan2(k,h), so the circular orbit is regular
+    in h,k.
+  symbols:
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: kepler_phase
+  revision: '2'
+  latex: \lambda(t)=\lambda_0+\frac{2\pi(t-t_0)}P,\qquad F-h\sin F+k\cos F=\lambda
+  description: Nonsingular shared Kepler phase.
+  scope: Ten fixed Newton iterations solve the eccentric-longitude equation over the restricted h/k domain. Angles
+    may wrap without changing physical observables.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    tref:
+      latex: t_0
+      description: Reference epoch BTJD 1488.762167.
+      unit: day
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    lambda0:
+      latex: \lambda_0
+      description: Primary mean longitude at reference epoch.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    F:
+      latex: F
+      description: Eccentric longitude E+omega, solved without evaluating the undefined omega of a circular orbit.
+      unit: rad
+    mean_longitude:
+      latex: \lambda
+      description: Mean longitude at the evaluated time.
+      unit: rad
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: geometry
+  revision: '2'
+  latex: r=|\boldsymbol r|,\qquad z_{\rm geo}=r_z,\qquad d_{\rm geo}=|\boldsymbol r_\perp|
+  description: Instantaneous geometry from the nonsingular orbit.
+  scope: Apparent geometry still uses separate retarded component positions.
+  symbols:
+    relative_vector:
+      latex: \boldsymbol r
+      description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North,
+        East and line-of-sight away.
+      unit: R_sun
+    sep:
+      latex: r
+      description: Three-dimensional component separation.
+      unit: R_sun
+    z_geo:
+      latex: "z_{\rm geo}"
+      description: Instantaneous line-of-sight relative separation; positive for primary far conjunction.
+      unit: R_sun
+    d_geo:
+      latex: "d_{\rm geo}"
+      description: Instantaneous projected component separation.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: einstein_radius
+  revision: '2'
+  latex: R_E^2=\frac{4G_*M_2\max(z,0)}{c_*^2}
+  description: Source-plane Einstein radius.
+  scope: c_* is c in R_sun day^-1; source and lens are at almost the same distance from the observer.
+  symbols:
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    z:
+      latex: z
+      description: Positive line-of-sight separation when the WD is in front.
+      unit: R_sun
+    RE:
+      latex: R_E
+      description: Einstein radius projected to the source plane.
+      unit: R_sun
+  evidence:
+  - kawahara2018
+  - implementation_definition
+  assumptions: []
+- id: limb_darkening
+  revision: '2'
+  latex: u_1=2\sqrt{q_1}q_2,\qquad u_2=\sqrt{q_1}(1-2q_2)
+  description: Quadratic primary limb darkening.
+  scope: q1 and q2 each lie in [0,1]; WD occultation uses a uniform disk.
+  symbols:
+    q1:
+      latex: q_1
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    q2:
+      latex: q_2
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    u1:
+      latex: u_1
+      description: Primary linear limb-darkening coefficient.
+      unit: '1'
+    u2:
+      latex: u_2
+      description: Primary quadratic limb-darkening coefficient.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: pulse_and_eclipse
+  revision: '2'
+  latex: f(t)=1+\frac{{\bf1}_{z>0}\left[2D(d/R_1,R_E/R_1;u_1,u_2)-D(d/R_1,R_2/R_1;u_1,u_2)\right]-{\bf1}_{z<0}\ell_T
+    O(d;R_1,R_2)}{(1+\ell_T)(1+c_3)}
+  description: Self-lensing pulse, WD transit and secondary occultation in one light curve.
+  scope: D is the fractional flux blocked by a dark disk on the limb-darkened primary; O is the obscured fraction
+    of the uniform WD disk. This is the small-Einstein-radius inverted-transit approximation, not exact finite-source
+    ray tracing. D is now evaluated by the jaxoplanet polynomial limb-darkening kernel (order 40), rather than the
+    original annular quadrature; the physical lens approximation is unchanged.
+  symbols:
+    flux:
+      latex: f
+      description: Instantaneous normalized TESS binary plus contaminating flux.
+      unit: '1'
+    z:
+      latex: z
+      description: Positive line-of-sight separation when the WD is in front.
+      unit: R_sun
+    d:
+      latex: d
+      description: Sky-plane component separation.
+      unit: R_sun
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+    RE:
+      latex: R_E
+      description: Einstein radius projected to the source plane.
+      unit: R_sun
+    u1:
+      latex: u_1
+      description: Primary linear limb-darkening coefficient.
+      unit: '1'
+    u2:
+      latex: u_2
+      description: Primary quadratic limb-darkening coefficient.
+      unit: '1'
+    lT:
+      latex: \ell_T
+      description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+      unit: '1'
+    third:
+      latex: c_3
+      description: Residual third light divided by the total unobscured binary flux in TESS.
+      unit: '1'
+  evidence:
+  - kawahara2018
+  - implementation_definition
+  - jaxoplanet_kernel
+  assumptions: []
+- id: exposure_integration
+  revision: '2'
+  latex: f_{\rm exp}(t)=\frac1{\Delta t}\int_{t-\Delta t/2}^{t+\Delta t/2}f(t^\prime)\,dt^\prime
+  description: Finite exposure integration.
+  scope: 31-point Gauss-Legendre exposure quadrature by default, with order static for JIT. The transit kernel order
+    is 40.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    exposure:
+      latex: \Delta t
+      description: Exposure duration for the photometric datum.
+      unit: day
+    flux:
+      latex: f
+      description: Instantaneous normalized TESS binary plus contaminating flux.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_orbit
+  revision: '2'
+  latex: v_1(t)=\gamma+\eta a\frac{M_2}{M_1+M_2}\sqrt{1-\cos^2i}\frac{2\pi}{P}\frac{(1-\beta h^2)\cos F-\beta hk\sin
+    F}{1-h\cos F-k\sin F},\quad\beta=\frac1{1+\sqrt{1-h^2-k^2}}
+  description: Primary RV from the analytic time derivative of the nonsingular orbit.
+  scope: F is evaluated at retarded primary emission time. eta converts solar radii/day to km/s; code uses AU/day
+    conversion. No RV-derived mass prior is added.
+  symbols:
+    rv:
+      latex: v_1
+      description: Predicted primary radial velocity; positive means receding.
+      unit: km s^-1
+    gamma:
+      latex: \gamma
+      description: Systemic radial velocity.
+      unit: km s^-1
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    F:
+      latex: F
+      description: Eccentric longitude E+omega, solved without evaluating the undefined omega of a circular orbit.
+      unit: rad
+    t1em:
+      latex: "t_{1,\rm em}"
+      description: Retarded primary emission time for the observed datum.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: photocentre
+  revision: '2'
+  latex: a_0=\varpi\frac{a}{\mathrm{AU}/R_\odot}\left|\frac{M_2}{M_1+M_2}-\frac{\ell_G}{1+\ell_G}\right|
+  description: Luminous-companion Gaia photocentre orbit.
+  scope: Photocentre is not identified with the primary orbit when companion G light is nonzero.
+  symbols:
+    a0:
+      latex: a_0
+      description: Gaia G photocentre semimajor axis.
+      unit: mas
+    parallax:
+      latex: \varpi
+      description: True parallax.
+      unit: mas
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    lG:
+      latex: \ell_G
+      description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: gaia_vector
+  revision: '2'
+  latex: \boldsymbol g=\left(\varpi+b_\varpi,a_0,\arccos(\cos i),\Omega,h,k,P,\lambda_{\rm ref}\right)
+  description: Nonsingular Gaia catalogue observable vector.
+  scope: lambda_ref is propagated from lambda0 at tref to the documented Gaia reference epoch. The node/periastron
+    ambiguity is evaluated by separate branches. Angular residuals are wrapped.
+  symbols:
+    gmodel:
+      latex: \boldsymbol{g}
+      description: Predicted nonsingular astrometric catalogue vector.
+      unit: mixed
+    parallax:
+      latex: \varpi
+      description: True parallax.
+      unit: mas
+    pbias:
+      latex: b_\varpi
+      description: Additive catalogue parallax bias.
+      unit: mas
+    a0:
+      latex: a_0
+      description: Gaia G photocentre semimajor axis.
+      unit: mas
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    node:
+      latex: \Omega
+      description: Longitude of ascending node in the adopted astrometric convention.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    lambda0:
+      latex: \lambda_0
+      description: Primary mean longitude at reference epoch.
+      unit: rad
+    tref:
+      latex: t_0
+      description: Reference epoch BTJD 1488.762167.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: phot_noise
+  revision: '2'
+  latex: (C_f)_{ij}=(\sigma_{f,i}^2+s_f^2)\delta_{ij}+A_r^2\exp[-|t_i-t_j|/\tau_r]
+  description: Per-window white plus exponentially correlated photometric noise.
+  scope: Windows are conditionally independent; hyperparameters may be shared. Correlation is not a calibrated description
+    of all TESS systematics.
+  symbols:
+    Cphot:
+      latex: C_f
+      description: Per-window covariance including white and exponential correlated noise.
+      unit: '1'
+    ephot:
+      latex: \boldsymbol{\sigma}_f
+      description: Photometric point standard errors.
+      unit: '1'
+    jphot:
+      latex: s_f
+      description: Additional normalized photometric white-noise standard deviation.
+      unit: '1'
+    redamp:
+      latex: A_r
+      description: Correlated photometric noise amplitude.
+      unit: '1'
+    redtau:
+      latex: \tau_r
+      description: Exponential photometric correlation timescale.
+      unit: day
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: baseline_profile
+  revision: '2'
+  latex: \mu_i=f_{{\rm exp},i}+\sum_{j=0}^2X_{ij}\beta_j,\quad X_{ij}=f_{{\rm exp},i}(t_i-t_c)^j,\quad\beta_j\sim\mathcal
+    N(0,0.02^2)
+  description: Gaussian local multiplicative quadratic baseline model.
+  scope: t_c is the stored event-window center. The numeric standard deviation 0.02 applies in day-based polynomial
+    coordinates (units 1, day^-1, day^-2). Coefficients are marginalized, not fitted as independent physical parameters.
+  symbols:
+    photmean:
+      latex: \boldsymbol{\mu}
+      description: Conditional photometric mean before integrating over local baseline coefficients.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    baseline:
+      latex: \boldsymbol{\beta}
+      description: Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.
+      unit: mixed
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_noise
+  revision: '2'
+  latex: (C_v)_{ij}=(\sigma_{v,i}^2+s_v^2)\delta_{ij}
+  description: Epoch RV noise and jitter.
+  scope: Published valid epoch errors with an additional fitted nonnegative jitter.
+  symbols:
+    Crv:
+      latex: C_v
+      description: Independent RV covariance including jitter.
+      unit: km^2 s^-2
+    erv:
+      latex: \boldsymbol{\sigma}_v
+      description: Published epoch radial velocity standard errors.
+      unit: km s^-1
+    jrv:
+      latex: s_v
+      description: Additional RV white-noise standard deviation.
+      unit: km s^-1
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: phot_likelihood
+  revision: '2'
+  latex: \log L_f=-\frac12\sum_w\left[(\boldsymbol y_w-\boldsymbol f_{{\rm exp},w})^T\widetilde C_{f,w}^{-1}(\boldsymbol
+    y_w-\boldsymbol f_{{\rm exp},w})+\log|\widetilde C_{f,w}|+n_w\log(2\pi)\right]
+  description: Normalized Gaussian photometric likelihood.
+  scope: Every selected TESS window enters once; derived amplitudes or secondary S/N estimates are not added as
+    independent data.
+  symbols:
+    ellphot:
+      latex: \log L_f
+      description: Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.
+      unit: '1'
+    photobs:
+      latex: \boldsymbol{y}
+      description: Observed normalized per-window TESS photometry.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    Ctotal:
+      latex: \widetilde C_f
+      description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_likelihood
+  revision: '2'
+  latex: \log L_v=-\frac12\left[(\boldsymbol v_{\rm obs}-\boldsymbol v_1)^TC_v^{-1}(\boldsymbol v_{\rm obs}-\boldsymbol
+    v_1)+\log|C_v|+n_v\log(2\pi)\right]
+  description: Normalized Gaussian epoch RV likelihood.
+  scope: 40 valid Gaia epoch RVs; same RVs are not additionally entered through fitted K, mass function, or an RV
+    orbital summary.
+  symbols:
+    ellrv:
+      latex: \log L_v
+      description: Gaussian epoch-RV log likelihood.
+      unit: '1'
+    rvobs:
+      latex: \boldsymbol{v}_{\rm obs}
+      description: Calibrated Gaia epoch radial velocities.
+      unit: km s^-1
+    rv:
+      latex: v_1
+      description: Predicted primary radial velocity; positive means receding.
+      unit: km s^-1
+    Crv:
+      latex: C_v
+      description: Independent RV covariance including jitter.
+      unit: km^2 s^-2
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: gaia_likelihood
+  revision: '2'
+  latex: \log L_G=-\frac12\left[(H\Delta\boldsymbol g)^T(s_G^2HC_GH^T)^{-1}(H\Delta\boldsymbol g)+\log|s_G^2HC_GH^T|+n_G\log(2\pi)\right],\quad\Delta\boldsymbol
+    g=\boldsymbol g-\widehat{\boldsymbol g}
+  description: Full-covariance Gaussian Gaia catalogue constraint.
+  scope: Default H selects [parallax,a0,inclination,node,period,lambda_ref], retaining their full marginal 6x6 covariance;
+    h/k are omitted because a low-eccentricity linear Gaussian transform is not calibrated. Optional full mode selects
+    all eight dimensions. This is not an epoch-astrometry refit.
+  symbols:
+    ellgaia:
+      latex: \log L_G
+      description: Gaussian transformed Gaia orbital-solution log likelihood.
+      unit: '1'
+    gmodel:
+      latex: \boldsymbol{g}
+      description: Predicted nonsingular astrometric catalogue vector.
+      unit: mixed
+    gobs:
+      latex: \widehat{\boldsymbol{g}}
+      description: Observed transformed Gaia solution vector; order and units in data metadata.
+      unit: mixed
+    Cg:
+      latex: C_G
+      description: Full transformed Gaia catalogue covariance.
+      unit: mixed^2
+    gscale:
+      latex: s_G
+      description: User-selected Gaia covariance inflation factor.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: posterior
+  revision: '2'
+  latex: \log p=\log L_f+\log L_v+\log L_G+\log\pi
+  description: Joint objective in shared physical parameters.
+  scope: Prior densities and parameter bounds are specified by the versioned fit implementation and configuration.
+    Separate discrete astrometric branches must be compared.
+  symbols:
+    logpost:
+      latex: \log p
+      description: Joint log posterior up to a parameter-independent constant.
+      unit: '1'
+    ellphot:
+      latex: \log L_f
+      description: Gaussian photometric log likelihood with local baselines profiled.
+      unit: '1'
+    ellrv:
+      latex: \log L_v
+      description: Gaussian epoch-RV log likelihood.
+      unit: '1'
+    ellgaia:
+      latex: \log L_G
+      description: Gaussian transformed Gaia orbital-solution log likelihood.
+      unit: '1'
+    logprior:
+      latex: \log\pi
+      description: Adopted parameter prior log density in the fitted coordinates.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: oriented_orbit
+  revision: '2'
+  latex: \boldsymbol r=a\left(\begin{array}{c}\cos\Omega X-\sin\Omega\cos i\,Y\\\sin\Omega X+\cos\Omega\cos i\,Y\\\sqrt{1-\cos^2i}\,Y\end{array}\right),\quad
+    X=(1-\beta k^2)\cos F+\beta hk\sin F-h,\quad Y=(1-\beta h^2)\sin F+\beta hk\cos F-k,\quad\beta=\frac1{1+\sqrt{1-h^2-k^2}}
+  description: Nonsingular primary-direction orbit in North, East and receding coordinates.
+  scope: Avoids periastron-angle singularities at h=k=0. The physical vector uses converted solar radii; code returns
+    dimensionless position and its time derivative, then multiplies by AU.
+  symbols:
+    relative_vector:
+      latex: \boldsymbol r
+      description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North,
+        East and line-of-sight away.
+      unit: R_sun
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    node:
+      latex: \Omega
+      description: Longitude of ascending node in the adopted astrometric convention.
+      unit: rad
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    F:
+      latex: F
+      description: Eccentric longitude E+omega, solved without evaluating the undefined omega of a circular orbit.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+  evidence:
+  - implementation_definition
+- id: retarded_geometry
+  revision: '2'
+  latex: t_{j,\rm em}=t-\frac{x_{j,z}}{c_*},\quad \boldsymbol x_1=\frac{M_2}{M_1+M_2}\boldsymbol r(t_{1,\rm em}),\quad
+    \boldsymbol x_2=-\frac{M_1}{M_1+M_2}\boldsymbol r(t_{2,\rm em}),\quad z=(\boldsymbol x_1-\boldsymbol x_2)_z,\quad
+    d=| (\boldsymbol x_1-\boldsymbol x_2)_\perp |
+  description: First-order binary light-travel correction to apparent component positions.
+  scope: Three fixed-point iterations are used by default. This is an apparent-position approximation, not relativistic
+    photon ray tracing.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    t1em:
+      latex: "t_{1,\rm em}"
+      description: Retarded primary emission time for the observed datum.
+      unit: day
+    t2em:
+      latex: "t_{2,\rm em}"
+      description: Retarded WD emission time for the observed datum.
+      unit: day
+    position1:
+      latex: \boldsymbol x_1
+      description: Primary barycentric apparent position evaluated at its retarded time.
+      unit: R_sun
+    position2:
+      latex: \boldsymbol x_2
+      description: WD barycentric apparent position evaluated at its retarded time.
+      unit: R_sun
+    relative_vector:
+      latex: \boldsymbol r
+      description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North,
+        East and line-of-sight away.
+      unit: R_sun
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    z:
+      latex: z
+      description: Apparent line-of-sight separation from retarded component positions; positive when the WD is
+        foreground.
+      unit: R_sun
+    d:
+      latex: d
+      description: Apparent projected separation from retarded component positions.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+- id: baseline_marginalization
+  revision: '2'
+  latex: \boldsymbol y\sim\mathcal N(\boldsymbol f_{\rm exp},\widetilde C_f),\qquad \widetilde C_f=C_f+0.02^2XX^T,\qquad
+    X_{ij}=f_{{\rm exp},i}(t_i-t_c)^j
+  description: Analytically integrate the Gaussian local baseline coefficients.
+  scope: The implementation uses OU innovations plus the Woodbury identity and matrix determinant lemma, retaining
+    parameter-dependent normalization.
+  symbols:
+    photobs:
+      latex: \boldsymbol{y}
+      description: Observed normalized per-window TESS photometry.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    Ctotal:
+      latex: \widetilde C_f
+      description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+      unit: '1'
+    Cphot:
+      latex: C_f
+      description: Per-window covariance including white and exponential correlated noise.
+      unit: '1'
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+- id: parameter_priors
+  revision: '2'
+  latex: \pi\propto\mathcal N(M_1;\mu_M,\sigma_M^2)\mathcal N(R_1;\mu_R,\sigma_R^2)\mathcal N(T_1;\mu_T,\sigma_T^2)\mathcal
+    N(b_\varpi;b_0,0.02^2)\operatorname{HN}(c_3;0.03)\operatorname{HN}(s_v;1)\operatorname{HN}(s_f;10^{-3})\operatorname{HN}(A_r;2\times10^{-3})\frac1{T_2}\,\pi_{\rm
+    bounds}
+  description: Declared priors and fitted-coordinate Jacobians.
+  scope: TIC mass/radius Gaussian errors have 15% floors; TIC temperature error has a 200 K floor. Parallax-bias
+    uncertainty is an assumed 0.02 mas. Uniform h,k independently on [-0.10,0.10] means p(e) proportional to e below
+    0.1, then a taper near the square corners; it is not uniform e. The separate e<0.15 check is redundant within
+    these bounds. Uniform cosi and q1/q2 within implementation bounds; uniform log T2 and log correlation time.
+    Positive noise amplitudes use log coordinates with +log(amplitude) Jacobians. SPECS supplies additional finite
+    search bounds.
+  symbols:
+    logprior:
+      latex: \log\pi
+      description: Adopted parameter prior log density in the fitted coordinates.
+      unit: '1'
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    t1:
+      latex: T_1
+      description: Primary effective temperature.
+      unit: K
+    pbias:
+      latex: b_\varpi
+      description: Additive catalogue parallax bias.
+      unit: mas
+    third:
+      latex: c_3
+      description: Residual third light divided by the total unobscured binary flux in TESS.
+      unit: '1'
+    jrv:
+      latex: s_v
+      description: Additional RV white-noise standard deviation.
+      unit: km s^-1
+    jphot:
+      latex: s_f
+      description: Additional normalized photometric white-noise standard deviation.
+      unit: '1'
+    redamp:
+      latex: A_r
+      description: Correlated photometric noise amplitude.
+      unit: '1'
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    q1:
+      latex: q_1
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    q2:
+      latex: q_2
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    redtau:
+      latex: \tau_r
+      description: Exponential photometric correlation timescale.
+      unit: day
+  evidence:
+  - implementation_definition
+- id: rv_amplitude
+  revision: '2'
+  latex: K_1=\eta\frac{2\pi a}P\frac{M_2}{M_1+M_2}\frac{\sqrt{1-\cos^2i}}{\sqrt{1-h^2-k^2}}
+  description: Reported RV semi-amplitude.
+  scope: Derived from the same masses and orbit, not an independent parameter or datum.
+  symbols:
+    K:
+      latex: K_1
+      description: Primary radial-velocity semi-amplitude.
+      unit: km s^-1
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+  evidence:
+  - implementation_definition
+- id: sampler_coordinates
+  revision: '2'
+  latex: \vartheta_j=L_j+W_j\operatorname{sigmoid}(c_j+s_j\xi_j),\qquad\log|J|=\sum_j[\log W_j+\log s_j+\log\sigma(c_j+s_j\xi_j)+\log\sigma(-c_j-s_j\xi_j)]
+  description: Affine-logit coordinate transform with its exact density Jacobian.
+  scope: 'L,W,c,s are fixed by SPECS: W=upper-lower, c=logit((nominal-L)/W), s=nominal_scale/[W f0(1-f0)]. KEYS
+    orders the existing 21 parameter coordinates, including log-noise amplitudes. This Jacobian is distinct from
+    the existing noise-prior Jacobians.'
+  symbols:
+    physical_vector:
+      latex: \boldsymbol\vartheta
+      description: Ordered vector of the 21 existing physical/log-noise parameters, using KEYS from fit.py.
+      unit: mixed
+    coordinates:
+      latex: \boldsymbol\xi
+      description: Unconstrained affine-logit coordinates sampled by NUTS.
+      unit: '1'
+    logjac:
+      latex: \log|J|
+      description: Log absolute Jacobian from unconstrained coordinates to the existing parameter coordinates.
+      unit: '1'
+  evidence:
+  - implementation_definition
+- id: nuts_potential
+  revision: '2'
+  latex: U(\boldsymbol\xi)=-\log p(\boldsymbol\vartheta(\boldsymbol\xi)) -\log|J|
+  description: Potential supplied directly to NumPyro NUTS.
+  scope: NUTS(potential_fn=...) receives the unconstrained vector; no additional NumPyro sample-site priors duplicate
+    the physical prior. The sampler itself is an algorithm, not a new physical model.
+  symbols:
+    potential:
+      latex: U
+      description: NUTS potential energy, including the coordinate Jacobian exactly once.
+      unit: '1'
+    coordinates:
+      latex: \boldsymbol\xi
+      description: Unconstrained affine-logit coordinates sampled by NUTS.
+      unit: '1'
+    physical_vector:
+      latex: \boldsymbol\vartheta
+      description: Ordered vector of the 21 existing physical/log-noise parameters, using KEYS from fit.py.
+      unit: mixed
+    logpost:
+      latex: \log p
+      description: Joint log posterior up to a parameter-independent constant.
+      unit: '1'
+    logjac:
+      latex: \log|J|
+      description: Log absolute Jacobian from unconstrained coordinates to the existing parameter coordinates.
+      unit: '1'
+  evidence:
+  - implementation_definition
+- id: parameter_vector_mapping
+  revision: '2'
+  latex: \boldsymbol\vartheta=(P,\lambda_0,h,k,\cos i,\Omega,M_1,R_1,T_1,M_2,T_2,\varpi,\gamma,q_1,q_2,c_3,b_\varpi,\log
+    s_v,\log s_f,\log A_r,\log\tau_r)
+  description: Explicit ordering that connects the sampled vector to every physical/noise model quantity.
+  scope: Order equals KEYS in fit.py. Logarithms act on the numerical amplitudes in the declared units (km/s for
+    RV jitter and days for correlation time). The physical prior already includes log-noise amplitude Jacobians;
+    the affine-logit transform adds its own distinct Jacobian.
+  symbols:
+    physical_vector:
+      latex: \boldsymbol\vartheta
+      description: Ordered vector of the 21 existing physical/log-noise parameters, using KEYS from fit.py.
+      unit: mixed
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    lambda0:
+      latex: \lambda_0
+      description: Primary mean longitude at reference epoch.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    node:
+      latex: \Omega
+      description: Longitude of ascending node in the adopted astrometric convention.
+      unit: rad
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    t1:
+      latex: T_1
+      description: Primary effective temperature.
+      unit: K
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    parallax:
+      latex: \varpi
+      description: True parallax.
+      unit: mas
+    gamma:
+      latex: \gamma
+      description: Systemic radial velocity.
+      unit: km s^-1
+    q1:
+      latex: q_1
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    q2:
+      latex: q_2
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    third:
+      latex: c_3
+      description: Residual third light divided by the total unobscured binary flux in TESS.
+      unit: '1'
+    pbias:
+      latex: b_\varpi
+      description: Additive catalogue parallax bias.
+      unit: mas
+    jrv:
+      latex: s_v
+      description: Additional RV white-noise standard deviation.
+      unit: km s^-1
+    jphot:
+      latex: s_f
+      description: Additional normalized photometric white-noise standard deviation.
+      unit: '1'
+    redamp:
+      latex: A_r
+      description: Correlated photometric noise amplitude.
+      unit: '1'
+    redtau:
+      latex: \tau_r
+      description: Exponential photometric correlation timescale.
+      unit: day
+  evidence:
+  - implementation_definition
+quantities:
+- id: time
+  revision: '2'
+  latex: t
+  description: Barycentric observation time, BJD(TDB) minus 2457000.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: period
+  revision: '2'
+  latex: P
+  description: Orbital period.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: lambda0
+  revision: '2'
+  latex: \lambda_0
+  description: Primary mean longitude at reference epoch.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: tref
+  revision: '2'
+  latex: t_0
+  description: Reference epoch BTJD 1488.762167.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: h
+  revision: '2'
+  latex: h
+  description: Eccentricity times cosine of primary argument of periastron.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: k
+  revision: '2'
+  latex: k
+  description: Eccentricity times sine of primary argument of periastron.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: cosi
+  revision: '2'
+  latex: \cos i
+  description: Cosine of orbital inclination.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: node
+  revision: '2'
+  latex: \Omega
+  description: Longitude of ascending node in the adopted astrometric convention.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: m1
+  revision: '2'
+  latex: M_1
+  description: Primary stellar mass.
+  unit: M_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: m2
+  revision: '2'
+  latex: M_2
+  description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+  unit: M_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: r1
+  revision: '2'
+  latex: R_1
+  description: Primary stellar photospheric radius.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: t1
+  revision: '2'
+  latex: T_1
+  description: Primary effective temperature.
+  unit: K
+  domain: The same unresolved binary and adopted orbit.
+- id: t2
+  revision: '2'
+  latex: T_2
+  description: WD effective temperature, shared by the radius grid and flux ratios.
+  unit: K
+  domain: The same unresolved binary and adopted orbit.
+- id: r2
+  revision: '2'
+  latex: R_2
+  description: WD radius interpolated from the finite-temperature cooling grid.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: e
+  revision: '2'
+  latex: e
+  description: Orbital eccentricity.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: a
+  revision: '2'
+  latex: a
+  description: Relative semimajor axis.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: sep
+  revision: '2'
+  latex: r
+  description: Three-dimensional component separation.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: z
+  revision: '2'
+  latex: z
+  description: Apparent line-of-sight separation from retarded component positions; positive when the WD is foreground.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: d
+  revision: '2'
+  latex: d
+  description: Apparent projected separation from retarded component positions.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: RE
+  revision: '2'
+  latex: R_E
+  description: Einstein radius projected to the source plane.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: lT
+  revision: '2'
+  latex: \ell_T
+  description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: lG
+  revision: '2'
+  latex: \ell_G
+  description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: q1
+  revision: '2'
+  latex: q_1
+  description: Kipping quadratic limb-darkening parameter.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: q2
+  revision: '2'
+  latex: q_2
+  description: Kipping quadratic limb-darkening parameter.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: u1
+  revision: '2'
+  latex: u_1
+  description: Primary linear limb-darkening coefficient.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: u2
+  revision: '2'
+  latex: u_2
+  description: Primary quadratic limb-darkening coefficient.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: third
+  revision: '2'
+  latex: c_3
+  description: Residual third light divided by the total unobscured binary flux in TESS.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: flux
+  revision: '2'
+  latex: f
+  description: Instantaneous normalized TESS binary plus contaminating flux.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: integrated
+  revision: '2'
+  latex: "f_{\rm exp}"
+  description: Exposure-integrated normalized TESS flux.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: exposure
+  revision: '2'
+  latex: \Delta t
+  description: Exposure duration for the photometric datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: K
+  revision: '2'
+  latex: K_1
+  description: Primary radial-velocity semi-amplitude.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: gamma
+  revision: '2'
+  latex: \gamma
+  description: Systemic radial velocity.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: rv
+  revision: '2'
+  latex: v_1
+  description: Predicted primary radial velocity; positive means receding.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: parallax
+  revision: '2'
+  latex: \varpi
+  description: True parallax.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: pbias
+  revision: '2'
+  latex: b_\varpi
+  description: Additive catalogue parallax bias.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: a0
+  revision: '2'
+  latex: a_0
+  description: Gaia G photocentre semimajor axis.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: gmodel
+  revision: '2'
+  latex: \boldsymbol{g}
+  description: Predicted nonsingular astrometric catalogue vector.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: gobs
+  revision: '2'
+  latex: \widehat{\boldsymbol{g}}
+  description: Observed transformed Gaia solution vector; order and units in data metadata.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: Cg
+  revision: '2'
+  latex: C_G
+  description: Full transformed Gaia catalogue covariance.
+  unit: mixed^2
+  domain: The same unresolved binary and adopted orbit.
+- id: gscale
+  revision: '2'
+  latex: s_G
+  description: User-selected Gaia covariance inflation factor.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: photobs
+  revision: '2'
+  latex: \boldsymbol{y}
+  description: Observed normalized per-window TESS photometry.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: photmean
+  revision: '2'
+  latex: \boldsymbol{\mu}
+  description: Conditional photometric mean before integrating over local baseline coefficients.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: rvobs
+  revision: '2'
+  latex: \boldsymbol{v}_{\rm obs}
+  description: Calibrated Gaia epoch radial velocities.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: erv
+  revision: '2'
+  latex: \boldsymbol{\sigma}_v
+  description: Published epoch radial velocity standard errors.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: ephot
+  revision: '2'
+  latex: \boldsymbol{\sigma}_f
+  description: Photometric point standard errors.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: jrv
+  revision: '2'
+  latex: s_v
+  description: Additional RV white-noise standard deviation.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: jphot
+  revision: '2'
+  latex: s_f
+  description: Additional normalized photometric white-noise standard deviation.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: redamp
+  revision: '2'
+  latex: A_r
+  description: Correlated photometric noise amplitude.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: redtau
+  revision: '2'
+  latex: \tau_r
+  description: Exponential photometric correlation timescale.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: Cphot
+  revision: '2'
+  latex: C_f
+  description: Per-window covariance including white and exponential correlated noise.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: Crv
+  revision: '2'
+  latex: C_v
+  description: Independent RV covariance including jitter.
+  unit: km^2 s^-2
+  domain: The same unresolved binary and adopted orbit.
+- id: baseline
+  revision: '2'
+  latex: \boldsymbol{\beta}
+  description: Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: ellphot
+  revision: '2'
+  latex: \log L_f
+  description: Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: ellrv
+  revision: '2'
+  latex: \log L_v
+  description: Gaussian epoch-RV log likelihood.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: ellgaia
+  revision: '2'
+  latex: \log L_G
+  description: Gaussian transformed Gaia orbital-solution log likelihood.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: logprior
+  revision: '2'
+  latex: \log\pi
+  description: Adopted parameter prior log density in the fitted coordinates.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: logpost
+  revision: '2'
+  latex: \log p
+  description: Joint log posterior up to a parameter-independent constant.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: z_geo
+  revision: '2'
+  latex: "z_{\rm geo}"
+  description: Instantaneous line-of-sight relative separation; positive for primary far conjunction.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: d_geo
+  revision: '2'
+  latex: "d_{\rm geo}"
+  description: Instantaneous projected component separation.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: t1em
+  revision: '2'
+  latex: "t_{1,\rm em}"
+  description: Retarded primary emission time for the observed datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: t2em
+  revision: '2'
+  latex: "t_{2,\rm em}"
+  description: Retarded WD emission time for the observed datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: relative_vector
+  revision: '2'
+  latex: \boldsymbol r
+  description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North, East
+    and line-of-sight away.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: position1
+  revision: '2'
+  latex: \boldsymbol x_1
+  description: Primary barycentric apparent position evaluated at its retarded time.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: position2
+  revision: '2'
+  latex: \boldsymbol x_2
+  description: WD barycentric apparent position evaluated at its retarded time.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: Ctotal
+  revision: '2'
+  latex: \widetilde C_f
+  description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: F
+  revision: '2'
+  latex: F
+  description: Eccentric longitude E+omega, solved without evaluating the undefined omega of a circular orbit.
+  unit: rad
+  domain: The same binary and its HMC parameterization.
+- id: mean_longitude
+  revision: '2'
+  latex: \lambda
+  description: Mean longitude at the evaluated time.
+  unit: rad
+  domain: The same binary and its HMC parameterization.
+- id: coordinates
+  revision: '2'
+  latex: \boldsymbol\xi
+  description: Unconstrained affine-logit coordinates sampled by NUTS.
+  unit: '1'
+  domain: The same binary and its HMC parameterization.
+- id: physical_vector
+  revision: '2'
+  latex: \boldsymbol\vartheta
+  description: Ordered vector of the 21 existing physical/log-noise parameters, using KEYS from fit.py.
+  unit: mixed
+  domain: The same binary and its HMC parameterization.
+- id: logjac
+  revision: '2'
+  latex: \log|J|
+  description: Log absolute Jacobian from unconstrained coordinates to the existing parameter coordinates.
+  unit: '1'
+  domain: The same binary and its HMC parameterization.
+- id: potential
+  revision: '2'
+  latex: U
+  description: NUTS potential energy, including the coordinate Jacobian exactly once.
+  unit: '1'
+  domain: The same binary and its HMC parameterization.
+mathematical_models:
+- id: joint_slb
+  revision: '2'
+  description: Differentiable JAX realization of the same finite-temperature WD binary model, with explicit HMC
+    sampling coordinates.
+  scope: Adopted exploratory model; parameter definitions, source-specific units, approximations and likelihood
+    normalization are explicit. The graph is a declaration, not an automatically executable solver.
+  quantities:
+    time:
+      quantity:
+        id: time
+        revision: '2'
+      role: coordinate
+    period:
+      quantity:
+        id: period
+        revision: '2'
+      role: derived
+    lambda0:
+      quantity:
+        id: lambda0
+        revision: '2'
+      role: derived
+    tref:
+      quantity:
+        id: tref
+        revision: '2'
+      role: input
+    h:
+      quantity:
+        id: h
+        revision: '2'
+      role: derived
+    k:
+      quantity:
+        id: k
+        revision: '2'
+      role: derived
+    cosi:
+      quantity:
+        id: cosi
+        revision: '2'
+      role: derived
+    node:
+      quantity:
+        id: node
+        revision: '2'
+      role: derived
+    m1:
+      quantity:
+        id: m1
+        revision: '2'
+      role: derived
+    m2:
+      quantity:
+        id: m2
+        revision: '2'
+      role: derived
+    r1:
+      quantity:
+        id: r1
+        revision: '2'
+      role: derived
+    t1:
+      quantity:
+        id: t1
+        revision: '2'
+      role: derived
+    t2:
+      quantity:
+        id: t2
+        revision: '2'
+      role: derived
+    r2:
+      quantity:
+        id: r2
+        revision: '2'
+      role: derived
+    e:
+      quantity:
+        id: e
+        revision: '2'
+      role: derived
+    a:
+      quantity:
+        id: a
+        revision: '2'
+      role: derived
+    sep:
+      quantity:
+        id: sep
+        revision: '2'
+      role: derived
+    z:
+      quantity:
+        id: z
+        revision: '2'
+      role: derived
+    d:
+      quantity:
+        id: d
+        revision: '2'
+      role: derived
+    RE:
+      quantity:
+        id: RE
+        revision: '2'
+      role: derived
+    lT:
+      quantity:
+        id: lT
+        revision: '2'
+      role: derived
+    lG:
+      quantity:
+        id: lG
+        revision: '2'
+      role: derived
+    q1:
+      quantity:
+        id: q1
+        revision: '2'
+      role: derived
+    q2:
+      quantity:
+        id: q2
+        revision: '2'
+      role: derived
+    u1:
+      quantity:
+        id: u1
+        revision: '2'
+      role: derived
+    u2:
+      quantity:
+        id: u2
+        revision: '2'
+      role: derived
+    third:
+      quantity:
+        id: third
+        revision: '2'
+      role: derived
+    flux:
+      quantity:
+        id: flux
+        revision: '2'
+      role: derived
+    integrated:
+      quantity:
+        id: integrated
+        revision: '2'
+      role: derived
+    exposure:
+      quantity:
+        id: exposure
+        revision: '2'
+      role: input
+    K:
+      quantity:
+        id: K
+        revision: '2'
+      role: derived
+    gamma:
+      quantity:
+        id: gamma
+        revision: '2'
+      role: derived
+    rv:
+      quantity:
+        id: rv
+        revision: '2'
+      role: derived
+    parallax:
+      quantity:
+        id: parallax
+        revision: '2'
+      role: derived
+    pbias:
+      quantity:
+        id: pbias
+        revision: '2'
+      role: derived
+    a0:
+      quantity:
+        id: a0
+        revision: '2'
+      role: derived
+    gmodel:
+      quantity:
+        id: gmodel
+        revision: '2'
+      role: derived
+    gobs:
+      quantity:
+        id: gobs
+        revision: '2'
+      role: input
+    Cg:
+      quantity:
+        id: Cg
+        revision: '2'
+      role: input
+    gscale:
+      quantity:
+        id: gscale
+        revision: '2'
+      role: input
+    photobs:
+      quantity:
+        id: photobs
+        revision: '2'
+      role: input
+    photmean:
+      quantity:
+        id: photmean
+        revision: '2'
+      role: derived
+    rvobs:
+      quantity:
+        id: rvobs
+        revision: '2'
+      role: input
+    erv:
+      quantity:
+        id: erv
+        revision: '2'
+      role: input
+    ephot:
+      quantity:
+        id: ephot
+        revision: '2'
+      role: input
+    jrv:
+      quantity:
+        id: jrv
+        revision: '2'
+      role: derived
+    jphot:
+      quantity:
+        id: jphot
+        revision: '2'
+      role: derived
+    redamp:
+      quantity:
+        id: redamp
+        revision: '2'
+      role: derived
+    redtau:
+      quantity:
+        id: redtau
+        revision: '2'
+      role: derived
+    Cphot:
+      quantity:
+        id: Cphot
+        revision: '2'
+      role: derived
+    Crv:
+      quantity:
+        id: Crv
+        revision: '2'
+      role: derived
+    baseline:
+      quantity:
+        id: baseline
+        revision: '2'
+      role: derived
+    ellphot:
+      quantity:
+        id: ellphot
+        revision: '2'
+      role: derived
+    ellrv:
+      quantity:
+        id: ellrv
+        revision: '2'
+      role: derived
+    ellgaia:
+      quantity:
+        id: ellgaia
+        revision: '2'
+      role: derived
+    logprior:
+      quantity:
+        id: logprior
+        revision: '2'
+      role: derived
+    logpost:
+      quantity:
+        id: logpost
+        revision: '2'
+      role: derived
+    z_geo:
+      quantity:
+        id: z_geo
+        revision: '2'
+      role: derived
+    d_geo:
+      quantity:
+        id: d_geo
+        revision: '2'
+      role: derived
+    t1em:
+      quantity:
+        id: t1em
+        revision: '2'
+      role: derived
+    t2em:
+      quantity:
+        id: t2em
+        revision: '2'
+      role: derived
+    relative_vector:
+      quantity:
+        id: relative_vector
+        revision: '2'
+      role: derived
+    position1:
+      quantity:
+        id: position1
+        revision: '2'
+      role: derived
+    position2:
+      quantity:
+        id: position2
+        revision: '2'
+      role: derived
+    Ctotal:
+      quantity:
+        id: Ctotal
+        revision: '2'
+      role: derived
+    F:
+      quantity:
+        id: F
+        revision: '2'
+      role: derived
+    mean_longitude:
+      quantity:
+        id: mean_longitude
+        revision: '2'
+      role: derived
+    coordinates:
+      quantity:
+        id: coordinates
+        revision: '2'
+      role: parameter
+    physical_vector:
+      quantity:
+        id: physical_vector
+        revision: '2'
+      role: derived
+    logjac:
+      quantity:
+        id: logjac
+        revision: '2'
+      role: derived
+    potential:
+      quantity:
+        id: potential
+        revision: '2'
+      role: derived
+  relations:
+  - id: wd_radius
+    equation:
+      id: wd_radius
+      revision: '2'
+    kind: equation
+    role: Finite-temperature WD radius closure.
+    quantities:
+      m2: m2
+      t2: t2
+      r2: r2
+  - id: passband_ratios
+    equation:
+      id: passband_ratios
+      revision: '2'
+    kind: equation
+    role: Photon-weighted blackbody passband flux ratios.
+    quantities:
+      r1: r1
+      r2: r2
+      t1: t1
+      t2: t2
+      lT: lT
+      lG: lG
+  - id: kepler_scale
+    equation:
+      id: kepler_scale
+      revision: '2'
+    kind: equation
+    role: Two-body orbit scale.
+    quantities:
+      m1: m1
+      m2: m2
+      period: period
+      a: a
+  - id: eccentricity
+    equation:
+      id: eccentricity
+      revision: '2'
+    kind: equation
+    role: Nonsingular fitted eccentricity coordinates.
+    quantities:
+      e: e
+      h: h
+      k: k
+  - id: kepler_phase
+    equation:
+      id: kepler_phase
+      revision: '2'
+    kind: equation
+    role: Nonsingular shared Kepler phase.
+    quantities:
+      time: time
+      tref: tref
+      period: period
+      lambda0: lambda0
+      h: h
+      k: k
+      F: F
+      mean_longitude: mean_longitude
+  - id: geometry
+    equation:
+      id: geometry
+      revision: '2'
+    kind: equation
+    role: Instantaneous geometry from the nonsingular orbit.
+    quantities:
+      relative_vector: relative_vector
+      sep: sep
+      z_geo: z_geo
+      d_geo: d_geo
+  - id: einstein_radius
+    equation:
+      id: einstein_radius
+      revision: '2'
+    kind: equation
+    role: Source-plane Einstein radius.
+    quantities:
+      m2: m2
+      z: z
+      RE: RE
+  - id: limb_darkening
+    equation:
+      id: limb_darkening
+      revision: '2'
+    kind: equation
+    role: Quadratic primary limb darkening.
+    quantities:
+      q1: q1
+      q2: q2
+      u1: u1
+      u2: u2
+  - id: pulse_and_eclipse
+    equation:
+      id: pulse_and_eclipse
+      revision: '2'
+    kind: equation
+    role: Self-lensing pulse, WD transit and secondary occultation in one light curve.
+    quantities:
+      flux: flux
+      z: z
+      d: d
+      r1: r1
+      r2: r2
+      RE: RE
+      u1: u1
+      u2: u2
+      lT: lT
+      third: third
+  - id: exposure_integration
+    equation:
+      id: exposure_integration
+      revision: '2'
+    kind: equation
+    role: Finite exposure integration.
+    quantities:
+      time: time
+      exposure: exposure
+      flux: flux
+      integrated: integrated
+  - id: rv_orbit
+    equation:
+      id: rv_orbit
+      revision: '2'
+    kind: equation
+    role: Primary RV from the analytic time derivative of the nonsingular orbit.
+    quantities:
+      rv: rv
+      gamma: gamma
+      a: a
+      period: period
+      m1: m1
+      m2: m2
+      cosi: cosi
+      h: h
+      k: k
+      F: F
+      t1em: t1em
+  - id: photocentre
+    equation:
+      id: photocentre
+      revision: '2'
+    kind: equation
+    role: Luminous-companion Gaia photocentre orbit.
+    quantities:
+      a0: a0
+      parallax: parallax
+      a: a
+      m1: m1
+      m2: m2
+      lG: lG
+  - id: gaia_vector
+    equation:
+      id: gaia_vector
+      revision: '2'
+    kind: equation
+    role: Nonsingular Gaia catalogue observable vector.
+    quantities:
+      gmodel: gmodel
+      parallax: parallax
+      pbias: pbias
+      a0: a0
+      cosi: cosi
+      node: node
+      h: h
+      k: k
+      period: period
+      lambda0: lambda0
+      tref: tref
+  - id: phot_noise
+    equation:
+      id: phot_noise
+      revision: '2'
+    kind: equation
+    role: Per-window white plus exponentially correlated photometric noise.
+    quantities:
+      Cphot: Cphot
+      ephot: ephot
+      jphot: jphot
+      redamp: redamp
+      redtau: redtau
+      time: time
+  - id: baseline_profile
+    equation:
+      id: baseline_profile
+      revision: '2'
+    kind: distribution
+    role: Gaussian local multiplicative quadratic baseline model.
+    quantities:
+      photmean: photmean
+      integrated: integrated
+      baseline: baseline
+      time: time
+  - id: rv_noise
+    equation:
+      id: rv_noise
+      revision: '2'
+    kind: equation
+    role: Epoch RV noise and jitter.
+    quantities:
+      Crv: Crv
+      erv: erv
+      jrv: jrv
+  - id: phot_likelihood
+    equation:
+      id: phot_likelihood
+      revision: '2'
+    kind: distribution
+    role: Normalized Gaussian photometric likelihood.
+    quantities:
+      ellphot: ellphot
+      photobs: photobs
+      integrated: integrated
+      Ctotal: Ctotal
+  - id: rv_likelihood
+    equation:
+      id: rv_likelihood
+      revision: '2'
+    kind: distribution
+    role: Normalized Gaussian epoch RV likelihood.
+    quantities:
+      ellrv: ellrv
+      rvobs: rvobs
+      rv: rv
+      Crv: Crv
+  - id: gaia_likelihood
+    equation:
+      id: gaia_likelihood
+      revision: '2'
+    kind: distribution
+    role: Full-covariance Gaussian Gaia catalogue constraint.
+    quantities:
+      ellgaia: ellgaia
+      gmodel: gmodel
+      gobs: gobs
+      Cg: Cg
+      gscale: gscale
+  - id: posterior
+    equation:
+      id: posterior
+      revision: '2'
+    kind: distribution
+    role: Joint objective in shared physical parameters.
+    quantities:
+      logpost: logpost
+      ellphot: ellphot
+      ellrv: ellrv
+      ellgaia: ellgaia
+      logprior: logprior
+  - id: oriented_orbit
+    equation:
+      id: oriented_orbit
+      revision: '2'
+    role: Nonsingular primary-direction orbit in North, East and receding coordinates.
+    kind: equation
+    quantities:
+      relative_vector: relative_vector
+      a: a
+      node: node
+      cosi: cosi
+      F: F
+      h: h
+      k: k
+  - id: retarded_geometry
+    equation:
+      id: retarded_geometry
+      revision: '2'
+    role: First-order binary light-travel correction to apparent component positions.
+    kind: equation
+    quantities:
+      time: time
+      t1em: t1em
+      t2em: t2em
+      position1: position1
+      position2: position2
+      relative_vector: relative_vector
+      m1: m1
+      m2: m2
+      z: z
+      d: d
+  - id: baseline_marginalization
+    equation:
+      id: baseline_marginalization
+      revision: '2'
+    role: Analytically integrate the Gaussian local baseline coefficients.
+    kind: distribution
+    quantities:
+      photobs: photobs
+      integrated: integrated
+      Ctotal: Ctotal
+      Cphot: Cphot
+      time: time
+  - id: parameter_priors
+    equation:
+      id: parameter_priors
+      revision: '2'
+    role: Declared priors and fitted-coordinate Jacobians.
+    kind: distribution
+    quantities:
+      logprior: logprior
+      m1: m1
+      r1: r1
+      t1: t1
+      pbias: pbias
+      third: third
+      jrv: jrv
+      jphot: jphot
+      redamp: redamp
+      t2: t2
+      h: h
+      k: k
+      cosi: cosi
+      q1: q1
+      q2: q2
+      redtau: redtau
+  - id: rv_amplitude
+    equation:
+      id: rv_amplitude
+      revision: '2'
+    role: Reported RV semi-amplitude.
+    kind: equation
+    quantities:
+      K: K
+      a: a
+      period: period
+      m1: m1
+      m2: m2
+      cosi: cosi
+      h: h
+      k: k
+  - id: sampler_coordinates
+    equation:
+      id: sampler_coordinates
+      revision: '2'
+    role: Affine-logit coordinate transform with its exact density Jacobian.
+    kind: equation
+    quantities:
+      physical_vector: physical_vector
+      coordinates: coordinates
+      logjac: logjac
+  - id: nuts_potential
+    equation:
+      id: nuts_potential
+      revision: '2'
+    role: Potential supplied directly to NumPyro NUTS.
+    kind: distribution
+    quantities:
+      potential: potential
+      coordinates: coordinates
+      physical_vector: physical_vector
+      logpost: logpost
+      logjac: logjac
+  - id: parameter_vector_mapping
+    equation:
+      id: parameter_vector_mapping
+      revision: '2'
+    kind: equation
+    role: Explicit sampling-to-physics parameter map.
+    quantities:
+      physical_vector: physical_vector
+      period: period
+      lambda0: lambda0
+      h: h
+      k: k
+      cosi: cosi
+      node: node
+      m1: m1
+      r1: r1
+      t1: t1
+      m2: m2
+      t2: t2
+      parallax: parallax
+      gamma: gamma
+      q1: q1
+      q2: q2
+      third: third
+      pbias: pbias
+      jrv: jrv
+      jphot: jphot
+      redamp: redamp
+      redtau: redtau
+assessments:
+- id: coupling_review
+  kind: evidence_support
+  claim: joint_coupling
+  claim_revision: '2'
+  subject: jax_v2
+  context: tic272090787_jax
+  method:
+    id: implementation_review
+    revision: '1'
+    description: Inspect the actual JAX implementation, compare scoped reference outputs and finite-difference derivatives,
+      and verify the new test/source hashes without transferring v1 support.
+  status: supported
+  origin: reviewed
+  evidence:
+  - implementation_definition
+  - jax_test_run
+  - numpy_history
+  reasons:
+  - 'The 11 recorded JAX checks passed on the pinned implementation: representative flux parity is 0.00471 ppm and
+    RV parity is below 1e-12 km/s.'
+  - All 21 potential gradients are finite at the tested circular orbit. Selected finite-difference gradient relative
+    errors are at most 1.77e-4 in these checks.
+  - The bounded-coordinate target retains the existing physical prior and includes its affine-logit Jacobian once.
+    These statements do not establish posterior convergence.
+  mathematical_model_pins:
+  - &id001
+    id: joint_slb
+    revision: '2'
+    sha256: ba610ca02c7a0e0b9c58212293a8d70d2d609b9dbd9d194848e5da6a5422691b
+- id: physical_review
+  kind: evidence_support
+  claim: physical_adequacy
+  claim_revision: '2'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  method:
+    id: scope_review
+    revision: '2'
+    description: Distinguish candidate consistency from an independently calibrated physical model.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - candidate_observations
+  - production_posterior
+  - w3_external_check
+  - epoch_astrometry_check
+  - astrometry_precision_reasoning
+  reasons:
+  - The conditional fit describes the selected data; whitened photometric chi2/N=0.99698 and RV RMS=0.776 km/s are
+    descriptive, not calibrated validation p-values.
+  - W3 non-excess is compatible with the WD contribution, but no absolute SED/atmosphere fit or WD/secondary confirmation
+    follows.
+  - Primary/WD mass correlation is 0.99457; the 2-day OU-timescale prior and atmosphere/grid/blending choices still
+    need sensitivity checks.
+  - Gaia remains a six-dimensional catalogue Gaussian, with a period difference of 3.125 catalogue formal errors;
+    epoch data exist but are not retrieved.
+  mathematical_model_pins:
+  - *id001
+- id: sampling_review
+  kind: evidence_support
+  claim: posterior_convergence
+  claim_revision: '2'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  method:
+    id: sampling_scope_review
+    revision: '2'
+    description: Separate sampler implementation checks from a scientific posterior convergence claim.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - production_nuts
+  - production_posterior
+  - inclination_reflection_weights
+  reasons:
+  - The four production chains have good within-mode rank-R-hat/ESS and no divergences or depth saturation.
+  - All direct chains have cos(i)>0; importance reconstruction quantifies the reflected mode but is not observed
+    direct inter-mode mixing.
+  - The alternative Gaia node branch, noise/primary-prior sensitivities and E-BFMI remain unassessed; global scientific
+    convergence therefore remains unknown.
+- id: nuts_execution_review
+  kind: evidence_support
+  claim: nuts_execution
+  claim_revision: '2'
+  subject: jax_v2
+  context: nuts_smoke_20_20
+  method:
+    id: execution_receipt_review
+    revision: '1'
+    description: Inspect actual sampler output, source hashes, all finite/bounded states and explicit sampler limitations.
+  status: supported
+  origin: reviewed
+  evidence:
+  - nuts_smoke
+  - jax_test_run
+  reasons:
+  - The 20 retained draws and potential energies are finite and satisfy all 21 parameter bounds; no divergence was
+    recorded.
+  - Every retained transition reached the imposed depth-4 limit. This is not evidence of posterior mixing or convergence.
+  mathematical_model_pins:
+  - id: joint_slb
+    revision: '2'
+    sha256: ba610ca02c7a0e0b9c58212293a8d70d2d609b9dbd9d194848e5da6a5422691b
+- id: production_diagnostics_review
+  kind: evidence_support
+  claim: production_diagnostics
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - production_nuts
+  - production_posterior
+  reasons:
+  - 4 x 1000 retained draws; zero divergences and zero depth-limit hits; max rank R-hat 1.00393, min bulk/tail ESS
+    914.93/763.35.
+  - All chains remain in cos(i)>0. E-BFMI is unavailable because total Hamiltonian energy was not saved.
+- id: reflection_reconstruction_review
+  kind: evidence_support
+  claim: reflection_reconstruction
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - inclination_reflection_weights
+  reasons:
+  - Negative-mode probability 0.42459; Z-/Z+ 0.73790; Kish ESS 3902.94; PSIS k -0.0249.
+  - Photometry, RV and physical prior are invariant under cos(i) reflection. The other discrete Gaia node branch
+    remains untested.
+- id: conditional_parameter_summary_review
+  kind: evidence_support
+  claim: conditional_parameter_summary
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - production_posterior
+  reasons:
+  - P=79.6033918 d, Mwd=0.63731 (+0.04655/-0.04474) Msun, Twd=7931.5 (+1078.8/-1012.3) K, Rwd=0.0121900 Rsun.
+  - The sampled-mode and importance-mixed physical summaries are nearly equal; physical adequacy and WD/secondary
+    confirmation remain unresolved.
+  - Original NumPyro interval labels are not treated as equal-tailed percentiles; the analysis recomputes those
+    quantiles from draws.
+- id: w3_consistency_review
+  kind: evidence_support
+  claim: w3_consistency
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - w3_external_check
+  reasons:
+  - W3=8.940 +/- 0.024 mag; predicted WD brightening is only 0.000267 mag (about 0.011 times the photometric error).
+  - The W3 WD contribution is approximately 0.0246%; this adds negligible direct WD sensitivity and does not require
+    adding SED to this conditional fit.
+- id: epoch_data_status_review
+  kind: evidence_support
+  claim: epoch_data_status
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - epoch_astrometry_check
+  reasons:
+  - Completed asynchronous TAP returns source_id 5213080743808714112 and has_epoch_astrometry=true.
+  - DataLink DATAMODEL_GAIA, DATAMODEL_STANDARD and metadata requests returned 503; no downloaded epoch measurements
+    or epoch refit exist.
+- id: slb0_comparison_review
+  kind: evidence_support
+  claim: slb0_comparison
+  claim_revision: '1'
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  status: supported
+  origin: reviewed
+  method:
+    id: postfit_evidence_review
+    revision: '1'
+    description: Inspect the original outputs, cited source sections and declared limitations; recompute saved quantiles/diagnostics
+      and verify evidence hashes.
+  evidence:
+  - slb0_parameter_comparison
+  reasons:
+  - The systems have similar orbital periods and pulse amplitudes; the candidate distance is about one sixth of
+    the 2014 KOI-3278 estimate.
+  - The 2014 apparent WD-mass agreement is qualified by the 2019 revision; Kepler/TESS depths and imposed/independently
+    fitted WD radii are distinguished.
+follow_ups:
+- id: joint_numerical_verification
+  target_kind: assessment
+  target: coupling_review
+  action: Attach and review actual JAX/reference parity, gradient and transformed-density tests, with the new source
+    snapshot.
+  requires:
+  - Implemented forward model and data-selection metadata
+  completion: A separately reviewed test receipt establishes its specific coverage; no broad accuracy claim follows.
+- id: physical_calibration
+  target_kind: assessment
+  target: physical_review
+  action: Compare atmosphere-based TESS/G fluxes, alternative WD envelopes, exact finite-source lensing and independent
+    noise/deblending analyses.
+  requires:
+  - Appropriate WD and primary atmosphere spectra
+  - Independent light-curve and image checks
+  completion: Quantified bias and robustness within a declared inference domain, with reviewed evidence.
+- id: posterior_sampling
+  target_kind: assessment
+  target: sampling_review
+  action: Review direct negative-cos(i) sampling and the alternate Gaia node branch; test OU/baseline and primary-prior
+    sensitivity. Save total Hamiltonian energy in future sampling for BFMI. The 4-chain production run and conditional
+    reflection weights are already recorded.
+  requires:
+  - Validated JAX potential and sufficient sampling budget
+  completion: Reviewed global mode coverage and sensitivity evidence beyond the already completed within-mode diagnostics;
+    draw count or importance reconstruction alone does not close this follow-up.
+- id: epoch_astrometry_joint_fit
+  target_kind: assessment
+  target: physical_review
+  action: Retrieve the confirmed-available epoch product after DataLink recovers; inspect AF/CCD flags, timing and
+    correlations, then replace the catalogue Gaia likelihood with along-scan epoch astrometry sharing the orbit,
+    parallax and proper-motion/position nuisance parameters.
+  requires:
+  - Successful epoch-astrometry download for source 5213080743808714112
+  completion: Validated epoch inputs and comparison fit with documented residuals; no catalogue/epoch double counting.
+  sources:
+  - mceg/evidence/20261207/epoch_astrometry_status.json
+- id: astrometry_gain_and_primary_constraints
+  target_kind: assessment
+  target: physical_review
+  action: Quantify the change from catalogue to epoch astrometry and assess independent primary mass/radius constraints;
+    do not describe the analytic sensitivity estimate as a measured precision gain.
+  requires:
+  - Appropriate comparison fits and independent primary-star constraints
+  completion: Evidence quantifies mass/temperature shifts and uncertainty changes under the stated alternatives.
+  sources:
+  - mceg/evidence/20261207/astrometry_priority.json
+decisions:
+- id: exploratory_closures
+  revision: '1'
+  question: Which initial model should connect the available datasets?
+  scope: Exploratory candidate characterization, not a publication-grade temperature measurement or WD confirmation.
+  options:
+  - id: finite_temperature_approximate_flux
+    description: Finite-temperature CO thick-H WD radius with explicit blackbody passband ratios and approximate
+      small-lens photometry.
+  - id: full_atmosphere_exact_lens
+    description: Atmosphere-based flux ratios, multiple WD families and exact finite-source lensing with an expanded
+      uncertainty analysis.
+  selected: finite_temperature_approximate_flux
+  reasons:
+  - This gives a compact, inspectable joint implementation with the requested temperature-radius coupling.
+  limitations:
+  - The physical-adequacy assessment remains unknown.
+  reconsider_when:
+  - Secondary data become precise enough that atmosphere and lens approximations limit temperature inference.
+  subject: jax_v2
+  context: tic272090787_jax
+- id: jax_backend
+  revision: '1'
+  question: How should the model support gradient-based HMC/NUTS?
+  scope: The requested differentiable implementation while retaining the physical closures and priors.
+  options:
+  - id: jax_jaxoplanet
+    description: Pure JAX parameter-dependent calculations and jaxoplanet transit kernel; explicit transformed-coordinate
+      potential for NumPyro NUTS.
+  - id: numpy_reference
+    description: Retain the NumPy implementation as a reference and local optimizer.
+  selected: jax_jaxoplanet
+  reasons:
+  - The user explicitly requested JAX/NUTS and jaxoplanet for transit/pulse computation.
+  limitations:
+  - Piecewise WD-grid derivatives and exact contact geometry still require numerical checks.
+  reconsider_when:
+  - Gradient or parity tests reveal an implementation discrepancy.
+  subject: jax_v2
+  context: tic272090787_jax
+- id: report_conditional_posterior
+  revision: '1'
+  question: How should the production fit be reported?
+  scope: Current exploratory conditional characterization of TIC 272090787.
+  options:
+  - id: conditional_mode_summaries
+    description: Report sampled-mode intervals plus the conditional inclination-reflection mixture and explicit
+      model limitations.
+  - id: global_posterior_claim
+    description: Treat the run as globally converged across all astrometric alternatives.
+  selected: conditional_mode_summaries
+  reasons:
+  - The saved run provides useful within-mode characterization and a well-behaved reflection importance reconstruction.
+  limitations:
+  - Global convergence and physical adequacy remain unknown.
+  - The WD nature and tentative secondary are not established by this assumed-WD fit.
+  reconsider_when:
+  - Alternative Gaia branch, direct mode exploration or prior/model sensitivity changes the inference.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  basis:
+  - kind: assessment
+    id: production_diagnostics_review
+    sha256: 79530cde8b9f1a8ab2a469c47e0a015dbd3551a922fb7e9b51ebcb6536fa96fc
+  - kind: assessment
+    id: reflection_reconstruction_review
+    sha256: e38cff51d8ecda7cbc97a78f46d4a724275f14e0165406bd73282c2de10a64bc
+  - kind: assessment
+    id: sampling_review
+    sha256: 5044fe5b6cfafc7d1edb53fd26f73987fb9d5388c8f2a9d94fa99f1af1bb54a6
+- id: sed_external_only
+  revision: '1'
+  question: Should SED photometry enter the present likelihood?
+  scope: Current exploratory conditional characterization of TIC 272090787.
+  options:
+  - id: external_w3_check
+    description: Keep SED outside the likelihood; use W3 only as the recorded external WD-contrast consistency check.
+  - id: joint_sed_likelihood
+    description: Add an absolute stellar/WD atmosphere, extinction and dilution SED model.
+  selected: external_w3_check
+  reasons:
+  - The user preferred omitting SED if W3 non-excess is compatible; the predicted WD W3 contribution is below the
+    measured precision.
+  limitations:
+  - This does not validate the absolute SED, constrain the infrared spectrum of third light, or remove the primary-mass
+    prior dependence.
+  reconsider_when:
+  - Independent primary-star constraints or multi-band/UV data warrant a joint atmosphere/SED model.
+  - A significant excess or a competing companion model needs explicit treatment.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  basis:
+  - kind: assessment
+    id: w3_consistency_review
+    sha256: 35f00cf54cf8f8b18d23af7c762a73aae8d9b481b0fd33f2d5efeeb9f5ad8e6c
+  - kind: assessment
+    id: physical_review
+    sha256: e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b
+- id: astrometry_schedule
+  revision: '1'
+  question: How necessary is a direct epoch-astrometry joint fit now?
+  scope: Current exploratory conditional characterization of TIC 272090787.
+  options:
+  - id: catalogue_now_epochs_when_available
+    description: Use the existing covariance-aware catalogue constraint for provisional results and add epoch fitting
+      after successful retrieval.
+  - id: wait_for_epochs
+    description: Defer all conditional characterization until epoch astrometry can be fitted.
+  selected: catalogue_now_epochs_when_available
+  reasons:
+  - The current fit already includes Gaia astrometric information.
+  - The faint-WD photocentre and RV mostly constrain the same primary orbit; primary-mass uncertainty presently
+    dominates WD mass uncertainty.
+  - Epoch residuals and the catalogue-period discrepancy make the later epoch fit valuable for validation.
+  limitations:
+  - The exact improvement has not been measured in comparison fits.
+  - When epochs are used, replace their catalogue constraint rather than adding a second independent factor.
+  - The current data availability flag is true but DataLink returns 503.
+  reconsider_when:
+  - Epoch astrometry becomes downloadable.
+  - Model/branch checks or independent primary constraints change the inference.
+  subject: jax_v2_production_gpu
+  context: nuts_gpu_4x1000
+  basis:
+  - kind: assessment
+    id: epoch_data_status_review
+    sha256: f71be93be70ed312efc11616a0b0e14ec68db2cbe676d9e114131aa7506597fb
+  - kind: evidence
+    id: astrometry_precision_reasoning
+    sha256: 6d5185638454b3f53ad41a67ae85f6829829f163b40f9858a60bea562840682e
+  - kind: assessment
+    id: physical_review
+    sha256: e753cd744377ae92c80937dce0e947bdddd0b06267cc29d8872cf1b0da13e29b
+bindings:
+- id: finite_temperature_radius_jax
+  equation:
+    id: wd_radius
+    revision: '2'
+  subject: jax_v2
+  source: joint_slb/jax_model.py
+  symbol: radius_solar
+  arguments:
+    mass_msun:
+      symbol: m2
+    teff_K:
+      symbol: t2
+  result: r2
+  note: Declared JAX radius interpolation; dictionary parameter mappings in the other functions are covered by the
+    model graph and numerical tests rather than inferred argument equivalence.
+- id: nuts_potential_jax
+  equation:
+    id: nuts_potential
+    revision: '2'
+  subject: jax_v2
+  source: joint_slb/jax_fit.py
+  symbol: JaxJointLikelihood.potential
+  arguments:
+    z:
+      symbol: coordinates
+  result: potential
+  note: The captured data are constants of this likelihood instance. This binding states the target; gradient tests
+    and sampling receipts separately check execution.
+follow_up_resolutions:
+- follow_up: joint_numerical_verification
+  evidence:
+  - jax_test_run
+  note: The new JAX parity/gradient evidence and pinned source snapshot are attached. Physical-calibration and posterior-sampling
+    follow-ups remain open.

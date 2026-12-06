@@ -1,0 +1,65 @@
+{
+  "status": "Periodic self-lensing candidate supported by epoch RVs and PRF localization; WD nature unconfirmed",
+  "source_id": "5213080743808714112",
+  "tic_id": "272090787",
+  "blind_trigger_sectors": [
+    6,
+    27,
+    39,
+    97
+  ],
+  "forced_additional_sectors": [
+    12,
+    30,
+    33,
+    36,
+    65,
+    94
+  ],
+  "forced_epoch_gap_sector": 88,
+  "search_grid_period_days": 79.60225038873266,
+  "gaia_period_days": 79.566936,
+  "gaia_period_error_days": 0.011665,
+  "period_difference_over_gaia_error": 3.0273800885262006,
+  "period_caveat": "The photometric period uses four search-grid centers without a calibrated timing or period uncertainty. The ratio is not a full joint significance.",
+  "conditional_dark_companion_mass_msun": 0.61973,
+  "mass_caveat": "Derived from the Gaia photocenter orbit assuming negligible companion light and the adopted primary mass; not a WD identification or a mass measurement from the pulses.",
+  "nominal_pulse_duration_days": 0.2296896746,
+  "typical_pulse_amplitude_ppm": 1000,
+  "manual_forced_pixel_images_reviewed": 10,
+  "interpretation": "Four blind events repeat near a 79.602-day ephemeris. Six additional observed epochs have positive forced amplitudes, with mixed reliability; they are not six independent blind detections.",
+  "limitations": [
+    "The photometric and Gaia periods differ by about 3.03 Gaia formal standard errors.",
+    "The PRF centroids are consistent with the primary source at the injection scatter; sector 27 has structured residuals and sector 94 has baseline curvature. The single-PRF reference does not resolve all blends.",
+    "Unresolved blends, orbit systematics and alternative variable-star explanations are not excluded.",
+    "Known-literature status has not been established; no novelty claim."
+  ],
+  "next_validation": "Joint physical pulse/secondary/RV modelling, multi-source image deblending, and spectroscopic characterization of the components are needed to establish the companion nature.",
+  "stellar_parameters": "star_parameters.json",
+  "secondary_followup": {
+    "status": "Tentative secondary-occultation feature; not a confirmed detection",
+    "assessment": "secondary/secondary_assessment.json",
+    "folded_plot": "secondary/secondary_folded.png"
+  },
+  "prf_centroid_followup": {
+    "assessment": "prf_centroids/assessment.json",
+    "comparison": "prf_centroids/centroid_offsets_zoom.png",
+    "field": "prf_centroids/field_centroids.png"
+  },
+  "epoch_rv_followup": {
+    "summary": "epoch_rv/rv_summary.json",
+    "plot": "epoch_rv/epoch_rv_orbit.png",
+    "valid_epochs": 40,
+    "period_days": 79.61721651105212,
+    "period_error_days": 0.014458075753071795,
+    "K_kms": 22.053098081696543,
+    "mass_function_msun": 0.0884785623430292,
+    "conditional_companion_mass_msun": 0.6232939831308875,
+    "mass_interval_with_assumed_15pct_primary_mass_uncertainty": {
+      "p16": 0.5746849268027727,
+      "median": 0.6238758346713817,
+      "p84": 0.6684976934517123
+    },
+    "interpretation": "The RV period and foreground-companion conjunction agree with the TESS pulses. RVs give a companion mass function; the conditional mass near 0.62 solar masses is compatible with a WD but does not identify its spectral type."
+  }
+}

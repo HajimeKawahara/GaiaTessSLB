@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-12-06T23:30:11.364648+00:00",
+  "current_likelihood": "TESS + Gaia epoch RV + six-dimensional Gaia catalogue Gaussian, using its marginal covariance.",
+  "current_gaia_quantities": [
+    "parallax",
+    "photocentre semimajor axis",
+    "inclination",
+    "node",
+    "period",
+    "mean longitude"
+  ],
+  "catalogue_solution": "Orbital (astrometry-only); catalogue RV mass/orbit is not duplicated.",
+  "formula": "At fixed f=M2^3 sin(i)^3/(M1+M2)^2 and i: dM2/dM1=2 M2/(3 M1+M2).",
+  "derivative_mwd_mprimary": 0.32930332070240864,
+  "primary_mass_sd_msun": 0.14237441519851898,
+  "linear_mwd_sd_from_primary_msun": 0.04688436770793578,
+  "actual_mwd_sd_msun": 0.04701359437456806,
+  "primary_wd_mass_correlation": 0.9945733418586481,
+  "photocentre_vs_primary_fractional_difference": 0.0014991206937284755,
+  "geometry": "With the faint WD, Gaia measures almost the primary orbit, whose physical scale RV and the near-edge-on inclination also constrain; it is not the resolved relative orbit.",
+  "gain_assessment": "Limited additional mass precision is expected; this is an analytic sensitivity argument, not a measured with/without-astrometry gain.",
+  "measured_precision_gain": null,
+  "gaia_period_difference_in_catalogue_formal_errors": 3.1253429273417948,
+  "period_difference_note": "Not a significance from independent posterior and catalogue estimates.",
+  "priority": "Improve primary-star mass constraints for WD mass precision; use epoch astrometry when available to check shared orbital phase/period, residuals and the catalogue Gaussian approximation.",
+  "epoch_implementation": [
+    "Replace the existing Gaia catalogue-summary likelihood, including its parallax constraint, with an epoch along-scan likelihood. Do not use both as independent data.",
+    "Fit or marginalize two position offsets and two proper-motion components; share parallax and the physical orbit with TESS and epoch RV.",
+    "Project the G-band photocentre orbit onto the per-CCD scan direction: AL = East sin(theta) + North cos(theta).",
+    "Use AF astrometry and exclude SM per the DR4 guidance; inspect flags and per-transit error correlations before choosing the noise model.",
+    "Add obs_time_bary_corr to obs_time_tcb once, then convert barycentric TCB to TDB consistently with the current shared orbit.",
+    "For a binary model, do not automatically reuse the single-star AGIS source excess noise as an irreducible observational error; retain the supplied centroid/calibration errors and assess additional noise."
+  ],
+  "safeguards": "Replace the catalogue astrometric/parallax likelihood when fitting its underlying epochs; do not multiply them as independent data.",
+  "sources": [
+    "mceg/evidence/20261207/conditional_posterior.json",
+    "mceg/evidence/20261207/epoch_astrometry_status.json",
+    "joint_slb/data.py",
+    "joint_slb/model.py"
+  ]
+}

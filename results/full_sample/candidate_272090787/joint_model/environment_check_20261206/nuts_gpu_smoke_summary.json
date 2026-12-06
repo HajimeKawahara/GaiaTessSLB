@@ -1,0 +1,230 @@
+{
+  "status": "Execution smoke test; not posterior inference",
+  "seed": 272090787,
+  "warmup": 20,
+  "samples_per_chain": 20,
+  "chains": 1,
+  "elapsed_seconds": 77.12793739512563,
+  "max_tree_depth": 4,
+  "target_accept": 0.9,
+  "divergences": 0,
+  "mean_accept_probability": 0.9999503016502714,
+  "tree_depth_limit_hits": 20,
+  "initial_potential": -20880.90807275294,
+  "initial_gradient_finite": true,
+  "all_retained_states_finite": true,
+  "diagnostics": {
+    "cosi": {
+      "mean": 0.006122553527775817,
+      "std": 2.1891218114802445e-05,
+      "median": 0.0061217844338929735,
+      "16.0%": 0.006113324327966928,
+      "84.0%": 0.006151165021674527,
+      "n_eff": 4.7173384143005945,
+      "r_hat": null
+    },
+    "gamma": {
+      "mean": 49.71155916156697,
+      "std": 0.00502029975734956,
+      "median": 49.71010319560497,
+      "16.0%": 49.70517279829464,
+      "84.0%": 49.7139408662682,
+      "n_eff": 3.3661277119046153,
+      "r_hat": null
+    },
+    "h": {
+      "mean": 0.00012383385497545112,
+      "std": 2.1126286510547808e-05,
+      "median": 0.00012182293249540094,
+      "16.0%": 8.959694311320987e-05,
+      "84.0%": 0.00012521680209584551,
+      "n_eff": 3.9429985617249943,
+      "r_hat": null
+    },
+    "k": {
+      "mean": -0.00030832423663192733,
+      "std": 3.730892742539274e-05,
+      "median": -0.000306467159245212,
+      "16.0%": -0.00031786519672691305,
+      "84.0%": -0.00025460998187641637,
+      "n_eff": 6.481477245527615,
+      "r_hat": null
+    },
+    "lambda0": {
+      "mean": 1.570988670891473,
+      "std": 1.3966179207956952e-05,
+      "median": 1.5709888291906817,
+      "16.0%": 1.5709722987042627,
+      "84.0%": 1.5709970535165805,
+      "n_eff": 7.714404458543508,
+      "r_hat": null
+    },
+    "log_phot_jitter": {
+      "mean": -8.643857880048285,
+      "std": 0.0036532105162598587,
+      "median": -8.644215946855763,
+      "16.0%": -8.64864513318854,
+      "84.0%": -8.64313391429233,
+      "n_eff": 5.367999926513041,
+      "r_hat": null
+    },
+    "log_red_amp": {
+      "mean": -7.149544675167258,
+      "std": 0.0018097219056922827,
+      "median": -7.1497077604703545,
+      "16.0%": -7.1508745665012015,
+      "84.0%": -7.147369131929313,
+      "n_eff": 6.6815240481117595,
+      "r_hat": null
+    },
+    "log_red_tau": {
+      "mean": 0.6926827494291039,
+      "std": 1.8538926326798002e-06,
+      "median": 0.6926824650570222,
+      "16.0%": 0.6926817095859366,
+      "84.0%": 0.6926852524639142,
+      "n_eff": 2.9662325077735185,
+      "r_hat": null
+    },
+    "log_rv_jitter": {
+      "mean": -0.9773281455489113,
+      "std": 0.002295869833183205,
+      "median": -0.9777680680520691,
+      "16.0%": -0.9791026690761768,
+      "84.0%": -0.9747461161123923,
+      "n_eff": 3.656741690060489,
+      "r_hat": null
+    },
+    "m1": {
+      "mean": 1.0444441292008988,
+      "std": 0.0004083958231601286,
+      "median": 1.0444127360207265,
+      "16.0%": 1.044301502663311,
+      "84.0%": 1.0449338866797961,
+      "n_eff": 4.221527216162776,
+      "r_hat": null
+    },
+    "m2": {
+      "mean": 0.6258892154488466,
+      "std": 0.00014234084318368896,
+      "median": 0.6258779066106985,
+      "16.0%": 0.6257463270506963,
+      "84.0%": 0.6260412155604886,
+      "n_eff": 7.291986593921006,
+      "r_hat": null
+    },
+    "node": {
+      "mean": 3.0429788515943095,
+      "std": 3.409130851534504e-05,
+      "median": 3.0429799343631547,
+      "16.0%": 3.0429504283575,
+      "84.0%": 3.0430062668687876,
+      "n_eff": 3.5156769351956223,
+      "r_hat": null
+    },
+    "parallax": {
+      "mean": 8.145815724352076,
+      "std": 2.8629734893159347e-05,
+      "median": 8.145816260485152,
+      "16.0%": 8.145784227696096,
+      "84.0%": 8.145838082297534,
+      "n_eff": 7.742056848468108,
+      "r_hat": null
+    },
+    "parallax_bias": {
+      "mean": -0.05548681133553407,
+      "std": 7.645117237294104e-05,
+      "median": -0.05548911359982611,
+      "16.0%": -0.05553832983717069,
+      "84.0%": -0.05539957822648728,
+      "n_eff": 7.135078650884549,
+      "r_hat": null
+    },
+    "period": {
+      "mean": 79.60355850736559,
+      "std": 1.3603779317460648e-05,
+      "median": 79.60355647924352,
+      "16.0%": 79.60354741621873,
+      "84.0%": 79.60357222273872,
+      "n_eff": 10.56316320929955,
+      "r_hat": null
+    },
+    "q1": {
+      "mean": 0.0487464943773399,
+      "std": 0.00018840611012958447,
+      "median": 0.04880527454577155,
+      "16.0%": 0.048678702665794604,
+      "84.0%": 0.04898900108784706,
+      "n_eff": 3.231265663940171,
+      "r_hat": null
+    },
+    "q2": {
+      "mean": 0.26783366960985966,
+      "std": 0.001170943871142559,
+      "median": 0.2681810945290766,
+      "16.0%": 0.26600539333116996,
+      "84.0%": 0.268414461635256,
+      "n_eff": 2.9669450272385376,
+      "r_hat": null
+    },
+    "r1": {
+      "mean": 0.9194428833524043,
+      "std": 0.0002293808272882421,
+      "median": 0.9194995706959406,
+      "16.0%": 0.919357970252956,
+      "84.0%": 0.9197052750749699,
+      "n_eff": 6.038925662764602,
+      "r_hat": null
+    },
+    "t1": {
+      "mean": 5787.814199898352,
+      "std": 0.2990045063339024,
+      "median": 5787.819853469817,
+      "16.0%": 5787.679955208127,
+      "84.0%": 5788.09633796583,
+      "n_eff": 8.07803294332266,
+      "r_hat": null
+    },
+    "t2": {
+      "mean": 7807.024786031499,
+      "std": 2.4360928626997658,
+      "median": 7806.84837387693,
+      "16.0%": 7804.544662889971,
+      "84.0%": 7807.862554373934,
+      "n_eff": 7.40453668360201,
+      "r_hat": null
+    },
+    "third_light": {
+      "mean": 0.0001384315308138548,
+      "std": 1.7715511253038732e-06,
+      "median": 0.00013834430773499324,
+      "16.0%": 0.00013688253267191546,
+      "84.0%": 0.0001400356951216172,
+      "n_eff": 4.272895755581941,
+      "r_hat": null
+    }
+  },
+  "gaia_branch": 0,
+  "gaia_full": false,
+  "gaia_scale": 1.0,
+  "include_other": false,
+  "initialization": "Saved MAP or nominal parameters, clipped only for initialization to 1e-4 of each bounded interval; independent chains receive small coordinate perturbations.",
+  "coordinates": "Affine-scaled logits; physical bounded prior plus logit Jacobian exactly once. Existing log-noise amplitude Jacobians retained.",
+  "rhat_note": "R-hat omitted for fewer than two chains; short runs do not establish convergence.",
+  "versions": {
+    "jax": "0.10.0",
+    "jaxlib": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "numpyro": "0.21.0"
+  },
+  "code_sha256": {
+    "jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909"
+  },
+  "caveats": [
+    "Scientific approximations and priors are inherited from the joint-model record.",
+    "WD grid interpolation is continuous piecewise differentiable, with derivative changes at grid knots.",
+    "A single fixed Gaia node branch is sampled per run; run the other branch separately if needed.",
+    "The red-noise timescale has the existing 2-day upper bound; no prior widening is implicit."
+  ]
+}

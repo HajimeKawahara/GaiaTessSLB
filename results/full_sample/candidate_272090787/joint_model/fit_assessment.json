@@ -1,0 +1,19 @@
+{
+  "scope": "Local joint-model initialization; not posterior inference",
+  "optimizer_converged": true,
+  "iterations": 171,
+  "parameters_at_bound": [
+    "log_red_tau"
+  ],
+  "interpretation": "The executable joint model finds a local solution using all three data families. Temperature and radius are conditional on the adopted WD structure and blackbody flux approximation; this is not a WD or secondary-eclipse detection.",
+  "noise_note": "The OU correlation timescale is at its 2-day upper bound. Baseline/noise degeneracy requires sensitivity checks and posterior exploration before reporting parameter intervals.",
+  "artifacts": [
+    "fit_summary.json",
+    "fit_summary.png"
+  ],
+  "validation": [
+    "validation.json",
+    "likelihood_validation.json",
+    "input_validation.json"
+  ]
+}

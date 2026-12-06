@@ -1,0 +1,30 @@
+{
+  "marginalized_baseline_loglike_absolute_error": 1.1937117960769683e-12,
+  "conditional_baseline_prediction_max_error": 8.881784197001252e-16,
+  "no_duplicate_rv_mass_or_flame_prior": true,
+  "gaia_default_dimension": 6,
+  "gaia_branch_vector_max_error": 0.0,
+  "ou_whitening_max_relative_error": 3.903518080570512e-14,
+  "photometric_events": 12,
+  "photometry_points": 3456,
+  "rv_epochs": 40,
+  "initial_components": {
+    "phot": 20895.913722746154,
+    "rv": -48.01153491826611,
+    "gaia": 18.913191169018194,
+    "gaia_chi2": 10.411909245032442,
+    "rv_chi2": 37.212931878061724
+  },
+  "passed": true,
+  "tests_run": 7,
+  "caveat": "Numerical likelihood checks only; no posterior or astrophysical convergence is implied.",
+  "code_sha256": {
+    "wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+    "data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+    "test_likelihood.py": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+    "__init__.py": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+    "fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f"
+  }
+}

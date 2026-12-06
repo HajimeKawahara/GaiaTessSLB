@@ -1,0 +1,171 @@
+# Joint SLB model records
+
+The active differentiable model is
+[contracts/joint_slb_jax.yaml](contracts/joint_slb_jax.yaml), mathematical-model
+revision **2**. It uses JAX float64, the **jaxoplanet 0.2.0** transit kernel for
+both occultation and the inverted-transit lens pulse, and a NumPyro NUTS
+potential. The original NumPy [v1 contract](contracts/joint_slb.yaml) remains
+unchanged. Its exports, validation and documentation are preserved under
+[history/v1](history/v1/archive_manifest.json); support was not silently
+transferred to the new implementation.
+
+The **2026-12-07 evidence update** records the production GPU fit and subsequent
+discussion. The pre-update JAX record is preserved in
+[history/v2_before_production_20261207](history/v2_before_production_20261207/archive_manifest.json).
+The equations, physical model and mathematical-model revision remain **2**.
+
+Both records use **MCEG schema 0.6**, read by Core **0.1.1** at upstream commit
+[`6ec17655c20e3afa36dd0ef3a1685647a491d475`](https://github.com/HajimeKawahara/mceg/commit/6ec17655c20e3afa36dd0ef3a1685647a491d475),
+checked against upstream main on 2026-12-06. The older sibling checkout was not
+modified. [toolchain.json](toolchain.json) records the authoring environment.
+[jax_runtime.json](jax_runtime.json) records the historical test environment;
+[production_runtime.json](evidence/20261207/production_runtime.json) records the
+actual GPU run: **JAX/jaxlib 0.10.0, jaxoplanet 0.2.0, NumPyro 0.21.0**, using
+the project `.venv-nuts` and an A100. These versions differ from the original
+requirements; the saved GPU preflight independently passed all 11 checks.
+
+The JAX record connects **28 equations through 71 explicitly defined quantities**:
+finite-temperature WD radius, TESS/G photon flux ratios, a nonsingular Kepler
+orbit, lensing plus occultation, exposure integration, binary light travel, RVs,
+the luminous photocentre, covariance/noise models, marginalized local baselines,
+priors, and the exact sampling-coordinate density transformation. The 21 bounded
+parameter coordinates are mapped from affine-scaled logits. Their Jacobian is
+included once, separately from the existing log-noise prior Jacobians.
+
+`coupling_review` supports only the pinned JAX source snapshot and **11 numerical
+checks**. These include reference parity, selected finite-difference gradients,
+all 21 finite gradients at a circular orbit, contact/grid-knot cases, OU and
+marginalized-baseline checks, and the logit Jacobian. Cooling-grid derivatives
+remain piecewise; numerical differentiation support is not a claim of global
+smoothness or physical accuracy.
+
+`nuts_execution_review` separately supports the recorded **20-warmup / 20-draw,
+one-chain** execution check: all states and energies were finite, bounds held,
+and no divergences occurred. **All 20 retained transitions reached the depth-4
+limit**, so this does not establish mixing or convergence.
+
+## Production fit and its scope
+
+The run completed with **4 sequential chains, 1000 warmup and 1000 retained
+draws per chain**, in 13,430.5 seconds (3 h 43 min 50 s). It uses the default
+12 TESS windows (3456 points), 40 Gaia epoch RVs and the six-dimensional Gaia
+catalogue constraint. The saved outputs are [samples](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz),
+[sampler summary](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_summary.json),
+[analysis](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json)
+and [figure report](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/posterior_analysis.pdf).
+
+The [post-fit review](evidence/20261207/postfit_review.json) recomputed the
+stored quantiles and rank diagnostics and checked source/data hashes. There
+are **zero divergences**, **zero depth-limit hits**, maximum rank R-hat
+**1.00393**, minimum bulk ESS **914.93** and minimum tail ESS **763.35**.
+`production_diagnostics_review` supports this explicitly limited claim.
+
+| Parameter | Median and equal-tailed 16–84% interval |
+| --- | --- |
+| Period | 79.6033918 (+0.0002366 / −0.0002389) days |
+| Primary mass | 1.0778 (+0.1441 / −0.1307) solar masses |
+| Primary radius | 0.9261 (+0.0665 / −0.0656) solar radii |
+| WD mass | 0.6373 (+0.0466 / −0.0447) solar masses |
+| WD temperature | 7932 (+1079 / −1012) K |
+| WD radius | 0.012190 (+0.000555 / −0.000567) solar radii |
+
+These are **conditional assumed-WD results**, using a CO thick-H cooling grid
+and blackbody fluxes. The WD radius is imposed by that grid; the fit does not
+confirm the companion's nature or the tentative secondary. Full quantities,
+scope and limitations are in [conditional_posterior.json](evidence/20261207/conditional_posterior.json).
+The analysis recomputes equal-tailed intervals; the sampler summary's
+original NumPyro interval labels must not be interpreted as these percentiles.
+
+All direct chains sampled **cos(i) > 0**, at **Gaia branch 0**. Physical-density
+importance reflection reconstructs the negative-cos(i) mode with probability
+**0.42459**, Kish ESS **3902.94** and PSIS k **−0.0249**. The physical parameter
+summaries barely change in the reflected mixture. This is conditional
+reconstruction, not observed MCMC mode crossing or an analysis of the other
+Gaia node branch. Total Hamiltonian energy was not saved, so E-BFMI is unavailable.
+
+`sampling_review` therefore remains **unknown** for global exploration, while
+`physical_review` remains **unknown** for scientific adequacy. The primary/WD
+mass correlation is **0.99457**. OU/baseline and primary-prior sensitivities,
+WD atmospheres/envelopes, exact lensing and blending still need assessment.
+The OU timescale median is about 0.87 days, with 8.85% of draws above 1.8 days
+under its 2-day upper bound. Matching hashes and good within-mode diagnostics
+do not resolve these physical questions.
+
+## Recorded decisions and discussion
+
+The default Gaia term uses the full marginal covariance of six quantities;
+h/k are omitted because their low-eccentricity Gaussian transformation is not
+calibrated. The optional full-eight mode is a sensitivity check. The input
+catalogue solution must be astrometry-only `Orbital`; the same epoch RVs are
+not also counted through a derived mass or RV-orbit prior.
+
+- **SED remains outside the likelihood.** The [W3 check](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json)
+  predicts a WD contribution of **0.0246%**, or 0.000267 mag, against AllWISE
+  W3 = **8.940 ± 0.024 mag**. This is compatible with the user's non-excess
+  condition. It is not an absolute SED fit and assigns no infrared spectrum
+  to the TESS third-light parameter. `sed_external_only` records the choice
+  and circumstances that would justify reconsideration.
+- **Epoch astrometry is available in the catalogue, but has not been downloaded.**
+  The [2026-12-07 status snapshot](evidence/20261207/epoch_astrometry_status.json)
+  records a completed asynchronous TAP query with `has_epoch_astrometry=true`
+  for source **5213080743808714112**. Both documented DataLink structures and
+  its metadata endpoint returned **HTTP 503**. A passed status audit means
+  the flag and failures were verified, not that retrieval succeeded.
+- **Continue provisional characterization while awaiting epoch data.**
+  [Astrometry priority](evidence/20261207/astrometry_priority.json) records that
+  Gaia measures nearly the primary orbit for this faint companion. At fixed
+  mass function, dM_WD/dM_primary = **0.3293**; the current primary-mass error
+  alone propagates to about **0.0469 solar masses**, nearly the full WD-mass
+  error. This suggests limited additional mass precision from epoch fitting;
+  the gain has **not** been measured with comparison fits. Epoch residuals,
+  phase and the period offset of **3.125 catalogue formal errors** make it
+  valuable for validation. That offset is not a significance calculated from
+  independent posterior and catalogue estimates. The epoch likelihood must
+  **replace** the catalogue astrometric/parallax term to avoid double counting.
+- **SLB0 means KOI-3278.** The [comparison record](evidence/20261207/slb0_comparison.json)
+  includes [Kruse & Agol 2014, Table 1](https://arxiv.org/pdf/1404.4379#page=5)
+  and [Yahalomi et al. 2019, Table 6](https://arxiv.org/pdf/1904.11063#page=13).
+  The periods and ~0.1% pulses are similar, and the candidate is about 6.6
+  times closer than the 2014 KOI-3278 distance estimate. The original WD
+  mass **0.634 (+0.047/−0.055) solar masses** was revised to
+  **0.5250 (+0.0082/−0.0089)** in the 2019 Brewer joint analysis. The apparent
+  2014 mass agreement must retain this qualification. TESS/Kepler bandpasses
+  differ; the candidate temperature difference is not strongly significant.
+  The 2019 WD radius was fitted independently, whereas ours uses a cooling
+  grid. Only the cited source sections were inspected; no full-paper audit or
+  common-evolution conclusion is claimed.
+
+The graph includes six new scoped assessments and three basis-pinned decisions:
+`report_conditional_posterior`, `sed_external_only` and `astrometry_schedule`.
+The original smoke execution record is retained. Open follow-ups cover global
+mode/prior sensitivity, physical calibration, epoch retrieval/refitting and
+the actual precision gain/primary-star constraints.
+
+## Inspect and regenerate
+
+From the **GaiaTessSLB root**, use a separate MCEG authoring environment:
+
+```bash
+python -m venv .venv-mceg
+.venv-mceg/bin/pip install -r mceg/requirements.txt
+.venv-mceg/bin/mceg mceg/contracts/joint_slb_jax.yaml
+.venv-mceg/bin/mceg check mceg/contracts/joint_slb_jax.yaml --assessment coupling_review --root . --json
+.venv-mceg/bin/mceg check mceg/contracts/joint_slb_jax.yaml --assessment physical_review --require-handling --root . --json
+.venv-mceg/bin/mceg check mceg/contracts/joint_slb_jax.yaml --assessment sampling_review --require-handling --root . --json
+.venv-mceg/bin/mceg check mceg/contracts/joint_slb_jax.yaml --assessment production_diagnostics_review --root . --json
+.venv-mceg/bin/mceg graph mceg/contracts/joint_slb_jax.yaml --root . --provider GaiaTessSLB > mceg/graph.json
+.venv-mceg/bin/mceg model mceg/contracts/joint_slb_jax.yaml --model joint_slb --revision 2 --format json --output mceg/mathematical_model.json
+.venv-mceg/bin/mceg model mceg/contracts/joint_slb_jax.yaml --model joint_slb --revision 2 --format tex --output mceg/model_definition.tex
+```
+
+Open [graph.json](graph.json), an official `mceg_graph_v1` export, in the
+separately installed MCEG Viewer (`mceg-viewer --no-ai`, **Open graph JSON**).
+The [mathematical-model JSON](mathematical_model.json) and
+[TeX definition](model_definition.tex) are standard MCEG exports.
+No external publishing or AI request is required.
+
+The [validation receipt](validation.json), [coupling check](coupling_check.json),
+[physical check](physical_check.json) and [sampling check](sampling_check.json)
+preserve actual outcomes, including scientific unknowns. Code/data changes
+require affected tests and a new reviewed Subject/Assessment; replacing hashes
+alone must not renew support. MCEG remains separate from the runtime model.

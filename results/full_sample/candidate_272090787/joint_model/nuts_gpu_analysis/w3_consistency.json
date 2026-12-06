@@ -1,0 +1,88 @@
+{
+  "target": "TIC 272090787 / AllWISE J074259.31-771119.2",
+  "scope": "WD-to-primary infrared contrast under the existing blackbody model; no full SED or absolute primary-flux fit.",
+  "allwise": {
+    "designation": "J074259.31-771119.2",
+    "ra": "115.7471348",
+    "dec": "-77.1886765",
+    "w1mpro": "8.948",
+    "w1sigmpro": "0.022",
+    "w1snr": "49.3",
+    "w2mpro": "9.002",
+    "w2sigmpro": "0.019",
+    "w2snr": "56.1",
+    "w3mpro": "8.940",
+    "w3sigmpro": "0.024",
+    "w3snr": "45.7",
+    "w4mpro": "8.763",
+    "w4sigmpro": "",
+    "w4snr": "1.9",
+    "ph_qual": "AAAU",
+    "cc_flags": "h000",
+    "ext_flg": "0",
+    "w3rchi2": "1.001e+00",
+    "nb": "1",
+    "na": "0"
+  },
+  "allwise_w3_relative_flux_error": 0.02210481689274284,
+  "w3_filter": {
+    "id": "WISE/WISE.W3",
+    "detector_type": 0,
+    "weighting": "energy: integral B_lambda R(lambda) d(lambda)",
+    "wavelength_reference_micron": 11.5608,
+    "nonzero_response_range_micron": [
+      7.200000000000001,
+      18.41
+    ]
+  },
+  "posterior_samples": 4000,
+  "wd_to_primary_flux_ratio_w3": {
+    "q025": 0.0001684302346269706,
+    "q16": 0.00020759377160233541,
+    "median": 0.00024597717652191935,
+    "q84": 0.0002905228902024218,
+    "q975": 0.00034975980376781885
+  },
+  "wd_to_primary_flux_ratio_12micron": {
+    "q025": 0.00016810805000097787,
+    "q16": 0.00020671302165324167,
+    "median": 0.00024468409536076714,
+    "q84": 0.00028921822977227537,
+    "q975": 0.00034813326151257167
+  },
+  "rayleigh_jeans_ratio": {
+    "q025": 0.000164640237739505,
+    "q16": 0.00020096013886787648,
+    "median": 0.00023769241607443073,
+    "q84": 0.00028156342435603905,
+    "q975": 0.000339798707180771
+  },
+  "brightening_magnitude": 0.00026703348536891765,
+  "delta_magnitude": {
+    "q025": -0.00037968048730272256,
+    "q16": -0.00031538540908140477,
+    "median": -0.00026703348536891765,
+    "q84": -0.00022536868195278178,
+    "q975": -0.00018285540495333415
+  },
+  "median_signal_to_w3_measurement_error": 0.011126395223704903,
+  "interpretation": "The predicted WD contribution is far below the measured W3 uncertainty and is consistent with no significant W3 infrared excess. W3 adds negligible direct sensitivity to this WD component.",
+  "sed_added_to_likelihood": false,
+  "limitations": [
+    "No absolute single-star SED normalization, atmosphere fit, or extinction fit was performed.",
+    "Agreement of the WD contrast with a non-excess condition does not validate every wavelength of the stellar SED.",
+    "The TESS third-light parameter has no assigned infrared spectrum and is not extrapolated to W3.",
+    "SED data could separately inform primary-star temperature, radius, extinction, or other companion hypotheses.",
+    "The existing posterior is conditional on the adopted WD cooling grid and blackbody approximation."
+  ],
+  "sha256": {
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz": "961ba6ae94857f60c58b3266664aafe4e8f98e1e8b4140cebe94a8b376f5be27",
+    "data/raw/candidate_272090787_sed_check/wise_w3_response.xml": "2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6",
+    "data/raw/candidate_272090787_sed_check/allwise.csv": "d5e0d469488315e8ce89486698bb429b20751fc2ac93b167050e63f4b409b397",
+    "joint_slb/check_w3.py": "4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8"
+  },
+  "references": [
+    "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WISE/WISE.W3",
+    "https://irsa.ipac.caltech.edu/TAP/sync"
+  ]
+}

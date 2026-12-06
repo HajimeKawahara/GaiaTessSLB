@@ -1,0 +1,2383 @@
+schema_version: '0.6'
+model:
+  id: gaiatessslb.tic272090787.joint
+  name: TIC 272090787 finite-temperature WD joint model
+  description: Shared physical model for TESS self-lensing and occultation, Gaia epoch RVs, and the Gaia photocentre
+    orbit. The candidate and secondary eclipse remain unconfirmed.
+  implementation: &id001
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:joint-slb-v1
+    entry_points:
+    - joint_slb/model.py:light_curve
+    - joint_slb/model.py:radial_velocity
+    - joint_slb/model.py:derived
+    - joint_slb/fit.py:JointLikelihood.log_likelihood
+    - joint_slb/fit.py:JointLikelihood.log_prior
+    - joint_slb/wd.py:radius_solar
+assumptions:
+- statement: An isolated two-body Kepler orbit describes the observed luminous primary and putative WD; no tertiary
+    dynamical perturbation is modelled.
+  evidence:
+  - implementation_definition
+- statement: The WD radius is determined by the same WD mass and effective temperature used by the lens and passband
+    flux calculations.
+  evidence:
+  - implementation_definition
+- statement: The same TESS exposures are used once; pulse-depth/secondary-depth summaries and the RV-only mass inference
+    are not additional data.
+  evidence:
+  - implementation_definition
+- statement: Primary lensing uses the small-Einstein-radius inverted-transit approximation; both stars are spherical.
+  evidence:
+  - implementation_definition
+- statement: Conditional photometry, RV and Gaia astrometric-summary likelihood factors neglect unknown cross-product
+    covariance.
+  evidence:
+  - implementation_definition
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Bounds and interpolation domain used by the exploratory implementation.
+  conditions:
+  - Finite positive masses, radii, period and temperatures; eccentricity below one.
+  - WD evaluation remains within the cached Montreal tracks; interpolation rejects extrapolation.
+  - Actual parameter bounds and units are part of the selected implementation and fit configuration.
+  - Gaia uses the primary-photocentre branch beta_G < M2/(M1+M2); the opposite luminous-dominated branch is rejected.
+  evidence:
+  - implementation_definition
+  - cooling_grid
+- kind: scientific_applicability
+  status: unknown
+  description: Accuracy for this candidate and its possible secondary eclipse has not been established by a full
+    independent physical validation.
+  conditions: []
+  evidence:
+  - candidate_observations
+limitations:
+- statement: Blackbody passband ratios can bias WD temperature; Gaia DR3 G is used as a proxy for DR4 G.
+  evidence:
+  - implementation_definition
+- statement: A CO thick-H cooling model excludes helium-core and alternative envelope/composition models.
+  evidence:
+  - implementation_definition
+- statement: The approximate lens profile, exposure quadrature and occultation integration require scoped numerical
+    convergence checks.
+  evidence:
+  - implementation_definition
+- statement: The fitted local noise model does not by itself validate the tentative secondary signal or remove blend
+    degeneracies.
+  evidence:
+  - implementation_definition
+- statement: The Gaia catalogue orbit and covariance are compressed summaries. Unknown systematic errors and cross-data
+    covariance are not recovered from them.
+  evidence:
+  - implementation_definition
+- statement: Gaussian baseline-coefficient priors are analytically marginalized; the adopted polynomial basis and
+    0.02 scale are modelling choices.
+  evidence:
+  - implementation_definition
+- statement: Binary light travel uses retarded apparent positions. Global beaming, reflection and tidal variation
+    are not fitted in this event-window model.
+  evidence:
+  - implementation_definition
+- statement: The h/k linear Gaussian transform is inaccurate near the measured low eccentricity; the default constraint
+    marginalizes these two components out. Full-eight mode is a sensitivity option, not a validated alternative.
+  evidence:
+  - input_audit
+claims:
+- id: joint_coupling
+  revision: '1'
+  kind: numerical_verification
+  statement: The implemented observables share the same orbital parameters, masses and WD temperature, and the recorded
+    numerical checks pass for their declared cases.
+  scope: Selected code snapshot and the 14 recorded forward-model/likelihood checks, plus grid interpolation checks;
+    not a global parameter-space accuracy guarantee or astrophysical confirmation.
+  mathematical_models:
+  - id: joint_slb
+    revision: '1'
+- id: physical_adequacy
+  revision: '1'
+  kind: physical_validation
+  statement: The adopted closures and noise models are accurate enough for unbiased WD temperature and mass inference
+    for TIC 272090787.
+  scope: This target, selected TESS windows, Gaia epoch RVs and compressed Gaia astrometry.
+  mathematical_models:
+  - id: joint_slb
+    revision: '1'
+evidence:
+- id: implementation_definition
+  kind: implementation
+  summary: Authored joint forward-model and likelihood implementation.
+  sources:
+  - joint_slb/model.py
+  - joint_slb/fit.py
+  - joint_slb/wd.py
+  - joint_slb/data.py
+  scope: Code defines the adopted approximations; existence is not proof of correctness.
+  provenance:
+    role: implementation
+    location: joint_slb/
+    inspection: inspected
+    note: Reviewed source equations, parameter coupling, actual priors, data selection and noise marginalization;
+      numerical support is scoped by the test receipts.
+    derived_from:
+    - evidence: kawahara2018
+      comparison: not_checked
+      note: Scientific motivation/source family is recorded; equivalence to all details of the original publication
+        is not claimed.
+    - evidence: cooling_grid
+      comparison: not_checked
+      note: Scientific motivation/source family is recorded; equivalence to all details of the original publication
+        is not claimed.
+- id: cooling_grid
+  kind: literature
+  summary: Montreal finite-temperature CO-core thick-H evolutionary cooling sequences with tabulated radius.
+  sources:
+  - https://www.astro.umontreal.ca/~bergeron/CoolingModels/
+  - data/raw/wd_model/provenance.json
+  - https://doi.org/10.3847/1538-4357/abafbe
+  scope: Mass-radius-temperature closure for the chosen composition and envelope. Equimassic CO core, q_He=1e-2
+    and q_H=1e-4. The implemented subgrid spans 0.4-1.2 solar masses and 3000-40000 K.
+  provenance:
+    role: primary
+    location: Montreal Cooling Models, Bedard et al. (2020) sequences
+    inspection: partial
+    note: Retrieved grid files and provenance are inspected; the model family is a deliberate assumption, not an
+      empirical calibration for this object.
+  artifacts:
+  - source: data/raw/wd_model/provenance.json
+    sha256: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+- id: passband_definition
+  kind: implementation
+  summary: Photon-weighted blackbody integrals over cached TESS and Gaia G response curves.
+  sources:
+  - joint_slb/wd.py
+  - data/raw/wd_model/provenance.json
+  scope: Explicit approximate conversion from component temperature and radius to passband flux ratio.
+  provenance:
+    role: implementation
+    location: joint_slb/wd.py:surface_photon_flux
+    inspection: inspected
+    note: Photon-weighting and the cached response integral were inspected. Accuracy of a blackbody spectrum for
+      these stars remains uncalibrated.
+  artifacts:
+  - source: joint_slb/wd.py
+    sha256: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+  - source: data/raw/wd_model/provenance.json
+    sha256: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+- id: kawahara2018
+  kind: literature
+  summary: Section III.2 motivates joint lensing and RV modelling; Appendix C discusses temperature-dependent Montreal
+    WD mass-radius relations.
+  sources:
+  - https://arxiv.org/abs/1801.07874
+  - https://arxiv.org/html/1801.07874v1#A3
+  scope: Methodological reference; the present TESS model has its own data selection and approximations.
+  provenance:
+    role: primary
+    location: Kawahara et al. 2018, Discovery of Three Self-lensing Binaries from Kepler
+    inspection: partial
+    note: Referenced method; this record does not claim independent reproduction of every published equation.
+- id: candidate_observations
+  kind: observation
+  summary: Existing target-level photometric, pixel-localization and epoch-RV analyses retain an unconfirmed self-lensing
+    candidate and tentative secondary feature.
+  sources:
+  - results/full_sample/candidate_272090787/assessment.json
+  - results/full_sample/candidate_272090787/epoch_rv/rv_summary.json
+  - results/full_sample/candidate_272090787/secondary/secondary_assessment.json
+  - results/full_sample/candidate_272090787/prf_centroids/assessment.json
+  scope: Exploratory observed consistency, not independent validation of WD atmosphere or joint model accuracy.
+  provenance:
+    role: secondary
+    location: results/full_sample/candidate_272090787/
+    inspection: inspected
+    note: Local reductions and candidate assessments were inspected; they are derived products, not independent
+      new observations.
+  artifacts:
+  - source: results/full_sample/candidate_272090787/assessment.json
+    sha256: 8e407984af436eef7e3860b7c3b55d381cad488480ccd30a96cc68c3ac4fb595
+  - source: results/full_sample/candidate_272090787/epoch_rv/rv_summary.json
+    sha256: 1cee09c6525d85d01030ec476b15e501d40603f3bf0b44e94d4b7e1d27446881
+  - source: results/full_sample/candidate_272090787/secondary/secondary_assessment.json
+    sha256: afcf240463260fbcb86a60a8c2f638bc009f6058a1715a2e44700ab1a172c1d1
+  - source: results/full_sample/candidate_272090787/prf_centroids/assessment.json
+    sha256: df9e16d7451a236663b844f68f9474da0bf0ceab4d107c6d528c34ad61938622
+- id: input_audit
+  kind: numerical_test
+  summary: Gaia covariance transformation, low-eccentricity Gaussian audit, time units and deduplicated photometry/RV
+    input accounting.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/input_validation.json
+  - results/full_sample/candidate_272090787/joint_model/input_manifest.json
+  - results/full_sample/candidate_272090787/joint_model/input_gaia.json
+  scope: The default dataset contains 12 TESS event windows (3456 points) and 40 RV epochs. The full Gaia Campbell
+    covariance is transformed then marginalized to six default dimensions. The audit does not establish an exact
+    Gaia likelihood.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/input_validation.json
+    sha256: a6aaad595a503a368aecc85d14d4c5eadebaba96cd0dea8526a338f7e743e1dc
+  - source: results/full_sample/candidate_272090787/joint_model/input_manifest.json
+    sha256: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+  - source: results/full_sample/candidate_272090787/joint_model/input_gaia.json
+    sha256: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/input_validation.json
+    inspection: inspected
+    note: The complete saved transformation/accounting receipt was inspected. Its Monte Carlo audit remains a check
+      of a supplied Gaussian approximation, not an exact Gaia posterior; a full execution-environment receipt is
+      not supplied.
+- id: joint_test_run
+  kind: numerical_test
+  summary: Fourteen passing forward-model and likelihood checks on the selected source snapshot.
+  sources:
+  - results/full_sample/candidate_272090787/joint_model/validation.json
+  - results/full_sample/candidate_272090787/joint_model/likelihood_validation.json
+  - joint_slb/test_model.py
+  - joint_slb/test_likelihood.py
+  scope: Tests cover analytic disk overlap, small-radius and limb-darkening limits, RV derivative/sign, first-order
+    light travel, finite-temperature coupling, representative exposure convergence, OU/dense covariance equivalence,
+    Gaussian baseline marginalization, Gaia ambiguity/marginal covariance, rejection of a joint astrometry/RV catalogue
+    solution, and data accounting. They do not validate exact finite-source lensing, WD atmospheres, a posterior
+    sampler or astrophysical classification.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: results/full_sample/candidate_272090787/joint_model/validation.json
+    sha256: 8e09051e0db3b0a3ac604d8251af62f553dcc433879cc1da97d355831e86cacd
+  - source: results/full_sample/candidate_272090787/joint_model/likelihood_validation.json
+    sha256: b9253eac4148125cf3208832263bb646c679e5bae64c3dafb553e31fbc62972e
+  provenance:
+    role: primary
+    location: results/full_sample/candidate_272090787/joint_model/validation.json
+    inspection: inspected
+    note: Inspected the original saved numerical receipt and the relevant implementation; the support is restricted
+      to the declared test cases. Receipt hashes identify the inspected evidence.
+- id: wd_grid_test_run
+  kind: numerical_test
+  summary: 3081 exact grid-node interpolation checks, rejection of extrapolation, equal-temperature area-ratio and
+    monotonic photon-flux checks.
+  sources:
+  - data/raw/wd_model/validation.json
+  scope: Numerical interpolation and blackbody integration checks; not validation of the adopted CO/H physics for
+    this candidate.
+  result: passed
+  subject: joint_v1
+  context: tic272090787
+  artifacts:
+  - source: data/raw/wd_model/validation.json
+    sha256: e0d04a05c6c707bd55c4d29e98ba78aecdd1fdd5aa5772fa34bf0fa833d5abf0
+  provenance:
+    role: primary
+    location: data/raw/wd_model/validation.json
+    inspection: inspected
+    note: Inspected the original saved numerical receipt and the relevant implementation; the support is restricted
+      to the declared test cases. Receipt hashes identify the inspected evidence.
+subjects:
+- id: joint_v1
+  implementation: *id001
+  selected_files:
+    joint_slb/__init__.py: 35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/test_likelihood.py: 567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322
+    joint_slb/test_model.py: b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    data/raw/wd_model/seq_040_thick.txt: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+    data/raw/wd_model/seq_045_thick.txt: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+    data/raw/wd_model/seq_050_thick.txt: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+    data/raw/wd_model/seq_055_thick.txt: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+    data/raw/wd_model/seq_060_thick.txt: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+    data/raw/wd_model/seq_065_thick.txt: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+    data/raw/wd_model/seq_070_thick.txt: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+    data/raw/wd_model/seq_075_thick.txt: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+    data/raw/wd_model/seq_080_thick.txt: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+    data/raw/wd_model/seq_085_thick.txt: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+    data/raw/wd_model/seq_090_thick.txt: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+    data/raw/wd_model/seq_095_thick.txt: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+    data/raw/wd_model/seq_100_thick.txt: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+    data/raw/wd_model/seq_105_thick.txt: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+    data/raw/wd_model/seq_110_thick.txt: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+    data/raw/wd_model/seq_115_thick.txt: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+    data/raw/wd_model/seq_120_thick.txt: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+    data/raw/wd_model/gaia_g_response.xml: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+    data/raw/wd_model/tess_response.xml: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+    data/raw/wd_model/provenance.json: 00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f
+    results/full_sample/candidate_272090787/joint_model/input_manifest.json: 30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393
+    results/full_sample/candidate_272090787/joint_model/input_gaia.json: 7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc
+contexts:
+- id: tic272090787
+  scope: Exploratory inference for Gaia source 5213080743808714112; use actual selected datasets and provenance.
+  settings:
+    tic_id: '272090787'
+    gaia_source_id: '5213080743808714112'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    gaia_default: Six-dimensional marginal with h/k excluded; full eight-dimensional option is an uncalibrated sensitivity
+      check.
+    binary_light_time: true
+    baseline_prior_std: 0.02
+equations:
+- id: wd_radius
+  revision: '1'
+  latex: R_2=R_{\rm CO,H}(M_2,T_2)
+  description: Finite-temperature WD radius closure.
+  scope: Montreal CO thick-H cooling tracks; log-radius interpolation described in wd.py. No extrapolation.
+  symbols:
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+  evidence:
+  - cooling_grid
+  assumptions: []
+- id: passband_ratios
+  revision: '1'
+  latex: \ell_b=\left(\frac{R_2}{R_1}\right)^2\frac{\int \lambda S_b(\lambda)B_\lambda(T_2)\,d\lambda}{\int \lambda
+    S_b(\lambda)B_\lambda(T_1)\,d\lambda},\qquad b\in\{T,G\}
+  description: Photon-weighted blackbody passband flux ratios.
+  scope: SVO TESS.Red and Gaia DR3 G responses; the latter is a DR4 G proxy. Distinct lT/lG quantities are not equated.
+  symbols:
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+    t1:
+      latex: T_1
+      description: Primary effective temperature.
+      unit: K
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    lT:
+      latex: \ell_T
+      description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+      unit: '1'
+    lG:
+      latex: \ell_G
+      description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+      unit: '1'
+  evidence:
+  - passband_definition
+  assumptions:
+  - Blackbody spectra for both stars; no atmosphere lines or extinction.
+- id: kepler_scale
+  revision: '1'
+  latex: a^3=\frac{G_* (M_1+M_2)P^2}{4\pi^2}
+  description: Two-body orbit scale.
+  scope: G_* is G expressed in R_sun^3 M_sun^-1 day^-2; constants are unit-converted in code.
+  symbols:
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: eccentricity
+  revision: '1'
+  latex: e=\sqrt{h^2+k^2},\qquad \omega=\operatorname{atan2}(k,h)
+  description: Nonsingular fitted eccentricity coordinates.
+  scope: h and k describe the primary orbit, not the relative WD argument of periastron.
+  symbols:
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+    omega:
+      latex: \omega
+      description: Argument of periastron of the primary.
+      unit: rad
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: kepler_phase
+  revision: '1'
+  latex: E-e\sin E=\frac{2\pi(t-t_0)}{P}+\lambda_0-\omega,\qquad \nu=2\operatorname{atan2}\left(\sqrt{1+e}\sin\frac
+    E2,\sqrt{1-e}\cos\frac E2\right)
+  description: Shared Kepler phase.
+  scope: Times in BJD(TDB); anomalies may be wrapped by multiples of 2 pi without changing predictions.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    tref:
+      latex: t_0
+      description: Reference epoch BTJD 1488.762167.
+      unit: day
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    lambda0:
+      latex: \lambda_0
+      description: Primary mean longitude at reference epoch.
+      unit: rad
+    omega:
+      latex: \omega
+      description: Argument of periastron of the primary.
+      unit: rad
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+    E:
+      latex: E
+      description: Eccentric anomaly.
+      unit: rad
+    nu:
+      latex: \nu
+      description: True anomaly of the primary.
+      unit: rad
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: geometry
+  revision: '1'
+  latex: r=a(1-e\cos E),\quad z_{\rm geo}=r\sqrt{1-\cos^2i}\sin(\nu+\omega),\quad d_{\rm geo}=\sqrt{r^2-z_{\rm geo}^2}
+  description: Common separation and conjunction geometry.
+  scope: Instantaneous geometry before binary light-travel correction.
+  symbols:
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+    E:
+      latex: E
+      description: Eccentric anomaly.
+      unit: rad
+    nu:
+      latex: \nu
+      description: True anomaly of the primary.
+      unit: rad
+    omega:
+      latex: \omega
+      description: Argument of periastron of the primary.
+      unit: rad
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    sep:
+      latex: r
+      description: Three-dimensional component separation.
+      unit: R_sun
+    z_geo:
+      latex: "z_{\rm geo}"
+      description: Instantaneous line-of-sight relative separation; positive for primary far conjunction.
+      unit: R_sun
+    d_geo:
+      latex: "d_{\rm geo}"
+      description: Instantaneous projected component separation.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: einstein_radius
+  revision: '1'
+  latex: R_E^2=\frac{4G_*M_2\max(z,0)}{c_*^2}
+  description: Source-plane Einstein radius.
+  scope: c_* is c in R_sun day^-1; source and lens are at almost the same distance from the observer.
+  symbols:
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    z:
+      latex: z
+      description: Positive line-of-sight separation when the WD is in front.
+      unit: R_sun
+    RE:
+      latex: R_E
+      description: Einstein radius projected to the source plane.
+      unit: R_sun
+  evidence:
+  - kawahara2018
+  - implementation_definition
+  assumptions: []
+- id: limb_darkening
+  revision: '1'
+  latex: u_1=2\sqrt{q_1}q_2,\qquad u_2=\sqrt{q_1}(1-2q_2)
+  description: Quadratic primary limb darkening.
+  scope: q1 and q2 each lie in [0,1]; WD occultation uses a uniform disk.
+  symbols:
+    q1:
+      latex: q_1
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    q2:
+      latex: q_2
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    u1:
+      latex: u_1
+      description: Primary linear limb-darkening coefficient.
+      unit: '1'
+    u2:
+      latex: u_2
+      description: Primary quadratic limb-darkening coefficient.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: pulse_and_eclipse
+  revision: '1'
+  latex: f(t)=1+\frac{{\bf1}_{z>0}\left[2D(d/R_1,R_E/R_1;u_1,u_2)-D(d/R_1,R_2/R_1;u_1,u_2)\right]-{\bf1}_{z<0}\ell_T
+    O(d;R_1,R_2)}{(1+\ell_T)(1+c_3)}
+  description: Self-lensing pulse, WD transit and secondary occultation in one light curve.
+  scope: D is the fractional flux blocked by a dark disk on the limb-darkened primary; O is the obscured fraction
+    of the uniform WD disk. This is the small-Einstein-radius inverted-transit approximation, not exact finite-source
+    ray tracing.
+  symbols:
+    flux:
+      latex: f
+      description: Instantaneous normalized TESS binary plus contaminating flux.
+      unit: '1'
+    z:
+      latex: z
+      description: Positive line-of-sight separation when the WD is in front.
+      unit: R_sun
+    d:
+      latex: d
+      description: Sky-plane component separation.
+      unit: R_sun
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    r2:
+      latex: R_2
+      description: WD radius interpolated from the finite-temperature cooling grid.
+      unit: R_sun
+    RE:
+      latex: R_E
+      description: Einstein radius projected to the source plane.
+      unit: R_sun
+    u1:
+      latex: u_1
+      description: Primary linear limb-darkening coefficient.
+      unit: '1'
+    u2:
+      latex: u_2
+      description: Primary quadratic limb-darkening coefficient.
+      unit: '1'
+    lT:
+      latex: \ell_T
+      description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+      unit: '1'
+    third:
+      latex: c_3
+      description: Residual third light divided by the total unobscured binary flux in TESS.
+      unit: '1'
+  evidence:
+  - kawahara2018
+  - implementation_definition
+  assumptions: []
+- id: exposure_integration
+  revision: '1'
+  latex: f_{\rm exp}(t)=\frac1{\Delta t}\int_{t-\Delta t/2}^{t+\Delta t/2}f(t^\prime)\,dt^\prime
+  description: Finite exposure integration.
+  scope: Implementation uses configurable quadrature/oversampling; convergence is a numerical verification question.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    exposure:
+      latex: \Delta t
+      description: Exposure duration for the photometric datum.
+      unit: day
+    flux:
+      latex: f
+      description: Instantaneous normalized TESS binary plus contaminating flux.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_orbit
+  revision: '1'
+  latex: K_1=\frac{2\pi a}{P}\frac{M_2}{M_1+M_2}\frac{\sqrt{1-\cos^2 i}}{\sqrt{1-e^2}}\eta,\qquad v_1=\gamma+K_1[\cos(\nu+\omega)+h]
+  description: Primary epoch RV from the same physical masses and orbit.
+  scope: eta converts R_sun day^-1 to km s^-1. No RV-derived mass-function prior is added to these same data. The
+    true anomaly in the RV prediction is evaluated at the primary retarded emission time t1em by default.
+  symbols:
+    rv:
+      latex: v_1
+      description: Predicted primary radial velocity; positive means receding.
+      unit: km s^-1
+    gamma:
+      latex: \gamma
+      description: Systemic radial velocity.
+      unit: km s^-1
+    K:
+      latex: K_1
+      description: Primary radial-velocity semi-amplitude.
+      unit: km s^-1
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+    nu:
+      latex: \nu
+      description: True anomaly of the primary.
+      unit: rad
+    omega:
+      latex: \omega
+      description: Argument of periastron of the primary.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    t1em:
+      latex: "t_{1,\rm em}"
+      description: Retarded primary emission time for the observed datum.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: photocentre
+  revision: '1'
+  latex: a_0=\varpi\frac{a}{\mathrm{AU}/R_\odot}\left|\frac{M_2}{M_1+M_2}-\frac{\ell_G}{1+\ell_G}\right|
+  description: Luminous-companion Gaia photocentre orbit.
+  scope: Photocentre is not identified with the primary orbit when companion G light is nonzero.
+  symbols:
+    a0:
+      latex: a_0
+      description: Gaia G photocentre semimajor axis.
+      unit: mas
+    parallax:
+      latex: \varpi
+      description: True parallax.
+      unit: mas
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    lG:
+      latex: \ell_G
+      description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: gaia_vector
+  revision: '1'
+  latex: \boldsymbol g=\left(\varpi+b_\varpi,a_0,\arccos(\cos i),\Omega,h,k,P,\lambda_{\rm ref}\right)
+  description: Nonsingular Gaia catalogue observable vector.
+  scope: lambda_ref is propagated from lambda0 at tref to the documented Gaia reference epoch. The node/periastron
+    ambiguity is evaluated by separate branches. Angular residuals are wrapped.
+  symbols:
+    gmodel:
+      latex: \boldsymbol{g}
+      description: Predicted nonsingular astrometric catalogue vector.
+      unit: mixed
+    parallax:
+      latex: \varpi
+      description: True parallax.
+      unit: mas
+    pbias:
+      latex: b_\varpi
+      description: Additive catalogue parallax bias.
+      unit: mas
+    a0:
+      latex: a_0
+      description: Gaia G photocentre semimajor axis.
+      unit: mas
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    node:
+      latex: \Omega
+      description: Longitude of ascending node in the adopted astrometric convention.
+      unit: rad
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    period:
+      latex: P
+      description: Orbital period.
+      unit: day
+    lambda0:
+      latex: \lambda_0
+      description: Primary mean longitude at reference epoch.
+      unit: rad
+    tref:
+      latex: t_0
+      description: Reference epoch BTJD 1488.762167.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: phot_noise
+  revision: '1'
+  latex: (C_f)_{ij}=(\sigma_{f,i}^2+s_f^2)\delta_{ij}+A_r^2\exp[-|t_i-t_j|/\tau_r]
+  description: Per-window white plus exponentially correlated photometric noise.
+  scope: Windows are conditionally independent; hyperparameters may be shared. Correlation is not a calibrated description
+    of all TESS systematics.
+  symbols:
+    Cphot:
+      latex: C_f
+      description: Per-window covariance including white and exponential correlated noise.
+      unit: '1'
+    ephot:
+      latex: \boldsymbol{\sigma}_f
+      description: Photometric point standard errors.
+      unit: '1'
+    jphot:
+      latex: s_f
+      description: Additional normalized photometric white-noise standard deviation.
+      unit: '1'
+    redamp:
+      latex: A_r
+      description: Correlated photometric noise amplitude.
+      unit: '1'
+    redtau:
+      latex: \tau_r
+      description: Exponential photometric correlation timescale.
+      unit: day
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: baseline_profile
+  revision: '1'
+  latex: \mu_i=f_{{\rm exp},i}+\sum_{j=0}^2X_{ij}\beta_j,\quad X_{ij}=f_{{\rm exp},i}(t_i-t_c)^j,\quad\beta_j\sim\mathcal
+    N(0,0.02^2)
+  description: Gaussian local multiplicative quadratic baseline model.
+  scope: t_c is the stored event-window center. The numeric standard deviation 0.02 applies in day-based polynomial
+    coordinates (units 1, day^-1, day^-2). Coefficients are marginalized, not fitted as independent physical parameters.
+  symbols:
+    photmean:
+      latex: \boldsymbol{\mu}
+      description: Conditional photometric mean before integrating over local baseline coefficients.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    baseline:
+      latex: \boldsymbol{\beta}
+      description: Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.
+      unit: mixed
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_noise
+  revision: '1'
+  latex: (C_v)_{ij}=(\sigma_{v,i}^2+s_v^2)\delta_{ij}
+  description: Epoch RV noise and jitter.
+  scope: Published valid epoch errors with an additional fitted nonnegative jitter.
+  symbols:
+    Crv:
+      latex: C_v
+      description: Independent RV covariance including jitter.
+      unit: km^2 s^-2
+    erv:
+      latex: \boldsymbol{\sigma}_v
+      description: Published epoch radial velocity standard errors.
+      unit: km s^-1
+    jrv:
+      latex: s_v
+      description: Additional RV white-noise standard deviation.
+      unit: km s^-1
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: phot_likelihood
+  revision: '1'
+  latex: \log L_f=-\frac12\sum_w\left[(\boldsymbol y_w-\boldsymbol f_{{\rm exp},w})^T\widetilde C_{f,w}^{-1}(\boldsymbol
+    y_w-\boldsymbol f_{{\rm exp},w})+\log|\widetilde C_{f,w}|+n_w\log(2\pi)\right]
+  description: Normalized Gaussian photometric likelihood.
+  scope: Every selected TESS window enters once; derived amplitudes or secondary S/N estimates are not added as
+    independent data.
+  symbols:
+    ellphot:
+      latex: \log L_f
+      description: Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.
+      unit: '1'
+    photobs:
+      latex: \boldsymbol{y}
+      description: Observed normalized per-window TESS photometry.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    Ctotal:
+      latex: \widetilde C_f
+      description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: rv_likelihood
+  revision: '1'
+  latex: \log L_v=-\frac12\left[(\boldsymbol v_{\rm obs}-\boldsymbol v_1)^TC_v^{-1}(\boldsymbol v_{\rm obs}-\boldsymbol
+    v_1)+\log|C_v|+n_v\log(2\pi)\right]
+  description: Normalized Gaussian epoch RV likelihood.
+  scope: 40 valid Gaia epoch RVs; same RVs are not additionally entered through fitted K, mass function, or an RV
+    orbital summary.
+  symbols:
+    ellrv:
+      latex: \log L_v
+      description: Gaussian epoch-RV log likelihood.
+      unit: '1'
+    rvobs:
+      latex: \boldsymbol{v}_{\rm obs}
+      description: Calibrated Gaia epoch radial velocities.
+      unit: km s^-1
+    rv:
+      latex: v_1
+      description: Predicted primary radial velocity; positive means receding.
+      unit: km s^-1
+    Crv:
+      latex: C_v
+      description: Independent RV covariance including jitter.
+      unit: km^2 s^-2
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: gaia_likelihood
+  revision: '1'
+  latex: \log L_G=-\frac12\left[(H\Delta\boldsymbol g)^T(s_G^2HC_GH^T)^{-1}(H\Delta\boldsymbol g)+\log|s_G^2HC_GH^T|+n_G\log(2\pi)\right],\quad\Delta\boldsymbol
+    g=\boldsymbol g-\widehat{\boldsymbol g}
+  description: Full-covariance Gaussian Gaia catalogue constraint.
+  scope: Default H selects [parallax,a0,inclination,node,period,lambda_ref], retaining their full marginal 6x6 covariance;
+    h/k are omitted because a low-eccentricity linear Gaussian transform is not calibrated. Optional full mode selects
+    all eight dimensions. This is not an epoch-astrometry refit.
+  symbols:
+    ellgaia:
+      latex: \log L_G
+      description: Gaussian transformed Gaia orbital-solution log likelihood.
+      unit: '1'
+    gmodel:
+      latex: \boldsymbol{g}
+      description: Predicted nonsingular astrometric catalogue vector.
+      unit: mixed
+    gobs:
+      latex: \widehat{\boldsymbol{g}}
+      description: Observed transformed Gaia solution vector; order and units in data metadata.
+      unit: mixed
+    Cg:
+      latex: C_G
+      description: Full transformed Gaia catalogue covariance.
+      unit: mixed^2
+    gscale:
+      latex: s_G
+      description: User-selected Gaia covariance inflation factor.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: posterior
+  revision: '1'
+  latex: \log p=\log L_f+\log L_v+\log L_G+\log\pi
+  description: Joint objective in shared physical parameters.
+  scope: Prior densities and parameter bounds are specified by the versioned fit implementation and configuration.
+    Separate discrete astrometric branches must be compared.
+  symbols:
+    logpost:
+      latex: \log p
+      description: Joint log posterior up to a parameter-independent constant.
+      unit: '1'
+    ellphot:
+      latex: \log L_f
+      description: Gaussian photometric log likelihood with local baselines profiled.
+      unit: '1'
+    ellrv:
+      latex: \log L_v
+      description: Gaussian epoch-RV log likelihood.
+      unit: '1'
+    ellgaia:
+      latex: \log L_G
+      description: Gaussian transformed Gaia orbital-solution log likelihood.
+      unit: '1'
+    logprior:
+      latex: \log\pi
+      description: Adopted parameter prior log density in the fitted coordinates.
+      unit: '1'
+  evidence:
+  - implementation_definition
+  assumptions: []
+- id: oriented_orbit
+  revision: '1'
+  latex: \boldsymbol r=a\left(\begin{array}{c}\cos\Omega X-\sin\Omega\cos i\,Y\\\sin\Omega X+\cos\Omega\cos i\,Y\\\sqrt{1-\cos^2i}\,Y\end{array}\right),\quad
+    X=\cos\omega(\cos E-e)-\sin\omega\sqrt{1-e^2}\sin E,\quad Y=\sin\omega(\cos E-e)+\cos\omega\sqrt{1-e^2}\sin
+    E
+  description: Orient the primary-direction orbit in North, East and receding coordinates.
+  scope: All arguments refer to the same emission time when used below. Code evaluates dimensionless positions and
+    multiplies by AU; these definitions use converted solar radii.
+  symbols:
+    relative_vector:
+      latex: \boldsymbol r
+      description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North,
+        East and line-of-sight away.
+      unit: R_sun
+    a:
+      latex: a
+      description: Relative semimajor axis.
+      unit: R_sun
+    node:
+      latex: \Omega
+      description: Longitude of ascending node in the adopted astrometric convention.
+      unit: rad
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    omega:
+      latex: \omega
+      description: Argument of periastron of the primary.
+      unit: rad
+    E:
+      latex: E
+      description: Eccentric anomaly.
+      unit: rad
+    e:
+      latex: e
+      description: Orbital eccentricity.
+      unit: '1'
+  evidence:
+  - implementation_definition
+- id: retarded_geometry
+  revision: '1'
+  latex: t_{j,\rm em}=t-\frac{x_{j,z}}{c_*},\quad \boldsymbol x_1=\frac{M_2}{M_1+M_2}\boldsymbol r(t_{1,\rm em}),\quad
+    \boldsymbol x_2=-\frac{M_1}{M_1+M_2}\boldsymbol r(t_{2,\rm em}),\quad z=(\boldsymbol x_1-\boldsymbol x_2)_z,\quad
+    d=| (\boldsymbol x_1-\boldsymbol x_2)_\perp |
+  description: First-order binary light-travel correction to apparent component positions.
+  scope: Three fixed-point iterations are used by default. This is an apparent-position approximation, not relativistic
+    photon ray tracing.
+  symbols:
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+    t1em:
+      latex: "t_{1,\rm em}"
+      description: Retarded primary emission time for the observed datum.
+      unit: day
+    t2em:
+      latex: "t_{2,\rm em}"
+      description: Retarded WD emission time for the observed datum.
+      unit: day
+    position1:
+      latex: \boldsymbol x_1
+      description: Primary barycentric apparent position evaluated at its retarded time.
+      unit: R_sun
+    position2:
+      latex: \boldsymbol x_2
+      description: WD barycentric apparent position evaluated at its retarded time.
+      unit: R_sun
+    relative_vector:
+      latex: \boldsymbol r
+      description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North,
+        East and line-of-sight away.
+      unit: R_sun
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    m2:
+      latex: M_2
+      description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+      unit: M_sun
+    z:
+      latex: z
+      description: Apparent line-of-sight separation from retarded component positions; positive when the WD is
+        foreground.
+      unit: R_sun
+    d:
+      latex: d
+      description: Apparent projected separation from retarded component positions.
+      unit: R_sun
+  evidence:
+  - implementation_definition
+- id: baseline_marginalization
+  revision: '1'
+  latex: \boldsymbol y\sim\mathcal N(\boldsymbol f_{\rm exp},\widetilde C_f),\qquad \widetilde C_f=C_f+0.02^2XX^T,\qquad
+    X_{ij}=f_{{\rm exp},i}(t_i-t_c)^j
+  description: Analytically integrate the Gaussian local baseline coefficients.
+  scope: The implementation uses OU innovations plus the Woodbury identity and matrix determinant lemma, retaining
+    parameter-dependent normalization.
+  symbols:
+    photobs:
+      latex: \boldsymbol{y}
+      description: Observed normalized per-window TESS photometry.
+      unit: '1'
+    integrated:
+      latex: "f_{\rm exp}"
+      description: Exposure-integrated normalized TESS flux.
+      unit: '1'
+    Ctotal:
+      latex: \widetilde C_f
+      description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+      unit: '1'
+    Cphot:
+      latex: C_f
+      description: Per-window covariance including white and exponential correlated noise.
+      unit: '1'
+    time:
+      latex: t
+      description: Barycentric observation time, BJD(TDB) minus 2457000.
+      unit: day
+  evidence:
+  - implementation_definition
+- id: parameter_priors
+  revision: '1'
+  latex: \pi\propto\mathcal N(M_1;\mu_M,\sigma_M^2)\mathcal N(R_1;\mu_R,\sigma_R^2)\mathcal N(T_1;\mu_T,\sigma_T^2)\mathcal
+    N(b_\varpi;b_0,0.02^2)\operatorname{HN}(c_3;0.03)\operatorname{HN}(s_v;1)\operatorname{HN}(s_f;10^{-3})\operatorname{HN}(A_r;2\times10^{-3})\frac1{T_2}\,\pi_{\rm
+    bounds}
+  description: Declared priors and fitted-coordinate Jacobians.
+  scope: TIC mass/radius Gaussian errors have 15% floors; TIC temperature error has a 200 K floor. Parallax-bias
+    uncertainty is an assumed 0.02 mas. Uniform h,k independently on [-0.10,0.10] means p(e) proportional to e below
+    0.1, then a taper near the square corners; it is not uniform e. The separate e<0.15 check is redundant within
+    these bounds. Uniform cosi and q1/q2 within implementation bounds; uniform log T2 and log correlation time.
+    Positive noise amplitudes use log coordinates with +log(amplitude) Jacobians. SPECS supplies additional finite
+    search bounds.
+  symbols:
+    logprior:
+      latex: \log\pi
+      description: Adopted parameter prior log density in the fitted coordinates.
+      unit: '1'
+    m1:
+      latex: M_1
+      description: Primary stellar mass.
+      unit: M_sun
+    r1:
+      latex: R_1
+      description: Primary stellar photospheric radius.
+      unit: R_sun
+    t1:
+      latex: T_1
+      description: Primary effective temperature.
+      unit: K
+    pbias:
+      latex: b_\varpi
+      description: Additive catalogue parallax bias.
+      unit: mas
+    third:
+      latex: c_3
+      description: Residual third light divided by the total unobscured binary flux in TESS.
+      unit: '1'
+    jrv:
+      latex: s_v
+      description: Additional RV white-noise standard deviation.
+      unit: km s^-1
+    jphot:
+      latex: s_f
+      description: Additional normalized photometric white-noise standard deviation.
+      unit: '1'
+    redamp:
+      latex: A_r
+      description: Correlated photometric noise amplitude.
+      unit: '1'
+    t2:
+      latex: T_2
+      description: WD effective temperature, shared by the radius grid and flux ratios.
+      unit: K
+    h:
+      latex: h
+      description: Eccentricity times cosine of primary argument of periastron.
+      unit: '1'
+    k:
+      latex: k
+      description: Eccentricity times sine of primary argument of periastron.
+      unit: '1'
+    cosi:
+      latex: \cos i
+      description: Cosine of orbital inclination.
+      unit: '1'
+    q1:
+      latex: q_1
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    q2:
+      latex: q_2
+      description: Kipping quadratic limb-darkening parameter.
+      unit: '1'
+    redtau:
+      latex: \tau_r
+      description: Exponential photometric correlation timescale.
+      unit: day
+  evidence:
+  - implementation_definition
+quantities:
+- id: time
+  revision: '1'
+  latex: t
+  description: Barycentric observation time, BJD(TDB) minus 2457000.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: period
+  revision: '1'
+  latex: P
+  description: Orbital period.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: lambda0
+  revision: '1'
+  latex: \lambda_0
+  description: Primary mean longitude at reference epoch.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: tref
+  revision: '1'
+  latex: t_0
+  description: Reference epoch BTJD 1488.762167.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: h
+  revision: '1'
+  latex: h
+  description: Eccentricity times cosine of primary argument of periastron.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: k
+  revision: '1'
+  latex: k
+  description: Eccentricity times sine of primary argument of periastron.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: cosi
+  revision: '1'
+  latex: \cos i
+  description: Cosine of orbital inclination.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: node
+  revision: '1'
+  latex: \Omega
+  description: Longitude of ascending node in the adopted astrometric convention.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: m1
+  revision: '1'
+  latex: M_1
+  description: Primary stellar mass.
+  unit: M_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: m2
+  revision: '1'
+  latex: M_2
+  description: WD mass, shared by the cooling grid, lens, RV and astrometry.
+  unit: M_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: r1
+  revision: '1'
+  latex: R_1
+  description: Primary stellar photospheric radius.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: t1
+  revision: '1'
+  latex: T_1
+  description: Primary effective temperature.
+  unit: K
+  domain: The same unresolved binary and adopted orbit.
+- id: t2
+  revision: '1'
+  latex: T_2
+  description: WD effective temperature, shared by the radius grid and flux ratios.
+  unit: K
+  domain: The same unresolved binary and adopted orbit.
+- id: r2
+  revision: '1'
+  latex: R_2
+  description: WD radius interpolated from the finite-temperature cooling grid.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: e
+  revision: '1'
+  latex: e
+  description: Orbital eccentricity.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: omega
+  revision: '1'
+  latex: \omega
+  description: Argument of periastron of the primary.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: a
+  revision: '1'
+  latex: a
+  description: Relative semimajor axis.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: E
+  revision: '1'
+  latex: E
+  description: Eccentric anomaly.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: nu
+  revision: '1'
+  latex: \nu
+  description: True anomaly of the primary.
+  unit: rad
+  domain: The same unresolved binary and adopted orbit.
+- id: sep
+  revision: '1'
+  latex: r
+  description: Three-dimensional component separation.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: z
+  revision: '1'
+  latex: z
+  description: Apparent line-of-sight separation from retarded component positions; positive when the WD is foreground.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: d
+  revision: '1'
+  latex: d
+  description: Apparent projected separation from retarded component positions.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: RE
+  revision: '1'
+  latex: R_E
+  description: Einstein radius projected to the source plane.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: lT
+  revision: '1'
+  latex: \ell_T
+  description: Out-of-eclipse WD-to-primary photon flux ratio in TESS.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: lG
+  revision: '1'
+  latex: \ell_G
+  description: Out-of-eclipse WD-to-primary photon flux ratio in Gaia G proxy passband.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: q1
+  revision: '1'
+  latex: q_1
+  description: Kipping quadratic limb-darkening parameter.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: q2
+  revision: '1'
+  latex: q_2
+  description: Kipping quadratic limb-darkening parameter.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: u1
+  revision: '1'
+  latex: u_1
+  description: Primary linear limb-darkening coefficient.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: u2
+  revision: '1'
+  latex: u_2
+  description: Primary quadratic limb-darkening coefficient.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: third
+  revision: '1'
+  latex: c_3
+  description: Residual third light divided by the total unobscured binary flux in TESS.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: flux
+  revision: '1'
+  latex: f
+  description: Instantaneous normalized TESS binary plus contaminating flux.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: integrated
+  revision: '1'
+  latex: "f_{\rm exp}"
+  description: Exposure-integrated normalized TESS flux.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: exposure
+  revision: '1'
+  latex: \Delta t
+  description: Exposure duration for the photometric datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: K
+  revision: '1'
+  latex: K_1
+  description: Primary radial-velocity semi-amplitude.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: gamma
+  revision: '1'
+  latex: \gamma
+  description: Systemic radial velocity.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: rv
+  revision: '1'
+  latex: v_1
+  description: Predicted primary radial velocity; positive means receding.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: parallax
+  revision: '1'
+  latex: \varpi
+  description: True parallax.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: pbias
+  revision: '1'
+  latex: b_\varpi
+  description: Additive catalogue parallax bias.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: a0
+  revision: '1'
+  latex: a_0
+  description: Gaia G photocentre semimajor axis.
+  unit: mas
+  domain: The same unresolved binary and adopted orbit.
+- id: gmodel
+  revision: '1'
+  latex: \boldsymbol{g}
+  description: Predicted nonsingular astrometric catalogue vector.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: gobs
+  revision: '1'
+  latex: \widehat{\boldsymbol{g}}
+  description: Observed transformed Gaia solution vector; order and units in data metadata.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: Cg
+  revision: '1'
+  latex: C_G
+  description: Full transformed Gaia catalogue covariance.
+  unit: mixed^2
+  domain: The same unresolved binary and adopted orbit.
+- id: gscale
+  revision: '1'
+  latex: s_G
+  description: User-selected Gaia covariance inflation factor.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: photobs
+  revision: '1'
+  latex: \boldsymbol{y}
+  description: Observed normalized per-window TESS photometry.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: photmean
+  revision: '1'
+  latex: \boldsymbol{\mu}
+  description: Conditional photometric mean before integrating over local baseline coefficients.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: rvobs
+  revision: '1'
+  latex: \boldsymbol{v}_{\rm obs}
+  description: Calibrated Gaia epoch radial velocities.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: erv
+  revision: '1'
+  latex: \boldsymbol{\sigma}_v
+  description: Published epoch radial velocity standard errors.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: ephot
+  revision: '1'
+  latex: \boldsymbol{\sigma}_f
+  description: Photometric point standard errors.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: jrv
+  revision: '1'
+  latex: s_v
+  description: Additional RV white-noise standard deviation.
+  unit: km s^-1
+  domain: The same unresolved binary and adopted orbit.
+- id: jphot
+  revision: '1'
+  latex: s_f
+  description: Additional normalized photometric white-noise standard deviation.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: redamp
+  revision: '1'
+  latex: A_r
+  description: Correlated photometric noise amplitude.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: redtau
+  revision: '1'
+  latex: \tau_r
+  description: Exponential photometric correlation timescale.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: Cphot
+  revision: '1'
+  latex: C_f
+  description: Per-window covariance including white and exponential correlated noise.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: Crv
+  revision: '1'
+  latex: C_v
+  description: Independent RV covariance including jitter.
+  unit: km^2 s^-2
+  domain: The same unresolved binary and adopted orbit.
+- id: baseline
+  revision: '1'
+  latex: \boldsymbol{\beta}
+  description: Latent per-window multiplicative quadratic baseline deviations with zero-mean Gaussian priors.
+  unit: mixed
+  domain: The same unresolved binary and adopted orbit.
+- id: ellphot
+  revision: '1'
+  latex: \log L_f
+  description: Photometric log likelihood with Gaussian baseline coefficients analytically marginalized.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: ellrv
+  revision: '1'
+  latex: \log L_v
+  description: Gaussian epoch-RV log likelihood.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: ellgaia
+  revision: '1'
+  latex: \log L_G
+  description: Gaussian transformed Gaia orbital-solution log likelihood.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: logprior
+  revision: '1'
+  latex: \log\pi
+  description: Adopted parameter prior log density in the fitted coordinates.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: logpost
+  revision: '1'
+  latex: \log p
+  description: Joint log posterior up to a parameter-independent constant.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+- id: z_geo
+  revision: '1'
+  latex: "z_{\rm geo}"
+  description: Instantaneous line-of-sight relative separation; positive for primary far conjunction.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: d_geo
+  revision: '1'
+  latex: "d_{\rm geo}"
+  description: Instantaneous projected component separation.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: t1em
+  revision: '1'
+  latex: "t_{1,\rm em}"
+  description: Retarded primary emission time for the observed datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: t2em
+  revision: '1'
+  latex: "t_{2,\rm em}"
+  description: Retarded WD emission time for the observed datum.
+  unit: day
+  domain: The same unresolved binary and adopted orbit.
+- id: relative_vector
+  revision: '1'
+  latex: \boldsymbol r
+  description: Instantaneous relative orbit vector pointing along the primary position, with sky axes North, East
+    and line-of-sight away.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: position1
+  revision: '1'
+  latex: \boldsymbol x_1
+  description: Primary barycentric apparent position evaluated at its retarded time.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: position2
+  revision: '1'
+  latex: \boldsymbol x_2
+  description: WD barycentric apparent position evaluated at its retarded time.
+  unit: R_sun
+  domain: The same unresolved binary and adopted orbit.
+- id: Ctotal
+  revision: '1'
+  latex: \widetilde C_f
+  description: Photometric covariance after marginalizing the Gaussian local baseline coefficients.
+  unit: '1'
+  domain: The same unresolved binary and adopted orbit.
+mathematical_models:
+- id: joint_slb
+  revision: '1'
+  description: Finite-temperature WD self-lensing binary with jointly coupled flux, dynamics and photocentre predictions.
+  scope: Adopted exploratory model; parameter definitions, source-specific units, approximations and likelihood
+    normalization are explicit. The graph is a declaration, not an automatically executable solver.
+  quantities:
+    time:
+      quantity:
+        id: time
+        revision: '1'
+      role: coordinate
+    period:
+      quantity:
+        id: period
+        revision: '1'
+      role: parameter
+    lambda0:
+      quantity:
+        id: lambda0
+        revision: '1'
+      role: parameter
+    tref:
+      quantity:
+        id: tref
+        revision: '1'
+      role: input
+    h:
+      quantity:
+        id: h
+        revision: '1'
+      role: parameter
+    k:
+      quantity:
+        id: k
+        revision: '1'
+      role: parameter
+    cosi:
+      quantity:
+        id: cosi
+        revision: '1'
+      role: parameter
+    node:
+      quantity:
+        id: node
+        revision: '1'
+      role: parameter
+    m1:
+      quantity:
+        id: m1
+        revision: '1'
+      role: parameter
+    m2:
+      quantity:
+        id: m2
+        revision: '1'
+      role: parameter
+    r1:
+      quantity:
+        id: r1
+        revision: '1'
+      role: parameter
+    t1:
+      quantity:
+        id: t1
+        revision: '1'
+      role: parameter
+    t2:
+      quantity:
+        id: t2
+        revision: '1'
+      role: parameter
+    r2:
+      quantity:
+        id: r2
+        revision: '1'
+      role: derived
+    e:
+      quantity:
+        id: e
+        revision: '1'
+      role: derived
+    omega:
+      quantity:
+        id: omega
+        revision: '1'
+      role: derived
+    a:
+      quantity:
+        id: a
+        revision: '1'
+      role: derived
+    E:
+      quantity:
+        id: E
+        revision: '1'
+      role: derived
+    nu:
+      quantity:
+        id: nu
+        revision: '1'
+      role: derived
+    sep:
+      quantity:
+        id: sep
+        revision: '1'
+      role: derived
+    z:
+      quantity:
+        id: z
+        revision: '1'
+      role: derived
+    d:
+      quantity:
+        id: d
+        revision: '1'
+      role: derived
+    RE:
+      quantity:
+        id: RE
+        revision: '1'
+      role: derived
+    lT:
+      quantity:
+        id: lT
+        revision: '1'
+      role: derived
+    lG:
+      quantity:
+        id: lG
+        revision: '1'
+      role: derived
+    q1:
+      quantity:
+        id: q1
+        revision: '1'
+      role: parameter
+    q2:
+      quantity:
+        id: q2
+        revision: '1'
+      role: parameter
+    u1:
+      quantity:
+        id: u1
+        revision: '1'
+      role: derived
+    u2:
+      quantity:
+        id: u2
+        revision: '1'
+      role: derived
+    third:
+      quantity:
+        id: third
+        revision: '1'
+      role: parameter
+    flux:
+      quantity:
+        id: flux
+        revision: '1'
+      role: derived
+    integrated:
+      quantity:
+        id: integrated
+        revision: '1'
+      role: derived
+    exposure:
+      quantity:
+        id: exposure
+        revision: '1'
+      role: input
+    K:
+      quantity:
+        id: K
+        revision: '1'
+      role: derived
+    gamma:
+      quantity:
+        id: gamma
+        revision: '1'
+      role: parameter
+    rv:
+      quantity:
+        id: rv
+        revision: '1'
+      role: derived
+    parallax:
+      quantity:
+        id: parallax
+        revision: '1'
+      role: parameter
+    pbias:
+      quantity:
+        id: pbias
+        revision: '1'
+      role: parameter
+    a0:
+      quantity:
+        id: a0
+        revision: '1'
+      role: derived
+    gmodel:
+      quantity:
+        id: gmodel
+        revision: '1'
+      role: derived
+    gobs:
+      quantity:
+        id: gobs
+        revision: '1'
+      role: input
+    Cg:
+      quantity:
+        id: Cg
+        revision: '1'
+      role: input
+    gscale:
+      quantity:
+        id: gscale
+        revision: '1'
+      role: input
+    photobs:
+      quantity:
+        id: photobs
+        revision: '1'
+      role: input
+    photmean:
+      quantity:
+        id: photmean
+        revision: '1'
+      role: derived
+    rvobs:
+      quantity:
+        id: rvobs
+        revision: '1'
+      role: input
+    erv:
+      quantity:
+        id: erv
+        revision: '1'
+      role: input
+    ephot:
+      quantity:
+        id: ephot
+        revision: '1'
+      role: input
+    jrv:
+      quantity:
+        id: jrv
+        revision: '1'
+      role: parameter
+    jphot:
+      quantity:
+        id: jphot
+        revision: '1'
+      role: parameter
+    redamp:
+      quantity:
+        id: redamp
+        revision: '1'
+      role: parameter
+    redtau:
+      quantity:
+        id: redtau
+        revision: '1'
+      role: parameter
+    Cphot:
+      quantity:
+        id: Cphot
+        revision: '1'
+      role: derived
+    Crv:
+      quantity:
+        id: Crv
+        revision: '1'
+      role: derived
+    baseline:
+      quantity:
+        id: baseline
+        revision: '1'
+      role: derived
+    ellphot:
+      quantity:
+        id: ellphot
+        revision: '1'
+      role: derived
+    ellrv:
+      quantity:
+        id: ellrv
+        revision: '1'
+      role: derived
+    ellgaia:
+      quantity:
+        id: ellgaia
+        revision: '1'
+      role: derived
+    logprior:
+      quantity:
+        id: logprior
+        revision: '1'
+      role: derived
+    logpost:
+      quantity:
+        id: logpost
+        revision: '1'
+      role: derived
+    z_geo:
+      quantity:
+        id: z_geo
+        revision: '1'
+      role: derived
+    d_geo:
+      quantity:
+        id: d_geo
+        revision: '1'
+      role: derived
+    t1em:
+      quantity:
+        id: t1em
+        revision: '1'
+      role: derived
+    t2em:
+      quantity:
+        id: t2em
+        revision: '1'
+      role: derived
+    relative_vector:
+      quantity:
+        id: relative_vector
+        revision: '1'
+      role: derived
+    position1:
+      quantity:
+        id: position1
+        revision: '1'
+      role: derived
+    position2:
+      quantity:
+        id: position2
+        revision: '1'
+      role: derived
+    Ctotal:
+      quantity:
+        id: Ctotal
+        revision: '1'
+      role: derived
+  relations:
+  - id: wd_radius
+    equation:
+      id: wd_radius
+      revision: '1'
+    kind: equation
+    role: Finite-temperature WD radius closure.
+    quantities:
+      m2: m2
+      t2: t2
+      r2: r2
+  - id: passband_ratios
+    equation:
+      id: passband_ratios
+      revision: '1'
+    kind: equation
+    role: Photon-weighted blackbody passband flux ratios.
+    quantities:
+      r1: r1
+      r2: r2
+      t1: t1
+      t2: t2
+      lT: lT
+      lG: lG
+  - id: kepler_scale
+    equation:
+      id: kepler_scale
+      revision: '1'
+    kind: equation
+    role: Two-body orbit scale.
+    quantities:
+      m1: m1
+      m2: m2
+      period: period
+      a: a
+  - id: eccentricity
+    equation:
+      id: eccentricity
+      revision: '1'
+    kind: equation
+    role: Nonsingular fitted eccentricity coordinates.
+    quantities:
+      h: h
+      k: k
+      e: e
+      omega: omega
+  - id: kepler_phase
+    equation:
+      id: kepler_phase
+      revision: '1'
+    kind: equation
+    role: Shared Kepler phase.
+    quantities:
+      time: time
+      tref: tref
+      period: period
+      lambda0: lambda0
+      omega: omega
+      e: e
+      E: E
+      nu: nu
+  - id: geometry
+    equation:
+      id: geometry
+      revision: '1'
+    kind: equation
+    role: Common separation and conjunction geometry.
+    quantities:
+      a: a
+      e: e
+      E: E
+      nu: nu
+      omega: omega
+      cosi: cosi
+      sep: sep
+      z_geo: z_geo
+      d_geo: d_geo
+  - id: einstein_radius
+    equation:
+      id: einstein_radius
+      revision: '1'
+    kind: equation
+    role: Source-plane Einstein radius.
+    quantities:
+      m2: m2
+      z: z
+      RE: RE
+  - id: limb_darkening
+    equation:
+      id: limb_darkening
+      revision: '1'
+    kind: equation
+    role: Quadratic primary limb darkening.
+    quantities:
+      q1: q1
+      q2: q2
+      u1: u1
+      u2: u2
+  - id: pulse_and_eclipse
+    equation:
+      id: pulse_and_eclipse
+      revision: '1'
+    kind: equation
+    role: Self-lensing pulse, WD transit and secondary occultation in one light curve.
+    quantities:
+      flux: flux
+      z: z
+      d: d
+      r1: r1
+      r2: r2
+      RE: RE
+      u1: u1
+      u2: u2
+      lT: lT
+      third: third
+  - id: exposure_integration
+    equation:
+      id: exposure_integration
+      revision: '1'
+    kind: equation
+    role: Finite exposure integration.
+    quantities:
+      time: time
+      exposure: exposure
+      flux: flux
+      integrated: integrated
+  - id: rv_orbit
+    equation:
+      id: rv_orbit
+      revision: '1'
+    kind: equation
+    role: Primary epoch RV from the same physical masses and orbit.
+    quantities:
+      rv: rv
+      gamma: gamma
+      K: K
+      a: a
+      period: period
+      m1: m1
+      m2: m2
+      cosi: cosi
+      e: e
+      nu: nu
+      omega: omega
+      h: h
+      t1em: t1em
+  - id: photocentre
+    equation:
+      id: photocentre
+      revision: '1'
+    kind: equation
+    role: Luminous-companion Gaia photocentre orbit.
+    quantities:
+      a0: a0
+      parallax: parallax
+      a: a
+      m1: m1
+      m2: m2
+      lG: lG
+  - id: gaia_vector
+    equation:
+      id: gaia_vector
+      revision: '1'
+    kind: equation
+    role: Nonsingular Gaia catalogue observable vector.
+    quantities:
+      gmodel: gmodel
+      parallax: parallax
+      pbias: pbias
+      a0: a0
+      cosi: cosi
+      node: node
+      h: h
+      k: k
+      period: period
+      lambda0: lambda0
+      tref: tref
+  - id: phot_noise
+    equation:
+      id: phot_noise
+      revision: '1'
+    kind: equation
+    role: Per-window white plus exponentially correlated photometric noise.
+    quantities:
+      Cphot: Cphot
+      ephot: ephot
+      jphot: jphot
+      redamp: redamp
+      redtau: redtau
+      time: time
+  - id: baseline_profile
+    equation:
+      id: baseline_profile
+      revision: '1'
+    kind: distribution
+    role: Gaussian local multiplicative quadratic baseline model.
+    quantities:
+      photmean: photmean
+      integrated: integrated
+      baseline: baseline
+      time: time
+  - id: rv_noise
+    equation:
+      id: rv_noise
+      revision: '1'
+    kind: equation
+    role: Epoch RV noise and jitter.
+    quantities:
+      Crv: Crv
+      erv: erv
+      jrv: jrv
+  - id: phot_likelihood
+    equation:
+      id: phot_likelihood
+      revision: '1'
+    kind: distribution
+    role: Normalized Gaussian photometric likelihood.
+    quantities:
+      ellphot: ellphot
+      photobs: photobs
+      integrated: integrated
+      Ctotal: Ctotal
+  - id: rv_likelihood
+    equation:
+      id: rv_likelihood
+      revision: '1'
+    kind: distribution
+    role: Normalized Gaussian epoch RV likelihood.
+    quantities:
+      ellrv: ellrv
+      rvobs: rvobs
+      rv: rv
+      Crv: Crv
+  - id: gaia_likelihood
+    equation:
+      id: gaia_likelihood
+      revision: '1'
+    kind: distribution
+    role: Full-covariance Gaussian Gaia catalogue constraint.
+    quantities:
+      ellgaia: ellgaia
+      gmodel: gmodel
+      gobs: gobs
+      Cg: Cg
+      gscale: gscale
+  - id: posterior
+    equation:
+      id: posterior
+      revision: '1'
+    kind: distribution
+    role: Joint objective in shared physical parameters.
+    quantities:
+      logpost: logpost
+      ellphot: ellphot
+      ellrv: ellrv
+      ellgaia: ellgaia
+      logprior: logprior
+  - id: oriented_orbit
+    equation:
+      id: oriented_orbit
+      revision: '1'
+    role: Orient the primary-direction orbit in North, East and receding coordinates.
+    kind: equation
+    quantities:
+      relative_vector: relative_vector
+      a: a
+      node: node
+      cosi: cosi
+      omega: omega
+      E: E
+      e: e
+  - id: retarded_geometry
+    equation:
+      id: retarded_geometry
+      revision: '1'
+    role: First-order binary light-travel correction to apparent component positions.
+    kind: equation
+    quantities:
+      time: time
+      t1em: t1em
+      t2em: t2em
+      position1: position1
+      position2: position2
+      relative_vector: relative_vector
+      m1: m1
+      m2: m2
+      z: z
+      d: d
+  - id: baseline_marginalization
+    equation:
+      id: baseline_marginalization
+      revision: '1'
+    role: Analytically integrate the Gaussian local baseline coefficients.
+    kind: distribution
+    quantities:
+      photobs: photobs
+      integrated: integrated
+      Ctotal: Ctotal
+      Cphot: Cphot
+      time: time
+  - id: parameter_priors
+    equation:
+      id: parameter_priors
+      revision: '1'
+    role: Declared priors and fitted-coordinate Jacobians.
+    kind: distribution
+    quantities:
+      logprior: logprior
+      m1: m1
+      r1: r1
+      t1: t1
+      pbias: pbias
+      third: third
+      jrv: jrv
+      jphot: jphot
+      redamp: redamp
+      t2: t2
+      h: h
+      k: k
+      cosi: cosi
+      q1: q1
+      q2: q2
+      redtau: redtau
+assessments:
+- id: coupling_review
+  kind: evidence_support
+  claim: joint_coupling
+  claim_revision: '1'
+  subject: joint_v1
+  context: tic272090787
+  method:
+    id: implementation_review
+    revision: '1'
+    description: Reviewed the shared parameter paths and independently checked receipt hashes for actual numerical
+      tests, preserving their limited scope.
+  status: supported
+  origin: reviewed
+  evidence:
+  - implementation_definition
+  - input_audit
+  - joint_test_run
+  - wd_grid_test_run
+  reasons:
+  - Source inspection shows the common M2/T2 pair controls WD radius, lens strength and emitted flux; the same orbit
+    drives the TESS, RV and Gaia predictions.
+  - The 14 numerical checks and 3081 grid-node checks passed on their documented snapshots; conditional test coverage
+    does not establish global physical adequacy.
+  mathematical_model_pins: &id002
+  - id: joint_slb
+    revision: '1'
+    sha256: 0ecd1dbecdedf102cf5cca086759548426435e2a54b2dfb2d1dd2ebc69607d37
+- id: physical_review
+  kind: evidence_support
+  claim: physical_adequacy
+  claim_revision: '1'
+  subject: joint_v1
+  context: tic272090787
+  method:
+    id: scope_review
+    revision: '1'
+    description: Distinguish candidate consistency from an independently calibrated physical model.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - candidate_observations
+  - cooling_grid
+  - passband_definition
+  reasons:
+  - The secondary signal is tentative and WD temperature depends on the assumed atmosphere and cooling family.
+  - No independent calibration establishes unbiased parameter inference under the adopted systematics model.
+  mathematical_model_pins: *id002
+follow_ups:
+- id: joint_numerical_verification
+  target_kind: assessment
+  target: coupling_review
+  action: Attach scoped tests, actual numerical receipts and source hashes after the forward model and likelihood
+    are finalized.
+  requires:
+  - Implemented forward model and data-selection metadata
+  completion: A separately reviewed test receipt establishes its specific coverage; no broad accuracy claim follows.
+- id: physical_calibration
+  target_kind: assessment
+  target: physical_review
+  action: Compare atmosphere-based TESS/G fluxes, alternative WD envelopes, exact finite-source lensing and independent
+    noise/deblending analyses.
+  requires:
+  - Appropriate WD and primary atmosphere spectra
+  - Independent light-curve and image checks
+  completion: Quantified bias and robustness within a declared inference domain, with reviewed evidence.
+decisions:
+- id: exploratory_closures
+  revision: '1'
+  question: Which initial model should connect the available datasets?
+  scope: Exploratory candidate characterization, not a publication-grade temperature measurement or WD confirmation.
+  options:
+  - id: finite_temperature_approximate_flux
+    description: Finite-temperature CO thick-H WD radius with explicit blackbody passband ratios and approximate
+      small-lens photometry.
+  - id: full_atmosphere_exact_lens
+    description: Atmosphere-based flux ratios, multiple WD families and exact finite-source lensing with an expanded
+      uncertainty analysis.
+  selected: finite_temperature_approximate_flux
+  reasons:
+  - This gives a compact, inspectable joint implementation with the requested temperature-radius coupling.
+  limitations:
+  - The physical-adequacy assessment remains unknown.
+  reconsider_when:
+  - Secondary data become precise enough that atmosphere and lens approximations limit temperature inference.
+  subject: joint_v1
+  context: tic272090787
+bindings:
+- id: finite_temperature_radius
+  equation:
+    id: wd_radius
+    revision: '1'
+  subject: joint_v1
+  source: joint_slb/wd.py
+  symbol: radius_solar
+  arguments:
+    mass_msun:
+      symbol: m2
+    teff_K:
+      symbol: t2
+  result: r2
+  note: Both arguments have the declared equation units; the scalar or broadcast radius is in solar units. Other
+    model functions receive a parameter dictionary; their internal bindings are not inferred automatically.
+follow_up_resolutions:
+- follow_up: joint_numerical_verification
+  evidence:
+  - joint_test_run
+  - wd_grid_test_run
+  note: Scoped numerical evidence and source hashes are attached. Physical-calibration follow-up remains open.

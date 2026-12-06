@@ -1,0 +1,505 @@
+{
+  "format": "mceg_check_report_v1",
+  "collected": 1,
+  "contracts": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg/contracts/joint_slb_jax.yaml",
+      "model": "gaiatessslb.tic272090787.joint_jax",
+      "checks": [
+        {
+          "name": "structure",
+          "status": "PASS",
+          "message": "v0.6 structure and local references are consistent",
+          "details": []
+        },
+        {
+          "name": "source_audit",
+          "status": "PASS",
+          "message": "2/2 evidence records have complete declared source traces",
+          "details": []
+        },
+        {
+          "name": "selected_files",
+          "status": "PASS",
+          "message": "34/34 recorded hashes match",
+          "details": []
+        },
+        {
+          "name": "artifact_hashes",
+          "status": "PASS",
+          "message": "6/6 recorded hashes match",
+          "details": []
+        },
+        {
+          "name": "handling_coverage",
+          "status": "PASS",
+          "message": "1/1 unresolved assessments have recorded handling",
+          "details": [
+            "Handling records do not establish scientific support or resolve an Assessment.",
+            "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+            "sampling_review: unknown; subject=jax_v2; context=tic272090787_jax; follow_ups=posterior_sampling; decisions=none"
+          ]
+        },
+        {
+          "name": "recorded_support",
+          "status": "UNKNOWN",
+          "message": "Stored support: unknown; claim=posterior_convergence; origin=reviewed",
+          "details": [
+            "Recorded judgment only; no new support evaluation.",
+            "Only one chain with 20 warmup steps and 20 retained draws was run for execution validation.",
+            "All 20 retained transitions hit the depth-4 limit; no valid multi-chain R-hat or sufficient exploration was established.",
+            "The absence of divergences in this short run does not establish scientific posterior convergence."
+          ]
+        }
+      ],
+      "declarations": [],
+      "digest_profile": "mceg-json-v1",
+      "schema_version": "0.6",
+      "audit_scope": {
+        "kind": "assessment",
+        "assessment": "sampling_review",
+        "subject": "jax_v2",
+        "context": "tic272090787_jax"
+      },
+      "audited_evidence": [
+        "jax_test_run",
+        "nuts_smoke"
+      ],
+      "integrity": {
+        "root": "/home/kawahara/GaiaTessSLB",
+        "subject": "jax_v2",
+        "subjects": [
+          "jax_v2"
+        ],
+        "selected_files": [
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/__init__.py",
+            "stored_path": "joint_slb/__init__.py",
+            "expected_sha256": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+            "actual_sha256": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/data.py",
+            "stored_path": "joint_slb/data.py",
+            "expected_sha256": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+            "actual_sha256": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/fit.py",
+            "stored_path": "joint_slb/fit.py",
+            "expected_sha256": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+            "actual_sha256": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/model.py",
+            "stored_path": "joint_slb/model.py",
+            "expected_sha256": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+            "actual_sha256": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/test_likelihood.py",
+            "stored_path": "joint_slb/test_likelihood.py",
+            "expected_sha256": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+            "actual_sha256": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/test_model.py",
+            "stored_path": "joint_slb/test_model.py",
+            "expected_sha256": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+            "actual_sha256": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/wd.py",
+            "stored_path": "joint_slb/wd.py",
+            "expected_sha256": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+            "actual_sha256": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_040_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_040_thick.txt",
+            "expected_sha256": "fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124",
+            "actual_sha256": "fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_045_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_045_thick.txt",
+            "expected_sha256": "d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0",
+            "actual_sha256": "d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_050_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_050_thick.txt",
+            "expected_sha256": "21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9",
+            "actual_sha256": "21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_055_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_055_thick.txt",
+            "expected_sha256": "53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905",
+            "actual_sha256": "53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_060_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_060_thick.txt",
+            "expected_sha256": "fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6",
+            "actual_sha256": "fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_065_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_065_thick.txt",
+            "expected_sha256": "18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b",
+            "actual_sha256": "18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_070_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_070_thick.txt",
+            "expected_sha256": "d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9",
+            "actual_sha256": "d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_075_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_075_thick.txt",
+            "expected_sha256": "262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8",
+            "actual_sha256": "262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_080_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_080_thick.txt",
+            "expected_sha256": "8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c",
+            "actual_sha256": "8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_085_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_085_thick.txt",
+            "expected_sha256": "726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187",
+            "actual_sha256": "726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_090_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_090_thick.txt",
+            "expected_sha256": "72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4",
+            "actual_sha256": "72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_095_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_095_thick.txt",
+            "expected_sha256": "9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc",
+            "actual_sha256": "9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_100_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_100_thick.txt",
+            "expected_sha256": "698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871",
+            "actual_sha256": "698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_105_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_105_thick.txt",
+            "expected_sha256": "0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc",
+            "actual_sha256": "0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_110_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_110_thick.txt",
+            "expected_sha256": "d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f",
+            "actual_sha256": "d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_115_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_115_thick.txt",
+            "expected_sha256": "a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747",
+            "actual_sha256": "a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/seq_120_thick.txt",
+            "stored_path": "data/raw/wd_model/seq_120_thick.txt",
+            "expected_sha256": "344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c",
+            "actual_sha256": "344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/gaia_g_response.xml",
+            "stored_path": "data/raw/wd_model/gaia_g_response.xml",
+            "expected_sha256": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+            "actual_sha256": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/tess_response.xml",
+            "stored_path": "data/raw/wd_model/tess_response.xml",
+            "expected_sha256": "be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038",
+            "actual_sha256": "be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "data/raw/wd_model/provenance.json",
+            "stored_path": "data/raw/wd_model/provenance.json",
+            "expected_sha256": "00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f",
+            "actual_sha256": "00d65339786def4284de78d668becafbf4cdf37db156ca3cc305eda9575b108f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "results/full_sample/candidate_272090787/joint_model/input_manifest.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/input_manifest.json",
+            "expected_sha256": "30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393",
+            "actual_sha256": "30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "results/full_sample/candidate_272090787/joint_model/input_gaia.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/input_gaia.json",
+            "expected_sha256": "7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc",
+            "actual_sha256": "7b034f6d18eee3c20baa640580fcd85a69cc97a57bc003f836717abcc268a0bc",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/jax_model.py",
+            "stored_path": "joint_slb/jax_model.py",
+            "expected_sha256": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+            "actual_sha256": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/jax_fit.py",
+            "stored_path": "joint_slb/jax_fit.py",
+            "expected_sha256": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+            "actual_sha256": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/test_jax_model.py",
+            "stored_path": "joint_slb/test_jax_model.py",
+            "expected_sha256": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+            "actual_sha256": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "joint_slb/test_jax_likelihood.py",
+            "stored_path": "joint_slb/test_jax_likelihood.py",
+            "expected_sha256": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+            "actual_sha256": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "jax_v2",
+            "source": "mceg/jax_runtime.json",
+            "stored_path": "mceg/jax_runtime.json",
+            "expected_sha256": "85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed",
+            "actual_sha256": "85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          }
+        ],
+        "artifact_hashes": [
+          {
+            "evidence": "jax_test_run",
+            "source": "results/full_sample/candidate_272090787/joint_model/jax_model_validation.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/jax_model_validation.json",
+            "expected_sha256": "e1fca6be36da5a4e57a1dc9280416ea5120d2668aadd930c8a34417b6a9d17e6",
+            "actual_sha256": "e1fca6be36da5a4e57a1dc9280416ea5120d2668aadd930c8a34417b6a9d17e6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "jax_test_run",
+            "source": "results/full_sample/candidate_272090787/joint_model/jax_likelihood_validation.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/jax_likelihood_validation.json",
+            "expected_sha256": "f9a99865261db768aac579629273f8bd7b007dcdd52c67e642d97927ae92f463",
+            "actual_sha256": "f9a99865261db768aac579629273f8bd7b007dcdd52c67e642d97927ae92f463",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "jax_test_run",
+            "source": "mceg/jax_runtime.json",
+            "stored_path": "mceg/jax_runtime.json",
+            "expected_sha256": "85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed",
+            "actual_sha256": "85dac9e954406b7bf34fdef92038b604efaa69d3e1476c576ecf6764047291ed",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "nuts_smoke",
+            "source": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_summary.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_summary.json",
+            "expected_sha256": "902c2857701a55a4f4d8bd5faa8494232e7ce96c645615feca2da368136218c9",
+            "actual_sha256": "902c2857701a55a4f4d8bd5faa8494232e7ce96c645615feca2da368136218c9",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "nuts_smoke",
+            "source": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_validation.json",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_validation.json",
+            "expected_sha256": "3de4e498b2f4f8bc4da4af989a2ae7d7fd028a602709595eae111f86707e8966",
+            "actual_sha256": "3de4e498b2f4f8bc4da4af989a2ae7d7fd028a602709595eae111f86707e8966",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "nuts_smoke",
+            "source": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_samples.npz",
+            "stored_path": "results/full_sample/candidate_272090787/joint_model/nuts_smoke_samples.npz",
+            "expected_sha256": "81411fecbb4f9cfd1ae8d2ec76975333e4f3982094d303f8fc7056d3a2130fb6",
+            "actual_sha256": "81411fecbb4f9cfd1ae8d2ec76975333e4f3982094d303f8fc7056d3a2130fb6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          }
+        ]
+      },
+      "assessments": [
+        {
+          "id": "sampling_review",
+          "subject": "jax_v2",
+          "context": "tic272090787_jax",
+          "method": {
+            "id": "sampling_scope_review",
+            "revision": "1",
+            "description": "Separate sampler implementation checks from a scientific posterior convergence claim."
+          },
+          "evidence": [
+            "nuts_smoke",
+            "jax_test_run"
+          ],
+          "reasons": [
+            "Only one chain with 20 warmup steps and 20 retained draws was run for execution validation.",
+            "All 20 retained transitions hit the depth-4 limit; no valid multi-chain R-hat or sufficient exploration was established.",
+            "The absence of divergences in this short run does not establish scientific posterior convergence."
+          ],
+          "kind": "evidence_support",
+          "claim": "posterior_convergence",
+          "claim_revision": "2",
+          "status": "unknown",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        }
+      ],
+      "handling": [
+        {
+          "assessment": "sampling_review",
+          "claim": "posterior_convergence",
+          "claim_revision": "2",
+          "subject": "jax_v2",
+          "context": "tic272090787_jax",
+          "recorded_support": "unknown",
+          "open_follow_ups": [
+            "posterior_sampling"
+          ],
+          "decisions": [],
+          "handling_recorded": true
+        }
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg",
+      "checks": [
+        {
+          "name": "metadata_layout",
+          "status": "PASS",
+          "message": "No Python source in the record directory; dependency separation is not checked",
+          "details": []
+        }
+      ]
+    }
+  ],
+  "context": null,
+  "context_source": null,
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "UNKNOWN": 1
+  },
+  "explain_command": "mceg explain mceg/contracts/joint_slb_jax.yaml --assessment sampling_review --root . --digest-profile mceg-json-v1"
+}

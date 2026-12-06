@@ -1,0 +1,101 @@
+{
+  "gaia_jacobian_max_error": 8.901657189142043e-12,
+  "gaia_covariance_positive_definite": true,
+  "gaia_phase_error_rad": 0.0057774717112652665,
+  "default_events": [
+    {
+      "sector": 6,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 11,
+      "kind": "secondary",
+      "points": 288
+    },
+    {
+      "sector": 12,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 27,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 30,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 33,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 34,
+      "kind": "secondary",
+      "points": 288
+    },
+    {
+      "sector": 36,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 37,
+      "kind": "secondary",
+      "points": 288
+    },
+    {
+      "sector": 39,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 65,
+      "kind": "primary",
+      "points": 288
+    },
+    {
+      "sector": 66,
+      "kind": "secondary",
+      "points": 288
+    }
+  ],
+  "all_product_event_count": 18,
+  "default_photometry_points": 3456,
+  "all_product_photometry_points": 5003,
+  "rv_points": 40,
+  "time_and_error_checks": "passed",
+  "fixed_input_sha256": "ee76b000e90601a6726fb7c48090988e3b849342547d13a98d207a16d79b2349",
+  "gaia_linearization_audit": {
+    "draws": 100000,
+    "physical_eccentricity_fraction": 0.81567,
+    "parameters": {
+      "h": {
+        "linear_sigma": 0.01515703572527597,
+        "monte_carlo_sigma": 0.0101609137205899,
+        "monte_carlo_mean_shift": 0.0028643254274534546,
+        "physical_draw_sigma": 0.010760096932757614,
+        "physical_draw_mean_shift": 0.0020518126867234044
+      },
+      "k": {
+        "linear_sigma": 0.010559130402533194,
+        "monte_carlo_sigma": 0.010710570429919174,
+        "monte_carlo_mean_shift": -0.006152117094440614,
+        "physical_draw_sigma": 0.011407902821580473,
+        "physical_draw_mean_shift": -0.005262754576358578
+      },
+      "lambda_ref_rad": {
+        "linear_sigma": 0.0057774717112652665,
+        "monte_carlo_sigma": 0.0057740650799505844,
+        "monte_carlo_mean_shift": 3.8973494640942166e-05,
+        "physical_draw_sigma": 0.0057771530773050766,
+        "physical_draw_mean_shift": -4.855729223380563e-05
+      }
+    },
+    "note": "Monte Carlo propagates the published Gaussian Campbell approximation, not an exact Gaia posterior. Nonlinear h,k errors differ materially; use a Gaia-shape sensitivity run. The tightly correlated omega/tperi combination yields a stable mean longitude."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "tests_run": 6,
+  "metrics": {
+    "first_call_jit_separate_grad_no_tracer_leak": true,
+    "lightcurve_gradient_max_scaled_error": 1.8084056290316484e-07,
+    "contact_gradients_finite": true,
+    "circular_hk_rv_gradient_max_error": 1.9725137079262822e-08,
+    "jaxoplanet_vs_numpy_annular_max_error_ppm": 0.004710029033461183,
+    "position_parity_max_error": 3.951006188884776e-14,
+    "rv_parity_max_error_kms": 9.094947017729282e-13,
+    "wd_grid_knots_finite_one_sided_derivatives": true
+  },
+  "packages": {
+    "jax": "0.12.1",
+    "jaxoplanet": "0.2.0"
+  },
+  "limitations": [
+    "WD grid knots and exact geometric contacts are piecewise-differentiable boundaries, not globally smooth.",
+    "Finite first derivatives and parity checks do not establish NUTS posterior convergence.",
+    "The inverted-transit lens and blackbody atmosphere approximations are unchanged."
+  ],
+  "code_sha256": {
+    "joint_slb/test_jax_model.py": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909"
+  }
+}
