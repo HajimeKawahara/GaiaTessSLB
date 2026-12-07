@@ -1,0 +1,66 @@
+{
+  "recorded_at_utc": "2026-12-07T05:27:52.773358+00:00",
+  "scope": "Repository organization and regeneration of saved-result figures; no sampling, new data retrieval, or change to the fitted physical model.",
+  "previous_repository_head": "ad20cae2c25ea4b4bb30096e3506ea782e370f61",
+  "system_identification": "SLB, following the author and current internal report. Legacy candidate filenames and original assessment text are preserved as historical records.",
+  "internal_report": {
+    "repository": "https://github.com/HajimeKawahara/doc_SLB5",
+    "commit": "5fe764688a64c839ffddbe4c67d2f86187a3b75d",
+    "pdf": "internal_report.pdf"
+  },
+  "checks": {
+    "figure_regeneration_command": "bash run_results.sh",
+    "figure_regeneration_exit_status": 0,
+    "fit": {
+      "pulse_peak_ppm": 1214.3625947626272,
+      "dip_minimum_ppm": -178.55533486804646,
+      "component_sum_max_error_ppm": 1.0863705768304754e-10,
+      "baseline_check": "Each event RMS agrees with the original analysis within 1e-6 ppm."
+    },
+    "population": {
+      "catalogue_rows": 5464,
+      "plotted_rows_including_target": 3452
+    },
+    "archive": {
+      "manifest_listed_files_verified": 560,
+      "manifest_listed_bytes": 201627635,
+      "quantile_checks": {
+        "archive_C0_teff": true,
+        "archive_C0_rwd": true,
+        "archive_C0_M2": true,
+        "own_saved_marginals_and_radius_model": true
+      }
+    }
+  },
+  "latest_epoch_astrometry": {
+    "checked_at_utc": "2026-12-07T01:41:13.880863+00:00",
+    "target_has_epoch_astrometry": true,
+    "target_epoch_data_downloaded": false,
+    "latest_check_summary_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/check_summary.json"
+  },
+  "formal_model_records_unchanged": {
+    "mceg/contracts/joint_slb_jax.yaml": "8f53c9ec0195cf37c4a3689931b68d66233a8b652eff89e8234e11b312ddde39",
+    "mceg/graph.json": "19caecc99161216ea164c44bedb8c96bb4f86d0cd094c30d6f4caef2b43fa1b0",
+    "mceg/mathematical_model.json": "e6d1ec8e05d11e7080e7d4f5454af156acbd00844366a3a13aadbcf594bb6c83"
+  },
+  "formal_assessment_scope": "Existing dated formal assessments are preserved; this verification index does not renew or expand support for the model.",
+  "sha256": {
+    "run_results.sh": "6a1738b71574aac7a34101f635e6efe468f45df69233dd454f83981d7879194b",
+    "requirements.txt": "aa25dd64d8944cdc0935bb07fd44ee58b27c79a2687cdada65969163d2e9ffdf",
+    "requirements-original.txt": "d2ec562d60c36e67ede7daec0b6bbfe815282802493d2811737c35d05ebd37c1",
+    "requirements-cuda12.txt": "2f02b3344dc2915e6bd75ba1270131bbcfcf631536c1bb2fd82ca5e55f9b5c3e",
+    "joint_slb/plot_pulsedip.py": "1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431",
+    "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+    "plot_wdms_period_mass.py": "793525d18baff7deef8efd2db13fffec06c6f287e8a53369979035da9f8a0b5f",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/joint_fit_pulsedip.json": "ea547298ccffc936558b3f8db5baee851cc2e338531e558862cde9918c899786",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/joint_fit_pulsedip.png": "5927af52d9fd02f83292c162791f8adee50cad3c8749b4ac6573f8af1e9145b9",
+    "results/full_sample/candidate_272090787/period_mass_comparison/provenance.json": "6e77f1181423d48497e10138445800fd2a4f8819347108332d0382a248b80115",
+    "results/full_sample/candidate_272090787/period_mass_comparison/period_mass_updated.pdf": "dd8faa9730b83bbf7a53dbf981e21c7d2618e4c75b6c927f78e0fc0bca96f204",
+    "results/full_sample/candidate_272090787/joint_model/zenodo_comparison/comparison.json": "e349cbdf651883dedfb55e835416dca60626568a2056019d0b6132922f50228a",
+    "results/full_sample/candidate_272090787/joint_model/zenodo_comparison/wd_temperature_radius_comparison.pdf": "04d4606b39c0f30d89ec9b98c62d3dbcf45fe0bfcedd4840072b5c3cd4432abc",
+    "results/full_sample/candidate_272090787/joint_model/zenodo_comparison/wd_spectral_comparison.pdf": "8e1083248040c159365c70a10a2004322ee65a48bbcff11d7c27e0fc09d5705b",
+    "results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json": "b3f272ff4ac5247b269b687cb95d518cfb54c39a2ae3d0a79b9c6e5722684f01",
+    "zenodo/tic272090787-self-lensing-binary/MANIFEST.txt": "807cc604c67fac4dbcb6a44dbbc5204b334025fce75ae51d1775036ad2395459",
+    "zenodo/tic272090787-self-lensing-binary/LICENSE.txt": "2ca25e3840c8dfd6cd4e4130b4c106f530922d921c913ad93c35e47f8103295c"
+  }
+}

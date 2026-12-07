@@ -1,0 +1,26 @@
+solution,quantity,unit,median,minus,plus,note
+our_joint,M_WD,Msun,0.6373123288263113,0.04473512033995719,0.04655044322210944,16/50/84 percentiles; statistical conditional posterior
+our_joint,T_WD,K,7931.547840272426,1012.2583054398556,1078.7950328410152,16/50/84 percentiles; statistical conditional posterior
+our_joint,R_WD,Rsun,0.012190045629186411,0.0005672607170577205,0.0005551856221959594,16/50/84 percentiles; statistical conditional posterior
+our_joint,M_primary,Msun,1.07778606582162,0.13071720263313558,0.14410162515817038,16/50/84 percentiles; statistical conditional posterior
+our_joint,R_primary,Rsun,0.9260607719685545,0.06558993836877425,0.06647204334335255,16/50/84 percentiles; statistical conditional posterior
+our_joint,T_primary,K,5795.975503387763,201.89920830282063,203.30886784839186,16/50/84 percentiles; statistical conditional posterior
+our_joint,period,d,79.60339182785012,0.0002389431028149147,0.0002365662535055435,16/50/84 percentiles; statistical conditional posterior
+our_joint,K_primary,km/s,22.00873099947976,0.11732082827751356,0.11749251476501854,16/50/84 percentiles; statistical conditional posterior
+our_joint,occultation_depth_diluted,ppm,437.3618307664859,95.47118877721704,98.30387462356043,16/50/84 percentiles; statistical conditional posterior
+our_joint,occultation_depth_intrinsic,ppm,446.9061205641419,98.10160419004836,101.93365426136785,Residual third light removed for comparison with archive dilution-corrected depth
+Aryg_atmosphere_DA,M_WD,Msun,0.614815906055509,0.02057893866327698,0.02067454735483565,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_atmosphere_DA,T_WD,K,8027.680921691811,498.522809180422,408.7492242962953,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_atmosphere_DA,R_WD,Rsun,0.012499799025847538,0.00026478931740964856,0.0002741174780897474,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_atmosphere_DB_He,M_WD,Msun,0.6149153157861202,0.02106290788065235,0.020765964203324216,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_atmosphere_DB_He,T_WD,K,8264.395111364864,509.8092042826929,447.83812919288175,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_atmosphere_DB_He,R_WD,Rsun,0.01209216954305056,0.0002495641044917146,0.0002643187517406085,"15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+Aryg_joint_C0,M_WD,Msun,0.6143873491186674,0.014011550258550165,0.013994790480548747,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,T_WD,K,8050.187374370428,363.6518673031587,353.6054049575405,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,R_WD,Rsun,0.012505980687695976,0.00017863418887570717,0.00018252027208485143,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,M_primary,Msun,0.9957002826683656,0.04025624657953686,0.04081083358607063,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,R_primary,Rsun,0.9036483238573758,0.013154650823896996,0.01327093752444597,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,period,d,79.60301969198495,0.00016823187314685129,0.0001632913929654478,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_joint_C0,K_primary,km/s,22.134878167759755,0.08726455941347311,0.08781619911197325,Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements
+Aryg_atmosphere_input,occultation_depth_intrinsic,ppm,513.0,80.0,66.0,Rounded conservative adopted value supplied to WD atmosphere MC
+Aryg_free_radius,R_WD,Rsun,0.012806381511896583,0.003364827648017989,0.0026240744791905524,GR lens mass=dynamical mass; no WD M-R constraint; retains primary M/R priors; conditional on R^2>0

@@ -1,0 +1,294 @@
+{
+  "archive_version": "1.0, prepared 2026-11-24 (README; not an independently verified upload date)",
+  "archive_doi": "10.5281/zenodo.24505735",
+  "archive_files_matching_manifest": 560,
+  "checks": {
+    "archive_C0_teff": true,
+    "archive_C0_rwd": true,
+    "archive_C0_M2": true,
+    "own_saved_marginals_and_radius_model": true
+  },
+  "rows": [
+    {
+      "solution": "our_joint",
+      "quantity": "M_WD",
+      "unit": "Msun",
+      "median": 0.6373123288263113,
+      "minus": 0.04473512033995719,
+      "plus": 0.04655044322210944,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "T_WD",
+      "unit": "K",
+      "median": 7931.547840272426,
+      "minus": 1012.2583054398556,
+      "plus": 1078.7950328410152,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "R_WD",
+      "unit": "Rsun",
+      "median": 0.012190045629186411,
+      "minus": 0.0005672607170577205,
+      "plus": 0.0005551856221959594,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "M_primary",
+      "unit": "Msun",
+      "median": 1.07778606582162,
+      "minus": 0.13071720263313558,
+      "plus": 0.14410162515817038,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "R_primary",
+      "unit": "Rsun",
+      "median": 0.9260607719685545,
+      "minus": 0.06558993836877425,
+      "plus": 0.06647204334335255,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "T_primary",
+      "unit": "K",
+      "median": 5795.975503387763,
+      "minus": 201.89920830282063,
+      "plus": 203.30886784839186,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "period",
+      "unit": "d",
+      "median": 79.60339182785012,
+      "minus": 0.0002389431028149147,
+      "plus": 0.0002365662535055435,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "K_primary",
+      "unit": "km/s",
+      "median": 22.00873099947976,
+      "minus": 0.11732082827751356,
+      "plus": 0.11749251476501854,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "occultation_depth_diluted",
+      "unit": "ppm",
+      "median": 437.3618307664859,
+      "minus": 95.47118877721704,
+      "plus": 98.30387462356043,
+      "note": "16/50/84 percentiles; statistical conditional posterior"
+    },
+    {
+      "solution": "our_joint",
+      "quantity": "occultation_depth_intrinsic",
+      "unit": "ppm",
+      "median": 446.9061205641419,
+      "minus": 98.10160419004836,
+      "plus": 101.93365426136785,
+      "note": "Residual third light removed for comparison with archive dilution-corrected depth"
+    },
+    {
+      "solution": "Aryg_atmosphere_DA",
+      "quantity": "M_WD",
+      "unit": "Msun",
+      "median": 0.614815906055509,
+      "minus": 0.02057893866327698,
+      "plus": 0.02067454735483565,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_atmosphere_DA",
+      "quantity": "T_WD",
+      "unit": "K",
+      "median": 8027.680921691811,
+      "minus": 498.522809180422,
+      "plus": 408.7492242962953,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_atmosphere_DA",
+      "quantity": "R_WD",
+      "unit": "Rsun",
+      "median": 0.012499799025847538,
+      "minus": 0.00026478931740964856,
+      "plus": 0.0002741174780897474,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_atmosphere_DB_He",
+      "quantity": "M_WD",
+      "unit": "Msun",
+      "median": 0.6149153157861202,
+      "minus": 0.02106290788065235,
+      "plus": 0.020765964203324216,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_atmosphere_DB_He",
+      "quantity": "T_WD",
+      "unit": "K",
+      "median": 8264.395111364864,
+      "minus": 509.8092042826929,
+      "plus": 447.83812919288175,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_atmosphere_DB_He",
+      "quantity": "R_WD",
+      "unit": "Rsun",
+      "median": 0.01209216954305056,
+      "minus": 0.0002495641044917146,
+      "plus": 0.0002643187517406085,
+      "note": "15.87/50/84.13 percentiles; M_WD input N(0.615,0.021); conservative occultation errors"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "M_WD",
+      "unit": "Msun",
+      "median": 0.6143873491186674,
+      "minus": 0.014011550258550165,
+      "plus": 0.013994790480548747,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "T_WD",
+      "unit": "K",
+      "median": 8050.187374370428,
+      "minus": 363.6518673031587,
+      "plus": 353.6054049575405,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "R_WD",
+      "unit": "Rsun",
+      "median": 0.012505980687695976,
+      "minus": 0.00017863418887570717,
+      "plus": 0.00018252027208485143,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "M_primary",
+      "unit": "Msun",
+      "median": 0.9957002826683656,
+      "minus": 0.04025624657953686,
+      "plus": 0.04081083358607063,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "R_primary",
+      "unit": "Rsun",
+      "median": 0.9036483238573758,
+      "minus": 0.013154650823896996,
+      "plus": 0.01327093752444597,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "period",
+      "unit": "d",
+      "median": 79.60301969198495,
+      "minus": 0.00016823187314685129,
+      "plus": 0.0001632913929654478,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_joint_C0",
+      "quantity": "K_primary",
+      "unit": "km/s",
+      "median": 22.134878167759755,
+      "minus": 0.08726455941347311,
+      "plus": 0.08781619911197325,
+      "note": "Weighted 15.865/50/84.135 percentiles; C_broad; no Gaia orbital elements"
+    },
+    {
+      "solution": "Aryg_atmosphere_input",
+      "quantity": "occultation_depth_intrinsic",
+      "unit": "ppm",
+      "median": 513.0,
+      "minus": 80.0,
+      "plus": 66.0,
+      "note": "Rounded conservative adopted value supplied to WD atmosphere MC"
+    },
+    {
+      "solution": "Aryg_free_radius",
+      "quantity": "R_WD",
+      "unit": "Rsun",
+      "median": 0.012806381511896583,
+      "minus": 0.003364827648017989,
+      "plus": 0.0026240744791905524,
+      "note": "GR lens mass=dynamical mass; no WD M-R constraint; retains primary M/R priors; conditional on R^2>0"
+    }
+  ],
+  "radius_crosscheck": {
+    "own_radius_at_Aryg_M_T": 0.012492023180811785,
+    "own_radius_at_own_M_Aryg_T": 0.012192628063003792,
+    "archive_DA_radius": 0.012499799025847538,
+    "own_corr_Mwd_Rwd": -0.9949999880693752
+  },
+  "spectral_crosscheck": {
+    "convention": "Unreddened, same cached photon-counting TESS response. Spectra are model predictions; no UV eclipse measurements.",
+    "archive_primary_photons_s_m2": 2052535.7078255797,
+    "archive_DA_photons_s_m2": 1039.7625736221125,
+    "archive_He_photons_s_m2": 1038.181334213904,
+    "own_at_parameter_medians_primary_photons_s_m2": 2397888.3791827676,
+    "own_at_parameter_medians_WD_photons_s_m2": 1061.2362699913144,
+    "primary_flux_ratio_own_to_archive_at_medians": 1.1682565959951305,
+    "WD_flux_ratio_own_to_DA_at_medians": 1.0206524998244515,
+    "own_primary_flux_ratio_posterior": {
+      "median": 1.1624570925567146,
+      "minus": 0.20676323246840866,
+      "plus": 0.2428142863814664
+    },
+    "own_WD_flux_ratio_posterior": {
+      "median": 1.0209485073064437,
+      "minus": 0.2898735850725058,
+      "plus": 0.32901797628091733
+    }
+  },
+  "archive_free_radius": {
+    "R_WD_from_amplitude": {
+      "value": 0.012806381511896583,
+      "minus": 0.003364827648017989,
+      "plus": 0.0026240744791905524
+    },
+    "R_WD_95_upper": 0.016817916495933477,
+    "P_rw2_le_0": 0.02109828800446161,
+    "finite_disc_sigma": 2.0315762209709867
+  },
+  "input_sha256": {
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz": "961ba6ae94857f60c58b3266664aafe4e8f98e1e8b4140cebe94a8b376f5be27",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/derived_samples.npz": "ac350a261b89fa1b61815ab29cd4e0d932c72241d8928532c072f233c2444de2",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json": "08ef3362dd0b91a3abcc1a4b69353494513151c9556c538eaabd95c32d4cd862",
+    "results/full_sample/candidate_272090787/joint_model/input_manifest.json": "30f01d8a6dc24b117cd602c41d6b80e40355744289f87524326cb8cc386b4393",
+    "zenodo/tic272090787-self-lensing-binary/products/slb_paper/star_wd/data/wd.json": "2ce877c9ad4b6ff5ba6ded5f0d125dbd3d8044ea74c485d60563c93b94e0bf71",
+    "zenodo/tic272090787-self-lensing-binary/products/slb_paper/joint_v4/v02_results.json": "758e024156034360f61167953391c2d43a24227f185a4f677cedad792d30b28b",
+    "zenodo/tic272090787-self-lensing-binary/products/slb_paper/joint_v4/v02_samples_C_broad.npz": "7f93db72423efa2b67ab05296d11a815cc0dea31bd2bd391470e80a17551b770",
+    "zenodo/tic272090787-self-lensing-binary/MANIFEST.txt": "807cc604c67fac4dbcb6a44dbbc5204b334025fce75ae51d1775036ad2395459",
+    "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+    "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b"
+  },
+  "notes": [
+    "Shared TESS observations and shared WD cooling models: do not interpret errors as independent.",
+    "DA atmosphere MC and C0 joint posterior are separate products; do not mix their errors.",
+    "Fine WD radius precision is conditional on a cooling-track mass-radius relation in both main fits.",
+    "Contours enclose 68% and 95% of smoothed 2D histogram mass; error bars show marginal intervals.",
+    "The archive SED figure contains predicted UV eclipse depths, not UV eclipse detections.",
+    "No new fit; archive analysis scripts were inspected but not executed."
+  ]
+}

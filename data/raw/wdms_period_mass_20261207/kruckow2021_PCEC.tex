@@ -1,0 +1,859 @@
+%% AASTeX v6.31 LaTeX 2e macros.
+%%
+%% AASTeX is now based on Alexey Vikhlinin's emulateapj.cls 
+%% (Copyright 2000-2015).  See the classfile for details.
+
+%% AASTeX requires revtex4-1.cls and other external packages such as
+%% latexsym, graphicx, amssymb, longtable, and epsf.  Note that as of 
+%% Oct 2020, APS now uses revtex4.2e for its journals but remember that 
+%% AASTeX v6+ still uses v4.1. All of these external packages should 
+%% already be present in the modern TeX distributions but not always.
+%% For example, revtex4.1 seems to be missing in the linux version of
+%% TexLive 2020. One should be able to get all packages from www.ctan.org.
+%% In particular, revtex v4.1 can be found at 
+%% https://www.ctan.org/pkg/revtex4-1.
+
+%% The first piece of markup in an AASTeX v6.x document is the \documentclass
+%% command. LaTeX will ignore any data that comes before this command. The 
+%% documentclass can take an optional argument to modify the output style.
+%% The command below calls the preprint style which will produce a tightly 
+%% typeset, one-column, single-spaced document.  It is the default and thus
+%% does not need to be explicitly stated.
+%%
+%% using aastex version 6.3
+\documentclass[twocolumn,twocolappendix,tighten]{aastex631}
+%\documentclass[twocolumn,twocolappendix,tighten,linenumbers]{aastex631}
+%\documentclass[twocolumn,twocolappendix,tighten,trackchanges]{aastex631}
+
+%% The default is a single spaced, 10 point font, single spaced article.
+%% There are 5 other style options available via an optional argument. They
+%% can be invoked like this:
+%%
+%% \documentclass[arguments]{aastex631}
+%% 
+%% where the layout options are:
+%%
+%%  twocolumn   : two text columns, 10 point font, single spaced article.
+%%                This is the most compact and represent the final published
+%%                derived PDF copy of the accepted manuscript from the publisher
+%%  manuscript  : one text column, 12 point font, double spaced article.
+%%  preprint    : one text column, 12 point font, single spaced article.  
+%%  preprint2   : two text columns, 12 point font, single spaced article.
+%%  modern      : a stylish, single text column, 12 point font, article with
+%% 		  wider left and right margins. This uses the Daniel
+%% 		  Foreman-Mackey and David Hogg design.
+%%  RNAAS       : Supresses an abstract. Originally for RNAAS manuscripts 
+%%                but now that abstracts are required this is obsolete for
+%%                AAS Journals. Authors might need it for other reasons. DO NOT
+%%                use \begin{abstract} and \end{abstract} with this style.
+%%
+%% Note that you can submit to the AAS Journals in any of these 6 styles.
+%%
+%% There are other optional arguments one can invoke to allow other stylistic
+%% actions. The available options are:
+%%
+%%   astrosymb    : Loads Astrosymb font and define \astrocommands. 
+%%   tighten      : Makes baselineskip slightly smaller, only works with 
+%%                  the twocolumn substyle.
+%%   times        : uses times font instead of the default
+%%   linenumbers  : turn on lineno package.
+%%   trackchanges : required to see the revision mark up and print its output
+%%   longauthor   : Do not use the more compressed footnote style (default) for 
+%%                  the author/collaboration/affiliations. Instead print all
+%%                  affiliation information after each name. Creates a much 
+%%                  longer author list but may be desirable for short 
+%%                  author papers.
+%% twocolappendix : make 2 column appendix.
+%%   anonymous    : Do not show the authors, affiliations and acknowledgments 
+%%                  for dual anonymous review.
+%%
+%% these can be used in any combination, e.g.
+%%
+%% \documentclass[twocolumn,linenumbers,trackchanges]{aastex631}
+%%
+
+\usepackage[squaren]{SIunits}	% handling of values with units -> command unit
+
+%% AASTeX v6.* now includes \hyperref support. While we have built in specific
+%% defaults into the classfile you can manually override them with the
+%% \hypersetup command. For example,
+%%
+%% \hypersetup{linkcolor=red,citecolor=green,filecolor=cyan,urlcolor=magenta}
+%%
+%% will change the color of the internal links to red, the links to the
+%% bibliography to green, the file links to cyan, and the external links to
+%% magenta. Additional information on \hyperref options can be found here:
+%% https://www.tug.org/applications/hyperref/manual.html#x1-40003
+%%
+%% Note that in v6.3 "bookmarks" has been changed to "true" in hyperref
+%% to improve the accessibility of the compiled pdf file.
+%%
+%% If you want to create your own macros, you can do so
+%% using \newcommand. Your macros should appear before
+%% the \begin{document} command.
+%%
+\newcommand{\vdag}{(v)^\dagger}
+\newcommand\aastex{AAS\TeX}
+\newcommand\latex{La\TeX}
+
+\newcommand{\Msun}{{\rm M}_{\sun}}				% solar mass
+\newcommand{\Rsun}{{\rm R}_{\sun}}				% solar radius
+%\newcommand{\comment}[1]{{\color{red}(#1)}}		% comments will get remove before submission (simply uncomment them if they are considered)
+
+%% Reintroduced the \received and \accepted commands from AASTeX v5.2
+\received{April 30, 2021}
+%\revised{April 1, 2021}
+\accepted{July 9, 2021}
+
+%% Command to document which AAS Journal the manuscript was submitted to.
+%% Adds "Submitted to " the argument.
+\submitjournal{APJ}
+
+%% For manuscript that include authors in collaborations, AASTeX v6.31
+%% builds on the \collaboration command to allow greater freedom to 
+%% keep the traditional author+affiliation information but only show
+%% subsets. The \collaboration command now must appear AFTER the group
+%% of authors in the collaboration and it takes TWO arguments. The last
+%% is still the collaboration identifier. The text given in this
+%% argument is what will be shown in the manuscript. The first argument
+%% is the number of author above the \collaboration command to show with
+%% the collaboration text. If there are authors that are not part of any
+%% collaboration the \nocollaboration command is used. This command takes
+%% one argument which is also the number of authors above to show. A
+%% dashed line is shown to indicate no collaboration. This example manuscript
+%% shows how these commands work to display specific set of authors 
+%% on the front page.
+%%
+%% For manuscript without any need to use \collaboration the 
+%% \AuthorCollaborationLimit command from v6.2 can still be used to 
+%% show a subset of authors.
+%
+%\AuthorCollaborationLimit=2
+%
+%% will only show Schwarz & Muench on the front page of the manuscript
+%% (assuming the \collaboration and \nocollaboration commands are
+%% commented out).
+%%
+%% Note that all of the author will be shown in the published article.
+%% This feature is meant to be used prior to acceptance to make the
+%% front end of a long author article more manageable. Please do not use
+%% this functionality for manuscripts with less than 20 authors. Conversely,
+%% please do use this when the number of authors exceeds 40.
+%%
+%% Use \allauthors at the manuscript end to show the full author list.
+%% This command should only be used with \AuthorCollaborationLimit is used.
+
+%% The following command can be used to set the latex table counters.  It
+%% is needed in this document because it uses a mix of latex tabular and
+%% AASTeX deluxetables.  In general it should not be needed.
+%\setcounter{table}{1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% The following section outlines numerous optional output that
+%% can be displayed in the front matter or as running meta-data.
+%%
+%% If you wish, you may supply running head information, although
+%% this information may be modified by the editorial offices.
+\shorttitle{A Catalogue of Potential Post Common Envelope Binaries}
+\shortauthors{Kruckow et al. (2021)}
+%%
+%% You can add a light gray and diagonal water-mark to the first page 
+%% with this command:
+%% \watermark{text}
+%% where "text", e.g. DRAFT, is the text to appear.  If the text is 
+%% long you can control the water-mark size with:
+%% \setwatermarkfontsize{dimension}
+%% where dimension is any recognized LaTeX dimension, e.g. pt, in, etc.
+%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\graphicspath{{./}{figures/}}
+%% This is the end of the preamble.  Indicate the beginning of the
+%% manuscript itself with \begin{document}.
+
+\begin{document}
+
+\title{A Catalogue of Potential Post Common Envelope Binaries}
+
+%% LaTeX will automatically break titles if they run longer than
+%% one line. However, you may use \\ to force a line break if
+%% you desire. In v6.31 you can include a footnote in the title.
+
+%% A significant change from earlier AASTEX versions is in the structure for 
+%% calling author and affiliations. The change was necessary to implement 
+%% auto-indexing of affiliations which prior was a manual process that could 
+%% easily be tedious in large author manuscripts.
+%%
+%% The \author command is the same as before except it now takes an optional
+%% argument which is the 16 digit ORCID. The syntax is:
+%% \author[xxxx-xxxx-xxxx-xxxx]{Author Name}
+%%
+%% This will hyperlink the author name to the author's ORCID page. Note that
+%% during compilation, LaTeX will do some limited checking of the format of
+%% the ID to make sure it is valid. If the "orcid-ID.png" image file is 
+%% present or in the LaTeX pathway, the OrcID icon will appear next to
+%% the authors name.
+%%
+%% Use \affiliation for affiliation information. The old \affil is now aliased
+%% to \affiliation. AASTeX v6.31 will automatically index these in the header.
+%% When a duplicate is found its index will be the same as its previous entry.
+%%
+%% Note that \altaffilmark and \altaffiltext have been removed and thus 
+%% can not be used to document secondary affiliations. If they are used latex
+%% will issue a specific error message and quit. Please use multiple 
+%% \affiliation calls for to document more than one affiliation.
+%%
+%% The new \altaffiliation can be used to indicate some secondary information
+%% such as fellowships. This command produces a non-numeric footnote that is
+%% set away from the numeric \affiliation footnotes.  NOTE that if an
+%% \altaffiliation command is used it must come BEFORE the \affiliation call,
+%% right after the \author command, in order to place the footnotes in
+%% the proper location.
+%%
+%% Use \email to set provide email addresses. Each \email will appear on its
+%% own line so you can put multiple email address in one \email call. A new
+%% \correspondingauthor command is available in V6.31 to identify the
+%% corresponding author of the manuscript. It is the author's responsibility
+%% to make sure this name is also in the author list.
+%%
+%% While authors can be grouped inside the same \author and \affiliation
+%% commands it is better to have a single author for each. This allows for
+%% one to exploit all the new benefits and should make book-keeping easier.
+%%
+%% If done correctly the peer review system will be able to
+%% automatically put the author and affiliation information from the manuscript
+%% and save the corresponding author the trouble of entering it by hand.
+
+\author[0000-0001-9331-0400]{Matthias U. Kruckow}
+\affiliation{Yunnan Observatories, Chinese Academy of Sciences, Kunming 650011, China}
+\affiliation{Key Laboratory for the Structure and Evolution of Celestial Objects, Chinese Academy of Sciences, Kunming 650011, China}
+\correspondingauthor{Matthias U. Kruckow}
+\email{mkruckow@ynao.ac.cn}
+
+\author[0000-0001-5853-6017]{Patrick G. Neunteufel}
+\affiliation{Max Planck Institut f\"{u}r Astrophysik, Karl-Schwarzschild-Stra\ss{}e 1, 85748 Garching bei M\"{u}nchen, Germany}
+
+\author[0000-0003-0972-1376]{Rosanne Di Stefano}
+\affiliation{Harvard-Smithsonian Center for Astrophysics, 60 Garden St, Cambridge, MA 02138, US}
+%\email{rdistefano@cfa.harvard.edu}
+
+\author[0000-0003-2467-3755]{Yan Gao}
+\affiliation{Institute of Gravitational Wave Astronomy, School of Physics and Astronomy, University of Birmingham, Birmingham, B15 2TT, UK}
+
+\author[0000-0002-4343-0487]{Chiaki Kobayashi}
+\affiliation{Centre for Astrophysics Research, School of Physics, Astronomy and Mathematics, University of Hertfordshire, Hatfield, AL10 9AB, UK}
+
+%\collaboration{6}{(AAS Journals Data Editors)}
+
+%% Note that the \and command from previous versions of AASTeX is now
+%% depreciated in this version as it is no longer necessary. AASTeX 
+%% automatically takes care of all commas and "and"s between authors names.
+
+%% AASTeX 6.31 has the new \collaboration and \nocollaboration commands to
+%% provide the collaboration status of a group of authors. These commands 
+%% can be used either before or after the list of corresponding authors. The
+%% argument for \collaboration is the collaboration identifier. Authors are
+%% encouraged to surround collaboration identifiers with ()s. The 
+%% \nocollaboration command takes no argument and exists to indicate that
+%% the nearby authors are not part of surrounding collaborations.
+
+%% Mark off the abstract in the ``abstract'' environment. 
+\begin{abstract}
+%Responsible: Matthias/All
+We present a catalogue containing 839 candidate post common envelope systems. Common envelope evolution is very important in stellar astrophysics, particularly in the context of very compact and short-period binaries, including cataclysmic variables, as progenitors of e.g. supernovae type Ia or mergers of black holes and/or neutron stars. At the same time it is a barely understood process in binary evolution. Due to limitations, since partially remedied, on direct simulation, early investigations were mainly focused on providing analytic prescriptions of the outcome of common envelope evolution. In recent years, detailed hydrodynamical calculations have produced deeper insight into the previously elusive process of envelope ejection. However, a direct link between observations and theory of this relatively short-lived phase in binary evolution has not been forthcoming. Therefore, the main insight to be gained from observations has to be derived from the current state of systems likely to have gone through a common envelope. Here we present an extensive catalogue of such observations as found in the literature. The aim of this paper is to provide a reliable set of data, obtained from observations, to be used in the theoretical modelling of common envelope evolution. In this catalogue, the former common envelope donor star is commonly observed as a white dwarf star or as a hot sub-dwarf star. This catalogue includes period and mass estimates, wherever obtainable. Some binaries are border line cases to allow an investigation of the transition between a common envelope formation and other mass-transfer processes.
+%UPDATE: 839 candidate
+\end{abstract}
+
+%% Keywords should appear after the \end{abstract} command. 
+%% The AAS Journals now uses Unified Astronomy Thesaurus concepts:
+%% https://astrothesaurus.org
+%% You will be asked to selected these concepts during the submission process
+%% but this old "keyword" functionality is maintained in case authors want
+%% to include these concepts in their preprints.
+%\keywords{binaries: close --- binaries: eclipsing --- binaries: spectroscopic --- catalogs --- stars: evolution --- white dwarfs} %novae, cataclysmic variables --- subdwarfs
+\keywords{Catalogs(205) --- Common envelope binary stars(2156) --- Stellar masses(1614) --- Close binary stars(254) --- White dwarf stars(1799) --- Subdwarf stars(2054) --- Common envelope evolution(2154) --- Eclipsing binary stars(444) --- Spectroscopic binary stars(1557) --- Cataclysmic variable stars(203)} %
+%todo
+
+%% From the front matter, we move on to the body of the paper.
+%% Sections are demarcated by \section and \subsection, respectively.
+%% Observe the use of the LaTeX \label
+%% command after the \subsection to give a symbolic KEY to the
+%% subsection for cross-referencing in a \ref command.
+%% You can use LaTeX's \ref and \label commands to keep track of
+%% cross-references to sections, equations, tables, and figures.
+%% That way, if you change the order of any elements, LaTeX will
+%% automatically renumber them.
+%%
+%% We recommend that authors also use the natbib \citep
+%% and \citet commands to identify citations.  The citations are
+%% tied to the reference list via symbolic KEYs. The KEY corresponds
+%% to the KEY in the \bibitem in the reference list below. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:introduction}
+%Responsible: Matthias/All
+Observations of stellar remnants such as white dwarfs (WDs) in close binary systems pose challenging questions for the theory of binary evolution. Most notably, cataclysmic variables (CVs), in which a WD accretes mass at low rates from a hydrogen-rich companion, have orbital separations much smaller than would have been needed to accommodate the WD's progenitor star. This suggested the possibility of a common envelope (CE) phase of evolution, in which an envelope of a star that has come to fill its Roche lobe expands to encompass the binary companion \citep{pac76}. This results in a significant reduction of the binary’s orbital separation. If a binary does not merge in the course of CE evolution the shared envelope is ejected. Although many additional types of close binaries, some including neutron stars (NSs) or black holes (BHs) have since been suggested as possible CE survivors, the physics of CE evolution is still not well understood. Solving this mystery will be important, because CE evolution appears to provide the favoured viable pathway to the formation of close binaries outside of dense stellar environments that may result in supernovae (SNe) type Ia \citep[e.g.][]{hpe95,rbf09,mvd+10,tnp12,cpi2014,akx2016} or mergers of NSs and/or BHs \citep[e.g.][and many more]{bsp99,bkb02,vt03,dbf+12,mv14,es16,svm+17,ktl+18,mgs+19,kni+21}.
+
+The CE phase has remained inaccessible to direct observation. Although there are candidates \citep[e.g.][]{ijn+2013,mmr+17}, confirmation is challenging. The CE is expected to have observable characteristics similar to that of a giant, with its photosphere hiding the binary. Because the phase probably lasts about $10^3$ to $\unit{10^5}{\mathrm{yr}}$, it is not possible to track the evolution of the envelope or the binary within. However, many close binaries could be CE end states. After the ejection of the common envelope, at least one stellar component should be hydrogen depleted and thus observable as, e.g., a WD or a subdwarf O/B star. The ejected common-envelope material is expected to cool and become dim enough to be inaccessible to direct observations. Similarly, a compact remnant will cool and become less luminous if no further nuclear burning takes place. CVs are the quintessential example, although they have evolved through tidal interactions and mass transfer, and do not therefor represent pure CE end states.
+
+During recent years, a large number of possible systems, which are believed to have gone through a CE phase, have been identified. Observations usually focus on individual systems or specific types of stars (see references in appendix table~\ref{tab:dataObsShort}). Recently, major observational efforts went into campaigns which resulted in better characterisations of different types of stellar objects, including potential CE products \citep[e.g.][and several more]{pkh+05,hhd+09,ghp+10,cmm+11,ngs+11,zsg11,gdk+14,kgh+15,bgk+16,vkr+18}. We have compiled a ``unified'' catalogue of post CE candidates to combine systems from different observational campaigns and individual observations into a single data set which will serve as a tool of theoretical investigations on the general mechanisms of the CE phase.
+
+A theoretical prescription based on the conservation of energy was proposed by \citet{w1984, dek90}, the so called $\alpha$ formalism. This commonly used prescription allows a prediction of the CE end state and has become more complex in recent years when taking more energy sources and sinks into account \citep[e.g.][]{ktl+16}. An alternative prescription making use of angular momentum conservation was introduced by \citet{nvyp00}, the so called $\gamma$ formalism, to explain systems which show only marginal in-spiral. For a more comprehensive summary of the CE phase we refer the reader to \citet{ijc+13,ijr20}. In recent years hydrodynamic simulations have become powerful enough, enabling simulations of the CE phase in greater detail and becoming more and more successful in ejecting the common envelope. As these simulations require significant computational resources, they only tackle a small number of cases with limited sets of initial parameters \citep[e.g.][]{rt12, pdf+12, kso+20, sos+20}.
+
+This catalogue is intended to provide a broad overview, several times larger than previous collections of post CE binaries, of different systems. All binaries, which have not evolved significantly after a CE, should still exhibit signatures of the CE evolution. In \S~\ref{sec:catalogue} we introduce the catalogue. First, we explain our selection of systems. This is followed by a short overview and a brief statistical summary of the parameters compiled in the catalogue. At least a period and limits on the mass of the common-envelope primary, the donor of a most recent CE, and it's companion are required. We finish this section with a discussion of the limitations on the parameters derived from observations. In \S~\ref{sec:evolution} we discuss the theoretical evolution of the systems. This includes different formation paths, the evolution of the system since the end of the CE, and their future. Finally, we give a short summary in \S~\ref{sec:summary}. A shorthand version of the catalogue can be found in Appendix~\ref{sec:shorthandVersion}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{The Catalogue}
+\label{sec:catalogue}
+%Responsible: Matthias
+This is a catalogue of binaries that are likely to have passed through a CE phase, leaving the binary in the presently observed state. The catalogue contains data obtained from a large sample of different observations. This includes detailed spectroscopic observations, eclipsing light curves, nova events, and other observations. Individual literature sources for each system are given by the references in the catalogue. We follow the guidance of the authors of each reference about which values of measured quantities are most reliable. In cases in which the authors present several solutions without a preference, the system's note indicate the chosen model. The main goal is to provide a large database with data needed for comparison to theoretical studies of CE evolution. This catalogue represents an improvement on the number of systems about an order of magnitude compared to earlier studies on CE theory \citet{nt05,dpm+11,id19}.
+
+The catalogue can be used in different ways. First, it allows to use a maximum sized sample by combining different observations. This is the main benefit for theoretical uses of this catalogue, since comparison to theoretical models requires a large enough sample size for proper statistical analysis. Further, calibration of empirical models requires a sufficient number of limiting cases, better provided by a large sample. Second, this catalogue allows the user to use any given subsample by filtering according to specific properties which are of interest in a more detailed investigation of systems in a tight range of any parameter space of the collected quantities. Third, this catalogue also provides samples of individual observational campaigns by filtering for the corresponding references to have a sample with the same observational biases, allowing systematic comparisons between different observational campaign. Finally, this catalogue provides a comprehensive and extensive literature inspection, including several references on individual systems for focused investigations from a theoretical standpoint.
+
+For a theoretical investigation, an observational test sample needs to provide details about all systems which went through a certain evolution independent on their observational characteristics nowadays. At the same time, it should allow to differentiate systems with similar current structure, but different evolutionary history. Additionally to this main discrepancy between theoretical needs and observational limitations, it is useful to reduce differences in observational biases, like selection biases -- naturally introduced by using different instruments and/or analysis pipelines. Consequently, each comparison between theory and observations has to find a balance between statistical and systematic uncertainties by using an appropriate subsample of this catalogue.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Data Selection}
+\label{sec:selection}
+%Responsible: Matthias
+We identified an extensive set of about a thousand papers reporting on systems which are possibly related CE. The selection criteria to finally list a system in the catalogue can be summarised as: (1) the system contains a hydrogen depleted component (which lost its envelope), (2) fundamental parameters of the system have been derived from observations and given in the literature. The aforementioned parameters are the period, $P<\unit{100}{\mathrm{d}}$ (this cut off should exclude most binaries, which had no or stable mass transfer), and estimates on the masses. Here, we require at least a limit placed on both of the component masses. It should be noted, however, that the parameters provided in the catalogue are not limited to these parameters pertaining to our inclusion criteria, as will be abundantly made clear in \S~\ref{sec:overview}. Other parameters that could be useful for theoretical studies are also included.
+
+Because a CE drains energy and angular momentum from its host binary, one common feature of all post-CE binaries is that their orbital separations are relatively small, smaller than expected from considerations of the size of the progenitor star. Speaking from an observational point of view, such binaries exhibit short orbital periods from minutes to days. A non Roche-lobe filling giant would suggest a binary orbit with a period of months or years. Additionally, there is at least one hydrogen depleted component which is assumed to be the donor star in the mass transfer phase leading up to the formation of the common envelope. This hydrogen depleted component can be a degenerate object like a WD or a Helium burning sub dwarf. The latter ones show usually a spectral class of B or O stars, thus classified as sdB/O, while being more compact and less luminous compared to main sequence stars.
+
+We note that, for purposes of nomenclature, this study designates as the common-envelope primary component the star which was most likely the donor of the CE. This is in contrast to most observational papers, which tend to designate the more luminous star to be the primary. For some systems containing two WDs it is not always clear which component is most likely the donor of the CE. We attempt to address this via some simple comparisons, e.g. making use of given cooling ages. We split the catalogue into three main populations: double WDs (DWD), WDs with a non-WD or unknown companion (WD+), and sdB/O binaries (sdB/O+). Those are expected to differ most in terms of observational biases and are shown separately in the following. In sdB/O+WD binaries, the sdB/O star is most likely the younger star, which places them into the sdB/O+ sample instead of the WD+ sample. In the WD+ sample the companion is usually non-compact and still a main sequence star.
+
+The identity of a post-CE candidate is usually only inferred from its current structure and compactness. This catalogue includes a note to indicate border-line cases of systems that may have formed through a different evolutionary channel, see \S~\ref{sec:NPCE}. Binaries with a neutron star or black hole as the remnant of the common envelope donor are not included in the catalogue. The reason for this lies in the consideration that the formation of a NS or BH (i.e. supernovae) are believed to expel a significant amount of mass and may impart a kick on the newly born components, changing the component masses and their orbits significantly. As a consequence, the signatures of the CE phase are not visible anymore, or are at least hidden from sight. The complex nature of supernovae prevents a solid determination of the CE end state from current observations. In most cases, an inferred post CE binary would be far from being constrained in a unique way.
+
+We require the orbital period to be less than $100$ days and a limit for both masses to be given in the literature in order to list an observed system in this catalogue. Additionally, the system must contain a hydrogen depleted component, the donor of a potential CE. A shorthand version of the catalogue is given in appendix table~\ref{tab:dataObsShort}, while the columns in the catalogue are summarised in \S~\ref{sec:overview} and table~\ref{tab:columns} in the appendix. Some statistical properties of the catalogue are presented in \S~\ref{sec:CatalogueStatistics}. There are different sources of uncertainties and limitations on the observational side. The most common ones are summarised in \S~\ref{sec:ObservationalLimitations}. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Overview of the Systems and Their Recorded Quantities}
+\label{sec:overview}
+%Responsible: Matthias
+\begin{deluxetable}{cccc}
+    \tabletypesize{\scriptsize}
+    %\tablenum{1}
+    \tablecaption{
+        Overview of the systems in the catalogue. The columns are the main groups of systems considered here and provide counts for different criteria. The index $1$ or $2$ refers to the common-envelope primary (the donor of the possible CE) and secondary component. The values behind a $\uparrow$ and a $\downarrow$ are the counts where lower and upper limits of the quantity given by the criteria are available, respectively. The distances are calculated form the Gaia parallax. For more details see text (\S~\ref{sec:overview}).\label{tab:dataObsOveriew}
+    }
+    \tablewidth{\columnwidth}
+    \tablehead{
+        \colhead{criteria} & \colhead{sdB/O+} & \colhead{DWD} & \colhead{WD+}
+    }
+    \startdata
+        \input{overview}
+    \enddata
+\end{deluxetable}
+%UPDATE: 839 to date
+The catalogue contains a growing number of systems -- 839 to date. The collected data includes the name(s) of the system in the literature, several binary and stellar parameters, a flag (assigned by us and explained in detail in \S~\ref{sec:StatisticalValues}, \S~\ref{sec:triples}, \S~\ref{sec:MT}, and \S~\ref{sec:CV}), the reference(s), and, if required, an additional note, e.g. which values are used if the corresponding reference states several independent ones. All parameters in the catalogue are given in the included references -- only unit conversions are performed. Most parameters are presented with uncertainties. The uncertainty in the orbital period is usually very small and therefore omitted in the catalogue. An overview of the numbers can be found in table~\ref{tab:dataObsOveriew}. 
+
+The binary parameters are the orbital period, $P$, the mass ratio, $q$, the semi-major axis, $a$, the eccentricity, $e$, the inclination, $i$, and the cooling age of the system. The orbital period is recorded in days. In most cases only one of the masses is directly inferred from the observations (or is assumed) while the second mass is obtained with a measurement on the mass ratio or the mass function -- a combination of the two masses and the inclination. The mass ratio is usually given by the velocity amplitudes of the two components. Hence, this parameter is often more reliable than the individual masses. The semi-major axis is generally calculated in the literature, e.g. using Kepler’s third law, but sometimes it can be inferred from the distance in resolved binaries. Eccentricities are only calculated by modelling the orbit (generally via light curve fitting) or simply assumed to be zero in the majority of the cases. If the inclination of the binary can be constrained from observations, it is used in the determination of the individual masses from the measured mass function. Hence, systems with a given inclination usually have tighter constraints on the individual component masses than other systems. If the remnant of the common-envelope donor, the common-envelope primary WD in our catalogue\footnote{In DWDs the common-envelope primary WD is the younger one.}, is well observed, a cooling age can be estimated from models. This provides an estimated lower limit on the time since the end of the common envelope.
+
+The stellar parameters are the mass, $M_i$, the type, the radius, $R_i$, the effective temperature, $T_{\mathrm{eff},i}$, the luminosity, $L_i$, and the surface gravity, $\lg(g_i)$, where $i\in\{1,2\}$ indicates the common-envelope primary stellar component, the remnant of the CE donor, and its companion. In theoretical modelling the masses of the stars are key parameters. Hence, only systems having at least a limit on both masses are considered in the catalogue. But those masses are difficult to measure directly. For most systems only a mass ratio can be directly obtained from the observational data. Only if the inclination is known, can the masses be directly determined. 
+Hence, some authors use limits on the inclination to constrain the most likely mass of an individual system, while others fit the brighter component to a theoretical model to estimate the mass, and some resort to simply assuming a mass. The types of the stars can be constrained in different ways. First, it could be a constraint arising from the brightness and compactness of a component. On the other hand, sufficiently bright stars may be assigned to a spectral type. The radii could either be inferred from some models when constraining the mass or directly observed in eclipsing systems. The effective temperature and surface gravity are usually constrained from fitting the spectrum. The luminosity is mostly estimated from a distance measurement of the system and only rarely available at the time the source papers were written. 
+
+For most systems at least some of the parameters are not given in the literature. Table~\ref{tab:dataObsOveriew} provides an overview of how many systems in the catalogue fulfil a certain criterion. The data is split into the main groups of systems in the catalogue: double white dwarf (DWD), a white dwarf with a non-WD or an undetermined companion (WD+), a sub dwarf B or O star in a binary with any kind of companion including WDs (sdB/O+). First, an overall count is given. In the second block, the availability of the mass values is checked –- all systems have at least an upper or lower limit for both masses, if not a value itself. Third, the different companion types are listed: a white dwarf (WD), a main sequence star (MS), a neutron star (NS), a black hole (BH), a brown dwarf (BD), or the spectral type is given. Here ``unknown'' refers to having no information about the companion in the cited reference(s). Some systems have two to three open possibilities, hence the sum of this block may exceed the total number of systems.
+
+Fourth, depending on the circumstances, some systems ought to be excluded from certain studies conducted using our database, and are therefore marked by different flags denoting potential reasons for exclusion in each case. The first two flags are about observational features of binary interaction, for more details see \S~\ref{sec:MT} and \S~\ref{sec:CV}. All the flags starting with an ``S'' are related to assumptions about the masses, see \S~\ref{sec:StatisticalValues}. The last flag is about the possibility of a different nature of the system, e.g. in a triple system, see \S~\ref{sec:triples}. Fifth, the availability of other parameters is checked. Finally, the success with a cross match to Gaia EDR3 data\footnote{\url{https://www.cosmos.esa.int/web/gaia-users/archive}} is shown. Most of our systems are found in the Gaia EDR3, except for those only detected by other bands than optical, hence having no Gaia ID. The majority of the Gaia objects are detected at different epochs with Gaia and therefore have measured parallax values \citep{gaia2020}. The distances estimates in the catalogue are calculated from this parallax, see \S~\ref{sec:Distances}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Catalogue Statistics}
+\label{sec:CatalogueStatistics}
+%Responsible: Matthias
+\begin{figure*}
+    \centering
+    \includegraphics{PCEC_overview_all.pdf}
+    \caption{Masses, periods and semi-major axis of the systems in the catalogue. We show the cumulative distributions at the bottom of each column, i.e. subplots (h-j). The black/thick lines represent the full sample, while the blue/thin line excludes all systems with a flag. We show the cumulative distribution of the semi-major axis -- in green/medium values calculated with Kepler's third law -- in the top right corner (b). We note that the discrepancy between the numbers of systems is caused by missing values in the catalogue. For clarity we omit error bars in this figure. Fig.~\ref{fig:massmass} shows subplot (a) including the observational uncertainties. See \S~\ref{sec:CatalogueStatistics} and Appendix~\ref{sec:addFigures} for more details.}
+    \label{fig:dataObs}
+\end{figure*}
+%\begin{figure*}
+%    \centering
+%    \includegraphics{PCEC_overview_all_uncertainties.pdf}
+%    \caption{Fig.~\ref{fig:dataObs} with uncertainties.}
+%\end{figure*}
+%\begin{figure*}
+%    \centering
+%    \includegraphics[scale=0.97]{PCEC_cumulative_overview.pdf}
+%    \caption{Cumulative distributions of the different catalogue parameters. Colour and line thickness indicate the binary type according to the key in sub figure (a). The corresponding counts of systems can be found in table~\ref{tab:dataObsOveriew}. The grey line in sub figure (o) indicates the distribution of random inclinations.}
+%    \label{fig:cumulative}
+%\end{figure*}
+%\begin{figure*}
+%    \centering
+%    \includegraphics[scale=0.95]{PCEC_cumulative_overview_uncertainty1.pdf}
+%    \caption{Cumulative distributions of the different catalogue parameters. Colour and line thickness indicate the binary type according to the key in sub figure (a). The corresponding counts of systems can be found in table~\ref{tab:dataObsOveriew}. The grey line in sub figure (o) indicates the distribution of random inclinations. To show the uncertainty contours, missing uncertainty values are assumed to be the arithmetic mean of the recorded ones.}
+%    \label{fig:cumulative}
+%\end{figure*}
+\begin{figure*}
+    \centering
+    \includegraphics[scale=0.95]{PCEC_cumulative_overview_uncertainty2.pdf}
+    \caption{Cumulative distributions of the different catalogue parameters. Colour and line thickness indicate the binary type according to the key in sub figure (a). The corresponding counts of systems can be found in table~\ref{tab:dataObsOveriew}. The grey line in sub figure (o) indicates the distribution of random inclinations. To show the uncertainty contours, missing uncertainty values are assumed to be the geometric mean of the recorded ones.}
+    \label{fig:cumulative}
+\end{figure*}
+Figure~\ref{fig:dataObs} provides an overview of the systems in the catalogue. See appendix~\ref{sec:addFigures} (Figs.~\ref{fig:dataObssdBp}, \ref{fig:dataObsDWD}, and \ref{fig:dataObsWDp}) for the three sub populations sdB/O+, DWD, and WD+ binaries individually. The cumulative distributions of the masses (Figs.~\ref{fig:dataObs}h and i) show a few jumps which are caused by the assumed values where they cannot be measured directly, see \S~\ref{sec:StatisticalValues}. The secondary masses cover a large range and do not show any preferences for systems where the masses are measured. Here, small accumulations at specific masses are caused by fits to stellar model grids, where the closest model is assigned to the observed star. Beside assumed masses, the common-envelope primary masses show an overabundance at masses $\lesssim\unit{0.2}{\Msun}$, which is caused by a large sample of binaries from an ELM survey \citep{bgk+16}, cf. Fig.~\ref{fig:cumulative}a. All sdB stars are generally accepted to possess masses higher than \unit{0.3}{\Msun} as lower mass objects are unable to meet the conditions required for helium ignition \citep{kww12}. These lower mass objects will therefore immediately thermally contract to become He WDs. Shortly after their progenitor cores are exposed, such proto-WDs still look similar to sdB stars. There are very few stars below \unit{0.3}{\Msun} classified as sdBs in the literature. Usually, WDs, especially low mass ones, are very faint and therefore difficult to observe.
+
+The relation of the black dots visible in Fig.~\ref{fig:dataObs}g is mainly following Kepler's third law, cf. green dots. Hence, it shows a slope of $2/3$ on a logarithmic scale. The spread of the relation is caused by the different total masses of the binaries. As a consequence, the period and semi-major axis plots (Figs.~\ref{fig:dataObs}c and d vs. Figs.~\ref{fig:dataObs}e and f) show similar distributions of the systems, with the main difference being that certain systems, for which semi-major axis values are not available, are absent from the corresponding plots. It should be noted that the systems having a brown dwarf as a companion look like a natural extension of the binaries with hydrogen burning stars with a mass above $\unit{0.08}{\Msun}$.
+
+Both, the period and the semi-major axis distribution (Figs.~\ref{fig:dataObs}j and b), show a change in the slope at about $\unit{0.06}{\mathrm{d}}\approx \unit{1.4}{\hour}\approx \unit{90}{\minute}\approx \unit{5\,000}{\second}$. This can be interpreted as the range where systems decay via gravitational wave radiation at a similar rate as such systems are created. Nearly all systems below the aforementioned limit of about $\unit{0.06}{\mathrm{d}}$ are double WD or sdB/O+WD binaries, cf. Fig.~\ref{fig:cumulative}i. Hence, this gives a second interpretation of that limit to be the limiting case for hydrogen rich companions to fill their Roche lobe and initiate mass transfer in the post-CE system and become a CV, see \S~\ref{sec:CV}. Additionally, it should be noted here, that double WD and sdB/O+WD binaries may have experienced more than one CE phase during their prior evolution.
+
+The tightest binaries are double WD systems as one would expect. The binaries with the shortest periods in the WD+ sample have either undetermined or NS companions. More massive WDs have smaller radii. Hence, it would be expected that the tightest orbits short of a merger event of two WDs are only reachable for massive WDs. In the catalogue the tightest double WD binaries contain intermediate mass WDs, perhaps indicating some biases in the collected sample. The distributions for the common-envelope primary star -- the donor star of the potential common envelope -- do not show such clear trends. For some reason the double WD systems show a significantly lower average mass of the common-envelope primary than the systems having any other companion to the common-envelope primary WD. It is probably related to the fact that the less massive WD usually forms later than the more massive one, hence being the donor of a most recent mass transfer.
+
+From Fig.~\ref{fig:cumulative}, it is evident that the three main groups we differentiate here cover different ranges in most of the parameters collected in the catalogue. The sdB/O stars cover a smaller mass range than the WDs. WDs can have lower masses because those stars are too low in mass to become an sdB/O and directly cool to become WDs after they have lost their envelope. In principle, sdO stars may have masses similar or even larger than WDs, but here the observational sample is biased by the shorter lifetime of massive sdO stars which makes them less common. In the sdB/O+ and WD+ sample most companions are low mass main sequence stars, hence these distributions in Fig.~\ref{fig:cumulative}b look very similar. The DWD population differs here because the companion is the first formed and usually more massive WD, but it is classified in the catalogue as the common-envelope secondary. This is confirmed by the mass ratio distribution.
+
+The radius distributions resemble the known relations, cf. Figs.~\ref{fig:cumulative}d and e. First, the most massive WDs are most compact. Second, WDs are more compact than sdB/O stars. Third, Brown dwarfs have a similar size as sdB/O stars. In this sample (as would be expected), hydrogen burning stars have physically the largest radii. There are barely any giant like stars in the sample as they require a longer orbital period. Similarly, sdB/O stars are hotter than WDs, while low mass main sequence stars and brown dwarfs are the coolest stars in the sample, cf. Figs.~\ref{fig:cumulative}g and h. Again, such trends are visible in the surface gravity, cf. Figs.~\ref{fig:cumulative}m and n. Massive WDs are most compact, hence having the highest surface gravity. Next in line are the low mass WDs the sdB/O stars, which have lower surface gravity, followed by main sequence stars and the brown dwarfs, which have the lowest surface gravity of them all.
+
+The differences in the distribution of the inclination (Fig.~\ref{fig:cumulative}o) is probably caused by observational biases. Eclipsing systems allow better constraints on the system’s parameters from the observations. Additionally, the projected velocities are larger and therefore easier to observe. It is evident that this observational selection effect impacts the three main sub populations differently. Most systems have low eccentricities, see Fig.~\ref{fig:cumulative}l, or are assumed to be circular due to their short periods. Additionally, some eccentricity effects have only small imprints in the observations, hence eccentricity values are omitted in most observational papers.
+
+%Responsible: Chiaki
+%UPDATE: five systems
+Figure~\ref{fig:age}a shows the cumulative distribution of the cooling ages of the common-envelope primary star, which corresponds to a lower limit of the time since the end of the common envelope. We do not show the distribution for the sdB/O+ category since it contains only five systems. These five systems show very short cooling ages. The WD+ systems tend to be younger than DWD systems, which is probably due to the smaller secondary mass $M_2$. Although half of the DWD systems are older than $\unit{1}{\giga\mathrm{yr}}$, the age distribution peaks at a much younger age, than predicted in a model of single stars; the grey line shows the predicted WD age distribution in the galactic chemical evolution model for the solar neighbourhood \citep{kkl20}, where the metallicity dependent stellar lifetimes and upper limits of carbon-oxygen WDs are assumed but no binary effects are included. In binaries, the companion stars could cause the young ages of WDs. We should also note that the initial-mass to final mass relation, and hence the stellar lifetimes of both stars, can be different. It is also possible that some DWD systems have merged and exploded as SNe type Ia, see \S~\ref{sec:SN}. Hence, it is expected that the observed distributions are different from the model line.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Observational Limitations}
+\label{sec:ObservationalLimitations}
+%Responsible: Matthias
+We can observe the stars only as we can see them with our telescopes from earth. Hence, there are limitations on the information we get. Often we cannot resolve binaries, especially the tight ones in this catalogue. The observed light is therefore a combination of the emission of the two components. This causes the problem that the information of the dimmer star is hidden in the light of the brighter one.
+
+To get information on the tightly orbiting masses a system needs to be either eclipsing or show clear spectral lines -- preferentially for both stars. The catalogue systems show an overabundance of eclipsing systems -- $i\approx\unit{90}{\degree}$, cf. Fig.~\ref{fig:cumulative}o. To get a spectrum of a faint star or binary a certain integration time is required. This becomes problematic when this integration time covers a longer part of the orbit and therefore leads to line broadening by averaging over different orbital phases. Additionally, spectroscopic surveys do not revisit binaries often enough to get a good orbital coverage to constrain the orbital period well.
+
+\subsubsection{Statistically Inferred and Assumed Mass Values}
+\label{sec:StatisticalValues}
+%Responsible: Matthias
+Often, the required theoretical quantities cannot be inferred from the observation directly. Some values are assumed in order to make full use of information about observational knowledge of combinations of quantities. One of the most prominent cases is the observable mass function which relates the masses with the usually unknown inclination. The inclination enters as a geometrical effect and therefore as $\sin(i)$ and powers of it. The limitation of the trigonometrical functions in a Euclidean space allows one to determine limits on the masses. The limit is usually a lower limit on the mass via $\sin(i)\leq 1$.
+
+If the orientation is isotropic the most likely inclination is $\unit{60}{\degree}$. Some observational papers use this to determine the detailed mass values of an individual system to be the most likely. In some cases the observations allow the exclusion of some inclinations, hence the most likely value is then determined with Monte Carlo techniques \citep[e.g.][]{bgk+16}. Those cases are marked in the catalogue with the flag for statistical determination of the values (S).
+
+The mass ratio is the most fundamental quantity which is usually determined by spectroscopic observations. It is directly related to the relative velocity of the two components. For eclipsing binaries the mass ratio can be determined as well. Hence, most observations will provide a good measurement of the mass ratio. It is a bit more tricky to get individual masses. Here are different approaches used, e.g. the herein before mentioned mass function when the inclination could be determined. On the other hand the masses can be determined via the total mass of the binary, $M_1+M_2$. One way to determine the total mass uses the distance of a resolved system, which provides an independent measurement of the semi-major axis and provides a total mass via Kepler's third law. To resolve a system, the orbital separation usually needs to be wider, hence sometimes for those systems the mass ratio is uncertain, and consequently in rare cases even set to a certain value -- in the catalogue those are marked with a flag (Sq).
+
+Another common way to determine individual masses is a fit of the brighter component in the binary to theoretical models. Here the values in the catalogue are model dependent and usually come with large uncertainties. The crudest way to get the individual masses is to assume the mass of one component to have a typical value for this kind of object. Those cases are marked with a flag (SWD, SsdB, and SM2) of assumed values which are simply set by the authors. The most commonly assumed mass for WDs is $\unit{0.75}{\Msun}$ \citep[e.g.][]{pkh+05}\footnote{In recent years, literary consensus has caused the canonical mass of a a WD to decrease to $\unit{0.6}{\Msun}$, down from the $\unit{0.75}{\Msun}$ assumed in older papers. It should be noted that the mass of the other component will need to be changed accordingly if a different canonical mass is assumed.} and for sdB stars it is in the range from $\unit{0.47}{\Msun}$ \citep[e.g.][]{kgh+15} through $\unit{0.48}{\Msun}$ to $\unit{0.5}{\Msun}$ \citep[e.g.][]{mmm+03}. This results in an overdensity at those assumed masses in the full sample, cf. Figs.~\ref{fig:dataObs} and \ref{fig:cumulative}.
+
+\subsubsection{Uncertainties and Inconsistencies}
+\label{sec:UncertaintiesInconsistencies}
+%Responsible: Matthias
+\begin{figure*}
+    \centering
+    \includegraphics{PCEC_mass-mass.pdf}
+    \caption{Mass-mass plot like in Fig.~\ref{fig:dataObs}a. Additionally, it contains error bars. If there is no value the error bars indicate the possible range, while an arrow is a limit -- usually a lower limit. The colours show the type of the system, where neutron star companions are highlighted by the open circles. The grey line separates the regions where the common-envelope primary or secondary is more massive. The brown dashed line indicates a binary mass of $\unit{1.4}{\Msun}$.}
+    \label{fig:massmass}
+\end{figure*}
+Where available, the estimated uncertainties are included in the catalogue, which replace the upper and lower limit column in such cases. Figure~\ref{fig:massmass} shows the uncertainties on the masses as error bars. Compared to Fig.~\ref{fig:dataObs}a it contains additionally the systems for which only a limit or a range for a mass is available. The arrows indicate an upper or lower limit, while the ranges represent systems where both limits are given. It should be noted that binaries with an assumed mass are usually displayed as sole data points without an uncertainty. At the same time the figure gives an impression on how different the constraints from different observations are.
+
+A few systems are included twice in the catalogue (not twice counted in table~\ref{tab:dataObsOveriew} and only shown once in all plots), but the second occurrence is marked as a comment with a \# at the beginning of the line and in the flag column. In those cases it is unclear which reference provides the more reliable values while they are inconsistent between different authors. If a newer determination explains an inconsistency to older ones usually the newer values are assumed to be reliable and are used to replace older ones.
+
+\subsubsection{Distances and Possible Detection Limits}
+\label{sec:Distances}
+%Responsible: Chiaki/Matthias
+\begin{figure*}
+    \centering
+    \includegraphics{PCEC_distance_limit.pdf}
+    \caption{Distance depending on the mass, effective temperature and the luminosity. Upper row (a-c): the values of the common-envelope primary component. Lower row (d-f): the values of the more massive, hotter, and more luminous star, respectively. The large/black dots are the catalogue values. The medium/green ones are the luminosity calculated via the Stefan-Boltzmann law from the radius and effective temperature. The partially large uncertainties on the distances, especially for distant systems, are shown as error bars, while the error bars in the other quantities are not shown for clarity.
+    }
+    \label{fig:distance}
+\end{figure*}
+%UPDATE: 8 systems
+From the cross matching with the Gaia EDR3, we have obtained the distances, $d$, of most of the systems (see Fig.~\ref{fig:location} in the appendix for the spatial distribution). Distances are calculated from the parallaxes given by Gaia by using the general zero-point offset of $\unit{-0.017}{\mathrm{mas}}$ \citep{lbb+21}. It should be noted that for some Gaia objects the real offset could be up to $\unit{-0.15}{\mathrm{mas}}$ \citep{brf+21}. If the renormalised unit weight error (RUWE) of the systems is larger or equal to $1.4$ \citep{lbb+21} the system is explicitly identified as having an uncertain parallax value in the catalogue. Figure~\ref{fig:distance} shows the relations of the distances to some stellar parameters. There are 8 systems with $d>\unit{20}{\kilo\mathrm{pc}}$, which is probably due to large uncertainties in the Gaia parallaxes. Therefore, all of our systems are within $\unit{20}{\kilo\mathrm{pc}}$ with the majority located within $\unit{1}{\kilo\mathrm{pc}}$. In terms of mass, we do not find an obvious selection limit for the common-envelope primary mass (panel a) or the more massive component mass (panel d); WDs as small as $\unit{0.15}{\Msun}$, and massive WDs close to the Chandrasekhar-mass limit ($\unit{1.4}{\Msun}$) are included in our catalogue. The sample of the small WDs are mainly from one reference \citet{bgk+16}. The massive companions are mostly neutron stars (see also Fig.~\ref{fig:massmass}). However, we find a detection limit in terms of luminosity with no systems in the top-left regions of the panels c and f. We emphasise, however, that only the large black dots are provided in the catalogue. The rest of the dots are estimated from the radii and effective temperatures by making use of the Stefan-Boltzmann law.
+
+\subsection{Comments on Outstanding Systems}
+\label{sec:ParticularSystems}
+%Responsible: Matthias
+\emph{Hen 2-428} \citep[taken from][]{src+15} stands out among DWD systems. Its mass ratio is measured to be very close to 1, hence containing two WDs with a similar mass. Additionally, their effective temperature and radii are stated to be similar, too. Thus, both components may have formed in quick succession. This may indicate either a formation channel via stable mass transfer \citep{src+15} or the CE did not have a single donor -- putting this system into a very distinct category of CEs. When both stars would overfill their Roche-lobe at the same time both would contribute to a CE and therefore eject both envelopes together. But this is not the only outstanding feature of Hen 2-428. \citet{src+15} derived radii of $\unit{0.68}{\Rsun}$ for both WDs. With this radius, which is too large for a usual WD, the WDs would even fill their Roche-lobes and should be in contact.
+
+\emph{PSR J1807-2500B} \citep[taken from][]{lfr+12} has by far the largest eccentricity in the catalogue. It is a WD+NS binary located in the globular cluster NGC 6544. This very large eccentricity indicates that the binary orbit was probably changed significantly after the end of the CE. This could be related to the fact that the system is within a globular cluster and has had dynamical interactions with other stars within the cluster. Alternatively, the WD is not the last formed compact object in this binary. If the NS is the remnant of the donor of the CE it might have received a large kick upon its formation leading to the observed high eccentricity.
+
+\emph{0935+4411} is a system for which the component masses are under debate. While \citet{hhd+09} find the WD to be the more massive star \citet{bgk+16} present a WD mass of less than half of the companion’s. Interestingly, the inferred effective temperature and surface gravity are similar in both references. This system has the largest inconsistency between two different references used for this catalogue and has therefore two entries in the catalogue -- the second one is commented out. Additionally, this system has a very short orbital period while not currently observed to be undergoing mass transfer. It has a period more than an order of magnitude shorter than usual CVs with such a massive hydrogen-rich star, cf. Fig.~\ref{fig:dataObsWDp}d. This might indicate that the companion is not a main-sequence star -- \citet{hhd+09} identified the companion as an M-type star. A number of systems are found a bit below the band of CVs in the WD+ sample, see Fig.~\ref{fig:dataObsWDp}, which are candidates for having a hydrogen depleted and unseen companion, e.g. another WD (in that case they would be in the wrong subsample), or a NS (if massive enough).
+
+Ultra compact X-ray Binaries (UCXBs) are thought to consist of a NS accreting material from a WD, which has already lost most of its mass to the NS companion. Consequently, these systems are therefore likely to have evolved significantly since a potential CE stage, see \S~\ref{sec:NPCE}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Discussion of the Evolution of the Binaries in the Catalogue}
+\label{sec:evolution}
+%Responsible: Matthias
+This catalogue is intended to facilitate the study of common envelope phase by providing a sample of candidate post CE systems. Additionally, it allows to study the future evolution of tight binaries as an initial population, see \S~\ref{sec:SN}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The Origin of the Binaries}
+\label{sec:origin}
+%Responsible: Matthias/Rosanne
+Consider for example, the first category of binary in our catalogue, WD+. These are binaries that consist of a WD orbiting a non-compact or unknown companion, generally a MS star. The orbital separations between the WD and its companion are too small to accommodate the giant progenitor of the WD, and this is the characteristic that makes these systems candidates for post common envelope systems. The WD was once the core of its progenitor, usually a giant. The progenitor filled its Roche lobe. Possibly because it was more massive than its companion, dynamically stable mass transfer was not possible, and there was a CE instead. The orbital periods prior to the CE would have been on the order of months or years, but are presently on the order of days or hours.
+
+The second category we use to organise the catalogue consists of double-white-dwarf binaries, DWDs. Again, those WDs are believed to be the remnant core of their progenitors. Most likely both progenitors would have been at least massive enough to produce one of the present-day WDs. Because of binary interactions the last formed WD could be more massive than its main sequence progenitor could have evolved into in single star evolution when it accreted enough material during the mass transfer leading to the formation of the first WD. It should be noted that the first formed WD is labelled as the secondary star in our catalogue, while the common-envelope primary is the last formed WD. If a DWD went through two CE phases the intermediate system after the first WD formation would show up in the herein before mentioned WD+ sample. Because we indicate the star according to the remnant of the last CE donor, the stars swap their roles between a first and a second CE. The tightest DWD systems are best candidates for binaries, which experienced two CEs.
+
+The third category consists of an sdB/O star and its companion. An sdB/O star is usually a Helium core burning star that lost its hydrogen rich envelope. Hence, those stars are more compact than normal main sequence stars but have a similar or even larger luminosity. When the companion is an unevolved star it is clear that the sdB/O star is the remnant of a mass transfer episode where its envelope got lost. In the other case of a WD companion the sdB/O star is most likely the younger compact star because of the relatively short time of the core Helium burning phase compared to the cooling time of the WD.
+
+\subsubsection{Non Common Envelope-end States}
+\label{sec:NPCE}
+%Responsible: Matthias/Rosanne
+The selection from observations is mainly determined by having a short period. But there is no guarantee that all those systems went through a CE phase. There might be binaries which evolve into tight orbits even without the need of a CE evolution. This mainly applies to wider systems in the catalogue and/or for systems with massive companions.
+
+If, for example, the donor is a subgiant filling its Roche lobe, its size may be small enough that the final orbital separation is on the order of $\sim\unit{10}{\Rsun}$. Depending on the uncertainties in the measurements of the masses and orbital period, such mass-transfer end states could be mistaken for CE end states. In such cases the donor star would be Roche-lobe filling until the envelope collapses when its mass becomes negligibly small with respect to the core mass. The value of the donor's radius at the end of mass transfer is not, however, uniquely determined. If it were, then it would be straightforward to know whether or not the condition of an end state of stable mass transfer is satisfied. Instead, we can determine whether it is satisfied for reasonable values of the radius that are consistent with what we know about stellar evolution and mass transfer.
+
+The way we have explored the possibility that a given binary experienced stable mass transfer is to start with a set of stellar evolutionary models, conducted with the BEC code \citep{ywl10}, for single stars with zero-age main sequence (ZAMS) masses ranging from $0.5$ to $\unit{100}{\Msun}$ at Milky Way metallicity, $Z=0.0088$ \citep{bdc+11,ktl+18}. For each ZAMS mass\footnote{We use only the models from $0.5$ to $\unit{9}{\Msun}$ here.}, we have interpolated the values of the core mass, envelope mass and radius on intervals of $\unit{0.001}{\Msun}$ in core mass. In this simple model the envelope mass is not necessarily close to the value of collapse, which introduces our primary source of uncertainty here. For example, the end state should correspond to the donor having lost most of its envelope; we therefore expect there to be some difference between the actual radius of the donor at the end of mass transfer and the radius we have employed.
+
+For each post CE candidate, we take the common-envelope primary's mass and identify the state of each BEC star with this mass as its core mass. We therefore know the radius. We compare it with the radius of the Roche lobe associated with the core of the donor star in a circular orbit around its companion. If the stellar radius is smaller than the Roche lobe, but comparable to it in size, then it is likely that stable mass transfer occurred. We add an additional condition. We consider only donor stars with mass $> \unit{0.7}{\Msun}$, so that they will have had a chance to evolve during the lifetime of the Galaxy. For most reasonable mass combinations of the two stars, this results in a period limit of a few to several days. Less than $10\%$ of the systems in the catalogue may be above this limit. It should be recalled that not passing this condition increases the likelihood that the system formed without involvement of a CE but does not exclude this possibility. Those systems, which had stable mass transfer instead of a CE formation, would tend to contribute to the high portion of the distribution of orbital separations/periods.
+
+\smallskip
+
+In binaries with more then one compact star, the assignment of the common envelope primary is not necessarily unique. Especially if the companion is a neutron star and the systems shows a non-zero eccentricity, i.e. $e\gtrsim 0.2$, the last formed compact object might not be the WD. In those cases, it is unclear how much the system differs from the end state of a potential CE. The possibility of showing no signature of the end state can not be excluded, thus such systems have to be taken with additional caution.
+
+For extremely low mass WDs with a massive but compact companion, e.g. a neutron star, there might be other formation pathways beside a CE. If magnetic breaking and tides are strong enough those systems may sustain very tight during stable mass transfer \citep{cth+21}.
+
+\smallskip
+
+Whenever we spot that any of the here mentioned conditions (systems that may avoided a CE evolution) is met we indicate this by a note in the data set.
+
+\subsubsection{Inner Binaries of Triples}
+\label{sec:triples}
+%Responsible: Yan/Matthias
+A few of the binaries in the sample have a detected outer tertiary orbiting around the inner binary. Therefore, we indicate systems with a confirmed tertiary with a flag to indicate its triple nature (TRI). The fact that these systems exist in our catalogue should come as no surprise. It is well known that about $10\%$ of all stellar systems are triples in which the presence of the third star cannot be ignored \citep{rmh+10,mp14,md17}, and $20\%$ of all binaries, such as those hereby presented, are expected to have a tertiary at birth. Thus, the apparent paucity of such systems in our catalogue might speak more of the observational biases inherent to the data that led to this catalogue, than of an actual scarcity of triples in post-CE systems.
+
+A mechanism known as Lidov-Kozai Resonance \citep{koz62,nao16} can drive the eccentricity of the inner binary into an oscillation with the inclination between the inner and outer orbit. The resulting decrease of the periastron coupled with other mechanisms, such as gravitational radiation \citep[e.g.][]{tho11} or tidal effects \citep[e.g.][]{ft07}, may cause a permanent decrease of the inner orbital separation to significant amount. Even without these other effects, an inner binary can be driven close enough to interact at periastron in ways that it would otherwise not, given the same initial semi-major axis. The timescale and therefore importance of this phenomenon depends on the distance and mass of the tertiary.
+
+To date, there are many unknowns in the understanding of triple evolution, some further discussion can be found in Appendix~\ref{sec:CloseTriples}. Even effects of a CE phase in the inner binary on the outer orbit cannot be excluded. While a tertiary could have a long term influence during the evolution similar effects can act in a cluster environment by other stars which spend some time in the vicinity.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The Evolution Between the end of a Common Envelope and the Observation}
+\label{sec:usage}
+%Responsible: Matthias/Patrick
+\begin{figure*}
+    \centering
+%    \includegraphics{PCEC_cumulative_derived.pdf}
+%    \includegraphics{PCEC_cumulative_derived_uncertainty.pdf}
+    \includegraphics{PCEC_cumulative_derived_uncertainty2.pdf}
+    \caption{Cumulative distributions of calculated parameters. The colour and line thickness indicates the binary type according to the key in sub figure (a). Sub figures: (a) the binary mass -- a mass of $M_\mathrm{Chandrasekhar}\approx\unit{1.4}{\Msun}$ is marked by the dashed line, (b) the timescale to merge the system by pure GWR -- cf. Eq.~(\ref{eq:tGR}) and $\unit{13.81}{\giga\mathrm{yr}}$ is marked by the dashed line, (c) the fraction of the secondaries radius and it's Roche lobe -- the equality of the two radii is marked, hence whether the companion undergoes Roche-lobe overflow (RLO). The required semi-major axis is always calculated via Kepler's third law and the Roche lobe with the fitting formula of \citet{egg83}. To show the uncertainty contours, missing uncertainty values are assumed to be the geometric mean of the recorded ones. Additionally we had to assume that the errors of the underlying quantities, e.g. the masses, are uncorrelated because of missing information on the correlation factors.}
+    \label{fig:cumulative2}
+\end{figure*}
+It is also possible that a binary which has emerged from a CE phase has had time to evolve before the present day. There is no definitive way to establish that the state we observe is different from the original post CE state. Instead we rely on general notions of probability.
+
+Consider for example two WDs emerging from a CE. It is possible for the final orbital separation to be very small, small enough for the WDs to undergo gravitational-radiation induced merger in a few thousand or a few million years. In such cases, however, the probability is low that we will detect the binary pre-merger, at least when compared with the probability we will discover a systems that lasts tens to thousands of times as long.
+
+When the post CE system consists of a WD and an extended star, similar considerations apply. In such systems the future evolution will involve an episode in which the extended star comes to fill its Roche lobe, see \S~\ref{sec:MT} and \ref{sec:CV}. For the reasons given above, it is unlikely that we will discover the binary shortly before the extended star fills its Roche lobe. If therefore it is close to Roche-lobe filling, we judge that it, the binary, is not likely to represent the unevolved end state of CE evolution.
+
+\subsubsection{Gravitational Wave Radiation}
+\label{sec:GW}
+%Responsible: Patrick/Matthias
+\begin{figure}
+    \centering
+%    \includegraphics{PCEC_age-cumulative.pdf}
+%    \includegraphics{PCEC_age-cumulative_uncertainty.pdf}
+    \includegraphics{PCEC_age-cumulative_uncertainty2.pdf}
+%    \includegraphics{PCEC_ageGW-cumulative.pdf}
+%    \includegraphics{PCEC_ageGW-cumulative_uncertainty.pdf}
+    \includegraphics{PCEC_ageGW-cumulative_uncertainty2.pdf}
+    \caption{Top panel (a): Cumulative distribution of the (cooling) age of the catalogue systems. The colour and line thickness indicates the binary type. For comparison, the grey line shows the WD age distribution in the solar neighbourhood \citep{kkl20}. Bottom panel (b): Cumulative distribution of the gravitational merger timescale, $\tau_\mathrm{GR}$, in units of the cooling age, $t_\mathrm{cool}$, of the catalogue systems. The top axis shows the fractional change of the semi-major axis between the end of the CE, $a_\mathrm{CE,f}$, and the observation, $a_\mathrm{obs}$, if the orbital change is purely caused by GWR. The colour and line thickness indicates the binary type. To show the uncertainty contours, missing uncertainty values are assumed to be the geometric mean of the recorded ones. Additionally we had to assume that the errors of the underlying quantities, e.g. the masses, are uncorrelated because of missing information on the correlation factors.}
+    \label{fig:age}
+\end{figure}
+All binary or higher multiple star systems will lose orbital angular momentum through emission of gravitational radiation (GWR). In circular non-interacting binaries, such post-CE binaries, this angular momentum loss will proceed on a timescale of \citep[e.g.][]{pet64,ll1975,e2006}
+\begin{equation} \label{eq:tGR}
+    \tau_\text{GR} =\frac{5}{32}\, \frac{c^5\, a^4}{G^3\, (M_1+M_2)\, M_1\, M_2}.
+\end{equation}
+This expression is called gravitational merger timescale, with $c$ the speed of light in a vacuum, $G$ the gravitational constant, $M_1$ and $M_2$ the two involved masses and $a$ the semi-major axis of the system.
+We note, without going into detail, since most post-CE systems are expected to be circular or near circular, that the gravitational wave merger timescale depends on the eccentricity of the system.
+Accordingly, the semi-major axis of the system obeys 
+\begin{equation}
+	\frac{\dot{a}}{a}=-\frac{2}{\tau_\text{GR}}.
+\end{equation}
+As has been widely noted \citep[e.g. recently][]{bkm+2016,pll+2019}, the dependence on the fourth power of the semi-major axis of the system prevents merging of wide binaries within the Hubble time unless some mechanism, such as mass transfer, or common envelope evolution is invoked to produce a closer binary. However, in post-CE systems, especially those involving more compact stars, such as He-sdBs and WDs \citep[][]{wjh2013,nyl2016,n2020}, as opposed to hydrogen-rich main sequence stars, can be in such tight orbits, that angular momentum loss due to GWR potentially results in the system being observed in a significantly closer configuration than at the conclusion of the most recent CE phase. Depending on the configuration of the system, the inferred lifetime of the most recently produced component may give some insight into the elapsed time since the most recent CE phase. In Fig.~\ref{fig:cumulative2}b we show the cumulative distribution of gravitational merger timescales of the systems contained in this catalogue in relation to the Hubble time. We note that about $(36.6^{+2.1}_{-0.0})\%$ of the DWD systems can be expected to merge within the Hubble time, making these systems, if their total mass is (roughly) higher than the Chandrasekhar mass, putative SN progenitors \citep[see e.g.][]{pkr2010,r2020} or progenitors of R Coronae Borealis stars (for total binary masses significantly below the Chandrasekhar mass) in the double degenerate merger channel \citep[see e.g.][]{w1984,zj2012}. Figure~\ref{fig:cumulative2}a shows the total binary mass distribution of the systems in this catalogue. We note that out of all sdB/O+ systems, about $(25.4^{+4.2}_{-4.2})\%$ of which will merge within the Hubble time. If $\tau_\mathrm{GR}>\unit{10^9}{\mathrm{yr}}$, which is the case for most of them, they likely also evolve into DWD systems. Where obtainable, we show the gravitational merger timescale, $\tau_\mathrm{GR}$, in relation to the cooling age, $t_\mathrm{cool}$, of the degenerate component in Fig.~\ref{fig:age}b. This is intended to give an indication of the time elapsed since the most recent CE phase. Additionally, this ratio can be transferred into a semi-major axis change if purely GWR influenced the orbit post CE.
+%UPDATE: detailed percentages of mergers within a Hubble time (13.81Gyr):
+%arithmetic mean:
+%WD+: 203.0/492.0=(41.260162601626+2.64227642276423-2.84552845528455)%
+%DWD: 34.0/93.0=(36.5591397849462+2.1505376344086-0.0)%
+%sdB: 18.0/71.0=(25.3521126760563+7.04225352112676-2.8169014084507)%
+%geometric mean:
+%WD+: 203.0/492.0=(41.260162601626+2.4390243902439-2.84552845528455)%
+%DWD: 34.0/93.0=(36.5591397849462+2.1505376344086-0.0)%
+%sdB: 18.0/71.0=(25.3521126760563+4.22535211267606-4.22535211267606)%
+
+\subsubsection{Mass Transfer}
+\label{sec:MT}
+%Responsible: Patrick/Matthias
+Post-CE orbits will be subject to subsequent modification if the system undergoes stable mass transfer when one of the component stars fills its Roche-lobe. The material overfilling the star's Roche-lobe will then be transferred to the accreting component, carrying with it a corresponding amount of orbital angular momentum. Generally, the semi-major axis of the system will react to mass transfer according to \citep[see e.g.][chapter 3]{e2006}
+\begin{equation} \label{eq:adot-mt}
+    \frac{\dot{a}}{a}=2\, \frac{\dot{M}_1}{M_1+M_2}\, \frac{q^2-1}{q},
+\end{equation}
+assuming conservative mass transfer, which is expected for donor/accretor combinations (excepting WDs) of the stellar types contained in this catalogue. If mass transfer is not conservative, then angular momentum is lost from the system, causing a further decrease in orbital separation. Here, $\dot{M}_1$ is the mass loss rate from the donor star and $q =\frac{M_1}{M_2}$ is the system's mass ratio. Accordingly, for cases of the less massive component transferring mass to the more massive one, the system's semi-major axis will increase, while cases of the more massive component transferring mass to the less massive, the system's semi-major axis will decrease. Mass transfer due to Roche-lobe overflow (trivially) requires the mass donating component to fill its Roche-lobe. Stars overfilling their Roche-lobe correspondingly are expected to exhibit higher mass loss rates \citep[][]{r1988,kr1990}. In Fig.~\ref{fig:cumulative2}c we show the cumulative Roche-lobe filling fraction of the systems contained in this catalogue. We emphasise the large jump for WD+ systems at unity, which is due to CVs being assigned to this class of binaries. Roche-lobe filling fractions exceeding unity by a significant margin may be caused by observational uncertainties. We expect this uncertainty to mainly arise from the radius determination and the fact that mass transferring donors are non-spherical. This uncertainty becomes smaller for smaller Roche-lobe filling fractions.
+
+Mass transfer has the potential to stabilise a binary system against decreasing orbital separation due to GWR depending on whether a critical mass transfer rate $\dot{M}_\text{crit}$ is exceeded. The condition for this effect can be written \citep{ty1979, n2020}
+\begin{equation} \label{eq:adot-cond}
+    \dot{M}_\mathrm{1} < \dot{M}_\text{crit} = - \frac{32}{5}\, \frac{G^3}{c^5\, a^4} \frac{(M_1+M_2)\, M_1^2\, M_2^2}{M_1-M_2}.
+\end{equation}
+Due to the dependence on $a^{-4}$, which places restrictions on the radius of the components via their Roche-lobe radius, this condition is usually fulfilled by default in most H-rich and evolved stars with extended envelopes, but not necessarily in interacting systems containing compact objects such as WDs or He sdBs and has to be checked for independently. Most notably, interacting systems with a He sdB transferring material to a more massive WD may still exhibit decreasing orbital separations due to mass transfer being unable to overcome GWR emission. 
+
+In this catalogue, systems known to currently undergo mass transfer are given the mass transfer flag (MT-flag). Systems containing a WD currently accreting H-rich material will be observationally distinguished as cataclysmic variables and, hence, are designated by the CV-flag in this catalogue.
+However, we note that cataclysmic variables, see \S~\ref{sec:CV} may, other than RLOF-induced mass transfer, be fuelled by wind accretion.
+
+Since none of the WDs in this catalogue happen to be accreting He-rich material and none of the non-degenerate stars happen to be accreting H-rich material, the MT-flag is equivalent to a system with He-rich mass transfer onto a non-degenerate companion, while the CV flag is equivalent to a system transferring H-rich material onto a WD. Of the sample contained in the catalogue, 25 systems are currently known to be undergoing mass transfer as defined in this section.
+We note that a number of sources in this catalogue are observable as X-ray (NS accretors) and/or supersoft X-ray (WD accretors) sources. 
+%UPDATE: 25 systems
+
+\subsubsection{Cataclysmic Variables}
+\label{sec:CV}
+%Responsible: Patrick/Matthias
+A WD in a compact binary with a H-rich MS star accreting H-rich material from a non-degenerate companion will undergo successive episodes of unstable hydrogen ignition at low mass transfer rates, leading to the accreted material and burning products being ejected from the system. As the ejected material carries a certain amount of orbital angular momentum, this will affect the orbital evolution of the system. The frequency and magnitude of these eruptions depends on the accretion rate, with rates in the range $10^{-11}-\unit{10^{-8}}{\Msun\,\mathrm{yr}^{-1}}$ commonly considered in literature. Here, higher accretion rates are connected to a higher outburst frequency and lower ejecta masses per individual outburst. \citep[CVs are extensively discussed in the literature. See, e.g.][and others.]{r1976,sr1983,saa+2002,rk03,ssv+05,hsp+2020}
+
+%UPDATE: 223 systems
+Of our sample, 223 systems were observationally confirmed as CVs. Most of these can be found in catalogues of CVs \citep[e.g.][]{rk03} as well. Due to uncertainties imposed by the orbital evolution in the post-CE phase, CVs should only be used as limiting cases.
+
+\subsubsection{Tidal Locking and Magnetic Braking}
+\label{sec:Tides}
+%Responsible: Patrick/Matthias
+An extended star in a binary will be deformed by the gravitational field of its companion. This deformation and associated rotational shears will impact the rotation of the star as well as, due to the quadrupole moment exerted by the tidal bulges, the orbital angular momentum of the system. Consequently, most post-CE systems will have only small eccentricities, cf. Fig.~\ref{fig:cumulative}l, and an extended companion will get tidally locked. \citep[see e.g.][]{zb1989}
+
+Magnetic braking acts through interaction of a star's magnetic field with its own wind, causing a star to spin down as angular momentum is exchanged between a rotating star and its wind, linearly moving outward. For binary stars, this loss of spin angular momentum affects the system's total orbital angular momentum via tidal interaction. Magnetic braking will cause a star to rotate slower than demanded by pure tidal effects, leading to a loss of total orbital angular momentum as tides cause the star to rotate faster. The efficiency of magnetic braking is currently a matter of debate \citep[see e.g.][]{m2000,e2006,fb+2019}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Summary}
+\label{sec:summary}
+%Responsible: Rosanne/Matthias/All
+We have compiled a unified catalogue of 839 post-CE candidates taken from the literature. The data set is probably incomplete in several different ways. First, the various observations of individual binaries and surveys come all with their own uncertainties and limitations. Second, there are systems missing in the catalogue because they do not match the criterion of having derived masses or some might not have been found in the literature search. Nevertheless, this catalogue represents a unique resource toward unravelling the physics of the CE phase. Even prior to using its systems as inputs for calculations, we have been able to explore the relationships between the component masses and their orbital separation. Interesting patterns emerge in the figures shown in \S~\ref{sec:catalogue}. These patterns surely provide clues to the physical processes producing these end states.
+%UPDATE: 839 post-CE candidates
+
+Individual post-CE candidates and small groups of them can provide reliable input for interesting studies. We anticipate that one of the most significant uses of this catalogue will be to improve the parameterized methods currently used (such as the $\alpha$ and $\gamma$ formalisms) that map initial CE states to the CE end states. Another important use of the catalogue is as a testing ground for hydrodynamic simulations which are currently taking on the challenge of computing CE evolution.
+
+Observations of close binaries are ongoing, and the results are being published at an increasing rate. Thus, while this catalogue is currently the best resource for the study of post-CEs, it will be useful to supplement its contents with new systems, as they are discovered. There is, however, a crucial caveat: we have surveyed the vast literature on potential post-CEs and developed a set of uniform criteria for the selection of the candidates included here. While some post-CEs may have been missed, and some of the candidates we list may represent ``false positives'', the value of the careful selection of systems is that it provides a level of uniformity, important for subsequent uses of the catalogue. Therefore, additions to the catalogue should be made by employing similar selection criteria, see \S~\ref{sec:selection}. This catalogue and its future extensions will provide insight into the evolution of close binaries through the CE phase.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Data availability}
+%Responsible: Matthias
+%UPDATE: CDS link
+%The catalogue data set will be put on CDS (DOI: \url{https://doi.org/10.26093/cds/vizier}). 
+The catalogue data set will be available in the online version. Additionally, the newest version of the data can be requested via Email to \href{mailto:mkruckow@ynao.ac.cn}{mkruckow@ynao.ac.cn}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{acknowledgments}
+\section*{Acknowledgements}
+%Responsible: Matthias/All
+We thank Jiao Li for his support on the Gaia data.
+We are grateful for the improvement suggestions by the anonymous referee.
+MK is partly supported by Grant No 11521303, 11733008, 12090040, and 12090043 of the Natural Science Foundation of China.
+RD acknowledges support from the National Science Foundation, through NSF AST-2009520.
+YG is funded by the Royal Society and the K.C. Wong Education Foundation.
+CK acknowledges funding from the UK Science and Technology Facility Council (STFC) through grant ST/ R000905/1 and ST/V000632/1, and a travel support from Z. Han.
+This team collaboration started at a conference ``Progenitors of Type Ia Supernovae'' in Lijiang, 2019.
+
+This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France (DOI: \url{https://doi.org/10.26093/cds/vizier}). The original description of the VizieR service was published in \citet{obm00}. This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France \citep{woe+00}.
+\end{acknowledgments}
+
+%% To help institutions obtain information on the effectiveness of their 
+%% telescopes the AAS Journals has created a group of keywords for telescope 
+%% facilities.
+%
+%% Following the acknowledgments section, use the following syntax and the
+%% \facility{} or \facilities{} macros to list the keywords of facilities used 
+%% in the research for the paper.  Each keyword is check against the master 
+%% list during copy editing.  Individual instruments can be provided in 
+%% parentheses, after the keyword, but they are not verified.
+
+%\vspace{5mm}
+%\facilities{HST(STIS), Swift(XRT and UVOT), AAVSO, CTIO:1.3m, CTIO:1.5m,CXO}
+
+%% Similar to \facility{}, there is the optional \software command to allow 
+%% authors a place to specify which programs were used during the creation of 
+%% the manuscript. Authors should list each code and include either a
+%% citation or url to the code inside ()s when available.
+
+%\software{astropy \citep{2013A&A...558A..33A,2018AJ....156..123A},  
+%          Cloudy \citep{2013RMxAA..49..137F}, 
+%          Source Extractor \citep{1996A&AS..117..393B}
+%          }
+
+%% Appendix material should be preceded with a single \appendix command.
+%% There should be a \section command for each appendix. Mark appendix
+%% subsections with the same markup you use in the main body of the paper.
+
+%% Each Appendix (indicated with \section) will be lettered A, B, C, etc.
+%% The equation counter will reset when it encounters the \appendix
+%% command and will number appendix equations (A1), (A2), etc. The
+%% Figure and Table counter will not reset.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%
+
+%% For this sample we use BibTeX plus aasjournals.bst to generate the
+%% the bibliography. The sample631.bib file was populated from ADS. To
+%% get the citations to show in the compiled file do the following:
+%%
+%% pdflatex sample631.tex
+%% bibtext sample631
+%% pdflatex sample631.tex
+%% pdflatex sample631.tex
+
+\bibliography{PCEC_refs.bib}{}
+\bibliographystyle{aasjournal}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%% APPENDICES %%%%%%%%%%%%%%%%%%%%%
+
+%\clearpage
+\appendix
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{A Shorthand Catalogue Version}
+\label{sec:shorthandVersion}
+%Responsible: Matthias
+\begin{deluxetable}{cl}
+    \tabletypesize{\scriptsize}
+    %\tablenum{2}
+    \tablecaption{
+        Content of the columns in the catalogue. The column numbers in brackets are the columns with the low and upper limits, respectively. We refer to the common-envelope primary as the donor of the possible CE and the secondary its in-spiralling companion. A list of the type and flags is given in table~\ref{tab:dataObsShort} and explained in \S~\ref{sec:overview} and \S~\ref{sec:usage}.\label{tab:columns}
+    }
+    \tablewidth{\columnwidth}
+    \tablehead{
+        \colhead{column} & \colhead{description}
+    }
+    \startdata
+        1 & names\\
+        2 & period in days\\
+        3 (7,8) & primary mass in $\Msun$\\
+        4 (9,10) & secondary mass in $\Msun$\\
+        5 & primary type\\
+        6 & secondary type\\
+        11 (12,13) & mass ratio = primary over secondary mass\\
+        14 (15,16) & semi-major axis in $\Rsun$\\
+        17 (18,19) & eccentricity\\
+        20 (21,22) & inclination in degree\\
+        23 (24,25) & primary radius in $\Rsun$\\
+        26 (27,28) & secondary radius in $\Rsun$\\
+        29 (30,31) & primary effective temperature in $\kelvin$\\
+        32 (33,34) & secondary effective temperature in $\kelvin$\\
+        35 (36,37) & primary luminosity in $\mathrm{L}_{\sun}$\\
+        38 (39,40) & secondary luminosity in $\mathrm{L}_{\sun}$\\
+        41 (42,43) & $\log_{10}$ of the primary surface gravity in $\centi\meter\,\second^{-2}$\\
+        44 (45,46) & $\log_{10}$ of the secondary surface gravity in $\centi\meter\,\second^{-2}$\\
+        47 (48,49) & (cooling) age in $\mathrm{yr}$\\
+        50 & flags\\
+        51 and 52 & RA and DE in degree from simbad\tablenotemark{S}\\
+        53 & Gaia EDR3 ID\\
+        54 and 55 & RA and DE in degree from Gaia EDR3\tablenotemark{G}\\
+        56 (57,58) & distance estimate in $\kilo\mathrm{pc}$ from Gaia EDR3\tablenotemark{G} parallax\\
+        59/60 & references\\
+        61 & notes\\
+    \enddata
+    \tablenotetext{S}{\url{http://simbad.u-strasbg.fr/simbad/}}
+    \tablenotetext{G}{\url{https://www.cosmos.esa.int/web/gaia/earlydr3}}
+\end{deluxetable}
+Table~\ref{tab:columns} gives a summary description of the columns which are available in the catalogue. The first 6 columns plus column 50 and 59 are given in table~\ref{tab:dataObsShort}. If there is no value in the columns 3 or 4 a lower or upper limit is taken from the columns 7 to 10 accordingly.
+
+\startlongtable
+\begin{deluxetable*}{cDDDcchcc}
+    \tabletypesize{\scriptsize}
+    %\tablenum{3}
+    \tablecaption{
+        Shorthand version of the catalogue showing the name(s), the period, the masses (sometimes only limits) and types of the two stars, a flag to indicate possible issues, and the reference(s).\label{tab:dataObsShort}
+    }
+    \tablewidth{\textwidth}
+    \tablehead{
+        \colhead{name(s)} & \multicolumn2c{period} & \multicolumn2c{mass$_1$} & \multicolumn2c{mass$_2$} & \colhead{type$_1$} & \colhead{type$_2$} & \nocolhead{...} & \colhead{flag(s)} & \colhead{reference(s)}\\
+        \colhead{} & \multicolumn2c{$[\mathrm{d}]$} & \multicolumn2c{$[\Msun]$} & \multicolumn2c{$[\Msun]$} & \colhead{} & \colhead{} & \nocolhead{} & \colhead{} & \colhead{}
+    }
+    \decimals
+    \startdata
+        \input{dataObs}
+%        $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+    \enddata
+    \tablecomments{
+        %UPDATE, LINK
+        %The full catalogue is available at CDS (DOI: \url{https://doi.org/10.26093/cds/vizier}). 
+        The full catalogue is available in the online version in machine readable format. It contains additional columns about the mass ranges, the mass ratio, the separation, the eccentricity, the inclination, the radii, the effective temperatures, the luminosities, the surface gravity and an age estimate if available.\\[0.3\baselineskip]
+        \emph{Types}: (WD) white dwarf, (sdB)/(sdO) sub dwarf B/O star, (BD) brown dwarf, (MS) main sequence star, (NS) neutron star, (BH) black hole, (BS) blue straggler, (-) unclassified, otherwise spectral type\\[0.3\baselineskip]
+        \emph{Flags}: (S) statistically inferred mass (most likely inclination), (MT) mass transfer, (CV) cataclysmic variable, (TRI) triple, (SsdB) assumed sdB mass, (Sq) assumed mass ratio, (SM2) assumed companion mass, (SWD) assumed WD mass, (-) best reliable candidates\\[0.3\baselineskip]
+    }
+    \tablerefs{
+        \input{cites1}
+    }
+\end{deluxetable*}
+\begin{deluxetable*}{c}
+    \tabletypesize{\scriptsize}
+    \tablenum{3}
+    \tablecaption{
+        \textit{(continued)}
+    }
+    \tablewidth{\textwidth}
+    \tablehead{
+        \parbox{\textwidth}{~}
+    }
+    \startdata
+    \enddata
+    \tablerefs{
+        \input{cites2}
+    }
+\end{deluxetable*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Additional Figures}
+\label{sec:addFigures}
+%Responsible: Matthias
+\begin{figure}
+    \centering
+    \includegraphics[]{PCEC_location.pdf}
+    \caption{Positions of the catalogue members, in J2000 coordinates. The type of the system is colour coded. The red cross marks the position of the galactic centre.}
+    \label{fig:location}
+\end{figure}
+The collection from many different observational campaigns result in a good sky coverage, see Fig.~\ref{fig:location}. 
+
+\begin{figure*}
+    \centering
+    \includegraphics[]{PCEC_overview_sdBp.pdf}
+    \caption{Similar to Fig.~\ref{fig:dataObs} but showing only systems with an sdB/O star, cf. second column in table~\ref{tab:dataObsOveriew}. Additionally, the mass transferring systems are marked in purple.}
+    \label{fig:dataObssdBp}
+\end{figure*}
+\begin{figure*}
+    \centering
+    \includegraphics[]{PCEC_overview_DWD.pdf}
+    \caption{Similar to Fig.~\ref{fig:dataObs} but showing only double white dwarf systems, cf. third column in table~\ref{tab:dataObsOveriew}. Additionally, the mass transferring systems are marked in purple.}
+    \label{fig:dataObsDWD}
+\end{figure*}
+\begin{figure*}
+    \centering
+    \includegraphics[]{PCEC_overview_WDp.pdf}
+    \caption{Similar to Fig.~\ref{fig:dataObs} but showing only WD systems with non WD companions, cf. fourth column in table~\ref{tab:dataObsOveriew}. Additionally, the mass transferring systems are marked in purple and the systems showing observational features of CVs are marked in teal.}
+    \label{fig:dataObsWDp}
+\end{figure*}
+Figures~\ref{fig:dataObssdBp} to \ref{fig:dataObsWDp} show again the basic parameter but for the three main classes of systems separately.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Very Close Triples}
+\label{sec:CloseTriples}
+%Responsible: Yan
+Lidov-Kozai Resonance requires an inclination between the inner and outer orbital plane. To date, this is perhaps the most thoroughly-studied effect a tertiary can have.
+
+For closer tertiaries, which are almost but not quite close enough to exchange matter with the inner binary, tertiary tidal effects can drive the inner binary into tighter orbits \citep{gce+18,gtg+20,fdb+13}. Even closer tertiaries can directly undergo RLOF, resulting in an even greater impact on the inner binary \citep{dis19,dis20}. For those tertiaries that lie yet even closer to their companion inner binaries, they themselves may be responsible for the CE, although whether or not the subsequent system can survive as a triple is questionable according to recent studies \citep{ci20,gp21}. However, as these processes were only recently brought to the attention of the astrophysical community, frantic efforts to make sense of them are still underway, and one should exercise caution when estimating the magnitude of their influence.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Supernova Progenitor Scenarios Applicable to the Systems in This Catalogue}
+\label{sec:SN}
+%Responsible: Patrick/Matthias
+Some of the tighter systems contained in this catalogue are likely to interact again within a Hubble time, which will, depending on the current structure of the system, lead to the formation of either stellar remnants of different sorts or transient events. This section is intended to provide a brief overview of the most important transients and remnants to be expected, though we encourage the user of this catalogue to analyse individual systems with regard to their most likely outcome.
+
+Any conceivable SN mechanism applicable to the systems contained in this catalogue, due to none of the companions lying in a mass range subject to any SN mechanism accessible to single stars, must involve mass transfer or violent mergers of the companion stars. This results in either a thermonuclear supernova or (in ONeMg WDs) electron capture and collapse into a NS (accretion induced collapse). 
+Progenitor scenarios for thermonuclear SNe are usually grouped, depending on the terminal state of the system, into single degenerate \citep[see, e.g. the classical paper by][and newer sources below]{wi1973} and double degenerate channels \citep[see e.g. classical papers by][and newer sources below]{it1984,w1984}, the former denoting involvement of one WD and one non-degenerate star, the latter suggesting involvement of two WDs. In the literature, total system masses both exceeding and falling short of the Chandrasekhar mass have been proposed as possible SN type Ia (and related) progenitors \citep[see e.g.][]{ty1994,N1982a,N1982b}. We refrain from making any predictions on the eventual outcome of our systems, but instead give a short summary of possible progenitor channels.
+
+\begin{description}
+    \item[Single degenerate hydrogen donor] In this scenario, the donor star is assumed to be either a hydrogen-rich main sequence star or an evolved star with a hydrogen rich envelope. This star then donates material to its companion WD. Unstable ignition of the accumulated material is associated with cataclysmic variable evolution. The hydrogen may also be processed through stable burning into helium, which may then ignite, triggering a secondary detonation in the WD's CO core (this is known as the double detonation scenario) or, when the WD approaches the Chandrasekhar mass, a detonation is triggered in the WD's centre as the degenerate electron gas becomes unstable against further gravitational collapse (i.e. the classic mechanism according to Chandrasekhar) \citep[see e.g.][the latter being a recent review]{hn2000,r2020}.
+    \item[Single degenerate helium donor] Alternatively, the non-degenerate component is a hydrogen depleted star. The physical radii of these stars are about one order of magnitude smaller than those of hydrogen rich stars of the same mass. In this case, the system is required to be much closer than in the hydrogen donor case, which is conducive to the argument that most SN progenitors of this type are necessarily post CE systems. 
+    At high mass transfer rates, the helium will either be processed stably into carbon and oxygen or undergo a sequence of unstable helium ignitions, resulting in successively more and more massive He novae, which may, if sufficient CO can be built up, result in a Chandrasekhar-like detonation. At low rates, the helium may be accumulated quiescently, building up until it ignites explosively, which may then trigger a secondary explosion of the CO core \citep[][]{N1982a,N1982b,r2020,WW1994,WK2011,nyl2016,NYL2017}.
+    \item[Double degenerate] Systems containing two WDs have been proposed as potential progenitors of thermonuclear SNe \citep[][]{it1984,w1984,pkr2010,FHR2007,FRH2010,SRH2010,KSF2010}. Here, mass transfer is invariably initiated through the effects of GWR, with simulations predicting either merging of the two WDs, followed by a detonation (the 'classical' double degenerate mechanism) or dynamical ignition of the WD by the infalling matter stream. In the latter case, ignition may have to be catalysed by the presence of an unburnt layer of helium, either previously accreted during a post-CE mass transfer phase (e.g. with the less massive donor in the state of an sdB star), or a remnant from other stages of stellar evolution prior to becoming a WD.
+\end{description}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% This command is needed to show the entire author+affiliation list when
+%% the collaboration and author truncation commands are used.  It has to
+%% go at the end of the manuscript.
+%\allauthors
+
+%% Include this line if you are using the \added, \replaced, \deleted
+%% commands to see a summary list of all changes at the end of the article.
+%\listofchanges
+
+\end{document}

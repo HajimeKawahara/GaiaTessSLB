@@ -1,0 +1,140 @@
+TIC 272090787: Aryg archive と現在の joint NUTS fit の比較
+作成日: 2026-12-07
+
+対象は zenodo/tic272090787-self-lensing-binary/ の version 1.0。
+README にある作成日は 2026-11-24。ここでは公開・アップロード日を再検証していない。
+論文本文は含まれないため、保存された数値、採用値の TeX macros、解析コード、図を比較した。
+
+1. WD 温度・半径
+
+                                    我々の joint fit       Aryg DA 大気 MC         Aryg joint C0
+T_WD [K]                            7932 +1079/-1012        8028 +409/-499          8050 +354/-364
+R_WD [Rsun]                         0.012190 +.000555/-.000567
+                                                           0.012500 +.000274/-.000265
+                                                                                  0.012506 +.000183/-.000179
+M_WD [Msun]                         0.6373 +.0466/-.0447    入力 0.615 +/-0.021      0.61439 +.01399/-.01401
+
+いずれも約68%の区間。我々は16–84%、大気MCは15.87–84.13%、C0は15.865–84.135%。
+我々の誤差は現在のモデルに条件づけた統計誤差であり、大気モデル等の系統誤差は含めない。
+先方の大気MCとjoint C0は異なる推定経路なので、誤差や相関を混ぜて解釈しない。
+採用値の v08_macros.tex は T_WD=8030 +410/-500 K と R_WD=0.0125 +/-0.0002 Rsun を記載する。
+温度は大気MC、半径はより狭いjoint C0に対応する。比較CSVでは両経路を分離した。
+
+温度差は約96 K、半径差は約2.5%。両者の区間はよく重なる。
+ただしTESS観測とWD冷却モデルを共有するため、完全に独立な測定の一致ではない。
+
+2. 半径が何から決まっているか
+
+我々: Montreal/Bédard et al. (2020) の CO-core・thick-H cooling tracks の
+R_WD(M_WD,T_WD)を採用し、半径は独立な自由パラメータではない。
+先方DA大気MCおよびjoint C0も同じ系列の質量–半径関係を使用する。
+
+先方の M=0.615 Msun、T=8027.68 K を我々の半径関数に入れると
+R=0.0124920 Rsun。先方の0.0124998との差は約0.06%にすぎない。
+温度を先方に固定して質量だけ我々の中央値0.63731 Msunにすると0.0121926 Rsunとなる。
+したがって見かけの半径差はほぼ質量の差で説明できる。
+我々の事後分布で corr(M_WD,R_WD)=-0.9950。
+
+先方にはWD質量–半径関係を外した別解析もある。
+GRのレンズ質量=力学質量を仮定し、pulseの有限円盤による減光から
+R_WD^2 = 2 R_E^2 - K R_primary^2 を求めると、
+R_WD = 0.01281 +0.00262/-0.00336 Rsun、95%上限0.01682 Rsun。
+この区間はR_WD^2>0に条件づけたもの。負になる重みは2.11%、有限円盤検出は先方の評価で2.03 sigma。
+主星のM/R priorや光度曲線形状の仮定は残るため、完全にモデル非依存な半径とは呼べない。
+それでも、約0.0002 Rsunという精度が直接の半径測定ではないことは明瞭。
+
+3. 温度が何から決まっているか
+
+我々は主星とWDの両方を黒体で近似し、実際のTESS応答で光子数積分する。
+occultationの深さから (R_WD/R_primary)^2 Fsurf_WD/Fsurf_primary を制約する。
+主星のT/R/Mの不確かさがWD温度にも伝播する。
+
+先方は主星の実測Gaia XPスペクトルとPHOENIX等の延長を用いた減光補正済みSEDを採用し、
+TESS帯主星光量に2%のスケール誤差を与える。WDには純水素Tremblay et al. (2011)
+大気モデルを使い、距離・質量・occultation深さから温度を解く。
+主入力はTESS occultationであり、WD温度をUV分光で直接測った結果ではない。
+
+先方自身の同じ半径での黒体チェック: 7761.94 K。
+DA大気推定との差は約266 K。主星SEDの正規化とWD半径を固定した感度チェックであり、
+我々の事後分布全体に一律266 Kを加える補正ではない。
+
+先方の純He大気・thin-H cooling tracksを使う代替解:
+T_WD=8264 +448/-510 K、R_WD=0.012092 +.000264/-.000250 Rsun。
+DAから温度は+237 K、半径は-3.3%。これも我々の区間内。
+TESSだけではDA/Heの組成を判定できない。
+
+4. occultationと絶対光量の照合
+
+我々の残余third light込みのoccultation深さは437.4 +98.3/-95.5 ppm。
+先方の混入補正済みの深さと比べる際は、我々もthird lightを除いた
+F_WD/(F_primary+F_WD)=446.9 +101.9/-98.1 ppmを用いる。
+先方のWD大気MCへの入力は513 +66/-80 ppm（保守的な誤差）。両者は整合する。
+
+同じTESS応答・減光なしの定義で保存スペクトルと我々のモデルを積分すると、
+パラメータ中央値でのWD光子数は我々1061.24、先方DA 1039.76 photons s^-1 m^-2。
+比は1.02065で、WD自身のTESS帯光量は約2%しか違わない。
+一方、主星光量は我々の中央値で先方の実測SEDの1.1683倍。
+主星の事後分布を通すと比は1.1625 +.2428/-.2068となり、1を含む。
+我々の主星が中央値で明るいことが、相対occultation深さが少し浅いことに対応する。
+スペクトル中央値の積分とMC全体の温度/深さの中央値は同じ演算ではないので、完全一致は要求しない。
+
+先方のSED図のUVでのoccultation深さは予測値であり、UV eclipseの観測値ではない。
+DAモデルのGALEX FUVは約25.6等、先方の3 sigma上限21.33等より十分暗い。
+黒体による主星UV連続光は実大気と大きく異なるため、我々の黒体モデルを
+そのままUVでのoccultation予測に外挿すべきではない。TESS帯での温度比較とは分けて扱う。
+
+5. 観測・prior・解析経路の違い
+
+我々: 8 pulses + 4 occultations、40 Gaia epoch RVs、Gaia Orbitalのcatalogue制約。
+Gaiaの各観測時刻のastrometryは使っていない。採用runはgaia_full=Falseで、
+parallax, a0, inclination, node, period, reference phaseの共分散部分行列を使用し、
+Gaiaのeccentricity成分h,kは周辺化している。SEDをjoint likelihoodに含めていない。
+主星のTIC priorにはM/Rで15%、Tで200 Kの誤差floorがある。
+
+先方C0: 11 pulses + 6 occultations、3 FEROS RVs、主星M/R priors。
+Gaia orbital elementsは含めず、parallaxは主星・WDの光度/半径推定に使う。
+追加pulseはsectors 88,94,97、追加occultationは90,93。
+sector 87のoccultationは散乱光とquality flagのため採用fitから除外し、系統誤差評価に使用する。
+主星M priorは0.9966 +/-0.060 Msun、R priorは0.90316 +/-0.01418 Rsun。
+主星SED/色等からの採用温度は5575 +/-56 K。
+我々の主星事後値はM=1.078 +.144/-.131 Msun、R=0.926 +.066/-.066 Rsun、T=5796 +/-約200 K。
+
+同じTESSセクターでも測光抽出は異なる。我々はSPOC/TESS-SPOC PDCSAP、
+先方は初期セクターのSAPと独自FFI測光を使用する。
+我々の赤色雑音は共有OU過程、先方はイベントごとの残差rmsとbeta係数で扱う。
+先方の追加イベント、主星の狭いprior、主星の実測TESS光量、limb darkening prior、
+ノイズ処理が複合して誤差幅の違いを生む。今回の比較だけで寄与を分離したわけではない。
+
+主な軌道量も整合:
+P=79.603392 +/-0.000238 d (我々)、79.603020 +/-約0.000166 d (先方C0)。
+RV K=22.0087 +/-0.1174 km/s (我々)、22.1349 +/-0.0875 km/s (先方C0)。
+eの95%上限は0.0162と0.0149。これらは共通データを含む比較である。
+
+6. 出力と検証範囲
+
+comparison.csv / comparison.json: 全精度の値、入力SHA256、数値検証結果。
+wd_temperature_radius_comparison.png / .pdf:
+  左はjoint posteriorの68/95%等密度領域と大気MCの周辺誤差棒。右は半径制約の比較。
+wd_spectral_comparison.png / .pdf:
+  減光補正済みの保存スペクトルと我々の黒体モデル。青帯は我々のWD fluxの16–84%区間。
+  下段はモデルから予測した単色WD光量比であり、観測点ではない。
+
+再生成: .venv-nuts/bin/python -m joint_slb.compare_zenodo
+MANIFESTの560ファイルすべてでサイズ・SHA256が一致した。
+先方C0の重み付きposteriorから温度・半径・質量の要約を再計算し、保存JSONと一致を確認。
+NPZの物理量はfloat32保存なので、その丸め精度で検証した。
+我々の保存要約・全4000drawのR(M,T)も照合した。先方の解析全体の再実行や新たなfitは行っていない。
+
+主要な出典（リポジトリルートからの相対パス）:
+  zenodo/tic272090787-self-lensing-binary/README.txt
+  zenodo/tic272090787-self-lensing-binary/products/slb_paper/star_wd/data/wd.json
+  zenodo/tic272090787-self-lensing-binary/code/slb_paper/star_wd/s06_wd.py
+  zenodo/tic272090787-self-lensing-binary/products/slb_paper/joint_v4/v02_results.json
+  zenodo/tic272090787-self-lensing-binary/products/slb_paper/joint_v4/v08_macros.tex
+  zenodo/tic272090787-self-lensing-binary/code/slb_paper/joint_v4/v00_lib.py
+  zenodo/tic272090787-self-lensing-binary/products/slb_paper/lightcurve_v2/results_v2.json
+  zenodo/tic272090787-self-lensing-binary/products/data_behind_figures/dbf_epochs.csv
+  results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/analysis.json
+  results/full_sample/candidate_272090787/joint_model/input_manifest.json
+  joint_slb/wd.py
+  joint_slb/jax_fit.py

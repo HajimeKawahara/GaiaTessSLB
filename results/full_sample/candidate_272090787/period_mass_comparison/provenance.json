@@ -1,0 +1,562 @@
+{
+  "catalogue": {
+    "url": "https://raw.githubusercontent.com/binary-observations/post_mt_catalog/e408acbc5b9d3a17145f76e7eb89337418147042/data/post_mt_systems.json",
+    "retrieved_at_utc": "2026-12-07T01:50:50.668803+00:00",
+    "status": 200,
+    "bytes": 3970544,
+    "sha256": "8eda5e6fad77291960dd6a471e5b5558f5f6ed767382c824fb69271a379bf51d",
+    "repository_commit": "e408acbc5b9d3a17145f76e7eb89337418147042"
+  },
+  "catalogue_paper": "https://arxiv.org/abs/2605.31290",
+  "catalogue_website": "https://binary-observations.github.io/post_mt_catalog/",
+  "original_figure": "https://arxiv.org/abs/1801.07874 (Figure 8)",
+  "catalogue_rows": 5464,
+  "plotted_rows_including_target": 3452,
+  "plotted_classes": {
+    "Chemically Peculiar": 4,
+    "Spectroscopic WD + MS": 115,
+    "Astrometric WD + MS": 3119,
+    "Self-lensing WD + MS": 5,
+    "WD + MS": 137,
+    "EL CVn": 71,
+    "This work": 1
+  },
+  "exclusion_counts": {
+    "missing_or_invalid_period_or_component_mass": 84,
+    "not_catalogued_WD_MS": 1562,
+    "outside_displayed_axes": 7,
+    "assumed_or_minimum_WD_mass": 246,
+    "replaced_by_this_work_joint_posterior": 1,
+    "substellar_companion": 9,
+    "flagged_ongoing_mass_transfer": 104
+  },
+  "target": {
+    "name": "TIC 272090787",
+    "catalogue_index": null,
+    "class": "This work",
+    "mwd_msun": 0.6373123288263113,
+    "mms_msun": 1.07778606582162,
+    "period_days": 79.60339182785012,
+    "eccentricity": 0.00557316659522122,
+    "periastron_equivalent_period_days": 78.93867734351014,
+    "mwd_error_minus": 0.04473512033995719,
+    "mwd_error_plus": 0.04655044322210944,
+    "period_error_minus": 0.0002389431028149147,
+    "period_error_plus": 0.0002365662535055435,
+    "ra_deg": 115.74719130978,
+    "dec_deg": -77.1886348245,
+    "references": "mceg/evidence/20261207/conditional_posterior.json",
+    "origin": "joint NUTS posterior",
+    "notes": "16th/50th/84th percentiles; finite-temperature CO thick-H WD model. Same object as Gaia DR3 5213080743808714112, replaced rather than duplicated."
+  },
+  "target_catalogue_entry_replaced": {
+    "System Name": "Gaia DR3 5213080743808714112",
+    "RA": 115.7471886,
+    "Dec": -77.1886479,
+    "Period": [
+      0.03638975,
+      79.56639699932678,
+      0.03638975
+    ],
+    "Eccentricity": [
+      0.014322812,
+      0.0268476793372509,
+      0.014322812
+    ],
+    "M1": [
+      0.059908269999999986,
+      0.91284513,
+      0.06095927000000001
+    ],
+    "M1_sin3i": [
+      null,
+      null,
+      null
+    ],
+    "M2": [
+      null,
+      0.5942430251447524,
+      null
+    ],
+    "M2_sin3i": [
+      null,
+      null,
+      null
+    ],
+    "Mass Function": [
+      null,
+      null,
+      null
+    ],
+    "evol_type_1": "MS",
+    "evol_type_2": "WD",
+    "obs_type_1": "MS",
+    "obs_type_2": "WD",
+    "system_class": "Astrometric WD + MS",
+    "Reference": [
+      "2024MNRAS.529.3729S"
+    ],
+    "Notes": "No color excess (NCE) sample",
+    "quality_flags": [],
+    "pos_err_mas": 0.025,
+    "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=115.7471886%20-77.1886479&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+  },
+  "target_periastron_period_q16_q50_q84_days": [
+    78.21564059746298,
+    78.93867734351014,
+    79.40662579294056
+  ],
+  "literature_replacements": [
+    {
+      "name": "KIC 8145411",
+      "old": {
+        "System Name": "KIC 8145411",
+        "RA": 282.5332725,
+        "Dec": 44.0734722,
+        "Period": [
+          0.01,
+          455.83,
+          0.01
+        ],
+        "Eccentricity": [
+          0.01,
+          0.11,
+          0.01
+        ],
+        "M1": [
+          0.03,
+          0.98,
+          0.03
+        ],
+        "M1_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "M2": [
+          0.01,
+          0.53,
+          0.01
+        ],
+        "M2_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "Mass Function": [
+          null,
+          null,
+          null
+        ],
+        "evol_type_1": "MS",
+        "evol_type_2": "WD",
+        "obs_type_1": "MS",
+        "obs_type_2": "WD",
+        "system_class": "Self-lensing WD + MS",
+        "Reference": "2024PASP..136g4201Y",
+        "Notes": "Gaia DR3 source ID: 2105324936217850624",
+        "quality_flags": [],
+        "pos_err_mas": 8.7,
+        "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=282.5332725%2044.0734722&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+      },
+      "new_parameters": {
+        "Period": [
+          0.01,
+          455.83,
+          0.01
+        ],
+        "M1": [
+          0.03,
+          0.96,
+          0.03
+        ],
+        "M2": [
+          0.01,
+          0.53,
+          0.01
+        ],
+        "Eccentricity": [
+          0.01,
+          0.11,
+          0.01
+        ],
+        "Reference": [
+          "2024PASP..136g4201Y"
+        ],
+        "source": "https://doi.org/10.1088/1538-3873/ad5ebd",
+        "source_detail": "Yamaguchi et al. (2024), Tables 3 and 4, peak solution and quoted standard deviations. Retain the catalogue WD mass and orbit, but correct the colour from the tertiary (star 1, 0.98 Msun) to the lensed WD companion (star 2, 0.96 Msun); see Section III.5. Here M1 denotes the luminous member of the inner binary, not paper star 1."
+      }
+    },
+    {
+      "name": "KIC 3835482",
+      "old": {
+        "System Name": "KIC 3835482",
+        "RA": 286.554734,
+        "Dec": 38.9545138,
+        "Period": [
+          0.007,
+          683.267,
+          0.007
+        ],
+        "Eccentricity": [
+          0.001,
+          0.061,
+          0.001
+        ],
+        "M1": [
+          0.1,
+          1.2,
+          0.3
+        ],
+        "M1_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "M2": [
+          0.03,
+          0.53,
+          0.08
+        ],
+        "M2_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "Mass Function": [
+          null,
+          null,
+          null
+        ],
+        "evol_type_1": "MS",
+        "evol_type_2": "WD",
+        "obs_type_1": "MS",
+        "obs_type_2": "WD",
+        "system_class": "Self-lensing WD + MS",
+        "Reference": "2018AJ....155..144K",
+        "Notes": "Gaia DR3 source ID: 2100012851946579584",
+        "quality_flags": [],
+        "pos_err_mas": 0.027,
+        "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=286.554734%2038.9545138&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+      },
+      "new_parameters": {
+        "Period": [
+          0.006,
+          683.266,
+          0.008
+        ],
+        "M1": [
+          0.06,
+          1.52,
+          0.06
+        ],
+        "M2": [
+          0.01,
+          0.62,
+          0.01
+        ],
+        "Eccentricity": [
+          0.001,
+          0.062,
+          0.002
+        ],
+        "Reference": [
+          "2020IAUS..357..215M"
+        ],
+        "source": "https://doi.org/10.1017/S1743921320000915",
+        "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+      }
+    },
+    {
+      "name": "KIC 6233093",
+      "old": {
+        "System Name": "KIC 6233093",
+        "RA": 298.9760076,
+        "Dec": 41.5098956,
+        "Period": [
+          0.01,
+          727.98,
+          0.01
+        ],
+        "Eccentricity": [
+          0.02,
+          0.1,
+          0.02
+        ],
+        "M1": [
+          0.1,
+          1.2,
+          0.2
+        ],
+        "M1_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "M2": [
+          0.04,
+          0.62,
+          0.05
+        ],
+        "M2_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "Mass Function": [
+          null,
+          null,
+          null
+        ],
+        "evol_type_1": "MS",
+        "evol_type_2": "WD",
+        "obs_type_1": "MS",
+        "obs_type_2": "WD",
+        "system_class": "Self-lensing WD + MS",
+        "Reference": "2018AJ....155..144K",
+        "Notes": "Gaia DR3 source ID: 2075331706432389504",
+        "quality_flags": [],
+        "pos_err_mas": 0.028,
+        "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=298.9760076%2041.5098956&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+      },
+      "new_parameters": {
+        "Period": [
+          0.008,
+          727.979,
+          0.01
+        ],
+        "M1": [
+          0.04,
+          1.27,
+          0.04
+        ],
+        "M2": [
+          0.02,
+          0.61,
+          0.02
+        ],
+        "Eccentricity": [
+          0.008,
+          0.123,
+          0.008
+        ],
+        "Reference": [
+          "2020IAUS..357..215M"
+        ],
+        "source": "https://doi.org/10.1017/S1743921320000915",
+        "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+      }
+    },
+    {
+      "name": "KIC 12254688",
+      "old": {
+        "System Name": "KIC 12254688",
+        "RA": 289.3738391,
+        "Dec": 50.9343074,
+        "Period": [
+          0.006,
+          418.715,
+          0.006
+        ],
+        "Eccentricity": [
+          0.04,
+          0.2,
+          0.04
+        ],
+        "M1": [
+          0.1,
+          1.5,
+          0.1
+        ],
+        "M1_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "M2": [
+          0.06,
+          0.62,
+          0.09
+        ],
+        "M2_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "Mass Function": [
+          null,
+          null,
+          null
+        ],
+        "evol_type_1": "MS",
+        "evol_type_2": "WD",
+        "obs_type_1": "MS",
+        "obs_type_2": "WD",
+        "system_class": "Self-lensing WD + MS",
+        "Reference": "2018AJ....155..144K",
+        "Notes": "Gaia DR3 source ID: 2133138010555585024",
+        "quality_flags": [],
+        "pos_err_mas": 0.018,
+        "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=289.3738391%2050.9343074&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+      },
+      "new_parameters": {
+        "Period": [
+          0.005,
+          418.718,
+          0.006
+        ],
+        "M1": [
+          0.07,
+          1.37,
+          0.07
+        ],
+        "M2": [
+          0.02,
+          0.56,
+          0.02
+        ],
+        "Eccentricity": [
+          0.003,
+          0.18,
+          0.004
+        ],
+        "Reference": [
+          "2020IAUS..357..215M"
+        ],
+        "source": "https://doi.org/10.1017/S1743921320000915",
+        "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+      }
+    },
+    {
+      "name": "KOI 3278",
+      "old": {
+        "System Name": "KOI 3278",
+        "RA": 291.5249364,
+        "Dec": 38.4559105,
+        "Period": [
+          0.00027,
+          88.18052,
+          0.00025
+        ],
+        "Eccentricity": [
+          null,
+          0.014713,
+          null
+        ],
+        "M1": [
+          0.058,
+          1.042,
+          0.028
+        ],
+        "M1_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "M2": [
+          0.055,
+          0.634,
+          0.047
+        ],
+        "M2_sin3i": [
+          null,
+          null,
+          null
+        ],
+        "Mass Function": [
+          null,
+          null,
+          null
+        ],
+        "evol_type_1": "MS",
+        "evol_type_2": "WD",
+        "obs_type_1": "MS",
+        "obs_type_2": "WD",
+        "system_class": "Self-lensing WD + MS",
+        "Reference": "2014Sci...344..275K",
+        "Notes": "Gaia DR3 source ID: 2052729252051464192",
+        "quality_flags": [],
+        "pos_err_mas": 0.016,
+        "Simbad": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=291.5249364%2038.4559105&Radius=5&Radius.unit=arcsec&output.format=ASCII"
+      },
+      "new_parameters": {
+        "Period": [
+          0.00026,
+          88.18052,
+          0.00025
+        ],
+        "M1": [
+          0.026,
+          0.911,
+          0.023
+        ],
+        "M2": [
+          0.0089,
+          0.525,
+          0.0082
+        ],
+        "Eccentricity": [
+          0.0017,
+          0.0169,
+          0.0028
+        ],
+        "Reference": [
+          "2019ApJ...880...33Y"
+        ],
+        "source": "https://arxiv.org/abs/1904.11063",
+        "source_detail": "Yahalomi et al. (2019), Table 6, joint model, Brewer column."
+      }
+    }
+  ],
+  "retained_literature": {
+    "KIC 8145411": {
+      "source": "https://doi.org/10.1088/1538-3873/ad5ebd",
+      "reference": "2024PASP..136g4201Y",
+      "note": "Retain the catalogue's triple-aware M_WD=0.53+/-0.01 and orbital solution. For the colour, use the inner luminous companion (paper star 2: 0.96+/-0.03 Msun), correcting the catalogue's 0.98 Msun value for the tertiary. Do not use the superseded low-mass WD solution of Masuda et al. (2019/2020)."
+    }
+  },
+  "axes": {
+    "mwd_msun": [
+      0.06,
+      1.4
+    ],
+    "period_days": [
+      0.04,
+      4000.0
+    ],
+    "stellar_mass_color_limits_msun": [
+      0,
+      2.5
+    ]
+  },
+  "color_scale_overflow_count": 3,
+  "error_bars": "Only verified SLB mass/period uncertainties are drawn; target uses posterior 16th and 84th percentiles. Background catalogue uncertainty slots are not used (some legacy records have bounds instead of errors).",
+  "selection_notes": [
+    "Catalogue evolutionary types must be MS and WD, with positive component masses and period.",
+    "Exclude BD labels, companion masses below 0.075 Msun, CV/MT flags, assumed or minimum-only WD masses and assumed mass ratios.",
+    "Keep EL CVn/pre-WDs separately marked, following the spirit of the original figure.",
+    "Keep catalogue MS labels; some companions (including SLB1-3) may be mildly evolved. No new evolutionary classification is inferred.",
+    "Astrometric systems include catalogue candidates; this is not a homogeneous confirmed, complete or volume-limited sample.",
+    "Target and five known SLBs were checked for duplicate entries within 3 arcsec; one catalogue record each.",
+    "The seven out-of-frame entries have catalogue central WD masses above 1.4 Msun; retained in the exclusion audit, not plotted as ordinary WDs."
+  ],
+  "reference_curves": {
+    "Rappaport1995": "P/day = 1.3e5 m^6.25 / (1+4m^4)^1.5; shaded multiplicative period range 1/2.4 to 2.4; approximate low-mass extrapolation as in the original diagram.",
+    "Rappaport_formula_source": "https://doi.org/10.1088/0004-637X/715/1/51 (van Kerkwijk et al. 2010, Eq. 5)",
+    "Lin2011": "P/day = 4.6e6 m^9 / (1+25m^3.5+29m^6)^1.5",
+    "Lin_formula_source": "https://doi.org/10.1088/0004-637X/732/2/70 (Eq. 1)",
+    "lensing": "Nauenberg zero-T Rwd=0.01125 sqrt[(m/1.454)^(-2/3)-(m/1.454)^(2/3)] Rsun. Circular Mstar=1 Msun orbit; pulse/eclipse = 8 G Mwd a/(c^2 Rwd^2), boundaries at 2 and 1/2. Reference curves, not detection-completeness contours or the finite-T model used for this fit.",
+    "periastron_symbols": "Faint SLB symbols show P(1-e)^1.5. Literature values transform the tabulated central P and e; target uses the median of the transformed posterior draws."
+  },
+  "reproduce": "python plot_wdms_period_mass.py",
+  "input_sha256": {
+    "data/raw/wdms_period_mass_20261207/post_mt_systems.json": "8eda5e6fad77291960dd6a471e5b5558f5f6ed767382c824fb69271a379bf51d",
+    "data/raw/wdms_period_mass_20261207/slb_literature_updates.json": "a6bcebade96518dfd610fa5a55de08d52c011aaba1c8f052e4e61b7fb9139f2a",
+    "mceg/evidence/20261207/conditional_posterior.json": "8fffcd7dcad65c9c538f4f7bba90db1b6182d0a9bae794c78aa7597a998b90fc",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz": "961ba6ae94857f60c58b3266664aafe4e8f98e1e8b4140cebe94a8b376f5be27"
+  },
+  "software": {
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1"
+  }
+}

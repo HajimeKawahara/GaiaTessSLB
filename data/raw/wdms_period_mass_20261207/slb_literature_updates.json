@@ -1,0 +1,57 @@
+{
+  "description": "Explicit literature replacements for outdated self-lensing entries in the pinned van Son et al. catalogue. Triplets are [lower error, central value, upper error].",
+  "updates": {
+    "KOI 3278": {
+      "Period": [0.00026, 88.18052, 0.00025],
+      "M1": [0.026, 0.911, 0.023],
+      "M2": [0.0089, 0.5250, 0.0082],
+      "Eccentricity": [0.0017, 0.0169, 0.0028],
+      "Reference": ["2019ApJ...880...33Y"],
+      "source": "https://arxiv.org/abs/1904.11063",
+      "source_detail": "Yahalomi et al. (2019), Table 6, joint model, Brewer column."
+    },
+    "KIC 3835482": {
+      "Period": [0.006, 683.266, 0.008],
+      "M1": [0.06, 1.52, 0.06],
+      "M2": [0.01, 0.62, 0.01],
+      "Eccentricity": [0.001, 0.062, 0.002],
+      "Reference": ["2020IAUS..357..215M"],
+      "source": "https://doi.org/10.1017/S1743921320000915",
+      "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+    },
+    "KIC 6233093": {
+      "Period": [0.008, 727.979, 0.010],
+      "M1": [0.04, 1.27, 0.04],
+      "M2": [0.02, 0.61, 0.02],
+      "Eccentricity": [0.008, 0.123, 0.008],
+      "Reference": ["2020IAUS..357..215M"],
+      "source": "https://doi.org/10.1017/S1743921320000915",
+      "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+    },
+    "KIC 12254688": {
+      "Period": [0.005, 418.718, 0.006],
+      "M1": [0.07, 1.37, 0.07],
+      "M2": [0.02, 0.56, 0.02],
+      "Eccentricity": [0.003, 0.180, 0.004],
+      "Reference": ["2020IAUS..357..215M"],
+      "source": "https://doi.org/10.1017/S1743921320000915",
+      "source_detail": "Masuda et al. (2020), Table 1; arXiv:2001.04448."
+    },
+    "KIC 8145411": {
+      "Period": [0.01, 455.83, 0.01],
+      "M1": [0.03, 0.96, 0.03],
+      "M2": [0.01, 0.53, 0.01],
+      "Eccentricity": [0.01, 0.11, 0.01],
+      "Reference": ["2024PASP..136g4201Y"],
+      "source": "https://doi.org/10.1088/1538-3873/ad5ebd",
+      "source_detail": "Yamaguchi et al. (2024), Tables 3 and 4, peak solution and quoted standard deviations. Retain the catalogue WD mass and orbit, but correct the colour from the tertiary (star 1, 0.98 Msun) to the lensed WD companion (star 2, 0.96 Msun); see Section III.5. Here M1 denotes the luminous member of the inner binary, not paper star 1."
+    }
+  },
+  "retained_literature": {
+    "KIC 8145411": {
+      "source": "https://doi.org/10.1088/1538-3873/ad5ebd",
+      "reference": "2024PASP..136g4201Y",
+      "note": "Retain the catalogue's triple-aware M_WD=0.53+/-0.01 and orbital solution. For the colour, use the inner luminous companion (paper star 2: 0.96+/-0.03 Msun), correcting the catalogue's 0.98 Msun value for the tertiary. Do not use the superseded low-mass WD solution of Masuda et al. (2019/2020)."
+    }
+  }
+}

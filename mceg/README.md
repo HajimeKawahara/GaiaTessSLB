@@ -14,6 +14,17 @@ discussion. The pre-update JAX record is preserved in
 [history/v2_before_production_20261207](history/v2_before_production_20261207/archive_manifest.json).
 The equations, physical model and mathematical-model revision remain **2**.
 
+Additional saved-result products were organized on **2026-12-07**:
+the [pulse/dip fit figure](../results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/joint_fit_pulsedip.png),
+[WD mass–period diagram](../results/full_sample/candidate_272090787/period_mass_comparison/period_mass_updated.pdf)
+and [Aryg WD comparison](../results/full_sample/candidate_272090787/joint_model/zenodo_comparison/comparison.json).
+The [repository-update record](evidence/20261207/repository_update.json) links
+their inputs and checks. These additions do not change the fitted model or
+renew the formal assessments of its physical adequacy.
+The current [internal report](https://github.com/HajimeKawahara/doc_SLB5)
+adopts the SLB identification; historical candidate labels and dated assessment
+language remain in the original records.
+
 Both records use **MCEG schema 0.6**, read by Core **0.1.1** at upstream commit
 [`6ec17655c20e3afa36dd0ef3a1685647a491d475`](https://github.com/HajimeKawahara/mceg/commit/6ec17655c20e3afa36dd0ef3a1685647a491d475),
 checked against upstream main on 2026-12-06. The older sibling checkout was not
@@ -69,9 +80,10 @@ are **zero divergences**, **zero depth-limit hits**, maximum rank R-hat
 | WD temperature | 7932 (+1079 / −1012) K |
 | WD radius | 0.012190 (+0.000555 / −0.000567) solar radii |
 
-These are **conditional assumed-WD results**, using a CO thick-H cooling grid
-and blackbody fluxes. The WD radius is imposed by that grid; the fit does not
-confirm the companion's nature or the tentative secondary. Full quantities,
+These are **conditional WD-model results**, using a CO thick-H cooling grid
+and blackbody fluxes. The WD radius is imposed by that grid. The model-adequacy
+checks below concern parameter inference; the current system classification
+follows the internal report. Full quantities,
 scope and limitations are in [conditional_posterior.json](evidence/20261207/conditional_posterior.json).
 The analysis recomputes equal-tailed intervals; the sampler summary's
 original NumPyro interval labels must not be interpreted as these percentiles.
@@ -111,6 +123,9 @@ not also counted through a derived mass or RV-orbit prior.
   for source **5213080743808714112**. Both documented DataLink structures and
   its metadata endpoint returned **HTTP 503**. A passed status audit means
   the flag and failures were verified, not that retrieval succeeded.
+  A [later check at 2026-12-07 01:41 UTC](../results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json)
+  reconfirmed the flag through synchronous TAP and the same retrieval failures.
+  The earlier evidence snapshot and its formal assessment remain dated records.
 - **Continue provisional characterization while awaiting epoch data.**
   [Astrometry priority](evidence/20261207/astrometry_priority.json) records that
   Gaia measures nearly the primary orbit for this faint companion. At fixed
@@ -125,12 +140,12 @@ not also counted through a derived mass or RV-orbit prior.
 - **SLB0 means KOI-3278.** The [comparison record](evidence/20261207/slb0_comparison.json)
   includes [Kruse & Agol 2014, Table 1](https://arxiv.org/pdf/1404.4379#page=5)
   and [Yahalomi et al. 2019, Table 6](https://arxiv.org/pdf/1904.11063#page=13).
-  The periods and ~0.1% pulses are similar, and the candidate is about 6.6
+  The periods and ~0.1% pulses are similar, and the system is about 6.6
   times closer than the 2014 KOI-3278 distance estimate. The original WD
   mass **0.634 (+0.047/−0.055) solar masses** was revised to
   **0.5250 (+0.0082/−0.0089)** in the 2019 Brewer joint analysis. The apparent
   2014 mass agreement must retain this qualification. TESS/Kepler bandpasses
-  differ; the candidate temperature difference is not strongly significant.
+  differ; the WD temperature difference is not strongly significant.
   The 2019 WD radius was fitted independently, whereas ours uses a cooling
   grid. Only the cited source sections were inspected; no full-paper audit or
   common-evolution conclusion is claimed.

@@ -1,11 +1,11 @@
 {
-  "checked_at_utc": "2026-12-06T23:14:01.787965+00:00",
+  "checked_at_utc": "2026-12-07T01:41:13.880863+00:00",
   "source_id": "5213080743808714112",
   "catalogue_astrometric_n_good_obs_al": 563,
   "epoch_astrometry_supported_by_dr4_documentation": true,
   "target_epoch_data_downloaded": false,
   "target_availability_flag_checked": true,
-  "blocking_condition": "ESA DataLink product retrieval (DATAMODEL_GAIA and DATAMODEL_STANDARD) and metadata endpoints still return HTTP 503. Synchronous TAP is overloaded, but an asynchronous TAP query completed and confirms that this source has epoch astrometry.",
+  "blocking_condition": "The current synchronous TAP query confirms has_epoch_astrometry=true. ESA DataLink epoch-astrometry retrieval in both DATAMODEL_GAIA and DATAMODEL_STANDARD, and the DataLink metadata endpoint, return HTTP 503. No epoch astrometric measurements were downloaded.",
   "current_joint_fit_changed": false,
   "implementation_status": "Feasibility verified against the official data model; no epoch-astrometry likelihood or refit implemented without the target data.",
   "required_input_fields": [
@@ -33,60 +33,8 @@
   "w3_check": "nuts_gpu_analysis/w3_consistency.json",
   "attempts": [
     {
-      "url": "https://gea.esac.esa.int/tap-server/tap/sync",
-      "params": {
-        "REQUEST": "doQuery",
-        "LANG": "ADQL",
-        "FORMAT": "csv",
-        "QUERY": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=5213080743808714112",
-        "MAXREC": "2"
-      },
-      "requested_at_utc": "2026-12-06T22:35:37.800000+00:00",
-      "final_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Chas_epoch_astrometry+FROM+gaiadr4.all_source_flags+WHERE+source_id%3D5213080743808714112&MAXREC=2",
-      "http_status": 503,
-      "bytes": 1151,
-      "content_type": "text/html;charset=UTF-8",
-      "sha256": "6ae57152f6bf8241145eb73d3d9a96670d40fc33bee463d7d7476882bf0fb380",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/availability_flags.http503.html"
-    },
-    {
-      "url": "https://gea.esac.esa.int/data-server/data",
-      "params": {
-        "ID": "5213080743808714112",
-        "RELEASE": "Gaia DR4",
-        "RETRIEVAL_TYPE": "EPOCH_ASTROMETRY",
-        "DATA_STRUCTURE": "INDIVIDUAL",
-        "FORMAT": "votable",
-        "USE_ZIP_ALWAYS": "true"
-      },
-      "requested_at_utc": "2026-12-06T22:35:37.798988+00:00",
-      "final_url": "https://gea.esac.esa.int/data-server/data?ID=5213080743808714112&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=INDIVIDUAL&FORMAT=votable&USE_ZIP_ALWAYS=true",
-      "http_status": 503,
-      "bytes": 299,
-      "content_type": "text/html; charset=iso-8859-1",
-      "sha256": "5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/epoch_astrometry_individual.http503.html"
-    },
-    {
-      "url": "https://gea.esac.esa.int/data-server/data",
-      "params": {
-        "ID": "5213080743808714112",
-        "RELEASE": "Gaia DR4",
-        "RETRIEVAL_TYPE": "EPOCH_ASTROMETRY",
-        "DATA_STRUCTURE": "RAW",
-        "FORMAT": "votable",
-        "LINKING_PARAMETER": "SOURCE_ID"
-      },
-      "requested_at_utc": "2026-12-06T22:33:32.365051+00:00",
-      "final_url": "https://gea.esac.esa.int/data-server/data?ID=5213080743808714112&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=RAW&FORMAT=votable&LINKING_PARAMETER=SOURCE_ID",
-      "http_status": 503,
-      "content_type": "text/html; charset=iso-8859-1",
-      "bytes": 299,
-      "sha256": "5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/epoch_astrometry_response.bin"
-    },
-    {
       "name": "epoch_astrometry_gaia",
+      "method": "GET",
       "url": "https://gea.esac.esa.int/data-server/data",
       "params": {
         "ID": "5213080743808714112",
@@ -95,19 +43,22 @@
         "FORMAT": "votable",
         "DATA_STRUCTURE": "DATAMODEL_GAIA"
       },
-      "requested_at_utc": "2026-12-06T23:11:14.200556+00:00",
+      "requested_at_utc": "2026-12-07T01:40:54.308724+00:00",
       "final_url": "https://gea.esac.esa.int/data-server/data?ID=5213080743808714112&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_GAIA",
       "http_status": 503,
       "content_type": "text/html; charset=iso-8859-1",
       "bytes": 299,
-      "elapsed_seconds": 1.675525,
       "sha256": "5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/epoch_astrometry_gaia.http503.html",
-      "retry_after": null,
-      "message_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. "
+      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/epoch_astrometry_gaia.http503.html",
+      "headers": {
+        "Date": "Mon, 07 Dec 2026 01:40:55 GMT"
+      },
+      "text_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. ",
+      "completed_at_utc": "2026-12-07T01:40:55.989386+00:00"
     },
     {
       "name": "epoch_astrometry_standard",
+      "method": "GET",
       "url": "https://gea.esac.esa.int/data-server/data",
       "params": {
         "ID": "5213080743808714112",
@@ -116,19 +67,22 @@
         "FORMAT": "votable",
         "DATA_STRUCTURE": "DATAMODEL_STANDARD"
       },
-      "requested_at_utc": "2026-12-06T23:11:14.201411+00:00",
+      "requested_at_utc": "2026-12-07T01:40:54.309514+00:00",
       "final_url": "https://gea.esac.esa.int/data-server/data?ID=5213080743808714112&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=votable&DATA_STRUCTURE=DATAMODEL_STANDARD",
       "http_status": 503,
       "content_type": "text/html; charset=iso-8859-1",
       "bytes": 299,
-      "elapsed_seconds": 1.674133,
       "sha256": "5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/epoch_astrometry_standard.http503.html",
-      "retry_after": null,
-      "message_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. "
+      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/epoch_astrometry_standard.http503.html",
+      "headers": {
+        "Date": "Mon, 07 Dec 2026 01:40:55 GMT"
+      },
+      "text_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. ",
+      "completed_at_utc": "2026-12-07T01:40:55.991275+00:00"
     },
     {
       "name": "availability_flags",
+      "method": "GET",
       "url": "https://gea.esac.esa.int/tap-server/tap/sync",
       "params": {
         "REQUEST": "doQuery",
@@ -137,144 +91,47 @@
         "QUERY": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=5213080743808714112",
         "MAXREC": "2"
       },
-      "requested_at_utc": "2026-12-06T23:11:14.203345+00:00",
+      "requested_at_utc": "2026-12-07T01:40:54.311219+00:00",
       "final_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Chas_epoch_astrometry+FROM+gaiadr4.all_source_flags+WHERE+source_id%3D5213080743808714112&MAXREC=2",
-      "http_status": 503,
-      "content_type": "text/html;charset=UTF-8",
-      "bytes": 1151,
-      "elapsed_seconds": 2.733254,
-      "sha256": "6ae57152f6bf8241145eb73d3d9a96670d40fc33bee463d7d7476882bf0fb380",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_flags.http503.html",
-      "retry_after": null,
-      "message_excerpt": " body { background-color: white; color: black; } h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; } ul, ol { margin-left: 2em; margin-top: 0.2em; text-align: justify; } li { margin-bottom: 0.2em; margin-top: 0; } p, p.listheader { text-align: justify; text-indent: 2%; margin-top: 0; } table { border-collapse: collapse; } table, th, td { border: 1px solid #909090; } th { background-color: #909090; color: white; font-size: 1.1em; padding: 3px 5px 3px 5px; } tr.alt1 { background-color: white; } tr.alt2 { background-color: #F0F0F0; } td { padding: 2px 5px 2px 5px; } SERVICE ERROR SERVICE ERROR - 503 Description Action: Handling reque"
-    },
-    {
-      "name": "tap_service_availability",
-      "url": "https://gea.esac.esa.int/tap-server/tap/availability",
-      "params": {},
-      "requested_at_utc": "2026-12-06T23:11:14.205611+00:00",
-      "final_url": "https://gea.esac.esa.int/tap-server/tap/availability",
       "http_status": 200,
-      "content_type": "text/xml;charset=UTF-8",
-      "bytes": 362,
-      "elapsed_seconds": 1.591575,
-      "sha256": "b8122f451f17658e127b2220cc3d11c949cf7d72a560e9cb8890d5307d31323d",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/tap_service_availability.xml",
-      "retry_after": null,
-      "text_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<availability xmlns=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0 http://www.ivoa.net/xml/VOSIAvailability/v1.0\">\n\t<available>true</available>\n\t<note>service is accepting queries</note>\n</availability>"
+      "content_type": "text/csv",
+      "bytes": 56,
+      "sha256": "136040295c67bd51db2247733e3f106989851c48c8a0ccabd2892cccdfe03fa5",
+      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/availability_flags.csv",
+      "headers": {
+        "Date": "Mon, 07 Dec 2026 01:40:55 GMT"
+      },
+      "text_excerpt": "source_id,has_epoch_astrometry 5213080743808714112,true ",
+      "completed_at_utc": "2026-12-07T01:41:13.880863+00:00"
     },
     {
       "name": "datalink_metadata",
       "method": "POST",
       "url": "https://gea.esac.esa.int/data-server/datalink/links",
-      "requested_at_utc": "2026-12-06T23:12:50.507553+00:00",
       "params": {
         "ID": "Gaia DR4 5213080743808714112"
       },
+      "requested_at_utc": "2026-12-07T01:40:54.313332+00:00",
+      "final_url": "https://gea.esac.esa.int/data-server/datalink/links",
       "http_status": 503,
       "content_type": "text/html; charset=iso-8859-1",
       "bytes": 299,
-      "location": null,
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/datalink_metadata.http503.html",
       "sha256": "5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578",
-      "text_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. "
-    },
-    {
-      "name": "availability_async_submit",
-      "method": "POST",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async",
-      "requested_at_utc": "2026-12-06T23:12:50.508630+00:00",
-      "params": {
-        "REQUEST": "doQuery",
-        "LANG": "ADQL",
-        "FORMAT": "csv",
-        "QUERY": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=5213080743808714112",
-        "MAXREC": "2",
-        "PHASE": "RUN"
+      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/datalink_metadata.http503.html",
+      "headers": {
+        "Date": "Mon, 07 Dec 2026 01:40:55 GMT"
       },
-      "http_status": 303,
-      "content_type": "text/plain;charset=UTF-8",
-      "bytes": 95,
-      "location": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_submit.http303.txt",
-      "sha256": "d8a1b5db9d75e02bc1ccdd2d7ae4f3687132d004ad8ec8d2a616b709d1eef6cb",
-      "text_excerpt": "Location: https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O "
-    },
-    {
-      "name": "availability_async_phase_0",
-      "method": "GET",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O/phase",
-      "requested_at_utc": "2026-12-06T23:12:51.877803+00:00",
-      "params": {},
-      "http_status": 200,
-      "content_type": "text/plain;charset=UTF-8",
-      "bytes": 9,
-      "location": null,
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_phase_0.txt",
-      "sha256": "cf612ea0fb6225e4f33deb68423163c151fa206e54c1c7d64e3b1d3bf02a99ee",
-      "text_excerpt": "EXECUTING"
-    },
-    {
-      "name": "availability_async_phase_1",
-      "method": "GET",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O/phase",
-      "requested_at_utc": "2026-12-06T23:12:56.977004+00:00",
-      "params": {},
-      "http_status": 200,
-      "content_type": "text/plain;charset=UTF-8",
-      "bytes": 9,
-      "location": null,
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_phase_1.txt",
-      "sha256": "c48179f5246e3cc7b6572fe9172fff21506ccf80bfd34bb21fd0b2db4e294b7b",
-      "text_excerpt": "COMPLETED"
-    },
-    {
-      "name": "availability_async_results",
-      "method": "GET",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O/results",
-      "requested_at_utc": "2026-12-06T23:12:58.220531+00:00",
-      "params": {},
-      "http_status": 200,
-      "content_type": "text/xml;charset=UTF-8",
-      "bytes": 665,
-      "location": null,
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_results.xml",
-      "sha256": "fc5f563b7f0a88beb4464e399693b2e4601d52116b3ee434acffa96234dfa1ef",
-      "text_excerpt": " "
-    },
-    {
-      "name": "availability_async_flags",
-      "method": "GET",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O/results/results/result",
-      "requested_at_utc": "2026-12-06T23:12:59.477441+00:00",
-      "params": {},
-      "http_status": 400,
-      "content_type": "text/html;charset=UTF-8",
-      "bytes": 1104,
-      "location": null,
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags.http400.html",
-      "sha256": "211a4b3107ba20884bf03e01466bd043f84bf36305027bff25664ef919753db8",
-      "text_excerpt": " SERVICE ERROR SERVICE ERROR - 400 Description Action: Handling request Message: Result identifier 'results' not found in job '8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O' "
-    },
-    {
-      "name": "availability_async_flags_standard_path",
-      "url": "https://gea.esac.esa.int/tap-server/tap/async/8f4f0a38-f1ca-11f1-8bc2-bc97e148b76b-O/results/result",
-      "requested_at_utc": "2026-12-06T23:13:23.965973+00:00",
-      "note": "The server results listing contained a duplicated /results/results/ path; use the standard UWS result path with the advertised result id.",
-      "http_status": 200,
-      "content_type": "text/csv",
-      "bytes": 56,
-      "sha256": "136040295c67bd51db2247733e3f106989851c48c8a0ccabd2892cccdfe03fa5",
-      "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv",
-      "text_preview": "source_id,has_epoch_astrometry\n5213080743808714112,true\n"
+      "text_excerpt": " 503 Service Unavailable Service Unavailable The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later. ",
+      "completed_at_utc": "2026-12-07T01:40:55.998165+00:00"
     }
   ],
   "references": [
     "https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html",
     "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html"
   ],
-  "previous_check_at_utc": "2026-12-06T22:39:11.389733+00:00",
+  "previous_check_at_utc": "2026-12-06T23:14:01.787965+00:00",
   "target_has_epoch_astrometry": true,
-  "availability_flags_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv",
-  "latest_check_summary_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json"
+  "availability_flags_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/availability_flags.csv",
+  "latest_check_summary_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/check_summary.json",
+  "previous_check_summary_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json"
 }

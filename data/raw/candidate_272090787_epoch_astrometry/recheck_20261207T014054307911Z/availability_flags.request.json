@@ -1,0 +1,24 @@
+{
+  "name": "availability_flags",
+  "method": "GET",
+  "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT source_id,has_epoch_astrometry FROM gaiadr4.all_source_flags WHERE source_id=5213080743808714112",
+    "MAXREC": "2"
+  },
+  "requested_at_utc": "2026-12-07T01:40:54.311219+00:00",
+  "final_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Chas_epoch_astrometry+FROM+gaiadr4.all_source_flags+WHERE+source_id%3D5213080743808714112&MAXREC=2",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "bytes": 56,
+  "sha256": "136040295c67bd51db2247733e3f106989851c48c8a0ccabd2892cccdfe03fa5",
+  "response_body_path": "data/raw/candidate_272090787_epoch_astrometry/recheck_20261207T014054307911Z/availability_flags.csv",
+  "headers": {
+    "Date": "Mon, 07 Dec 2026 01:40:55 GMT"
+  },
+  "text_excerpt": "source_id,has_epoch_astrometry 5213080743808714112,true ",
+  "completed_at_utc": "2026-12-07T01:41:13.880863+00:00"
+}
