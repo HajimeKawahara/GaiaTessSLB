@@ -1,0 +1,45 @@
+{
+  "tic_id": "382044802",
+  "method_reference": "https://arxiv.org/html/1801.07874#A1",
+  "preferred_analysis": "The per-event method used for TIC 272090787: fit each difference image separately relative to its pulse-masked sector mean, then compare with 67 same-sector single-pulse injections.",
+  "previous_analysis": "The earlier prf_centroids products remain as supplemental sector-stack/common-position diagnostics; their joint offset is not the per-event observed mean.",
+  "observed_mean_offset_arcsec": [
+    -1.8261792399845294,
+    4.254694821499926
+  ],
+  "events_inside_own_mock_radial95": 33,
+  "events_outside_own_mock_radial95": [
+    {
+      "event_id": "primary_s0032_n039",
+      "sector": 32,
+      "cycle": 39,
+      "center_btjd": 2191.8168812392305,
+      "offset_arcsec": [
+        12.742840689882753,
+        21.97740327442905
+      ],
+      "formal_amplitude_snr": 4.000784303498977,
+      "empirical_radial_tail_fraction": 0.029411764705882353
+    },
+    {
+      "event_id": "primary_s0039_n047",
+      "sector": 39,
+      "cycle": 47,
+      "center_btjd": 2365.458792102031,
+      "offset_arcsec": [
+        -59.06132231764328,
+        80.57256352395612
+      ],
+      "formal_amplitude_snr": 2.587529220596373,
+      "empirical_radial_tail_fraction": 0.029411764705882353
+    }
+  ],
+  "image_inspection": {
+    "primary_s0032_n039": "Positive and negative residuals occur near the stellar core. A single positive PRF is an incomplete image description.",
+    "primary_s0039_n047": "A weak positive PRF fit lies near the lower cutout edge, about 100 arcsec from the reference. Opposite-sign structure remains at the target; this fit does not securely identify a contaminating source.",
+    "primary_s0039_n048": "The brighter event has a near-reference positive core and strong negative adjacent pixels. Its centroid alone does not describe the residual structure."
+  },
+  "interpretation": "Most individual centroids cluster around the reference, but sectors 32 and 39 contain discrepant events. Retain the candidate as provisional; the pixels do not justify claiming that every pulse is localized on the target.",
+  "selection": "All 35 covered events retained, including both S39 events. Three incomplete windows excluded before fitting.",
+  "caution": "The two outlier ranks are descriptive comparisons with 67 injected signals per event, without a calibrated multiple-event significance. The mean is unweighted and has no formal astrometric confidence interval."
+}

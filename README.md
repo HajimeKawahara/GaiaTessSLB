@@ -49,41 +49,49 @@ data. **`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
 
 ### Pixel localization of TIC 382044802
 
-The follow-up now checks **all 38 coverage-selected pulse epochs**. Complete
-quality-zero in/out image windows remain for **35 pulses in 31 sectors**;
-S12, S67 and S88 lack complete windows. Following
-[Kawahara et al. (2018), Appendix A.1](https://arxiv.org/html/1801.07874#A1),
-the analysis fits TESS PRFs to in-minus-adjacent-out difference images and
-compares them with **67 real-pixel injection stacks per sector** (2,077 stacks).
-Sectors 1–3 use their separate PRF grid. No S/N, amplitude or measured-offset
-cut is applied to the retained image sample.
+The paper now uses the **same per-pulse procedure as TIC 272090787**, following
+[Kawahara et al. (2018), Appendix A.1 and Figure 11](https://arxiv.org/html/1801.07874#A1).
+Of 38 coverage-selected epochs, **35 pulses in 31 sectors** have complete
+quality-zero in-pulse and adjacent out-of-pulse windows; S12, S67 and S88 do not.
+Each difference image is fitted separately with the existing TESS PRF fitter,
+relative to the pulse-masked sector-mean image. Each event has **67 single-pulse
+injections** at other times in its own sector (**2,345 injections**), with the
+measured 5.03-hour duration and 323 ppm peak. Sectors 1–3 use their separate PRF
+grid. No amplitude, S/N, centroid or residual cut is applied.
 
-The joint difference-source offset from the out-of-pulse target PRF is
-**(+2.30, +1.05) arcsec**, or **2.53 arcsec / approximately 0.12 TESS pixel**.
-The mock radial 95% scatter scale is **16.1 arcsec** and the descriptive tail
-fraction is **0.765**; this is not a calibrated p-value or a detection false-alarm
-probability. The nearest other Gaia source in the G < 20.5 field is **35.5 arcsec**
-away. Early and late subsets also remain consistent with the target position.
+The figure shows observed events as **triangles**, injections as **colored dots**,
+and the **unweighted observed mean as a purple cross**, matching the earlier
+analysis. The left panel includes all offsets; the right shows the central
+region. The mean is **(-1.83, +4.25) arcsec**, not the earlier common-position fit.
+Of the 35 events, 33 lie within the median-centered radial 95th percentile of
+their own mock offsets. S32 and the first S39 event lie outside it. The latter
+has a weak off-centre PRF fit about **100 arcsec** from the reference, while the
+second S39 event lies near the target. These events remain in the figure and
+mean. Their signed image residuals and the other per-event results are recorded
+in the [assessment](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json).
+This supports a provisional association, not a claim that every pulse is
+securely localized. Mock ranks are not calibrated p-values or detection
+false-alarm probabilities; the injections do not calibrate PRF model error or
+unresolved blends.
 
-S39 has a poor single-PRF image fit (reduced chi2 about 48) and strong signed
-residual structure. Keeping it in the baseline, an explicit leave-S39-out check
-gives a **1.70 arcsec** offset and a **345 ppm** PRF pulse peak. Independent pixel
-apertures retain the signal when widened: the all-38-event inverse-variance
-means are **361 ppm at radius 1.6 pixels** and **343 ppm at radius 3.5 pixels**,
-with sector-bootstrap scatter of approximately **47 and 42 ppm**. A very noisy
-S6 baseline dominates the unweighted mean; both statistics and all signed events
-are saved. These checks support target-associated brightening; unresolved blends,
-instrumental effects, self-lensing interpretation and novelty remain unresolved.
+See the [centroid figure](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets.png),
+[per-event table](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv),
+[summary](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json)
+and [validation](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json).
+All 35 observed and 2,345 mock optimizations converged. Seventeen boundary mock
+fits are retained. Raw-image/PRF hashes, all injection windows, difference-image
+construction and saved-image refits passed verification.
+Run `python inspect_382044802_event_centroids.py` in the search environment
+(`requirements-original.txt`) with the raw TESScut cache; `--plot-only` rebuilds
+the figure and summary offline from the committed event products.
 
-See the [assessment](results/compact_pilot_20261207/tic382044802/prf_centroids/assessment.json),
-[centroid figure](results/compact_pilot_20261207/tic382044802/prf_centroids/centroid_offsets.png),
-[all difference images](results/compact_pilot_20261207/tic382044802/prf_centroids/difference_montage.png),
+The earlier [sector-stack/common-position analysis](results/compact_pilot_20261207/tic382044802/prf_centroids/summary.json)
+(offset +2.30, +1.05 arcsec) remains a supplemental diagnostic. Its 16.1 arcsec
+mock scatter scale does not describe the new per-event mean. The independent
 [aperture check](results/compact_pilot_20261207/tic382044802/prf_centroids/aperture_growth.png)
-and [input manifest](results/compact_pilot_20261207/tic382044802/prf_centroids/input_manifest.json).
-In the search environment (`requirements-original.txt`), rerun the combined
-localization offline with `python summarize_382044802_pixels.py`. Full image
-extraction uses `prepare_382044802_pixels.py`, `inspect_382044802_pixels.py`, then
-`check_382044802_pixel_robustness.py`, and needs the raw TESScut cache or downloads.
+retains all 38 epochs and gives 361 ppm at radius 1.6 pixels and 343 ppm at radius
+3.5 pixels, with sector-bootstrap scatter of 47 and 42 ppm. Self-lensing,
+companion type and novelty remain unconfirmed.
 
 ## Current results
 

@@ -1,0 +1,49 @@
+{
+  "tic_id": "382044802",
+  "method_reference": "https://arxiv.org/html/1801.07874#A1",
+  "method": "Individual in-minus-adjacent-out PRF centroids relative to the pulse-masked sector mean, using the TIC 272090787 Fitter and median FLUX_ERR weights. Each event is compared with 67 single-pulse injections in its own sector.",
+  "duration_days": 0.20939408125079506,
+  "injection_peak_ppm": 323.23999274648486,
+  "attempted_events": 38,
+  "events": 35,
+  "sectors": 31,
+  "mocks": 2345,
+  "excluded": [
+    {
+      "event_id": "tic382044802_s0012_gaia4763604543604790272_compact_periodic_t1649.185910_d0.209394",
+      "center_btjd": 1649.1859097929769,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    },
+    {
+      "event_id": "tic382044802_s0067_gaia4763604543604790272_compact_periodic_t3146.847391_d0.209394",
+      "center_btjd": 3146.847390984636,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    },
+    {
+      "event_id": "tic382044802_s0088_gaia4763604543604790272_compact_periodic_t3711.183601_d0.209394",
+      "center_btjd": 3711.1836012887397,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    }
+  ],
+  "selection": "Complete QUALITY == 0 in-pulse and two adjacent out-of-pulse windows; no amplitude, S/N, centroid or residual cut.",
+  "mean_offset_arcsec": [
+    -1.8261792399845294,
+    4.254694821499926
+  ],
+  "observed_fit_failures": [],
+  "observed_boundary_fits": [],
+  "mock_fit_failures": 0,
+  "mock_boundary_fits": 17,
+  "maximum_coordinate_recovery_error_arcsec": 0.0020146339223454466,
+  "limitations": [
+    "The unweighted observed mean is descriptive; no common source position or amplitude is fitted.",
+    "Random mock windows may overlap, including across events in the same sector; mock ranks are not calibrated p-values or detection false-alarm rates.",
+    "Injection at the fitted reference PRF does not calibrate PRF model error, unresolved blends or absolute astrometry. Boundary fits are not reliable source localizations."
+  ],
+  "code_sha256": {
+    "inspect_382044802_event_centroids.py": "236c86cf32253340539f8e2f015bb831d70e56171654c3f72ed74668c91c960c",
+    "inspect_prf_centroids.py": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0",
+    "inspect_382044802_pixels.py": "7e80631138fe0013bb810d3feb48067a2a3637d31642a1465819770a675198d8",
+    "pulse_search.py": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c"
+  }
+}
