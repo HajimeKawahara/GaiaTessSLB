@@ -1,5 +1,5 @@
 {
-  "target": "TIC 382044802 / SLC6",
+  "target": "TIC 382044802 / SLB6",
   "representative_draw": {
     "flat_index": 7492,
     "parameters": {
@@ -31,7 +31,7 @@
     "astrometry_transit_residual_rms_mas": 0.03298006400816902
   },
   "samples_sha256": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
-  "source_sha256": "788c27efbf802c7505bbc84a14abc22722ed1ab773e380db4175f8c679a5120b",
+  "source_sha256": "42cd9f0e21c189a448bd794a45724fe38ed336df95b3f0a13e93097bf3f9d6a4",
   "input_sha256": {
     "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b",
     "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.json": "32d940eef783fc90e01869bf27f6e0c9535bac4b3d6afbf07410df7753797619",
@@ -43,8 +43,8 @@
     "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_model_bands.npz": "ee7fc502ae0d2df3e09e9c43a09fa2f6d60ecf7faa21a956dd3fad862fc2d074"
   },
   "changes": [
-    "AL predictions connected in chronological order with a thin line as a visual guide; each point uses its own scan angle, so the connector is not a continuous sky trajectory.",
-    "Inset: the same draw's luminous-photocentre orbit, East left and North up, equal mas scales; plus symbol at the barycentre. No fictitious 2D astrometric observations are shown."
+    "Remove the connector between AL predictions; model marks remain at the actual Gaia epochs and scan angles.",
+    "Enlarge the equal-scale East/North sky-orbit inset and show all 77 one-dimensional transit constraints, AL errors and residuals."
   ],
   "unchanged": "Original primary pulse/dip/total components, posterior bands, data, residuals and sampling source hashes. No refit.",
   "checks": {
@@ -53,7 +53,29 @@
     "transit_model_agreement_mas": 1e-10,
     "equal_sky_scales": true,
     "no_titles": true,
-    "chronological_model_connection": true
+    "chronological_model_connection": false,
+    "sky_constraint_transits": 77,
+    "sky_constraint_residual_error_mas": 2.6020852139652106e-17,
+    "sky_constraint_sigma_error_mas": 6.938893903907228e-18,
+    "unmeasured_ac_offset_mas": 2.688821387764051e-17
+  },
+  "sky_measurements": {
+    "representation": "Short black segments are AC loci of AL measurements, not independent 2D positions. Dotted links are AL O-C residuals; gray bars span +/-1 sigma in AL. The unmeasured AC coordinate is anchored to the model.",
+    "construction": "With normalized CCD weights, weighted model position r and scan vector v, the locus anchor is r + (observed_AL-model_AL)*v/(v.v); sigma vector is error_AL*v/(v.v).",
+    "locus_half_length_mas": 0.018,
+    "locus_length_meaning": "Illustrative only; the AL likelihood does not constrain position along the AC locus.",
+    "uncertainty": "Same transit errors as the main AL panel, including white and same-transit jitter; conditional on the representative nuisance subtraction.",
+    "omitted_transits": 0,
+    "references": [
+      {
+        "paper": "Torres 2007, AJ 134, 1916, Figure 2 (HR 6046)",
+        "url": "https://arxiv.org/pdf/0708.2220#page=3"
+      },
+      {
+        "paper": "Brandt et al. 2021, htof, Figure 1",
+        "url": "https://arxiv.org/pdf/2109.06761#page=3"
+      }
+    ]
   },
   "geometry": {
     "inclination_deg": 90.59905071406965,

@@ -1,8 +1,8 @@
 # Gaia–TESS self-lensing binary analysis
 
 Gaia–TESS self-lensing searches and saved results for **TIC 272090787 / Gaia
-5213080743808714112** and **TIC 382044802 / Gaia 4763604543604790272 (SLC6)**.
-Updated 2026-12-08. SLC6 now has a simultaneous GPU HMC fit to primary
+5213080743808714112** and **TIC 382044802 / Gaia 4763604543604790272 (SLB6)**.
+Updated 2026-12-08. SLB6 now has a simultaneous GPU HMC fit to primary
 photometry, epoch RVs and epoch astrometry, conditional on the WD model.
 Its fit figure and parameter summary are included in
 [doc_SLB6](https://github.com/HajimeKawahara/doc_SLB6)
@@ -47,11 +47,11 @@ record the selections and time conventions. `summarize_tic382044802.py` regenera
 the candidate figure from the included processed series and pixel arrays.
 `fetch_candidate_epochs.py` retrieves or validates the cached epoch products.
 Its `AstroSpectroSB1` catalogue orbit shares observations with these epochs;
-the new SLC6 fit uses the epoch likelihoods without multiplying them by a
+the new SLB6 fit uses the epoch likelihoods without multiplying them by a
 catalogue orbital/parallax likelihood.
 **`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
 
-### SLC6: simultaneous primary, epoch RV and epoch astrometry fit
+### SLB6: simultaneous primary, epoch RV and epoch astrometry fit
 
 The fit uses **40 primary windows / 10,877 ten-minute PDCSAP points**, **31
 epoch RVs**, and **681 AF CCDs / 77 astrometric transits**. Primary windows are
@@ -102,14 +102,22 @@ The folded secondary feature does not persist in the latest covered seasons;
 the saved assessment treats it as unconfirmed. The thin negative curve in the
 new fit figure is the **primary WD transit**, not a secondary eclipse.
 
-The 2026-12-08 figure revision keeps the AL time-series panel and connects its
-predictions in chronological order with a thin visual guide. An inset shows
+The 2026-12-08 figure revision keeps the AL time-series panel with unconnected
+model marks at the actual Gaia epochs and scan angles. The enlarged inset shows
 the same draw's photocentre orbit with equal angular scales, east left and
-north up. Its very narrow shape follows the nearly edge-on inclination.
-The connector between different scan projections is not a continuous sky
-trajectory. The original posterior, pulse/dip curves and residuals are unchanged.
+north up, together with all 77 transit constraints. Black segments indicate
+the unmeasured across-scan direction; dotted links show AL residuals and gray
+bars show AL +/-1 sigma errors. Their locations along the across-scan direction
+use the model, not an independent 2D position measurement
+([Torres 2007, Fig. 2](https://arxiv.org/pdf/0708.2220#page=3)).
+Its very narrow shape follows the nearly edge-on inclination.
+The original posterior, pulse/dip curves and residuals are unchanged.
 The updated period–mass figure retains all 3,452 previous comparison rows and
-adds SLC6 from the final posterior after a coordinate/name duplicate check.
+adds SLB6 from the final posterior after a coordinate/name duplicate check.
+The horizontal axis is compact object mass, with stellar companion mass encoded by
+colour. SLB6 is the adopted self-lensing-binary designation; it does not settle
+the companion's physical identity. Its plotted mass remains conditional on
+the WD model of this fit, and the WD-specific reference curves keep that meaning.
 These figures appear as Figures 2 and 3 in `doc_SLB6`.
 
 With the recorded environment, regenerate the final summaries and figure:

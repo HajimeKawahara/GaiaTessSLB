@@ -16,7 +16,7 @@
     "dec_deg": -56.552819376998016,
     "references": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json",
     "origin": "simultaneous primary + Gaia epoch RV + epoch AL NUTS posterior",
-    "notes": "SLC6; median and 16--84% intervals; conditional CO/thick-H WD model and primary-star priors. Secondary and SED excluded."
+    "notes": "SLB6; median and 16--84% intervals; conditional CO/thick-H WD model and primary-star priors. Secondary and SED excluded."
   },
   "target_periastron_period_q16_q50_q84_days": [
     21.290018549534,
@@ -59,7 +59,7 @@
     "EL CVn": 71,
     "This work": 2
   },
-  "source_sha256": "ae8650fab7505cc648a41673e58590fad7ad2ecaa8c8d558dc6a3ba6a943d25d",
+  "source_sha256": "def592077c33be8fe9228c62a2e19f98422324a5a29fecef0936bb2cc5fe5ac5",
   "input_sha256": {
     "results/full_sample/candidate_272090787/period_mass_comparison/plotted_systems.csv": "ff8e4b808c0118383159701e811c57a05b10a9102f6070043d278da1ec7de76f",
     "results/full_sample/candidate_272090787/period_mass_comparison/provenance.json": "6e77f1181423d48497e10138445800fd2a4f8819347108332d0382a248b80115",
@@ -76,7 +76,8 @@
     "five_literature_slbs_preserved": true,
     "no_titles": true
   },
-  "styling": "Same background sample, axes, colour scale and reference curves as old_figures/period_mass_updated.pdf. TIC 272090787 now has a blue outline; added TIC 382044802 has a red outline. The zoom axes expand to include SLC6.",
+  "styling": "Same background sample, axis ranges, colour scale and reference curves as old_figures/period_mass_updated.pdf. The x axis is labelled Compact object mass and the colour bar Stellar companion mass. TIC 272090787 has a blue outline; TIC 382044802 (SLB6) has a red outline. The zoom axes expand to include SLB6.",
+  "companion_identity": "SLB6 is the adopted self-lensing-binary designation; it does not establish that the companion is a WD. Its plotted mass is conditional on the WD cooling grid used in the current fit. WD-specific reference curves retain that interpretation.",
   "intervals": "Target mass and period errors are posterior 16--84% intervals; colour uses median primary mass. Conditional on the adopted WD grid and stellar priors.",
   "reproduce": ".venv-nuts/bin/python plot_slc6_period_mass.py"
 }

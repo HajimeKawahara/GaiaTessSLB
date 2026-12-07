@@ -1,4 +1,4 @@
-"""Add SLC6 to the frozen WD--MS period/mass comparison, without changing it.
+"""Add SLB6 to the frozen WD--MS period/mass comparison, without changing it.
 
 The prior figure's selected catalogue and five literature SLBs are preserved.
 TIC 382044802 uses the completed primary + epoch RV + epoch astrometry fit.
@@ -52,7 +52,7 @@ def target_point():
         ra_deg=79.35052258836168, dec_deg=-56.552819376998016,
         references="results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json",
         origin="simultaneous primary + Gaia epoch RV + epoch AL NUTS posterior",
-        notes="SLC6; median and 16--84% intervals; conditional CO/thick-H WD model and primary-star priors. Secondary and SED excluded.")
+        notes="SLB6; median and 16--84% intervals; conditional CO/thick-H WD model and primary-star priors. Secondary and SED excluded.")
     return row, pq.tolist()
 
 
@@ -81,7 +81,7 @@ def draw(points, zoom=False):
     ax.set_yscale("log")
     ax.set_xlim((.45, 1.17) if zoom else old.XLIM)
     ax.set_ylim((12, 1600) if zoom else old.YLIM)
-    ax.set_xlabel(r"White dwarf mass ($M_\odot$)", fontsize=15)
+    ax.set_xlabel(r"Compact object mass ($M_\odot$)", fontsize=15)
     ax.set_ylabel("Orbital period (days)", fontsize=15)
     ax.tick_params(which="both", direction="in", top=True, right=True, labelsize=11)
     ax.grid(axis="y", which="major", color="#eeeeee", linewidth=.6, zorder=0)
@@ -107,7 +107,7 @@ def draw(points, zoom=False):
         "KIC 8145411":("SLB4", (.38, 320)),
         "KOI 3278":("KOI-3278", (.41, 43)),
         old.TARGET_NAME:("TIC 272090787\n(SLB5)", (.79, 80)),
-        NAME:("TIC 382044802\n(SLC6; this work)", (.94, 48)),
+        NAME:("TIC 382044802\n(SLB6; this work)", (.94, 48)),
     }
     if zoom:
         labels.update({"KIC 3835482":("SLB1", (.76, 900)),
@@ -116,7 +116,7 @@ def draw(points, zoom=False):
                        "KIC 8145411":("SLB4", (.48, 300)),
                        "KOI 3278":("KOI-3278", (.46, 65)),
                        old.TARGET_NAME:("TIC 272090787\n(SLB5)", (.73, 90)),
-                       NAME:("TIC 382044802\n(SLC6; this work)", (.93, 43))})
+                       NAME:("TIC 382044802\n(SLB6; this work)", (.93, 43))})
     elif "IK Peg" in lookup:
         old.label(ax, lookup["IK Peg"], "IK Peg", (1.16, 33))
     for name, (text, xy) in labels.items():
@@ -129,7 +129,7 @@ def draw(points, zoom=False):
         Line2D([], [], marker="*", ls="none", mfc="#829c8b", mec="#202020", ms=11, label="Known SLBs"),
         Line2D([], [], marker="p", ls="none", mfc="#829c8b", mec="#202020", ms=7, label="KOI-3278 (SLB0)"),
         Line2D([], [], marker="*", ls="none", mfc="#829c8b", mec=BLUE, mew=1.6, ms=12, label="TIC 272090787 (SLB5)"),
-        Line2D([], [], marker="*", ls="none", mfc="#829c8b", mec=old.RED, mew=1.6, ms=12, label="TIC 382044802 (SLC6)"),
+        Line2D([], [], marker="*", ls="none", mfc="#829c8b", mec=old.RED, mew=1.6, ms=12, label="TIC 382044802 (SLB6)"),
     ]
     if not zoom:
         handles += [Line2D([], [], color="#333333", label="Rappaport et al. 1995"),
@@ -182,7 +182,7 @@ def main():
         if named or separation is not None and separation < 3:
             duplicates.append(dict(index=i, name=name, separation_arcsec=separation))
     if duplicates:
-        raise RuntimeError("Resolve target duplicates before adding SLC6: "+str(duplicates))
+        raise RuntimeError("Resolve target duplicates before adding SLB6: "+str(duplicates))
     points.append(target)
     assert len(points) == 3453 and len({r["name"] for r in points}) == 3453
     assert sum(r["class"] == "Self-lensing WD + MS" for r in points) == 5
@@ -203,7 +203,8 @@ def main():
         validation=dict(original_3452_rows_preserved=True, legacy_target_unchanged=True,
                         target_percentiles_match_final_posterior=True, target_catalogue_matches_within_3arcsec=duplicates,
                         unique_names=True, five_literature_slbs_preserved=True, no_titles=True),
-        styling="Same background sample, axes, colour scale and reference curves as old_figures/period_mass_updated.pdf. TIC 272090787 now has a blue outline; added TIC 382044802 has a red outline. The zoom axes expand to include SLC6.",
+        styling="Same background sample, axis ranges, colour scale and reference curves as old_figures/period_mass_updated.pdf. The x axis is labelled Compact object mass and the colour bar Stellar companion mass. TIC 272090787 has a blue outline; TIC 382044802 (SLB6) has a red outline. The zoom axes expand to include SLB6.",
+        companion_identity="SLB6 is the adopted self-lensing-binary designation; it does not establish that the companion is a WD. Its plotted mass is conditional on the WD cooling grid used in the current fit. WD-specific reference curves retain that interpretation.",
         intervals="Target mass and period errors are posterior 16--84% intervals; colour uses median primary mass. Conditional on the adopted WD grid and stellar priors.",
         reproduce=".venv-nuts/bin/python plot_slc6_period_mass.py")
     (OUT/"provenance.json").write_text(json.dumps(receipt, indent=2)+"\n")

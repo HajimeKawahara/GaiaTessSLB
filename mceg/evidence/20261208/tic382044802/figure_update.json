@@ -1,11 +1,12 @@
 {
-  "target": "TIC 382044802 / SLC6",
+  "target": "TIC 382044802 / SLB6",
   "date": "2026-12-08",
   "scope": "Display update only; no refit or formal MCEG assessment change.",
   "changes": [
-    "Retain AL time-series fit with chronologically connected thin predictions.",
-    "Add equal-scale East/North photocentre-orbit inset from the same representative draw.",
-    "Add SLC6 to the frozen period--mass comparison and retain all prior 3452 rows."
+    "Remove the chronological connector between AL predictions; retain model marks at actual epochs and scan angles.",
+    "Enlarge the equal-scale sky inset; display all 77 transit measurement loci, AL residuals and +/-1 sigma bars using model-anchored AC coordinates.",
+    "Adopt SLB6 throughout current figures and manuscript; label Figure 3 x axis Compact object mass and colour bar Stellar companion mass.",
+    "Retain the conditional WD-model mass estimate and all prior comparison values; the SLB6 designation does not determine the companion type."
   ],
   "figure2_checks": {
     "closure_max_error_mas": 8.574304460884363e-15,
@@ -13,7 +14,11 @@
     "transit_model_agreement_mas": 1e-10,
     "equal_sky_scales": true,
     "no_titles": true,
-    "chronological_model_connection": true
+    "chronological_model_connection": false,
+    "sky_constraint_transits": 77,
+    "sky_constraint_residual_error_mas": 2.6020852139652106e-17,
+    "sky_constraint_sigma_error_mas": 6.938893903907228e-18,
+    "unmeasured_ac_offset_mas": 2.688821387764051e-17
   },
   "figure3_checks": {
     "original_3452_rows_preserved": true,
@@ -25,20 +30,37 @@
     "no_titles": true
   },
   "products_sha256": {
-    "plot_slc6_orbit_inset.py": "788c27efbf802c7505bbc84a14abc22722ed1ab773e380db4175f8c679a5120b",
-    "plot_slc6_period_mass.py": "ae8650fab7505cc648a41673e58590fad7ad2ecaa8c8d558dc6a3ba6a943d25d",
-    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.json": "c08e005ea2eca82e6f87f703dcfe776d63cccd75858a3821a6d7097d4e38c74e",
-    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.pdf": "79dd2cc7251a2075ba01dbf5323349b9a90252a1fc94d9c185ee2063e09ef1ae",
-    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.png": "e4848030225f3e7ed586864a117d871391ade161f94ee414dd533db614a33720",
+    "plot_slc6_orbit_inset.py": "42cd9f0e21c189a448bd794a45724fe38ed336df95b3f0a13e93097bf3f9d6a4",
+    "plot_slc6_period_mass.py": "def592077c33be8fe9228c62a2e19f98422324a5a29fecef0936bb2cc5fe5ac5",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.json": "ac17b278cd3173622826f97d418daffc9021e4dfe3cc281ba38f9c6fe8a64635",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.pdf": "db3049c96a25b30173f268347c5c5a04f49fe5810ed1497cd2a24ff3e87a28eb",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.png": "672aa0b9eda23890ca6f0724b2fe706d538e54a4d77f28f9d01848e09f52d68e",
     "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset_sky.csv": "8e8baa6fde006f4b89a4cd88184cabf6ac6696c70c53b140ff139bec27deec92",
-    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/provenance.json": "d12a98f1ecce5f5c1ea8a654d55a0e6c2c9ea2335b06482c735db4cbf1217eb3",
-    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.pdf": "2644799fc71ab87416f9cb1abf4bcb32611b15a508ced846aa078a27db0e194f",
-    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.png": "3f3c9eea135775ccae19c1e893971505cf719e356f18338927e75a909999eaf3",
-    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/slb_comparison.csv": "b422c008c82ce608d86266424ec3c940207a8a5f49638b316e529823f85a40e5"
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/provenance.json": "53da71b3adce33898e6fd165a4f9756763bf9cc03fdf401fb7cb4ea4d3b4e33b",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.pdf": "da610650f1dbb4b5b86c3d3ee816231a58878be1ad343b8302265a38d157d9c5",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.png": "e7b684f6554ec865797578bff08031d5e2d565076c4f64004a5e7cd0f633236f",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/slb_comparison.csv": "de7d174b32ff8a3d7b692405feba449377aedeb74b29f9451101384be99ca4b3",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset_sky_constraints.csv": "f7d6649d23acb72d2dcd45c466a991cc62a7115d5decb8d927ebf4456245730f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset_source.py": "42cd9f0e21c189a448bd794a45724fe38ed336df95b3f0a13e93097bf3f9d6a4",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_slb_zoom.pdf": "395396db0f283d1957531dd36609cde05f6663e225d3bf4f812b5589807babfc",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_slb_zoom.png": "0716e73cef068fb86b9000a132068c35d514c8a3247feb4ecc6baf41e0646308",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/plot_source.py": "def592077c33be8fe9228c62a2e19f98422324a5a29fecef0936bb2cc5fe5ac5",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/plotted_systems.csv": "a4ca9607d7ae299a75a5f276a1300c2cf5f5e24de44d3aef4fadf982f51c2748"
   },
   "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
   "manuscript_figures": [
     "Figure 2: figures/tic382044802_joint_fit_orbit_inset.pdf",
     "Figure 3: figures/period_mass_updated.pdf"
-  ]
+  ],
+  "sky_measurement_references": [
+    {
+      "paper": "Torres 2007, AJ 134, 1916, Figure 2 (HR 6046)",
+      "url": "https://arxiv.org/pdf/0708.2220#page=3"
+    },
+    {
+      "paper": "Brandt et al. 2021, htof, Figure 1",
+      "url": "https://arxiv.org/pdf/2109.06761#page=3"
+    }
+  ],
+  "nomenclature_scope": "User-requested name change from SLC6 to SLB6, describing a self-lensing binary without asserting a WD identity or changing earlier formal MCEG assessments."
 }
