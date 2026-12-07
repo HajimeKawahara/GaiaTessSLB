@@ -16,9 +16,9 @@ input files, original analysis/figure commits, manuscript copy and limitations.
 The [verification](evidence/20261207/tic382044802/validation.json) passed 18
 explicit numerical/data-integrity checks, including the infrared interpolation,
 59 input hashes and the manuscript figure comparison. Historical pixel checks
-were inspected, not rerun. The new contract pins **79 files**, contains **five
-claims and seven evidence records**, and has a fingerprinted interpretation
-decision. Its four scoped numerical assessments are supported; the physical
+were inspected, not rerun. The current contract pins **402 files**, contains **six
+claims and nine evidence records**, and has a fingerprinted interpretation
+decision. Its five scoped numerical assessments are supported; the physical
 source/companion assessment remains **unknown**.
 
 The [toolchain receipt](evidence/20261207/tic382044802/toolchain.json) verifies
@@ -47,6 +47,18 @@ records the resolved Overleaf branch and independently checked search counts:
 TIC 382044802 / Gaia 4763604543604790272, its **21.70524-day** search period,
 and **67 artificial pulses per event**. This editorial audit does not change
 the physical-model assessments.
+
+The [pixel bundle audit](evidence/20261207/tic382044802/pixel_bundle_review.json)
+adds the complete 17-file local source closure and the small inputs needed for
+reproduction. Fourteen existing source files had not been pinned by this
+follow-up contract. The [manifest](evidence/20261207/tic382044802/pixel_bundle_manifest.json)
+records 330 tracked files and the URLs/hashes of 34 omitted TESS FITS files
+(369.35 MiB). Small PRF/2MASS images remain included.
+The [bundle validation](evidence/20261207/tic382044802/pixel_bundle_validation.json)
+passes five checks, including exact offline Figure 1 PNG/metadata reproduction
+and recovery from missing FITS/NPZ using the original local sector-1 ZIP.
+No new 2345-injection fit or live 34-sector archive retrieval is claimed.
+[README_pixels.md](../README_pixels.md) provides the environment and commands.
 
 ## TIC 382044802 primary and epoch-data fit
 

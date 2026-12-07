@@ -123,6 +123,9 @@ the posterior. The two added 1.25/1.30-solar-mass cooling tracks are isolated in
 
 ### Pixel localization of TIC 382044802
 
+See [README_pixels.md](README_pixels.md) for the included analysis code, a minimal
+environment, offline Figure 1 reproduction and omitted-image retrieval.
+
 The paper now uses the **same per-pulse procedure as TIC 272090787**, following
 [Kawahara et al. (2018), Appendix A.1 and Figure 11](https://arxiv.org/html/1801.07874#A1).
 Of 38 coverage-selected epochs, **35 pulses in 31 sectors** have complete

@@ -15,55 +15,62 @@
         {
           "name": "source_audit",
           "status": "PASS",
-          "message": "7/7 evidence records have complete declared source traces",
+          "message": "9/9 evidence records have complete declared source traces",
           "details": []
         },
         {
           "name": "decision_basis",
           "status": "PASS",
-          "message": "Decision followup_interpretation@1: 5/5 basis snapshots match",
+          "message": "Decision followup_interpretation@2: 6/6 basis snapshots match",
           "details": [
             "Record fingerprints only; selection, implementation and scientific support are not inferred."
           ],
           "decision": {
             "id": "followup_interpretation",
-            "revision": "1"
+            "revision": "2"
           },
           "digest_profile": "mceg-json-v1",
           "pins": [
             {
               "kind": "assessment",
               "id": "pixel_record_review",
-              "expected_sha256": "c959639fe0a4442547ba9a02be33b38d5cedfeaf1767e6e7600ad9f27a14baf2",
-              "actual_sha256": "c959639fe0a4442547ba9a02be33b38d5cedfeaf1767e6e7600ad9f27a14baf2",
+              "expected_sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60",
+              "actual_sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "sky_context_review",
-              "expected_sha256": "445125d6d01cbe5442a2b02970458132ce03057679ee584355214f74d8ee3c67",
-              "actual_sha256": "445125d6d01cbe5442a2b02970458132ce03057679ee584355214f74d8ee3c67",
+              "expected_sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29",
+              "actual_sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "sed_check_review",
-              "expected_sha256": "890dcc1e1b8b53ad82a963d13745908221eda36d712c86a733c499f52acd2c4e",
-              "actual_sha256": "890dcc1e1b8b53ad82a963d13745908221eda36d712c86a733c499f52acd2c4e",
+              "expected_sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20",
+              "actual_sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "radio_check_review",
-              "expected_sha256": "5018fd964d1c7943ddcd722f3fbb77787530650084ea891dedcccb9b505218a5",
-              "actual_sha256": "5018fd964d1c7943ddcd722f3fbb77787530650084ea891dedcccb9b505218a5",
+              "expected_sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974",
+              "actual_sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "physical_identity_review",
-              "expected_sha256": "fb97df43c117f4969b3af913dce253a676e4acf2624616f56a7813e4c87ff91a",
-              "actual_sha256": "fb97df43c117f4969b3af913dce253a676e4acf2624616f56a7813e4c87ff91a",
+              "expected_sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84",
+              "actual_sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "pixel_bundle_review",
+              "expected_sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8",
+              "actual_sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8",
               "status": "PASS"
             }
           ]
@@ -75,7 +82,7 @@
           "details": [
             "Handling records do not establish scientific support or resolve an Assessment.",
             "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
-            "physical_identity_review: unknown; subject=followup_snapshot; context=tic382044802_followup; follow_ups=none; decisions=followup_interpretation@1"
+            "physical_identity_review: unknown; subject=followup_snapshot; context=tic382044802_followup; follow_ups=none; decisions=followup_interpretation@2"
           ]
         },
         {
@@ -98,12 +105,14 @@
         "radio_products",
         "followup_checks",
         "followup_review",
-        "method_sources"
+        "method_sources",
+        "pixel_bundle_sources",
+        "pixel_bundle_checks"
       ],
       "decisions": [
         {
           "id": "followup_interpretation",
-          "revision": "1",
+          "revision": "2",
           "question": "How should the candidate and diagnostic products be used?",
           "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
           "options": [
@@ -119,33 +128,39 @@
           "selected": "provisional",
           "reasons": [
             "The user selected the Kawahara-style individual-pulse method used for TIC 272090787.",
-            "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature."
+            "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature.",
+            "The complete pixel bundle and scoped offline/cache checks are now recorded; source/companion interpretation is unchanged."
           ],
           "basis": [
             {
               "kind": "assessment",
               "id": "pixel_record_review",
-              "sha256": "c959639fe0a4442547ba9a02be33b38d5cedfeaf1767e6e7600ad9f27a14baf2"
+              "sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60"
             },
             {
               "kind": "assessment",
               "id": "sky_context_review",
-              "sha256": "445125d6d01cbe5442a2b02970458132ce03057679ee584355214f74d8ee3c67"
+              "sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29"
             },
             {
               "kind": "assessment",
               "id": "sed_check_review",
-              "sha256": "890dcc1e1b8b53ad82a963d13745908221eda36d712c86a733c499f52acd2c4e"
+              "sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20"
             },
             {
               "kind": "assessment",
               "id": "radio_check_review",
-              "sha256": "5018fd964d1c7943ddcd722f3fbb77787530650084ea891dedcccb9b505218a5"
+              "sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974"
             },
             {
               "kind": "assessment",
               "id": "physical_identity_review",
-              "sha256": "fb97df43c117f4969b3af913dce253a676e4acf2624616f56a7813e4c87ff91a"
+              "sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84"
+            },
+            {
+              "kind": "assessment",
+              "id": "pixel_bundle_review",
+              "sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8"
             }
           ],
           "limitations": [
@@ -291,6 +306,33 @@
           "origin": "reviewed",
           "equation_pins": [],
           "binding_pins": []
+        },
+        {
+          "id": "pixel_bundle_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "isolated_pixel_bundle_check",
+            "revision": "1",
+            "description": "Copy only manifest-listed Git-tracked files to a temporary directory; compare offline Figure 1 and restore a missing image using an original ZIP fixture."
+          },
+          "evidence": [
+            "pixel_bundle_sources",
+            "pixel_bundle_checks"
+          ],
+          "reasons": [
+            "330 file hashes matched. All 17 existing local Python sources and the validator parse.",
+            "With raw TESS images absent and downloads disabled, the regenerated Figure 1 PNG and sky metadata exactly match the saved products.",
+            "Cached metadata with missing FITS triggers retrieval through the local ZIP fixture; a missing reduced NPZ is regenerated with arrays agreeing at 1e-12 relative/absolute tolerance.",
+            "34 raw TESS FITS (369.35 MiB) stay untracked with original request URLs and SHA-256 values recorded."
+          ],
+          "kind": "evidence_support",
+          "claim": "pixel_bundle",
+          "claim_revision": "1",
+          "status": "supported",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
         }
       ],
       "handling": [
@@ -305,7 +347,7 @@
           "decisions": [
             {
               "id": "followup_interpretation",
-              "revision": "1"
+              "revision": "2"
             }
           ],
           "handling_recorded": true

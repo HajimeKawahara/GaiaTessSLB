@@ -41,7 +41,11 @@ def inspect(e):
     if allowed_bits not in (0,2048):raise ValueError('Unsupported image quality exception')
     if cache.exists():
         cached=json.loads(cache.read_text())
-        if cached.get('complete') and cached.get('allowed_quality_bits',0)==allowed_bits:return cached
+        # Metadata can be tracked while large TESS cutouts are omitted from a clone.
+        if (cached.get('complete') and cached.get('allowed_quality_bits',0)==allowed_bits
+                and cached.get('cutout_path') and (ROOT/cached['cutout_path']).is_file()
+                and (PIX/(key+'.npz')).is_file()):
+            return cached
     row=TARGETS[e['source_id']];ra=float(row['ra']);dec=float(row['dec']);sector=int(e['sector'])
     zpath=RAW/'tesscut'/f"vet_tic{e['tic_id']}_s{sector:04d}_9x9.zip"
     url='https://mast.stsci.edu/tesscut/api/v0.1/astrocut?'+urlencode({'ra':ra,'dec':dec,'x':9,'y':9,'units':'px','sector':sector})
