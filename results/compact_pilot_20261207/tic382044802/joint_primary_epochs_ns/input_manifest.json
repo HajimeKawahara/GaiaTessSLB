@@ -1,0 +1,460 @@
+{
+  "astrometry_ccds": 681,
+  "astrometry_doc": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html",
+  "astrometry_noise": "centroid_pos_error_al already contains IPD and calibration noise; do not re-add AGIS source excess noise. Additional white and transit-correlated noise inferred.",
+  "astrometry_reference": "AL = East*sin(theta) + North*cos(theta) + parallax_factor*parallax; original local tangent point retained.",
+  "astrometry_transits": 77,
+  "bin_minutes": 10.0,
+  "events": [
+    {
+      "center": 1345.3125657830751,
+      "cycle": 0,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits",
+      "points": 281,
+      "sector": 1
+    },
+    {
+      "center": 1388.7230434987755,
+      "cycle": 2,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits",
+      "points": 284,
+      "sector": 3
+    },
+    {
+      "center": 1432.1335212144756,
+      "cycle": 4,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits",
+      "points": 288,
+      "sector": 4
+    },
+    {
+      "center": 1453.8387600723258,
+      "cycle": 5,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits",
+      "points": 285,
+      "sector": 5
+    },
+    {
+      "center": 1475.5439989301758,
+      "cycle": 6,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits",
+      "points": 268,
+      "sector": 6
+    },
+    {
+      "center": 1497.249237788026,
+      "cycle": 7,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits",
+      "points": 286,
+      "sector": 7
+    },
+    {
+      "center": 1518.9544766458762,
+      "cycle": 8,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+      "points": 259,
+      "sector": 8
+    },
+    {
+      "center": 1540.6597155037264,
+      "cycle": 9,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+      "points": 287,
+      "sector": 8
+    },
+    {
+      "center": 1562.3649543615766,
+      "cycle": 10,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits",
+      "points": 285,
+      "sector": 9
+    },
+    {
+      "center": 1605.7754320772767,
+      "cycle": 12,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits",
+      "points": 282,
+      "sector": 11
+    },
+    {
+      "center": 1649.1859097929769,
+      "cycle": 14,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+      "points": 286,
+      "sector": 12
+    },
+    {
+      "center": 2039.8802092342794,
+      "cycle": 32,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 27
+    },
+    {
+      "center": 2083.2906869499798,
+      "cycle": 34,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 28
+    },
+    {
+      "center": 2104.9959258078297,
+      "cycle": 35,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 29
+    },
+    {
+      "center": 2126.70116466568,
+      "cycle": 36,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits",
+      "points": 244,
+      "sector": 30
+    },
+    {
+      "center": 2148.40640352353,
+      "cycle": 37,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 31
+    },
+    {
+      "center": 2191.8168812392305,
+      "cycle": 39,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 32
+    },
+    {
+      "center": 2213.5221200970805,
+      "cycle": 40,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits",
+      "points": 193,
+      "sector": 33
+    },
+    {
+      "center": 2235.2273589549304,
+      "cycle": 41,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits",
+      "points": 284,
+      "sector": 34
+    },
+    {
+      "center": 2256.932597812781,
+      "cycle": 42,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+      "points": 271,
+      "sector": 35
+    },
+    {
+      "center": 2278.637836670631,
+      "cycle": 43,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+      "points": 287,
+      "sector": 35
+    },
+    {
+      "center": 2300.3430755284808,
+      "cycle": 44,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits",
+      "points": 284,
+      "sector": 36
+    },
+    {
+      "center": 2343.753553244181,
+      "cycle": 46,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 38
+    },
+    {
+      "center": 2365.458792102031,
+      "cycle": 47,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 39
+    },
+    {
+      "center": 2387.1640309598815,
+      "cycle": 48,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 39
+    },
+    {
+      "center": 2973.205480121835,
+      "cycle": 75,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 61
+    },
+    {
+      "center": 3016.6159578375355,
+      "cycle": 77,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 63
+    },
+    {
+      "center": 3038.3211966953854,
+      "cycle": 78,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 63
+    },
+    {
+      "center": 3060.0264355532354,
+      "cycle": 79,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 64
+    },
+    {
+      "center": 3103.436913268936,
+      "cycle": 81,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 66
+    },
+    {
+      "center": 3146.847390984636,
+      "cycle": 83,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits",
+      "points": 234,
+      "sector": 67
+    },
+    {
+      "center": 3190.2578687003365,
+      "cycle": 85,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits",
+      "points": 288,
+      "sector": 69
+    },
+    {
+      "center": 3667.7731235730394,
+      "cycle": 107,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+      "points": 288,
+      "sector": 87
+    },
+    {
+      "center": 3689.4783624308893,
+      "cycle": 108,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+      "points": 143,
+      "sector": 87
+    },
+    {
+      "center": 3711.1836012887397,
+      "cycle": 109,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits",
+      "points": 257,
+      "sector": 88
+    },
+    {
+      "center": 3754.59407900444,
+      "cycle": 111,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits",
+      "points": 258,
+      "sector": 90
+    },
+    {
+      "center": 3863.120273293691,
+      "cycle": 116,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits",
+      "points": 258,
+      "sector": 94
+    },
+    {
+      "center": 3884.825512151541,
+      "cycle": 117,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+      "points": 288,
+      "sector": 95
+    },
+    {
+      "center": 3906.5307510093908,
+      "cycle": 118,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+      "points": 195,
+      "sector": 95
+    },
+    {
+      "center": 3928.235989867241,
+      "cycle": 119,
+      "kind": "primary",
+      "path": "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits",
+      "points": 270,
+      "sector": 96
+    }
+  ],
+  "excluded": [
+    {
+      "cycle": 1,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 2
+    },
+    {
+      "cycle": 3,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 4
+    },
+    {
+      "cycle": 15,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 13
+    },
+    {
+      "cycle": 33,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 28
+    },
+    {
+      "cycle": 38,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 31
+    },
+    {
+      "cycle": 80,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 65
+    },
+    {
+      "cycle": 108,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 88
+    },
+    {
+      "cycle": 115,
+      "reason": "Insufficient primary or baseline coverage; no flux selection.",
+      "sector": 93
+    },
+    {
+      "reason": "QLP alternative photometry excluded from calibrated PDCSAP fit.",
+      "sector": 97
+    },
+    {
+      "reason": "QLP alternative photometry excluded from calibrated PDCSAP fit.",
+      "sector": 98
+    }
+  ],
+  "files": {
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits": "626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits": "15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits": "f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits": "488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits": "5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits": "bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits": "74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits": "b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits": "dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits": "67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits": "7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits": "725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits": "3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits": "857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits": "1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits": "953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits": "52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits": "41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da",
+    "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits": "24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd",
+    "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits": "dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c",
+    "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits": "52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e",
+    "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits": "3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2",
+    "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits": "47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d",
+    "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits": "af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221",
+    "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits": "607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa",
+    "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits": "c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f",
+    "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits": "29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e",
+    "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5",
+    "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits": "34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418",
+    "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits": "fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b",
+    "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits": "50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b",
+    "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits": "4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681",
+    "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits": "b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe",
+    "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits": "1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a",
+    "data/raw/slc6_wd_extension/seq_125_thick.txt": "45435b4430c2ca10f658157a7b8114cd4a13af5a068ccac5cf8422c3f41ec569",
+    "data/raw/slc6_wd_extension/seq_130_thick.txt": "eb742c69f306a56783492680551bafb377d506e4200d2386898710f154e479d6",
+    "data/raw/wd_model/gaia_g_response.xml": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+    "data/raw/wd_model/seq_040_thick.txt": "fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124",
+    "data/raw/wd_model/seq_045_thick.txt": "d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0",
+    "data/raw/wd_model/seq_050_thick.txt": "21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9",
+    "data/raw/wd_model/seq_055_thick.txt": "53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905",
+    "data/raw/wd_model/seq_060_thick.txt": "fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6",
+    "data/raw/wd_model/seq_065_thick.txt": "18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b",
+    "data/raw/wd_model/seq_070_thick.txt": "d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9",
+    "data/raw/wd_model/seq_075_thick.txt": "262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8",
+    "data/raw/wd_model/seq_080_thick.txt": "8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c",
+    "data/raw/wd_model/seq_085_thick.txt": "726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187",
+    "data/raw/wd_model/seq_090_thick.txt": "72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4",
+    "data/raw/wd_model/seq_095_thick.txt": "9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc",
+    "data/raw/wd_model/seq_100_thick.txt": "698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871",
+    "data/raw/wd_model/seq_105_thick.txt": "0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc",
+    "data/raw/wd_model/seq_110_thick.txt": "d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f",
+    "data/raw/wd_model/seq_115_thick.txt": "a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747",
+    "data/raw/wd_model/seq_120_thick.txt": "344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c",
+    "data/raw/wd_model/tess_response.xml": "be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038",
+    "results/compact_pilot_20261207/gaia_parameters.csv": "e801868de848a918b28d8bc420b4f717f83ad8e3de77828ad9fcf51d71aa8df1",
+    "results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_astrometry.ecsv": "abafc379437918149389ae259b299cb466995582b77fb6cc126e58c9ec8904bd",
+    "results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_astrometry_af.csv": "f998e675892ca6ca37dd01ae3f23215939685b9c0cd332c016ea9ad3005db1fc",
+    "results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_rv_valid.csv": "5fc4c965574fcdb6919bd432b874f87182e271ec1768449f11809ac0a903c215"
+  },
+  "gaia": "Epoch RV and AF CCD astrometry only. No catalogue orbital/parallax likelihood; catalogue supplies initializer, broad stellar priors, and tentative parallax zero-point prior.",
+  "half_window_days": 1.0,
+  "model_reference_btjd": 2365.458792102031,
+  "phot_event_count": 40,
+  "phot_points": 10877,
+  "photometry": "QUALITY=0 native PDCSAP, original errors; no detrending, no flux clipping, no secondary exposures. Integrated 10-minute bins reject internal cadence gaps.",
+  "rv_points": 31,
+  "selection_ephemeris": {
+    "epoch_btjd": 1345.3125657830751,
+    "period_days": 21.705238857850134
+  },
+  "source_id": "4763604543604790272",
+  "star": {
+    "mass": 1.362198,
+    "radius": 1.6083181,
+    "teff": 6630.0854
+  },
+  "stellar_priors": "Independent Gaussian FLAME mass/radius with 15% floors; teff with 200 K floor. Conditional stellar assumptions, not independent dynamical mass data.",
+  "target": "SLC6 / TIC 382044802"
+}

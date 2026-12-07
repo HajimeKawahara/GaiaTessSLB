@@ -100,6 +100,21 @@ a new formal MCEG assessment or transfer the TIC 272090787 model's support.
 The observational follow-up contract above and its physical-identity status
 remain the earlier scoped record.
 
+The separate [NS-limit fit index](evidence/20261208/tic382044802/ns_joint_primary_epochs.json)
+records a GPU refit with the compact object's geometric shadow and optical
+flux set to zero. It uses the identical primary/epoch-RV/epoch-AL inputs and
+primary-star priors, but extends the free companion-mass prior to
+0.400001–3 solar masses. Temperatures integrate out; no NS mass-population
+or equation-of-state prior is added. Four A100 chains retain 3,250 draws each:
+zero divergences/depth-limit hits, maximum rank R-hat 1.00561 and minimum
+bulk/tail ESS 1089/470. The companion mass is 1.025 (+0.075 / −0.078) solar
+masses and the primary radius is 1.652 (+0.098 / −0.104) solar radii, with
+16–84% intervals. The numerical preflight, complete
+sampling history, saved state, source snapshots and WD/NS comparison are
+hashed separately. This case does not replace the frozen WD fit or establish
+a neutron-star identity. It adds no formal MCEG assessment and has not been
+inserted into the manuscript.
+
 ## TIC 272090787 joint models
 
 The active differentiable model is

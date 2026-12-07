@@ -1,0 +1,176 @@
+{
+  "all_passed": true,
+  "checks": {
+    "12km_shadow_negligible": true,
+    "dark_photocentre_is_primary": true,
+    "exposure_quadrature_budget": true,
+    "finite_actual_data_gradients": true,
+    "finite_circular_gradients": true,
+    "finite_difference_gradients": true,
+    "independent_wd_shadow_and_dilution_removal": true,
+    "ns_mass_above_wd_grid_supported": true,
+    "primary_only_same_data": true,
+    "reflection_invariants": true,
+    "same_kepler_positions": true,
+    "transform_jacobian_once": true,
+    "transform_roundtrip": true
+  },
+  "details": {
+    "12km_radius_central_shadow_bound_ppm": 0.00013688658674592728,
+    "exposure_quadrature": [
+      {
+        "cosi": 0.002,
+        "max_ppm": 0.043242664560239064,
+        "weighted_square": 3.8564775719036365e-07
+      },
+      {
+        "cosi": 0.010455216858224762,
+        "max_ppm": 0.04355228999664007,
+        "weighted_square": 3.1892454038004505e-07
+      },
+      {
+        "cosi": 0.03,
+        "max_ppm": 0.014491006838923681,
+        "weighted_square": 4.8859193960881004e-08
+      }
+    ],
+    "gradients": {
+      "cosi": {
+        "autodiff": -1.5657078623963911,
+        "finite_difference": -1.5657089534215627,
+        "relative_error": 6.968255047721816e-07
+      },
+      "gamma": {
+        "autodiff": -0.5582691025204048,
+        "finite_difference": -0.5582693120231852,
+        "relative_error": 2.095027803461491e-07
+      },
+      "h": {
+        "autodiff": 5.195438829134581,
+        "finite_difference": 5.195389167056419,
+        "relative_error": 9.558784117200083e-06
+      },
+      "k": {
+        "autodiff": -0.10678770268129037,
+        "finite_difference": -0.106788138509728,
+        "relative_error": 4.35828437631014e-07
+      },
+      "lambda0": {
+        "autodiff": 5.397918317130546,
+        "finite_difference": 5.397869608714245,
+        "relative_error": 9.023555644730215e-06
+      },
+      "log_astrom_transit": {
+        "autodiff": -0.5494429821272492,
+        "finite_difference": -0.5494428478414193,
+        "relative_error": 1.3428582990027138e-07
+      },
+      "log_astrom_white": {
+        "autodiff": -0.6201569431299297,
+        "finite_difference": -0.6201571522979066,
+        "relative_error": 2.0916797682790644e-07
+      },
+      "log_phot_jitter": {
+        "autodiff": -4.714315548211727,
+        "finite_difference": -4.714315946330316,
+        "relative_error": 8.444886337777752e-08
+      },
+      "log_red_amp": {
+        "autodiff": 17.82655608607017,
+        "finite_difference": 17.82655599527061,
+        "relative_error": 5.093499800662774e-09
+      },
+      "log_red_tau": {
+        "autodiff": -3.72578801437631,
+        "finite_difference": -3.7257879739627238,
+        "relative_error": 1.0846990247256089e-08
+      },
+      "log_rv_jitter": {
+        "autodiff": 2.429442066402736,
+        "finite_difference": 2.429442247375846,
+        "relative_error": 7.449163424555106e-08
+      },
+      "m1": {
+        "autodiff": 0.6675606699573262,
+        "finite_difference": 0.667560743750073,
+        "relative_error": 7.379274680197057e-08
+      },
+      "m2": {
+        "autodiff": 1.6805388605039169,
+        "finite_difference": 1.6805392078822476,
+        "relative_error": 2.067065147562808e-07
+      },
+      "node": {
+        "autodiff": -0.23327671531109004,
+        "finite_difference": -0.23327665985561905,
+        "relative_error": 5.545547099305992e-08
+      },
+      "parallax": {
+        "autodiff": 2.5560255686754063,
+        "finite_difference": 2.556025719968602,
+        "relative_error": 5.9190799029311234e-08
+      },
+      "period": {
+        "autodiff": -3.1914684771117288,
+        "finite_difference": -3.191467840224504,
+        "relative_error": 1.9955930296789518e-07
+      },
+      "q1": {
+        "autodiff": 1.576595649365734,
+        "finite_difference": 1.576596332597546,
+        "relative_error": 4.3335893530482276e-07
+      },
+      "q2": {
+        "autodiff": 0.27786782455076636,
+        "finite_difference": 0.2778677298920229,
+        "relative_error": 9.465874345471192e-08
+      },
+      "r1": {
+        "autodiff": -3.671253270939937,
+        "finite_difference": -3.671250669867731,
+        "relative_error": 7.084970754293378e-07
+      },
+      "third_light": {
+        "autodiff": -0.9214448900119745,
+        "finite_difference": -0.921444734558463,
+        "relative_error": 1.5545351150780817e-07
+      }
+    },
+    "pulse_removal_max_error_ppm": 2.220446049250313e-10
+  },
+  "input_manifest_sha256": "f46964eee6b10e5f4a266c41d8f78780ffafbf5d4b4a10f11d6b296ee5a54934",
+  "runtime": {
+    "backend": "gpu",
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "devices": [
+      "cuda:0"
+    ],
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "source_sha256": {
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "run_slb6_ns.py": "f79beb9c563cf5138bb268487173091abd04fa8aa4dafa4b543859d4b101eaee",
+    "slb6_ns.py": "4204a5f47fa70aad62347bfa04a973a071874b8024d12618e2700001dadc3f63",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/run.py": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a",
+    "slc6_parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e"
+  }
+}

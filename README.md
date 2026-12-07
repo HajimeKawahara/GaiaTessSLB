@@ -142,6 +142,73 @@ The final source snapshot, run states and continuation lineage are saved with
 the posterior. The two added 1.25/1.30-solar-mass cooling tracks are isolated in
 `data/raw/slc6_wd_extension/`, preserving the original cooling-grid inputs.
 
+### SLB6: separate NS-limit fit
+
+The [NS case definition](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/fit_definition.json)
+sets the compact object's geometric shadow and TESS/G flux to zero. The
+astrometric photocentre is consequently the luminous primary. The companion
+mass remains free under a uniform **0.400001–3 solar mass** prior, instead of
+the WD cooling grid's upper bound of 1.299999 solar masses. No canonical NS
+mass, NS population distribution or equation-of-state prior is imposed.
+Temperatures integrate out because the dark-companion likelihood does not
+depend on them.
+
+This case uses exactly the same 40 primary windows, 31 RV epochs and 681 AF
+CCDs as the WD fit, with the same primary mass/radius priors, shared orbit,
+light travel, limb darkening, third light, noise models and nuisance
+marginalization. Secondary and SED data are excluded. The
+[13-check preflight](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/preflight.json)
+verifies the pulse against independent removal of WD occultation/dilution,
+gradients and exposure integration. An illustrative 12-km NS produces at most
+0.00014 ppm of central geometric shadow at the reference parameters.
+
+Four vectorized A100 NUTS chains retained **3,250 draws each**, after 1,000
+warm-up steps, with two consecutive passing checkpoints. Final diagnostics
+are **zero divergences/depth-limit hits**, maximum rank R-hat **1.00561**,
+minimum bulk/tail ESS **1089/470**, and E-BFMI **0.822–0.916**.
+
+| Quantity | WD model | NS limit |
+| --- | --- | --- |
+| Compact object mass (solar masses) | 1.034 (+0.070 / −0.066) | 1.025 (+0.075 / −0.078) |
+| Primary mass (solar masses) | 1.372 (+0.177 / −0.159) | 1.350 (+0.192 / −0.187) |
+| Primary radius (solar radii) | 1.602 (+0.104 / −0.090) | 1.652 (+0.098 / −0.104) |
+| Primary impact parameter | 0.285 (+0.102 / −0.154) | 0.379 (+0.068 / −0.095) |
+| Primary peak, ten-minute exposure (ppm) | 303 ± 18 | 304 ± 19 |
+
+Intervals are the 16th–84th posterior percentiles. The companion mass changes
+little; the median primary radius increases by about 3%. Removing the WD
+shadow does not make the inferred companion mass a canonical 1.4 solar masses.
+At the fixed WD representative draw, removing shadow and optical dilution
+changes the primary curve by up to 26.1 ppm. The refit adjusts radius and
+impact parameter while retaining nearly the same net pulse height.
+
+The separate [posterior analysis](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/analysis.json),
+[WD/NS comparison table](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/wd_ns_comparison.csv),
+[joint fit figure](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/joint_fit_ns.png)
+and [mass comparison](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/wd_ns_mass_comparison.png)
+are stored under `joint_primary_epochs_ns/`. The solid NS and dashed WD
+curves are representative posterior draws, not maximum-likelihood fits.
+These conditional results do not identify the companion as a neutron star.
+The [saved-product validation](results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/validation.json)
+passes all 21 checks, including 59 input-file hashes, both posterior summaries,
+all displayed residuals and preservation of 27 earlier WD/figure products.
+
+The sampler requires a GPU and refuses to overwrite an existing posterior:
+
+```bash
+# Initial run, before the NS posterior exists:
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false .venv-nuts/bin/python run_slb6_ns.py
+# Regenerate the analysis from a completed saved run:
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false .venv-nuts/bin/python analyze_slb6_ns.py
+# Recheck the saved products and rebuild the separate evidence index:
+.venv-nuts/bin/python finalize_slb6_ns.py --run-log results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/sampling.log
+```
+
+`--resume --max-samples N` continues the saved four chains to a larger total
+draw count if needed. Sampling source snapshots, RNG/state, diagnostics and
+input hashes are retained with the NS result. The frozen WD posterior and
+`doc_SLB6` figures retain their earlier model definition.
+
 ### Pixel localization of TIC 382044802
 
 See [README_pixels.md](README_pixels.md) for the included analysis code, a minimal

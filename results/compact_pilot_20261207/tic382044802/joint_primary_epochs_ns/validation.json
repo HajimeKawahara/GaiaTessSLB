@@ -1,0 +1,35 @@
+{
+  "target": "TIC 382044802 / SLB6",
+  "all_passed": true,
+  "checks": {
+    "completed_gpu_run": true,
+    "two_successive_passing_checkpoints": true,
+    "checkpoint_matches_saved_result": true,
+    "preflight_13_passed": true,
+    "sampling_sources_unchanged": true,
+    "sampling_source_snapshots_match": true,
+    "analysis_source_matches": true,
+    "input_manifests_identical": true,
+    "original_inputs_unchanged": true,
+    "posterior_hash_matches_analysis": true,
+    "twenty_parameters_without_temperatures": true,
+    "four_chains_with_all_retained_draws": true,
+    "finite_saved_arrays": true,
+    "mass_prior_not_limited_to_wd_grid": true,
+    "posterior_summary_reproduces": true,
+    "analysis_diagnostics_reproduced": true,
+    "comparison_matches_both_posteriors": true,
+    "primary_points.csv_rows_and_residuals": true,
+    "epoch_rv_fit.csv_rows_and_residuals": true,
+    "epoch_astrometry_fit.csv_rows_and_residuals": true,
+    "original_wd_and_manuscript_figure_products_unchanged": true
+  },
+  "selected_input_files": 59,
+  "unchanged_prior_product_files": 27,
+  "figure_table_rows": {
+    "primary_points.csv": 10877,
+    "epoch_rv_fit.csv": 31,
+    "epoch_astrometry_fit.csv": 77
+  },
+  "scope": "Saved-product integrity, posterior-summary reproduction and numerical sampling checks. No physical-identity assessment or Bayes factor."
+}

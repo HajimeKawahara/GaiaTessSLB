@@ -1,0 +1,253 @@
+{
+  "target": "TIC 382044802 / SLB6",
+  "case": "NS / dark pointlike compact companion",
+  "recorded_utc": "2026-12-07T23:18:06.336916+00:00",
+  "status": "Completed; scoped sampling diagnostics passed",
+  "data": "Same 40 TESS primary windows / 10877 points, 31 Gaia epoch RVs, 681 AF CCDs / 77 transits as the WD case.",
+  "model_scope": "Conditional dark-companion fit compatible with the NS optical limit; it does not identify the object as a neutron star. The broad mass bounds are not an astrophysical NS mass distribution.",
+  "differences_from_wd": [
+    "No geometric shadow; companion radius set to zero.",
+    "No companion TESS or Gaia light; photocentre equals luminous primary.",
+    "No WD cooling grid or companion-temperature parameter. Primary temperature integrates out because it has no likelihood dependence.",
+    "Uniform companion mass bounds extended from 0.400001--1.299999 to 0.400001--3 solar masses. No NS population or EOS prior."
+  ],
+  "diagnostics": {
+    "consecutive_passing_checkpoints": 2,
+    "divergences": 0,
+    "e_bfmi_by_chain": [
+      0.8224486884006974,
+      0.8588562571360531,
+      0.8948146735214001,
+      0.9156083688591238
+    ],
+    "max_rank_rhat": 1.0056106561655256,
+    "mean_accept_probability": 0.9450995261274497,
+    "mean_num_steps": 17.175384615384615,
+    "min_bulk_ess": 1089.329805830183,
+    "min_tail_ess": 470.4821718838542,
+    "passes_scoped_thresholds": true,
+    "tree_depth_limit_hits": 0
+  },
+  "chains": 4,
+  "draws_per_chain": 3250,
+  "runtime": {
+    "backend": "gpu",
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "devices": [
+      "cuda:0"
+    ],
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "elapsed_seconds": 3340.552007764578,
+  "comparison_with_wd": [
+    {
+      "median_change": -1.6377872213979572e-07,
+      "ns_median": 21.705308679051313,
+      "ns_p16": 21.705264142980905,
+      "ns_p84": 21.705351439445472,
+      "parameter": "period",
+      "wd_median": 21.705308842830036,
+      "wd_p16": 21.705264390112497,
+      "wd_p84": 21.705351687750145
+    },
+    {
+      "median_change": -0.02209386697754101,
+      "ns_median": 1.349820224296143,
+      "ns_p16": 1.1628801060538578,
+      "ns_p84": 1.5416919161956288,
+      "parameter": "m1",
+      "wd_median": 1.371914091273684,
+      "wd_p16": 1.213126694430957,
+      "wd_p84": 1.5484948509249081
+    },
+    {
+      "median_change": -0.008839112972570007,
+      "ns_median": 1.0248201581415959,
+      "ns_p16": 0.9470066670567968,
+      "ns_p84": 1.1001905707493462,
+      "parameter": "m2",
+      "wd_median": 1.033659271114166,
+      "wd_p16": 0.9680476218593889,
+      "wd_p84": 1.1035209966526327
+    },
+    {
+      "median_change": 0.04922251877234318,
+      "ns_median": 1.6515014721575871,
+      "ns_p16": 1.547788566304201,
+      "ns_p84": 1.7490552062997817,
+      "parameter": "r1",
+      "wd_median": 1.602278953385244,
+      "wd_p16": 1.511868124016866,
+      "wd_p84": 1.7059550702554371
+    },
+    {
+      "median_change": -3.514352180919965e-05,
+      "ns_median": 0.007462521864219909,
+      "ns_p16": 0.0036003987698752424,
+      "ns_p84": 0.012569863883086053,
+      "parameter": "e",
+      "wd_median": 0.0074976653860291086,
+      "wd_p16": 0.0035906288524347662,
+      "wd_p84": 0.012796285714193435
+    },
+    {
+      "median_change": -0.006622382223781642,
+      "ns_median": 43.9394598612611,
+      "ns_p16": 43.73004593894253,
+      "ns_p84": 44.15592951454437,
+      "parameter": "K_kms",
+      "wd_median": 43.94608224348488,
+      "wd_p16": 43.7393897349958,
+      "wd_p84": 44.16100052677821
+    },
+    {
+      "median_change": -0.00042823218639576055,
+      "ns_median": 4.328126954386102,
+      "ns_p16": 4.308089639565605,
+      "ns_p84": 4.348627101611011,
+      "parameter": "parallax",
+      "wd_median": 4.328555186572498,
+      "wd_p16": 4.308039211414542,
+      "wd_p84": 4.348730656157594
+    },
+    {
+      "median_change": 0.09354544689423844,
+      "ns_median": 0.378584107933177,
+      "ns_p16": 0.2837997189428959,
+      "ns_p84": 0.4464588799989621,
+      "parameter": "primary_impact_parameter",
+      "wd_median": 0.28503866103893855,
+      "wd_p16": 0.1310654581686429,
+      "wd_p84": 0.3874117093835253
+    },
+    {
+      "median_change": 1.2612898401847588,
+      "ns_median": 304.01581280769165,
+      "ns_p16": 285.45024351644435,
+      "ns_p84": 322.4743450270983,
+      "parameter": "primary_peak_10min_ppm",
+      "wd_median": 302.7545229675069,
+      "wd_p16": 284.6153209499505,
+      "wd_p84": 320.8971880380502
+    },
+    {
+      "median_change": 0.00017689871350662356,
+      "ns_median": 0.3794655224620174,
+      "ns_p16": 0.3769869623029465,
+      "ns_p84": 0.3819950657962769,
+      "parameter": "photocenter_mas",
+      "wd_median": 0.3792886237485108,
+      "wd_p16": 0.376772005678956,
+      "wd_p84": 0.3818482694735501
+    }
+  ],
+  "source_sha256": {
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "run_slb6_ns.py": "f79beb9c563cf5138bb268487173091abd04fa8aa4dafa4b543859d4b101eaee",
+    "slb6_ns.py": "4204a5f47fa70aad62347bfa04a973a071874b8024d12618e2700001dadc3f63",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/run.py": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a",
+    "slc6_parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e"
+  },
+  "analysis_source_sha256": "63cdaee227047df530582b769db791cc11c04ec7f9f15ef84527099d48dabea8",
+  "finalization_source_sha256": "663cdb2f551214ef114838f61140f75e041aba13a716ba1dacf58848bda2ffb6",
+  "products_sha256": {
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/analysis.json": "6c567f8fc1b87403d226bd26fa0b2f5b1a2fae0b40a9294d0683fad4f895fd88",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/analysis_source.py": "63cdaee227047df530582b769db791cc11c04ec7f9f15ef84527099d48dabea8",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/derived_samples.npz": "2c5a77f014d49635c77e3ae7b0c6eb5bb4b58b72bf22c3c87d2004d90417291f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/derived_summary.csv": "ef3775993d098d6d9e8e19b3fb37d517bfd1a916db36499cf976e6f1ad80cf0c",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/epoch_astrometry_fit.csv": "ee3d305d66da7fee84cf26acf8b4c7bc6fe0220f1233405d14b8d2b209ad9b3f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/epoch_rv_fit.csv": "582f437775dfbeaa569e1c071c9b1ce3d01994a2ce4c3e196843d8c110c6757d",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/joint_fit_ns.pdf": "dc6b989442891911f767b526f1a07a1301973b306208eea5527407ca639d54a5",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/joint_fit_ns.png": "a37d07f0002bc2dbd04b9f17949ce9f8e504248464e7c6879c3e6225b83724a1",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/posterior_summary.csv": "48606ee89e954b011e47aeaad511b5cfeb151a31d3435950252ae41a7c5283b3",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/primary_bins.csv": "7a213a27c94bf3d1ee4f2684ed302f4f70638b7d42ae62f99c1121973682b4f5",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/primary_model_comparison.csv": "ed2a0f7426a07ef656869012209e1c9fd80f663c467f1e099ea81702246905fc",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/primary_points.csv": "e2b52286575a4ff8c7b0443c5ef27d4fd646e2b7805877ff9df031958556961d",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/traces.png": "45c73d477f451ddeff9b30bbd62eca01fb13a620aad26c9f2379f2879d5d1df1",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/wd_ns_comparison.csv": "a5d91fec62bb560ac101c39a41dc8406ea7ccbf34073ef928e4d56ea908a7135",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/wd_ns_mass_comparison.pdf": "4ec9204b4797e031ada554ff06b433ae2c77fba9d0f803d05301424731b768c3",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/wd_ns_mass_comparison.png": "a55fbe8c75a51427a61cd1ec5d51a7ddac07bbf054adeba38c62ae11822c2cc0",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/checkpoint_history.json": "72bd3404a8b274a062fa32998e6c05e020f7fd0f26f5ef3e454b4a2f956650c3",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/fit_definition.json": "aaf8237f9ecd1606c92ba1a114e00e2491c001449fdfaa79107311d0c93be6fc",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/initial_metric.npz": "7250f1ecc43218b631d04afbe689b7eff844d61ea9805f0209019a68d5821e8f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/initialization.json": "e9690f9043b207c8d97232bfdd3d395ff37e192cbb550cf028471315415673f2",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/input_manifest.json": "2265c89a0ff623806c6773548a01ca4558270a55eca27b65957cb987c052564f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/nuts_gpu_ns_samples.npz": "56ea7a34b769e8baf2069c4124e59aeb27663660c7cdbca7924c2f56aad02df7",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/nuts_gpu_ns_state.pkl": "b925f9e7b076772b3141e42567a36c0e41c6b075ee4a1370bbe23b2ef47ee920",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/nuts_gpu_ns_summary.json": "0f3d3b8a7ef8050e8a049be7f3f69bdc0c56cf20a9658327677a0a0975a261a6",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/preflight.json": "9444aad5cd848535eb54ee3f9bf202fe31fa7c548cffedb51120bd3dab425258",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/sampling.log": "bb59e909d0cb66b16cacb8de65aba5ca5f39958fda365b2df7c771c98fea1dbc",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/finalize_slb6_ns.py": "663cdb2f551214ef114838f61140f75e041aba13a716ba1dacf58848bda2ffb6",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/run_slb6_ns.py": "f79beb9c563cf5138bb268487173091abd04fa8aa4dafa4b543859d4b101eaee",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slb6_ns.py": "4204a5f47fa70aad62347bfa04a973a071874b8024d12618e2700001dadc3f63",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/run.py": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/source_snapshot/slc6_parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/validation.json": "acf892284106fed7d600c9e6bfd94ed715df9493f40c972846752f99241bfa94"
+  },
+  "validation": {
+    "target": "TIC 382044802 / SLB6",
+    "all_passed": true,
+    "checks": {
+      "completed_gpu_run": true,
+      "two_successive_passing_checkpoints": true,
+      "checkpoint_matches_saved_result": true,
+      "preflight_13_passed": true,
+      "sampling_sources_unchanged": true,
+      "sampling_source_snapshots_match": true,
+      "analysis_source_matches": true,
+      "input_manifests_identical": true,
+      "original_inputs_unchanged": true,
+      "posterior_hash_matches_analysis": true,
+      "twenty_parameters_without_temperatures": true,
+      "four_chains_with_all_retained_draws": true,
+      "finite_saved_arrays": true,
+      "mass_prior_not_limited_to_wd_grid": true,
+      "posterior_summary_reproduces": true,
+      "analysis_diagnostics_reproduced": true,
+      "comparison_matches_both_posteriors": true,
+      "primary_points.csv_rows_and_residuals": true,
+      "epoch_rv_fit.csv_rows_and_residuals": true,
+      "epoch_astrometry_fit.csv_rows_and_residuals": true,
+      "original_wd_and_manuscript_figure_products_unchanged": true
+    },
+    "selected_input_files": 59,
+    "unchanged_prior_product_files": 27,
+    "figure_table_rows": {
+      "primary_points.csv": 10877,
+      "epoch_rv_fit.csv": 31,
+      "epoch_astrometry_fit.csv": 77
+    },
+    "scope": "Saved-product integrity, posterior-summary reproduction and numerical sampling checks. No physical-identity assessment or Bayes factor."
+  },
+  "mceg_scope": "Separate evidence index only. No formal MCEG assessment, WD-preferred-model replacement or companion-identity promotion.",
+  "manuscript": "This NS case has not been inserted into doc_SLB6."
+}
