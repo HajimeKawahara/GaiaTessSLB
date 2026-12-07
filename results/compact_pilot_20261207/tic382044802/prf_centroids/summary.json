@@ -1,0 +1,2490 @@
+{
+  "source_id": "4763604543604790272",
+  "tic_id": "382044802",
+  "sector_count": 31,
+  "event_count": 35,
+  "excluded": [
+    {
+      "event_id": "tic382044802_s0012_gaia4763604543604790272_compact_periodic_t1649.185910_d0.209394",
+      "center_btjd": 1649.1859097929769,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    },
+    {
+      "event_id": "tic382044802_s0067_gaia4763604543604790272_compact_periodic_t3146.847391_d0.209394",
+      "center_btjd": 3146.847390984636,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    },
+    {
+      "event_id": "tic382044802_s0088_gaia4763604543604790272_compact_periodic_t3711.183601_d0.209394",
+      "center_btjd": 3711.1836012887397,
+      "reason": "Incomplete quality-zero image pulse/adjacent-baseline windows."
+    }
+  ],
+  "groups": {
+    "all": {
+      "sectors": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        27,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        61,
+        63,
+        64,
+        66,
+        69,
+        87,
+        90,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "event_count": 35,
+      "observed": {
+        "offset_arcsec": [
+          2.3002191305259894,
+          1.0543518340919191
+        ],
+        "fit_success": true,
+        "fit_boundary": false,
+        "peak_fraction_ppm": 388.6746511695942,
+        "formal_amplitude_error_ppm": 14.823947313020732,
+        "chi2": 6709.179942315372
+      },
+      "fixed_reference_centroid": {
+        "peak_fraction_ppm": 386.88902771908374,
+        "formal_amplitude_error_ppm": 14.96528934494157,
+        "chi2": 6728.28772623612
+      },
+      "mock_count": 67,
+      "injection_peak_ppm": 323.23999274648486,
+      "mock_median_offset_arcsec": [
+        1.936948778993857,
+        -2.212902682487864
+      ],
+      "mock_offset_covariance_arcsec2": [
+        [
+          47.961696271607295,
+          -4.243853177999646
+        ],
+        [
+          -4.243853177999646,
+          52.91781646485557
+        ]
+      ],
+      "mock_radius95_arcsec": 16.06096294783148,
+      "observed_radius_from_mock_median_arcsec": 3.287387629168984,
+      "empirical_radial_tail_fraction": 0.7647058823529411,
+      "mock_boundary_fraction": 0.0,
+      "mock_failed_fraction": 0.0,
+      "mocks": [
+        {
+          "offset_arcsec": [
+            -8.722273853909503,
+            -12.644561051754877
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1281.2876527200604,
+          "formal_amplitude_error_ppm": 11.302159195378346,
+          "chi2": 811015.2065504099
+        },
+        {
+          "offset_arcsec": [
+            -32.13802862146796,
+            3.419023710618459
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 348.0424003845538,
+          "formal_amplitude_error_ppm": 5.845488761028719,
+          "chi2": 647812.0299835654
+        },
+        {
+          "offset_arcsec": [
+            1.7775827466870175,
+            0.8422998330769191
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 338.3347715158202,
+          "formal_amplitude_error_ppm": 15.200749317536935,
+          "chi2": 6604.696576341077
+        },
+        {
+          "offset_arcsec": [
+            0.11565457299152285,
+            -3.8110056439436235
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 666.6894741596427,
+          "formal_amplitude_error_ppm": 14.996261618862674,
+          "chi2": 652199.4251923674
+        },
+        {
+          "offset_arcsec": [
+            3.1064708015403064,
+            1.7854856138399695
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 362.596501234732,
+          "formal_amplitude_error_ppm": 14.989515020138537,
+          "chi2": 5346.661440579602
+        },
+        {
+          "offset_arcsec": [
+            1.6249997226776143,
+            -3.126471684360363
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 336.4324151076536,
+          "formal_amplitude_error_ppm": 15.058683239350623,
+          "chi2": 5045.785559824464
+        },
+        {
+          "offset_arcsec": [
+            2.669869354145173,
+            -2.9218513947695404
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 365.3861693361861,
+          "formal_amplitude_error_ppm": 14.999051258132948,
+          "chi2": 11784.673950764858
+        },
+        {
+          "offset_arcsec": [
+            3.009059611022836,
+            -0.2706716331120566
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 456.524664209227,
+          "formal_amplitude_error_ppm": 15.105468612436129,
+          "chi2": 87706.70501171768
+        },
+        {
+          "offset_arcsec": [
+            5.249977974950187,
+            -9.958515860991467
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 446.40094246380426,
+          "formal_amplitude_error_ppm": 13.121317571539656,
+          "chi2": 46332.8872587685
+        },
+        {
+          "offset_arcsec": [
+            -1.1750984111119367,
+            6.597725027379087
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 373.37276154656894,
+          "formal_amplitude_error_ppm": 14.248038345787384,
+          "chi2": 6674.815126735674
+        },
+        {
+          "offset_arcsec": [
+            2.6197573152848785,
+            -5.0876281657335145
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 454.91970966208766,
+          "formal_amplitude_error_ppm": 14.667453212623428,
+          "chi2": 36572.795767904216
+        },
+        {
+          "offset_arcsec": [
+            -1.241380432575005,
+            1.72011296806024
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 331.6127821028212,
+          "formal_amplitude_error_ppm": 15.15164149477048,
+          "chi2": 3984.873546121451
+        },
+        {
+          "offset_arcsec": [
+            -5.100636297384995,
+            -11.073643739897173
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1773.53339545304,
+          "formal_amplitude_error_ppm": 12.539097252436711,
+          "chi2": 1581013.443948305
+        },
+        {
+          "offset_arcsec": [
+            1.3716095028436641,
+            -7.454075268490464
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 494.11127217254824,
+          "formal_amplitude_error_ppm": 14.169523809674322,
+          "chi2": 140328.5702878398
+        },
+        {
+          "offset_arcsec": [
+            2.5102001042203685,
+            -0.807368599219591
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 357.09199482749125,
+          "formal_amplitude_error_ppm": 15.13645485229297,
+          "chi2": 4908.711733225209
+        },
+        {
+          "offset_arcsec": [
+            4.96446137317414,
+            -5.403463485462437
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 333.58299297928613,
+          "formal_amplitude_error_ppm": 14.27697867727051,
+          "chi2": 11804.431258848355
+        },
+        {
+          "offset_arcsec": [
+            1.3551172947462626,
+            2.5135082935540094
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 365.01315853395715,
+          "formal_amplitude_error_ppm": 15.079398396652257,
+          "chi2": 7709.4983100481795
+        },
+        {
+          "offset_arcsec": [
+            -0.18610240744981038,
+            0.4297732855418313
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 418.930543404104,
+          "formal_amplitude_error_ppm": 15.27459418898099,
+          "chi2": 8562.158809116037
+        },
+        {
+          "offset_arcsec": [
+            -2.744175740118295,
+            7.672433390487757
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 406.7283895843174,
+          "formal_amplitude_error_ppm": 13.827775788217103,
+          "chi2": 20570.456705784745
+        },
+        {
+          "offset_arcsec": [
+            5.698802841096801,
+            -7.721091407420893
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 354.5758089008044,
+          "formal_amplitude_error_ppm": 13.63911185764286,
+          "chi2": 49525.94943118105
+        },
+        {
+          "offset_arcsec": [
+            10.510177615303792,
+            -7.205845043445974
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 382.080918173186,
+          "formal_amplitude_error_ppm": 12.576260184480338,
+          "chi2": 16330.158597683636
+        },
+        {
+          "offset_arcsec": [
+            6.5332079762149915,
+            -9.046393536461935
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 366.35530366944516,
+          "formal_amplitude_error_ppm": 13.14859549909868,
+          "chi2": 12714.16110494884
+        },
+        {
+          "offset_arcsec": [
+            -1.6133851921405968,
+            6.178231339369331
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 363.10271808919975,
+          "formal_amplitude_error_ppm": 14.335375688722548,
+          "chi2": 4108.834158603051
+        },
+        {
+          "offset_arcsec": [
+            -0.6919695106045286,
+            -13.351082536499634
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 685.5652372412987,
+          "formal_amplitude_error_ppm": 12.288030772966568,
+          "chi2": 522604.1073521577
+        },
+        {
+          "offset_arcsec": [
+            5.160718203171918,
+            -3.935127039289993
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 525.0870809630544,
+          "formal_amplitude_error_ppm": 14.486619348940271,
+          "chi2": 121313.73725036327
+        },
+        {
+          "offset_arcsec": [
+            -0.5658188314937175,
+            0.6540041026333183
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 348.4008664565581,
+          "formal_amplitude_error_ppm": 15.257166409639748,
+          "chi2": 5186.214344157335
+        },
+        {
+          "offset_arcsec": [
+            -1.8134673183080963,
+            9.198222915263432
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 300.1930732868163,
+          "formal_amplitude_error_ppm": 13.426622922859181,
+          "chi2": 9188.694445304798
+        },
+        {
+          "offset_arcsec": [
+            31.625048126662406,
+            -3.7012161974019437
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 369.2254210762003,
+          "formal_amplitude_error_ppm": 6.63129129662648,
+          "chi2": 733894.4000241862
+        },
+        {
+          "offset_arcsec": [
+            13.739789205538132,
+            -7.434187245452488
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 283.7719528230786,
+          "formal_amplitude_error_ppm": 11.538646725223234,
+          "chi2": 49952.7017610769
+        },
+        {
+          "offset_arcsec": [
+            4.956044762902006,
+            -6.296657793085217
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 396.7175985100563,
+          "formal_amplitude_error_ppm": 14.098177045980837,
+          "chi2": 135330.61053153727
+        },
+        {
+          "offset_arcsec": [
+            -1.5131926667869573,
+            1.541216746495564
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 300.98612739790997,
+          "formal_amplitude_error_ppm": 15.147419365714672,
+          "chi2": 4700.582731143546
+        },
+        {
+          "offset_arcsec": [
+            2.508185814066277,
+            -5.138285425132591
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 424.55725571322176,
+          "formal_amplitude_error_ppm": 14.666810815171848,
+          "chi2": 68362.23401798515
+        },
+        {
+          "offset_arcsec": [
+            11.271305846520542,
+            25.052169565545096
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 460.45214355047017,
+          "formal_amplitude_error_ppm": 6.899118200354836,
+          "chi2": 442562.9647440833
+        },
+        {
+          "offset_arcsec": [
+            6.017744900238624,
+            -7.440103891670542
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 328.21742660023017,
+          "formal_amplitude_error_ppm": 13.64281182059312,
+          "chi2": 26770.928613218988
+        },
+        {
+          "offset_arcsec": [
+            0.7426102197023615,
+            -1.340784232226174
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 285.76391670079136,
+          "formal_amplitude_error_ppm": 15.255550479987232,
+          "chi2": 14965.540397356055
+        },
+        {
+          "offset_arcsec": [
+            1.936948778993857,
+            -6.622112989818435
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 366.79510604233286,
+          "formal_amplitude_error_ppm": 14.379565792241051,
+          "chi2": 23032.246901672162
+        },
+        {
+          "offset_arcsec": [
+            5.225561386899448,
+            4.652088839129572
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 310.2014092777226,
+          "formal_amplitude_error_ppm": 14.136968483153556,
+          "chi2": 7479.095144781606
+        },
+        {
+          "offset_arcsec": [
+            9.428117620233014,
+            9.487435313188922
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 321.8296165538237,
+          "formal_amplitude_error_ppm": 11.774814676100288,
+          "chi2": 38705.57541834342
+        },
+        {
+          "offset_arcsec": [
+            2.7680400541145405,
+            -12.617104983365119
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 443.0807388395018,
+          "formal_amplitude_error_ppm": 12.540934170382265,
+          "chi2": 30491.751433659294
+        },
+        {
+          "offset_arcsec": [
+            2.4368625701934206,
+            -2.5794355710569032
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 353.9973391891263,
+          "formal_amplitude_error_ppm": 15.05878218907361,
+          "chi2": 4053.0287148924217
+        },
+        {
+          "offset_arcsec": [
+            3.2072416175589673,
+            -6.727124994348232
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 421.1849794955032,
+          "formal_amplitude_error_ppm": 14.2489809760036,
+          "chi2": 86606.28130172809
+        },
+        {
+          "offset_arcsec": [
+            -1.6496461363639576,
+            9.863942984327236
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 412.49815927299727,
+          "formal_amplitude_error_ppm": 13.204495179508989,
+          "chi2": 20401.038127751402
+        },
+        {
+          "offset_arcsec": [
+            -1.64703541831365,
+            3.7999685078349708
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 353.68229534874627,
+          "formal_amplitude_error_ppm": 14.851739414015869,
+          "chi2": 4031.5466103052377
+        },
+        {
+          "offset_arcsec": [
+            -0.7919438878667622,
+            6.856662912774381
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 294.8744366858455,
+          "formal_amplitude_error_ppm": 14.191079876864569,
+          "chi2": 5364.623625830582
+        },
+        {
+          "offset_arcsec": [
+            0.3266520236227716,
+            0.5619782474147756
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 369.8689832190356,
+          "formal_amplitude_error_ppm": 15.27907479830762,
+          "chi2": 7476.48935740713
+        },
+        {
+          "offset_arcsec": [
+            5.732267067521602,
+            -4.39490209506531
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 326.9933820736009,
+          "formal_amplitude_error_ppm": 14.301954759854366,
+          "chi2": 7360.951429838826
+        },
+        {
+          "offset_arcsec": [
+            -0.7543359821625943,
+            -0.43557461692611743
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 357.66721081030164,
+          "formal_amplitude_error_ppm": 15.25603700643044,
+          "chi2": 5006.30594444167
+        },
+        {
+          "offset_arcsec": [
+            2.828290506797677,
+            -0.8313677178667267
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 353.6616007978656,
+          "formal_amplitude_error_ppm": 15.124693616102121,
+          "chi2": 4580.731408388866
+        },
+        {
+          "offset_arcsec": [
+            -3.2318874511578337,
+            9.956723389289653
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 318.3035227893755,
+          "formal_amplitude_error_ppm": 13.05874325277446,
+          "chi2": 5251.823726556364
+        },
+        {
+          "offset_arcsec": [
+            1.5659423138094908,
+            -3.4845815400528948
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 296.6315237370933,
+          "formal_amplitude_error_ppm": 14.996995109860038,
+          "chi2": 6696.2838091011345
+        },
+        {
+          "offset_arcsec": [
+            2.8845559053344956,
+            1.0501913743249944
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 333.12216401170696,
+          "formal_amplitude_error_ppm": 15.05823453757157,
+          "chi2": 6955.470395081826
+        },
+        {
+          "offset_arcsec": [
+            0.6134712111468401,
+            -12.206995278719054
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 484.9532526675008,
+          "formal_amplitude_error_ppm": 12.733619006661778,
+          "chi2": 203044.2172538622
+        },
+        {
+          "offset_arcsec": [
+            -11.059500680351595,
+            -12.463408878878885
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1217.2959485838207,
+          "formal_amplitude_error_ppm": 10.754391663890134,
+          "chi2": 775439.5859821261
+        },
+        {
+          "offset_arcsec": [
+            1.5562502359564372,
+            9.024111106633248
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 381.5997276054006,
+          "formal_amplitude_error_ppm": 13.4458735188454,
+          "chi2": 5539.488970759373
+        },
+        {
+          "offset_arcsec": [
+            6.574998927840499,
+            -7.581556998506361
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 358.5899002028861,
+          "formal_amplitude_error_ppm": 13.50076270338362,
+          "chi2": 12240.984086339136
+        },
+        {
+          "offset_arcsec": [
+            5.970231520804106,
+            7.787429724206865
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 337.88323470389116,
+          "formal_amplitude_error_ppm": 13.170737477964973,
+          "chi2": 7655.614805630955
+        },
+        {
+          "offset_arcsec": [
+            5.071585291845666,
+            -10.134405511680908
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 404.2583396610135,
+          "formal_amplitude_error_ppm": 13.09777205623287,
+          "chi2": 13306.13142264949
+        },
+        {
+          "offset_arcsec": [
+            -2.1668836594744705,
+            10.1405872299002
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 411.00554692282856,
+          "formal_amplitude_error_ppm": 13.082199167175638,
+          "chi2": 91424.45153945529
+        },
+        {
+          "offset_arcsec": [
+            4.068472864914669,
+            -4.430539691126668
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 447.86195994308827,
+          "formal_amplitude_error_ppm": 14.58644018572072,
+          "chi2": 117474.79305820573
+        },
+        {
+          "offset_arcsec": [
+            -4.59443146920996,
+            4.488843411105897
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 321.7929895023696,
+          "formal_amplitude_error_ppm": 14.315511028003835,
+          "chi2": 7231.311519444398
+        },
+        {
+          "offset_arcsec": [
+            0.7249118399238342,
+            1.9383705067216357
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 331.19504132202053,
+          "formal_amplitude_error_ppm": 15.171182241289257,
+          "chi2": 5128.328570632487
+        },
+        {
+          "offset_arcsec": [
+            2.4572273102725397,
+            -6.950413465267163
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 434.64667837042606,
+          "formal_amplitude_error_ppm": 14.262395075772163,
+          "chi2": 160499.29189637458
+        },
+        {
+          "offset_arcsec": [
+            0.8864213546748776,
+            2.530907548882245
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 333.48607321690736,
+          "formal_amplitude_error_ppm": 15.099471712938259,
+          "chi2": 4653.4942319281145
+        },
+        {
+          "offset_arcsec": [
+            0.2846701674723221,
+            3.211864983729096
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 331.97779419941554,
+          "formal_amplitude_error_ppm": 15.014900971581495,
+          "chi2": 6124.014229372973
+        },
+        {
+          "offset_arcsec": [
+            2.5652451535037213,
+            -2.212902682487864
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1344.693857278437,
+          "formal_amplitude_error_ppm": 15.05810528898926,
+          "chi2": 1007820.4761035898
+        },
+        {
+          "offset_arcsec": [
+            5.402023845837734,
+            -8.651025209332836
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 289.46387258650765,
+          "formal_amplitude_error_ppm": 13.446190743918187,
+          "chi2": 7673.1678271589035
+        },
+        {
+          "offset_arcsec": [
+            4.2231336267068045,
+            -9.023659558986083
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 465.54575849421195,
+          "formal_amplitude_error_ppm": 13.523700775681059,
+          "chi2": 116011.32730530325
+        }
+      ],
+      "coordinate_injection_check": {
+        "injected_arcsec": [
+          12.0,
+          -8.0
+        ],
+        "recovered_arcsec": [
+          11.99960933825903,
+          -8.00017540150789
+        ],
+        "error_arcsec": 0.00042823157850467575
+      },
+      "fixed_target_with_motion_templates": {
+        "peak_fraction_ppm": 385.72150499976163,
+        "formal_amplitude_error_ppm": 14.973268464346065,
+        "chi2": 6383.450433307255
+      },
+      "motion_template_scope": "Two reference-image gradients per sector, plus planar backgrounds. Fixed source position only; this is a sensitivity check, not a second localization or detection significance."
+    },
+    "early": {
+      "sectors": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        27,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39
+      ],
+      "event_count": 22,
+      "observed": {
+        "offset_arcsec": [
+          3.2017260790502977,
+          0.0043073048066679075
+        ],
+        "fit_success": true,
+        "fit_boundary": false,
+        "peak_fraction_ppm": 406.27169971373496,
+        "formal_amplitude_error_ppm": 18.639083367677053,
+        "chi2": 5490.531089522963
+      },
+      "fixed_reference_centroid": {
+        "peak_fraction_ppm": 394.37509840377703,
+        "formal_amplitude_error_ppm": 18.905518964567026,
+        "chi2": 5530.477225927056
+      },
+      "mock_count": 67,
+      "injection_peak_ppm": 323.23999274648486,
+      "mock_median_offset_arcsec": [
+        2.415217729666256,
+        -2.925638850403549
+      ],
+      "mock_offset_covariance_arcsec2": [
+        [
+          57.03173702456828,
+          8.543994760226079
+        ],
+        [
+          8.543994760226079,
+          59.36259025138775
+        ]
+      ],
+      "mock_radius95_arcsec": 18.518138798773332,
+      "observed_radius_from_mock_median_arcsec": 3.0336743160863433,
+      "empirical_radial_tail_fraction": 0.8823529411764706,
+      "mock_boundary_fraction": 0.0,
+      "mock_failed_fraction": 0.014925373134328358,
+      "mocks": [
+        {
+          "offset_arcsec": [
+            -10.177555934735635,
+            -13.358605238912657
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1965.1217433582601,
+          "formal_amplitude_error_ppm": 13.789970131224482,
+          "chi2": 800639.6739733651
+        },
+        {
+          "offset_arcsec": [
+            36.00818081261447,
+            1.9554161859707728
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 512.5970812047046,
+          "formal_amplitude_error_ppm": 7.411996280258515,
+          "chi2": 643058.2246221721
+        },
+        {
+          "offset_arcsec": [
+            1.7175304534678797,
+            1.7350507029840625
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 287.61923209721107,
+          "formal_amplitude_error_ppm": 19.32697933506416,
+          "chi2": 3947.999619802663
+        },
+        {
+          "offset_arcsec": [
+            -0.33256984114386157,
+            -4.01417554549453
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 904.0339547732472,
+          "formal_amplitude_error_ppm": 19.107781713100113,
+          "chi2": 650588.3151492969
+        },
+        {
+          "offset_arcsec": [
+            5.006452529626946,
+            3.3443992297718164
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 346.6019923496589,
+          "formal_amplitude_error_ppm": 18.445476865777387,
+          "chi2": 3109.9680467207127
+        },
+        {
+          "offset_arcsec": [
+            1.5627950522987992,
+            -2.658172013696185
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 341.2285557202976,
+          "formal_amplitude_error_ppm": 19.31180616841455,
+          "chi2": 2078.4266110923045
+        },
+        {
+          "offset_arcsec": [
+            1.69082107618275,
+            5.878537176036336
+          ],
+          "fit_success": false,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 373.8573069721197,
+          "formal_amplitude_error_ppm": 18.37709583419431,
+          "chi2": 8659.2917237316
+        },
+        {
+          "offset_arcsec": [
+            3.2672613222865547,
+            0.03062786374476607
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 546.5936638542012,
+          "formal_amplitude_error_ppm": 19.240227709048252,
+          "chi2": 86205.57816439941
+        },
+        {
+          "offset_arcsec": [
+            5.0910288324398,
+            -11.459966580338737
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 585.5281360813459,
+          "formal_amplitude_error_ppm": 16.22891645074586,
+          "chi2": 43904.51808579239
+        },
+        {
+          "offset_arcsec": [
+            -1.325613603465195,
+            7.334070957645396
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 392.77087198762894,
+          "formal_amplitude_error_ppm": 17.92989902327671,
+          "chi2": 5204.361484809265
+        },
+        {
+          "offset_arcsec": [
+            3.1096539506629193,
+            -7.5724138811202515
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 549.1423296156883,
+          "formal_amplitude_error_ppm": 17.94888037351947,
+          "chi2": 33528.51088673882
+        },
+        {
+          "offset_arcsec": [
+            -1.2993401157203086,
+            1.5722296311831598
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 329.3433630515799,
+          "formal_amplitude_error_ppm": 19.363804383937048,
+          "chi2": 3041.690104790584
+        },
+        {
+          "offset_arcsec": [
+            -5.202297241056055,
+            -11.449952834931866
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 2733.0497299992985,
+          "formal_amplitude_error_ppm": 15.877061208973624,
+          "chi2": 1568523.8072933517
+        },
+        {
+          "offset_arcsec": [
+            0.990382416661906,
+            -7.042919449899607
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 554.989467785941,
+          "formal_amplitude_error_ppm": 18.254816478617116,
+          "chi2": 134004.40949985528
+        },
+        {
+          "offset_arcsec": [
+            5.443890947588176,
+            -6.101153039909005
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 353.60218914316937,
+          "formal_amplitude_error_ppm": 17.882085585888966,
+          "chi2": 3324.3999559730473
+        },
+        {
+          "offset_arcsec": [
+            -0.7739657432695012,
+            1.0211073209428903
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 316.465609224629,
+          "formal_amplitude_error_ppm": 19.449763891803446,
+          "chi2": 3896.1813105002343
+        },
+        {
+          "offset_arcsec": [
+            1.4449927326916514,
+            3.206915675955133
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 354.69480108167176,
+          "formal_amplitude_error_ppm": 19.112839168960736,
+          "chi2": 1826.2862191548015
+        },
+        {
+          "offset_arcsec": [
+            0.3566113477246049,
+            -2.2730040242035376
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 451.7090362295439,
+          "formal_amplitude_error_ppm": 19.41295834538806,
+          "chi2": 7088.930159274572
+        },
+        {
+          "offset_arcsec": [
+            -2.653631253426692,
+            6.9957244286207905
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 424.9841973175035,
+          "formal_amplitude_error_ppm": 17.911136453859626,
+          "chi2": 18646.717453471218
+        },
+        {
+          "offset_arcsec": [
+            5.092381346803225,
+            -9.394895776164265
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 434.44718177071695,
+          "formal_amplitude_error_ppm": 16.98725393797347,
+          "chi2": 45577.743411723444
+        },
+        {
+          "offset_arcsec": [
+            14.06531267985547,
+            -4.394246624318552
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 355.949303401405,
+          "formal_amplitude_error_ppm": 15.055769903388493,
+          "chi2": 12743.191507281937
+        },
+        {
+          "offset_arcsec": [
+            4.490400611422223,
+            -0.5566245143167614
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 339.6966630516904,
+          "formal_amplitude_error_ppm": 18.995523114175057,
+          "chi2": 3688.2010115791495
+        },
+        {
+          "offset_arcsec": [
+            2.415217729666256,
+            7.172566154437541
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 357.37191411200143,
+          "formal_amplitude_error_ppm": 17.83798185587625,
+          "chi2": 2880.4190005826786
+        },
+        {
+          "offset_arcsec": [
+            -0.6851078728581772,
+            -16.23662129880712
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 893.2872697876618,
+          "formal_amplitude_error_ppm": 14.483746124917905,
+          "chi2": 520568.57961684716
+        },
+        {
+          "offset_arcsec": [
+            5.397848263833129,
+            -4.641434840528921
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 627.6412999442568,
+          "formal_amplitude_error_ppm": 18.28618328266017,
+          "chi2": 119651.88614091152
+        },
+        {
+          "offset_arcsec": [
+            0.31243266059367825,
+            -4.917783085060177
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 335.04511977711996,
+          "formal_amplitude_error_ppm": 18.92091648428452,
+          "chi2": 3167.9085333459147
+        },
+        {
+          "offset_arcsec": [
+            -2.880459080851305,
+            4.731325731307343
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 267.6010538438629,
+          "formal_amplitude_error_ppm": 18.575138666391734,
+          "chi2": 6467.165302897225
+        },
+        {
+          "offset_arcsec": [
+            36.66589535039895,
+            -2.925638850403549
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 502.5764672458483,
+          "formal_amplitude_error_ppm": 7.492805472443217,
+          "chi2": 729837.292410697
+        },
+        {
+          "offset_arcsec": [
+            6.385458762223205,
+            -8.20470154073086
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 459.0056817628815,
+          "formal_amplitude_error_ppm": 17.05327860160729,
+          "chi2": 28447.57624096331
+        },
+        {
+          "offset_arcsec": [
+            5.674083150365505,
+            -7.743679980575462
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 503.77369186413426,
+          "formal_amplitude_error_ppm": 17.406507480074485,
+          "chi2": 132705.01644938844
+        },
+        {
+          "offset_arcsec": [
+            -5.038557114459888,
+            2.1511526077295637
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 292.167789313125,
+          "formal_amplitude_error_ppm": 18.573975252973494,
+          "chi2": 2958.719255572556
+        },
+        {
+          "offset_arcsec": [
+            2.2829430707556817,
+            -7.422323676650042
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 493.6434535923824,
+          "formal_amplitude_error_ppm": 18.09334358054381,
+          "chi2": 61834.552005109304
+        },
+        {
+          "offset_arcsec": [
+            11.883334070739854,
+            28.135262036231794
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 636.0841819683353,
+          "formal_amplitude_error_ppm": 8.030119089955452,
+          "chi2": 435105.4385950833
+        },
+        {
+          "offset_arcsec": [
+            7.8182605105152225,
+            -9.6694431039479
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 399.7503505064336,
+          "formal_amplitude_error_ppm": 16.223086997887155,
+          "chi2": 25018.87262685182
+        },
+        {
+          "offset_arcsec": [
+            -11.71934629490932,
+            -16.23206318705473
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 260.8239440166315,
+          "formal_amplitude_error_ppm": 12.466235238509968,
+          "chi2": 12877.49738735981
+        },
+        {
+          "offset_arcsec": [
+            4.059443904412904,
+            -9.167726904231664
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 439.8450862483359,
+          "formal_amplitude_error_ppm": 17.252286497339433,
+          "chi2": 19974.43690095836
+        },
+        {
+          "offset_arcsec": [
+            3.2142916288743777,
+            0.1984519647903488
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 345.58416858081995,
+          "formal_amplitude_error_ppm": 19.20612621363849,
+          "chi2": 2863.501189367492
+        },
+        {
+          "offset_arcsec": [
+            8.937800260715234,
+            11.445658914959052
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 221.20187802164014,
+          "formal_amplitude_error_ppm": 14.492624369084865,
+          "chi2": 7579.054494244753
+        },
+        {
+          "offset_arcsec": [
+            5.229713135240662,
+            -13.282182788988084
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 352.2346981023648,
+          "formal_amplitude_error_ppm": 15.485234108331344,
+          "chi2": 6842.717979094878
+        },
+        {
+          "offset_arcsec": [
+            3.0858225392715104,
+            -4.2835992789129715
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 381.36187502538075,
+          "formal_amplitude_error_ppm": 18.863498144480594,
+          "chi2": 2746.0347650957037
+        },
+        {
+          "offset_arcsec": [
+            3.9764368077391135,
+            -9.648710684622177
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 573.2926547955653,
+          "formal_amplitude_error_ppm": 17.09299569405433,
+          "chi2": 82730.38452151575
+        },
+        {
+          "offset_arcsec": [
+            -0.1440857621379581,
+            12.100731881060977
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 456.77661133112997,
+          "formal_amplitude_error_ppm": 15.841344709566508,
+          "chi2": 16194.568373380185
+        },
+        {
+          "offset_arcsec": [
+            0.15975519239631217,
+            2.009565837712789
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 333.2116702729902,
+          "formal_amplitude_error_ppm": 19.36553793853257,
+          "chi2": 2483.9935206236214
+        },
+        {
+          "offset_arcsec": [
+            0.05719574767739835,
+            -0.5675434850217237
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 280.4500994966438,
+          "formal_amplitude_error_ppm": 19.53066141159159,
+          "chi2": 3705.698405297033
+        },
+        {
+          "offset_arcsec": [
+            2.1580551191749535,
+            -0.6555755866503942
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 435.0416852220951,
+          "formal_amplitude_error_ppm": 19.418992790628586,
+          "chi2": 5681.746954257101
+        },
+        {
+          "offset_arcsec": [
+            8.25972852383903,
+            -7.35459107370488
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 333.3181283011542,
+          "formal_amplitude_error_ppm": 16.77810670611547,
+          "chi2": 6158.964090711549
+        },
+        {
+          "offset_arcsec": [
+            -0.675937030346483,
+            -1.5209835758194243
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 384.41083239150544,
+          "formal_amplitude_error_ppm": 19.4248190005738,
+          "chi2": 3364.2495426061505
+        },
+        {
+          "offset_arcsec": [
+            4.266329550357702,
+            4.078102095989149
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 312.64000009162055,
+          "formal_amplitude_error_ppm": 18.459375601995617,
+          "chi2": 1995.5055910321048
+        },
+        {
+          "offset_arcsec": [
+            1.3494821248648463,
+            -1.0213797530125288
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 314.89349844583865,
+          "formal_amplitude_error_ppm": 19.476363450031958,
+          "chi2": 2523.4972677369806
+        },
+        {
+          "offset_arcsec": [
+            1.5356894551129936,
+            -6.488163499551601
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 299.05321844305433,
+          "formal_amplitude_error_ppm": 18.416333481229078,
+          "chi2": 2731.702099401044
+        },
+        {
+          "offset_arcsec": [
+            6.794377745607901,
+            3.7983161275845605
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 300.10553066973614,
+          "formal_amplitude_error_ppm": 17.75496253353035,
+          "chi2": 4140.844759272233
+        },
+        {
+          "offset_arcsec": [
+            -2.3196192198119667,
+            -11.850145186223562
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 461.7987541385989,
+          "formal_amplitude_error_ppm": 16.252574859424534,
+          "chi2": 192690.05117481816
+        },
+        {
+          "offset_arcsec": [
+            -10.583317609556698,
+            -12.976622080096204
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1878.2477692314083,
+          "formal_amplitude_error_ppm": 13.807631002955052,
+          "chi2": 765349.1685118702
+        },
+        {
+          "offset_arcsec": [
+            1.3915769573132464,
+            8.696197839873411
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 391.15360201899034,
+          "formal_amplitude_error_ppm": 17.352858617321164,
+          "chi2": 3906.1763842234154
+        },
+        {
+          "offset_arcsec": [
+            6.099837107221274,
+            -6.159982123676161
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 355.5891460729474,
+          "formal_amplitude_error_ppm": 17.73936631395327,
+          "chi2": 6642.728503992474
+        },
+        {
+          "offset_arcsec": [
+            9.25964789890063,
+            -0.02114397226237364
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 332.64620706911523,
+          "formal_amplitude_error_ppm": 17.394878575561087,
+          "chi2": 2779.666489844444
+        },
+        {
+          "offset_arcsec": [
+            9.090612012532237,
+            -2.709860688248357
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 307.5964195612128,
+          "formal_amplitude_error_ppm": 17.380381118692895,
+          "chi2": 4432.497894479836
+        },
+        {
+          "offset_arcsec": [
+            5.69871911388895,
+            -6.103913961477677
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 401.2592071751736,
+          "formal_amplitude_error_ppm": 17.861374667961638,
+          "chi2": 13448.126334552777
+        },
+        {
+          "offset_arcsec": [
+            5.597846192529621,
+            -6.149398781640354
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 534.8115344415127,
+          "formal_amplitude_error_ppm": 17.845566259742434,
+          "chi2": 115281.65466953345
+        },
+        {
+          "offset_arcsec": [
+            -4.3260067042142385,
+            5.364219488026581
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 336.2930492203394,
+          "formal_amplitude_error_ppm": 18.130029165018975,
+          "chi2": 2731.281718746507
+        },
+        {
+          "offset_arcsec": [
+            0.16064701904765896,
+            5.109954516024364
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 331.03887447980344,
+          "formal_amplitude_error_ppm": 18.70295706333996,
+          "chi2": 4024.15010446383
+        },
+        {
+          "offset_arcsec": [
+            3.4759772166757394,
+            -8.23095889209501
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 542.4696248114329,
+          "formal_amplitude_error_ppm": 17.673048490242614,
+          "chi2": 156274.8921123911
+        },
+        {
+          "offset_arcsec": [
+            -4.257100490174423,
+            -4.219770344489225
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 305.84376071386134,
+          "formal_amplitude_error_ppm": 18.497139627287808,
+          "chi2": 2510.4013604564857
+        },
+        {
+          "offset_arcsec": [
+            3.796557746779185,
+            -5.733434670765064
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 331.13316580466795,
+          "formal_amplitude_error_ppm": 18.388586133759716,
+          "chi2": 3350.0266327658996
+        },
+        {
+          "offset_arcsec": [
+            2.2532536707876214,
+            -2.4258403784822318
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 1976.9380708123135,
+          "formal_amplitude_error_ppm": 19.239503065517667,
+          "chi2": 1003729.9819911821
+        },
+        {
+          "offset_arcsec": [
+            4.790973873775079,
+            -14.156898315221826
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 262.9419139393117,
+          "formal_amplitude_error_ppm": 15.191722391100283,
+          "chi2": 5249.456236802907
+        },
+        {
+          "offset_arcsec": [
+            7.055787305326114,
+            -9.121072559315037
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 531.019061507941,
+          "formal_amplitude_error_ppm": 16.618881452368935,
+          "chi2": 112169.95256789977
+        }
+      ],
+      "coordinate_injection_check": {
+        "injected_arcsec": [
+          12.0,
+          -8.0
+        ],
+        "recovered_arcsec": [
+          11.999628568129411,
+          -8.000411648913664
+        ],
+        "error_arcsec": 0.0005544514970757318
+      }
+    },
+    "late": {
+      "sectors": [
+        61,
+        63,
+        64,
+        66,
+        69,
+        87,
+        90,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "event_count": 13,
+      "observed": {
+        "offset_arcsec": [
+          -2.6227551791484656,
+          3.9957827979232294
+        ],
+        "fit_success": true,
+        "fit_boundary": false,
+        "peak_fraction_ppm": 372.0876079364703,
+        "formal_amplitude_error_ppm": 23.605731786725816,
+        "chi2": 1182.5461980281614
+      },
+      "fixed_reference_centroid": {
+        "peak_fraction_ppm": 374.32649900931006,
+        "formal_amplitude_error_ppm": 24.490642305790015,
+        "chi2": 1197.3905859220508
+      },
+      "mock_count": 67,
+      "injection_peak_ppm": 323.23999274648486,
+      "mock_median_offset_arcsec": [
+        0.02260252387447639,
+        1.8057498887657006
+      ],
+      "mock_offset_covariance_arcsec2": [
+        [
+          27.610549832719084,
+          -11.460613934412718
+        ],
+        [
+          -11.460613934412718,
+          50.73454402646549
+        ]
+      ],
+      "mock_radius95_arcsec": 16.061728109470863,
+      "observed_radius_from_mock_median_arcsec": 3.434262878717324,
+      "empirical_radial_tail_fraction": 0.7794117647058824,
+      "mock_boundary_fraction": 0.0,
+      "mock_failed_fraction": 0.0,
+      "mocks": [
+        {
+          "offset_arcsec": [
+            3.8759803504399937,
+            5.248485695491074
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 390.9143124475706,
+          "formal_amplitude_error_ppm": 22.972657687789198,
+          "chi2": 2630.659003431896
+        },
+        {
+          "offset_arcsec": [
+            -1.6393366350154828,
+            1.8057498887657006
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 410.0335724234146,
+          "formal_amplitude_error_ppm": 24.29487037392645,
+          "chi2": 3231.215832655236
+        },
+        {
+          "offset_arcsec": [
+            1.7227339930112666,
+            -0.7553175291672483
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 419.6451288426593,
+          "formal_amplitude_error_ppm": 24.471584467446075,
+          "chi2": 2636.5759622049986
+        },
+        {
+          "offset_arcsec": [
+            5.546327360607291,
+            0.6974360891220961
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 321.06769019071015,
+          "formal_amplitude_error_ppm": 23.526034509927193,
+          "chi2": 1162.8311409278067
+        },
+        {
+          "offset_arcsec": [
+            0.02260252387447639,
+            -1.5141344422840548
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 396.1614666919424,
+          "formal_amplitude_error_ppm": 24.50982889607397,
+          "chi2": 2207.507855322098
+        },
+        {
+          "offset_arcsec": [
+            2.893346424541402,
+            -2.460897514044084
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 330.6269492967316,
+          "formal_amplitude_error_ppm": 24.1345789172877,
+          "chi2": 2966.618529182748
+        },
+        {
+          "offset_arcsec": [
+            5.017590278811527,
+            -8.382800645288572
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 362.6694492042356,
+          "formal_amplitude_error_ppm": 21.845805650313796,
+          "chi2": 3029.3534644768624
+        },
+        {
+          "offset_arcsec": [
+            0.021223649209088122,
+            -1.5946969269821436
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 323.70240875462827,
+          "formal_amplitude_error_ppm": 24.49857510815273,
+          "chi2": 1432.8731113787371
+        },
+        {
+          "offset_arcsec": [
+            -10.410215097410854,
+            -0.5436596493570031
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 309.4224602570789,
+          "formal_amplitude_error_ppm": 20.769103595594455,
+          "chi2": 2062.127323206534
+        },
+        {
+          "offset_arcsec": [
+            -0.9293836657426476,
+            5.435365653811903
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 343.1184948692617,
+          "formal_amplitude_error_ppm": 23.404531128038037,
+          "chi2": 1462.3715073128378
+        },
+        {
+          "offset_arcsec": [
+            -1.9090400028042693,
+            5.948271140742198
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 389.6645700960292,
+          "formal_amplitude_error_ppm": 23.114028718260677,
+          "chi2": 2786.0059184556576
+        },
+        {
+          "offset_arcsec": [
+            -0.9140886845325115,
+            1.7047549524424128
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 336.07163620176516,
+          "formal_amplitude_error_ppm": 24.389615054851838,
+          "chi2": 943.0442683418958
+        },
+        {
+          "offset_arcsec": [
+            -1.7528958554614014,
+            -3.9634711409328247
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 299.65734374968144,
+          "formal_amplitude_error_ppm": 23.907572360352887,
+          "chi2": 2706.3063712625208
+        },
+        {
+          "offset_arcsec": [
+            2.399251586646621,
+            -8.214806536763266
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 400.15417577462136,
+          "formal_amplitude_error_ppm": 22.350397610103233,
+          "chi2": 6295.331182800078
+        },
+        {
+          "offset_arcsec": [
+            0.16821079426444183,
+            5.146493155949068
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 360.6020876131079,
+          "formal_amplitude_error_ppm": 23.537133918335858,
+          "chi2": 1515.1369485605185
+        },
+        {
+          "offset_arcsec": [
+            9.056450118108687,
+            -9.96574362984672
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 448.3483397113355,
+          "formal_amplitude_error_ppm": 19.960755724423997,
+          "chi2": 7684.916189179839
+        },
+        {
+          "offset_arcsec": [
+            1.2661730185183246,
+            1.0419069558545382
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 382.7185786622373,
+          "formal_amplitude_error_ppm": 24.488945532534434,
+          "chi2": 5880.508412765911
+        },
+        {
+          "offset_arcsec": [
+            1.017484382552713,
+            7.119314546050167
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 379.43452854398345,
+          "formal_amplitude_error_ppm": 22.632492495297768,
+          "chi2": 1402.962154356844
+        },
+        {
+          "offset_arcsec": [
+            -1.009666146478569,
+            9.345009362476892
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 380.3489376297077,
+          "formal_amplitude_error_ppm": 21.521143864603687,
+          "chi2": 1913.5823848340142
+        },
+        {
+          "offset_arcsec": [
+            -4.4599458726408425,
+            3.3873459805663884
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 313.790570837707,
+          "formal_amplitude_error_ppm": 23.361745564651823,
+          "chi2": 3789.560673355889
+        },
+        {
+          "offset_arcsec": [
+            4.599908699356931,
+            -12.0498517121867
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 464.16080431390753,
+          "formal_amplitude_error_ppm": 20.19504179345619,
+          "chi2": 3422.773506145061
+        },
+        {
+          "offset_arcsec": [
+            5.363500918284556,
+            -12.729162226700595
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 500.5222612999092,
+          "formal_amplitude_error_ppm": 19.696293357586708,
+          "chi2": 8836.718803411957
+        },
+        {
+          "offset_arcsec": [
+            -5.927555677624257,
+            4.69470550130911
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 380.97872640552777,
+          "formal_amplitude_error_ppm": 22.46229429035536,
+          "chi2": 1180.9371625118688
+        },
+        {
+          "offset_arcsec": [
+            -3.41185439918606,
+            -1.6785360280998187
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 368.54825039678093,
+          "formal_amplitude_error_ppm": 23.977144299663575,
+          "chi2": 1108.1105759830261
+        },
+        {
+          "offset_arcsec": [
+            3.5914090136909853,
+            1.2865581323292266
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 387.3442335899649,
+          "formal_amplitude_error_ppm": 24.066842406076134,
+          "chi2": 1538.529795448328
+        },
+        {
+          "offset_arcsec": [
+            -2.209419387130999,
+            8.862790627527657
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 407.65324552517,
+          "formal_amplitude_error_ppm": 21.70831510978017,
+          "chi2": 1873.5538948977833
+        },
+        {
+          "offset_arcsec": [
+            -0.6430769045416368,
+            10.618862058781565
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 380.9868942969626,
+          "formal_amplitude_error_ppm": 20.796298692363763,
+          "chi2": 2678.2466833525104
+        },
+        {
+          "offset_arcsec": [
+            0.6486080767767687,
+            1.7727191060052652
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 444.73205615595583,
+          "formal_amplitude_error_ppm": 24.438469010389277,
+          "chi2": 2327.126019571557
+        },
+        {
+          "offset_arcsec": [
+            -20.975610971329857,
+            11.619484298372205
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 371.7719162964783,
+          "formal_amplitude_error_ppm": 12.900162058751484,
+          "chi2": 20554.935501278305
+        },
+        {
+          "offset_arcsec": [
+            -2.50325734073899,
+            7.316508614495607
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 327.6203628572825,
+          "formal_amplitude_error_ppm": 22.435728556358637,
+          "chi2": 2366.575621990284
+        },
+        {
+          "offset_arcsec": [
+            0.5597137370265257,
+            0.8723011655408668
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 309.16374902718013,
+          "formal_amplitude_error_ppm": 24.536416299139578,
+          "chi2": 1730.501979184448
+        },
+        {
+          "offset_arcsec": [
+            2.948835395614387,
+            7.6301143397325735
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 376.9872720055445,
+          "formal_amplitude_error_ppm": 22.079016060681017,
+          "chi2": 6329.691715939206
+        },
+        {
+          "offset_arcsec": [
+            -0.9192767805367271,
+            6.07279532852153
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 390.6805816593022,
+          "formal_amplitude_error_ppm": 23.141797391430778,
+          "chi2": 5352.259288577422
+        },
+        {
+          "offset_arcsec": [
+            -4.13049399208915,
+            5.004696275067958
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 332.9934605807837,
+          "formal_amplitude_error_ppm": 23.02028837381344,
+          "chi2": 1514.4255595922937
+        },
+        {
+          "offset_arcsec": [
+            -1.5257973868903703,
+            1.26613357874807
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 361.5418995488289,
+          "formal_amplitude_error_ppm": 24.37973785055785,
+          "chi2": 1781.2580162929826
+        },
+        {
+          "offset_arcsec": [
+            -3.043478396206675,
+            7.829957158897655
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 345.39268343462834,
+          "formal_amplitude_error_ppm": 22.112417081719208,
+          "chi2": 2814.503099343574
+        },
+        {
+          "offset_arcsec": [
+            16.815799472465407,
+            7.819306721536567
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 236.58034153222036,
+          "formal_amplitude_error_ppm": 15.621247102339511,
+          "chi2": 4543.942280293168
+        },
+        {
+          "offset_arcsec": [
+            5.946363852757594,
+            3.7113024486340493
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 584.9545288422804,
+          "formal_amplitude_error_ppm": 22.82699372677951,
+          "chi2": 30983.93034992932
+        },
+        {
+          "offset_arcsec": [
+            -0.1842378061117737,
+            -12.359786891867063
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 584.0788572191624,
+          "formal_amplitude_error_ppm": 20.28980623183273,
+          "chi2": 23551.21274057903
+        },
+        {
+          "offset_arcsec": [
+            1.095008845785036,
+            1.2818028837836872
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 314.8464485259276,
+          "formal_amplitude_error_ppm": 24.48138301388232,
+          "chi2": 1285.4857145526853
+        },
+        {
+          "offset_arcsec": [
+            -3.3655008632962025,
+            10.61396705047891
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 424.57756021902276,
+          "formal_amplitude_error_ppm": 20.617779295669667,
+          "chi2": 3200.6592435973553
+        },
+        {
+          "offset_arcsec": [
+            -4.893781438187298,
+            4.259308492940412
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 381.9220407935418,
+          "formal_amplitude_error_ppm": 22.976020066071076,
+          "chi2": 4074.6206488277467
+        },
+        {
+          "offset_arcsec": [
+            -2.927631305423466,
+            6.733948308647406
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 388.52827399165443,
+          "formal_amplitude_error_ppm": 22.63303617743122,
+          "chi2": 1523.922088333361
+        },
+        {
+          "offset_arcsec": [
+            0.931741499408371,
+            8.895110603382218
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 357.00832343373656,
+          "formal_amplitude_error_ppm": 21.691730879972425,
+          "chi2": 1613.61697533606
+        },
+        {
+          "offset_arcsec": [
+            -7.723891895714323,
+            8.091193377783467
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 283.6789885244281,
+          "formal_amplitude_error_ppm": 20.56726549827455,
+          "chi2": 1688.618426081925
+        },
+        {
+          "offset_arcsec": [
+            1.131665375917852,
+            0.24602338330543452
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 327.312501802214,
+          "formal_amplitude_error_ppm": 24.538657451317963,
+          "chi2": 1152.1414534724502
+        },
+        {
+          "offset_arcsec": [
+            -1.795396941350077,
+            2.17265005330332
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 321.44415788701383,
+          "formal_amplitude_error_ppm": 24.23757883644152,
+          "chi2": 1624.1741888614747
+        },
+        {
+          "offset_arcsec": [
+            2.1279569211835203,
+            -4.726397531363543
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 440.7451590249342,
+          "formal_amplitude_error_ppm": 23.734373888466692,
+          "chi2": 2500.3016014358946
+        },
+        {
+          "offset_arcsec": [
+            -5.365439937534924,
+            12.477064152102832
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 396.94572650359027,
+          "formal_amplitude_error_ppm": 19.13679556232237,
+          "chi2": 2630.7980301487605
+        },
+        {
+          "offset_arcsec": [
+            1.539604507888323,
+            1.0785623663121398
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 291.5421156241566,
+          "formal_amplitude_error_ppm": 24.46116152907943,
+          "chi2": 3950.065751483989
+        },
+        {
+          "offset_arcsec": [
+            0.43714062608882887,
+            -0.8844989582434988
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 373.3784905497905,
+          "formal_amplitude_error_ppm": 24.55567690119628,
+          "chi2": 2787.117441990081
+        },
+        {
+          "offset_arcsec": [
+            2.7692631430089625,
+            -13.274134363168901
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 517.4661392578481,
+          "formal_amplitude_error_ppm": 19.739620424320155,
+          "chi2": 10310.039987295451
+        },
+        {
+          "offset_arcsec": [
+            -6.902790423483971,
+            1.3290276449893021
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 338.85492643141873,
+          "formal_amplitude_error_ppm": 22.660076372414785,
+          "chi2": 4174.833694879012
+        },
+        {
+          "offset_arcsec": [
+            2.559735949490924,
+            10.438589465895236
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 356.5355678523321,
+          "formal_amplitude_error_ppm": 20.574295389650512,
+          "chi2": 1630.3573203023043
+        },
+        {
+          "offset_arcsec": [
+            4.184013028767153,
+            -9.826906205063032
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 379.02550253359277,
+          "formal_amplitude_error_ppm": 21.37444929291652,
+          "chi2": 5587.470411900749
+        },
+        {
+          "offset_arcsec": [
+            1.010742062009618,
+            14.129893442945605
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 397.43881852453484,
+          "formal_amplitude_error_ppm": 18.489162155507575,
+          "chi2": 4706.314430177684
+        },
+        {
+          "offset_arcsec": [
+            3.94826323788276,
+            -14.04305959809461
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 608.6873662410962,
+          "formal_amplitude_error_ppm": 19.21270774197972,
+          "chi2": 8509.327694594938
+        },
+        {
+          "offset_arcsec": [
+            -4.719201564631377,
+            17.10061852182342
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 933.6984414944716,
+          "formal_amplitude_error_ppm": 16.552312862280083,
+          "chi2": 75276.70968109407
+        },
+        {
+          "offset_arcsec": [
+            -3.0897337995534415,
+            4.836467591286939
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 401.3089269022632,
+          "formal_amplitude_error_ppm": 23.33825238805569,
+          "chi2": 1942.0608132059097
+        },
+        {
+          "offset_arcsec": [
+            -6.175840749896505,
+            0.5420281065336446
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 304.6391857587395,
+          "formal_amplitude_error_ppm": 23.03756926789622,
+          "chi2": 4486.391578857021
+        },
+        {
+          "offset_arcsec": [
+            -0.3517677183821675,
+            -2.226558943588395
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 337.3563321307507,
+          "formal_amplitude_error_ppm": 24.40950286074541,
+          "chi2": 1076.4556778484489
+        },
+        {
+          "offset_arcsec": [
+            14.40429566796749,
+            9.004127019796265
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 233.02602522246377,
+          "formal_amplitude_error_ppm": 16.526974056846228,
+          "chi2": 4012.1565154618816
+        },
+        {
+          "offset_arcsec": [
+            2.860132590142684,
+            6.189180202831721
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 391.75954073607784,
+          "formal_amplitude_error_ppm": 22.809594552719336,
+          "chi2": 2062.4992637042164
+        },
+        {
+          "offset_arcsec": [
+            -3.8215601953770015,
+            11.526693182360663
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 420.93492300205685,
+          "formal_amplitude_error_ppm": 20.020331250987073,
+          "chi2": 2496.497069490878
+        },
+        {
+          "offset_arcsec": [
+            1.4875336618902046,
+            7.664307094037675
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 378.58904128363804,
+          "formal_amplitude_error_ppm": 22.305461327698843,
+          "chi2": 1218.555978747348
+        },
+        {
+          "offset_arcsec": [
+            6.650859407016123,
+            -2.0351078128951583
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 337.13922088613106,
+          "formal_amplitude_error_ppm": 23.10723298099876,
+          "chi2": 2374.6990003530527
+        },
+        {
+          "offset_arcsec": [
+            -1.4840188781235577,
+            -7.337606969223742
+          ],
+          "fit_success": true,
+          "fit_boundary": false,
+          "peak_fraction_ppm": 382.67032827776785,
+          "formal_amplitude_error_ppm": 22.740492889306402,
+          "chi2": 3722.2661684521545
+        }
+      ],
+      "coordinate_injection_check": {
+        "injected_arcsec": [
+          12.0,
+          -8.0
+        ],
+        "recovered_arcsec": [
+          11.999570589517733,
+          -8.000419374018641
+        ],
+        "error_arcsec": 0.0006002232332991194
+      }
+    }
+  },
+  "nearest_other_gaia_source": {
+    "source_id": "4763604754058294400",
+    "g_mag": 19.44971,
+    "separation_arcsec": 35.489263955442674,
+    "east_arcsec": -18.911143977993653,
+    "north_arcsec": 30.03092559455952
+  },
+  "method": "Kawahara et al. 2018 Appendix A.1, adapted to TESS: symmetric adjacent baselines, PRF centroids and 67 real-pixel injection stacks per sector. Full-image combination profiles a common positive pulse fraction and per-sector planar backgrounds.",
+  "selection": "All coverage-selected events with complete quality-zero image windows; no amplitude, S/N, observed-centroid or residual cut.",
+  "limitations": [
+    "Mock trial windows can overlap across trials; empirical ranks are localization diagnostics, not calibrated detection p-values.",
+    "Injection at the fitted reference PRF does not calibrate PRF model error, common detector systematics or unresolved blends.",
+    "The joint fit assumes a common relative pulse amplitude and diagonal formal pixel errors; injections preserve real image structure but do not certify that noise model.",
+    "The Gaia field uses G < 20.5 within 180 arcsec; absent catalogue entries and unresolved sources are not excluded.",
+    "On-target localization does not establish self-lensing, companion type or novelty."
+  ],
+  "code_sha256": {
+    "inspect_382044802_pixels.py": "7e80631138fe0013bb810d3feb48067a2a3637d31642a1465819770a675198d8",
+    "summarize_382044802_pixels.py": "5628addcc11eaf09b234087611c37c40a939d43aa379960b2ba672ef0125793e",
+    "inspect_prf_centroids.py": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0"
+  }
+}

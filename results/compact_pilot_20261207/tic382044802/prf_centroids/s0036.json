@@ -1,0 +1,504 @@
+{
+  "sector": 36,
+  "event_count": 1,
+  "centers_btjd": [
+    2300.3430755284808
+  ],
+  "excluded": [],
+  "events": [
+    {
+      "event_id": "tic382044802_s0036_gaia4763604543604790272_compact_periodic_t2300.343076_d0.209394",
+      "sector": 36,
+      "center_btjd": 2300.3430755284808,
+      "window_counts": [
+        31,
+        30,
+        30
+      ],
+      "offset_arcsec": [
+        -10.25133452112441,
+        -2.5833939863919557
+      ],
+      "peak_fraction_ppm": 378.13152444337305,
+      "formal_amplitude_snr": 5.19349085641091,
+      "fit_boundary": false,
+      "fit_success": true
+    }
+  ],
+  "camera": 4,
+  "ccd": 3,
+  "detector_column": 486.27989234450695,
+  "detector_row": 1106.2987788329017,
+  "prf_epoch": "start_s0004",
+  "cadence_days": 0.006944444444444444,
+  "duration_days": 0.20939408125079506,
+  "quality_policy": "QUALITY == 0; finite flux and positive finite FLUX_ERR in all cutout pixels.",
+  "cutout_path": "data/raw/tesscut/tess-s0036-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+  "cutout_sha256": "bb9e7c75f2090962efad25de809142ef244323a451064f2c730ce546bdbf61d3",
+  "catalogue_pixel": [
+    4.27989234450692,
+    4.298778832901624
+  ],
+  "reference_pixel": [
+    4.2657553844644305,
+    4.290509377465585
+  ],
+  "reference_minus_catalogue_arcsec": [
+    -0.11818805951682665,
+    0.30142567127209097
+  ],
+  "reference_amplitude": 23622.268215473076,
+  "difference_pixel": [
+    4.464191817309398,
+    3.8161626931430757
+  ],
+  "offset_arcsec": [
+    -10.25133452112441,
+    -2.5833939863919557
+  ],
+  "offset_radius_pixels": 0.5141807024850251,
+  "template_response": 0.8584853805021391,
+  "peak_fraction_ppm": 378.13152444337305,
+  "formal_amplitude_snr": 5.19349085641091,
+  "reduced_chi2": 0.9225006509828165,
+  "fit_success": true,
+  "fit_boundary": false,
+  "injection_peak_ppm": 323.23999274648486,
+  "mock_count": 67,
+  "mock_median_offset_arcsec": [
+    -1.1662580580109994,
+    1.7018726765127872
+  ],
+  "mock_radius95_arcsec": 29.51821641965178,
+  "empirical_radial_tail_fraction": 0.4411764705882353,
+  "mock_boundary_fraction": 0.014925373134328358,
+  "mock_failed_fraction": 0.0,
+  "mocks": [
+    {
+      "east_arcsec": 3.8704790223960353,
+      "north_arcsec": -4.138746031248854,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 0.8625263639078009,
+      "north_arcsec": -0.127176237353608,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -12.34560181402324,
+      "north_arcsec": -17.579585149284238,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 7.154767526779206,
+      "north_arcsec": -2.073850040327902,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 6.462176580903539,
+      "north_arcsec": 5.584725122730394,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -13.53388573539524,
+      "north_arcsec": -1.4450216967211822,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.3163178459580034,
+      "north_arcsec": 0.7785640533987178,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 0.9425506877931801,
+      "north_arcsec": -9.510994072997365,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 4.237224405908107,
+      "north_arcsec": 2.532283869683404,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.630736264644055,
+      "north_arcsec": -3.599337100972198,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 11.234593697462504,
+      "north_arcsec": 2.947526679243306,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 6.090444266262172,
+      "north_arcsec": 6.814076177392462,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -4.6228440345618855,
+      "north_arcsec": 9.496674632767395,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -3.833332265283225,
+      "north_arcsec": -0.8324388148375854,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -11.07600210555266,
+      "north_arcsec": 10.37552052522751,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 1.5377385981988807,
+      "north_arcsec": 5.9284916891864325,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 0.6647196427331102,
+      "north_arcsec": -1.4546840423621357,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -8.221198079916089,
+      "north_arcsec": 3.3802857099103103,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 1.4323607668198297,
+      "north_arcsec": -0.346906487110143,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 24.493698200067954,
+      "north_arcsec": 3.739945089510566,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 7.154767526779206,
+      "north_arcsec": -2.073850040327902,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.694479782226371,
+      "north_arcsec": 10.766302937482171,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 11.234593697462504,
+      "north_arcsec": 2.947526679243306,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.630736264644055,
+      "north_arcsec": -3.599337100972198,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -10.224615475408363,
+      "north_arcsec": 9.014061789648188,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 10.360715670315482,
+      "north_arcsec": 93.66132139367032,
+      "fit_boundary": true,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.805373724239325,
+      "north_arcsec": 8.541054125842173,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 2.8812017209102696,
+      "north_arcsec": -1.7120813216643052,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 5.552163766029165,
+      "north_arcsec": 0.4367645980865266,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -48.157590203078826,
+      "north_arcsec": 16.586834661009433,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -10.256549614481782,
+      "north_arcsec": 5.527593831836796,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -22.218080874261958,
+      "north_arcsec": -4.77495670192759,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -20.10928841551208,
+      "north_arcsec": 12.622061849288816,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -11.941335977688562,
+      "north_arcsec": -10.91374556342087,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -5.854923018146396,
+      "north_arcsec": -4.128745701383315,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 1.7297413857598973,
+      "north_arcsec": -4.935708058652511,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.617005895553924,
+      "north_arcsec": 2.4997313304702415,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -3.064634905874982,
+      "north_arcsec": -2.65153063641711,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 25.125712938476262,
+      "north_arcsec": -2.5925300551919555,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -1.6659872670575275,
+      "north_arcsec": -1.1322625790948324,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 2.808994142432411,
+      "north_arcsec": 12.213768071878427,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.477619949489041,
+      "north_arcsec": 1.7018726765127872,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.5297626711407974,
+      "north_arcsec": -5.440695231658992,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 0.2092778298166445,
+      "north_arcsec": 17.014839781458658,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.586485519514337,
+      "north_arcsec": 1.7890110192662187,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 23.09709106538329,
+      "north_arcsec": 8.885626344211984,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 4.177240908766934,
+      "north_arcsec": 45.126542501719605,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -12.034643106557787,
+      "north_arcsec": 9.996248014108867,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 0.6647196427331102,
+      "north_arcsec": -1.4546840423621357,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -1.1662580580109994,
+      "north_arcsec": 1.039195222905212,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 1.3958046601339689,
+      "north_arcsec": 2.925359254627978,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -27.191605879633812,
+      "north_arcsec": 18.082981734806122,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -4.620419018476374,
+      "north_arcsec": 12.719972419404904,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -1.6659872670575275,
+      "north_arcsec": -1.1322625790948324,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 25.125712938476262,
+      "north_arcsec": -2.5925300551919555,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -3.1375710476802627,
+      "north_arcsec": 6.8835524267797314,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.423171995371202,
+      "north_arcsec": 10.728771596042249,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -1.6888934714009882,
+      "north_arcsec": -8.902243953540369,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -5.697869246374254,
+      "north_arcsec": -0.5145590924112063,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -19.56036997601308,
+      "north_arcsec": 1.3431861334546977,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -4.620419018476374,
+      "north_arcsec": 12.719972419404904,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.1243105157602815,
+      "north_arcsec": -2.984707473082286,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -9.970327878722808,
+      "north_arcsec": -18.981813233570215,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 3.757392694020335,
+      "north_arcsec": -4.123100640810681,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -6.872800953176733,
+      "north_arcsec": 6.309795031250204,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": -7.310777168247365,
+      "north_arcsec": 11.462160364507309,
+      "fit_boundary": false,
+      "fit_success": true
+    },
+    {
+      "east_arcsec": 6.478535994186842,
+      "north_arcsec": 2.413656833593701,
+      "fit_boundary": false,
+      "fit_success": true
+    }
+  ],
+  "prf_files": [
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0045.fits",
+      "sha256": "61bcd37212ba3a9274a727f7bd9d30a7fa5c470e13407a4745f8c1008b20a80b",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0045.fits"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0045.fits",
+      "sha256": "6e3f6e5c043858a36a92ab5cfc431c29823906490894938e8102c6b6293b13e4",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0045.fits"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0557.fits",
+      "sha256": "762af8b39b475b4b9c2dfb11d701bf344f05470f0da1532785428a32fbaeb5a9",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0557.fits"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0557.fits",
+      "sha256": "f5f20d198b04472c4e5357ac01eaeec5e6771c05dbf67c85d380834f220f2813",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0557.fits"
+    }
+  ],
+  "method_reference": "https://arxiv.org/html/1801.07874#A1",
+  "code_sha256": "7e80631138fe0013bb810d3feb48067a2a3637d31642a1465819770a675198d8"
+}

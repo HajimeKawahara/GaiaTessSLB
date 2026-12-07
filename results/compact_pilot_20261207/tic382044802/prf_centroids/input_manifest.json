@@ -1,0 +1,551 @@
+{
+  "required_cached_prf_and_catalogue_inputs": [
+    {
+      "path": "data/raw/candidate_382044802_pixel_neighbors.csv",
+      "sha256": "5d5cacf7a1bab29dc71ece4e33bc9dd7427e353e96a06c72d47ba824022c7910"
+    },
+    {
+      "path": "data/raw/candidate_382044802_pixel_neighbors.request.json",
+      "sha256": "f9bc7400a940570f799a658f80e847291e265dba877fa2374cd3a43cc40ed922"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row0513-col0557.fits",
+      "sha256": "b9422ce1f743170c32e3bf395ba55bcaf2107b7533f1485d82d3f3cf5831e079"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row0513-col1069.fits",
+      "sha256": "189c4ec1e405329af4da29ae51a9af870b4923132b4946b94124d5b8c9a643b4"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row1025-col0557.fits",
+      "sha256": "b67e75422c94f765ce5a95c0dbb511f6f5687fe6ae302b082509f69915491ba3"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row1025-col1069.fits",
+      "sha256": "a1d742036674af87e63fd40ff57d486d1e9cdbde29c545b70bf92c16a7cfae95"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row1536-col1580.fits",
+      "sha256": "01a4e995a1dcf48e0b25c63f26819a19503c44ff6308e329814e3711e99b48cb"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row1536-col2092.fits",
+      "sha256": "ec47e1413479c1cd763d1ea6c052d5d0341d48708278c4ac80966964aa567e34"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row2048-col1580.fits",
+      "sha256": "3ea382f5b4000250f4875813cf4b02c29b0d1701fcdab325e472eca26d94ceb0"
+    },
+    {
+      "path": "data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row2048-col2092.fits",
+      "sha256": "ad9f5f4008f016ad24bc78f4355c735814fab0733845adf2cda39b9e17a82c52"
+    },
+    {
+      "path": "data/raw/prf/start_s0001_cam4_ccd1.html",
+      "sha256": "c4669f6647b6da48bb3519375d8e0635d40171a10880688d852edc62260458ab"
+    },
+    {
+      "path": "data/raw/prf/start_s0001_cam4_ccd4.html",
+      "sha256": "d8271f735be7bb674f1f7daf30feb9c1bdd927b36ed8ef53c9b187e2ec8469ac"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col1069.fits",
+      "sha256": "9a36d9cf7ee8bb5bf7981ea5fb1819fd0df6d9b3e20c02a097dc211c5395a31e"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col1580.fits",
+      "sha256": "2312bc4159faedca92dd994ccacc1059aa552d86c1a0f98b23f3be22853cbad7"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col2092.fits",
+      "sha256": "061b72b040b22330ffc27e4a173e568dfbf1734cccc6b386e91f70d95bb8080d"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col0557.fits",
+      "sha256": "d2be3f28886f1fc9b5f606febe097ae0e16d1d34feb7ab3e1f18d5844edf9e80"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col1069.fits",
+      "sha256": "b1857886049b09d3b969212202690c56f04d9b9dd719d922d0bad52390cb425f"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col1580.fits",
+      "sha256": "985af1a48e08cb5220f48116817c4fb222c8139db5a087eb254b09e4662fca66"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col2092.fits",
+      "sha256": "096b36538f243ff130adc39db3559f1221b2dd90e656e50de4850d62f22e58da"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col0045.fits",
+      "sha256": "a56d3e29f1d7067def72ea74c1d9f835d29291eaaa7685a7d69fbe75c79d1072"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col0557.fits",
+      "sha256": "e52206e2c478a3b473290ca136c96e2b4ad678cf14e70630081a31174e0c043c"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col1069.fits",
+      "sha256": "add9093a3efb0b2fc066793938fd698d0c59572455654b72678b73ec34ca11b0"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1536-col0045.fits",
+      "sha256": "63c9681a8da0ab57ca7ce58bd293bce5abe3db4b6916c726c023f5e143b0ef39"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1536-col0557.fits",
+      "sha256": "d9e4804d9d02e8d34057837a9f2d3e838872d6736de93b4aa68efb443c6b7fe5"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col0045.fits",
+      "sha256": "acfd1edeac63fe11d58de7521cb896a79208e15a72bc1b81573c8cd71156c14d"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col0557.fits",
+      "sha256": "15702f096a4bd522b5eee99113cb7b91ecadbd6e7eb3aaaa2ded8eac69df15a4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col1069.fits",
+      "sha256": "6e385bfc3b721a7aaf1b5f75c4603e5020ef931244db7b4d3fb3b4d7f01b2b37"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col1580.fits",
+      "sha256": "e0e8d3a4f77416c8c1ed860fc608fea8ff220c5b7378ba90e5f495e2d4118e05"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col0045.fits",
+      "sha256": "bcc9672169185c11ff382ffbc1f7284ecdad74bb1c697eb18f04ec887ece7a33"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col0557.fits",
+      "sha256": "75244ecb65f4f3d48bcad34152d66f3156de2153facc48e3fc28e4cd05bb8cf4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col1069.fits",
+      "sha256": "c9e03cce46c8d810f0cab75f9da13cd3cf55a9ae81f757c33c44fa6d99af4259"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col1580.fits",
+      "sha256": "ef6491b0960ec9829477ec2c9138d611c8d7651b6d371678df74120ca8de2f74"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1580.fits",
+      "sha256": "8b4fb1deafaa7e14fc4e31b8af5a3267d1570856dacb2da6b7d18860b222b58b"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col2092.fits",
+      "sha256": "f00090f93954c751361dacf50aa7ce5f85d8318dd221fb2ae30621a547f300a4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1580.fits",
+      "sha256": "9b6ab02a3db3196b04560575b8e5047040ad5e2fcd68860570cdeef97ea06f45"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col2092.fits",
+      "sha256": "66480ac8c98a485a39b5e068f40c6dc0aab4f7b1fbebcd78b52c5e3aa8142199"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row2048-col1580.fits",
+      "sha256": "5a716ba3abf084d690c29e3a3b5f0bf68259fb5c57fb49ebf5b971fa3beb7066"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row2048-col2092.fits",
+      "sha256": "2053f9d2f82734ab269b44d4c50a734c07d7c895dbe6f4d9c8e68ec10bd340d7"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col1580.fits",
+      "sha256": "36b032fea076a90f10dc3245cec9daf83f36bc0ae61ca4d52d34d9291260f799"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col2092.fits",
+      "sha256": "d0df6a800b2c2a76b6ced3a48238830e601e047b3aafde68dfe39945897c3ed1"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col1069.fits",
+      "sha256": "8c258a1f96d01db32f1bb8f9eb19d152e6b6d178e2c8ba1155294e1558a93b39"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col1580.fits",
+      "sha256": "95c2c1531fb66e2d865d161b127c447217397523f465c444f9cea5a0461c01a5"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col2092.fits",
+      "sha256": "fe5ee3f655778bc3826949f13a06fce39e5227d072528f8e3157160e2f3640b4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0045.fits",
+      "sha256": "61bcd37212ba3a9274a727f7bd9d30a7fa5c470e13407a4745f8c1008b20a80b"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0557.fits",
+      "sha256": "762af8b39b475b4b9c2dfb11d701bf344f05470f0da1532785428a32fbaeb5a9"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col1069.fits",
+      "sha256": "efa9d1656e02dbc79816ff45185630310bcd6e1ae71b4d8b1fed11c0095eb6d5"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col1580.fits",
+      "sha256": "4397e7028ac60a6975998d94c23535b4ea507cd88d48549da9dfea31d11a52cc"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0045.fits",
+      "sha256": "6e3f6e5c043858a36a92ab5cfc431c29823906490894938e8102c6b6293b13e4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0557.fits",
+      "sha256": "f5f20d198b04472c4e5357ac01eaeec5e6771c05dbf67c85d380834f220f2813"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row2048-col0045.fits",
+      "sha256": "3f333fcadab83dab112c176ca237b17f43373d7d82fb12973250512a2ae2ea3f"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row2048-col0557.fits",
+      "sha256": "c590532ab0ea98cf26b87a3d005b1b08ae739536bb0a33db494a26c9bae71f37"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col0557.fits",
+      "sha256": "92331121275d0ad03bbf6e19b7c73297684e9a97fdc42f19367716bedc7dfb26"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col1069.fits",
+      "sha256": "0a0f12963b8a7d34620fc55f6af27e7139d07e3e4bd1ab0b20dfb2da67a5b017"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col0557.fits",
+      "sha256": "b9db4c4892291f286fdd6912a0927f5181f6063daf80942821a38592aa1afa40"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col1069.fits",
+      "sha256": "e90805238d43a54cf4f017eb4c016c3d98aad54d047fa36584d3c6db0fd768f4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col0557.fits",
+      "sha256": "a5f67a77b9cd01e96852834b4389866c70db1e010b613aed701020c614ee47cf"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col1069.fits",
+      "sha256": "f4fd317d0b63ec9b0b5a86feb43145728f2f899ed84971a1c59eb056cf744af2"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col1580.fits",
+      "sha256": "9c38ff1e60122a950522d5b31aaf2de4ec6f54042bedcf04ea663ca788eed495"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col2092.fits",
+      "sha256": "47116287b219ef2a0c31c8a82c35bdf4963ba627c16ce03a4ebe65dc90299b73"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col1069.fits",
+      "sha256": "3e739d0574ddfa014ee9c823f21f82089fc9908baf2efb7b46c888681b84d5fd"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col1580.fits",
+      "sha256": "f2141c52c9a527892cdbdc8df0f1ce6ccb31e21a93a49f0f5e666212d91d645b"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col2092.fits",
+      "sha256": "bfb367fcb6944bc0b6a9914cad09464953bf5bcfbdc3e01816f2821239f7decb"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row2048-col1580.fits",
+      "sha256": "4db0ad3cde0d587e649c26656ecd85e948925e3d2c882c2d7fc4379ddb6fd791"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row2048-col2092.fits",
+      "sha256": "10fd55f72c40cbbc43e7cc672c283935c2e5f68361242cc7644707dcab27bfa4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004_cam4_ccd1.html",
+      "sha256": "04182c35cc1ec2168785f8e28dc9b638b8f640bc9b13facff0f84b99f10322d4"
+    },
+    {
+      "path": "data/raw/prf/start_s0004_cam4_ccd2.html",
+      "sha256": "91b58c7b983edb95ef6080d517314e9c28a3522d8fc614acd34178cb32aaf540"
+    },
+    {
+      "path": "data/raw/prf/start_s0004_cam4_ccd3.html",
+      "sha256": "8cd41eb597a137689d37a5c39bb30f671aa68e8db29d1fd9395e3c46accd66ec"
+    },
+    {
+      "path": "data/raw/prf/start_s0004_cam4_ccd4.html",
+      "sha256": "852acf3184667fa56c63acb2480918aecc63220d9799cf0ea2779f2487787f13"
+    }
+  ],
+  "raw_sector_images": [
+    {
+      "sector": 1,
+      "path": "data/raw/tesscut/tess-s0001-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "1f61a3d07a9c9cc08e2f2b01ef58c7c62e08203e4e84bd03babd52cb4e9d87e8",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=1",
+      "bytes": 2203200,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 3,
+      "path": "data/raw/tesscut/tess-s0003-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "6aeca5356393c26345c1fbcbdb540ea9fd8cce95492bfa5e5f3c1c413c733cb2",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=3",
+      "bytes": 2214720,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 4,
+      "path": "data/raw/tesscut/tess-s0004-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "c883ba4da11e45fbf578b17c3c751108306294aae8362dfe65cc8b40b33aedb2",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=4",
+      "bytes": 1828800,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 5,
+      "path": "data/raw/tesscut/tess-s0005-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "96cc07fdcd62cd05b1955abe378b0d81bbc4f5009b286737f21c6c6263b844ca",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=5",
+      "bytes": 2059200,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 6,
+      "path": "data/raw/tesscut/tess-s0006-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "c389396052b79a3df8770df5053df5f4eeb562a3c163705c097e723ca0c53c7d",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=6",
+      "bytes": 1716480,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 7,
+      "path": "data/raw/tesscut/tess-s0007-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "90585fce60c359c9edbb2ede6a6e4588a1eed38a989f729f5faade562d6310fc",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=7",
+      "bytes": 1883520,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 8,
+      "path": "data/raw/tesscut/tess-s0008-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "6963e2e4485826e3f5cc079710452d04443071ddaf4cea0fd329b638143be4bd",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=8",
+      "bytes": 1673280,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 9,
+      "path": "data/raw/tesscut/tess-s0009-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "193c437638071ba94a0e74e562eb3c2b9118f6f2e79a51eecd24614d1c87c896",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=9",
+      "bytes": 1987200,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 11,
+      "path": "data/raw/tesscut/tess-s0011-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "427360602e92dd631a79618f9c0a8f2f80c9cf956c1bae1896e090f6cd1afdeb",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=11",
+      "bytes": 2145600,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 12,
+      "path": "data/raw/tesscut/tess-s0012-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "97ff0a6a8f2e63b4705c78a11168fd228fb9af761074e5f2c87d50f0523daa2a",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=12",
+      "bytes": 2214720,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 27,
+      "path": "data/raw/tesscut/tess-s0027-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "91a5c631cbcec0cbddbb64aa4f56ec4d869fc11ebf505446454a70b98aabbad9",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=27",
+      "bytes": 5705280,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 28,
+      "path": "data/raw/tesscut/tess-s0028-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "8cd954a7a0971d3c2e6f8bcd274201fdd36b43e42059bd3e37319e77dcfc022e",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=28",
+      "bytes": 5880960,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 29,
+      "path": "data/raw/tesscut/tess-s0029-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "b067a636da4779eae9b1f3aa9b748bd56650ed17f3641a2fef6932d8359a2a7f",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=29",
+      "bytes": 6168960,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 31,
+      "path": "data/raw/tesscut/tess-s0031-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "82ba71f2a9232fa15c80499e0cc2d9c87a8751331227c1ed1fcc5253545bae63",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=31",
+      "bytes": 5872320,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 32,
+      "path": "data/raw/tesscut/tess-s0032-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "85391665f80cc8c80aa931a6c9153a59051284aed821588c6ab99da087a65675",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=32",
+      "bytes": 6111360,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 34,
+      "path": "data/raw/tesscut/tess-s0034-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "1685b7ac640d0d6f0999b3e014a1c054f3945bfd22b39b7ec4cc79d4ec896b0a",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=34",
+      "bytes": 5924160,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 35,
+      "path": "data/raw/tesscut/tess-s0035-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "7410fcba664d3724fb56b8f5603ab407bf907853658d1d288b7c501e9917717d",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=35",
+      "bytes": 5693760,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 36,
+      "path": "data/raw/tesscut/tess-s0036-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "bb9e7c75f2090962efad25de809142ef244323a451064f2c730ce546bdbf61d3",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=36",
+      "bytes": 5904000,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 38,
+      "path": "data/raw/tesscut/tess-s0038-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "22599a99d3044f70449c74d1a4404b50ef2d9ac2fd6fe47c2dc8d4c850f278e1",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=38",
+      "bytes": 6287040,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 39,
+      "path": "data/raw/tesscut/tess-s0039-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "43d0c3eaa698221725d67a93c36de04e364cf5b36f13f68dcad466a8f8d8ca20",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=39",
+      "bytes": 6580800,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 61,
+      "path": "data/raw/tesscut/tess-s0061-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "8bf79f1eba2cbd66305bf1cfcdfa8331222d44deba8ce01a93ede467064cbd4e",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=61",
+      "bytes": 18103680,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 63,
+      "path": "data/raw/tesscut/tess-s0063-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "5fbe3eb292f873025af3cce45020e3ac5b1722a60498285ad4629bf04d60db97",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=63",
+      "bytes": 18907200,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 64,
+      "path": "data/raw/tesscut/tess-s0064-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "6636d7d0d5cf7f7e08bfcaceaff2b958a47c314097217a80e50d997faf148770",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=64",
+      "bytes": 19186560,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 66,
+      "path": "data/raw/tesscut/tess-s0066-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "7b8899525302cb8973bb723bdbdfc6e0ec9b06bcbf8fd34c40a2a6ed6f3ee517",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=66",
+      "bytes": 20534400,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 67,
+      "path": "data/raw/tesscut/tess-s0067-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "512077709d391dd17bffa59e6f3e8ea8ac95fc18c7da5b3b3340b55ceedfb8d3",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=67",
+      "bytes": 19800000,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 69,
+      "path": "data/raw/tesscut/tess-s0069-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "4c6267d8056e59dccfafce154aa7aa80217c3caa321b3b92fdeddd58c555e479",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=69",
+      "bytes": 18345600,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 87,
+      "path": "data/raw/tesscut/tess-s0087-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "346a6743ead02906251c3d9d8103e04e60a24d18a45ccd086a17a5d34b9a96f4",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=87",
+      "bytes": 19177920,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 88,
+      "path": "data/raw/tesscut/tess-s0088-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "cd991444687e5e546b6c860f8728e13151822a183ec2ad33169705d4678daeff",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=88",
+      "bytes": 19817280,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 90,
+      "path": "data/raw/tesscut/tess-s0090-4-3_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "3f3ad0615e1400d240fa48d9e2f0ddf4a899acc62af2dba5c2bbfad28d3f7c6c",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=90",
+      "bytes": 19555200,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 94,
+      "path": "data/raw/tesscut/tess-s0094-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "70f7dea2a613a4612f3247762ae790f63b0b49d32cbee62dfdfce7eb982dbbcc",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=94",
+      "bytes": 18423360,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 95,
+      "path": "data/raw/tesscut/tess-s0095-4-4_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "d5666e3d9b389e89511e0e7b878e9f5fcfb82c59256c499a1ca656bf07469f51",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=95",
+      "bytes": 17519040,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 96,
+      "path": "data/raw/tesscut/tess-s0096-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "b7673b3c2ed07a025a2734d463018525b9a84a8f7dae5c092aa604693fcbbe0b",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=96",
+      "bytes": 18282240,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 97,
+      "path": "data/raw/tesscut/tess-s0097-4-1_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "101e95b4b0b72317bc4f7b3099f43a55d81419a3513560880f0031ab13337281",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=97",
+      "bytes": 38799360,
+      "tracked_in_git": false
+    },
+    {
+      "sector": 98,
+      "path": "data/raw/tesscut/tess-s0098-4-2_79.350523_-56.552819_9x9_astrocut.fits",
+      "sha256": "90bcd1a4c764f419623615e9d9ab4730300bbebf6aaec30af3292d0ad2766cd5",
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.35052259248339&dec=-56.55281937425922&x=9&y=9&units=px&sector=98",
+      "bytes": 40783680,
+      "tracked_in_git": false
+    }
+  ],
+  "reproduction": "The saved sector NPZ files and PRF grids suffice to rerun summarize_382044802_pixels.py offline. Full image extraction and aperture checks additionally need the raw TESScut cache; prepare_382044802_pixels.py retrieves it. Large raw images remain local, while prepared image/mocks, summaries, plots and grid files are versioned."
+}

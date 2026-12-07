@@ -1,0 +1,68 @@
+{
+  "aperture_growth": [
+    {
+      "radius_pixels": 1.0,
+      "events": 38,
+      "positive_events": 32,
+      "unweighted_mean_ppm": 268.14949169987204,
+      "sector_bootstrap_std_ppm": 371.34279551522775,
+      "median_ppm": 440.71384571977325,
+      "inverse_variance_mean_ppm": 454.64050359320447,
+      "weighted_sector_bootstrap_std_ppm": 42.47757063675455
+    },
+    {
+      "radius_pixels": 1.6,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": 35.271423931210286,
+      "sector_bootstrap_std_ppm": 360.27395891463516,
+      "median_ppm": 349.58537802426025,
+      "inverse_variance_mean_ppm": 361.29084085327696,
+      "weighted_sector_bootstrap_std_ppm": 46.744163678594454
+    },
+    {
+      "radius_pixels": 2.5,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": 6.760110486014558,
+      "sector_bootstrap_std_ppm": 353.0530732025888,
+      "median_ppm": 350.5330945122982,
+      "inverse_variance_mean_ppm": 357.7343617978728,
+      "weighted_sector_bootstrap_std_ppm": 35.612728585759925
+    },
+    {
+      "radius_pixels": 3.5,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": -22.488754557972566,
+      "sector_bootstrap_std_ppm": 353.6055965606579,
+      "median_ppm": 310.60259962873477,
+      "inverse_variance_mean_ppm": 343.00104569918483,
+      "weighted_sector_bootstrap_std_ppm": 42.148467668639796
+    }
+  ],
+  "largest_minus_1p6_mean_ppm": -57.76017848918285,
+  "largest_minus_1p6_sector_bootstrap_std_ppm": 59.42813848662426,
+  "largest_minus_1p6_weighted_mean_ppm": -18.289795154092133,
+  "largest_minus_1p6_weighted_sector_bootstrap_std_ppm": 30.863789325301003,
+  "weighting_note": "Formal-error inverse-variance weighting retains all signed measurements and downweights very noisy local fits. The unweighted mean is dominated by a noisy S6 baseline; both summaries are retained. Sector bootstrap does not calibrate a detection significance.",
+  "leave_s39_out": {
+    "sectors": 30,
+    "events": 33,
+    "observed": {
+      "offset_arcsec": [
+        1.3283994034308275,
+        1.0535360118542618
+      ],
+      "fit_success": true,
+      "fit_boundary": false,
+      "peak_fraction_ppm": 345.3804332397018,
+      "formal_amplitude_error_ppm": 15.328021060728881,
+      "chi2": 2935.601364313317
+    },
+    "reason": "Exploratory sensitivity to the sector with the largest PRF residual (reduced chi2 about 48); it remains in the main analysis."
+  },
+  "scope": "Quadratic local temporal baselines plus the frozen pulse template in independent pixel apertures. All 38 covered epochs retained; no amplitude clipping. Sector resampling describes scatter, not a calibrated false-alarm probability.",
+  "coordinate_note": "Apertures use the fixed Gaia reference coordinate; the proper-motion displacement is much smaller than a pixel.",
+  "code_sha256": "4c4f05e9b8d2d4f10560fc704b0560c68e2fd7ee988a03c3c6f36bc5cb8d0d5c"
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Staged repository files only; no raw TESScut files or archive requests used in the combined PRF re-fit.",
+  "source_modules_loaded_from_copy": true,
+  "retained_events": 35,
+  "retained_sectors": 31,
+  "verified_cached_prf_and_catalogue_inputs": 68,
+  "raw_sector_image_hashes_verified_in_source_workspace": 34,
+  "reproduced_common_offset_arcsec": [
+    2.3002191305259894,
+    1.0543518340919191
+  ],
+  "reproduced_peak_fraction_ppm": 388.6746511695942,
+  "injected_sky_coordinate_errors_arcsec": {
+    "all": 0.00042823157850467575,
+    "early": 0.0005544514970757318,
+    "late": 0.0006002232332991194
+  },
+  "joint_mock_fit_success_counts": {
+    "all": 67,
+    "early": 66,
+    "late": 67
+  },
+  "note": "The early-subset mock with optimizer nonconvergence remains in the reported diagnostic; all-sector observed and all 67 all-sector mock fits converged. Localization is not physical validation.",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "TESS_PRF": "0.1.3",
+    "matplotlib": "3.11.2"
+  }
+}

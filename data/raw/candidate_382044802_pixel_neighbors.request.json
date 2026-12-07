@@ -1,0 +1,21 @@
+{
+  "query": "SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,\nDISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.35052259248339,-56.55281937425922)) AS separation_deg\nFROM gaiadr4.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.35052259248339,-56.55281937425922,0.05))\nAND phot_g_mean_mag<20.5 ORDER BY separation_deg",
+  "requested_at_utc": "2026-12-07T10:10:06Z",
+  "submission": {
+    "http_status": "303",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async"
+  },
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/618777df-f226-11f1-8bc2-bc97e148b76b-O",
+  "complete": true,
+  "rows": 47,
+  "result_url": "https://gea.esac.esa.int/tap-server/tap/async/618777df-f226-11f1-8bc2-bc97e148b76b-O/results/result",
+  "result_response": {
+    "http_status": "200",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async/618777df-f226-11f1-8bc2-bc97e148b76b-O/results/result"
+  },
+  "sha256": "5d5cacf7a1bab29dc71ece4e33bc9dd7427e353e96a06c72d47ba824022c7910"
+}

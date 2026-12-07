@@ -1,0 +1,95 @@
+{
+  "status": "Retained periodic self-lensing candidate; localization consistent with the target, not physical confirmation.",
+  "inspected_image_epochs": 38,
+  "retained_prf_epochs": 35,
+  "retained_prf_sectors": 31,
+  "excluded_sectors": [
+    12,
+    67,
+    88
+  ],
+  "exclusion_reason": "Incomplete quality-zero in-pulse or adjacent-baseline image windows; no amplitude/centroid rejection.",
+  "common_offset_east_north_arcsec": [
+    2.3002191305259894,
+    1.0543518340919191
+  ],
+  "common_offset_radius_arcsec": 2.5303489558736225,
+  "common_offset_radius_tess_pixels": 0.12049280742255346,
+  "empirical_mock_radial_95_scale_arcsec": 16.06096294783148,
+  "empirical_radial_tail_fraction": 0.7647058823529411,
+  "total_injected_sector_stacks": 2077,
+  "total_injected_pulses": 2345,
+  "nearest_catalogued_neighbor": {
+    "source_id": "4763604754058294400",
+    "g_mag": 19.44971,
+    "separation_arcsec": 35.489263955442674,
+    "east_arcsec": -18.911143977993653,
+    "north_arcsec": 30.03092559455952
+  },
+  "leave_s39_out": {
+    "sectors": 30,
+    "events": 33,
+    "observed": {
+      "offset_arcsec": [
+        1.3283994034308275,
+        1.0535360118542618
+      ],
+      "fit_success": true,
+      "fit_boundary": false,
+      "peak_fraction_ppm": 345.3804332397018,
+      "formal_amplitude_error_ppm": 15.328021060728881,
+      "chi2": 2935.601364313317
+    },
+    "reason": "Exploratory sensitivity to the sector with the largest PRF residual (reduced chi2 about 48); it remains in the main analysis."
+  },
+  "aperture_growth": [
+    {
+      "radius_pixels": 1.0,
+      "events": 38,
+      "positive_events": 32,
+      "unweighted_mean_ppm": 268.14949169987204,
+      "sector_bootstrap_std_ppm": 371.34279551522775,
+      "median_ppm": 440.71384571977325,
+      "inverse_variance_mean_ppm": 454.64050359320447,
+      "weighted_sector_bootstrap_std_ppm": 42.47757063675455
+    },
+    {
+      "radius_pixels": 1.6,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": 35.271423931210286,
+      "sector_bootstrap_std_ppm": 360.27395891463516,
+      "median_ppm": 349.58537802426025,
+      "inverse_variance_mean_ppm": 361.29084085327696,
+      "weighted_sector_bootstrap_std_ppm": 46.744163678594454
+    },
+    {
+      "radius_pixels": 2.5,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": 6.760110486014558,
+      "sector_bootstrap_std_ppm": 353.0530732025888,
+      "median_ppm": 350.5330945122982,
+      "inverse_variance_mean_ppm": 357.7343617978728,
+      "weighted_sector_bootstrap_std_ppm": 35.612728585759925
+    },
+    {
+      "radius_pixels": 3.5,
+      "events": 38,
+      "positive_events": 34,
+      "unweighted_mean_ppm": -22.488754557972566,
+      "sector_bootstrap_std_ppm": 353.6055965606579,
+      "median_ppm": 310.60259962873477,
+      "inverse_variance_mean_ppm": 343.00104569918483,
+      "weighted_sector_bootstrap_std_ppm": 42.148467668639796
+    }
+  ],
+  "interpretation": "The combined difference-source location is consistent with the out-of-pulse target PRF. Known Gaia neighbors are farther away than the descriptive mock scatter scale, but this is not a formal exclusion confidence region. Unresolved blends and instrumental effects remain possible.",
+  "concerns": [
+    "S39 has large positive/negative residual structure and reduced chi2 about 48; a single positive PRF is inadequate there. It remains in the baseline and an explicit omission sensitivity is recorded.",
+    "The wide-window aperture fit in S6 is extremely noisy; inverse-variance weighted and unweighted summaries are both retained.",
+    "The all-sector joint fit and all 67 joint mock fits converged; one of the 67 early-subset mock optimizations reports nonconvergence and is retained/reported, not silently removed.",
+    "Mock trials can overlap in time, and injected PRFs do not calibrate PRF-model error. Empirical ranks are not detection false-alarm probabilities.",
+    "On-target brightening alone does not establish lensing, companion type, or novelty."
+  ]
+}

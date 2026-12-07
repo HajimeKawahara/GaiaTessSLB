@@ -24,7 +24,8 @@ See the [search notes](README_search.md), [assessment ledger](results/all_assess
 [remaining parent sample](results/compact_extension_20261207/remaining_ms_sources.csv).
 
 **TIC 382044802** has a 21.70524-day repeated brightening in 42 usable TESS
-sectors, with 38 covered predicted pulses and eight independent image checks.
+sectors, with 38 covered predicted pulses. The initial eight-image check has
+been extended to all 38 epochs; detailed PRF localization is summarized below.
 Its nominal dark-companion mass is about 1.08 solar masses; selection under the
 NS hypothesis is not a classification. Novelty and physical interpretation
 remain unverified. The checkout includes all 42 selected native light curves,
@@ -45,6 +46,44 @@ the candidate figure from the included processed series and pixel arrays.
 Its `AstroSpectroSB1` catalogue orbit shares observations with these epochs;
 a future fit must not multiply the catalogue and epoch likelihoods as independent
 data. **`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
+
+### Pixel localization of TIC 382044802
+
+The follow-up now checks **all 38 coverage-selected pulse epochs**. Complete
+quality-zero in/out image windows remain for **35 pulses in 31 sectors**;
+S12, S67 and S88 lack complete windows. Following
+[Kawahara et al. (2018), Appendix A.1](https://arxiv.org/html/1801.07874#A1),
+the analysis fits TESS PRFs to in-minus-adjacent-out difference images and
+compares them with **67 real-pixel injection stacks per sector** (2,077 stacks).
+Sectors 1–3 use their separate PRF grid. No S/N, amplitude or measured-offset
+cut is applied to the retained image sample.
+
+The joint difference-source offset from the out-of-pulse target PRF is
+**(+2.30, +1.05) arcsec**, or **2.53 arcsec / approximately 0.12 TESS pixel**.
+The mock radial 95% scatter scale is **16.1 arcsec** and the descriptive tail
+fraction is **0.765**; this is not a calibrated p-value or a detection false-alarm
+probability. The nearest other Gaia source in the G < 20.5 field is **35.5 arcsec**
+away. Early and late subsets also remain consistent with the target position.
+
+S39 has a poor single-PRF image fit (reduced chi2 about 48) and strong signed
+residual structure. Keeping it in the baseline, an explicit leave-S39-out check
+gives a **1.70 arcsec** offset and a **345 ppm** PRF pulse peak. Independent pixel
+apertures retain the signal when widened: the all-38-event inverse-variance
+means are **361 ppm at radius 1.6 pixels** and **343 ppm at radius 3.5 pixels**,
+with sector-bootstrap scatter of approximately **47 and 42 ppm**. A very noisy
+S6 baseline dominates the unweighted mean; both statistics and all signed events
+are saved. These checks support target-associated brightening; unresolved blends,
+instrumental effects, self-lensing interpretation and novelty remain unresolved.
+
+See the [assessment](results/compact_pilot_20261207/tic382044802/prf_centroids/assessment.json),
+[centroid figure](results/compact_pilot_20261207/tic382044802/prf_centroids/centroid_offsets.png),
+[all difference images](results/compact_pilot_20261207/tic382044802/prf_centroids/difference_montage.png),
+[aperture check](results/compact_pilot_20261207/tic382044802/prf_centroids/aperture_growth.png)
+and [input manifest](results/compact_pilot_20261207/tic382044802/prf_centroids/input_manifest.json).
+In the search environment (`requirements-original.txt`), rerun the combined
+localization offline with `python summarize_382044802_pixels.py`. Full image
+extraction uses `prepare_382044802_pixels.py`, `inspect_382044802_pixels.py`, then
+`check_382044802_pixel_robustness.py`, and needs the raw TESScut cache or downloads.
 
 ## Current results
 
