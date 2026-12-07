@@ -1,0 +1,21 @@
+{
+  "prefix": "nuts_gpu_primary_epochs_extended",
+  "samples_sha256": "dfb1e1b0d640a8c0079f3731a71a3f008fdaec592edc6c53264bcbb520ad6d39",
+  "state_sha256": "530cce2c2f796154607caa20d86166cad2131c069ba44746b42ce323f8534a53",
+  "summary_sha256": "76f492a0eaed2f2f447c22c85cdd7d5cafc6cf1bca416bf478a3cf6f433d6cdd",
+  "previous_per_chain": 3000,
+  "maximum_additional_per_chain": 1000,
+  "restored_state_check": {
+    "potential_max_abs_difference": 0.0,
+    "gradient_max_abs_difference": 1.4210854715202004e-14,
+    "step_sizes": [
+      0.1993141414368485,
+      0.1777707314130206,
+      0.1734151652779171,
+      0.21253815542120116
+    ]
+  },
+  "stop_when_converged": true,
+  "stopping_criteria": "Two consecutive checkpoints: no divergences or depth limits; rank R-hat < 1.01; all bulk/tail ESS > 400; each E-BFMI > 0.3.",
+  "method": "Continue the same chains with their saved RNG, step sizes and mass matrices; no adaptation or discarded draws."
+}

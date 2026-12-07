@@ -1,9 +1,12 @@
 # Gaia–TESS self-lensing binary analysis
 
 Gaia–TESS self-lensing searches and saved results for **TIC 272090787 / Gaia
-5213080743808714112**, plus follow-up inputs for **TIC 382044802 / Gaia
-4763604543604790272**. Updated 2026-12-07. The latter remains an unconfirmed
-periodic candidate; its joint physical fit has not been implemented.
+5213080743808714112** and **TIC 382044802 / Gaia 4763604543604790272 (SLC6)**.
+Updated 2026-12-07. SLC6 now has a simultaneous GPU HMC fit to primary
+photometry, epoch RVs and epoch astrometry, conditional on the WD model.
+Its fit figure and parameter summary are included in
+[doc_SLB6](https://github.com/HajimeKawahara/doc_SLB6)
+([compiled manuscript](https://github.com/HajimeKawahara/doc_SLB6/blob/main/sample701.pdf)).
 The internal report, including pixel checks, fit figures and the WD mass–period
 comparison, is maintained in [doc_SLB5](https://github.com/HajimeKawahara/doc_SLB5)
 ([compiled PDF](https://github.com/HajimeKawahara/doc_SLB5/blob/main/internal_report.pdf)).
@@ -44,8 +47,79 @@ record the selections and time conventions. `summarize_tic382044802.py` regenera
 the candidate figure from the included processed series and pixel arrays.
 `fetch_candidate_epochs.py` retrieves or validates the cached epoch products.
 Its `AstroSpectroSB1` catalogue orbit shares observations with these epochs;
-a future fit must not multiply the catalogue and epoch likelihoods as independent
-data. **`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
+the new SLC6 fit uses the epoch likelihoods without multiplying them by a
+catalogue orbital/parallax likelihood.
+**`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
+
+### SLC6: simultaneous primary, epoch RV and epoch astrometry fit
+
+The fit uses **40 primary windows / 10,877 ten-minute PDCSAP points**, **31
+epoch RVs**, and **681 AF CCDs / 77 astrometric transits**. Primary windows are
+selected by coverage, without flux clipping. Secondary photometry and the SED
+are excluded. The earlier search and pixel selections above serve different
+purposes and have different event counts.
+
+Four vectorized NumPyro NUTS chains ran on an **NVIDIA A100 80GB**, with
+1,000 warm-up and **3,750 retained draws per chain**. The same chains were
+continued using their saved states until two consecutive checkpoints passed
+the specified diagnostics: **zero divergences and depth-limit hits**, maximum
+rank R-hat **1.00560**, minimum bulk/tail ESS **555/440**, and E-BFMI **0.841–0.895**.
+
+| Quantity | Median and 16–84% interval |
+| --- | --- |
+| Period | 21.705309 (+0.000043 / −0.000044) d |
+| Primary mass | 1.372 (+0.177 / −0.159) solar masses |
+| Primary radius | 1.602 (+0.104 / −0.090) solar radii |
+| WD mass | 1.034 (+0.070 / −0.066) solar masses |
+| WD radius | 0.00770 (+0.00076 / −0.00081) solar radii |
+| Primary peak, ten-minute exposure | 303 ± 18 ppm |
+
+These are conditional WD-model results. The primary/WD mass correlation is
+0.994, and the primary mass and radius use 15% Gaussian prior widths. The WD
+radius follows the CO/thick-H cooling grid; blackbodies approximate TESS/G
+flux ratios. Without secondary or SED data, the WD temperature remains close
+to its broad log-uniform prior. Sampling diagnostics do not establish physical
+identity or resolve the localization limitations below.
+
+The primary kernel uses **jaxoplanet 0.2.0** for the additive lensing pulse and
+negative WD transit. The JAX RV and astrometric models share a nonsingular
+Kepler orbit with binary light travel. An independent jaxoplanet orbit check
+agrees within **1.7e−11 km/s** in RV and **1.3e−13 mas** in AL position.
+Both inclination signs are exactly marginalized. Photometric OU noise and
+quadratic baselines, and astrometric white/common-transit noise and linear
+nuisances, are included. No formal MCEG assessment from TIC 272090787 is
+transferred to this fit.
+
+| Product | Files |
+| --- | --- |
+| Title-free primary/astrometry/RV figure with thin pulse/dip components | [PNG](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.png), [PDF](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.pdf), [component checks](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.json) |
+| Final posterior and diagnostics | [Samples](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz), [analysis](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json), [traces](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/traces.png) |
+| Model and numerical validation | [Definition](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/fit_definition.json), [preflight](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/preflight.json), [orbit cross-check](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/jaxoplanet_orbit_crosscheck.json), [input hashes](results/compact_pilot_20261207/tic382044802/joint_primary_epochs/input_manifest.json) |
+| Secondary assessment, excluded from the fit | [Assessment](results/compact_pilot_20261207/tic382044802/secondary/secondary_assessment.txt), [season comparison](results/compact_pilot_20261207/tic382044802/secondary/primary_secondary_seasons.png) |
+
+The folded secondary feature does not persist in the latest covered seasons;
+the saved assessment treats it as unconfirmed. The thin negative curve in the
+new fit figure is the **primary WD transit**, not a secondary eclipse.
+
+With the recorded environment, regenerate the final summaries and figure:
+
+```bash
+JAX_PLATFORMS=cpu .venv-nuts/bin/python analyze_slc6.py --prefix nuts_gpu_primary_epochs_final
+JAX_PLATFORMS=cpu .venv-nuts/bin/python plot_slc6_pulsedip.py
+```
+
+To start a new GPU run using the saved Hessian metric (choose an unused prefix):
+
+```bash
+bash run_slc6_nuts.sh --output nuts_gpu_primary_epochs_new --samples 3750 \
+  --parallel-ou --fixed-metric --target-accept 0.95 \
+  --initial-metric results/compact_pilot_20261207/tic382044802/joint_primary_epochs/initial_metric.npz
+```
+
+The `slc6/` implementation preserves the existing TIC 272090787 model sources.
+The final source snapshot, run states and continuation lineage are saved with
+the posterior. The two added 1.25/1.30-solar-mass cooling tracks are isolated in
+`data/raw/slc6_wd_extension/`, preserving the original cooling-grid inputs.
 
 ### Pixel localization of TIC 382044802
 
@@ -163,7 +237,7 @@ The [review](mceg/evidence/20261207/tic382044802/review.json) and
 all limitations. The candidate's physical identity remains **unknown** in this
 record. No TIC 272090787 model support is transferred to this target.
 
-## Current results
+## TIC 272090787 results
 
 The saved production fit combines **8 TESS pulse windows + 4 occultation
 windows**, **40 Gaia DR4 epoch RVs**, and a **six-dimensional Gaia catalogue

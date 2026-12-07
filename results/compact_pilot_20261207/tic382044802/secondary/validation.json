@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "circular_secondary_phase": true,
+    "all_42_native_input_hashes": true,
+    "analysis_source_hashes": true,
+    "half_period_flux_aggregate": true,
+    "half_period_sap_aggregate": true,
+    "gaia_nominal_flux_aggregate": true,
+    "gaia_nominal_sap_aggregate": true,
+    "photometric_scan_flux_aggregate": true,
+    "photometric_scan_sap_aggregate": true,
+    "expected_figures_exist": true
+  },
+  "all_passed": true,
+  "scope": "Input/source integrity, circular timing sanity check, saved aggregate reconstruction and figure presence; not validation of the astrophysical interpretation or detection significance.",
+  "summary_sha256": "f19bafd956c9200c74c117ba60f486a84ee611196547fe7397f60e587dd37af9"
+}

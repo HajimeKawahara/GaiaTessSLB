@@ -1,0 +1,77 @@
+{
+  "target": "TIC 382044802 / SLC6",
+  "preferred_prefix": "nuts_gpu_primary_epochs_final",
+  "status": "Completed; scoped sampling diagnostics passed",
+  "data": "TESS primary only + Gaia epoch RV + Gaia epoch AL; no secondary or catalogue-orbit likelihood.",
+  "diagnostics": {
+    "chains": 4,
+    "draws_per_chain": 3750,
+    "divergences": 0,
+    "tree_depth_limit_hits": 0,
+    "max_rank_rhat": 1.0056036423468384,
+    "min_bulk_ess": 554.6560287092256,
+    "min_tail_ess": 440.39770432430856,
+    "e_bfmi_by_chain": [
+      0.8952124846612518,
+      0.8458065551237279,
+      0.8405552464655512,
+      0.894071928261421
+    ],
+    "mean_accept_probability": 0.9659646946123522,
+    "negative_cosi_probability": 0.7524835959874224,
+    "mean_num_steps": 34.36213333333333,
+    "passes_scoped_sampling_thresholds": true
+  },
+  "runtime": {
+    "devices": [
+      "cuda:0"
+    ],
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "backend": "gpu",
+    "versions": {
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpyro": "0.21.0",
+      "numpy": "2.1.0",
+      "scipy": "1.17.1"
+    },
+    "ou_filter": "exact parallel scan",
+    "mass_matrix": "fixed initial Hessian metric",
+    "parallel_validation_sha256": "f44da7a888731cf9576a0c1dfc36426989e11fc0e166495635daab8914dac4ae"
+  },
+  "source_sha256": {
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/run.py": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "slc6_parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+    "extend_slc6.py": "ae5fed8a3755d78f27a8c66937df8b3b3bbeb68f28b1ceb5cf0e8360c3ed4b81"
+  },
+  "products_sha256": {
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/fit_definition.json": "f3407d0044a3cf2b1d5ee64a2573b33c453ae460bfff0001381283116d3cc620",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/input_manifest.json": "f46964eee6b10e5f4a266c41d8f78780ffafbf5d4b4a10f11d6b296ee5a54934",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/preflight.json": "9d8118e08980a23cad5faece65b26bf3ce04d480eb5125719ca8d01dabe91b46",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/parallel_ou_benchmark.json": "f44da7a888731cf9576a0c1dfc36426989e11fc0e166495635daab8914dac4ae",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/jaxoplanet_orbit_crosscheck.json": "ab2abc20f98a02dfc85a19958457a580d05b8fbcd1e34ca958feaad210a3693d",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_summary.json": "479f692085e65b92f71efea10e2fa0d27a5e5dfe2f8ae2b29bef64e41249f718",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.json": "32d940eef783fc90e01869bf27f6e0c9535bac4b3d6afbf07410df7753797619",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.pdf": "cb85cbb0e7a7e051d166322aa69fb70f77b2e8ef3905f9dbdc530e2e450a9669",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.png": "106ec308ffd62551084edc454f926ccbf572364362cfdfba7e9ea309d46726ab"
+  },
+  "model_scope": "Conditional CO-core thick-H WD model with blackbody fluxes and broadened primary-star priors; no secondary or SED likelihood.",
+  "mceg_scope": "Evidence index only; no formal MCEG support status or physical identity claim is inherited or assigned by this receipt.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "manuscript_figure": "figures/tic382044802_joint_fit_pulsedip.pdf"
+}

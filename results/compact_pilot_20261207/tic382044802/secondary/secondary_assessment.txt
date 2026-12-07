@@ -1,0 +1,30 @@
+SLC6 / TIC 382044802: targeted secondary check
+
+A roughly 100-ppm dip is present in the combined photometry near phase 0.5, within the approximate Gaia phase guide. It survives baseline and product checks, but is absent in the five covered S87-96 conjunctions while the primary remains visible. Treat as a secondary-eclipse candidate with unresolved temporal consistency and source localization, not a confirmed WD occultation.
+
+Fixed primary search period = 21.705238858 d; epoch = 1345.31256578 BTJD(TDB).
+Nominal Gaia secondary phase = 0.5032573.
+Selected 5.03-hour template center: phase 0.5004607; +0.010 d from half-period.
+The template width is assumed, not a physical duration measurement.
+
+half_period / flux: depth 91.0 ppm; formal error 12.3 ppm; sector-bootstrap error 18.6 ppm; 35 events.
+half_period / sap: depth 91.6 ppm; formal error 13.2 ppm; sector-bootstrap error 22.9 ppm; 35 events.
+gaia_nominal / flux: depth 64.5 ppm; formal error 12.7 ppm; sector-bootstrap error 19.9 ppm; 32 events.
+gaia_nominal / sap: depth 67.7 ppm; formal error 13.6 ppm; sector-bootstrap error 23.2 ppm; 32 events.
+photometric_scan / flux: depth 95.4 ppm; formal error 12.5 ppm; sector-bootstrap error 19.1 ppm; 34 events.
+photometric_scan / sap: depth 98.9 ppm; formal error 13.3 ppm; sector-bootstrap error 23.1 ppm; 34 events.
+
+Through S69: 113.6 ppm; S87-96: -5.0 +/- 31.9 ppm (formal error, 5 events).
+Primary remains detectable in S87-96; a +/-0.15 d local secondary scan does not recover it.
+
+Limitations:
+Exploratory phase/duration search; formal S/N is not a calibrated detection significance.
+Sector bootstrap does not model systematics shared across sectors.
+SAP and PDCSAP are reductions of the same exposures, not independent detections.
+Native QUALITY=0 photometry binned to 10 minutes; per-event additive polynomial baseline and empirical white-noise errors.
+All in-event samples retained; rejection beyond 5 times the robust sigma (1.4826 times MAD) applied only outside the template.
+No secondary difference-image localization or blend rejection; no physical WD joint fit.
+Small binary light-travel corrections and primary ephemeris uncertainty not propagated.
+Two QLP sectors are a separate diagnostic and excluded from PDCSAP/SAP combined measurements.
+
+Reproduce: OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/slc6-mpl .venv-nuts/bin/python inspect_secondary_tic382044802.py

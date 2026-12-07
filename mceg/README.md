@@ -48,6 +48,23 @@ TIC 382044802 / Gaia 4763604543604790272, its **21.70524-day** search period,
 and **67 artificial pulses per event**. This editorial audit does not change
 the physical-model assessments.
 
+## TIC 382044802 primary and epoch-data fit
+
+The [new fit evidence index](evidence/20261207/tic382044802/joint_primary_epochs.json)
+pins the completed A100 NUTS run for **40 TESS primary windows, 31 epoch RVs,
+and 681 AF CCDs in 77 transits**. Secondary and SED data are excluded; the
+epoch astrometry replaces a catalogue orbital/parallax likelihood. The model
+definition, 14-check preflight, independent jaxoplanet orbit comparison,
+posterior and title-free pulse/dip/astrometry/RV figure are linked by hashes.
+Four chains retain 3750 draws each, with zero divergences/depth-limit hits,
+maximum rank R-hat 1.00560 and minimum bulk/tail ESS 555/440.
+The manuscript figure is in `doc_SLB6` Figure 2.
+
+This is an evidence index for a conditional WD-model fit. It does not assign
+a new formal MCEG assessment or transfer the TIC 272090787 model's support.
+The observational follow-up contract above and its physical-identity status
+remain the earlier scoped record.
+
 ## TIC 272090787 joint models
 
 The active differentiable model is
