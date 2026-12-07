@@ -59,10 +59,12 @@ injections** at other times in its own sector (**2,345 injections**), with the
 measured 5.03-hour duration and 323 ppm peak. Sectors 1–3 use their separate PRF
 grid. No amplitude, S/N, centroid or residual cut is applied.
 
-The figure shows observed events as **triangles**, injections as **colored dots**,
-and the **unweighted observed mean as a purple cross**, matching the earlier
-analysis. The left panel includes all offsets; the right shows the central
-region. The mean is **(-1.83, +4.25) arcsec**, not the earlier common-position fit.
+The figure uses **eight colors combined with upward/downward triangles, squares
+and circles** to identify sectors. Observed events use large outlined symbols;
+injections use the same sector symbols at smaller size and lower opacity. The
+**unweighted observed mean is a purple cross**. The centroid panels show all
+offsets and the central region, respectively. The mean is **(-1.83, +4.25) arcsec**,
+not the earlier common-position fit.
 Of the 35 events, 33 lie within the median-centered radial 95th percentile of
 their own mock offsets. S32 and the first S39 event lie outside it. The latter
 has a weak off-centre PRF fit about **100 arcsec** from the reference, while the

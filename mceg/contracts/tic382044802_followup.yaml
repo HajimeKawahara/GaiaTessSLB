@@ -6,7 +6,7 @@ model:
     checks.
   implementation: &id001
     repository: local:GaiaTessSLB
-    revision: source-sha256-snapshot:tic382044802-followup-20261207
+    revision: source-sha256-snapshot:tic382044802-followup-20261207-figure-style-r2
     entry_points:
     - inspect_382044802_event_centroids.py:main
     - plot_382044802_pixel_field.py:main
@@ -86,19 +86,22 @@ evidence:
 - id: sky_products
   kind: observation
   summary: Real 1999-11-09 2MASS J-band mosaic, proper-motion-adjusted center, 21 arcsec TESS scale and manuscript
-    figure.
+    figure. Display revision removes the figure title/subtitle and uses eight colors with four marker shapes.
   sources:
   - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
   - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf
   - data/raw/tic382044802_2mass/retrieval.json
+  - mceg/evidence/20261207/tic382044802/figure_style_update.json
   scope: Image provenance and scale/WCS checks only; not a photometric or companion measurement.
   artifacts:
   - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
-    sha256: ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7
+    sha256: e779eadf6817f5bca2f8c1191350710672201ba33c25d514104c9a34673a0326
   - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf
-    sha256: baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7
+    sha256: 061b810f72b1a759a7bfde6a3c11b91a3402abf3ff892b27495aa082f4ffae13
   - source: data/raw/tic382044802_2mass/retrieval.json
     sha256: 74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22
+  - source: mceg/evidence/20261207/tic382044802/figure_style_update.json
+    sha256: dcba682d7ec616dfd622843b009aa87bfe309e434cc539a9edaee325969bd255
   provenance:
     role: primary
     location: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
@@ -152,7 +155,7 @@ evidence:
   scope: Numerical and data-integrity checks only; historical pixel validation is inspected rather than rerun.
   artifacts:
   - source: mceg/evidence/20261207/tic382044802/validation.json
-    sha256: 2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1
+    sha256: a65148cc23416c4c1ab82637ce63e0c03602ee674472c3b8c4381a8aadf0dd55
   - source: validate_382044802_followup.py
     sha256: 73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627
   provenance:
@@ -183,7 +186,7 @@ evidence:
   scope: TIC 382044802 only; do not transfer TIC 272090787 physical-model support.
   artifacts:
   - source: mceg/evidence/20261207/tic382044802/review.json
-    sha256: e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c
+    sha256: b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d
   - source: mceg/evidence/20261207/tic382044802/toolchain.json
     sha256: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
   provenance:
@@ -286,18 +289,18 @@ subjects:
     data/raw/mast/tic_4763604543604790272.json: 9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd
     data/raw/tic382044802_2mass/ji0720115.fits: 2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8
     data/raw/tic382044802_2mass/ji0720127.fits: 33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da
-    inspect_382044802_event_centroids.py: a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9
+    inspect_382044802_event_centroids.py: a55e674cf2b9bc2019d7e1c9cfefdfb263c0d3e2f1c9421521fcc1fa9fed8697
     inspect_382044802_radio.py: e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10
     inspect_382044802_sed.py: 2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4
     inspect_prf_centroids.py: 3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0
-    mceg/evidence/20261207/tic382044802/review.json: e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c
+    mceg/evidence/20261207/tic382044802/review.json: b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d
     mceg/evidence/20261207/tic382044802/toolchain.json: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
-    mceg/evidence/20261207/tic382044802/validation.json: 2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1
-    plot_382044802_pixel_field.py: e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face
+    mceg/evidence/20261207/tic382044802/validation.json: a65148cc23416c4c1ab82637ce63e0c03602ee674472c3b8c4381a8aadf0dd55
+    plot_382044802_pixel_field.py: 0794b51a8aa3c7c4f1e463ad927fb1abc80dd27fa01d6d641b4b827f07cbe5e5
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json: b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21
-    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf: baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf: 061b810f72b1a759a7bfde6a3c11b91a3402abf3ff892b27495aa082f4ffae13
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv: da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3
-    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json: ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json: e779eadf6817f5bca2f8c1191350710672201ba33c25d514104c9a34673a0326
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json: 8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json: 82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675
     results/compact_pilot_20261207/tic382044802/radio/inputs.json: 058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3
@@ -305,6 +308,7 @@ subjects:
     results/compact_pilot_20261207/tic382044802/sed/inputs.json: 63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa
     results/compact_pilot_20261207/tic382044802/sed/summary.json: 704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712
     validate_382044802_followup.py: 73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627
+    mceg/evidence/20261207/tic382044802/figure_style_update.json: dcba682d7ec616dfd622843b009aa87bfe309e434cc539a9edaee325969bd255
 contexts:
 - id: tic382044802_followup
   scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
@@ -447,16 +451,16 @@ decisions:
   basis:
   - kind: assessment
     id: pixel_record_review
-    sha256: 4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5
+    sha256: c959639fe0a4442547ba9a02be33b38d5cedfeaf1767e6e7600ad9f27a14baf2
   - kind: assessment
     id: sky_context_review
-    sha256: cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd
+    sha256: 445125d6d01cbe5442a2b02970458132ce03057679ee584355214f74d8ee3c67
   - kind: assessment
     id: sed_check_review
-    sha256: 2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7
+    sha256: 890dcc1e1b8b53ad82a963d13745908221eda36d712c86a733c499f52acd2c4e
   - kind: assessment
     id: radio_check_review
-    sha256: 33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23
+    sha256: 5018fd964d1c7943ddcd722f3fbb77787530650084ea891dedcccb9b505218a5
   - kind: assessment
     id: physical_identity_review
-    sha256: 9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2
+    sha256: fb97df43c117f4969b3af913dce253a676e4acf2624616f56a7813e4c87ff91a

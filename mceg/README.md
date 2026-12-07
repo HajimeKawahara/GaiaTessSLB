@@ -16,7 +16,7 @@ input files, original analysis/figure commits, manuscript copy and limitations.
 The [verification](evidence/20261207/tic382044802/validation.json) passed 18
 explicit numerical/data-integrity checks, including the infrared interpolation,
 59 input hashes and the manuscript figure comparison. Historical pixel checks
-were inspected, not rerun. The new contract pins **78 files**, contains **five
+were inspected, not rerun. The new contract pins **79 files**, contains **five
 claims and seven evidence records**, and has a fingerprinted interpretation
 decision. Its four scoped numerical assessments are supported; the physical
 source/companion assessment remains **unknown**.
@@ -34,6 +34,12 @@ unknown/unprovided physical or handling information is not promoted to support.
 .venv-mceg/bin/mceg check mceg/contracts/tic382044802_followup.yaml \
   --decision followup_interpretation --root . --json
 ```
+
+The [Figure 1 display revision](evidence/20261207/tic382044802/figure_style_update.json)
+removes the overall title/subtitle and identifies the 31 sectors with eight colors
+and four marker shapes. Observed and artificial pulses share the sector style.
+The numerical centroid products are unchanged; figure hashes and the manuscript
+reference have been updated.
 
 ## TIC 272090787 joint models
 

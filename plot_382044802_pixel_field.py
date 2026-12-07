@@ -16,7 +16,7 @@ from matplotlib.patches import Rectangle
 from scipy.ndimage import map_coordinates
 
 from archive import ROOT, RAW, http
-from inspect_382044802_event_centroids import OUT, plot
+from inspect_382044802_event_centroids import OUT, plot, sector_styles
 
 FOLDER = RAW/'tic382044802_2mass'
 TESS_PIXEL_ARCSEC = 21.
@@ -110,6 +110,8 @@ def main():
         assert np.hypot(coordinate[x],coordinate[y]) < 2.
 
     plot(rows, sky_panel=panel)
+    metadata['sector_styles']=sector_styles({r['sector'] for r in rows})
+    metadata['symbol_encoding']='Eight colors combined with up/down triangles, squares and circles; the same sector style is used for large observed symbols and small faint injections. No figure-level title or explanatory subtitle.'
     metadata['centroid_analysis_commit']='401c670a6aa2e684e14a7222b0eb7aee3e4232da'
     metadata['centroid_records_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.glob('primary_*.json'))}
     metadata['plot_code_sha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in
