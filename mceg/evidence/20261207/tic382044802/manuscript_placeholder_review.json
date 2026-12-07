@@ -1,0 +1,66 @@
+{
+  "recorded_utc": "2026-12-07T13:19:53.397144+00:00",
+  "scope": "Resolve the Overleaf/main manuscript conflict and fill placeholders from the MCEG follow-up record and its saved survey/candidate inputs.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "manuscript_commit": "c40ff9f80c20f1c88f682c1e097f6da515db2123",
+  "merged_overleaf_commit": "02afb5091ef9553e4f933758897cf1b21aa6bcec",
+  "search_counts": {
+    "assessed_unique_targets": 3979,
+    "searched_targets": 3912,
+    "without_usable_photometry": 67,
+    "target_sector_pairs": 24932
+  },
+  "previous_search_count": 3297,
+  "previous_count_scope": "Earlier search stage; not the current merged ledger.",
+  "candidate": {
+    "tic_id": "382044802",
+    "gaia_source_id": "4763604543604790272",
+    "period_days": 21.705238857850134,
+    "classification": "Provisional periodic self-lensing candidate; no target-specific joint physical fit yet."
+  },
+  "injection_counts": {
+    "events": 35,
+    "per_event": 67,
+    "total": 2345
+  },
+  "preserved_edits": [
+    "NS abbreviation",
+    "Focus on TIC 382044802",
+    "Shortened 2MASS/centroid caption",
+    "Radio follow-up paragraph"
+  ],
+  "consistency_corrections": [
+    "Use astrometric or spectroscopic binary solutions for the combined sample.",
+    "Keep the 79.6-day period and 7.1-year baseline explicitly assigned to TIC 272090787.",
+    "Do not transfer its completed WD fit to TIC 382044802.",
+    "Keep the eight-color/four-shape caption and identify the TESS scale bar as horizontal.",
+    "Fill the empty radio citation and remove a full-width parenthesis that is invalid for this pdfLaTeX setup."
+  ],
+  "checks": {
+    "no_remaining_placeholders": true,
+    "no_conflict_markers": true,
+    "no_undefined_citations": true,
+    "latexmk_success": true,
+    "current_figure_hash_verified": true,
+    "overleaf_commit_is_ancestor_of_main": true
+  },
+  "source_sha256": {
+    "results/all_assessed_status.csv": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+    "results/all_assessed_summary.json": "1d6925e5d2a7b8a5f14ed9847415bd0340bbd0f539d146b49c552a65e146eec4",
+    "results/compact_pilot_20261207/tic382044802/candidate_summary.json": "8173b66344c299f997952a54b884e189ba383b4989782808fc601b4048f5cc80",
+    "mceg/contracts/tic382044802_followup.yaml": "6e103ab5304a8b206f54c15dab2005e581cebd4f6256b0c4fa40f9b8986a2065",
+    "mceg/evidence/20261207/tic382044802/review.json": "b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d",
+    "mceg/evidence/20261207/conditional_posterior.json": "8fffcd7dcad65c9c538f4f7bba90db1b6182d0a9bae794c78aa7597a998b90fc"
+  },
+  "manuscript_sha256": {
+    "sample701.tex": "be3936f1cfae2b970c484e9c9a94adba80b9bbf907c71658651bf5a16029d994",
+    "sample701.bib": "d00d452ef28cff5f9e5e6e10046c7f601b38f7d3e774ba659870b0e7dccca56f"
+  },
+  "bibliography_sources": [
+    "https://arxiv.org/abs/2109.00956",
+    "https://arxiv.org/abs/2311.12369",
+    "https://doi.org/10.1046/j.1365-8711.2003.06605.x",
+    "https://arxiv.org/abs/astro-ph/0412641"
+  ],
+  "formal_model_records_unchanged": true
+}

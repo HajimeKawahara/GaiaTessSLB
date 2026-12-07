@@ -41,6 +41,13 @@ and four marker shapes. Observed and artificial pulses share the sector style.
 The numerical centroid products are unchanged; figure hashes and the manuscript
 reference have been updated.
 
+The [manuscript merge and placeholder review](evidence/20261207/tic382044802/manuscript_placeholder_review.json)
+records the resolved Overleaf branch and independently checked search counts:
+**3979 assessed / 3912 searched / 67 without usable photometry**, plus
+TIC 382044802 / Gaia 4763604543604790272, its **21.70524-day** search period,
+and **67 artificial pulses per event**. This editorial audit does not change
+the physical-model assessments.
+
 ## TIC 272090787 joint models
 
 The active differentiable model is
