@@ -1,0 +1,44 @@
+{
+  "target": "TIC 382044802 / SLC6",
+  "date": "2026-12-08",
+  "scope": "Display update only; no refit or formal MCEG assessment change.",
+  "changes": [
+    "Retain AL time-series fit with chronologically connected thin predictions.",
+    "Add equal-scale East/North photocentre-orbit inset from the same representative draw.",
+    "Add SLC6 to the frozen period--mass comparison and retain all prior 3452 rows."
+  ],
+  "figure2_checks": {
+    "closure_max_error_mas": 8.574304460884363e-15,
+    "sky_to_al_max_error_mas": 0.0,
+    "transit_model_agreement_mas": 1e-10,
+    "equal_sky_scales": true,
+    "no_titles": true,
+    "chronological_model_connection": true
+  },
+  "figure3_checks": {
+    "original_3452_rows_preserved": true,
+    "legacy_target_unchanged": true,
+    "target_percentiles_match_final_posterior": true,
+    "target_catalogue_matches_within_3arcsec": [],
+    "unique_names": true,
+    "five_literature_slbs_preserved": true,
+    "no_titles": true
+  },
+  "products_sha256": {
+    "plot_slc6_orbit_inset.py": "788c27efbf802c7505bbc84a14abc22722ed1ab773e380db4175f8c679a5120b",
+    "plot_slc6_period_mass.py": "ae8650fab7505cc648a41673e58590fad7ad2ecaa8c8d558dc6a3ba6a943d25d",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.json": "c08e005ea2eca82e6f87f703dcfe776d63cccd75858a3821a6d7097d4e38c74e",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.pdf": "79dd2cc7251a2075ba01dbf5323349b9a90252a1fc94d9c185ee2063e09ef1ae",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset.png": "e4848030225f3e7ed586864a117d871391ade161f94ee414dd533db614a33720",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_orbit_inset_sky.csv": "8e8baa6fde006f4b89a4cd88184cabf6ac6696c70c53b140ff139bec27deec92",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/provenance.json": "d12a98f1ecce5f5c1ea8a654d55a0e6c2c9ea2335b06482c735db4cbf1217eb3",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.pdf": "2644799fc71ab87416f9cb1abf4bcb32611b15a508ced846aa078a27db0e194f",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/period_mass_updated.png": "3f3c9eea135775ccae19c1e893971505cf719e356f18338927e75a909999eaf3",
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/slb_comparison.csv": "b422c008c82ce608d86266424ec3c940207a8a5f49638b316e529823f85a40e5"
+  },
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "manuscript_figures": [
+    "Figure 2: figures/tic382044802_joint_fit_orbit_inset.pdf",
+    "Figure 3: figures/period_mass_updated.pdf"
+  ]
+}

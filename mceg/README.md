@@ -72,6 +72,12 @@ Four chains retain 3750 draws each, with zero divergences/depth-limit hits,
 maximum rank R-hat 1.00560 and minimum bulk/tail ESS 555/440.
 The manuscript figure is in `doc_SLB6` Figure 2.
 
+The [2026-12-08 display update](evidence/20261208/tic382044802/figure_update.json)
+adds a sky-orbit inset and thin chronological connectors to Figure 2, and
+adds SLC6 to the preserved period–mass comparison as manuscript Figure 3.
+Projection, posterior-quantile and unchanged-comparison-row checks are recorded;
+the original HMC posterior and its evidence remain unchanged.
+
 This is an evidence index for a conditional WD-model fit. It does not assign
 a new formal MCEG assessment or transfer the TIC 272090787 model's support.
 The observational follow-up contract above and its physical-identity status

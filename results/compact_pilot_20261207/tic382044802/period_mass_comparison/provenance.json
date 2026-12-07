@@ -1,0 +1,82 @@
+{
+  "target": {
+    "name": "TIC 382044802",
+    "catalogue_index": null,
+    "class": "This work",
+    "mwd_msun": 1.033659271114166,
+    "mms_msun": 1.371914091273684,
+    "period_days": 21.705308842830036,
+    "eccentricity": 0.0074976653860291086,
+    "periastron_equivalent_period_days": 21.46164724176763,
+    "mwd_error_minus": 0.06561164925477703,
+    "mwd_error_plus": 0.06986172553846681,
+    "period_error_minus": 4.445271753894531e-05,
+    "period_error_plus": 4.284492010953045e-05,
+    "ra_deg": 79.35052258836168,
+    "dec_deg": -56.552819376998016,
+    "references": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json",
+    "origin": "simultaneous primary + Gaia epoch RV + epoch AL NUTS posterior",
+    "notes": "SLC6; median and 16--84% intervals; conditional CO/thick-H WD model and primary-star priors. Secondary and SED excluded."
+  },
+  "target_periastron_period_q16_q50_q84_days": [
+    21.290018549534,
+    21.46164724176763,
+    21.58849595248612
+  ],
+  "previous_figure_provenance": "results/full_sample/candidate_272090787/period_mass_comparison/provenance.json",
+  "catalogue": {
+    "url": "https://raw.githubusercontent.com/binary-observations/post_mt_catalog/e408acbc5b9d3a17145f76e7eb89337418147042/data/post_mt_systems.json",
+    "retrieved_at_utc": "2026-12-07T01:50:50.668803+00:00",
+    "status": 200,
+    "bytes": 3970544,
+    "sha256": "8eda5e6fad77291960dd6a471e5b5558f5f6ed767382c824fb69271a379bf51d",
+    "repository_commit": "e408acbc5b9d3a17145f76e7eb89337418147042"
+  },
+  "original_selection": [
+    "Catalogue evolutionary types must be MS and WD, with positive component masses and period.",
+    "Exclude BD labels, companion masses below 0.075 Msun, CV/MT flags, assumed or minimum-only WD masses and assumed mass ratios.",
+    "Keep EL CVn/pre-WDs separately marked, following the spirit of the original figure.",
+    "Keep catalogue MS labels; some companions (including SLB1-3) may be mildly evolved. No new evolutionary classification is inferred.",
+    "Astrometric systems include catalogue candidates; this is not a homogeneous confirmed, complete or volume-limited sample.",
+    "Target and five known SLBs were checked for duplicate entries within 3 arcsec; one catalogue record each.",
+    "The seven out-of-frame entries have catalogue central WD masses above 1.4 Msun; retained in the exclusion audit, not plotted as ordinary WDs."
+  ],
+  "reference_curves": {
+    "Rappaport1995": "P/day = 1.3e5 m^6.25 / (1+4m^4)^1.5; shaded multiplicative period range 1/2.4 to 2.4; approximate low-mass extrapolation as in the original diagram.",
+    "Rappaport_formula_source": "https://doi.org/10.1088/0004-637X/715/1/51 (van Kerkwijk et al. 2010, Eq. 5)",
+    "Lin2011": "P/day = 4.6e6 m^9 / (1+25m^3.5+29m^6)^1.5",
+    "Lin_formula_source": "https://doi.org/10.1088/0004-637X/732/2/70 (Eq. 1)",
+    "lensing": "Nauenberg zero-T Rwd=0.01125 sqrt[(m/1.454)^(-2/3)-(m/1.454)^(2/3)] Rsun. Circular Mstar=1 Msun orbit; pulse/eclipse = 8 G Mwd a/(c^2 Rwd^2), boundaries at 2 and 1/2. Reference curves, not detection-completeness contours or the finite-T model used for this fit.",
+    "periastron_symbols": "Faint SLB symbols show P(1-e)^1.5. Literature values transform the tabulated central P and e; target uses the median of the transformed posterior draws."
+  },
+  "plotted_rows": 3453,
+  "plotted_classes": {
+    "Chemically Peculiar": 4,
+    "Spectroscopic WD + MS": 115,
+    "Astrometric WD + MS": 3119,
+    "Self-lensing WD + MS": 5,
+    "WD + MS": 137,
+    "EL CVn": 71,
+    "This work": 2
+  },
+  "source_sha256": "ae8650fab7505cc648a41673e58590fad7ad2ecaa8c8d558dc6a3ba6a943d25d",
+  "input_sha256": {
+    "results/full_sample/candidate_272090787/period_mass_comparison/plotted_systems.csv": "ff8e4b808c0118383159701e811c57a05b10a9102f6070043d278da1ec7de76f",
+    "results/full_sample/candidate_272090787/period_mass_comparison/provenance.json": "6e77f1181423d48497e10138445800fd2a4f8819347108332d0382a248b80115",
+    "plot_wdms_period_mass.py": "793525d18baff7deef8efd2db13fffec06c6f287e8a53369979035da9f8a0b5f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b"
+  },
+  "validation": {
+    "original_3452_rows_preserved": true,
+    "legacy_target_unchanged": true,
+    "target_percentiles_match_final_posterior": true,
+    "target_catalogue_matches_within_3arcsec": [],
+    "unique_names": true,
+    "five_literature_slbs_preserved": true,
+    "no_titles": true
+  },
+  "styling": "Same background sample, axes, colour scale and reference curves as old_figures/period_mass_updated.pdf. TIC 272090787 now has a blue outline; added TIC 382044802 has a red outline. The zoom axes expand to include SLC6.",
+  "intervals": "Target mass and period errors are posterior 16--84% intervals; colour uses median primary mass. Conditional on the adopted WD grid and stellar priors.",
+  "reproduce": ".venv-nuts/bin/python plot_slc6_period_mass.py"
+}

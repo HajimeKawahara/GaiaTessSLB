@@ -1,0 +1,65 @@
+{
+  "target": "TIC 382044802 / SLC6",
+  "representative_draw": {
+    "flat_index": 7492,
+    "parameters": {
+      "period": 21.705291923451675,
+      "lambda0": 1.5700259241105974,
+      "h": 0.0011859313876880079,
+      "k": -0.006029069876292731,
+      "cosi": -0.010455216858224762,
+      "node": 0.813052786288794,
+      "m1": 1.3547107513463934,
+      "r1": 1.6259035125232615,
+      "t1": 6874.29068308617,
+      "m2": 1.0261206159074554,
+      "t2": 6295.028650567756,
+      "parallax": 4.364238311911645,
+      "gamma": 36.550877790691715,
+      "q1": 0.7426942853871829,
+      "q2": 0.11900125460163848,
+      "third_light": 0.02982756200664687,
+      "log_rv_jitter": -0.8736211326252619,
+      "log_phot_jitter": -9.89670298679043,
+      "log_red_amp": -8.405676855339497,
+      "log_red_tau": -0.025867154738350884,
+      "log_astrom_white": -3.2749871419079764,
+      "log_astrom_transit": -5.124290464980717
+    },
+    "primary_epoch_near_reference_btjd": 2365.45305914599,
+    "rv_residual_rms_kms": 0.6576045278795543,
+    "astrometry_transit_residual_rms_mas": 0.03298006400816902
+  },
+  "samples_sha256": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+  "source_sha256": "788c27efbf802c7505bbc84a14abc22722ed1ab773e380db4175f8c679a5120b",
+  "input_sha256": {
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip.json": "32d940eef783fc90e01869bf27f6e0c9535bac4b3d6afbf07410df7753797619",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_primary_points.csv": "ef792aeba1a13ad1d9c05ec5da00145eea8fee3db9379ae2bb0dd3f3353650af",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_primary_bins.csv": "78cb765be21d7bf2fea3099005344dbe597cfe14e396527314a6e11c855aa15f",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_pulsedip_components.csv": "f9d48232068fe095aafc95969ec1fab2a63ab8736fcc3e2c0b1f1f9682b90504",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/epoch_astrometry_fit.csv": "adcd1d07954863252d9baada703d095a7f38842a7a7daa3fcd969934efd6224c",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/epoch_rv_fit.csv": "d4468738675821591695b0b9087787c3cd8b8025840e8c635bc432e8e5d3479a",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/joint_fit_model_bands.npz": "ee7fc502ae0d2df3e09e9c43a09fa2f6d60ecf7faa21a956dd3fad862fc2d074"
+  },
+  "changes": [
+    "AL predictions connected in chronological order with a thin line as a visual guide; each point uses its own scan angle, so the connector is not a continuous sky trajectory.",
+    "Inset: the same draw's luminous-photocentre orbit, East left and North up, equal mas scales; plus symbol at the barycentre. No fictitious 2D astrometric observations are shown."
+  ],
+  "unchanged": "Original primary pulse/dip/total components, posterior bands, data, residuals and sampling source hashes. No refit.",
+  "checks": {
+    "closure_max_error_mas": 8.574304460884363e-15,
+    "sky_to_al_max_error_mas": 0.0,
+    "transit_model_agreement_mas": 1e-10,
+    "equal_sky_scales": true,
+    "no_titles": true,
+    "chronological_model_connection": true
+  },
+  "geometry": {
+    "inclination_deg": 90.59905071406965,
+    "photocentre_semimajor_mas": 0.3824574242049962,
+    "projected_minor_to_major_approx": 0.010455216858224762
+  },
+  "gaia_projection_reference": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_astrobin/ssec_cu4nss_astrobin_models.html",
+  "reproduce": "JAX_PLATFORMS=cpu .venv-nuts/bin/python plot_slc6_orbit_inset.py"
+}
