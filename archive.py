@@ -1,5 +1,6 @@
 """Small cached clients for public Gaia TAP and MAST archive requests."""
 import csv
+import fcntl
 import hashlib
 import json
 from pathlib import Path
@@ -14,15 +15,24 @@ RAW = ROOT / 'data' / 'raw'
 RAW.mkdir(parents=True, exist_ok=True)
 
 
-def http(url, output, form=None):
+def http(url, output, form=None, max_time=45):
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    args = ['curl', '-sS', '--connect-timeout', '10', '--max-time', '45',
+    args = ['curl', '-sS', '--connect-timeout', '10', '--max-time', str(max_time),
             '-D', str(output)+'.headers', '-o', str(output), '-w', '%{http_code}']
     if form is None:
         args += ['-L']
     else:
         args += ['--data', urllib.parse.urlencode(form)]
+    if 'mast.stsci.edu/tesscut/' in url:
+        # Share a four-request/second start limit across all local worker pools.
+        with (RAW/'.tesscut_rate.lock').open('a+') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            lock.seek(0);last=lock.read().strip()
+            delay=max(0.,float(last or 0)+.25-time.time())
+            if delay:time.sleep(delay)
+            lock.seek(0);lock.truncate();lock.write(str(time.time()));lock.flush()
+            fcntl.flock(lock,fcntl.LOCK_UN)
     response = subprocess.run(args+[url], text=True, capture_output=True)
     return {'http_status': response.stdout, 'curl_exit': response.returncode,
             'error': response.stderr, 'url': url}
@@ -70,15 +80,19 @@ def tap(name, query, maxrec=10000):
         if phase == 'COMPLETED':
             result = next(e for e in root.iter() if e.tag.split('}')[-1] == 'result')
             url = result.attrib['{http://www.w3.org/1999/xlink}href']
-            response = http(url, path)
-            if response['http_status'] != '200':
+            response = http(url, path, max_time=180)
+            if response['http_status'] != '200' or response['curl_exit'] != 0:
+                record.update(complete=False, result_response=response)
+                record_path.write_text(json.dumps(record, indent=2)+'\n')
                 raise RuntimeError(f'Result download failed: {response}')
             reader = csv.DictReader(path.open()); rows = list(reader)
             if 'source_id' not in (reader.fieldnames or []):
                 raise RuntimeError(f'Invalid CSV: {path}')
+            if any(None in row or any(value is None for value in row.values()) for row in rows):
+                raise RuntimeError(f'Incomplete CSV row: {path}')
             if len(rows) >= maxrec:
                 raise RuntimeError('MAXREC reached; result may be truncated')
-            record.update(complete=True, rows=len(rows), result_url=url,
+            record.update(complete=True, rows=len(rows), result_url=url, result_response=response,
                           sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             record_path.write_text(json.dumps(record, indent=2)+'\n')
             print('Retrieved', name, len(rows), 'rows', flush=True)

@@ -1,0 +1,420 @@
+{
+  "created_utc": "2026-12-07T09:32:53.539350+00:00",
+  "operation": "Integrate the existing local search workspace into the private GaiaTessSLB Git repository.",
+  "upstream_base_commit": "dfe4acc075dc2c2932e0cc7b7d1cfd48b61fecb5",
+  "validated_tree_before_receipt_and_documentation_link": "7702b02089e942199fd04032bdbb718010233a4d",
+  "integration_policy": "Preserve all pre-existing remote scientific inputs, production results and active MCEG records; add selected local survey code, ledgers and follow-up inputs. Keep large survey caches local.",
+  "mceg_resolution": {
+    "active_contract": "mceg/contracts/joint_slb_jax.yaml",
+    "sha256": "8f53c9ec0195cf37c4a3689931b68d66233a8b652eff89e8234e11b312ddde39",
+    "adopted": "Existing remote production record; no changes to formal assessments, equations or fitted-model source files.",
+    "local_record_archive": "mceg/history/v2_before_production_20261207",
+    "identical_original_local_record_files": 14,
+    "assessment_checks": {
+      "coupling_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 1
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "UNKNOWN",
+            "message": "2/5 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "34/34 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "6/6 recorded hashes match"
+          },
+          {
+            "name": "mathematical_model_definitions",
+            "status": "PASS",
+            "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=joint_coupling; origin=reviewed"
+          }
+        ]
+      },
+      "physical_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 2
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "UNKNOWN",
+            "message": "6/7 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "24/24 recorded hashes match"
+          },
+          {
+            "name": "handling_coverage",
+            "status": "PASS",
+            "message": "1/1 unresolved assessments have recorded handling"
+          },
+          {
+            "name": "mathematical_model_definitions",
+            "status": "PASS",
+            "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence"
+          },
+          {
+            "name": "recorded_support",
+            "status": "UNKNOWN",
+            "message": "Stored support: unknown; claim=physical_adequacy; origin=reviewed"
+          }
+        ]
+      },
+      "sampling_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 1
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "4/4 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "14/14 recorded hashes match"
+          },
+          {
+            "name": "handling_coverage",
+            "status": "PASS",
+            "message": "1/1 unresolved assessments have recorded handling"
+          },
+          {
+            "name": "recorded_support",
+            "status": "UNKNOWN",
+            "message": "Stored support: unknown; claim=posterior_convergence; origin=reviewed"
+          }
+        ]
+      },
+      "nuts_execution_review": {
+        "summary": {
+          "PASS": 7,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "2/2 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "34/34 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "6/6 recorded hashes match"
+          },
+          {
+            "name": "mathematical_model_definitions",
+            "status": "PASS",
+            "message": "Declared quantities, adopted relations and connections; not completeness or code equivalence"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=nuts_execution; origin=reviewed"
+          }
+        ]
+      },
+      "production_diagnostics_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "3/3 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "11/11 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=production_diagnostics; origin=reviewed"
+          }
+        ]
+      },
+      "reflection_reconstruction_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "4/4 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "14/14 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=reflection_reconstruction; origin=reviewed"
+          }
+        ]
+      },
+      "conditional_parameter_summary_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "3/3 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "11/11 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=conditional_parameter_summary; origin=reviewed"
+          }
+        ]
+      },
+      "w3_consistency_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "4/4 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "15/15 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=w3_consistency; origin=reviewed"
+          }
+        ]
+      },
+      "epoch_data_status_review": {
+        "summary": {
+          "PASS": 6,
+          "FAIL": 0,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "PASS",
+            "message": "1/1 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "4/4 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=epoch_data_status; origin=reviewed"
+          }
+        ]
+      },
+      "slb0_comparison_review": {
+        "summary": {
+          "PASS": 5,
+          "FAIL": 0,
+          "UNKNOWN": 1
+        },
+        "checks": [
+          {
+            "name": "structure",
+            "status": "PASS",
+            "message": "v0.6 structure and local references are consistent"
+          },
+          {
+            "name": "source_audit",
+            "status": "UNKNOWN",
+            "message": "3/6 evidence records have complete declared source traces"
+          },
+          {
+            "name": "selected_files",
+            "status": "PASS",
+            "message": "37/37 recorded hashes match"
+          },
+          {
+            "name": "artifact_hashes",
+            "status": "PASS",
+            "message": "12/12 recorded hashes match"
+          },
+          {
+            "name": "recorded_support",
+            "status": "PASS",
+            "message": "Stored support: supported; claim=slb0_comparison; origin=reviewed"
+          }
+        ]
+      }
+    }
+  },
+  "tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu python -m unittest joint_slb.test_model joint_slb.test_likelihood joint_slb.test_jax_model joint_slb.test_jax_likelihood",
+    "passed": true,
+    "tests_run": 25,
+    "elapsed_seconds": 41.218,
+    "environment": "Existing local search Python environment, requirements-original.txt; CPU. The production GPU environment was preserved, not reinstalled or rerun."
+  },
+  "portability": {
+    "checkout_scope": "Only staged repository files, exported with git checkout-index. Runtime Python environment reused; no survey cache or archive network requests.",
+    "tic272090787_loads": [
+      {
+        "include_other": false,
+        "events": 12,
+        "photometry_points": 3456,
+        "rv_points": 40
+      },
+      {
+        "include_other": true,
+        "events": 18,
+        "photometry_points": 5003,
+        "rv_points": 40
+      }
+    ],
+    "tic382044802_native_fits_verified": 42,
+    "tic382044802_processed_series_verified": 42,
+    "epoch_products_sha256_verified": true,
+    "epoch_summary_identical_after_reprocessing": true,
+    "candidate_summary_identical_after_reprocessing": true,
+    "candidate_diagnostics_regenerated": true,
+    "gpu_executed_during_integration": false
+  },
+  "target_scope": "The existing JAX/NUTS fit targets TIC 272090787. TIC 382044802 has follow-up data and diagnostics, but no target-specific joint physical fit.",
+  "omitted_workspace_data": [
+    "Survey-wide TESS light-curve/image cache",
+    "Survey-wide processed-series and orbit-sample caches",
+    "The 340 MiB full Gaia parameter table; exact 150-source pilot rows are included",
+    "Most survey per-sector/product/image review files; frozen aggregate ledgers remain included"
+  ],
+  "limitations": "Scientific adequacy/global exploration statuses retain their existing scoped UNKNOWN assessments. This is a repository integration and portability check, not a new scientific fit."
+}

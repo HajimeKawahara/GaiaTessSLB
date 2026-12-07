@@ -1,0 +1,101 @@
+{
+  "source_id": "506188357139141632",
+  "match": {
+    "source_id": "506188357139141632",
+    "orbit_key": "506188357139141632_SB1_NS_BH",
+    "catalogue": "main",
+    "solution_type": "SB1",
+    "ra": "27.439984214664108",
+    "dec": "58.2905743009124",
+    "g_mag": "11.626806",
+    "period_days": "10.519732499151008",
+    "period_error_days": "0.00340721",
+    "eccentricity": "0.23151869348007167",
+    "inclination_deg": "",
+    "inclination_error_deg": "",
+    "primary_mass_msun": "5.658903",
+    "primary_radius_rsun": "3.7695248",
+    "primary_logg": "4.0059953",
+    "dark_companion_mass_msun": "11.057536546030246",
+    "nominal_mass_interpretation": "edge-on minimum mass",
+    "rv_mass_function_msun": "4.83824198833921",
+    "rv_companion_mass_msun": "11.057536546030246",
+    "expected_dark_k_kms": "",
+    "rv_to_dark_k_ratio": "",
+    "conditional_sampled_companion_mass_msun": "10.985728525829522",
+    "lens_hypothesis": "BH-mass hypothesis",
+    "mode": "NS_BH",
+    "transit_positive_fraction": "0.06805385556915544",
+    "physical_draw_fraction": "0.997314453125",
+    "pulse_ppm": "711.0907102259123",
+    "duration_days": "0.22380230777743673",
+    "rough_snr": "3.4678213226215258",
+    "rough_repeated_snr": "7.560305874743962",
+    "preliminary_score": "0.060778712238652395",
+    "nss_flags": "0",
+    "stellar_flags": "0010",
+    "previously_assessed": "False",
+    "tic_id": "72080069",
+    "tmag": 11.5071,
+    "tic_match": "J2000 to J2017.5 proper-motion match within 1 arcsec; G difference < 0.75 mag",
+    "tic_separation_arcsec": 0.027331105624096044,
+    "tic_epoch_separation_arcsec": 0.0010480808972026647,
+    "available_lc_sectors": 1,
+    "best_window_fraction": 0.06805385556915544
+  },
+  "coverage": {
+    "source_id": "506188357139141632",
+    "tic_id": "72080069",
+    "complete": true,
+    "footprint_sectors": [
+      18,
+      58,
+      85
+    ],
+    "previously_searched_sectors": [],
+    "missing_sectors": [
+      18,
+      58,
+      85
+    ],
+    "searched_outside_footprint": [],
+    "response_sha256": "acd89abb541df208f56f0a8e1d255575e6670699dc785f740d43da2cd374757b"
+  },
+  "complete": true,
+  "searched_sectors": 1,
+  "requested_sectors": 3,
+  "positive_single_triggers": 0,
+  "periodic_result": {
+    "period_days": 10.529954129151008,
+    "center_btjd": 1792.1924850265011,
+    "duration_days": 0.22380230777743673,
+    "amplitude_ppm": 4729.527794173386,
+    "formal_depth_snr": 15.97910468046188,
+    "cycles_with_in_pulse_samples": 2,
+    "period_grid_points": 3,
+    "period_grid_capped": false,
+    "cadence_days": 0.020833333333333332,
+    "period_search_half_width_days": 0.010221629999999999,
+    "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+    "orbit_overlap_fraction": 0.0,
+    "source_id": "506188357139141632",
+    "tic_id": "72080069"
+  },
+  "unusable_sectors": [
+    {
+      "complete": false,
+      "source_id": "506188357139141632",
+      "tic_id": "72080069",
+      "sector_number": 58,
+      "error": "Target lies outside the CCD science region: column=148.809, row=2049.502"
+    },
+    {
+      "complete": false,
+      "source_id": "506188357139141632",
+      "tic_id": "72080069",
+      "sector_number": 85,
+      "error": "Target lies outside the CCD science region: column=558.402, row=2056.553"
+    }
+  ],
+  "failures": []
+}

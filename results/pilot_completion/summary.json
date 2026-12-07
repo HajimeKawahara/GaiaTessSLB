@@ -1,0 +1,56 @@
+{
+  "batch": "pilot_completion",
+  "target_count": 19,
+  "previous_sectors": 57,
+  "previous_available_sectors": 101,
+  "previously_unsearched_sectors": 44,
+  "targets_with_unsearched_sectors": 15,
+  "scope": "Complete all selected supplied-lightcurve sectors of the original 19-target pilot; no geometry/window threshold. Rerun previously searched sectors with the completion-batch duration/bin policy for a consistent target-level assessment.",
+  "baseline_files": {
+    "results/ranked_candidates.csv": "b67ae2532c89695e8fa81500577f52716a85779757a57f084fbab52b6410ee82",
+    "results/searched_sectors.csv": "ee179b6184896cfe989bc96df266d9dcda9a5b442ba5399eb7c8be569d3229b5",
+    "results/tess_products.csv": "49584614fd5836adce5f40aa4cbf4c6f67fe07970fadb01c911b64eac5f4425d"
+  },
+  "search_code_sha256": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c",
+  "targets_assessed": 19,
+  "targets_searched": 19,
+  "supplied_products_downloaded": 107,
+  "sectors_searched": 107,
+  "newly_searched_sectors": 50,
+  "newly_available_sectors": 6,
+  "targets_with_newly_searched_sectors": 16,
+  "positive_triggers_ge6": 12,
+  "targets_with_positive_triggers": 6,
+  "image_vetted_triggers": 6,
+  "vetting_categories": {
+    "image dipole residual": 1,
+    "pipeline/background residual": 1,
+    "outlier/dipole residual": 4,
+    "recurring variability": 2,
+    "eclipse baseline residual": 4
+  },
+  "surviving_slb_candidates": 0,
+  "unclassified_single_events": 0,
+  "searched_sector_provenance": {
+    "SPOC": 64,
+    "TARS": 13,
+    "TESS-SPOC": 24,
+    "QLP": 6
+  },
+  "targets_with_nonzero_sampled_conjunction_coverage": 18,
+  "median_expected_pulse_ppm": 296.1775603677294,
+  "median_target_point_to_point_ppm": 149.791045445101,
+  "unresolved_processing_errors": 0,
+  "raw_file_hashes_verified": 107,
+  "overall_targets_assessed": 3355,
+  "overall_targets_with_searched_lightcurves": 3297,
+  "overall_sectors_searched": 19740,
+  "search_driver_sha256": "8480c8602354a276ac1dcd552e571f5cfbb82110507f4fdc63553f00e1938f0e",
+  "report_code_sha256": "7a65799cceb49f23cf2f128158ff14c4ca1876cc8bf04decf6a67229fc7ac72c",
+  "limitations": [
+    "This closes the selected supplied-sector gap of the original 19 targets, not a survey completeness assessment.",
+    "Score 6 is an exploratory threshold, not a calibrated global false-alarm probability.",
+    "Timing diagnostics are conditional on the selected Gaia orbit and finite Gaussian covariance samples.",
+    "The failed earlier SLB3 blind control and historical injection results still limit sensitivity claims."
+  ]
+}

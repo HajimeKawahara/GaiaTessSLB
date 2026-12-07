@@ -1,0 +1,31 @@
+{
+  "sector": 11,
+  "center_btjd": 1608.1863759172206,
+  "event_id": "secondary_s0011_t1608.186376",
+  "fading_centroid_pixel": null,
+  "fading_offset_pixels": null,
+  "aperture_fits": [
+    {
+      "sector": 11,
+      "aperture_radius_pixels": 1.1,
+      "depth_ppm": 564.0278896998359,
+      "error_ppm": 188.2182661759564,
+      "formal_snr": 2.996669245547894
+    },
+    {
+      "sector": 11,
+      "aperture_radius_pixels": 1.6,
+      "depth_ppm": 454.48756812765936,
+      "error_ppm": 138.18010952885777,
+      "formal_snr": 3.28909543983784
+    },
+    {
+      "sector": 11,
+      "aperture_radius_pixels": 2.2,
+      "depth_ppm": 288.7892131316012,
+      "error_ppm": 157.7559497155155,
+      "formal_snr": 1.830607426549557
+    }
+  ],
+  "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion."
+}

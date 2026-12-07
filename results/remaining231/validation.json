@@ -1,0 +1,42 @@
+{
+  "scope": "Implementation checks in controlled white noise, not survey completeness or upstream pipeline attenuation.",
+  "tests": [
+    {
+      "seed": 801,
+      "duration_days": 0.04,
+      "bin_days": 0.006944444444444444,
+      "injected_amplitude_ppm": 1500.0,
+      "white_noise_ppm": 100.0,
+      "recovered": true,
+      "center_tolerance_days": 0.006944444444444444,
+      "center_error_days": -0.0015777777778112068,
+      "recovered_amplitude_ppm": 1469.4223512691085,
+      "score": 32.52827198279669
+    },
+    {
+      "seed": 802,
+      "duration_days": 0.32,
+      "bin_days": 0.020833333333333332,
+      "injected_amplitude_ppm": 1500.0,
+      "white_noise_ppm": 100.0,
+      "recovered": true,
+      "center_tolerance_days": 0.020833333333333332,
+      "center_error_days": 0.005366666666633435,
+      "recovered_amplitude_ppm": 1418.9200925278615,
+      "score": 36.899687208317104
+    },
+    {
+      "seed": 803,
+      "duration_days": 1.3532,
+      "bin_days": 0.020833333333333332,
+      "injected_amplitude_ppm": 1500.0,
+      "white_noise_ppm": 100.0,
+      "recovered": true,
+      "center_tolerance_days": 0.06766,
+      "center_error_days": 0.02619999999996736,
+      "recovered_amplitude_ppm": 1477.3563420770413,
+      "score": 69.43614258098931
+    }
+  ],
+  "passed": true
+}

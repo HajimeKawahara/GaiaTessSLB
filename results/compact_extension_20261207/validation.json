@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "mass_root_to_100_msun": true,
+    "sb1_circular_inclination_prior": {
+      "usable_draws": 321,
+      "conditional_mass_msun": 2.014367712820901
+    },
+    "injected_period_3.0": {
+      "period_days": 3.0,
+      "center_btjd": 0.2,
+      "duration_days": 0.08,
+      "amplitude_ppm": 1537.8532441940258,
+      "formal_depth_snr": 69.53556788578481,
+      "cycles_with_in_pulse_samples": 18,
+      "period_grid_points": 3,
+      "period_grid_capped": false,
+      "cadence_days": 0.006944444444444444,
+      "period_search_half_width_days": 0.00030000000000000003,
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated."
+    },
+    "injected_period_0.5": {
+      "period_days": 0.5,
+      "center_btjd": 0.1965,
+      "duration_days": 0.03,
+      "amplitude_ppm": 1489.9180318275144,
+      "formal_depth_snr": 93.17501852787426,
+      "cycles_with_in_pulse_samples": 104,
+      "period_grid_points": 11,
+      "period_grid_capped": false,
+      "cadence_days": 0.006944444444444444,
+      "period_search_half_width_days": 0.00030000000000000003,
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated."
+    },
+    "known_272090787_foreground_control": [
+      {
+        "center_btjd": 1488.7611120233898,
+        "foreground_minimum_phase_distance": 5.218864702527526e-05,
+        "background_minimum_phase_distance": 38.46238348834492
+      },
+      {
+        "center_btjd": 2045.9735338568148,
+        "foreground_minimum_phase_distance": 0.00014902933141058838,
+        "background_minimum_phase_distance": 38.145316065875114
+      },
+      {
+        "center_btjd": 2364.393819529937,
+        "foreground_minimum_phase_distance": 0.00036403971873966157,
+        "background_minimum_phase_distance": 37.91305840283141
+      },
+      {
+        "center_btjd": 3956.430471640911,
+        "foreground_minimum_phase_distance": 0.006512354757276739,
+        "background_minimum_phase_distance": 36.393580881155884
+      }
+    ]
+  },
+  "code_sha256": {
+    "expand_compact.py": "f56a76810350e5e5d7a771ed42a5a5648bc53533c2115038dda429077796f97a",
+    "search_compact.py": "3d7ca58eae49d4d9c74aacbb0820f0c087801060c0d959eabf7004a2ca8a354a",
+    "archive.py": "c46b4c91a8d9a71109f82016caf223c1b06f3ece8ef0ee7e8fc9496754e001d4"
+  },
+  "scope": "Analytic roots, injected short-period pulses, SB1 geometry, and a known-source foreground control. Not a survey completeness test."
+}

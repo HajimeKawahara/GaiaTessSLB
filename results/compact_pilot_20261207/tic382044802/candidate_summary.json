@@ -1,0 +1,50 @@
+{
+  "source_id": "4763604543604790272",
+  "tic_id": "382044802",
+  "status": "retained periodic self-lensing candidate; not confirmed",
+  "period_days_search_grid": 21.705238857850134,
+  "center_btjd": 1345.3125657830751,
+  "duration_days_search_template": 0.20939408125079506,
+  "box_amplitude_ppm": 251.8486001139944,
+  "formal_bls_snr_uncalibrated": 24.63327883300125,
+  "searched_sectors": 42,
+  "covered_predicted_epochs": 38,
+  "photometry": {
+    "pdcsap": {
+      "n": 38,
+      "positive_amplitudes": 38,
+      "weighted_mean_ppm": 323.23999274648486,
+      "formal_error_ppm": 14.146933051166565,
+      "unweighted_mean_ppm": 325.92419208639524,
+      "cycle_scatter_sem_ppm": 20.98682485795813,
+      "median_ppm": 314.0031850653264,
+      "reduced_chi2_constant": 2.1870883319522876
+    },
+    "sap": {
+      "n": 38,
+      "positive_amplitudes": 37,
+      "weighted_mean_ppm": 356.3093956612045,
+      "formal_error_ppm": 15.431142317551,
+      "unweighted_mean_ppm": 375.0881774422179,
+      "cycle_scatter_sem_ppm": 35.02060531539923,
+      "median_ppm": 370.2044876973928,
+      "reduced_chi2_constant": 3.776894891783563
+    }
+  },
+  "time_spaced_image_epochs": 8,
+  "independent_image_amplitudes_ppm": [
+    836.3196142470792,
+    537.4112473013932,
+    456.6321598372312,
+    606.5887779882141,
+    171.28090632303844,
+    121.88154680150089,
+    348.357432457092,
+    549.5735017345704
+  ],
+  "nominal_astrometric_dark_mass_msun": 1.0779499490426279,
+  "nominal_rv_companion_mass_msun": 1.0278039177194818,
+  "classification_caveat": "The NS-mass selection uses draws truncated below 1.2 solar masses; its conditional median is not an unconstrained mass measurement. Heavy WD remains plausible.",
+  "image_caveat": "8 equal-time-spaced epochs selected without amplitude cuts. Some individual images contain dipoles and have no significant positive centroid; the stack is qualitative and unresolved blends remain possible.",
+  "limitations": "Search ephemeris and templates, not a physical joint fit. Formal errors omit correlated noise and search trials. Novelty has not been established."
+}

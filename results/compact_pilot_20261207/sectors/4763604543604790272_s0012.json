@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "4763604543604790272",
+    "tic_id": "382044802",
+    "sector": 12,
+    "provenance": "SPOC",
+    "start_btjd": 1628.5263031093543,
+    "stop_btjd": 1652.8807095658763,
+    "joint_geometry_window_fraction": 0.056356150283067424,
+    "uri": "mast:TESS/product/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+    "obsid": 65190608,
+    "t_exptime": 120,
+    "path": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+    "sha256": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.99566352,
+    "flfrcsap": 0.92985833,
+    "quality_zero_fraction": 0.696654903325215,
+    "cadence_days": 0.001388888888888889,
+    "label": "tic382044802_s0012_gaia4763604543604790272_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 954,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 228.9717877961197,
+    "orbital_harmonic_coefficients": [
+      -7.217911265301625e-07,
+      7.713322827315005e-05,
+      -2.570084889509885e-05,
+      -3.037185979025148e-06,
+      -1.0438665028491417e-05,
+      -6.155764849622243e-05
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.200134149379259
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.242803591568664
+      },
+      {
+        "duration_days": 0.20939408125079506,
+        "score_scale": 1.380880478621921
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.532631132382579
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.908138563968423
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.0673264431861895
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 3.63529600927378
+      }
+    ]
+  },
+  "events": [
+    {
+      "center_btjd": 1646.8804697759579,
+      "duration_days": 0.2,
+      "amplitude_ppm": 287.93624315708104,
+      "error_ppm": 72.05986810194274,
+      "local_snr": 3.995791981602562,
+      "noise_ppm": 180.8956773774025,
+      "inside_bins": 9,
+      "score": 3.215143574343137,
+      "score_scale": 1.242803591568664,
+      "sign": 1,
+      "source_id": "4763604543604790272",
+      "tic_id": "382044802",
+      "sector": 12,
+      "label": "tic382044802_s0012_gaia4763604543604790272_compact",
+      "orbit_overlap_fraction": 0.0,
+      "sap_amplitude_ppm": 287.44310906905366,
+      "sap_local_snr": 3.940884890933279
+    }
+  ]
+}

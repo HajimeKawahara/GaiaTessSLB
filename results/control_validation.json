@@ -1,0 +1,116 @@
+[
+  {
+    "sector": 41,
+    "aperture_pixels": 8,
+    "background_pixels": 30,
+    "known_epoch_btjd": 2424.734,
+    "forced_duration_days": 0.6,
+    "forced_fit": {
+      "center_btjd": 2424.734,
+      "duration_days": 0.6,
+      "amplitude_ppm": 779.2107714922638,
+      "error_ppm": 453.980079903208,
+      "local_snr": 1.716398595415018,
+      "noise_ppm": 1629.2001748836308,
+      "inside_bins": 29
+    },
+    "closest_blind_event": {
+      "center_btjd": 2422.2177740192233,
+      "duration_days": 0.12,
+      "amplitude_ppm": 2294.7176932763223,
+      "error_ppm": 624.1567010726524,
+      "local_snr": 3.6765089429188316,
+      "noise_ppm": 1260.2924135341611,
+      "inside_bins": 6,
+      "score": 3.151641966139128,
+      "score_scale": 1.166537627820296,
+      "sign": 1,
+      "label": "slb3_s0041",
+      "sector": 41
+    },
+    "largest_blind_positive_score": 3.151641966139128,
+    "scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.166537627820296
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.2287911230694906
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.2585779488145985
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.2846907772281453
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 1.469562274489819
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 2.180974168471159
+      }
+    ]
+  },
+  {
+    "sector": 56,
+    "aperture_pixels": 9,
+    "background_pixels": 28,
+    "known_epoch_btjd": 2843.449,
+    "forced_duration_days": 0.6,
+    "forced_fit": {
+      "center_btjd": 2843.449,
+      "duration_days": 0.6,
+      "amplitude_ppm": 575.3328451944336,
+      "error_ppm": 340.07846149620116,
+      "local_snr": 1.6917650199404362,
+      "noise_ppm": 1226.26962772961,
+      "inside_bins": 28
+    },
+    "closest_blind_event": {
+      "center_btjd": 2844.6868369517815,
+      "duration_days": 0.12,
+      "amplitude_ppm": 2098.823969650303,
+      "error_ppm": 615.2608590810726,
+      "local_snr": 3.4112749717006494,
+      "noise_ppm": 1215.1495870817082,
+      "inside_bins": 5,
+      "score": 3.2622499170744574,
+      "score_scale": 1.0456816793361545,
+      "sign": 1,
+      "label": "slb3_s0056",
+      "sector": 56
+    },
+    "largest_blind_positive_score": 3.2622499170744574,
+    "scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.0456816793361545
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.1179782587737688
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.341804970426536
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.4270944677203707
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 1.4418790311664822
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 2.2286192723097473
+      }
+    ]
+  }
+]

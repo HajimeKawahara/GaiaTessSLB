@@ -1,0 +1,83 @@
+{
+  "source_id": "463272631594657408",
+  "match": {
+    "source_id": "463272631594657408",
+    "orbit_key": "463272631594657408_Orbital_NS_BH",
+    "catalogue": "main",
+    "solution_type": "Orbital",
+    "ra": "47.303854756580506",
+    "dec": "61.206028111293904",
+    "g_mag": "12.74982",
+    "period_days": "113.70649827061811",
+    "period_error_days": "0.13052264",
+    "eccentricity": "0.3603726948686964",
+    "inclination_deg": "89.4812656461754",
+    "inclination_error_deg": "1.5490551",
+    "primary_mass_msun": "3.3370893",
+    "primary_radius_rsun": "2.5554335",
+    "primary_logg": "4.1432",
+    "dark_companion_mass_msun": "1.839309281180789",
+    "nominal_mass_interpretation": "dark-photocentre hypothesis",
+    "rv_mass_function_msun": "",
+    "rv_companion_mass_msun": "",
+    "expected_dark_k_kms": "28.957584496096366",
+    "rv_to_dark_k_ratio": "",
+    "conditional_sampled_companion_mass_msun": "1.8319308494358197",
+    "lens_hypothesis": "NS-mass hypothesis",
+    "mode": "NS_BH",
+    "transit_positive_fraction": "0.4454345703125",
+    "physical_draw_fraction": "1.0",
+    "pulse_ppm": "639.7082795718052",
+    "duration_days": "0.3742040777343356",
+    "rough_snr": "2.4050984417348045",
+    "rough_repeated_snr": "2.4050984417348045",
+    "preliminary_score": "0.017703306109361914",
+    "nss_flags": "54606145481867264",
+    "stellar_flags": "0010",
+    "previously_assessed": "False",
+    "tic_id": "81690709",
+    "tmag": 12.1715,
+    "tic_match": "same Gaia ID",
+    "tic_separation_arcsec": 0.01696881311092465,
+    "tic_epoch_separation_arcsec": 7.601527698362614e-05,
+    "available_lc_sectors": 4,
+    "best_window_fraction": 0.281005859375
+  },
+  "coverage": {
+    "source_id": "463272631594657408",
+    "tic_id": "81690709",
+    "complete": true,
+    "footprint_sectors": [
+      18,
+      19,
+      58,
+      59,
+      86
+    ],
+    "previously_searched_sectors": [],
+    "missing_sectors": [
+      18,
+      19,
+      58,
+      59,
+      86
+    ],
+    "searched_outside_footprint": [],
+    "response_sha256": "bbbb4350b0976ccb63c1336230530a1da38b66ae47b92c45328cee973a98f96e"
+  },
+  "complete": true,
+  "searched_sectors": 4,
+  "requested_sectors": 5,
+  "positive_single_triggers": 0,
+  "periodic_result": null,
+  "unusable_sectors": [
+    {
+      "complete": false,
+      "source_id": "463272631594657408",
+      "tic_id": "81690709",
+      "sector_number": 18,
+      "error": "Target lies outside the CCD science region: column=610.058, row=2062.257"
+    }
+  ],
+  "failures": []
+}

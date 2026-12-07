@@ -1,0 +1,36 @@
+{
+  "retrieval_date": "2026-12-06",
+  "gaia_orbits": 2437,
+  "main_orbits": 2000,
+  "supplementary_orbits": 437,
+  "main_query_top_2000_cap_reached": true,
+  "ranked_noncontrol_targets": 250,
+  "tic_attempts": 24,
+  "tic_matches": 23,
+  "targets_searched": 19,
+  "sectors_searched": 57,
+  "positive_triggers_ge6": 5,
+  "surviving_slb_candidates": 0,
+  "selected_geometry_median": 0.63311767578125,
+  "selected_isotropic_geometry_median": 0.0122125997389026,
+  "selected_geometry_enrichment_median": 37.55223553786671,
+  "selected_geometry_range": [
+    0.2222900390625,
+    0.9598388671875
+  ],
+  "injections": {
+    "wd_estimate": {
+      "trials": 57,
+      "recovered": 1
+    },
+    "1000ppm": {
+      "trials": 57,
+      "recovered": 24
+    }
+  },
+  "control_forced_local_snr": [
+    1.716398595415018,
+    1.6917650199404362
+  ],
+  "control_blind_recovered_at_score6": false
+}

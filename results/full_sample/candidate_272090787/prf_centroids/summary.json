@@ -1,0 +1,109 @@
+{
+  "method_reference": "https://arxiv.org/abs/1801.07874",
+  "events": 17,
+  "mocks_per_event": 67,
+  "groups": {
+    "blind_primary": {
+      "sectors": [
+        6,
+        27,
+        39,
+        97
+      ],
+      "mean_offset_arcsec": [
+        1.2556923499011519,
+        -2.1827794156226927
+      ],
+      "mock_mean_median_arcsec": [
+        0.8570672010116551,
+        -0.26702107033874634
+      ],
+      "mock_mean_std_arcsec": [
+        3.0801405666853117,
+        3.472338815241158
+      ],
+      "mock_mean_radius95_arcsec": 7.752583681281758,
+      "empirical_radial_tail_fraction": 0.7158568286342731,
+      "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+    },
+    "all_primary": {
+      "sectors": [
+        6,
+        12,
+        27,
+        30,
+        33,
+        36,
+        39,
+        65,
+        94,
+        97
+      ],
+      "mean_offset_arcsec": [
+        0.7561026903905613,
+        -2.1674633417415756
+      ],
+      "mock_mean_median_arcsec": [
+        0.7818341868583274,
+        0.013506069668382276
+      ],
+      "mock_mean_std_arcsec": [
+        1.7126564187437747,
+        1.8298370493171483
+      ],
+      "mock_mean_radius95_arcsec": 4.4339114173671454,
+      "empirical_radial_tail_fraction": 0.40471905618876225,
+      "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+    },
+    "spoc_secondary": {
+      "sectors": [
+        11,
+        34,
+        37,
+        66
+      ],
+      "mean_offset_arcsec": [
+        13.22546068636467,
+        -21.31132196204917
+      ],
+      "mock_mean_median_arcsec": [
+        6.495565488968793,
+        -5.778921617143427
+      ],
+      "mock_mean_std_arcsec": [
+        13.768105114611869,
+        17.895705413106157
+      ],
+      "mock_mean_radius95_arcsec": 43.728684984191794,
+      "empirical_radial_tail_fraction": 0.528494301139772,
+      "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+    },
+    "all_secondary": {
+      "sectors": [
+        11,
+        34,
+        37,
+        66,
+        87,
+        90,
+        93
+      ],
+      "mean_offset_arcsec": [
+        -1.3031716189349807,
+        -28.04341414473644
+      ],
+      "mock_mean_median_arcsec": [
+        3.919380468080049,
+        -6.060291558616738
+      ],
+      "mock_mean_std_arcsec": [
+        9.025562132801689,
+        11.858203088650484
+      ],
+      "mock_mean_radius95_arcsec": 27.470320512144063,
+      "empirical_radial_tail_fraction": 0.10997800439912017,
+      "note": "Unweighted mean, as a descriptive comparison; bootstrap draws do not create new independent trials."
+    }
+  },
+  "note": "Empirical ranks quantify localization consistency only. They are not false-alarm probabilities for an astrophysical pulse/eclipsing companion."
+}

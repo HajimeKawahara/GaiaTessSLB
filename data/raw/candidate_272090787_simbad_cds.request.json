@@ -1,0 +1,7 @@
+{
+  "query": "SELECT TOP 5 main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',115.74719131,-77.18863482,0.003))",
+  "http_status": "404",
+  "curl_exit": 0,
+  "error": "",
+  "url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+}

@@ -1,0 +1,769 @@
+{
+  "kind": "secondary",
+  "sector": 11,
+  "center": 1608.1863759172206,
+  "path": "data/raw/tesscut/tess-s0011-3-4_115.747191_-77.188635_9x9_astrocut.fits",
+  "blind": false,
+  "event_id": "secondary_s0011",
+  "method_reference": "https://arxiv.org/abs/1801.07874",
+  "camera": 3,
+  "ccd": 4,
+  "cadence_days": 0.020833333333333332,
+  "duration_days": 0.2296896746,
+  "window_counts": [
+    11,
+    11,
+    11
+  ],
+  "catalogue_pixel": [
+    4.637694716937522,
+    4.00707308112572
+  ],
+  "reference_pixel": [
+    4.564981112520283,
+    4.088063833109744
+  ],
+  "reference_minus_catalogue_pixel": [
+    -0.07271360441723917,
+    0.08099075198402428
+  ],
+  "reference_flux": 16369.7232167987,
+  "difference_pixel": [
+    4.584924598766903,
+    3.888888888310314
+  ],
+  "offset_pixel": [
+    0.019943486246619457,
+    -0.19917494479943
+  ],
+  "offset_radius_pixel": 0.2001709301560171,
+  "offset_arcsec": [
+    -3.7360249616287047,
+    1.1419544457171746
+  ],
+  "difference_flux": 6.194036811374263,
+  "difference_fraction_ppm": 378.38372276312583,
+  "fixed_position": null,
+  "formal_amplitude_snr": 4.32391899715719,
+  "difference_reduced_chi2": 1.123324259470468,
+  "fit_boundary": false,
+  "fit_success": true,
+  "mock_amplitude_ppm": 325.0,
+  "mock_count": 67,
+  "mock_median_offset_arcsec": [
+    -1.0010032786867138,
+    1.23938844519067
+  ],
+  "mock_offset_std_arcsec": [
+    17.329359820810264,
+    24.137815854132604
+  ],
+  "mock_radial_95_arcsec": 75.50890756719026,
+  "observed_radius_from_mock_median_arcsec": 2.7367566553159675,
+  "empirical_radial_tail_fraction": 0.9705882352941176,
+  "mock_boundary_fraction": 0.029850746268656716,
+  "prf_files": [
+    {
+      "path": "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col0557.fits",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col0557.fits",
+      "sha256": "5dd7353c3ce64a10b3bcd297bf21902c28730470de4ddd16aa9d49539ca45d56"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col0557.fits",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col0557.fits",
+      "sha256": "dea69a852cf4853f1082781c3d720d219f567c84d65b3a396ff10a54a53a61c6"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col1069.fits",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col1069.fits",
+      "sha256": "6633af2b3c4c14689e7a560575f4656f8d1a9921cc7254cb2fe6d1bc52f47322"
+    },
+    {
+      "path": "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col1069.fits",
+      "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col1069.fits",
+      "sha256": "32466db7264544d608beca6e82dbced3c311358d2cc913076d42cd2d353d5076"
+    }
+  ],
+  "mocks": [
+    {
+      "center_btjd": 1598.7416365554795,
+      "dx_pixel": 0.9602500671173004,
+      "dy_pixel": 0.6386889595401426,
+      "east_arcsec": 4.466762888472919,
+      "north_arcsec": -23.09253943958912,
+      "amplitude": 4.145771663396316,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1617.7835344890532,
+      "dx_pixel": 0.019200942488638795,
+      "dy_pixel": 0.24526949110062013,
+      "east_arcsec": 4.279625281700004,
+      "north_arcsec": -2.236425400319232,
+      "amplitude": 10.125137838558729,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1609.1792898685067,
+      "dx_pixel": 0.10168554489296877,
+      "dy_pixel": -0.421397167223724,
+      "east_arcsec": -8.340778320354001,
+      "north_arcsec": 1.2874176808287596,
+      "amplitude": 5.908967180419661,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1619.3668797910263,
+      "dx_pixel": -0.44363162599940953,
+      "dy_pixel": 0.5022087272070515,
+      "east_arcsec": 12.305724705823433,
+      "north_arcsec": 4.582977176111324,
+      "amplitude": 7.341457508383119,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1605.6584131213835,
+      "dx_pixel": -0.2285272505986784,
+      "dy_pixel": -0.8044453596111016,
+      "east_arcsec": -12.82203060506335,
+      "north_arcsec": 10.475879510873014,
+      "amplitude": 5.6154557833950145,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1606.8875963629189,
+      "dx_pixel": -0.22982812050906443,
+      "dy_pixel": 0.023047277688790224,
+      "east_arcsec": 2.1013767768859957,
+      "north_arcsec": 4.184265518524847,
+      "amplitude": 6.269389631360563,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1599.0333082238044,
+      "dx_pixel": 0.3032832721743173,
+      "dy_pixel": 0.9437748136741959,
+      "east_arcsec": 14.784756498489678,
+      "north_arcsec": -12.957622968107618,
+      "amplitude": 10.104754785747327,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.9710663341384,
+      "dx_pixel": 0.6930466794910792,
+      "dy_pixel": -0.19917494523060109,
+      "east_arcsec": -8.673844353812203,
+      "north_arcsec": -11.62782973761201,
+      "amplitude": 6.762977066702276,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1614.3876706351193,
+      "dx_pixel": -0.32663212397315267,
+      "dy_pixel": -0.8658416153695336,
+      "east_arcsec": -13.208884906659982,
+      "north_arcsec": 12.805717878129906,
+      "amplitude": 108.77488079446437,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1613.179325266917,
+      "dx_pixel": 0.007221472505944959,
+      "dy_pixel": 0.7530778402359983,
+      "east_arcsec": 13.519713611791227,
+      "north_arcsec": -5.88528376232514,
+      "amplitude": 9.510858803427963,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.283393293466,
+      "dx_pixel": -0.2832038219481099,
+      "dy_pixel": -0.19917494666658042,
+      "east_arcsec": -1.5121659053817584,
+      "north_arcsec": 6.893116750170471,
+      "amplitude": 8.374505761079273,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1616.304355252978,
+      "dx_pixel": -0.08231148595937476,
+      "dy_pixel": -1.088063656641458,
+      "east_arcsec": -19.006295604010667,
+      "north_arcsec": 9.866818531907487,
+      "amplitude": 5.64756924216167,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1623.4294010810859,
+      "dx_pixel": -0.06814781307593165,
+      "dy_pixel": -1.0880638333852546,
+      "east_arcsec": -19.11020211248377,
+      "north_arcsec": 9.59811361452342,
+      "amplitude": 7.801930116364299,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1607.4292699282169,
+      "dx_pixel": 0.36785735641754336,
+      "dy_pixel": 1.2295252137765855,
+      "east_arcsec": 19.46111452458838,
+      "north_arcsec": -16.363838236935898,
+      "amplitude": 3.665744881593486,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1614.429337708987,
+      "dx_pixel": -0.33053794516937174,
+      "dy_pixel": -0.8609600299048537,
+      "east_arcsec": -13.092251577706795,
+      "north_arcsec": 12.842555814760415,
+      "amplitude": 78.2064079407979,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.3877307013381,
+      "dx_pixel": -0.3305751392820744,
+      "dy_pixel": 0.023047277722846538,
+      "east_arcsec": 2.8404470823385735,
+      "north_arcsec": 6.0955886260569,
+      "amplitude": 8.181237311168362,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1612.845988568416,
+      "dx_pixel": -0.21264615419685562,
+      "dy_pixel": 0.3269326520672937,
+      "east_arcsec": 7.452244622358341,
+      "north_arcsec": 1.5387251222010048,
+      "amplitude": 13.375164394286728,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1620.7210553093091,
+      "dx_pixel": 0.20239636542166028,
+      "dy_pixel": -0.08806383419131869,
+      "east_arcsec": -3.0719307072797593,
+      "north_arcsec": -3.167569005175829,
+      "amplitude": 9.096919399720738,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1602.1583603940671,
+      "dx_pixel": -0.0897689181629504,
+      "dy_pixel": -0.08806383573960375,
+      "east_arcsec": -0.9286347068553545,
+      "north_arcsec": 2.375247703462246,
+      "amplitude": 4.630210673832445,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.325060578861,
+      "dx_pixel": -0.3990305146194233,
+      "dy_pixel": -0.4102758120254051,
+      "east_arcsec": -4.467134429791245,
+      "north_arcsec": 10.701867707532616,
+      "amplitude": 8.106456699694755,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1601.9916910459644,
+      "dx_pixel": 0.3021024128168026,
+      "dy_pixel": -0.3484556894061539,
+      "east_arcsec": -8.49639579105053,
+      "north_arcsec": -3.0715590165130005,
+      "amplitude": 5.646936779290549,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1606.97093077515,
+      "dx_pixel": -0.1864562913894563,
+      "dy_pixel": -0.7641644064955617,
+      "east_arcsec": -12.404677167907042,
+      "north_arcsec": 9.370263306115646,
+      "amplitude": 4.995292460081368,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.471064392253,
+      "dx_pixel": 0.44553310861674333,
+      "dy_pixel": -1.2697182929919042,
+      "east_arcsec": -26.152465797599387,
+      "north_arcsec": 1.23938844519067,
+      "amplitude": 4.623852861348293,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1618.7835422382955,
+      "dx_pixel": 0.01498484996348548,
+      "dy_pixel": 0.13415838474023722,
+      "east_arcsec": 2.3080034187499425,
+      "north_arcsec": -1.3083230217123103,
+      "amplitude": 10.947328067117,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1616.6793585530431,
+      "dx_pixel": 0.672389162516942,
+      "dy_pixel": -0.6020873501907582,
+      "east_arcsec": -15.78397582541401,
+      "north_arcsec": -8.160474526366356,
+      "amplitude": 3.800349234457138,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1605.2834078392145,
+      "dx_pixel": 0.04603326759910775,
+      "dy_pixel": -0.4487063772658324,
+      "east_arcsec": -8.424711363186535,
+      "north_arcsec": 2.551678026221879,
+      "amplitude": 6.449000217822287,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1618.325205431719,
+      "dx_pixel": -0.48051988789240063,
+      "dy_pixel": -0.25984425133582434,
+      "east_arcsec": -1.1581147650762125,
+      "north_arcsec": 11.099592427833743,
+      "amplitude": 6.125933703313522,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1619.616881527461,
+      "dx_pixel": 0.32390777092426326,
+      "dy_pixel": 0.6707774796222612,
+      "east_arcsec": 9.713237938843692,
+      "north_arcsec": -11.265098299895085,
+      "amplitude": 5.208552666268247,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1599.4916494006534,
+      "dx_pixel": -0.8007911646406489,
+      "dy_pixel": 0.524095242611561,
+      "east_arcsec": 15.320271979841015,
+      "north_arcsec": 11.191772167253076,
+      "amplitude": 6.644001619145945,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.1583914306455,
+      "dx_pixel": 0.13502511763431357,
+      "dy_pixel": 0.6084511175992233,
+      "east_arcsec": 9.975557312697186,
+      "north_arcsec": -7.205968794351566,
+      "amplitude": 4.947697994439596,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1619.4085467501063,
+      "dx_pixel": -0.0925728930468317,
+      "dy_pixel": 0.1906519258124808,
+      "east_arcsec": 4.115217201256258,
+      "north_arcsec": 0.3009917341148502,
+      "amplitude": 8.698039010141228,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1618.4918733770046,
+      "dx_pixel": -0.1409805377408091,
+      "dy_pixel": -0.8658416122927166,
+      "east_arcsec": -14.570806783007763,
+      "north_arcsec": 9.283626867876864,
+      "amplitude": 8.010805097308822,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1614.471004782155,
+      "dx_pixel": -0.28808624584089415,
+      "dy_pixel": -0.7547304999374966,
+      "east_arcsec": -11.489102839574441,
+      "north_arcsec": 11.226327547862518,
+      "amplitude": 48.40629403977366,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.0543958526896,
+      "dx_pixel": 0.04622594092730381,
+      "dy_pixel": -1.2167390765076869,
+      "east_arcsec": -22.2683452085296,
+      "north_arcsec": 8.410455444941629,
+      "amplitude": 3.76144687589543,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1598.7833039368024,
+      "dx_pixel": 3.4722583506887714,
+      "dy_pixel": 4.361936166890255,
+      "east_arcsec": 53.14283989312684,
+      "north_arcsec": -99.16886617527572,
+      "amplitude": 3.822311338289808,
+      "boundary": true,
+      "success": true
+    },
+    {
+      "center_btjd": 1601.491682921329,
+      "dx_pixel": -0.3564750523095377,
+      "dy_pixel": -0.9769527239466513,
+      "east_arcsec": -14.992510841187814,
+      "north_arcsec": 14.220000054082908,
+      "amplitude": 6.29082831084125,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1602.075025721761,
+      "dx_pixel": 0.13468018112388513,
+      "dy_pixel": -0.31028605604022896,
+      "east_arcsec": -6.580272960610309,
+      "north_arcsec": -0.1866571739103352,
+      "amplitude": 4.939130623887973,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1621.137724406621,
+      "dx_pixel": 3.3672436306796616,
+      "dy_pixel": 4.328320987654627,
+      "east_arcsec": 53.30737270377726,
+      "north_arcsec": -96.9199919536606,
+      "amplitude": 2.498636799588429,
+      "boundary": true,
+      "success": true
+    },
+    {
+      "center_btjd": 1619.658548479207,
+      "dx_pixel": 0.041664771158608005,
+      "dy_pixel": 0.4417854332567446,
+      "east_arcsec": 7.656631226027015,
+      "north_arcsec": -4.162614356575919,
+      "amplitude": 5.506014513685082,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1613.387660698998,
+      "dx_pixel": -0.030678184124481866,
+      "dy_pixel": 0.6897139418537064,
+      "east_arcsec": 12.655736972735097,
+      "north_arcsec": -4.682610170306054,
+      "amplitude": 7.63376766486692,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1602.1166930582635,
+      "dx_pixel": -0.1759508053615395,
+      "dy_pixel": 0.008515577872384661,
+      "east_arcsec": 1.4442338442841072,
+      "north_arcsec": 3.273052682478873,
+      "amplitude": 6.131263507340752,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1617.991869488413,
+      "dx_pixel": -0.25210138883019173,
+      "dy_pixel": -0.9591579333021754,
+      "east_arcsec": -15.437471109004482,
+      "north_arcsec": 12.10404547517453,
+      "amplitude": 6.040741667807469,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1620.8043891406223,
+      "dx_pixel": -0.07159629718297555,
+      "dy_pixel": 0.13415838294673765,
+      "east_arcsec": 2.9431542384723204,
+      "north_arcsec": 0.334252119813546,
+      "amplitude": 9.312894637797925,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1612.887655655788,
+      "dx_pixel": -0.12096445135455358,
+      "dy_pixel": 0.356380609529106,
+      "east_arcsec": 7.3104158660245355,
+      "north_arcsec": -0.42539301033836174,
+      "amplitude": 11.605085562896747,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.783400647423,
+      "dx_pixel": -0.18082678824679732,
+      "dy_pixel": -0.24605675458123288,
+      "east_arcsec": -3.1081426549807736,
+      "north_arcsec": 5.308721025650687,
+      "amplitude": 7.973497279876251,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.9084024608835,
+      "dx_pixel": -0.358802221805008,
+      "dy_pixel": 0.35221434021299736,
+      "east_arcsec": 8.98008206276235,
+      "north_arcsec": 4.118550055576931,
+      "amplitude": 8.055107684190535,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1617.82520149109,
+      "dx_pixel": 0.034279488967436045,
+      "dy_pixel": 0.22169748734801686,
+      "east_arcsec": 3.74417332210314,
+      "north_arcsec": -2.342561895085169,
+      "amplitude": 9.314472960714617,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1601.1166767528816,
+      "dx_pixel": 0.43501888696318414,
+      "dy_pixel": 0.5786139916125972,
+      "east_arcsec": 7.237079033855929,
+      "north_arcsec": -12.669555386583177,
+      "amplitude": 5.657395504147711,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1604.2417260069064,
+      "dx_pixel": -0.42728142835406224,
+      "dy_pixel": -0.19917494429733873,
+      "east_arcsec": -0.4552265925790999,
+      "north_arcsec": 9.626486530943264,
+      "amplitude": 8.124203870245337,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1605.450076865658,
+      "dx_pixel": 0.14062466983428923,
+      "dy_pixel": 0.9869887036639451,
+      "east_arcsec": 16.756846229429772,
+      "north_arcsec": -10.201597436804152,
+      "amplitude": 5.186075669314567,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1598.86663869933,
+      "dx_pixel": 0.5471087828896612,
+      "dy_pixel": 0.8008253764972535,
+      "east_arcsec": 10.419704751874058,
+      "north_arcsec": -16.492220827479137,
+      "amplitude": 7.93622154281213,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1615.8876848325986,
+      "dx_pixel": 2.0605657964798345,
+      "dy_pixel": 3.5703413120334595,
+      "east_arcsec": 49.23199866898791,
+      "north_arcsec": -66.34464243738607,
+      "amplitude": 2.232508013488711,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1615.804350737835,
+      "dx_pixel": -3.9964141039453804,
+      "dy_pixel": -3.205086448082753,
+      "east_arcsec": -28.44783151556267,
+      "north_arcsec": 100.282599622508,
+      "amplitude": 1.3335261951717419,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1607.262601168366,
+      "dx_pixel": -0.4538700013087462,
+      "dy_pixel": -0.9749689752901323,
+      "east_arcsec": -14.242277976322347,
+      "north_arcsec": 16.052587280957784,
+      "amplitude": 4.2344125835292274,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1617.491865445804,
+      "dx_pixel": 0.32390775351543866,
+      "dy_pixel": -0.31028605700904777,
+      "east_arcsec": -7.968427995605114,
+      "north_arcsec": -3.776590011657242,
+      "amplitude": 6.053536905429646,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1621.721060878896,
+      "dx_pixel": 0.21279665726123387,
+      "dy_pixel": -0.19917495361615511,
+      "east_arcsec": -5.1507771759952785,
+      "north_arcsec": -2.5167614138713246,
+      "amplitude": 4.314643277496975,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1617.4501984355,
+      "dx_pixel": -0.009425565802802183,
+      "dy_pixel": -0.6436193908847145,
+      "east_arcsec": -11.530779658174367,
+      "north_arcsec": 5.091596820537383,
+      "amplitude": 6.359233214926316,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1616.512690429058,
+      "dx_pixel": 0.015110761728979405,
+      "dy_pixel": -0.12384139997468901,
+      "east_arcsec": -2.342839317056012,
+      "north_arcsec": 0.6586137431333166,
+      "amplitude": 6.739658207000458,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.5960649113986,
+      "dx_pixel": 0.22774738757519408,
+      "dy_pixel": -1.0880638336710522,
+      "east_arcsec": -21.28086045382107,
+      "north_arcsec": 3.984534759711891,
+      "amplitude": 5.111022124149015,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1607.1375995808685,
+      "dx_pixel": -0.146913993097753,
+      "dy_pixel": -0.15045148800546349,
+      "east_arcsec": -1.6338339921452159,
+      "north_arcsec": 3.9355842113846506,
+      "amplitude": 6.365737690287383,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1609.1376227836959,
+      "dx_pixel": 0.12316348796150045,
+      "dy_pixel": -0.24394731984928564,
+      "east_arcsec": -5.300167424278675,
+      "north_arcsec": -0.47453506371101645,
+      "amplitude": 6.021393186528129,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1601.783354341686,
+      "dx_pixel": -0.2566201546760647,
+      "dy_pixel": 0.11921160258820418,
+      "east_arcsec": 4.031086031830589,
+      "north_arcsec": 3.958523680296928,
+      "amplitude": 8.509524302089892,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1622.5543980739726,
+      "dx_pixel": 0.27248736818382113,
+      "dy_pixel": 1.2018319207623307,
+      "east_arcsec": 19.661624424986154,
+      "north_arcsec": -14.34314120310192,
+      "amplitude": 4.831150251486899,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1603.700051186411,
+      "dx_pixel": 0.3701638720401643,
+      "dy_pixel": 0.09512771826365007,
+      "east_arcsec": -1.0010032786867138,
+      "north_arcsec": -7.748682443795462,
+      "amplitude": 7.77626851118125,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1618.241871452442,
+      "dx_pixel": 0.30388048158950554,
+      "dy_pixel": 0.4674917178096196,
+      "east_arcsec": 6.196345610120832,
+      "north_arcsec": -9.333459796471605,
+      "amplitude": 5.16330659697585,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1614.721007207424,
+      "dx_pixel": 1.0572824480788245,
+      "dy_pixel": -0.709300923018561,
+      "east_arcsec": -20.539821060176237,
+      "north_arcsec": -14.644114807296067,
+      "amplitude": 3.0213791444240643,
+      "boundary": false,
+      "success": true
+    },
+    {
+      "center_btjd": 1601.7000196542476,
+      "dx_pixel": -1.4385209887097261,
+      "dy_pixel": 2.3916401694193334,
+      "east_arcsec": 53.65727793113624,
+      "north_arcsec": 9.035404541700652,
+      "amplitude": 2.166734157087465,
+      "boundary": false,
+      "success": true
+    }
+  ],
+  "limitations": [
+    "Same-sector mock times may overlap; empirical ranks are localization diagnostics, not calibrated p-values.",
+    "Injected signals use the fitted TESS point-source PRF and do not calibrate PRF model error or unresolved blends.",
+    "A single positive PRF plus a background plane cannot represent an image-motion dipole.",
+    "Source positions are restricted to the 9x9 cutout; boundary fits are not trustworthy localizations."
+  ],
+  "optimizer_polish": {
+    "mock_count": 6,
+    "maximum_position_change_pixels": 0.017330373439989947
+  }
+}

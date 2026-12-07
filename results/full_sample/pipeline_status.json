@@ -1,0 +1,27 @@
+{
+  "supervisor_pid": 3016265,
+  "batch": "full_sample",
+  "started_utc": "2026-12-06T04:11:53.395989+00:00",
+  "stages": {
+    "query": {
+      "pid": 3016332,
+      "state": "finished",
+      "log": "results/full_sample/query.log",
+      "exit_code": 0
+    },
+    "download-live": {
+      "pid": 3016333,
+      "state": "finished",
+      "log": "results/full_sample/download-live.log",
+      "exit_code": 0
+    },
+    "search-live": {
+      "pid": 3016334,
+      "state": "finished",
+      "log": "results/full_sample/search-live.log",
+      "exit_code": 0
+    }
+  },
+  "complete": true,
+  "updated_utc": "2026-12-06T05:14:59.230313+00:00"
+}

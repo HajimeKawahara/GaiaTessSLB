@@ -1,0 +1,15 @@
+{
+  "batch": "pilot_completion",
+  "target_count": 19,
+  "previous_sectors": 57,
+  "previous_available_sectors": 101,
+  "previously_unsearched_sectors": 44,
+  "targets_with_unsearched_sectors": 15,
+  "scope": "Complete all selected supplied-lightcurve sectors of the original 19-target pilot; no geometry/window threshold. Rerun previously searched sectors with the completion-batch duration/bin policy for a consistent target-level assessment.",
+  "baseline_files": {
+    "results/ranked_candidates.csv": "b67ae2532c89695e8fa81500577f52716a85779757a57f084fbab52b6410ee82",
+    "results/searched_sectors.csv": "ee179b6184896cfe989bc96df266d9dcda9a5b442ba5399eb7c8be569d3229b5",
+    "results/tess_products.csv": "49584614fd5836adce5f40aa4cbf4c6f67fe07970fadb01c911b64eac5f4425d"
+  },
+  "search_code_sha256": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c"
+}

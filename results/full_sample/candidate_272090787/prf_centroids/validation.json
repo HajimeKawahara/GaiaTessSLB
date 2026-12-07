@@ -1,0 +1,51 @@
+{
+  "prf_position_checks": [
+    {
+      "kind": "on_target",
+      "injected_pixel": [
+        4.45,
+        4.89
+      ],
+      "recovered_pixel": [
+        4.45,
+        4.89
+      ],
+      "error_pixels": 0.0
+    },
+    {
+      "kind": "displaced",
+      "injected_pixel": [
+        6.73,
+        2.28
+      ],
+      "recovered_pixel": [
+        6.729999991405019,
+        2.2800000087104992
+      ],
+      "error_pixels": 1.223709562507983e-08
+    },
+    {
+      "kind": "occultation",
+      "injected_pixel": [
+        3.27,
+        5.63
+      ],
+      "recovered_pixel": [
+        3.269999995446339,
+        5.629999994181605
+      ],
+      "error_pixels": 7.38847378683172e-09
+    }
+  ],
+  "events": 17,
+  "mocks": 1139,
+  "optimizer_failures": 0,
+  "boundary_events": [
+    "secondary_s0037",
+    "secondary_s0087"
+  ],
+  "code_sha256": {
+    "inspect_prf_centroids.py": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0",
+    "finish_centroid_checks.py": "aa2fdfd241c85b4b16f096801522fd0042ddb4ecf3a3bfb52299864597ec7afa"
+  }
+}

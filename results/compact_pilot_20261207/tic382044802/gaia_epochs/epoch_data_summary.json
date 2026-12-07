@@ -1,0 +1,44 @@
+{
+  "source_id": "4763604543604790272",
+  "tic_id": "382044802",
+  "epoch_rv": {
+    "downloaded_transits": 31,
+    "valid_transits": 31,
+    "utc_date_range": [
+      "2015-01-07T17:44:31.344",
+      "2020-01-02T14:38:35.762"
+    ],
+    "time_span_days": 1820.8709076056257,
+    "median_error_kms": 0.9052122,
+    "range_kms": [
+      -7.4588017,
+      80.63003
+    ],
+    "selection": "rv_validity_flag=true; rv_invalid_reason=0; finite velocity/time and positive error.",
+    "time_convention": "obs_time_rv + 2455197.5 is already barycentric JD(TCB); converted to TDB without a second barycentric correction."
+  },
+  "epoch_astrometry": {
+    "downloaded_fov_transits": 84,
+    "finite_al_ccd_measurements": 758,
+    "finite_al_ccds_used_by_agis": 681,
+    "selected_af_ccd_measurements": 681,
+    "selected_fov_transits": 77,
+    "utc_date_range": [
+      "2014-11-04T18:26:36.523",
+      "2020-01-02T14:37:58.975"
+    ],
+    "time_span_days": 1884.8412552429363,
+    "median_formal_al_error_mas": 0.10197604447603226,
+    "ra0_deg": 79.35052258836168,
+    "dec0_deg": -56.552819376998016,
+    "selection": "AF1-AF9, used_by_agis_al=true, finite AL coordinate/scan angle and positive finite AL error. All original data remain in ECSV and VOTable.",
+    "time_convention": "obs_time_tcb is nanoseconds since J2010.0 TCB at Gaia. Add obs_time_bary_corr once for barycentric TCB, then convert to BTJD TDB.",
+    "interpretation": "AL local-plane positions with scan angles and parallax factors, not independent RA/Dec pairs. CCD measurements in a FoV transit need not be statistically independent."
+  },
+  "validation": "HTTP 200 and successful transfer; exact source IDs and unique transit IDs; astrometry array roundtrip verified; original response hashes recorded.",
+  "orbit_refit_performed": false,
+  "datamodels": {
+    "rv": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_parameters_single.html",
+    "astrometry": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html"
+  }
+}

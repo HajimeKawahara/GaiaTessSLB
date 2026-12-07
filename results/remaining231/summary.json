@@ -1,0 +1,57 @@
+{
+  "retrieval_date": "2026-12-06",
+  "scope": "The fixed 231 targets not searched in the initial 19-target pilot.",
+  "targets_assessed": 231,
+  "tic_matches": 231,
+  "tic_match_methods": {
+    "same Gaia ID": 223,
+    "J2000 to J2017.5 proper-motion match within 1 arcsec; G difference < 0.75 mag": 8
+  },
+  "targets_searched": 229,
+  "targets_without_usable_tess_coverage": 2,
+  "supplied_products_downloaded": 1130,
+  "sectors_searched": 1129,
+  "unusable_supplied_sectors": 1,
+  "searched_sector_provenance": {
+    "TESS-SPOC": 532,
+    "SPOC": 345,
+    "QLP": 128,
+    "TARS": 124
+  },
+  "positive_triggers_ge6": 104,
+  "targets_with_positive_triggers": 67,
+  "image_vetted_triggers": 35,
+  "vetting_categories": {
+    "image shift or background": 18,
+    "eclipse or deep-dip residual": 16,
+    "moving contamination": 6,
+    "baseline or other variability residual": 53,
+    "orbital mismatch; origin unclassified": 1,
+    "common-time signal": 3,
+    "spatial mismatch": 2,
+    "not independently reproduced": 3,
+    "flare-like profile": 1,
+    "non-pulse morphology": 1
+  },
+  "surviving_slb_candidates": 0,
+  "unresolved_processing_errors": 0,
+  "targets_with_nonzero_sampled_conjunction_coverage": 156,
+  "searched_targets_without_sampled_conjunction_coverage": 73,
+  "searched_targets_with_predicted_pulse_under_four_bins_in_every_sector": 0,
+  "median_expected_pulse_ppm": 184.43364799806773,
+  "median_target_point_to_point_ppm": 336.34597038804,
+  "overall_250_accounted": 250,
+  "overall_targets_with_searched_lightcurves": 248,
+  "overall_sectors_searched": 1186,
+  "overall_positive_triggers_ge6": 109,
+  "implementation_checks_passed": true,
+  "search_code_sha256": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c",
+  "limitations": [
+    "No occurrence-rate or completeness inference; the earlier SLB3 control was not recovered blindly.",
+    "Masses, geometric fractions and timing draws assume a dark companion and approximate Gaussian orbital/stellar errors.",
+    "Window fractions are unions of three-point sampling checks; they do not measure detection efficiency.",
+    "Score 6 is an exploratory threshold, not a calibrated global false-alarm probability.",
+    "Rejected signals are not exclusions of WDs or tertiary companions; one weak transient has unclassified origin and was rejected for sampled Gaia phase mismatch.",
+    "The initial 19 targets retain their original window-selected search; the remaining 231 used all selected available sectors."
+  ]
+}

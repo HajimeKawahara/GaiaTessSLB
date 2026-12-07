@@ -24,4 +24,7 @@ __pycache__/
 *.swo
 .DS_Store
 
-# Scientific inputs, posterior samples, figures and MCEG records are tracked.
+# Scientific data/results are opt-in; existing tracked artifacts stay versioned.
+# Use git add -f PATH for intentionally retained new inputs or results.
+/data/
+/results/

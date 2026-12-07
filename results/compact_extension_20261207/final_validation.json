@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "prior_rows": 3829,
+  "merged_rows": 3979,
+  "raw_files_validated": 2087,
+  "processed_files_hashed": 2087,
+  "input_sha256": {
+    "results/coverage_extension_20261207/prior_assessed_status.csv": "a27219872bf8e085f2efc60db2b8dc316dbad8bdfab1a9e600033e2d689ec688",
+    "results/compact_extension_20261207/ranked_sources.csv": "691ff2aa54cd77ac96b987aac68e42d5370adb114af5233d898d644f79b13760",
+    "results/compact_extension_20261207/gaia_parameters.csv": "9155e450c45d648429d13e165fe595aab68dfbc4e1826bf1861dfbadf15f04c7",
+    "results/compact_pilot_20261207/targets.csv": "3ba25a12fa0c9d92696ad7afb5088beba9f9100bf832913e48803ca247084f60",
+    "results/coverage_extension_20261207/vetting_decisions.csv": "22908ecef26fbb8d4a6bccb6f87a2e514b6609e18de2c6d9588e2dc18cf35354",
+    "results/compact_pilot_20261207/vetting_decisions.csv": "7b05fb8317dd6524ea12a49bd9fd0ba511e03bf9a9d5ed5457e56b93fc5a62e1",
+    "results/compact_pilot_20261207/periodic_vetting.csv": "438343e8657fc44327c6272a68f0e0f86d739a0b9448611b950a91f471a9a308"
+  },
+  "final_code_sha256": {
+    "archive.py": "c46b4c91a8d9a71109f82016caf223c1b06f3ece8ef0ee7e8fc9496754e001d4",
+    "expand_coverage.py": "52b1171e5e38a5485b2661d29854b3e0fbfffdb19e07f0f071fef35c9147755b",
+    "run_coverage_blocks.py": "dcd382dcf47450280ed91359d77bdfe4b18444c53bdf44460457b1c0748af327",
+    "expand_compact.py": "f56a76810350e5e5d7a771ed42a5a5648bc53533c2115038dda429077796f97a",
+    "run_compact_rank_blocks.py": "e5b7a035caf63d3ca633349ee018bec4be3b089502b971a3602e1fca9223f9e0",
+    "search_compact.py": "3d7ca58eae49d4d9c74aacbb0820f0c087801060c0d959eabf7004a2ca8a354a",
+    "download_lcs.py": "8fc6e7e5c4a45a84c09ff54f344e1aaed2802268864b789cad25487e64d609a6",
+    "ffi_remaining.py": "7f27f49eb876fc86ee89658104ed73897728787b092d2285550314bee81f79f3",
+    "pulse_search.py": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c",
+    "pixel_vet.py": "8f9a8c4332d961edb9a9d30b00554e1fec8fd98eabf612facc1e9cbb38324d2d",
+    "validate_compact_extension.py": "be11f320e15b735bc8c2f36ccbf39eb38e8186f72f744f24f9db68b8eaf9372f",
+    "report_current_extensions.py": "ebc0214ff7b79796b4c38a507be261908fbe4977451355d562d4e02fbe499a63",
+    "finalize_extensions.py": "b396cffb2042884e56b3a78e7f2b4104deb0791e996deb86e037b708c1d1c3d6",
+    "vet_tic382044802.py": "b6898a13a2d86cec8610944d1f17bbd6bc960a57f6dbbaf200763f08322eb09d",
+    "summarize_tic382044802.py": "7993d3b707d0702061a5be15279ac848d9ab369ea0c340ef2f75ae2f0fe99282",
+    "review_compact_singles.py": "96e105c027d31f216c56a3a4f7eb60795121ac0fbb78aeb25d8fc3c68dcf23c9"
+  },
+  "aggregate_sha256": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+  "scientific_checks": 5,
+  "unresolved_processing": 0,
+  "unresolved_manual_reviews": 0,
+  "scope": "Final artifact and accounting audit. Historical decisions preserved; historical window metrics explicitly labelled. Scientific checks are not a completeness measurement."
+}

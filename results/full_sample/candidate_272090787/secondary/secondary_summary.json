@@ -1,0 +1,367 @@
+{
+  "period_days": 79.60225038873266,
+  "primary_epoch_btjd": 1488.7621670007884,
+  "nominal_duration_days": 0.2296896746,
+  "gaia_relative_phase": {
+    "nominal_phases": [
+      0.49568149808618744,
+      0.5043185019138126
+    ],
+    "offset_quantiles_days": {
+      "0.0015": -1.8495222389441652,
+      "0.025": -1.2332675211648303,
+      "0.16": -0.5512551345761962,
+      "0.5": 0.0,
+      "0.84": 0.5512551345761962,
+      "0.975": 1.2332675211648292,
+      "0.9985": 1.8495222389441792
+    },
+    "note": "Equal conjunction branches; relative separation from finite Gaia Gaussian covariance samples, anchored to the observed photometric primary ephemeris. No joint refit of Gaia and TESS."
+  },
+  "best_fixed_duration": {
+    "all": {
+      "kind": "all",
+      "offset_days": 0.013888888888881734,
+      "phase": 0.5001744785960328,
+      "duration_days": 0.2296896746,
+      "depth_ppm": 324.90686862872514,
+      "error_ppm": 48.74677765587394,
+      "formal_snr": 6.665196844853891,
+      "epochs": 7,
+      "sectors": "11 34 37 66 87 90 93",
+      "chi2": 36.935802763567125,
+      "dof": 6,
+      "max_epoch_weight_fraction": 0.3106366823230414
+    },
+    "spoc": {
+      "kind": "spoc",
+      "offset_days": 0.020833333333325932,
+      "phase": 0.5002617178940493,
+      "duration_days": 0.2296896746,
+      "depth_ppm": 325.38912243562896,
+      "error_ppm": 53.421588119972206,
+      "formal_snr": 6.090966852293538,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 4.148785836064399,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.361004136988299
+    },
+    "sap": {
+      "kind": "sap",
+      "offset_days": 0.020833333333325932,
+      "phase": 0.5002617178940493,
+      "duration_days": 0.2296896746,
+      "depth_ppm": 376.885772528538,
+      "error_ppm": 51.51382881595684,
+      "formal_snr": 7.316205787673745,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 5.421241104769406,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.3452565557529446
+    }
+  },
+  "selected_offset_days": 0.020833333333325932,
+  "evaluations": [
+    {
+      "label": "half_period",
+      "kind": "all",
+      "offset_days": 0.0,
+      "depth_ppm": 299.9347838626293,
+      "error_ppm": 48.48700725385427,
+      "formal_snr": 6.185879493290178,
+      "epochs": 7,
+      "sectors": "11 34 37 66 87 90 93",
+      "chi2": 35.44527819433157,
+      "dof": 6,
+      "max_epoch_weight_fraction": 0.31153372111019134
+    },
+    {
+      "label": "half_period",
+      "kind": "spoc",
+      "offset_days": 0.0,
+      "depth_ppm": 296.3301814249921,
+      "error_ppm": 52.80884259717084,
+      "formal_snr": 5.611374286034202,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 1.5371182715488905,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.36954523157328134
+    },
+    {
+      "label": "half_period",
+      "kind": "sap",
+      "offset_days": 0.0,
+      "depth_ppm": 346.4455076770659,
+      "error_ppm": 52.297144085865305,
+      "formal_snr": 6.624558830750798,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 4.051058832684881,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.3407933446349766
+    },
+    {
+      "label": "best_spoc_offset",
+      "kind": "all",
+      "offset_days": 0.020833333333325932,
+      "depth_ppm": 321.2713523615193,
+      "error_ppm": 48.75563803182873,
+      "formal_snr": 6.589419507786698,
+      "epochs": 7,
+      "sectors": "11 34 37 66 87 90 93",
+      "chi2": 41.36070021495819,
+      "dof": 6,
+      "max_epoch_weight_fraction": 0.3006964340492066
+    },
+    {
+      "label": "best_spoc_offset",
+      "kind": "spoc",
+      "offset_days": 0.020833333333325932,
+      "depth_ppm": 325.38912243562896,
+      "error_ppm": 53.421588119972206,
+      "formal_snr": 6.090966852293538,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 4.148785836064399,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.361004136988299
+    },
+    {
+      "label": "best_spoc_offset",
+      "kind": "sap",
+      "offset_days": 0.020833333333325932,
+      "depth_ppm": 376.885772528538,
+      "error_ppm": 51.51382881595684,
+      "formal_snr": 7.316205787673745,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 5.421241104769406,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.3452565557529446
+    },
+    {
+      "label": "gaia_branch_0",
+      "kind": "all",
+      "offset_days": -0.34376247064752824,
+      "depth_ppm": -93.57080264969315,
+      "error_ppm": 50.01775672238183,
+      "formal_snr": -1.8707516846276775,
+      "epochs": 7,
+      "sectors": "11 34 37 66 87 90 93",
+      "chi2": 54.52330595348687,
+      "dof": 6,
+      "max_epoch_weight_fraction": 0.35122870486324775
+    },
+    {
+      "label": "gaia_branch_0",
+      "kind": "spoc",
+      "offset_days": -0.34376247064752824,
+      "depth_ppm": -31.65858270256322,
+      "error_ppm": 54.09444696802558,
+      "formal_snr": -0.5852464435263778,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 24.393553912076467,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.4108156246030226
+    },
+    {
+      "label": "gaia_branch_0",
+      "kind": "sap",
+      "offset_days": -0.34376247064752824,
+      "depth_ppm": 14.048900839631822,
+      "error_ppm": 55.78290719391367,
+      "formal_snr": 0.25184956371661926,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 15.015761425177931,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.37401866421848395
+    },
+    {
+      "label": "gaia_branch_1",
+      "kind": "all",
+      "offset_days": 0.34376247064752824,
+      "depth_ppm": -119.9257808489207,
+      "error_ppm": 52.18954178435232,
+      "formal_snr": -2.29788913158991,
+      "epochs": 7,
+      "sectors": "11 34 37 66 87 90 93",
+      "chi2": 41.86036468702369,
+      "dof": 6,
+      "max_epoch_weight_fraction": 0.2859318513409932
+    },
+    {
+      "label": "gaia_branch_1",
+      "kind": "spoc",
+      "offset_days": 0.34376247064752824,
+      "depth_ppm": -151.52494028297107,
+      "error_ppm": 56.96798954194085,
+      "formal_snr": -2.659826009331358,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 17.990056792138773,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.34068840625266067
+    },
+    {
+      "label": "gaia_branch_1",
+      "kind": "sap",
+      "offset_days": 0.34376247064752824,
+      "depth_ppm": -163.76101986209804,
+      "error_ppm": 54.773465296368165,
+      "formal_snr": -2.989787463254702,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 9.431815238769019,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.30412425084253286
+    }
+  ],
+  "off_phase_calibration": {
+    "all": {
+      "valid_controls": 142,
+      "robust_snr_scale": 2.5870356949665756,
+      "note": "Off-phase scatter at +/-3 to 10 days; not a global false-alarm calculation."
+    },
+    "spoc": {
+      "valid_controls": 119,
+      "robust_snr_scale": 2.2986236118375394,
+      "note": "Off-phase scatter at +/-3 to 10 days; not a global false-alarm calculation."
+    },
+    "sap": {
+      "valid_controls": 119,
+      "robust_snr_scale": 2.4104186485004173,
+      "note": "Off-phase scatter at +/-3 to 10 days; not a global false-alarm calculation."
+    }
+  },
+  "baseline_checks": [
+    {
+      "window_days": 1.0,
+      "baseline_order": 1,
+      "depth_ppm": 224.25549882617582,
+      "error_ppm": 62.922096549019386,
+      "formal_snr": 3.56401822452737,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 63.77252475527389,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.5342747965305197
+    },
+    {
+      "window_days": 1.0,
+      "baseline_order": 2,
+      "depth_ppm": 392.348208053182,
+      "error_ppm": 51.574759054420014,
+      "formal_snr": 7.60736870606005,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 8.73043281583313,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.3265197317393034
+    },
+    {
+      "window_days": 1.5,
+      "baseline_order": 1,
+      "depth_ppm": 63.44425489348285,
+      "error_ppm": 75.00058292596677,
+      "formal_snr": 0.8459168238213403,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 78.50522446069837,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.6516307863878752
+    },
+    {
+      "window_days": 1.5,
+      "baseline_order": 2,
+      "depth_ppm": 325.38912243562896,
+      "error_ppm": 53.421588119972206,
+      "formal_snr": 6.090966852293538,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 4.148785836064399,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.361004136988299
+    },
+    {
+      "window_days": 2.5,
+      "baseline_order": 1,
+      "depth_ppm": -73.48386028163127,
+      "error_ppm": 91.47063089068924,
+      "formal_snr": -0.8033601557799156,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 93.97051178834712,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.8673046559705272
+    },
+    {
+      "window_days": 2.5,
+      "baseline_order": 2,
+      "depth_ppm": 235.52063798942874,
+      "error_ppm": 76.18266033648656,
+      "formal_snr": 3.0915255118313265,
+      "epochs": 4,
+      "sectors": "11 34 37 66",
+      "chi2": 40.62624940283279,
+      "dof": 3,
+      "max_epoch_weight_fraction": 0.6651507934503746
+    }
+  ],
+  "leave_one_epoch_out": [
+    {
+      "omitted_sector": 11,
+      "depth_ppm": 362.9970580954327,
+      "error_ppm": 64.71715586496788,
+      "formal_snr": 5.608977298891577,
+      "epochs": 3,
+      "sectors": "34 37 66",
+      "chi2": 3.0889012493276207,
+      "dof": 2,
+      "max_epoch_weight_fraction": 0.5298066871714222
+    },
+    {
+      "omitted_sector": 34,
+      "depth_ppm": 243.70608094605905,
+      "error_ppm": 66.82943221805452,
+      "formal_snr": 3.646687886721561,
+      "epochs": 3,
+      "sectors": "11 37 66",
+      "chi2": 0.010541976245208865,
+      "dof": 2,
+      "max_epoch_weight_fraction": 0.49861291272056846
+    },
+    {
+      "omitted_sector": 37,
+      "depth_ppm": 347.3412195238192,
+      "error_ppm": 59.54504537484984,
+      "formal_snr": 5.833251403827569,
+      "epochs": 3,
+      "sectors": "11 34 66",
+      "chi2": 3.452151057187616,
+      "dof": 2,
+      "max_epoch_weight_fraction": 0.448507645510895
+    },
+    {
+      "omitted_sector": 66,
+      "depth_ppm": 335.56415656106634,
+      "error_ppm": 57.1193835642088,
+      "formal_snr": 5.874786029226898,
+      "epochs": 3,
+      "sectors": "11 34 37",
+      "chi2": 3.8955031005500675,
+      "dof": 2,
+      "max_epoch_weight_fraction": 0.41271059043481795
+    }
+  ],
+  "limitations": [
+    "Fixed photometric ephemeris; period uncertainty not propagated.",
+    "Phase and duration trials are exploratory.",
+    "Formal white-noise errors; empirical off-phase scatter does not calibrate global significance.",
+    "Upstream pipeline attenuation and unresolved blends are not calibrated."
+  ]
+}

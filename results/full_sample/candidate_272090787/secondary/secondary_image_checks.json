@@ -1,0 +1,241 @@
+{
+  "results": [
+    {
+      "sector": 11,
+      "center_btjd": 1608.1863759172206,
+      "event_id": "secondary_s0011_t1608.186376",
+      "fading_centroid_pixel": null,
+      "fading_offset_pixels": null,
+      "aperture_fits": [
+        {
+          "sector": 11,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 564.0278896998359,
+          "error_ppm": 188.2182661759564,
+          "formal_snr": 2.996669245547894
+        },
+        {
+          "sector": 11,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 454.48756812765936,
+          "error_ppm": 138.18010952885777,
+          "formal_snr": 3.28909543983784
+        },
+        {
+          "sector": 11,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 288.7892131316012,
+          "error_ppm": 157.7559497155155,
+          "formal_snr": 1.830607426549557
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Weak fading in the stellar core in both halves, with an adjacent positive residual and aperture dependence; not a clean localization."
+    },
+    {
+      "sector": 34,
+      "center_btjd": 2245.004379027082,
+      "event_id": "secondary_s0034_t2245.004379",
+      "fading_centroid_pixel": [
+        4.0,
+        5.0
+      ],
+      "fading_offset_pixels": 0.4512990859685282,
+      "aperture_fits": [
+        {
+          "sector": 34,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 604.87226377997,
+          "error_ppm": 189.15432843883372,
+          "formal_snr": 3.1977711996982707
+        },
+        {
+          "sector": 34,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 503.41318341862967,
+          "error_ppm": 107.86916033433026,
+          "formal_snr": 4.666887012546942
+        },
+        {
+          "sector": 34,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 526.6395647642877,
+          "error_ppm": 117.26303607347438,
+          "formal_snr": 4.491096106656382
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Fading centered near the stellar core in both halves. Depth is stable near 500 ppm for radii 1.6 and 2.2 pixels. The strongest image support for a secondary; nearby blends remain unresolved."
+    },
+    {
+      "sector": 37,
+      "center_btjd": 2324.606629415815,
+      "event_id": "secondary_s0037_t2324.606629",
+      "fading_centroid_pixel": null,
+      "fading_offset_pixels": null,
+      "aperture_fits": [
+        {
+          "sector": 37,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 314.3228611991121,
+          "error_ppm": 198.41144137252357,
+          "formal_snr": 1.584197257097494
+        },
+        {
+          "sector": 37,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 234.7535040367316,
+          "error_ppm": 141.96224417945083,
+          "formal_snr": 1.6536333684608826
+        },
+        {
+          "sector": 37,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 326.1464509848022,
+          "error_ppm": 138.29902887220487,
+          "formal_snr": 2.3582700012028113
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Weak decrement with opposite-sign core structure and a strongly changing local baseline. Inconclusive individually."
+    },
+    {
+      "sector": 66,
+      "center_btjd": 3120.6291333031413,
+      "event_id": "secondary_s0066_t3120.629133",
+      "fading_centroid_pixel": [
+        3.7838149341183267,
+        4.005412469362056
+      ],
+      "fading_offset_pixels": 0.9585160407497239,
+      "aperture_fits": [
+        {
+          "sector": 66,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 585.3287587542857,
+          "error_ppm": 103.21310983944217,
+          "formal_snr": 5.671069883126479
+        },
+        {
+          "sector": 66,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 210.6912689716267,
+          "error_ppm": 115.39264275073108,
+          "formal_snr": 1.825863971473102
+        },
+        {
+          "sector": 66,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 446.6959876514189,
+          "error_ppm": 109.12012198385955,
+          "formal_snr": 4.093617011512246
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Strong opposite-sign core lobes and strong aperture dependence during a changing background; image-motion/systematic contamination is evident."
+    },
+    {
+      "sector": 87,
+      "center_btjd": 3677.8448860242697,
+      "event_id": "secondary_s0087_t3677.844886",
+      "fading_centroid_pixel": [
+        5.19139874332455,
+        2.425822968365847
+      ],
+      "fading_offset_pixels": 2.239278229992156,
+      "aperture_fits": [
+        {
+          "sector": 87,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 639.8693147203834,
+          "error_ppm": 166.81241697088083,
+          "formal_snr": 3.8358614205085253
+        },
+        {
+          "sector": 87,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 607.2193818191548,
+          "error_ppm": 172.7642948974643,
+          "formal_snr": 3.5147272888737793
+        },
+        {
+          "sector": 87,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 572.1791997693856,
+          "error_ppm": 210.472712445064,
+          "formal_snr": 2.7185433832365873
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Strong image dipole and variable background. Independent depth near 600 ppm is much smaller than the TARS 2187 ppm; the supplied TARS dip is not reliable supporting evidence."
+    },
+    {
+      "sector": 90,
+      "center_btjd": 3757.4471364130027,
+      "event_id": "secondary_s0090_t3757.447136",
+      "fading_centroid_pixel": null,
+      "fading_offset_pixels": null,
+      "aperture_fits": [
+        {
+          "sector": 90,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": 359.09627202773675,
+          "error_ppm": 93.5298289072381,
+          "formal_snr": 3.8393769797642276
+        },
+        {
+          "sector": 90,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 287.58470808253674,
+          "error_ppm": 95.23908532022065,
+          "formal_snr": 3.0196080434371653
+        },
+        {
+          "sector": 90,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 330.06882468662786,
+          "error_ppm": 105.79762555004004,
+          "formal_snr": 3.119813161879633
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Independent aperture has a modest central dip, whereas TARS has no decrement. Weak core fading with opposite-sign structure and changing background; pipeline dependent."
+    },
+    {
+      "sector": 93,
+      "center_btjd": 3837.049386801735,
+      "event_id": "secondary_s0093_t3837.049387",
+      "fading_centroid_pixel": [
+        6.129228700942557,
+        5.3369234404561405
+      ],
+      "fading_offset_pixels": 1.4086578576127378,
+      "aperture_fits": [
+        {
+          "sector": 93,
+          "aperture_radius_pixels": 1.1,
+          "depth_ppm": -313.08590669841453,
+          "error_ppm": 247.9356276670153,
+          "formal_snr": -1.2627709443956878
+        },
+        {
+          "sector": 93,
+          "aperture_radius_pixels": 1.6,
+          "depth_ppm": 189.93323309299797,
+          "error_ppm": 128.2409164083524,
+          "formal_snr": 1.4810657815965786
+        },
+        {
+          "sector": 93,
+          "aperture_radius_pixels": 2.2,
+          "depth_ppm": 223.6559605777189,
+          "error_ppm": 129.8685206174747,
+          "formal_snr": 1.7221722363073138
+        }
+      ],
+      "note": "Formal errors only; a thresholded fading centroid is not a PRF localization. Opposite-sign lobes can indicate image motion.",
+      "manual_assessment": "Strong opposite-sign core lobes, aperture dependence and a nearby discontinuity; inconclusive."
+    }
+  ],
+  "errors": []
+}

@@ -1,7 +1,9 @@
 # Gaia–TESS self-lensing binary analysis
 
-Analysis and saved results for **TIC 272090787 / Gaia 5213080743808714112**, the
-self-lensing binary identified in the Gaia–TESS search. Updated 2026-12-07.
+Gaia–TESS self-lensing searches and saved results for **TIC 272090787 / Gaia
+5213080743808714112**, plus follow-up inputs for **TIC 382044802 / Gaia
+4763604543604790272**. Updated 2026-12-07. The latter remains an unconfirmed
+periodic candidate; its joint physical fit has not been implemented.
 The internal report, including pixel checks, fit figures and the WD mass–period
 comparison, is maintained in [doc_SLB5](https://github.com/HajimeKawahara/doc_SLB5)
 ([compiled PDF](https://github.com/HajimeKawahara/doc_SLB5/blob/main/internal_report.pdf)).
@@ -10,6 +12,39 @@ Historical `candidate_272090787` paths are retained so saved manifests and repor
 links remain valid. The earlier exploration notes are preserved in
 [README_history.md](README_history.md); their classification language and some
 commands are historical. The current report adopts the SLB identification.
+
+## Current search and new candidate
+
+The merged search ledger covers **3,979 assessed targets**, of which **3,912**
+have searched photometry in **24,932 target-sector pairs**. The compact-companion
+extension includes a completed 150-target pilot spanning WD-, NS- and BH-mass
+selection hypotheses. The frozen selection leaves **10,568** unassessed sources.
+See the [search notes](README_search.md), [assessment ledger](results/all_assessed_status.csv),
+[search summary](results/all_assessed_summary.json) and
+[remaining parent sample](results/compact_extension_20261207/remaining_ms_sources.csv).
+
+**TIC 382044802** has a 21.70524-day repeated brightening in 42 usable TESS
+sectors, with 38 covered predicted pulses and eight independent image checks.
+Its nominal dark-companion mass is about 1.08 solar masses; selection under the
+NS hypothesis is not a classification. Novelty and physical interpretation
+remain unverified. The checkout includes all 42 selected native light curves,
+the processed series, pixel diagnostics and the following Gaia inputs:
+
+- **31 valid epoch RVs** and their original archive product.
+- **84 astrometric FoV transits**, including **681 AF CCD measurements across
+  77 transits** selected for follow-up, with the full original VOTable and ECSV.
+- Complete Gaia catalogue rows for all 150 pilot sources, with
+  [subset provenance](results/compact_pilot_20261207/gaia_parameters_provenance.json).
+
+The [candidate summary](results/compact_pilot_20261207/tic382044802/candidate_summary.json),
+[diagnostic figure](results/compact_pilot_20261207/tic382044802/candidate_diagnostics.png)
+and [epoch-data summary](results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_data_summary.json)
+record the selections and time conventions. `summarize_tic382044802.py` regenerates
+the candidate figure from the included processed series and pixel arrays.
+`fetch_candidate_epochs.py` retrieves or validates the cached epoch products.
+Its `AstroSpectroSB1` catalogue orbit shares observations with these epochs;
+a future fit must not multiply the catalogue and epoch likelihoods as independent
+data. **`joint_slb.jax_fit` and `run_nuts.sh` still fit TIC 272090787 only.**
 
 ## Current results
 
@@ -76,14 +111,26 @@ figure regeneration uses the CPU and does not require them.
 The current environment, rather than a new package installation, was used for
 this repository's regeneration check.
 
-To launch a **new production NUTS fit** in a configured CUDA environment:
+Clone the private repository on the GPU server and create its own environment
+(Python 3.12 and a compatible NVIDIA CUDA 12 driver/runtime):
 
 ```bash
-bash run_nuts.sh
+git clone git@github.com:HajimeKawahara/GaiaTessSLB.git
+cd GaiaTessSLB
+python3.12 -m venv .venv-nuts
+.venv-nuts/bin/python -m pip install -r requirements-cuda12.txt
+JAX_PLATFORMS=cuda .venv-nuts/bin/python -c 'import jax; print(jax.devices())'
+```
+
+The fitted inputs are in Git, so sampling needs no Gaia or MAST downloads.
+To launch a **new TIC 272090787 production NUTS fit**, choose a new output prefix:
+
+```bash
+bash run_nuts.sh --output nuts_gpu_new
 ```
 
 This runs four chains with 1,000 warm-up and 1,000 retained draws and writes the
-`nuts_gpu` products. Use a different `--output` prefix to preserve the saved run.
+`nuts_gpu_new` products in this example, preserving the saved `nuts_gpu` run.
 Full posterior re-analysis is available as
 `python -m joint_slb.analyze_nuts`; it checks the sampling-source hashes.
 
@@ -94,15 +141,32 @@ Full posterior re-analysis is available as
 - `data/raw/`: fitted inputs, response curves, WD cooling grids, catalogue snapshot and retrieval receipts.
 - `zenodo/`: the supplied Aryg archive, preserved with its original manifest and licences; see [its provenance note](zenodo/README.txt).
 - `mceg/`: versioned model contracts, formal assessment snapshots and evidence; see [the model record](mceg/README.md).
-- `README_history.md`: frozen search and earlier model notes, including historical diagnostics and caveats.
+- `README_search.md`: current local search notes and dated checks; `README_history.md` preserves the earlier GPU-repository snapshot.
+- `requirements-original.txt`: the original search environment, including TESS_PRF; use a separate environment for survey/pixel work.
+- `nuts_transfer_files.txt`: an optional TIC 272090787 runtime/MCEG transfer list; cloning this repository also brings the new candidate and saved analyses.
 
-The full survey/pixel pipeline is not present in this checkout. In particular,
-the old per-event difference-image montages and pixel cubes are absent; the
-saved numerical/manual assessments remain available and the report plots their
-summary statistics. Historical links to missing files do not imply that those
-files can be regenerated from this checkout alone.
+The survey/pixel source scripts, frozen rankings, selection and vetting ledgers,
+and both candidates' follow-up records are included. The roughly 93 GiB local
+search workspace also contains survey-wide downloaded TESS images/light curves,
+processed caches and orbit draws that are deliberately omitted. Full-survey
+reprocessing needs those caches or fresh archive retrievals; links in the dated
+search notes can refer to omitted workspace artifacts. The 340 MiB full Gaia
+parameter table is omitted; the exact 150-source pilot subset is included.
+
+New files under `data/` and `results/` are ignored by default to keep caches and
+new sampler output out of automatic commits. Existing tracked inputs and results
+remain versioned. Add a new scientific artifact explicitly with `git add -f PATH`
+after choosing what to preserve. No local environment is transferred.
+
+MCEG integration retains the newer production contract and evidence. The original
+local record already matches `mceg/history/v2_before_production_20261207/`;
+no model equations or scientific assessment statuses were changed by integration.
 
 The external archive and source material keep their original author/provider
 terms. Local environments, agent settings, credentials and transient output are
 excluded from Git. Existing scientific paths and fitted-model source files are
 preserved so their recorded hashes remain meaningful.
+
+The [integration receipt](results/repository_integration_20261207.json) records
+25 passing CPU tests, all 10 MCEG assessment integrity checks, both input-loader
+modes and offline regeneration of the new candidate summaries from staged files.

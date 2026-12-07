@@ -1,0 +1,22 @@
+{
+  "query": "SELECT n.source_id FROM gaiadr4.nss_two_body_orbit AS n JOIN gaiadr4.gaia_source AS g ON n.source_id=g.source_id WHERE n.solution_type='SB1' AND n.period >= 50 AND n.period < 1000 AND n.significance > 10 AND n.gof < 5 AND g.phot_g_mean_mag < 13 AND g.parallax > 0 AND g.parallax/g.parallax_error > 10 AND 1.036149e-7*n.semi_amplitude_primary*n.semi_amplitude_primary*n.semi_amplitude_primary*n.period*POWER(1-n.eccentricity*n.eccentricity,1.5)>0.15",
+  "requested_at_utc": "2026-12-07T05:03:57Z",
+  "submission": {
+    "http_status": "303",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async"
+  },
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/9c553a81-f1fb-11f1-8bc2-bc97e148b76b-O",
+  "complete": true,
+  "rows": 4885,
+  "result_url": "https://gea.esac.esa.int/tap-server/tap/async/9c553a81-f1fb-11f1-8bc2-bc97e148b76b-O/results/result",
+  "sha256": "1bd2c48b926c01ce09e6eeaa0db12e7a95e763c7705ebdef4818638799140c18",
+  "transport_revalidation_reason": "Earlier client did not check curl exit status for HTTP 200 result downloads.",
+  "result_response": {
+    "http_status": "200",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async/9c553a81-f1fb-11f1-8bc2-bc97e148b76b-O/results/result"
+  }
+}

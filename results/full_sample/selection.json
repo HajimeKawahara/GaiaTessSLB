@@ -1,0 +1,23 @@
+{
+  "retrieval_date": "2026-12-06",
+  "query_name": "full_main_ids plus indexed lookups",
+  "anonymous_tap_output_limit": 50000,
+  "main_rows": 20766,
+  "supplementary_rows": 437,
+  "unique_sources": 21040,
+  "ranked_candidates": 3353,
+  "previously_assessed_targets": 250,
+  "previously_assessed_still_in_ranking": 248,
+  "new_targets": 3105,
+  "selection": "Same orbital, stellar, dark-companion mass and positive sampled-transit cuts as the pilot; no TOP cap or target-count truncation.",
+  "ranking_rejections": [
+    {
+      "source_id": "2674590003392528640",
+      "reason": "Too many unphysical Gaussian draws"
+    }
+  ],
+  "raw_source_files": [
+    "data/raw/full_main_assembled.csv",
+    "data/raw/pilot_supp.csv"
+  ]
+}

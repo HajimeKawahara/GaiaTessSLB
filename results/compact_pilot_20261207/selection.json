@@ -1,0 +1,15 @@
+{
+  "per_class_limit": 50,
+  "targets": 150,
+  "classes": {
+    "NS-mass hypothesis": 50,
+    "BH-mass hypothesis": 50,
+    "WD hypothesis": 50
+  },
+  "parent_selection": "results/compact_extension_20261207/selection.json",
+  "primary_gravity_proxy": "Gaia catalogue logg >= 3.5; broad dwarf/subgiant proxy, not an MS classification.",
+  "gravity_filtered_parent_sources": 10770,
+  "gravity_filtered_unassessed_parent_sources": 10718,
+  "ranking_sha256": "691ff2aa54cd77ac96b987aac68e42d5370adb114af5233d898d644f79b13760",
+  "scope": "First per_class previously unassessed targets of each mass hypothesis, by ranking score; not the entire expanded catalogue."
+}

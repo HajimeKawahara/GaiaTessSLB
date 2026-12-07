@@ -1,0 +1,119 @@
+{
+  "source_id": "522165669832276864",
+  "tic_id": "379370855",
+  "audited_at_utc": "2026-12-07T04:40:00.446153+00:00",
+  "epoch_rv_download": "unavailable: ESA HTTP 503 for CSV, VOTable and POST; AIP HTTP 502",
+  "epoch_rv_fit_performed": false,
+  "catalogue_valid_rv_transits": 29,
+  "catalogue_total_rvs_transits": 56,
+  "catalogue_rv_timespan_days": 1951.058,
+  "catalogue_rv_range_kms": [
+    12.185249,
+    30.679148
+  ],
+  "catalogue_mean_epoch_error_kms": 2.196124,
+  "gaia_solution_type": "AstroSpectroSB1",
+  "period_days_tcb": 571.6735996488721,
+  "period_error_days": 0.82426876,
+  "primary_K_kms": 7.015239780175954,
+  "primary_K_error_kms": 0.5337481,
+  "gamma_kms": 21.89568667245672,
+  "eccentricity": 0.023196207322165093,
+  "reference_epoch_jyear_tcb": 2017.5,
+  "mass_function_msun": 0.02043371433217752,
+  "adopted_primary_mass_msun": 1.4616288,
+  "adopted_inclination_deg": 89.04824976960093,
+  "companion_mass_from_catalogue_rv_msun": 0.4161748281231074,
+  "event_btjd": 3646.818706353546,
+  "conjunctions": [
+    {
+      "branch": 0,
+      "configuration": "companion_in_front",
+      "nearest_epoch_btjd": 3363.996028206777,
+      "observed_event_minus_conjunction_days": 282.82267814676925,
+      "rv_slope_kms_per_day": -0.08008619854393828,
+      "usable_covariance_draws": 404,
+      "absolute_phase_distance_quantiles_days": {
+        "min": 270.68234360123586,
+        "p01": 274.84400088738295,
+        "p16": 279.3710480148235,
+        "median": 282.58071071709077,
+        "p84": 284.6936346576514,
+        "p99": 285.51436380191893,
+        "max": 285.68216874011443
+      },
+      "fraction_within_0p8_day": 0.0
+    },
+    {
+      "branch": 1,
+      "configuration": "companion_behind",
+      "nearest_epoch_btjd": 3644.859779067803,
+      "observed_event_minus_conjunction_days": 1.9589272857429023,
+      "rv_slope_kms_per_day": 0.07429968268546361,
+      "usable_covariance_draws": 384,
+      "absolute_phase_distance_quantiles_days": {
+        "min": 0.053176232167743365,
+        "p01": 0.17593781859438765,
+        "p16": 1.1458265077045622,
+        "median": 3.9121422851122816,
+        "p84": 8.002320114323574,
+        "p99": 12.785850869899734,
+        "max": 16.022573558302838
+      },
+      "fraction_within_0p8_day": 0.109375
+    }
+  ],
+  "phase_convention": "RV is positive away from the observer. A foreground dark companion requires the luminous primary at its far conjunction (nu + omega near pi/2; descending RV).",
+  "orbital_model_documentation": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_combined/ssec_cu4nss_combined_processing.html",
+  "tess_current_supplied_sectors": [
+    18,
+    19,
+    25,
+    52,
+    58,
+    59,
+    78,
+    79,
+    85,
+    86
+  ],
+  "tess_current_ffi_sectors": [
+    18,
+    19,
+    25,
+    52,
+    58,
+    59,
+    78,
+    79,
+    85,
+    86
+  ],
+  "tess_searched_sectors": [
+    18,
+    19,
+    25,
+    52,
+    58,
+    59,
+    78,
+    79,
+    85,
+    86
+  ],
+  "missing_tess_sectors": [],
+  "tess_valid_bins": 9625,
+  "tess_first_last_usable_utc": [
+    "2019-11-03T04:49:03.434",
+    "2024-12-18T07:38:57.347"
+  ],
+  "additional_nominal_period_epochs_with_coverage": 0,
+  "assessment": "The published AstroSpectroSB1 phase places the single brightening near the companion-behind conjunction. It is inconsistent with lensing of the luminous primary by this dark companion; withdraw its priority as a self-lensing follow-up. The transient origin remains unclassified.",
+  "limitations": [
+    "No epoch-RV time series was obtained or fitted; all RV parameters here are catalogue values.",
+    "The AstroSpectroSB1 solution already uses Gaia RVs and is not an independent astrometry-only orbit.",
+    "Phase conclusions are conditional on the published orbit and the dark-companion interpretation.",
+    "Finite Gaussian covariance draws and search template widths do not establish calibrated probabilities or physical durations.",
+    "The all-sector audit applies to this target; FFI-only sectors have not been audited for every survey target."
+  ]
+}

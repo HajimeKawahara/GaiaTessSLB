@@ -1,0 +1,36 @@
+{
+  "catalogue_rows": 212506,
+  "unique_source_models": 212506,
+  "ranked_hypotheses": 17939,
+  "ranked_sources": 17488,
+  "source_classes": {
+    "NS-mass hypothesis": 9906,
+    "BH-mass hypothesis": 321,
+    "WD hypothesis": 7261
+  },
+  "source_period_bands": {
+    "P < 50 d": 2958,
+    "50 <= P <= 1000 d": 12741,
+    "P > 1000 d": 1789
+  },
+  "previously_assessed_sources": 54,
+  "ranking_rejections": 0,
+  "retrieval_errors": [],
+  "scope": "G < 13; 0.5 <= P < 3000 d. Astrometric i=70-110 deg and sigma_i<10 deg. SB1 mass function>0.15 Msun with isotropic i. Nominal M2>=0.8 prefilter for NS/BH, sampled 1.2-100 Msun. WD faint extension retains P=50-1000 d, i=80-100 deg, sigma_i<5 deg, M1=0.3-3 Msun, R1=0.2-3 Rsun. Rank under detached dark-companion hypothesis; no compact-object confirmation or completeness claim.",
+  "foreground_rule": "Known spectroscopic omega: branch 0 only; pure astrometry: both ambiguous branches.",
+  "time_system": "BTJD TDB, converted from Gaia reference epoch TCB.",
+  "gravity_filtered_sources": 10770,
+  "gravity_filtered_source_classes": {
+    "NS-mass hypothesis": 3470,
+    "BH-mass hypothesis": 112,
+    "WD hypothesis": 7188
+  },
+  "gravity_filtered_unassessed_source_classes": {
+    "NS-mass hypothesis": 3418,
+    "BH-mass hypothesis": 112,
+    "WD hypothesis": 7188
+  },
+  "prior_ledger": "results/coverage_extension_20261207/prior_assessed_status.csv",
+  "prior_ledger_sha256": "a27219872bf8e085f2efc60db2b8dc316dbad8bdfab1a9e600033e2d689ec688",
+  "gaia_parameters_sha256": "9155e450c45d648429d13e165fe595aab68dfbc4e1826bf1861dfbadf15f04c7"
+}

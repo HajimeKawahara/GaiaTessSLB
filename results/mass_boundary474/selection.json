@@ -1,0 +1,21 @@
+{
+  "batch": "mass_boundary474",
+  "new_targets": 474,
+  "previously_assessed_targets": 3355,
+  "prior_ledger": "results/mass_boundary474/history/all_assessed_status.csv",
+  "prior_ledger_sha256": "7c0bc8fe9c9fe8da0db215efc04410dfaa413d800f99af9db26d091f93818737",
+  "selection": "Remove the nominal companion-mass point-estimate cut; retain the 0.3-1.4 solar-mass constraint on sampled companions. This allows finite uncertainty tails through; it does not extend the WD mass interval.",
+  "scope": "All other Gaia, stellar, covariance and sampled positive-transit criteria remain those of the full sample. Search every selected available supplied sector, with image fallback for missing or unusable products.",
+  "audit_path": "results/selection_relaxation_audit.json",
+  "audit_sha256": "eac138a122bd49703938ef6ec386c015bdef43a533ecca869b15b2aac0a52aa8",
+  "targets_sha256": "b4827d4def7695d7ec71857fa91375bb337859323d25d14e49b43fdfc7378b27",
+  "raw_source_files": [
+    "data/raw/full_main_assembled.csv",
+    "data/raw/pilot_supp.csv"
+  ],
+  "ranking_code_sha256": "5ad131960bf1324d478a35697b744a28fbf782928607293828daa0484a8f6b75",
+  "search_code_sha256": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c",
+  "search_driver_sha256": "8480c8602354a276ac1dcd552e571f5cfbb82110507f4fdc63553f00e1938f0e",
+  "nominal_mass_below_03": 473,
+  "nominal_mass_above_14": 1
+}

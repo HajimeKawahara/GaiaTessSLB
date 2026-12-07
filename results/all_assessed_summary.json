@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-07",
+  "targets_assessed": 3979,
+  "targets_with_searched_photometry": 3912,
+  "targets_without_usable_photometry": 67,
+  "target_sector_pairs_searched": 24932,
+  "retained_periodic_targets": 2,
+  "known_recovered_target": "TIC 272090787; prior publication identified by user",
+  "newly_retained_periodic_target": "TIC 382044802; novelty and physical classification unverified",
+  "unclassified_single_events": 14,
+  "coverage_extension": {
+    "targets": 3829,
+    "successful_queries": 3829,
+    "unresolved_queries": 0,
+    "targets_with_missing_sectors": 1504,
+    "missing_target_sector_pairs": 2542,
+    "prior_ledger_sha256": "a27219872bf8e085f2efc60db2b8dc316dbad8bdfab1a9e600033e2d689ec688",
+    "scope": "Current TESScut footprint minus historically searched sectors; footprint is not a guarantee of usable photometry.",
+    "outcomes": {
+      "searched": 1245,
+      "unusable footprint": 1297
+    },
+    "additional_targets_with_searched_photometry": 700,
+    "additional_sectors_searched": 1245,
+    "unresolved_processing": 0,
+    "positive_triggers_ge6": 338,
+    "manually_reviewed_triggers": 338,
+    "image_vetted_triggers": 43,
+    "unresolved_reviews": 0,
+    "retained_events": 0,
+    "vetting_categories": {
+      "post-gap common trend": 2,
+      "post-gap settling trend": 5,
+      "recurring stellar variability": 1,
+      "step baseline residual": 2,
+      "moving image signal": 1,
+      "image dipole and background trend": 4,
+      "displaced image signal": 2,
+      "background structure": 4,
+      "image dipole": 13,
+      "step and settling residual": 11,
+      "common sector variability": 15,
+      "eclipse baseline residual": 4,
+      "common step or settling trend": 91,
+      "image dipole and background": 9,
+      "common instrumental event": 57,
+      "extraction residual": 1,
+      "cadence outlier": 11,
+      "CCD edge background": 4,
+      "moving source": 1,
+      "displaced moving source": 1,
+      "eclipse baseline": 4,
+      "image shape change": 3,
+      "sector discontinuity": 3,
+      "common spacecraft/background residual": 81,
+      "common PSF systematic": 2,
+      "broad variability": 2,
+      "isolated cadence artifact": 1,
+      "eclipse baseline artifact": 1,
+      "baseline residual beside broad dimming": 2
+    },
+    "assessment_complete": true
+  },
+  "compact_pilot": {
+    "targets_selected": 150,
+    "classes": {
+      "BH-mass hypothesis": {
+        "selected": 50,
+        "searched": 50,
+        "sectors": 229,
+        "retained_periodic_candidates": 0
+      },
+      "NS-mass hypothesis": {
+        "selected": 50,
+        "searched": 50,
+        "sectors": 314,
+        "retained_periodic_candidates": 1
+      },
+      "WD hypothesis": {
+        "selected": 50,
+        "searched": 50,
+        "sectors": 299,
+        "retained_periodic_candidates": 0
+      }
+    },
+    "matched_targets": 150,
+    "targets_searched": 150,
+    "sectors_searched": 842,
+    "unusable_footprints": 50,
+    "unresolved_targets": 0,
+    "periodic_triggers_ge6": 69,
+    "unresolved_periodic_reviews": [],
+    "retained_periodic_candidates": [
+      "4763604543604790272"
+    ],
+    "period_grid_capped_targets": [],
+    "expected_duration_unresolved_sectors": 3,
+    "positive_triggers_ge6": 122,
+    "manually_reviewed_triggers": 122,
+    "image_vetted_triggers": 24,
+    "unresolved_reviews": 0,
+    "retained_events": 1,
+    "vetting_categories": {
+      "step and settling residual": 38,
+      "background structure": 1,
+      "image dipole and background": 4,
+      "recurring stellar variability": 11,
+      "eclipse baseline residual": 30,
+      "unclassified single event": 1,
+      "image dipole": 10,
+      "moving-source crossing": 2,
+      "spatially changing positive residual": 1,
+      "common step and settling trend": 4,
+      "cadence outlier": 12,
+      "neighbor image dipole": 1,
+      "asymmetric stellar brightening": 1,
+      "asymmetric brightening": 2,
+      "gap and background residual": 1,
+      "moving source": 1,
+      "extended background structure": 1,
+      "extended spatial residual": 1
+    },
+    "scope": "Fixed pilot only; mass labels are hypotheses. Scores and detection efficiency are not calibrated.",
+    "assessment_complete": true
+  },
+  "remaining_gravity_filtered_sources": 10568,
+  "remaining_classes": {
+    "WD hypothesis": 7138,
+    "NS-mass hypothesis": 3368,
+    "BH-mass hypothesis": 62
+  },
+  "caveat": "Fixed pilot completed, not the full expanded parent sample. Mass labels are hypotheses. No detection-completeness or occurrence-rate inference."
+}

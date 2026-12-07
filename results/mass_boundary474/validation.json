@@ -1,0 +1,32 @@
+{
+  "validated_at_utc": "2026-12-06T13:26:00.476049+00:00",
+  "passed": true,
+  "fixed_selection_and_search_hashes_verified": {
+    "results/mass_boundary474/targets.csv": "b4827d4def7695d7ec71857fa91375bb337859323d25d14e49b43fdfc7378b27",
+    "results/mass_boundary474/history/all_assessed_status.csv": "7c0bc8fe9c9fe8da0db215efc04410dfaa413d800f99af9db26d091f93818737",
+    "results/selection_relaxation_audit.json": "eac138a122bd49703938ef6ec386c015bdef43a533ecca869b15b2aac0a52aa8",
+    "pulse_search.py": "d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c",
+    "rank_candidates.py": "5ad131960bf1324d478a35697b744a28fbf782928607293828daa0484a8f6b75",
+    "finish_sample.py": "8480c8602354a276ac1dcd552e571f5cfbb82110507f4fdc63553f00e1938f0e"
+  },
+  "raw_file_sha256_and_fits_structure_verified": 3106,
+  "raw_fits_tic_and_sector_identifiers_verified": 3106,
+  "usable_processed_lightcurves_verified": 3105,
+  "sampled_mass_and_positive_transit_criteria_verified": 474,
+  "final_manual_lightcurve_decisions": 320,
+  "final_manual_pixel_decisions": 145,
+  "unique_pixel_cutout_fits_verified": 130,
+  "diagnostic_quality_bit_2048_exceptions": [
+    "tic397486685_s0072_gaia3904935307192192640_t3282.087744_d0.120000",
+    "tic397486685_s0072_gaia3904935307192192640_t3282.212744_d0.120000"
+  ],
+  "resolved_unusable_supplied_sectors": 1,
+  "unresolved_processing_errors": 0,
+  "prior_target_rows_preserved": 3355,
+  "overall_unique_targets": 3829,
+  "overall_searched_targets": 3762,
+  "overall_searched_sectors": 22845,
+  "overall_periodic_candidate_targets": 1,
+  "overall_unclassified_single_events": 13,
+  "audit_scope": "Data integrity, selection, accounting and recorded review completion; not detection completeness or astrophysical confirmation."
+}

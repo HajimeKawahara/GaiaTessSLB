@@ -1,0 +1,11 @@
+{
+  "query": "SELECT n.*, g.phot_g_mean_mag, g.bp_rp, g.teff, g.logg,\ng.mh, g.ag, g.tentative_parallax_bias,\nx.mass_flame, x.mass_flame_lower, x.mass_flame_upper,\nx.radius_flame, x.radius_flame_lower, x.radius_flame_upper, x.flags_flame\nFROM gaiadr4.nss_two_body_orbit AS n\nJOIN gaiadr4.gaia_source AS g ON n.source_id = g.source_id\nLEFT OUTER JOIN gaiadr4.ap_xp AS x ON n.source_id = x.source_id\nWHERE n.solution_type IN ('Orbital','AstroSpectroSB1')\nAND n.period BETWEEN 50 AND 1000\nAND n.inclination BETWEEN 80 AND 100\nAND n.inclination_error < 5\nAND n.significance > 10 AND n.gof < 5\nAND n.parallax > 0 AND n.parallax / n.parallax_error > 10\nAND g.phot_g_mean_mag < 9.5\nORDER BY g.phot_g_mean_mag ASC",
+  "requested_at_utc": "2026-12-06T03:49:02Z",
+  "submission": {
+    "http_status": "303",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async"
+  },
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/faabe470-f127-11f1-8bc2-bc97e148b76b-O"
+}
