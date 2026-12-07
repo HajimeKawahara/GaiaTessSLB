@@ -1,0 +1,166 @@
+\fixlen = T
+\RowsRetrieved = 6
+\QUERY_STATUS = 'OK'
+\ in_row_id
+\ in_ra
+\ in_dec
+\ cntr
+\ ___ Unique key within table
+\ bin
+\ ___ Spatial index value of the FITS image reference location
+\ copy_flag
+\ ___ Copy flag
+\ fname
+\ ___ File name on disk
+\ scanno
+\ ___ Nightly scan number
+\ ordate
+\ ___ Observation reference date
+\ hemisphere
+\ ___ Hemisphere of observation
+\ coaddno
+\ ___ Coadd number
+\ iordate
+\ ___ Incremental observation reference date
+\ strip_id
+\ ___ 2MASS Tile number
+\ daynum
+\ ___ Sequential survey day number
+\ type
+\ ___ Scan type
+\ scandir
+\ ___ Scan Direction
+\ pixnam
+\ ___ PIXPHOT Processing Namelist Configuration Identifier
+\ icsversn
+\ ___ ICS Script Version
+\ schedver
+\ ___ Scan Scheduler Version
+\ telname
+\ ___ Telescope Location - Hopkins or CTIO
+\ filter
+\ ___ Wavelength Band - j, h, or k
+\ ut_date
+\ ___ UT Date of Scan (YYMMDD)
+\ ut
+\ ___ UT Time of Scan (HH:MM:SS.SSS)
+\ calid
+\ ___ Calibration Identifiers for Image
+\ focus
+\ ___ Telescope Focus Setting
+\ hum_sos
+\ ___ Humidity at start of scan
+\ ns
+\ ___ Width of image
+\ nl
+\ ___ Height of image
+\ ctype1
+\ ___ Orthographic Projection
+\ ctype2
+\ ___ Orthographic Projection
+\ epochsys
+\ ___ Epoch
+\ equinox (yr)
+\ ___ Equinox at Start of Scan
+\ crpix1
+\ ___ Column Coordinate at Image Center
+\ crpix2
+\ ___ Line Coordinate at Image Center
+\ crval1
+\ ___ Right Ascension at Image Center (J2000)
+\ crval2
+\ ___ Declination at Image Center (J2000)
+\ cdelt1
+\ ___ Axis1 Pixel Size (=1 arcsec)
+\ cdelt2
+\ ___ Axis2 Pixel Size (=1 arcsec)
+\ crota2
+\ ___ Twist about Image Center, +AXIS2 WofN (J2000)
+\ x
+\ ___ unit sphere (x,y,z) position x value
+\ y
+\ ___ unit sphere (x,y,z) position y value
+\ z
+\ ___ unit sphere (x,y,z) position z value
+\ cos_r
+\ ___ cos(r)
+\ sin_r
+\ ___ sin(r)
+\ usxref
+\ ___ 2MASS U-scan X Coordinate at Image Center
+\ usyref
+\ ___ 2MASS U-scan Y Coordinate at Image Center
+\ skyval
+\ ___ Modal Sky Estimate for Image (image dn)
+\ skysig
+\ ___ Point Source Filtered Noise Estimate for Image (image dn)
+\ qt0227
+\ ___ Image Histogram 2.27 Percentile (Image DN)
+\ qt0668
+\ ___ Image Histogram 6.68 Percentile (Image DN)
+\ qt1586
+\ ___ Image Histogram 15.86 Percentile (Image DN)
+\ qt3085
+\ ___ Image Histogram 30.85 Percentile (Image DN)
+\ qt5000
+\ ___ Image Histogram 50.00 Percentile (Image DN)
+\ qt6914
+\ ___ Image Histogram 69.14 Percentile (Image DN)
+\ qt8413
+\ ___ Image Histogram 84.13 Percentile (Image DN)
+\ qt9331
+\ ___ Image Histogram 93.31 Percentile (Image DN)
+\ qt9772
+\ ___ Image Histogram 97.72 Percentile (Image DN)
+\ amass_fc
+\ ___ Approximate Airmass at Image Center
+\ bar_sos
+\ ___ Barometric Pressure at Start of Scan
+\ airt_sos
+\ ___ Air Temperature at Start of Scan
+\ telt_sos
+\ ___ Telescope Temperature at Start of Scan
+\ magzp
+\ ___ Calibrated Zero Point for Image (magnitudes)
+\ seesh
+\ ___ Seeing Shape Parameter for Image (image dn)
+\ coadd_key
+\ ___ Coadd key value (includes observation date, hemisphere, scan number, and image number)
+\ psp
+\ ___ Photometric sensitivity parameter
+\ msnr10
+\ ___ Approximate SNR=10 magnitude of the FITS image
+\ atlasdir
+\ ___ Top level directory name on disk
+\ spt_ind
+\ ___ spatial (x,y,z) index key value
+\ ra (deg)
+\ ___ Right ascention at image center
+\ dec (deg)
+\ ___ Declination at image center
+\ ra1 (deg)
+\ ___ Right ascention at corner #1
+\ dec1 (deg)
+\ ___ Declination at corner #1
+\ ra2 (deg)
+\ ___ Right ascention at corner #2
+\ dec2 (deg)
+\ ___ Declination at corner #2
+\ ra3 (deg)
+\ ___ Right ascention at corner #3
+\ dec3 (deg)
+\ ___ Declination at corner #3
+\ ra4 (deg)
+\ ___ Right ascention at corner #4
+\ dec4 (deg)
+\ ___ Declination at corner #4
+|in_row_id|             in_ra|             in_dec|   cntr|      bin|copy_flag|            fname|scanno|ordate|hemisphere|coaddno|iordate|strip_id|daynum|type|scandir|                pixnam|icsversn|schedver|telname|filter|ut_date|         ut|             calid|focus|hum_sos|  ns|  nl|  ctype1|  ctype2|epochsys|    equinox|    crpix1|    crpix2|   crval1|    crval2|   cdelt1|  cdelt2|   crota2|       x|       y|        z|   cos_r|   sin_r|     usxref|       usyref|    skyval|  skysig|    qt0227|    qt0668|    qt1586|    qt3085|    qt5000|    qt6914|    qt8413|    qt9331|    qt9772|amass_fc|  bar_sos| airt_sos| telt_sos|    magzp|   seesh|coadd_key|   psp| msnr10|atlasdir|  spt_ind|       ra|       dec|      ra1|      dec1|      ra2|      dec2|      ra3|      dec3|      ra4|      dec4|
+|      int|            double|             double|   long|     long|      int|             char|   int|  char|      char|    int|   long|    long|  char|char|   char|                  char|    char|    char|   char|  char|   char|       char|              char| long|    int|long|long|    char|    char|    char|     double|    double|    double|   double|    double|   double|  double|   double|  double|  double|   double|  double|  double|     double|       double|    double|  double|    double|    double|    double|    double|    double|    double|    double|    double|    double|  double|   double|   double|   double|   double|  double|     long| float|  float|    char|     long|   double|    double|   double|    double|   double|    double|   double|    double|   double|    double|
+|         |                  |                   |       |         |         |                 |      |      |          |       |       |        |      |    |       |                      |        |        |       |      |       |           |                  |     |       |    |    |        |        |        |         yr|          |          |         |          |         |        |         |        |        |         |        |        |           |             |          |        |          |          |          |          |          |          |          |          |          |        |         |         |         |         |        |         |      |       |        |         |      deg|       deg|      deg|       deg|      deg|       deg|      deg|       deg|      deg|       deg|
+|     null|              null|               null|   null|     null|     null|             null|  null|  null|      null|   null|   null|    null|  null|null|   null|                  null|    null|    null|   null|  null|   null|       null|              null| null|   null|null|null|    null|    null|    null|       null|      null|      null|     null|      null|     null|    null|     null|    null|    null|     null|    null|    null|       null|         null|      null|    null|      null|      null|      null|      null|      null|      null|      null|      null|      null|    null|     null|     null|     null|     null|    null|     null|  null|   null|    null|     null|     null|      null|     null|      null|     null|      null|     null|      null|     null|      null|
+         1 79.350522592483387 -56.552819374259222 3275423 101131113         0 ki0720127.fits.gz     72 991109          s     127   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      k  991109 06:08:56.90 y lf 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335292 -56.685717 -0.000278 0.000278 -0.012800 0.101641 0.539744 -0.835670 0.999996 0.002775 -256.500000 -10876.000000 426.390961 0.964813 424.474915 424.959137 425.446472 425.932465 426.411285 426.894531 427.392731 427.900726 428.476013 1.127692 29.700001 10.000000 10.200000 19.933300 0.960000    959732 8.2650 14.9440    /ti02 101131113 79.335292 -56.685717 79.465199 -56.827888 79.205269 -56.827856 79.206363 -56.543412 79.464337 -56.543443 
+         1 79.350522592483387 -56.552819374259222 3275400 101131113         0 ji0720127.fits.gz     72 991109          s     127   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      j  991109 06:08:56.90 y pw 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335292 -56.685717 -0.000278 0.000278 -0.012800 0.101641 0.539744 -0.835670 0.999996 0.002775 -256.500000 -10876.000000  90.454773 0.585121  89.269165  89.568016  89.871193  90.162537  90.456314  90.756874  91.066589  91.414650  91.846092 1.127692 29.700001 10.000000 10.200000 20.904100 0.940000    959732 5.1880 16.4980    /ti02 101131113 79.335292 -56.685717 79.465199 -56.827888 79.205269 -56.827856 79.206363 -56.543412 79.464337 -56.543443 
+         1 79.350522592483387 -56.552819374259222 3275377 101131113         0 hi0720127.fits.gz     72 991109          s     127   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      h  991109 06:08:56.90 y lf 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335292 -56.685717 -0.000278 0.000278 -0.012800 0.101641 0.539744 -0.835670 0.999996 0.002775 -256.500000 -10876.000000 307.398560 0.850006 305.706696 306.127045 306.552460 306.976776 307.402466 307.837189 308.272034 308.738037 309.277832 1.127692 29.700001 10.000000 10.200000 20.458099 0.920000    959732 7.3140 15.7130    /ti02 101131113 79.335292 -56.685717 79.465199 -56.827888 79.205269 -56.827856 79.206363 -56.543412 79.464337 -56.543443 
+         1 79.350522592483387 -56.552819374259222 3275422 101131112         0 ki0720115.fits.gz     72 991109          s     115   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      k  991109 06:08:39.08 y lf 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335401 -56.416272 -0.000278 0.000278 -0.012709 0.102367 0.543601 -0.833078 0.999996 0.002775 -256.500000  -9906.000000 426.535187 0.963135 424.605621 425.105408 425.581879 426.065033 426.545013 427.027588 427.523010 428.044373 428.631989 1.125055 29.700001 10.000000 10.200000 19.933500 0.970000    959731 8.2650 14.9440    /ti02 101131112 79.335401 -56.416272 79.464382 -56.558444 79.206306 -56.558412 79.207381 -56.273968 79.463535 -56.274000 
+         1 79.350522592483387 -56.552819374259222 3275399 101131112         0 ji0720115.fits.gz     72 991109          s     115   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      j  991109 06:08:39.08 y pw 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335401 -56.416272 -0.000278 0.000278 -0.012709 0.102367 0.543601 -0.833078 0.999996 0.002775 -256.500000  -9906.000000  90.545731 0.594704  89.399704  89.718216  90.009911  90.309425  90.604614  90.902504  91.220543  91.561768  92.003464 1.125055 29.700001 10.000000 10.200000 20.904301 0.940000    959731 5.1880 16.4980    /ti02 101131112 79.335401 -56.416272 79.464382 -56.558444 79.206306 -56.558412 79.207381 -56.273968 79.463535 -56.274000 
+         1 79.350522592483387 -56.552819374259222 3275376 101131112         0 hi0720115.fits.gz     72 991109          s     115   36472   323929   0984  sci       s nl.pixphot - v 011003s   990506   990325    CTIO      h  991109 06:08:39.08 y lf 0 Dec 08 2001   995      30  512 1024 RA---SIN DEC--SIN        j 2000.000000 256.500000 512.500000 79.335401 -56.416272 -0.000278 0.000278 -0.012709 0.102367 0.543601 -0.833078 0.999996 0.002775 -256.500000  -9906.000000 306.977081 0.942657 305.085236 305.554474 306.028473 306.500671 306.971130 307.441925 307.908997 308.416870 309.013489 1.125055 29.700001 10.000000 10.200000 20.458201 0.930000    959731 7.3140 15.7130    /ti02 101131112 79.335401 -56.416272 79.464382 -56.558444 79.206306 -56.558412 79.207381 -56.273968 79.463535 -56.274000 

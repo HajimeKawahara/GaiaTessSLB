@@ -132,16 +132,19 @@ def run_sector(sector):
     return rows
 
 
-def plot(rows):
+def plot(rows, sky_panel=None):
     sectors = sorted({r['sector'] for r in rows})
     colors = dict(zip(sectors, list(plt.cm.tab20.colors)+list(plt.cm.tab20b.colors)))
     observed = np.array([r['offset_arcsec'] for r in rows])
     mocks = np.array([m['offset_arcsec'] for r in rows for m in r['mocks']])
     mean = observed.mean(axis=0)
     extent = np.ceil(np.max(abs(np.vstack([observed, mocks])))/10)*10+5
-    with plt.rc_context({'font.size': 11, 'pdf.fonttype': 42}):
-        fig, axes = plt.subplots(1, 2, figsize=(11, 6.4))
-        for ax, limit, title in zip(axes, [extent, 35], ['All offsets', 'Central view']):
+    with_field = sky_panel is not None
+    with plt.rc_context({'font.size': 12 if with_field else 11, 'pdf.fonttype': 42}):
+        fig, axes = plt.subplots(1, 3 if with_field else 2, figsize=(13.2, 5.8) if with_field else (11, 6.4))
+        if with_field:
+            sky_panel(axes[0], extent)
+        for ax, limit, title in zip(axes[-2:], [extent, 35], ['All offsets', 'Central view']):
             for r in rows:
                 color = colors[r['sector']]
                 m = np.array([v['offset_arcsec'] for v in r['mocks']])
@@ -155,17 +158,22 @@ def plot(rows):
             ax.axhline(0, color='.6', linewidth=.7)
             ax.axvline(0, color='.6', linewidth=.7)
             ax.set(xlim=(-limit, limit), ylim=(-limit, limit), aspect='equal', title=title,
-                   xlabel='East from sector-mean centroid (arcsec)',
-                   ylabel='North from sector-mean centroid (arcsec)')
+                   xlabel='East offset (arcsec)' if with_field else 'East from sector-mean centroid (arcsec)',
+                   ylabel='North offset (arcsec)' if with_field else 'North from sector-mean centroid (arcsec)')
+        if with_field:
+            from matplotlib.patches import Rectangle
+            axes[1].add_patch(Rectangle((-35, -35), 70, 70, fill=False, linestyle='--', linewidth=.8, edgecolor='.4'))
         handles = [Line2D([], [], marker='^', color=colors[s], markeredgecolor='k',
                           markeredgewidth=.4, linestyle='none', label=f'S{s}') for s in sectors]
         fig.legend(handles=handles, loc='lower center', ncol=8, frameon=False,
-                   fontsize=9, bbox_to_anchor=(.5, .015), columnspacing=1.5)
+                   fontsize=11 if with_field else 9, bbox_to_anchor=(.5, .015), columnspacing=1.5)
         fig.suptitle('TIC 382044802: individual pulse centroids\n'
                      'Triangles: observed pulses. Dots: 67 artificial pulses per event. Purple +: observed mean.', fontsize=11)
-        fig.subplots_adjust(left=.08, right=.98, bottom=.28, top=.86, wspace=.34)
+        fig.subplots_adjust(left=.055 if with_field else .08, right=.99 if with_field else .98,
+                            bottom=.29 if with_field else .28, top=.86, wspace=.28 if with_field else .34)
+        name = 'centroid_offsets_with_field' if with_field else 'centroid_offsets'
         for extension in ['pdf', 'png']:
-            fig.savefig(OUT/f'centroid_offsets.{extension}', dpi=170, bbox_inches='tight')
+            fig.savefig(OUT/f'{name}.{extension}', dpi=170, bbox_inches='tight')
         plt.close(fig)
 
 

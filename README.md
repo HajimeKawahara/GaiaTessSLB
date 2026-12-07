@@ -74,7 +74,18 @@ securely localized. Mock ranks are not calibrated p-values or detection
 false-alarm probabilities; the injections do not calibrate PRF model error or
 unresolved blends.
 
-See the [centroid figure](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets.png),
+The paper figure adds an observed **2MASS J-band image from 1999 November 9**
+from [NASA/IPAC IRSA](https://doi.org/10.26131/IRSA121) on the left. Its
+310-by-310-arcsec field matches the full centroid panel, with north up and east
+right. A dashed box marks the central 70-by-70-arcsec view and a scale bar shows
+**one nominal TESS pixel (21 arcsec)**. The target marker includes Gaia proper
+motion to the image epoch. Original Atlas FITS cutouts and their retrieval record
+are saved under `data/raw/tic382044802_2mass/`.
+Run `python plot_382044802_pixel_field.py` to reproduce the composite from the
+cached images and saved centroids; [image provenance](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json)
+records the WCS checks, processing, input hashes and scale.
+
+See the [centroid figure with the observed field](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.png),
 [per-event table](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv),
 [summary](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json)
 and [validation](results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json).

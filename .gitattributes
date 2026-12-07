@@ -6,3 +6,6 @@
 /results/** -text
 /mceg/evidence/** -text
 /zenodo/tic272090787-self-lensing-binary/** -text
+
+# Atlas FITS headers can exceed the binary-detection prefix.
+/data/raw/tic382044802_2mass/*.fits binary

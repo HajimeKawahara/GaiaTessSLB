@@ -1,0 +1,94 @@
+{
+  "dataset": "2MASS All-Sky Atlas J-band images",
+  "dataset_doi": "https://doi.org/10.26131/IRSA121",
+  "acquisition_date_utc": "1999-11-09T06:08:47.990",
+  "image_paths": [
+    "data/raw/tic382044802_2mass/ji0720127.fits",
+    "data/raw/tic382044802_2mass/ji0720115.fits"
+  ],
+  "input_sha256": {
+    "data/raw/tic382044802_2mass/ji0720127.fits": "33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da",
+    "data/raw/tic382044802_2mass/ji0720115.fits": "2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8"
+  },
+  "catalogue_path": "results/compact_pilot_20261207/gaia_parameters.csv",
+  "catalogue_sha256": "e801868de848a918b28d8bc420b4f717f83ad8e3de77828ad9fcf51d71aa8df1",
+  "catalogue_ref_epoch": 2017.5,
+  "pmra_mas_year": 20.22981041206687,
+  "pmdec_mas_year": 32.13310946169251,
+  "image_center_ra_deg": 79.35034268633189,
+  "image_center_dec_deg": -56.55297687803195,
+  "grid_pixel_arcsec": 1.0,
+  "native_pixel_arcsec": [
+    [
+      1.0000000242,
+      1.0000000242
+    ],
+    [
+      1.0000000242,
+      1.0000000242
+    ]
+  ],
+  "maximum_wcs_roundtrip_error_arcsec": 1.4637942233259744e-10,
+  "image_extent_arcsec": [
+    -170.0,
+    170.0,
+    -170.0,
+    170.0
+  ],
+  "processing": "Subtract each Atlas SKYVAL, match MAGZP, bilinearly reproject to a 1 arcsec sky grid and average covered pixels. Asinh display stretch only; no source fitting or synthetic stars.",
+  "orientation": "North up; east right, matching the centroid panels.",
+  "tess_pixel_arcsec": 21.0,
+  "tess_scale_reference": "https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html",
+  "display_half_width_arcsec": 155.0,
+  "central_box_width_arcsec": 70.0,
+  "displayed_coverage_fraction": 1.0,
+  "display_vmin": -1.0,
+  "display_vmax": 131.85881583354157,
+  "asinh_a": 0.02,
+  "brightest_core_pixel_offset_arcsec": [
+    -0.5,
+    -0.5
+  ],
+  "centroid_analysis_commit": "401c670a6aa2e684e14a7222b0eb7aee3e4232da",
+  "centroid_records_sha256": {
+    "primary_s0001_n000.json": "770663c9ddc7093eeff96774cc80c807c17ad98ab3cb8f096ae9cb47a48eeb2c",
+    "primary_s0003_n002.json": "00e9ce17df0f3a03db2d92bf880cc31f2fe590a8bdf1d175c0482a5bdba9f856",
+    "primary_s0004_n004.json": "3d5fcbf2b3aaf428b08f4e05bc6528a7e002ebb54f4c678177bc20d878d9d704",
+    "primary_s0005_n005.json": "ed9098828dc7162d7de8cca8d4aaa7c7d67bb93ed57e3c56bfbee6cb50e08496",
+    "primary_s0006_n006.json": "f5f15da7e1f86a738168d5b124e683c73f993baf30eb27f36fb3b338c0bbf9a1",
+    "primary_s0007_n007.json": "732f263d8ca53c46e2c89f2af19ce560b0238ed94b7889f2e6bf91b2d6a0469b",
+    "primary_s0008_n008.json": "e55fe33a337a1918552919caf60668bde9c4175e1b602428bd0d07463cdcb791",
+    "primary_s0008_n009.json": "0bd84916f25fe80fc6509216ccac764b1d35a75620d3acd5b4ce5fec1dcd9ad0",
+    "primary_s0009_n010.json": "8ff3c096b4647269e1afb0d5a5a7a334ec9687066f15d69c972d0b9bc111a351",
+    "primary_s0011_n012.json": "975bc8e0d8b9afbd4d01c7b6c5fd60500b79a4459625ad771bedd126b6fad864",
+    "primary_s0027_n032.json": "3edd86fc03028e6ea53ef7d03f7c278d41f5c6055511f20a6cc8347138e9fe08",
+    "primary_s0028_n034.json": "a16259e73626e5e74dd96704b0692cd082b0c9a1fe2af90a8637cabd083a7a98",
+    "primary_s0029_n035.json": "0a4014ed72d3641a17ad041ac9479ff2acb13e5fc524d8d0bdd4f55fcdffeb35",
+    "primary_s0031_n037.json": "f9a3be4b3608ed13364c8a73ad2dbc8618ca7ddc987f5077d4fa4f55d5afc8a9",
+    "primary_s0032_n039.json": "f74cd32687158339ed69bf348067a21522972c6b481c470962cea3fc262438f5",
+    "primary_s0034_n041.json": "0e2b24b4cd060880626e24c7169efe5ec806f02301559193dfb95b463b098c31",
+    "primary_s0035_n042.json": "ce0c14b18557e4bee68073a92aabf65f99a86858db7ae3c8ad5a0ec907836040",
+    "primary_s0035_n043.json": "6b762f2498b0aede60a39eb5dba626b02fc737cd763a6ff326dff1be199dff8a",
+    "primary_s0036_n044.json": "58572fc74d3c903d2032785e0aa855b8ac10eec6f0db9c00998b9c34a59e263b",
+    "primary_s0038_n046.json": "ee959f66c7bfa06271f8769b8d2f77ac7e40588720f79a45cbd540992c0b12c2",
+    "primary_s0039_n047.json": "49438d311a2a8f6d1b75bcd4ce0a50f5f7ad408caae8e6bf6b899437ad73e7a7",
+    "primary_s0039_n048.json": "d4f12a2c3b1ad069747ceb4ca47e2ae9cb22ec1c9791d3c54aa1b426293be84e",
+    "primary_s0061_n075.json": "05fb82916e7f4461aca404aecdae3f3f289025b06529380b30dab16ff24a9ee7",
+    "primary_s0063_n077.json": "d92707a644ea80c1107939d3c22ccc3af7b2b25ca60c81c1e46c82fb39b6569a",
+    "primary_s0063_n078.json": "03874bb4dac94d164b2ec1f9dffc7dab1a1d1d1dff021aeaea961b186477ed96",
+    "primary_s0064_n079.json": "6e3dbd923d5259dec872624f2a7ea4b422e9977b6909bb5242ffbcd35f95d0e5",
+    "primary_s0066_n081.json": "9c8da2400690b1c673e3ca6f41f0bc45feeb5da3e5f16df2e417214d7840e8bf",
+    "primary_s0069_n085.json": "7d1837c23da4c39584dc9736fa856c969e2f1eb7279d27e1e69f5cfa1ec43198",
+    "primary_s0087_n107.json": "fb994ed9a61b763c13fbaad388952fc342ac37acc8a59343ca0c3243f4738d8e",
+    "primary_s0090_n111.json": "9cdfdad2bf3e5317228e673481caae8a5e1f4f6eee38d7c7cf7a9b95f8ff8d17",
+    "primary_s0094_n116.json": "a65dd1d7e3c6acfd96f2dd2ea7ead3aab63df7ae00f7a69b416cabebee7b5222",
+    "primary_s0095_n117.json": "d1250a95d84ae72f4cb8d7b4f3b5d0e68971af17d79fe75ec37e72054d5b049b",
+    "primary_s0096_n119.json": "f7f96592f30256f129de73346971466b757475476943e481bb18a3979bad9650",
+    "primary_s0097_n121.json": "10e67f4ae1341c1e87f40c1ea090c7d8e748f959daddc8880ab67ec41e7352ed",
+    "primary_s0098_n123.json": "bab5c58f67767eb6e2ae58b23f01f34f058d6616604e817eba15ef758cf6ffc5"
+  },
+  "plot_code_sha256": {
+    "plot_382044802_pixel_field.py": "e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face",
+    "inspect_382044802_event_centroids.py": "a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9"
+  }
+}
