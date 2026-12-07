@@ -117,16 +117,16 @@ not also counted through a derived mass or RV-orbit prior.
   condition. It is not an absolute SED fit and assigns no infrared spectrum
   to the TESS third-light parameter. `sed_external_only` records the choice
   and circumstances that would justify reconsideration.
-- **Epoch astrometry is available in the catalogue, but has not been downloaded.**
-  The [2026-12-07 status snapshot](evidence/20261207/epoch_astrometry_status.json)
-  records a completed asynchronous TAP query with `has_epoch_astrometry=true`
-  for source **5213080743808714112**. Both documented DataLink structures and
-  its metadata endpoint returned **HTTP 503**. A passed status audit means
-  the flag and failures were verified, not that retrieval succeeded.
-  A [later check at 2026-12-07 01:41 UTC](../results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json)
-  reconfirmed the flag through synchronous TAP and the same retrieval failures.
-  The earlier evidence snapshot and its formal assessment remain dated records.
-- **Continue provisional characterization while awaiting epoch data.**
+- **Epoch astrometry was retrieved on 2026-12-07 at 09:52 UTC.**
+  The [new retrieval record](../results/full_sample/candidate_272090787/epoch_astrometry/retrieval_summary.json)
+  retains 90 FoV transits and a selected 660 AF CCD measurements across 74
+  transits, with the original VOTable and full masked ECSV. The current fit
+  and formal model assessments are unchanged; no epoch likelihood or refit
+  was added. The [earlier status snapshot](evidence/20261207/epoch_astrometry_status.json)
+  and [01:41 UTC failure record](../results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json)
+  preserve the previous HTTP 503 results. `epoch_data_status_review` audits
+  that historical evidence; it is not a new assessment of the retrieved data.
+- **The gain from epoch fitting remains to be measured.**
   [Astrometry priority](evidence/20261207/astrometry_priority.json) records that
   Gaia measures nearly the primary orbit for this faint companion. At fixed
   mass function, dM_WD/dM_primary = **0.3293**; the current primary-mass error
@@ -153,7 +153,7 @@ not also counted through a derived mass or RV-orbit prior.
 The graph includes six new scoped assessments and three basis-pinned decisions:
 `report_conditional_posterior`, `sed_external_only` and `astrometry_schedule`.
 The original smoke execution record is retained. Open follow-ups cover global
-mode/prior sensitivity, physical calibration, epoch retrieval/refitting and
+mode/prior sensitivity, physical calibration, epoch likelihood/refitting and
 the actual precision gain/primary-star constraints.
 
 ## Inspect and regenerate

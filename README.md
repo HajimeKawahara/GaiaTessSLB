@@ -75,13 +75,28 @@ sampling covers one inclination/node branch; see the saved mode analysis.
 | Aryg archive comparison | [WD temperature/radius](results/full_sample/candidate_272090787/joint_model/zenodo_comparison/wd_temperature_radius_comparison.pdf), [spectra](results/full_sample/candidate_272090787/joint_model/zenodo_comparison/wd_spectral_comparison.pdf), [comparison notes](results/full_sample/candidate_272090787/joint_model/zenodo_comparison/comparison.txt), [numerical checks](results/full_sample/candidate_272090787/joint_model/zenodo_comparison/comparison.json) |
 | Pixel localization | [Primary/PRF assessment](results/full_sample/candidate_272090787/prf_centroids/assessment.json), [secondary sector assessments](results/full_sample/candidate_272090787/secondary/secondary_assessment.json); result figure/tables in the internal report |
 | SLB0 comparison | [Kruse–Agol 2014 and Yahalomi 2019 values](mceg/evidence/20261207/slb0_comparison.json) |
-| Astrometry and SED | [Latest epoch-data check](results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json), [information-content assessment](mceg/evidence/20261207/astrometry_priority.json), [W3 check](results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json) |
+| Astrometry and SED | [Retrieved epoch astrometry](results/full_sample/candidate_272090787/epoch_astrometry/retrieval_summary.json), [information-content assessment](mceg/evidence/20261207/astrometry_priority.json), [W3 check](results/full_sample/candidate_272090787/joint_model/nuts_gpu_analysis/w3_consistency.json) |
 
-The latest saved epoch-astrometry check is **2026-12-07 01:41 UTC**:
-`has_epoch_astrometry=true`, but both DataLink data structures and metadata
-returned HTTP 503. No astrometric epochs were downloaded. The predicted WD
-contribution in W3 is only **0.0246%**, consistent with the absence of a detected
-excess at the 2.21% catalogue flux uncertainty.
+TIC 272090787 epoch astrometry was successfully retrieved on
+**2026-12-07 09:52 UTC**: **90 FoV transits**, with **660 usable AF CCD
+measurements across 74 transits**. The selected observations cover
+**2014-11-10 to 2020-01-02**; their median formal AL uncertainty is
+**0.0950 mas per CCD**. See the [retrieval summary](results/full_sample/candidate_272090787/epoch_astrometry/retrieval_summary.json),
+[full ECSV](results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry.ecsv),
+[selected AF CSV](results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry_af.csv)
+and [original VOTable](data/raw/candidate_272090787_epoch_astrometry/retrieved_20261207/epoch_astrometry.vot).
+The ECSV preserves all fields, nested masks and units. Run
+`python fetch_272090787_astrometry.py` to validate the cached download and
+regenerate the prepared data. The [earlier HTTP 503 record](results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json)
+remains a dated snapshot.
+
+The current NUTS fit still uses the catalogue astrometric summary. A future
+epoch likelihood must replace its astrometric/parallax term to avoid double
+counting. CCD errors within a transit need not be independent. Times and
+selection follow the [Gaia DR4 epoch-astrometry data model](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html).
+
+The predicted WD contribution in W3 is only **0.0246%**, consistent with the
+absence of a detected excess at the 2.21% catalogue flux uncertainty.
 
 The Aryg comparison separates the DA atmosphere calculation from the joint
 C0 solution. WD temperatures agree; the approximately 2.5% radius difference

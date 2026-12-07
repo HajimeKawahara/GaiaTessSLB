@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "Downloaded epoch data, serialization and selection/time-conversion checks; no orbit fit or posterior update.",
+  "source_id": "5213080743808714112",
+  "raw_fov_transits": 90,
+  "selected_fov_transits": 74,
+  "selected_af_ccds": 660,
+  "selection_independently_recomputed": true,
+  "independent_time_conversion_max_error_microseconds": 0.009796913280624153,
+  "ecsv_all_fields_masks_units_verified_by_preparation": true,
+  "files_sha256": {
+    "data/raw/candidate_272090787_epoch_astrometry/retrieved_20261207/epoch_astrometry.vot": "e0129010fce53e3f49592e6f243f701bd6cca05ae6e4cf2a747a41ecc5c3745e",
+    "results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry.ecsv": "73766fbafdeabf5ea23e7c151b21a01f325fc9dbd5ec3bb5a92f1c0b007bbf80",
+    "results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry_af.csv": "119b986164128f8dbe9e6d7d92787c19bb72faf4d46be5272719c126444faf18",
+    "results/full_sample/candidate_272090787/epoch_astrometry/retrieval_summary.json": "643e8fbd1bf3d447560ed803d8bf68661a1b06d9990d5c018fd683c353080cbc",
+    "fetch_272090787_astrometry.py": "88fa7a9aa6d3b1bae2172799de08d3b57831345a9e4f9247ab42a5745d3f3516"
+  }
+}

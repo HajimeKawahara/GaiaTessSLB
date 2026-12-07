@@ -1,0 +1,39 @@
+{
+  "source_id": "5213080743808714112",
+  "tic_id": "272090787",
+  "target_epoch_data_downloaded": true,
+  "retrieved_at_utc": "2026-12-07T09:52:54.085242+00:00",
+  "downloaded_fov_transits": 90,
+  "finite_al_ccd_measurements": 773,
+  "finite_al_ccds_used_by_agis": 660,
+  "selected_af_ccd_measurements": 660,
+  "selected_fov_transits": 74,
+  "selected_observation_utc_range": [
+    "2014-11-10T02:05:24.639",
+    "2020-01-02T02:12:07.319"
+  ],
+  "selected_barycentric_tdb_span_days": 1879.00487747809,
+  "median_formal_al_error_mas": 0.09500798210501671,
+  "ra0_deg": 115.74719145087938,
+  "dec0_deg": -77.18863480928388,
+  "agis_source_excess_noise_mas": 0.6731851696968079,
+  "selected_blended_ccds": 0,
+  "selected_multipeak_ccds": 0,
+  "selection": "AF1-AF9; used_by_agis_al=true; finite AL/scan angle, positive error, and valid time/barycentric correction/parallax factor. No residual clipping.",
+  "time_convention": "obs_time_tcb is integer nanoseconds since J2010.0 TCB at Gaia. Add obs_time_bary_corr once, then convert barycentric TCB to TDB. Integer day/remainder splitting preserves time precision.",
+  "uncertainty_scope": "Formal per-CCD AL errors. CCDs within a FoV transit can be correlated; the single-star AGIS source excess noise is retained separately, not automatically added for a binary fit.",
+  "raw_product": {
+    "path": "data/raw/candidate_272090787_epoch_astrometry/retrieved_20261207/epoch_astrometry.vot",
+    "sha256": "e0129010fce53e3f49592e6f243f701bd6cca05ae6e4cf2a747a41ecc5c3745e"
+  },
+  "full_ecsv": {
+    "path": "results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry.ecsv",
+    "sha256": "73766fbafdeabf5ea23e7c151b21a01f325fc9dbd5ec3bb5a92f1c0b007bbf80"
+  },
+  "validation": "HTTP 200/curl success, SHA-256, source ID and unique transit IDs; every ECSV field/mask/unit roundtripped; unique selected transit/CCD pairs.",
+  "datamodel": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html",
+  "current_joint_fit_changed": false,
+  "orbit_refit_performed": false,
+  "integration_note": "The existing NUTS fit still uses the Gaia catalogue summary. An epoch fit must replace that astrometric likelihood, including parallax, rather than add these epochs as independent data.",
+  "previous_unavailable_record": "results/full_sample/candidate_272090787/joint_model/epoch_astrometry_feasibility.json"
+}

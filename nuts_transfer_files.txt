@@ -2,6 +2,8 @@ README.md
 archive.py
 data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/availability_async_flags_standard_path.csv
 data/raw/candidate_272090787_epoch_astrometry/recheck_20261206T231114199636Z/check_summary.json
+data/raw/candidate_272090787_epoch_astrometry/retrieved_20261207/epoch_astrometry.request.json
+data/raw/candidate_272090787_epoch_astrometry/retrieved_20261207/epoch_astrometry.vot
 data/raw/candidate_272090787_sed_check/allwise.csv
 data/raw/candidate_272090787_sed_check/wise_w3_response.xml
 data/raw/full_main_assembled.csv
@@ -55,6 +57,7 @@ data/raw/wd_model/seq_115_thick.txt
 data/raw/wd_model/seq_120_thick.txt
 data/raw/wd_model/tess_response.xml
 data/raw/wd_model/validation.json
+fetch_272090787_astrometry.py
 joint_slb/__init__.py
 joint_slb/check_w3.py
 joint_slb/data.py
@@ -131,6 +134,10 @@ requirements-cuda12.txt
 requirements-original.txt
 requirements.txt
 results/full_sample/candidate_272090787/assessment.json
+results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry.ecsv
+results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry_af.csv
+results/full_sample/candidate_272090787/epoch_astrometry/retrieval_summary.json
+results/full_sample/candidate_272090787/epoch_astrometry/validation.json
 results/full_sample/candidate_272090787/epoch_rv/epoch_rv.csv
 results/full_sample/candidate_272090787/epoch_rv/rv_summary.json
 results/full_sample/candidate_272090787/joint_model/environment_check_20261206/runtime_validation.json
