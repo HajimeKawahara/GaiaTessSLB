@@ -1,0 +1,983 @@
+{
+  "target": "TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "generated_utc": "2026-12-07T21:20:23.407003+00:00",
+  "statistic": "Maximum Euclidean centroid offset from the pulse-masked sector-mean PRF centroid; one draw from each observed event.",
+  "denominator": {
+    "coverage_selected": 38,
+    "usable_observed": 35,
+    "sectors": 31,
+    "artificial": 2345
+  },
+  "threshold_arcsec": 99.9008397698963,
+  "largest_observed_event": "primary_s0039_n047",
+  "observed_exceedances": 1,
+  "observed_fraction": 0.02857142857142857,
+  "all_mocks": {
+    "mock_exceedances": 28,
+    "mock_trials": 2345,
+    "pooled_fraction": 0.011940298507462687,
+    "expected_count": 0.41791044776119396,
+    "probability_at_least_one": 0.3453287273984973,
+    "probability_exactly_one": 0.28116905784238067,
+    "event_counts": [
+      {
+        "event_id": "primary_s0001_n000",
+        "exceedances": 2,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0003_n002",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0004_n004",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0005_n005",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0006_n006",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0007_n007",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0008_n008",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0008_n009",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0009_n010",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0011_n012",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0027_n032",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0028_n034",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0029_n035",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0031_n037",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0032_n039",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0034_n041",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0035_n042",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0035_n043",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0036_n044",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0038_n046",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0039_n047",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0039_n048",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0061_n075",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0063_n077",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0063_n078",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0064_n079",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0066_n081",
+        "exceedances": 4,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0069_n085",
+        "exceedances": 3,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0087_n107",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0090_n111",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0094_n116",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0095_n117",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0096_n119",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0097_n121",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0098_n123",
+        "exceedances": 2,
+        "trials": 67
+      }
+    ]
+  },
+  "omit_boundary_mocks": {
+    "mock_exceedances": 16,
+    "mock_trials": 2328,
+    "pooled_fraction": 0.006872852233676976,
+    "expected_count": 0.24109554935114638,
+    "probability_at_least_one": 0.21585985234560134,
+    "probability_exactly_one": 0.19232252412245507,
+    "event_counts": [
+      {
+        "event_id": "primary_s0001_n000",
+        "exceedances": 0,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0003_n002",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0004_n004",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0005_n005",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0006_n006",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0007_n007",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0008_n008",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0008_n009",
+        "exceedances": 1,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0009_n010",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0011_n012",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0027_n032",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0028_n034",
+        "exceedances": 1,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0029_n035",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0031_n037",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0032_n039",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0034_n041",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0035_n042",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0035_n043",
+        "exceedances": 1,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0036_n044",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0038_n046",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0039_n047",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0039_n048",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0061_n075",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0063_n077",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0063_n078",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0064_n079",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0066_n081",
+        "exceedances": 1,
+        "trials": 64
+      },
+      {
+        "event_id": "primary_s0069_n085",
+        "exceedances": 1,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0087_n107",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0090_n111",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0094_n116",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0095_n117",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0096_n119",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0097_n121",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0098_n123",
+        "exceedances": 2,
+        "trials": 66
+      }
+    ]
+  },
+  "deduplicated_same_sector_times": {
+    "unique_mocks": 2294,
+    "exceedances": 28,
+    "probability_at_least_one": 0.34994274977732476
+  },
+  "nonoverlapping_windows": {
+    "span_days": 0.6281822437523852,
+    "selection": "Greedy time ordering with 21 start phases over one support span; a sensitivity range, not a confidence interval.",
+    "trials": [
+      {
+        "start_phase_days": 0.0,
+        "retained_mocks": 753,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29218955126738466
+      },
+      {
+        "start_phase_days": 0.029913440178685007,
+        "retained_mocks": 748,
+        "exceedances": 7,
+        "probability_at_least_one": 0.2951295455441054
+      },
+      {
+        "start_phase_days": 0.059826880357370014,
+        "retained_mocks": 748,
+        "exceedances": 7,
+        "probability_at_least_one": 0.2951295455441054
+      },
+      {
+        "start_phase_days": 0.08974032053605502,
+        "retained_mocks": 748,
+        "exceedances": 7,
+        "probability_at_least_one": 0.2951295455441054
+      },
+      {
+        "start_phase_days": 0.11965376071474003,
+        "retained_mocks": 746,
+        "exceedances": 7,
+        "probability_at_least_one": 0.2951295455441054
+      },
+      {
+        "start_phase_days": 0.14956720089342504,
+        "retained_mocks": 744,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29658588945827047
+      },
+      {
+        "start_phase_days": 0.17948064107211004,
+        "retained_mocks": 744,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29658588945827047
+      },
+      {
+        "start_phase_days": 0.20939408125079506,
+        "retained_mocks": 743,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29658588945827047
+      },
+      {
+        "start_phase_days": 0.23930752142948006,
+        "retained_mocks": 743,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29658588945827047
+      },
+      {
+        "start_phase_days": 0.26922096160816505,
+        "retained_mocks": 741,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29803922439740627
+      },
+      {
+        "start_phase_days": 0.2991344017868501,
+        "retained_mocks": 739,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29803922439740627
+      },
+      {
+        "start_phase_days": 0.3290478419655351,
+        "retained_mocks": 739,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29803922439740627
+      },
+      {
+        "start_phase_days": 0.3589612821442201,
+        "retained_mocks": 736,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29803922439740627
+      },
+      {
+        "start_phase_days": 0.3888747223229051,
+        "retained_mocks": 736,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29803922439740627
+      },
+      {
+        "start_phase_days": 0.4187881625015901,
+        "retained_mocks": 735,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29858086079833424
+      },
+      {
+        "start_phase_days": 0.4487016026802751,
+        "retained_mocks": 733,
+        "exceedances": 7,
+        "probability_at_least_one": 0.29858086079833424
+      },
+      {
+        "start_phase_days": 0.4786150428589601,
+        "retained_mocks": 732,
+        "exceedances": 7,
+        "probability_at_least_one": 0.3014762927514455
+      },
+      {
+        "start_phase_days": 0.5085284830376451,
+        "retained_mocks": 731,
+        "exceedances": 7,
+        "probability_at_least_one": 0.3014762927514455
+      },
+      {
+        "start_phase_days": 0.5384419232163301,
+        "retained_mocks": 727,
+        "exceedances": 7,
+        "probability_at_least_one": 0.3014762927514455
+      },
+      {
+        "start_phase_days": 0.5683553633950151,
+        "retained_mocks": 726,
+        "exceedances": 7,
+        "probability_at_least_one": 0.3014762927514455
+      },
+      {
+        "start_phase_days": 0.5982688035737002,
+        "retained_mocks": 723,
+        "exceedances": 7,
+        "probability_at_least_one": 0.3034112614695854
+      }
+    ],
+    "probability_range": [
+      0.29218955126738466,
+      0.3034112614695854
+    ]
+  },
+  "direct_simulation": {
+    "experiments": 100000,
+    "seed": 382044802,
+    "probability_at_least_one": 0.34499,
+    "agrees_with_product_formula": true
+  },
+  "local95": {
+    "observed_outside": 2,
+    "expected_under_nominal_independent_5pct": 1.75,
+    "probability_two_or_more_nominal": 0.5279735402457464,
+    "scope": "Illustration at a nominal 5-percent rate; not a calibrated test of finite-sample mock quantiles."
+  },
+  "binomial_interval_if_iid": {
+    "lower": 0.007948503868384763,
+    "upper": 0.017211131294814046,
+    "confidence_level": 0.95,
+    "scope": "Clopper-Pearson illustration only. Overlapping windows violate the iid assumption; do not use this as a calibrated uncertainty interval."
+  },
+  "method_reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html",
+  "interval_reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html",
+  "formula": "P(maximum >= threshold) = 1 - product_i(1 - k_i/n_i), conditional on independent draws from the saved event distributions.",
+  "input_sha256": {
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0001_n000.json": "770663c9ddc7093eeff96774cc80c807c17ad98ab3cb8f096ae9cb47a48eeb2c",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0003_n002.json": "00e9ce17df0f3a03db2d92bf880cc31f2fe590a8bdf1d175c0482a5bdba9f856",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0004_n004.json": "3d5fcbf2b3aaf428b08f4e05bc6528a7e002ebb54f4c678177bc20d878d9d704",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0005_n005.json": "ed9098828dc7162d7de8cca8d4aaa7c7d67bb93ed57e3c56bfbee6cb50e08496",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0006_n006.json": "f5f15da7e1f86a738168d5b124e683c73f993baf30eb27f36fb3b338c0bbf9a1",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0007_n007.json": "732f263d8ca53c46e2c89f2af19ce560b0238ed94b7889f2e6bf91b2d6a0469b",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n008.json": "e55fe33a337a1918552919caf60668bde9c4175e1b602428bd0d07463cdcb791",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n009.json": "0bd84916f25fe80fc6509216ccac764b1d35a75620d3acd5b4ce5fec1dcd9ad0",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0009_n010.json": "8ff3c096b4647269e1afb0d5a5a7a334ec9687066f15d69c972d0b9bc111a351",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0011_n012.json": "975bc8e0d8b9afbd4d01c7b6c5fd60500b79a4459625ad771bedd126b6fad864",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0027_n032.json": "3edd86fc03028e6ea53ef7d03f7c278d41f5c6055511f20a6cc8347138e9fe08",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0028_n034.json": "a16259e73626e5e74dd96704b0692cd082b0c9a1fe2af90a8637cabd083a7a98",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0029_n035.json": "0a4014ed72d3641a17ad041ac9479ff2acb13e5fc524d8d0bdd4f55fcdffeb35",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0031_n037.json": "f9a3be4b3608ed13364c8a73ad2dbc8618ca7ddc987f5077d4fa4f55d5afc8a9",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0032_n039.json": "f74cd32687158339ed69bf348067a21522972c6b481c470962cea3fc262438f5",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0034_n041.json": "0e2b24b4cd060880626e24c7169efe5ec806f02301559193dfb95b463b098c31",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n042.json": "ce0c14b18557e4bee68073a92aabf65f99a86858db7ae3c8ad5a0ec907836040",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n043.json": "6b762f2498b0aede60a39eb5dba626b02fc737cd763a6ff326dff1be199dff8a",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0036_n044.json": "58572fc74d3c903d2032785e0aa855b8ac10eec6f0db9c00998b9c34a59e263b",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0038_n046.json": "ee959f66c7bfa06271f8769b8d2f77ac7e40588720f79a45cbd540992c0b12c2",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n047.json": "49438d311a2a8f6d1b75bcd4ce0a50f5f7ad408caae8e6bf6b899437ad73e7a7",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n048.json": "d4f12a2c3b1ad069747ceb4ca47e2ae9cb22ec1c9791d3c54aa1b426293be84e",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0061_n075.json": "05fb82916e7f4461aca404aecdae3f3f289025b06529380b30dab16ff24a9ee7",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n077.json": "d92707a644ea80c1107939d3c22ccc3af7b2b25ca60c81c1e46c82fb39b6569a",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n078.json": "03874bb4dac94d164b2ec1f9dffc7dab1a1d1d1dff021aeaea961b186477ed96",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0064_n079.json": "6e3dbd923d5259dec872624f2a7ea4b422e9977b6909bb5242ffbcd35f95d0e5",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0066_n081.json": "9c8da2400690b1c673e3ca6f41f0bc45feeb5da3e5f16df2e417214d7840e8bf",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0069_n085.json": "7d1837c23da4c39584dc9736fa856c969e2f1eb7279d27e1e69f5cfa1ec43198",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0087_n107.json": "fb994ed9a61b763c13fbaad388952fc342ac37acc8a59343ca0c3243f4738d8e",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0090_n111.json": "9cdfdad2bf3e5317228e673481caae8a5e1f4f6eee38d7c7cf7a9b95f8ff8d17",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0094_n116.json": "a65dd1d7e3c6acfd96f2dd2ea7ead3aab63df7ae00f7a69b416cabebee7b5222",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0095_n117.json": "d1250a95d84ae72f4cb8d7b4f3b5d0e68971af17d79fe75ec37e72054d5b049b",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0096_n119.json": "f7f96592f30256f129de73346971466b757475476943e481bb18a3979bad9650",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0097_n121.json": "10e67f4ae1341c1e87f40c1ea090c7d8e748f959daddc8880ab67ec41e7352ed",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0098_n123.json": "bab5c58f67767eb6e2ae58b23f01f34f058d6616604e817eba15ef758cf6ffc5",
+    "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88"
+  },
+  "code_sha256": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
+  "events": [
+    {
+      "event_id": "primary_s0001_n000",
+      "sector": 1,
+      "cycle": 0,
+      "offset_arcsec": 2.9377564826345903,
+      "mock_centered_radius_arcsec": 6.000142376390033,
+      "own_mock_radius95_arcsec": 88.1076738818077,
+      "own_centered_tail_count": 61,
+      "own_centered_rank": 0.9117647058823529,
+      "common_s39_threshold_mock_count": 2
+    },
+    {
+      "event_id": "primary_s0003_n002",
+      "sector": 3,
+      "cycle": 2,
+      "offset_arcsec": 6.417245367976163,
+      "mock_centered_radius_arcsec": 3.239223087381545,
+      "own_mock_radius95_arcsec": 65.97511292066008,
+      "own_centered_tail_count": 63,
+      "own_centered_rank": 0.9411764705882353,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0004_n004",
+      "sector": 4,
+      "cycle": 4,
+      "offset_arcsec": 2.351753841456401,
+      "mock_centered_radius_arcsec": 3.073520204963791,
+      "own_mock_radius95_arcsec": 25.264406965789483,
+      "own_centered_tail_count": 64,
+      "own_centered_rank": 0.9558823529411765,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0005_n005",
+      "sector": 5,
+      "cycle": 5,
+      "offset_arcsec": 11.319797474760433,
+      "mock_centered_radius_arcsec": 13.4799951223878,
+      "own_mock_radius95_arcsec": 22.859766361783333,
+      "own_centered_tail_count": 18,
+      "own_centered_rank": 0.27941176470588236,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0006_n006",
+      "sector": 6,
+      "cycle": 6,
+      "offset_arcsec": 18.517480698671704,
+      "mock_centered_radius_arcsec": 16.813108970632953,
+      "own_mock_radius95_arcsec": 24.29720411490812,
+      "own_centered_tail_count": 17,
+      "own_centered_rank": 0.2647058823529412,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0007_n007",
+      "sector": 7,
+      "cycle": 7,
+      "offset_arcsec": 4.81451298661944,
+      "mock_centered_radius_arcsec": 3.344414256767526,
+      "own_mock_radius95_arcsec": 24.76262341312209,
+      "own_centered_tail_count": 59,
+      "own_centered_rank": 0.8823529411764706,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0008_n008",
+      "sector": 8,
+      "cycle": 8,
+      "offset_arcsec": 12.759947603634481,
+      "mock_centered_radius_arcsec": 10.581147189824941,
+      "own_mock_radius95_arcsec": 25.26065787317375,
+      "own_centered_tail_count": 38,
+      "own_centered_rank": 0.5735294117647058,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0008_n009",
+      "sector": 8,
+      "cycle": 9,
+      "offset_arcsec": 1.8538947046216439,
+      "mock_centered_radius_arcsec": 6.928532542675524,
+      "own_mock_radius95_arcsec": 26.54218238856354,
+      "own_centered_tail_count": 52,
+      "own_centered_rank": 0.7794117647058824,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0009_n010",
+      "sector": 9,
+      "cycle": 10,
+      "offset_arcsec": 29.281193097486593,
+      "mock_centered_radius_arcsec": 31.94024865713805,
+      "own_mock_radius95_arcsec": 79.706688805842,
+      "own_centered_tail_count": 5,
+      "own_centered_rank": 0.08823529411764706,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0011_n012",
+      "sector": 11,
+      "cycle": 12,
+      "offset_arcsec": 5.286260040258742,
+      "mock_centered_radius_arcsec": 3.285493846166832,
+      "own_mock_radius95_arcsec": 25.093800824474453,
+      "own_centered_tail_count": 58,
+      "own_centered_rank": 0.8676470588235294,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0027_n032",
+      "sector": 27,
+      "cycle": 32,
+      "offset_arcsec": 12.629959192285156,
+      "mock_centered_radius_arcsec": 17.31083763489796,
+      "own_mock_radius95_arcsec": 73.8501227073823,
+      "own_centered_tail_count": 13,
+      "own_centered_rank": 0.20588235294117646,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0028_n034",
+      "sector": 28,
+      "cycle": 34,
+      "offset_arcsec": 4.389315437362511,
+      "mock_centered_radius_arcsec": 3.1112975200741957,
+      "own_mock_radius95_arcsec": 69.6322148546668,
+      "own_centered_tail_count": 58,
+      "own_centered_rank": 0.8676470588235294,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0029_n035",
+      "sector": 29,
+      "cycle": 35,
+      "offset_arcsec": 1.92012218754322,
+      "mock_centered_radius_arcsec": 1.1181416216264624,
+      "own_mock_radius95_arcsec": 51.68033871512695,
+      "own_centered_tail_count": 67,
+      "own_centered_rank": 1.0,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0031_n037",
+      "sector": 31,
+      "cycle": 37,
+      "offset_arcsec": 13.896002008137486,
+      "mock_centered_radius_arcsec": 13.047285950172778,
+      "own_mock_radius95_arcsec": 23.97688504767197,
+      "own_centered_tail_count": 27,
+      "own_centered_rank": 0.4117647058823529,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0032_n039",
+      "sector": 32,
+      "cycle": 39,
+      "offset_arcsec": 25.404453222508376,
+      "mock_centered_radius_arcsec": 24.40422415069736,
+      "own_mock_radius95_arcsec": 21.846096038955384,
+      "own_centered_tail_count": 1,
+      "own_centered_rank": 0.029411764705882353,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0034_n041",
+      "sector": 34,
+      "cycle": 41,
+      "offset_arcsec": 2.8309724253640107,
+      "mock_centered_radius_arcsec": 1.4387323637612626,
+      "own_mock_radius95_arcsec": 25.585845499034853,
+      "own_centered_tail_count": 65,
+      "own_centered_rank": 0.9705882352941176,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0035_n042",
+      "sector": 35,
+      "cycle": 42,
+      "offset_arcsec": 5.5999701290396295,
+      "mock_centered_radius_arcsec": 6.48139322627155,
+      "own_mock_radius95_arcsec": 30.689189820184623,
+      "own_centered_tail_count": 46,
+      "own_centered_rank": 0.6911764705882353,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0035_n043",
+      "sector": 35,
+      "cycle": 43,
+      "offset_arcsec": 10.93037954025349,
+      "mock_centered_radius_arcsec": 11.70431827012603,
+      "own_mock_radius95_arcsec": 52.362783049469336,
+      "own_centered_tail_count": 28,
+      "own_centered_rank": 0.4264705882352941,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0036_n044",
+      "sector": 36,
+      "cycle": 44,
+      "offset_arcsec": 10.664610270146241,
+      "mock_centered_radius_arcsec": 12.690278359097032,
+      "own_mock_radius95_arcsec": 66.57069260882919,
+      "own_centered_tail_count": 33,
+      "own_centered_rank": 0.5,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0038_n046",
+      "sector": 38,
+      "cycle": 46,
+      "offset_arcsec": 9.148827452404111,
+      "mock_centered_radius_arcsec": 7.867165227409013,
+      "own_mock_radius95_arcsec": 35.68039984301954,
+      "own_centered_tail_count": 41,
+      "own_centered_rank": 0.6176470588235294,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0039_n047",
+      "sector": 39,
+      "cycle": 47,
+      "offset_arcsec": 99.9008397698963,
+      "mock_centered_radius_arcsec": 98.33803046976371,
+      "own_mock_radius95_arcsec": 25.242794828835443,
+      "own_centered_tail_count": 1,
+      "own_centered_rank": 0.029411764705882353,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0039_n048",
+      "sector": 39,
+      "cycle": 48,
+      "offset_arcsec": 8.063283029798288,
+      "mock_centered_radius_arcsec": 7.209330716573374,
+      "own_mock_radius95_arcsec": 26.998912589923098,
+      "own_centered_tail_count": 40,
+      "own_centered_rank": 0.6029411764705882,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0061_n075",
+      "sector": 61,
+      "cycle": 75,
+      "offset_arcsec": 4.7775372442091015,
+      "mock_centered_radius_arcsec": 5.280918009604028,
+      "own_mock_radius95_arcsec": 20.832780272900436,
+      "own_centered_tail_count": 56,
+      "own_centered_rank": 0.8382352941176471,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0063_n077",
+      "sector": 63,
+      "cycle": 77,
+      "offset_arcsec": 15.849472453425436,
+      "mock_centered_radius_arcsec": 15.97002866182873,
+      "own_mock_radius95_arcsec": 27.33629363076715,
+      "own_centered_tail_count": 17,
+      "own_centered_rank": 0.2647058823529412,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0063_n078",
+      "sector": 63,
+      "cycle": 78,
+      "offset_arcsec": 5.8814452286970464,
+      "mock_centered_radius_arcsec": 8.352650470557535,
+      "own_mock_radius95_arcsec": 24.018053521763697,
+      "own_centered_tail_count": 48,
+      "own_centered_rank": 0.7205882352941176,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0064_n079",
+      "sector": 64,
+      "cycle": 79,
+      "offset_arcsec": 11.030082631059651,
+      "mock_centered_radius_arcsec": 10.060599269854428,
+      "own_mock_radius95_arcsec": 58.63796140406007,
+      "own_centered_tail_count": 32,
+      "own_centered_rank": 0.4852941176470588,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0066_n081",
+      "sector": 66,
+      "cycle": 81,
+      "offset_arcsec": 9.974219533096388,
+      "mock_centered_radius_arcsec": 15.385733194536956,
+      "own_mock_radius95_arcsec": 100.43322493357063,
+      "own_centered_tail_count": 23,
+      "own_centered_rank": 0.35294117647058826,
+      "common_s39_threshold_mock_count": 4
+    },
+    {
+      "event_id": "primary_s0069_n085",
+      "sector": 69,
+      "cycle": 85,
+      "offset_arcsec": 9.71561480991412,
+      "mock_centered_radius_arcsec": 9.760719512841888,
+      "own_mock_radius95_arcsec": 98.62338682114245,
+      "own_centered_tail_count": 38,
+      "own_centered_rank": 0.5735294117647058,
+      "common_s39_threshold_mock_count": 3
+    },
+    {
+      "event_id": "primary_s0087_n107",
+      "sector": 87,
+      "cycle": 107,
+      "offset_arcsec": 4.1637592024016445,
+      "mock_centered_radius_arcsec": 4.581637447645608,
+      "own_mock_radius95_arcsec": 23.88903285248965,
+      "own_centered_tail_count": 52,
+      "own_centered_rank": 0.7794117647058824,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0090_n111",
+      "sector": 90,
+      "cycle": 111,
+      "offset_arcsec": 14.894387869389753,
+      "mock_centered_radius_arcsec": 13.016494523879373,
+      "own_mock_radius95_arcsec": 57.158480192453666,
+      "own_centered_tail_count": 22,
+      "own_centered_rank": 0.3382352941176471,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0094_n116",
+      "sector": 94,
+      "cycle": 116,
+      "offset_arcsec": 10.955925581064756,
+      "mock_centered_radius_arcsec": 12.791400328039993,
+      "own_mock_radius95_arcsec": 88.30362614072818,
+      "own_centered_tail_count": 29,
+      "own_centered_rank": 0.4411764705882353,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0095_n117",
+      "sector": 95,
+      "cycle": 117,
+      "offset_arcsec": 2.5976728493003445,
+      "mock_centered_radius_arcsec": 4.611910236716226,
+      "own_mock_radius95_arcsec": 18.03417349131002,
+      "own_centered_tail_count": 55,
+      "own_centered_rank": 0.8235294117647058,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0096_n119",
+      "sector": 96,
+      "cycle": 119,
+      "offset_arcsec": 12.198678728615432,
+      "mock_centered_radius_arcsec": 11.775911719626746,
+      "own_mock_radius95_arcsec": 32.39017719032047,
+      "own_centered_tail_count": 34,
+      "own_centered_rank": 0.5147058823529411,
+      "common_s39_threshold_mock_count": 1
+    },
+    {
+      "event_id": "primary_s0097_n121",
+      "sector": 97,
+      "cycle": 121,
+      "offset_arcsec": 20.07566203107017,
+      "mock_centered_radius_arcsec": 18.10958089726999,
+      "own_mock_radius95_arcsec": 79.53534503842093,
+      "own_centered_tail_count": 18,
+      "own_centered_rank": 0.27941176470588236,
+      "common_s39_threshold_mock_count": 0
+    },
+    {
+      "event_id": "primary_s0098_n123",
+      "sector": 98,
+      "cycle": 123,
+      "offset_arcsec": 7.273894077397721,
+      "mock_centered_radius_arcsec": 8.678882319713539,
+      "own_mock_radius95_arcsec": 92.64358344612974,
+      "own_centered_tail_count": 45,
+      "own_centered_rank": 0.6764705882352942,
+      "common_s39_threshold_mock_count": 2
+    }
+  ],
+  "interpretation": "The maximum observed offset is compatible with the empirical localization tail. S39 alone does not require an off-target interpretation. The two per-event 95-percent excursions are not evidence of a significant ensemble inconsistency.",
+  "limitations": [
+    "Each event has only 67 artificial pulses; overlapping windows and shared sector data correlate the reference samples.",
+    "The product formula assumes independent observed-event draws from stationary, representative sector noise. The quoted probability is a conditional diagnostic, not a calibrated false-alarm rate.",
+    "Non-overlapping thinning removes shared cadences but not all longer-term systematics; its range is not a confidence interval.",
+    "The single S39 n047 artificial pulse beyond 99.9 arcsec is a boundary fit; the global non-boundary sensitivity result is therefore also reported.",
+    "Artificial signals share the reference PRF and fixed 323 ppm peak. PRF errors, unresolved blends, absolute astrometry and different true pulse amplitudes are not fully calibrated.",
+    "Compatibility with centroid scatter does not prove on-target origin or establish a compact companion. No PRF refit or manuscript edit is performed."
+  ]
+}

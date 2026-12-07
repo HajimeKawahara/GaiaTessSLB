@@ -15,62 +15,69 @@
         {
           "name": "source_audit",
           "status": "PASS",
-          "message": "9/9 evidence records have complete declared source traces",
+          "message": "10/10 evidence records have complete declared source traces",
           "details": []
         },
         {
           "name": "decision_basis",
           "status": "PASS",
-          "message": "Decision followup_interpretation@2: 6/6 basis snapshots match",
+          "message": "Decision followup_interpretation@3: 7/7 basis snapshots match",
           "details": [
             "Record fingerprints only; selection, implementation and scientific support are not inferred."
           ],
           "decision": {
             "id": "followup_interpretation",
-            "revision": "2"
+            "revision": "3"
           },
           "digest_profile": "mceg-json-v1",
           "pins": [
             {
               "kind": "assessment",
               "id": "pixel_record_review",
-              "expected_sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60",
-              "actual_sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60",
+              "expected_sha256": "cbbc400508d385ec64aad4642b629c57f6404751a2a1827426c5442ceb587e45",
+              "actual_sha256": "cbbc400508d385ec64aad4642b629c57f6404751a2a1827426c5442ceb587e45",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "sky_context_review",
-              "expected_sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29",
-              "actual_sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29",
+              "expected_sha256": "9a16e4cae0a43a12d391e5124df58318bae7f09989d7077cf42be287935a9006",
+              "actual_sha256": "9a16e4cae0a43a12d391e5124df58318bae7f09989d7077cf42be287935a9006",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "sed_check_review",
-              "expected_sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20",
-              "actual_sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20",
+              "expected_sha256": "fdcb192c14afa7ec5ad58b871b35b9540a8aae1b390db3846ce9cf3f6957b758",
+              "actual_sha256": "fdcb192c14afa7ec5ad58b871b35b9540a8aae1b390db3846ce9cf3f6957b758",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "radio_check_review",
-              "expected_sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974",
-              "actual_sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974",
+              "expected_sha256": "d28ed86588f1d7279997021d07189d3d3028d1f5413d6dd2c74c643c93faa9a2",
+              "actual_sha256": "d28ed86588f1d7279997021d07189d3d3028d1f5413d6dd2c74c643c93faa9a2",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "physical_identity_review",
-              "expected_sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84",
-              "actual_sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84",
+              "expected_sha256": "f287cdaa261e6117b530acd188fde798b4c4be564b75dd577bcacac9d90f8480",
+              "actual_sha256": "f287cdaa261e6117b530acd188fde798b4c4be564b75dd577bcacac9d90f8480",
               "status": "PASS"
             },
             {
               "kind": "assessment",
               "id": "pixel_bundle_review",
-              "expected_sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8",
-              "actual_sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8",
+              "expected_sha256": "113ccd3dd69658d8565f13fa6b87ff9b1865318bde626660ee4fc33b7f64e0f9",
+              "actual_sha256": "113ccd3dd69658d8565f13fa6b87ff9b1865318bde626660ee4fc33b7f64e0f9",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "centroid_tail_review",
+              "expected_sha256": "d1c63b313f50501a0573af38962753efbb2b22ce1c3e40e645eb890770100ec1",
+              "actual_sha256": "d1c63b313f50501a0573af38962753efbb2b22ce1c3e40e645eb890770100ec1",
               "status": "PASS"
             }
           ]
@@ -78,13 +85,13 @@
         {
           "name": "selected_files",
           "status": "PASS",
-          "message": "402/402 recorded hashes match",
+          "message": "409/409 recorded hashes match",
           "details": []
         },
         {
           "name": "artifact_hashes",
           "status": "PASS",
-          "message": "24/24 recorded hashes match",
+          "message": "27/27 recorded hashes match",
           "details": []
         }
       ],
@@ -96,7 +103,7 @@
         "decisions": [
           {
             "id": "followup_interpretation",
-            "revision": "2"
+            "revision": "3"
           }
         ]
       },
@@ -109,12 +116,13 @@
         "followup_review",
         "method_sources",
         "pixel_bundle_sources",
-        "pixel_bundle_checks"
+        "pixel_bundle_checks",
+        "centroid_tail_checks"
       ],
       "decisions": [
         {
           "id": "followup_interpretation",
-          "revision": "2",
+          "revision": "3",
           "question": "How should the candidate and diagnostic products be used?",
           "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
           "options": [
@@ -131,38 +139,44 @@
           "reasons": [
             "The user selected the Kawahara-style individual-pulse method used for TIC 272090787.",
             "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature.",
-            "The complete pixel bundle and scoped offline/cache checks are now recorded; source/companion interpretation is unchanged."
+            "The complete pixel bundle and scoped offline/cache checks are now recorded; source/companion interpretation is unchanged.",
+            "The new maximum-offset comparison makes S39 compatible with ordinary localization scatter; retain the observed points without treating their per-event 95-percent excursions as significant ensemble discrepancies."
           ],
           "basis": [
             {
               "kind": "assessment",
               "id": "pixel_record_review",
-              "sha256": "c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60"
+              "sha256": "cbbc400508d385ec64aad4642b629c57f6404751a2a1827426c5442ceb587e45"
             },
             {
               "kind": "assessment",
               "id": "sky_context_review",
-              "sha256": "9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29"
+              "sha256": "9a16e4cae0a43a12d391e5124df58318bae7f09989d7077cf42be287935a9006"
             },
             {
               "kind": "assessment",
               "id": "sed_check_review",
-              "sha256": "09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20"
+              "sha256": "fdcb192c14afa7ec5ad58b871b35b9540a8aae1b390db3846ce9cf3f6957b758"
             },
             {
               "kind": "assessment",
               "id": "radio_check_review",
-              "sha256": "1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974"
+              "sha256": "d28ed86588f1d7279997021d07189d3d3028d1f5413d6dd2c74c643c93faa9a2"
             },
             {
               "kind": "assessment",
               "id": "physical_identity_review",
-              "sha256": "773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84"
+              "sha256": "f287cdaa261e6117b530acd188fde798b4c4be564b75dd577bcacac9d90f8480"
             },
             {
               "kind": "assessment",
               "id": "pixel_bundle_review",
-              "sha256": "c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8"
+              "sha256": "113ccd3dd69658d8565f13fa6b87ff9b1865318bde626660ee4fc33b7f64e0f9"
+            },
+            {
+              "kind": "assessment",
+              "id": "centroid_tail_review",
+              "sha256": "d1c63b313f50501a0573af38962753efbb2b22ce1c3e40e645eb890770100ec1"
             }
           ],
           "limitations": [
@@ -191,6 +205,15 @@
             "stored_path": "README_pixels.md",
             "expected_sha256": "0fd9f406bfc356785dc2537ffb208b79611e6fbd6453944f1c777623974de7f3",
             "actual_sha256": "0fd9f406bfc356785dc2537ffb208b79611e6fbd6453944f1c777623974de7f3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "analyze_382044802_centroid_tails.py",
+            "stored_path": "analyze_382044802_centroid_tails.py",
+            "expected_sha256": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
+            "actual_sha256": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
             "status": "PASS",
             "message": "SHA-256 matches"
           },
@@ -1555,6 +1578,15 @@
           },
           {
             "subject": "followup_snapshot",
+            "source": "mceg/evidence/20261208/tic382044802/centroid_tail_review.json",
+            "stored_path": "mceg/evidence/20261208/tic382044802/centroid_tail_review.json",
+            "expected_sha256": "98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6",
+            "actual_sha256": "98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
             "source": "pixel_vet.py",
             "stored_path": "pixel_vet.py",
             "expected_sha256": "5a3a222aafb7f91cc2bcffc2517ea4518f947dd29289e6c9c421b19cbb67e2c6",
@@ -2315,6 +2347,51 @@
             "stored_path": "results/compact_pilot_20261207/tic382044802/all_predicted_pulses.csv",
             "expected_sha256": "55c637aadc47264074fdf04b2c46c24ad5c5c1960f480cacab6391761067ae1e",
             "actual_sha256": "55c637aadc47264074fdf04b2c46c24ad5c5c1960f480cacab6391761067ae1e",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.pdf",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.pdf",
+            "expected_sha256": "7d0df49f05ac3a4be35e0d541dd0eae51510749a8481654d0523760af73eb9ee",
+            "actual_sha256": "7d0df49f05ac3a4be35e0d541dd0eae51510749a8481654d0523760af73eb9ee",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.png",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.png",
+            "expected_sha256": "5e872b6ed6ddccea874a2ac99e93b4dd522f733fa180fab6c6426b2674e8c719",
+            "actual_sha256": "5e872b6ed6ddccea874a2ac99e93b4dd522f733fa180fab6c6426b2674e8c719",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/events.csv",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/events.csv",
+            "expected_sha256": "530ea80140ab3cab3a321b75ca83133814160ecdff241e117e7102207eca11fc",
+            "actual_sha256": "530ea80140ab3cab3a321b75ca83133814160ecdff241e117e7102207eca11fc",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex",
+            "expected_sha256": "d1c880498cf17b798e6fdb6d9e9954be8855aa3772da5001faacc8ac52a09808",
+            "actual_sha256": "d1c880498cf17b798e6fdb6d9e9954be8855aa3772da5001faacc8ac52a09808",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json",
+            "expected_sha256": "15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de",
+            "actual_sha256": "15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de",
             "status": "PASS",
             "message": "SHA-256 matches"
           },
@@ -4018,6 +4095,33 @@
             "stored_path": "validate_pixel_bundle.py",
             "expected_sha256": "a2745d6e35b2bf5a014deee7d22c7887a3455ba1c55ad5b6a2962b4a564ee25a",
             "actual_sha256": "a2745d6e35b2bf5a014deee7d22c7887a3455ba1c55ad5b6a2962b4a564ee25a",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "centroid_tail_checks",
+            "source": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json",
+            "expected_sha256": "15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de",
+            "actual_sha256": "15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "centroid_tail_checks",
+            "source": "mceg/evidence/20261208/tic382044802/centroid_tail_review.json",
+            "stored_path": "mceg/evidence/20261208/tic382044802/centroid_tail_review.json",
+            "expected_sha256": "98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6",
+            "actual_sha256": "98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "centroid_tail_checks",
+            "source": "analyze_382044802_centroid_tails.py",
+            "stored_path": "analyze_382044802_centroid_tails.py",
+            "expected_sha256": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
+            "actual_sha256": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
             "status": "PASS",
             "message": "SHA-256 matches"
           }

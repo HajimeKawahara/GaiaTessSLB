@@ -16,9 +16,9 @@ input files, original analysis/figure commits, manuscript copy and limitations.
 The [verification](evidence/20261207/tic382044802/validation.json) passed 18
 explicit numerical/data-integrity checks, including the infrared interpolation,
 59 input hashes and the manuscript figure comparison. Historical pixel checks
-were inspected, not rerun. The current contract pins **402 files**, contains **six
-claims and nine evidence records**, and has a fingerprinted interpretation
-decision. Its five scoped numerical assessments are supported; the physical
+were inspected, not rerun. The current contract pins **409 files**, contains **seven
+claims and ten evidence records**, and has a fingerprinted interpretation
+decision. Its six scoped numerical assessments are supported; the physical
 source/companion assessment remains **unknown**.
 
 The [toolchain receipt](evidence/20261207/tic382044802/toolchain.json) verifies
@@ -59,6 +59,19 @@ passes five checks, including exact offline Figure 1 PNG/metadata reproduction
 and recovery from missing FITS/NPZ using the original local sector-1 ZIP.
 No new 2345-injection fit or live 34-sector archive retrieval is claimed.
 [README_pixels.md](../README_pixels.md) provides the environment and commands.
+
+The [2026-12-08 centroid-tail review](evidence/20261208/tic382044802/centroid_tail_review.json)
+compares the **99.90084 arcsec** maximum observed offset with all artificial
+pulses: **1/35 observed versus 28/2345 artificial**. The event-wise probability
+of at least one such offset is **34.53%** under independent empirical draws.
+It remains **21.59%** without boundary mocks and **29.22--30.34%** after thinning
+the artificial windows to avoid overlap. The S39 point is compatible with this
+localization tail. The earlier S32/S39 per-event 95-percent labels are retained
+as descriptive historical records, not evidence of an ensemble inconsistency.
+PRF errors and unresolved blending remain uncalibrated, so physical source
+identity is still **unknown**. The
+[suggested English paragraph](../results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex)
+is stored only in GaiaTessSLB; **doc_SLB6 was not modified**.
 
 ## TIC 382044802 primary and epoch-data fit
 

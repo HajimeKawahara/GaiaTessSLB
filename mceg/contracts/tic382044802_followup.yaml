@@ -6,7 +6,7 @@ model:
     checks.
   implementation: &id001
     repository: local:GaiaTessSLB
-    revision: source-sha256-snapshot:tic382044802-followup-20261207-pixel-bundle-r3
+    revision: source-sha256-snapshot:tic382044802-followup-20261208-centroid-tails
     entry_points:
     - inspect_382044802_event_centroids.py:main
     - plot_382044802_pixel_field.py:main
@@ -15,6 +15,7 @@ model:
     - prepare_382044802_pixels.py:main
     - inspect_382044802_pixels.py:main
     - validate_pixel_bundle.py:main
+    - analyze_382044802_centroid_tails.py:main
 assumptions:
 - statement: The photosphere calculation treats the optical/near-IR source as a single star and reserves all WISE
     bands for prediction checks.
@@ -69,6 +70,13 @@ claims:
     missing pixel FITS/NPZ despite cached metadata.
   scope: Recorded environment and inputs, 330 file hashes, 17 existing local sources plus the validator, and a sector-1
     transport fixture; no fresh archive or full PRF refit claim.
+- id: centroid_tail_consistency
+  revision: '1'
+  kind: numerical_verification
+  statement: The largest observed centroid offset occurs once in 35 events and is compatible with the empirical
+    artificial-pulse tail under the recorded event-independence approximation.
+  scope: Saved 35-event/2345-injection sample, radial maximum statistic and explicitly reported sensitivity checks;
+    not a calibrated false-alarm probability or proof of on-target origin.
 evidence:
 - id: pixel_products
   kind: observation
@@ -296,11 +304,40 @@ evidence:
       comparison: consistent
       note: Retains the archived numerical products and their stated interpretation limits.
   result: passed
+- id: centroid_tail_checks
+  kind: numerical_test
+  result: passed
+  summary: 28 of 2345 artificial offsets exceed the observed maximum; the independent event-wise probability of
+    at least one such offset is 0.3453. Boundary-exclusion and non-overlapping-window checks retain compatibility.
+  sources:
+  - results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json
+  - mceg/evidence/20261208/tic382044802/centroid_tail_review.json
+  - analyze_382044802_centroid_tails.py
+  scope: Reanalysis of saved offsets only; no new pixel fit or manuscript edit.
+  artifacts:
+  - source: results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json
+    sha256: 15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de
+  - source: mceg/evidence/20261208/tic382044802/centroid_tail_review.json
+    sha256: 98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6
+  - source: analyze_382044802_centroid_tails.py
+    sha256: daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c
+  provenance:
+    role: implementation
+    location: results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json
+    inspection: inspected
+    note: Direct counts, event-wise product probability and 100000 artificial experiments agree; original input
+      hashes are preserved.
+    derived_from:
+    - evidence: pixel_products
+      comparison: consistent
+      note: The original 35 observed and 2345 artificial fits are retained. Their per-event 95-percent labels were
+        descriptive and not an ensemble-significance test.
 subjects:
 - id: followup_snapshot
   implementation: *id001
   selected_files:
     README_pixels.md: 0fd9f406bfc356785dc2537ffb208b79611e6fbd6453944f1c777623974de7f3
+    analyze_382044802_centroid_tails.py: daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c
     archive.py: c46b4c91a8d9a71109f82016caf223c1b06f3ece8ef0ee7e8fc9496754e001d4
     candidate_pixels.py: 5e2df9d0ad8cde5c0ac72b7920b36a12f179d31d42e82d230ca8070bc806317c
     check_382044802_pixel_robustness.py: 4c4f05e9b8d2d4f10560fc704b0560c68e2fd7ee988a03c3c6f36bc5cb8d0d5c
@@ -452,6 +489,7 @@ subjects:
     mceg/evidence/20261207/tic382044802/review.json: b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d
     mceg/evidence/20261207/tic382044802/toolchain.json: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
     mceg/evidence/20261207/tic382044802/validation.json: a65148cc23416c4c1ab82637ce63e0c03602ee674472c3b8c4381a8aadf0dd55
+    mceg/evidence/20261208/tic382044802/centroid_tail_review.json: 98a13d4827a45a92453fe4ef188fe870049390ffe0f03c2fdb0b8389740d0cc6
     pixel_vet.py: 5a3a222aafb7f91cc2bcffc2517ea4518f947dd29289e6c9c421b19cbb67e2c6
     plot_382044802_pixel_field.py: 0794b51a8aa3c7c4f1e463ad927fb1abc80dd27fa01d6d641b4b827f07cbe5e5
     prepare_382044802_pixels.py: de8ffc1dc3e11be3d4a4bece611ef37ec804324c8898de29415b35b6b7ccb5e2
@@ -613,6 +651,11 @@ subjects:
     results/compact_pilot_20261207/targets.csv: 3ba25a12fa0c9d92696ad7afb5088beba9f9100bf832913e48803ca247084f60
     results/compact_pilot_20261207/tess_matches.csv: 870fef12f2d58f396792f2594653482727af0b91423ebfcfdada7ff5da309f4d
     results/compact_pilot_20261207/tic382044802/all_predicted_pulses.csv: 55c637aadc47264074fdf04b2c46c24ad5c5c1960f480cacab6391761067ae1e
+    results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.pdf: 7d0df49f05ac3a4be35e0d541dd0eae51510749a8481654d0523760af73eb9ee
+    results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.png: 5e872b6ed6ddccea874a2ac99e93b4dd522f733fa180fab6c6426b2674e8c719
+    results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/events.csv: 530ea80140ab3cab3a321b75ca83133814160ecdff241e117e7102207eca11fc
+    results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex: d1c880498cf17b798e6fdb6d9e9954be8855aa3772da5001faacc8ac52a09808
+    results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json: 15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de
     results/compact_pilot_20261207/tic382044802/prf_centroids/aperture_growth.csv: b8e849e02b1e829e62548f6fe7b0f91dc63ba34205fb06a0ae4e6eb7aa5a4698
     results/compact_pilot_20261207/tic382044802/prf_centroids/assessment.json: f401d8bd9e88debd5a2d7e8d5ba2366d825ed6281e73850a6bd7457ad2bac1df
     results/compact_pilot_20261207/tic382044802/prf_centroids/centroid_summary.csv: b063c3a47a2b6970c0aa32bb31483d06adaf610931ef43c48dda008deb4c0a06
@@ -890,10 +933,13 @@ assessments:
   - sed_products
   - radio_products
   - followup_review
+  - centroid_tail_checks
   reasons:
-  - Pixel outliers and unresolved-blend possibilities prevent unconditional on-target localization.
-  - A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. A target-specific joint
-    physical fit has not been performed.
+  - 'The maximum centroid offset is compatible with the empirical noise tail. This does not establish on-target
+    localization: unresolved blends and uncalibrated PRF/astrometric effects remain possible.'
+  - A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. The separate conditional
+    WD fit is recorded in joint_primary_epochs.json; its physical adequacy is not reassessed by this observational
+    follow-up record.
 - id: pixel_bundle_review
   kind: evidence_support
   claim: pixel_bundle
@@ -917,9 +963,33 @@ assessments:
   - Cached metadata with missing FITS triggers retrieval through the local ZIP fixture; a missing reduced NPZ is
     regenerated with arrays agreeing at 1e-12 relative/absolute tolerance.
   - 34 raw TESS FITS (369.35 MiB) stay untracked with original request URLs and SHA-256 values recorded.
+- id: centroid_tail_review
+  kind: evidence_support
+  claim: centroid_tail_consistency
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: empirical_centroid_maximum
+    revision: '1'
+    description: Compare the observed radial maximum with one independent empirical draw per event, then check boundary
+      exclusion, duplicate removal and non-overlapping injection windows.
+  status: supported
+  origin: reviewed
+  evidence:
+  - centroid_tail_checks
+  - pixel_products
+  reasons:
+  - At the observed maximum of 99.90084 arcsec, 1/35 observed offsets and 28/2345 artificial offsets exceed or equal
+    the threshold.
+  - The event-wise independent-draw probability is 34.53%; direct simulation of 100000 experiments gives 34.50%.
+  - It is 21.59% excluding boundary mocks, 34.99% removing same-time duplicates, and 29.22--30.34% after thinning
+    non-overlapping windows.
+  - S32 and S39 exceed their own descriptive 95-percent radii; two such excursions among 35 are not themselves an
+    unusual count.
 decisions:
 - id: followup_interpretation
-  revision: '2'
+  revision: '3'
   question: How should the candidate and diagnostic products be used?
   scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
   options:
@@ -934,6 +1004,8 @@ decisions:
     physical nature.
   - The complete pixel bundle and scoped offline/cache checks are now recorded; source/companion interpretation
     is unchanged.
+  - The new maximum-offset comparison makes S39 compatible with ordinary localization scatter; retain the observed
+    points without treating their per-event 95-percent excursions as significant ensemble discrepancies.
   limitations:
   - The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.
   - No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record.
@@ -945,19 +1017,22 @@ decisions:
   basis:
   - kind: assessment
     id: pixel_record_review
-    sha256: c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60
+    sha256: cbbc400508d385ec64aad4642b629c57f6404751a2a1827426c5442ceb587e45
   - kind: assessment
     id: sky_context_review
-    sha256: 9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29
+    sha256: 9a16e4cae0a43a12d391e5124df58318bae7f09989d7077cf42be287935a9006
   - kind: assessment
     id: sed_check_review
-    sha256: 09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20
+    sha256: fdcb192c14afa7ec5ad58b871b35b9540a8aae1b390db3846ce9cf3f6957b758
   - kind: assessment
     id: radio_check_review
-    sha256: 1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974
+    sha256: d28ed86588f1d7279997021d07189d3d3028d1f5413d6dd2c74c643c93faa9a2
   - kind: assessment
     id: physical_identity_review
-    sha256: 773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84
+    sha256: f287cdaa261e6117b530acd188fde798b4c4be564b75dd577bcacac9d90f8480
   - kind: assessment
     id: pixel_bundle_review
-    sha256: c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8
+    sha256: 113ccd3dd69658d8565f13fa6b87ff9b1865318bde626660ee4fc33b7f64e0f9
+  - kind: assessment
+    id: centroid_tail_review
+    sha256: d1c63b313f50501a0573af38962753efbb2b22ce1c3e40e645eb890770100ec1

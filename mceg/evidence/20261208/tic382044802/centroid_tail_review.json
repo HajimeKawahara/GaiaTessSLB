@@ -1,0 +1,59 @@
+{
+  "reviewed_utc": "2026-12-07T21:18:54.038024+00:00",
+  "target": "TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "question": "Is the largest observed S39 centroid offset compatible with the artificial-pulse tail across the full observed sample?",
+  "denominator_clarification": "The user confirmed 38 predicted pulses, of which 35 have usable pixel windows; 98 was not the intended denominator.",
+  "result": {
+    "observed": "1/35 at or beyond 99.90084 arcsec",
+    "artificial": "28/2345",
+    "independent_event_probability": 0.3453287273984973,
+    "nonboundary_sensitivity": 0.21585985234560134,
+    "nonoverlapping_window_sensitivity": [
+      0.29218955126738466,
+      0.3034112614695854
+    ],
+    "same_sector_duplicate_removed": 0.34994274977732476,
+    "simulation_experiments": 100000,
+    "simulation_probability": 0.34499
+  },
+  "interpretation": "The maximum observed offset is compatible with the empirical localization tail. S39 alone does not require an off-target interpretation. The two per-event 95-percent excursions are not evidence of a significant ensemble inconsistency.",
+  "limitations": [
+    "Each event has only 67 artificial pulses; overlapping windows and shared sector data correlate the reference samples.",
+    "The product formula assumes independent observed-event draws from stationary, representative sector noise. The quoted probability is a conditional diagnostic, not a calibrated false-alarm rate.",
+    "Non-overlapping thinning removes shared cadences but not all longer-term systematics; its range is not a confidence interval.",
+    "The single S39 n047 artificial pulse beyond 99.9 arcsec is a boundary fit; the global non-boundary sensitivity result is therefore also reported.",
+    "Artificial signals share the reference PRF and fixed 323 ppm peak. PRF errors, unresolved blends, absolute astrometry and different true pulse amplitudes are not fully calibrated.",
+    "Compatibility with centroid scatter does not prove on-target origin or establish a compact companion. No PRF refit or manuscript edit is performed."
+  ],
+  "previous_wording": "S32 and S39 are outside their own mock radial 95-percentiles. This descriptive statement should not be read as a calibrated ensemble discrepancy. S9 has a larger absolute offset than S32 but a broader own-sector mock distribution.",
+  "proposed_manuscript_text": "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex",
+  "doc_slb6": {
+    "modified": false,
+    "commit": "90d6adbdc0c7c4863ad061bf118186cb1a3551a8",
+    "main_tex_sha256": "be3936f1cfae2b970c484e9c9a94adba80b9bbf907c71658651bf5a16029d994",
+    "figure_sha256": "061b810f72b1a759a7bfde6a3c11b91a3402abf3ff892b27495aa082f4ffae13"
+  },
+  "source_sha256": {
+    "analyze_382044802_centroid_tails.py": "daabb4398da52c4b0866b6d0f43785eb1f6f9a1278b49e1ad521bcd236397d7c",
+    "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.pdf": "7d0df49f05ac3a4be35e0d541dd0eae51510749a8481654d0523760af73eb9ee",
+    "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/centroid_tail_comparison.png": "5e872b6ed6ddccea874a2ac99e93b4dd522f733fa180fab6c6426b2674e8c719",
+    "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/events.csv": "530ea80140ab3cab3a321b75ca83133814160ecdff241e117e7102207eca11fc",
+    "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/suggested_pixel_paragraph.tex": "d1c880498cf17b798e6fdb6d9e9954be8855aa3772da5001faacc8ac52a09808",
+    "results/compact_pilot_20261207/tic382044802/centroid_tail_review_20261208/summary.json": "15c15fe549b1a87577237318239ded1af562a3ad8d3256017b66ad930bd840de"
+  },
+  "checks": {
+    "all_original_35_records_hash_match": true,
+    "all_observed_and_mock_fits_successful": true,
+    "reported_empirical_ranks_recomputed": true,
+    "duplicate_injection_results_match": true,
+    "simulation_agrees_with_product_formula_within_5_mc_standard_errors": true,
+    "original_scientific_products_modified": false
+  },
+  "concurrent_update": {
+    "remote_commit": "0d7e30ad88885867231e812cfa2dcfeffe9a2bb2",
+    "pixel_inputs_unchanged": true,
+    "separate_joint_fit_record": "mceg/evidence/20261207/tic382044802/joint_primary_epochs.json",
+    "scope": "The separate conditional WD fit is retained. Its physical adequacy is not reassessed by this centroid-tail review."
+  }
+}
