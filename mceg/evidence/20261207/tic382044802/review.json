@@ -1,0 +1,72 @@
+{
+  "target": "TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "reviewed_utc": "2026-12-07T12:40:01.926160+00:00",
+  "pixel": {
+    "method": "Kawahara et al. 2018 Appendix A.1; same individual-pulse Fitter as TIC 272090787",
+    "events": 35,
+    "sectors": 31,
+    "injections": 2345,
+    "mean_offset_arcsec": [
+      -1.8261792399845294,
+      4.254694821499926
+    ],
+    "retained_outlier_events": [
+      "sector 32 cycle 39",
+      "sector 39 cycle 47"
+    ],
+    "interpretation": "33/35 within their own injection radial 95-percentile; all 35 retained. Source association remains provisional.",
+    "analysis_commit": "401c670a6aa2e684e14a7222b0eb7aee3e4232da",
+    "raw_tess_policy": "The historical validation inspected local raw cutouts. These large raw TESS files remain outside Git; saved per-event images, fits and provenance are retained."
+  },
+  "sky": {
+    "dataset": "2MASS All-Sky Atlas J-band images",
+    "doi": "https://doi.org/10.26131/IRSA121",
+    "observed_utc": "1999-11-09T06:08:47.990",
+    "native_pixel_arcsec": 1,
+    "tess_scale_arcsec": 21,
+    "central_box_arcsec": 70,
+    "orientation": "North up; east right, matching the centroid panels.",
+    "wcs_roundtrip_error_arcsec": 1.4637942233259744e-10,
+    "project_figure_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+    "project_figure_commit": "c5067dcd8ac9ec6abfddfe7006b0bddbe8dd0b55",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_commit": "97e876898fc1fcea3f06c5d663ddac87b7a2e6f9",
+    "manuscript_tex": "sample701.tex",
+    "manuscript_figure": "figures/tic382044802_centroid_offsets.pdf"
+  },
+  "sed": {
+    "teff_K": 6639.052132931456,
+    "radius_solar": 1.6029193531605446,
+    "Av_mag": 0.039708463026128786,
+    "photosphere": "CK04 / CALSPEC Vega / SVO band integrals; optical and 2MASS fit; all WISE held out",
+    "W3_ratio": 1.0148190448699792,
+    "W3_excess_sigma": 0.44041755178788095,
+    "W4_ratio": 1.4928938975595472,
+    "W4_excess_sigma": 2.0709356406047874,
+    "interpretation": "No secure infrared excess. W4 is marginal and is not evidence for an accretion component.",
+    "interpolation": "Log-log infrared continuum interpolation is required across the CK04 10--20 micron gap; independently checked to <0.2% on a 6600 K Planck spectrum."
+  },
+  "radio": {
+    "catalogues": [
+      "RACS-low1 887.5 MHz",
+      "RACS-mid1 1367.5 MHz",
+      "SUMSS 843 MHz"
+    ],
+    "positional_matches_within_10_arcsec": 0,
+    "nearest_racs_source_arcsec": 121.989,
+    "atnf_version": "#CATALOGUE 2.9.0",
+    "pulsars_checked": 4503,
+    "pulsars_within_300_arcsec": 0,
+    "image_center_snr": [
+      -0.03401819053775335,
+      -0.03731808513934632
+    ],
+    "nearby_feature": "A 3.36 local-RMS pixel occurs about 8.5 arcsec from the star in RACS-mid. It is not a catalogue detection or a secure positional counterpart; inspect its cross-band value in the image measurements.",
+    "mid_peak_low_band_snr": -1.2105608570578419,
+    "limits": "No calibrated flux-density limit: HiPS FITS omit BUNIT and beam. This is a continuum/catalogue check, not a radio pulsation search.",
+    "interpretation": "No secure radio counterpart; an NS companion is not excluded."
+  },
+  "current_classification": "Provisional self-lensing candidate. Companion type and on-target origin of every pulse remain unestablished.",
+  "separation_from_previous_target": "No claim or fitted parameter from the TIC 272090787 joint model is transferred to TIC 382044802."
+}

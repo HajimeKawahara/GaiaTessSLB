@@ -1,0 +1,12 @@
+{
+  "query": "SELECT * FROM fp_psc WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.35052259248339,-56.55281937425922,0.0333333333333333))=1",
+  "response": {
+    "http_status": "200",
+    "curl_exit": 0,
+    "error": "",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+%2A+FROM+fp_psc+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C79.35052259248339%2C-56.55281937425922%2C0.0333333333333333%29%29%3D1"
+  },
+  "retrieved_at_utc": "2026-12-07T12:15:15Z",
+  "rows": 7,
+  "sha256": "b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874"
+}

@@ -9,3 +9,7 @@
 
 # Atlas FITS headers can exceed the binary-detection prefix.
 /data/raw/tic382044802_2mass/*.fits binary
+
+# Preserve original atmosphere/calibration and radio FITS byte streams.
+/data/raw/candidate_382044802_sed/*.fits binary
+/data/raw/candidate_382044802_radio/*.fits binary

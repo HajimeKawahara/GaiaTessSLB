@@ -1,0 +1,337 @@
+{
+  "format": "mceg_check_report_v1",
+  "collected": 1,
+  "contracts": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg/contracts/tic382044802_followup.yaml",
+      "model": "gaiatessslb.tic382044802.followup",
+      "checks": [
+        {
+          "name": "structure",
+          "status": "PASS",
+          "message": "v0.6 structure and local references are consistent",
+          "details": []
+        },
+        {
+          "name": "source_audit",
+          "status": "PASS",
+          "message": "7/7 evidence records have complete declared source traces",
+          "details": []
+        },
+        {
+          "name": "decision_basis",
+          "status": "PASS",
+          "message": "Decision followup_interpretation@1: 5/5 basis snapshots match",
+          "details": [
+            "Record fingerprints only; selection, implementation and scientific support are not inferred."
+          ],
+          "decision": {
+            "id": "followup_interpretation",
+            "revision": "1"
+          },
+          "digest_profile": "mceg-json-v1",
+          "pins": [
+            {
+              "kind": "assessment",
+              "id": "pixel_record_review",
+              "expected_sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5",
+              "actual_sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "sky_context_review",
+              "expected_sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd",
+              "actual_sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "sed_check_review",
+              "expected_sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7",
+              "actual_sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "radio_check_review",
+              "expected_sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23",
+              "actual_sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "physical_identity_review",
+              "expected_sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2",
+              "actual_sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "name": "handling_coverage",
+          "status": "PASS",
+          "message": "1/1 unresolved assessments have recorded handling",
+          "details": [
+            "Handling records do not establish scientific support or resolve an Assessment.",
+            "Use an open Assessment-targeted FollowUp, or a matching, pinned Decision with limitations and reconsideration conditions.",
+            "physical_identity_review: unknown; subject=followup_snapshot; context=tic382044802_followup; follow_ups=none; decisions=followup_interpretation@1"
+          ]
+        },
+        {
+          "name": "evidence_reuse",
+          "status": "UNKNOWN",
+          "message": "Stored support assessments are scoped records; inspect a specific assessment with mceg explain",
+          "details": []
+        }
+      ],
+      "declarations": [],
+      "digest_profile": "mceg-json-v1",
+      "schema_version": "0.6",
+      "audit_scope": {
+        "kind": "all_records_including_history"
+      },
+      "audited_evidence": [
+        "pixel_products",
+        "sky_products",
+        "sed_products",
+        "radio_products",
+        "followup_checks",
+        "followup_review",
+        "method_sources"
+      ],
+      "decisions": [
+        {
+          "id": "followup_interpretation",
+          "revision": "1",
+          "question": "How should the candidate and diagnostic products be used?",
+          "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
+          "options": [
+            {
+              "id": "provisional",
+              "description": "Use the per-event pixel method and observed sky panel; retain provisional source/companion status."
+            },
+            {
+              "id": "confirmed",
+              "description": "Treat source localization and compact companion type as established."
+            }
+          ],
+          "selected": "provisional",
+          "reasons": [
+            "The user selected the Kawahara-style individual-pulse method used for TIC 272090787.",
+            "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature."
+          ],
+          "basis": [
+            {
+              "kind": "assessment",
+              "id": "pixel_record_review",
+              "sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5"
+            },
+            {
+              "kind": "assessment",
+              "id": "sky_context_review",
+              "sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd"
+            },
+            {
+              "kind": "assessment",
+              "id": "sed_check_review",
+              "sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7"
+            },
+            {
+              "kind": "assessment",
+              "id": "radio_check_review",
+              "sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23"
+            },
+            {
+              "kind": "assessment",
+              "id": "physical_identity_review",
+              "sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2"
+            }
+          ],
+          "limitations": [
+            "The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.",
+            "No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record."
+          ],
+          "reconsider_when": [
+            "Independent source-localization or target-specific joint orbital/light-curve modeling resolves the current uncertainty.",
+            "Deeper calibrated infrared/radio data or a coherent pulse detection adds new evidence."
+          ],
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "supersedes": null
+        }
+      ],
+      "assessments": [
+        {
+          "id": "pixel_record_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "saved_followup_review",
+            "revision": "1",
+            "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+          },
+          "evidence": [
+            "pixel_products",
+            "followup_checks"
+          ],
+          "reasons": [
+            "35 observed fits and 2345 mock fits succeeded in the recorded validation; 17 mock boundary fits were retained.",
+            "33/35 events lie within their own descriptive mock radial 95-percentile. S32 cycle 39 and S39 cycle 47 remain in the products."
+          ],
+          "kind": "evidence_support",
+          "claim": "pixel_record",
+          "claim_revision": "1",
+          "status": "supported",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        },
+        {
+          "id": "sky_context_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "saved_followup_review",
+            "revision": "1",
+            "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+          },
+          "evidence": [
+            "sky_products",
+            "followup_checks"
+          ],
+          "reasons": [
+            "Native 1 arcsec pixels; 21 arcsec TESS scale; north up and east right.",
+            "Full display coverage, WCS round-trip error 1.46e-10 arcsec and identical project/manuscript figure hashes."
+          ],
+          "kind": "evidence_support",
+          "claim": "sky_context",
+          "claim_revision": "1",
+          "status": "supported",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        },
+        {
+          "id": "sed_check_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "saved_followup_review",
+            "revision": "1",
+            "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+          },
+          "evidence": [
+            "sed_products",
+            "followup_checks",
+            "method_sources"
+          ],
+          "reasons": [
+            "Optical/2MASS-only fit: Teff 6639 K, R 1.603 solar, Av 0.040 mag; W3 ratio 1.015 and W4 ratio 1.493.",
+            "W4 residual is +2.07 sigma including prediction uncertainty; sensitivity fits retain a marginal ~2.0--2.1-sigma residual.",
+            "The coarse CK04 IR grid requires log-log interpolation; independent continuum integration checks pass at <0.2%."
+          ],
+          "kind": "evidence_support",
+          "claim": "sed_check",
+          "claim_revision": "1",
+          "status": "supported",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        },
+        {
+          "id": "radio_check_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "saved_followup_review",
+            "revision": "1",
+            "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+          },
+          "evidence": [
+            "radio_products",
+            "followup_checks"
+          ],
+          "reasons": [
+            "Zero catalogue matches within 10 arcsec; nearest RACS source is about 122 arcsec away.",
+            "Target values are -0.034 and -0.037 local RMS in RACS-low/mid. The displaced 3.36-RMS mid pixel is 8.44 arcsec away and is -1.21 RMS in the low map.",
+            "All 4503 ATNF 2.9.0 positions were parsed; none within 300 arcsec. HiPS images do not provide a calibrated flux upper limit."
+          ],
+          "kind": "evidence_support",
+          "claim": "radio_check",
+          "claim_revision": "1",
+          "status": "supported",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        },
+        {
+          "id": "physical_identity_review",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "method": {
+            "id": "saved_followup_review",
+            "revision": "1",
+            "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+          },
+          "evidence": [
+            "pixel_products",
+            "sed_products",
+            "radio_products",
+            "followup_review"
+          ],
+          "reasons": [
+            "Pixel outliers and unresolved-blend possibilities prevent unconditional on-target localization.",
+            "A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. A target-specific joint physical fit has not been performed."
+          ],
+          "kind": "evidence_support",
+          "claim": "physical_identity",
+          "claim_revision": "1",
+          "status": "unknown",
+          "origin": "reviewed",
+          "equation_pins": [],
+          "binding_pins": []
+        }
+      ],
+      "handling": [
+        {
+          "assessment": "physical_identity_review",
+          "claim": "physical_identity",
+          "claim_revision": "1",
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "recorded_support": "unknown",
+          "open_follow_ups": [],
+          "decisions": [
+            {
+              "id": "followup_interpretation",
+              "revision": "1"
+            }
+          ],
+          "handling_recorded": true
+        }
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg",
+      "checks": [
+        {
+          "name": "metadata_layout",
+          "status": "PASS",
+          "message": "No Python source in the record directory; dependency separation is not checked",
+          "details": []
+        }
+      ]
+    }
+  ],
+  "context": null,
+  "context_source": null,
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "UNKNOWN": 1
+  },
+  "explain_command": "mceg explain mceg/contracts/tic382044802_followup.yaml --digest-profile mceg-json-v1"
+}

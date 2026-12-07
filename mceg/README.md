@@ -1,4 +1,41 @@
-# Joint SLB model records
+# Gaia--TESS model and follow-up records
+
+## TIC 382044802 observational follow-up
+
+The independent [follow-up contract](contracts/tic382044802_followup.yaml)
+records the requested Kawahara-style **35-event / 2345-injection** pixel analysis,
+its two retained discrepant events, and the real **2MASS J-band** sky panel used
+in `doc_SLB6` Figure 1. It also records the new single-photosphere SED check
+(**W3 +0.44 sigma; W4 +2.07 sigma**) and the archival radio search (**no secure
+counterpart or known pulsar**). The displaced 3.36-RMS RACS-mid pixel is retained;
+it is not present in the low-band image. Radio non-detection does not exclude an
+NS companion, and no calibrated radio flux-density limit is asserted.
+
+The [review](evidence/20261207/tic382044802/review.json) ties these results to their
+input files, original analysis/figure commits, manuscript copy and limitations.
+The [verification](evidence/20261207/tic382044802/validation.json) passed 18
+explicit numerical/data-integrity checks, including the infrared interpolation,
+59 input hashes and the manuscript figure comparison. Historical pixel checks
+were inspected, not rerun. The new contract pins **78 files**, contains **five
+claims and seven evidence records**, and has a fingerprinted interpretation
+decision. Its four scoped numerical assessments are supported; the physical
+source/companion assessment remains **unknown**.
+
+The [toolchain receipt](evidence/20261207/tic382044802/toolchain.json) verifies
+upstream main at `6ec17655c20e3afa36dd0ef3a1685647a491d475` on 2026-12-07:
+**Core 0.1.1, schema 0.6**. The existing TIC 272090787 model records below remain
+unchanged. Outputs include the [contract check](tic382044802_validation.json),
+[decision/integrity check](tic382044802_decision_check.json) and
+[graph export](tic382044802_graph.json). These checks report no failures;
+unknown/unprovided physical or handling information is not promoted to support.
+
+```bash
+.venv-mceg/bin/mceg check mceg/contracts/tic382044802_followup.yaml
+.venv-mceg/bin/mceg check mceg/contracts/tic382044802_followup.yaml \
+  --decision followup_interpretation --root . --json
+```
+
+## TIC 272090787 joint models
 
 The active differentiable model is
 [contracts/joint_slb_jax.yaml](contracts/joint_slb_jax.yaml), mathematical-model
@@ -25,7 +62,7 @@ The current [internal report](https://github.com/HajimeKawahara/doc_SLB5)
 adopts the SLB identification; historical candidate labels and dated assessment
 language remain in the original records.
 
-Both records use **MCEG schema 0.6**, read by Core **0.1.1** at upstream commit
+Both joint-model records use **MCEG schema 0.6**, read by Core **0.1.1** at upstream commit
 [`6ec17655c20e3afa36dd0ef3a1685647a491d475`](https://github.com/HajimeKawahara/mceg/commit/6ec17655c20e3afa36dd0ef3a1685647a491d475),
 checked against upstream main on 2026-12-06. The older sibling checkout was not
 modified. [toolchain.json](toolchain.json) records the authoring environment.

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.cfa.harvard.edu
+    Date: 2026-12-07T12:21:34 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-07T12:21:34">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-source=B%2Fpsr&amp;-c=79.35052259248339+-56.55281937425922&amp;-c.rs=300&amp;-out.all=&amp;-out.add=_r&amp;-out.max=10000">  Full request URL</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+<INFO ID="Target" name="-c" value="079.350523-56.552819,rs=300.">
+Constraint -out.max=10000</INFO>
+
+<RESOURCE ID="yCat_102034" name="B/psr" type="results">
+  <DESCRIPTION>ATNF Pulsar Catalogue (Manchester+, 2005)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/b/psr">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/b/psr">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="Manchester R.N.">    First author or institution  </INFO>
+  <INFO name="cites" value="bibcode:2005AJ....129.1993M">    Article or Data origin sources  </INFO>
+  <INFO name="journal" value="AJ">    Journal name  </INFO>
+  <INFO name="original_date" value="2005">    Year of the article publication  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/B/psr">    Dataset landing page  </INFO>
+  <INFO name="publication_date" value="2017-07-18">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <COOSYS ID="J2000" system="eq_FK5" equinox="J2000"/>
+  <TABLE ID="B_psr_psr" name="B/psr/psr">
+    <DESCRIPTION>ATNF Pulsar Catalogue</DESCRIPTION>
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: B/psr/psr -->
+    <FIELD name="_r" ucd="pos.angDistance" datatype="double" width="6" precision="2"><!-- ucd="POS_ANG_DIST_GENERAL" -->
+      <DESCRIPTION>Distance from center (05 17 24.13-56 33 10.1)[FK5/J2000]</DESCRIPTION>
+    </FIELD>
+    <FIELD name="PSRJ" ucd="meta.id;meta.main" datatype="char" arraysize="12*"><!-- ucd="ID_MAIN" -->
+      <DESCRIPTION>Pulsar name based on J2000 coordinates</DESCRIPTION>
+    </FIELD>
+    <FIELD name="r_PSRJ" ucd="meta.ref;pos.frame" datatype="char" arraysize="7"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of PSRJ (see refs.dat file)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_PSRJ}" value="${r_PSRJ}"/>
+    </FIELD>
+    <FIELD name="RAJ2000" ucd="pos.eq.ra" ref="J2000" datatype="char" arraysize="11" xtype="hms"><!-- ucd="POS_EQ_RA_OTHER" -->
+      <DESCRIPTION>Hour of right ascension (J2000)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEJ2000" ucd="pos.eq.dec" ref="J2000" datatype="char" arraysize="11" xtype="dms"><!-- ucd="POS_EQ_DEC_OTHER" -->
+      <DESCRIPTION>? Degree of Declination (J2000)</DESCRIPTION>
+      <VALUES null=" " />
+    </FIELD>
+    <FIELD name="Plx" ucd="pos.parallax" datatype="float" width="6" precision="3" unit="mas"><!-- ucd="POS_PARLX_TRIG" -->
+      <DESCRIPTION>? Annual parallax</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="e_Plx" ucd="stat.error;pos.parallax" datatype="float" width="6" precision="3" unit="mas"><!-- ucd="ERROR" -->
+      <DESCRIPTION>? Mean error on Plx</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="r_Plx" ucd="meta.ref;pos.frame" datatype="char" arraysize="7"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of Plx (see refs.dat file)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_Plx}" value="${r_Plx}"/>
+    </FIELD>
+    <FIELD name="P0" ucd="time.period" datatype="double" width="17" precision="14" unit="s"><!-- ucd="TIME_PERIOD" -->
+      <DESCRIPTION>? Barycentric period of the pulsar</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="e_P0" ucd="stat.error" datatype="float" width="8" precision="E1" unit="s"><!-- ucd="ERROR" -->
+      <DESCRIPTION>? Mean error on P0</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="r_P0" ucd="meta.ref;pos.frame" datatype="char" arraysize="7"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of P0 (see refs.dat file)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_P0}" value="${r_P0}"/>
+    </FIELD>
+    <FIELD name="DM" ucd="phys.dispMeasure" datatype="double" width="11" precision="6" unit="pc.cm**-3"><!-- ucd="PHYS_DISP-MEASURE" -->
+      <DESCRIPTION>? Dispersion measure</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="e_DM" ucd="stat.error" datatype="float" width="7" unit="pc.cm**-3"><!-- ucd="ERROR" -->
+      <DESCRIPTION>? Mean error on e_DM</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="r_DM" ucd="meta.ref;pos.frame" datatype="char" arraysize="7"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of DM (see refs.dat file)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_DM}" value="${r_DM}"/>
+    </FIELD>
+    <FIELD name="S400" ucd="phot.flux.density;em.radio.200-400MHz" datatype="float" width="7" precision="2" unit="mJy"><!-- ucd="PHOT_FLUX_RADIO_400M" -->
+      <DESCRIPTION>? Mean flux density at 400MHz</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="e_S400" ucd="stat.error" datatype="double" width="8" precision="4" unit="mJy"><!-- ucd="ERROR" -->
+      <DESCRIPTION>? Mean error on S400</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="r_S400" ucd="meta.ref;pos.frame" datatype="char" arraysize="6"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of S400 (see refs.dat file)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_S400}" value="${r_S400}"/>
+    </FIELD>
+    <FIELD name="Dist" ucd="pos.distance;pos.heliocentric" datatype="float" width="5" precision="2" unit="kpc"><!-- ucd="POS_GAL_HC" -->
+      <DESCRIPTION>? Best estimate of the pulsar distance using the tc93 DM-based distance as default</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="DistDM" ucd="pos.distance;pos.heliocentric" datatype="float" width="5" precision="2" unit="kpc"><!-- ucd="POS_GAL_HC" -->
+      <DESCRIPTION>? Distance based on the tc93 electron density model (4)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="r_DistDM" ucd="meta.ref;pos.frame" datatype="char" arraysize="4"><!-- ucd="REFER_CODE" -->
+      <DESCRIPTION>Reference of DistDM</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/psr/refs&amp;%2a%231==${r_DistDM}" value="${r_DistDM}"/>
+    </FIELD>
+    <FIELD name="Age" ucd="time.age" datatype="double" width="13" precision="1" unit="yr"><!-- ucd="TIME_AGE" -->
+      <DESCRIPTION>? Spin down age [{tau}=P/(2dP/dt)]</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="Edot" ucd="phys.energy" datatype="double" width="8" precision="E1" unit="1e-07W"><!-- ucd="PHYS_ENERGY_LOSS-RATE" -->
+      <DESCRIPTION>? Spin down energy loss rate (in ergs/s)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+
+<!--  EMPTY result, no DATA part  -->
+
+</TABLE>
+</RESOURCE>
+</VOTABLE>

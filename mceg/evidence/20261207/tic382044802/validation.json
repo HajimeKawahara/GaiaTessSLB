@@ -1,0 +1,40 @@
+{
+  "checked_utc": "2026-12-07T12:37:35.658604+00:00",
+  "passed": true,
+  "checks": {
+    "sed_input_hashes": true,
+    "radio_input_hashes": true,
+    "surface_flux_normalization": true,
+    "infrared_power_law_recovery": true,
+    "infrared_continuum_integration": true,
+    "sed_fit_converged": true,
+    "wise_excluded_from_fit": true,
+    "w4_is_detection": true,
+    "atnf_complete_position_parse": true,
+    "radio_image_coverage": true,
+    "radio_nearby_feature_retained": true,
+    "racs_low.xml_valid": true,
+    "racs_mid.xml_valid": true,
+    "sumss.xml_valid": true,
+    "pulsars.xml_valid": true,
+    "historical_pixel_validation_retained": true,
+    "sky_inputs_unchanged": true,
+    "paper_figure_identical": true
+  },
+  "verified_input_count": {
+    "sed": 37,
+    "radio": 22
+  },
+  "bolometric_flux_over_sigma_T4": 0.9987721135042008,
+  "infrared_power_law_max_relative_error": 6.106226635438361e-15,
+  "infrared_planck_band_relative_error": {
+    "W3": -0.001934958060594294,
+    "W4": -0.001071631012540819
+  },
+  "figure_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "2.5.5"
+  },
+  "scope": "Input identities, surface-flux units, infrared interpolation/integration, fit selection and query/image coverage. Historical pixel checks are inspected, not rerun; no physical classification is validated."
+}

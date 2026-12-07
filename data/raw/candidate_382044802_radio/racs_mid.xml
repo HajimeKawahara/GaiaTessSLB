@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.cfa.harvard.edu
+    Date: 2026-12-07T12:21:33 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-07T12:21:33">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2Fother%2FPASA%2F41.3&amp;-c=79.35052259248339+-56.55281937425922&amp;-c.rs=300&amp;-out.all=&amp;-out.add=_r&amp;-out.max=10000">  Full request URL</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+<INFO ID="Target" name="-c" value="079.350523-56.552819,rs=300.">
+Constraint -out.max=10000</INFO>
+
+<RESOURCE ID="yCat_1019004103" name="J/other/PASA/41.3" type="results">
+  <DESCRIPTION>Rapid ASKAP Continuum Survey. V. 1367.5MHz (Duchesne+, 2024)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/j/other/pasa/41.3">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/j/other/pasa/41.3">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="Duchesne S.">    First author or institution  </INFO>
+  <INFO name="cites" value="bibcode:2024PASA...41....3D">    Article or Data origin sources  </INFO>
+  <INFO name="journal" value="PASA">    Journal name  </INFO>
+  <INFO name="original_date" value="2024">    Year of the article publication  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/41.3">    Dataset landing page  </INFO>
+  <INFO name="citation" value="doi:10.26093/cds/vizier/ds/ebkd">    Dataset identifier that can be used for citation  </INFO>
+  <INFO name="publication_date" value="2026-09-29">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <COOSYS ID="J2000" system="eq_FK5" equinox="J2000"/>
+  <TABLE ID="J_other_PASA_41_3_sourcesm" name="J/other/PASA/41.3/sourcesm">
+    <DESCRIPTION>RACS-mid primary source or island catalogue (RACS-mid_sources)</DESCRIPTION>
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: J/other/PASA/41.3/sourcesm -->
+    <FIELD name="_r" ucd="pos.angDistance" datatype="double" width="7" precision="3"><!-- ucd="POS_ANG_DIST_GENERAL" -->
+      <DESCRIPTION>Distance from center (079.350522592-56.552819374)[FK5/J2000]</DESCRIPTION>
+    </FIELD>
+    <FIELD name="RACS-MID1" ucd="meta.id;meta.main" datatype="char" arraysize="25"><!-- ucd="ID_MAIN" -->
+      <DESCRIPTION>Source name following IAU source name convention: RACS-MID1 JHHMMSS.s+DDMMSS (Name)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="RAJ2000" ucd="pos.eq.ra;meta.main" ref="J2000" datatype="double" width="13" precision="9" unit="deg"><!-- ucd="POS_EQ_RA_MAIN" -->
+      <DESCRIPTION>Right ascension (J2000) of the source (RA)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEJ2000" ucd="pos.eq.dec;meta.main" ref="J2000" datatype="double" width="13" precision="9" unit="deg"><!-- ucd="POS_EQ_DEC_MAIN" -->
+      <DESCRIPTION>Declination (J2000) of the source (Dec)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEdegc" ucd="pos.eq.dec" datatype="double" width="11" precision="7" unit="deg"><!-- ucd="POS_EQ_DEC_OTHER" -->
+      <DESCRIPTION>Declination (J2000) of the source after Declination-dependent offsets applied (Dec_corr)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Ftot" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="double" width="11" precision="3" unit="mJy"><!-- ucd="PHOT_FLUX_RADIO_1.4G" -->
+      <DESCRIPTION>Total flux density of the source (Total_flux)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Fpeak" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="double" width="10" precision="3" unit="mJy/beam"><!-- ucd="PHOT_FLUX_RADIO_1.4G" -->
+      <DESCRIPTION>Peak flux density of the source (Peak_flux)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Maj" ucd="phys.angSize" datatype="double" width="8" precision="4" unit="arcsec"><!-- ucd="EXTENSION_DIAM" -->
+      <DESCRIPTION>Size of the major axis of the source (Maj_axis)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Min" ucd="phys.angSize;src" datatype="double" width="8" precision="4" unit="arcsec"><!-- ucd="EXTENSION_MIN" -->
+      <DESCRIPTION>Size of the minor axis of the source (Min_axis)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="PA" ucd="pos.posAng" datatype="double" width="11" precision="7" unit="deg"><!-- ucd="POS_POS-ANG" -->
+      <DESCRIPTION>Position angle of the source, east of north (PA)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="SCode" ucd="meta.code" datatype="char" arraysize="1"><!-- ucd="CODE_MISC" -->
+      <DESCRIPTION>Source structure classification by PyBDSF (S_Code)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="NGauss" ucd="meta.number" datatype="short" width="2"><!-- ucd="NUMBER" -->
+      <DESCRIPTION>Number of Gaussian components comprising the source (N_Gaussians)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Flag" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_MISC" -->
+      <DESCRIPTION>[012] Source type flag (Flag) (G1)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR?-6N&amp;-info=XML&amp;-out.add=.&amp;&amp;lt;&amp;quot;Note&amp;quot;&amp;catid=1019004103&amp;notid=1&amp;-out.emph=${Flag}"/>
+    </FIELD>
+<DATA><TABLEDATA>
+<TR><TD>259.104</TD><TD>RACS-MID J051708.5-563655</TD><TD>079.285240000</TD><TD>-56.615170000</TD><TD>-56.6151900</TD><TD>1.090</TD><TD>0.850</TD><TD>13.7000</TD><TD>9.6000</TD><TD>64.0000000</TD><TD>S</TD><TD>1</TD><TD>0</TD></TR>
+<TR><TD>122.114</TD><TD>RACS-MID J051709.6-563332</TD><TD>079.289960000</TD><TD>-56.558864000</TD><TD>-56.5588800</TD><TD>4.520</TD><TD>3.120</TD><TD>15.2000</TD><TD>8.8500</TD><TD>2.1000000</TD><TD>M</TD><TD>2</TD><TD>1</TD></TR>
+</TABLEDATA></DATA>
+</TABLE>
+
+<!--
+Execution Reports
+ -->
+  <TABLE ID="J_other_PASA_41_3_gcompsm" name="J/other/PASA/41.3/gcompsm">
+    <DESCRIPTION>RACS-mid primary Gaussian component catalogue (RACS-mid_components)</DESCRIPTION>
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: J/other/PASA/41.3/gcompsm -->
+    <FIELD name="_r" ucd="pos.angDistance" datatype="double" width="7" precision="3"><!-- ucd="POS_ANG_DIST_GENERAL" -->
+      <DESCRIPTION>Distance from center (079.350522592-56.552819374)[FK5/J2000]</DESCRIPTION>
+    </FIELD>
+    <FIELD name="SourceID" ucd="meta.id" datatype="char" arraysize="17"><!-- ucd="ID_ALTERNATIVE" -->
+      <DESCRIPTION>Unique identifier based on the field the source is located in and the index assigned by PyBDSF (Source_ID)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-4?-info=XML&amp;-out.add=.&amp;-source=J/other/PASA/41.3&amp;SourceID=${SourceID}"/>
+    </FIELD>
+    <FIELD name="RAJ2000" ucd="pos.eq.ra;meta.main" ref="J2000" datatype="double" width="13" precision="9" unit="deg"><!-- ucd="POS_EQ_RA_MAIN" -->
+      <DESCRIPTION>Right ascension (J2000) of the source (RA)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEJ2000" ucd="pos.eq.dec;meta.main" ref="J2000" datatype="double" width="13" precision="9" unit="deg"><!-- ucd="POS_EQ_DEC_MAIN" -->
+      <DESCRIPTION>Declination (J2000) of the source (Dec)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEdegc" ucd="pos.eq.dec" datatype="double" width="11" precision="7" unit="deg"><!-- ucd="POS_EQ_DEC_OTHER" -->
+      <DESCRIPTION>Declination (J2000) of the source after declination-dependent offsets applied (Dec_corr)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Ftot" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="float" width="10" precision="E3" unit="mJy"><!-- ucd="PHOT_FLUX_RADIO_1.4G" -->
+      <DESCRIPTION>Total flux density of the source (Total_flux)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Fpeak" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="double" width="11" precision="4" unit="mJy/beam"><!-- ucd="PHOT_FLUX_RADIO_1.4G" -->
+      <DESCRIPTION>Peak flux density of the source (Peak_flux)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Maj" ucd="phys.angSize" datatype="double" width="13" precision="9" unit="arcsec"><!-- ucd="EXTENSION_DIAM" -->
+      <DESCRIPTION>Size of the major axis of the source (Maj_axis)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Min" ucd="phys.angSize;src" datatype="double" width="15" precision="11" unit="arcsec"><!-- ucd="EXTENSION_MIN" -->
+      <DESCRIPTION>Size of the minor axis of the source (Min_axis)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="PA" ucd="pos.posAng" datatype="double" width="11" precision="7" unit="deg"><!-- ucd="POS_POS-ANG" -->
+      <DESCRIPTION>Position angle of the source, east of north (PA)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="SCode" ucd="meta.code" datatype="char" arraysize="1"><!-- ucd="CODE_MISC" -->
+      <DESCRIPTION>Source structure classification by PyBDSF (S_Code)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Flag" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_MISC" -->
+      <DESCRIPTION>[012] Source type flag (Flag) (G1)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR?-6N&amp;-info=XML&amp;-out.add=.&amp;&amp;lt;&amp;quot;Note&amp;quot;&amp;catid=1019004103&amp;notid=1&amp;-out.emph=${Flag}"/>
+    </FIELD>
+<DATA><TABLEDATA>
+<TR><TD>259.104</TD><TD>RACS_0541-55_4391</TD><TD>079.285240000</TD><TD>-56.615170000</TD><TD>-56.6151900</TD><TD>1.090e+00</TD><TD>0.8500</TD><TD>13.700000000</TD><TD>9.60000000000</TD><TD>64.0000000</TD><TD>S</TD><TD>0</TD></TR>
+<TR><TD>125.931</TD><TD>RACS_0506-55_1248</TD><TD>079.289590000</TD><TD>-56.562620000</TD><TD>-56.5626300</TD><TD>8.800e-01</TD><TD>0.6400</TD><TD>13.900000000</TD><TD>10.10000000000</TD><TD>90.0000000</TD><TD>M</TD><TD>1</TD></TR>
+<TR><TD>121.690</TD><TD>RACS_0506-55_1248</TD><TD>079.289999000</TD><TD>-56.558295000</TD><TD>-56.5583100</TD><TD>3.640e+00</TD><TD>3.2000</TD><TD>11.250000000</TD><TD>10.37000000000</TD><TD>172.0000000</TD><TD>M</TD><TD>1</TD></TR>
+</TABLEDATA></DATA>
+</TABLE>
+<INFO name="matches" value="5">matching records</INFO>
+</RESOURCE>
+</VOTABLE>

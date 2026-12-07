@@ -1,0 +1,1046 @@
+{
+  "format": "mceg_check_report_v1",
+  "collected": 1,
+  "contracts": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg/contracts/tic382044802_followup.yaml",
+      "model": "gaiatessslb.tic382044802.followup",
+      "checks": [
+        {
+          "name": "structure",
+          "status": "PASS",
+          "message": "v0.6 structure and local references are consistent",
+          "details": []
+        },
+        {
+          "name": "source_audit",
+          "status": "PASS",
+          "message": "7/7 evidence records have complete declared source traces",
+          "details": []
+        },
+        {
+          "name": "decision_basis",
+          "status": "PASS",
+          "message": "Decision followup_interpretation@1: 5/5 basis snapshots match",
+          "details": [
+            "Record fingerprints only; selection, implementation and scientific support are not inferred."
+          ],
+          "decision": {
+            "id": "followup_interpretation",
+            "revision": "1"
+          },
+          "digest_profile": "mceg-json-v1",
+          "pins": [
+            {
+              "kind": "assessment",
+              "id": "pixel_record_review",
+              "expected_sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5",
+              "actual_sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "sky_context_review",
+              "expected_sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd",
+              "actual_sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "sed_check_review",
+              "expected_sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7",
+              "actual_sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "radio_check_review",
+              "expected_sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23",
+              "actual_sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23",
+              "status": "PASS"
+            },
+            {
+              "kind": "assessment",
+              "id": "physical_identity_review",
+              "expected_sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2",
+              "actual_sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "name": "selected_files",
+          "status": "PASS",
+          "message": "78/78 recorded hashes match",
+          "details": []
+        },
+        {
+          "name": "artifact_hashes",
+          "status": "PASS",
+          "message": "16/16 recorded hashes match",
+          "details": []
+        }
+      ],
+      "declarations": [],
+      "digest_profile": "mceg-json-v1",
+      "schema_version": "0.6",
+      "audit_scope": {
+        "kind": "decision",
+        "decisions": [
+          {
+            "id": "followup_interpretation",
+            "revision": "1"
+          }
+        ]
+      },
+      "audited_evidence": [
+        "pixel_products",
+        "sky_products",
+        "sed_products",
+        "radio_products",
+        "followup_checks",
+        "followup_review",
+        "method_sources"
+      ],
+      "decisions": [
+        {
+          "id": "followup_interpretation",
+          "revision": "1",
+          "question": "How should the candidate and diagnostic products be used?",
+          "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
+          "options": [
+            {
+              "id": "provisional",
+              "description": "Use the per-event pixel method and observed sky panel; retain provisional source/companion status."
+            },
+            {
+              "id": "confirmed",
+              "description": "Treat source localization and compact companion type as established."
+            }
+          ],
+          "selected": "provisional",
+          "reasons": [
+            "The user selected the Kawahara-style individual-pulse method used for TIC 272090787.",
+            "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature."
+          ],
+          "basis": [
+            {
+              "kind": "assessment",
+              "id": "pixel_record_review",
+              "sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5"
+            },
+            {
+              "kind": "assessment",
+              "id": "sky_context_review",
+              "sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd"
+            },
+            {
+              "kind": "assessment",
+              "id": "sed_check_review",
+              "sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7"
+            },
+            {
+              "kind": "assessment",
+              "id": "radio_check_review",
+              "sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23"
+            },
+            {
+              "kind": "assessment",
+              "id": "physical_identity_review",
+              "sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2"
+            }
+          ],
+          "limitations": [
+            "The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.",
+            "No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record."
+          ],
+          "reconsider_when": [
+            "Independent source-localization or target-specific joint orbital/light-curve modeling resolves the current uncertainty.",
+            "Deeper calibrated infrared/radio data or a coherent pulse detection adds new evidence."
+          ],
+          "subject": "followup_snapshot",
+          "context": "tic382044802_followup",
+          "supersedes": null
+        }
+      ],
+      "integrity": {
+        "root": "/home/kawahara/GaiaTessSLB",
+        "subject": "followup_snapshot",
+        "subjects": [
+          "followup_snapshot"
+        ],
+        "selected_files": [
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/atnf.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/atnf.request.json",
+            "expected_sha256": "7ea1386072154c6e5a5cfd53f6ed87671f3f1fdda7fe5c951bd1dd6608569e94",
+            "actual_sha256": "7ea1386072154c6e5a5cfd53f6ed87671f3f1fdda7fe5c951bd1dd6608569e94",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/casda_obscore.xml",
+            "stored_path": "data/raw/candidate_382044802_radio/casda_obscore.xml",
+            "expected_sha256": "edc00e70c585da68c509e180ebccd5699b3240a81ed66b002cb00713fb77703c",
+            "actual_sha256": "edc00e70c585da68c509e180ebccd5699b3240a81ed66b002cb00713fb77703c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/casda_obscore.xml.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/casda_obscore.xml.request.json",
+            "expected_sha256": "979134299705b36c0d84abab4f9f30c2311fa278a236ea64150f06c9e837c0eb",
+            "actual_sha256": "979134299705b36c0d84abab4f9f30c2311fa278a236ea64150f06c9e837c0eb",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/psrcat.db",
+            "stored_path": "data/raw/candidate_382044802_radio/psrcat.db",
+            "expected_sha256": "bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f",
+            "actual_sha256": "bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/pulsars.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/pulsars.request.json",
+            "expected_sha256": "4374d5c5029fe86d2b8a5d87789cd0f6fd74fdc6b4138d2a7b9367c66849da2e",
+            "actual_sha256": "4374d5c5029fe86d2b8a5d87789cd0f6fd74fdc6b4138d2a7b9367c66849da2e",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/pulsars.xml",
+            "stored_path": "data/raw/candidate_382044802_radio/pulsars.xml",
+            "expected_sha256": "691107ec6b47d9c862b54d7458f0ef0ccf1f431a1f4193a9d37809849875c993",
+            "actual_sha256": "691107ec6b47d9c862b54d7458f0ef0ccf1f431a1f4193a9d37809849875c993",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_hips_discovery.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_hips_discovery.json",
+            "expected_sha256": "ba2a0f889f333ed9992ae91d90f9a0d688440a9ec71ce828275b1c46cade2ba0",
+            "actual_sha256": "ba2a0f889f333ed9992ae91d90f9a0d688440a9ec71ce828275b1c46cade2ba0",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low.fits",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low.fits",
+            "expected_sha256": "673c94c1d7d5c41f3512b2e89d6c494378589c50600e28ca24abf2851f4703ed",
+            "actual_sha256": "673c94c1d7d5c41f3512b2e89d6c494378589c50600e28ca24abf2851f4703ed",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low.properties",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low.properties",
+            "expected_sha256": "d44be8b96c7457bc8df0c63c73e851b065e839c66c443974d201d01f74ca711a",
+            "actual_sha256": "d44be8b96c7457bc8df0c63c73e851b065e839c66c443974d201d01f74ca711a",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low.properties.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low.properties.request.json",
+            "expected_sha256": "cdaec73b1fccdfbfb88ca88ee2ea57995995961fc99f745ce5cdc1f29b19810e",
+            "actual_sha256": "cdaec73b1fccdfbfb88ca88ee2ea57995995961fc99f745ce5cdc1f29b19810e",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low.request.json",
+            "expected_sha256": "6a5fc7e6e3ea947f611d93e8f3f1cb93a44e5e294680573b4db515ae04c7a584",
+            "actual_sha256": "6a5fc7e6e3ea947f611d93e8f3f1cb93a44e5e294680573b4db515ae04c7a584",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low.xml",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low.xml",
+            "expected_sha256": "c94711c17bd1b37f1ea7bcf0a0be5900ac4ae884068c44a79e7a75927e53d434",
+            "actual_sha256": "c94711c17bd1b37f1ea7bcf0a0be5900ac4ae884068c44a79e7a75927e53d434",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_low_image.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_low_image.request.json",
+            "expected_sha256": "5b467220cca693ebde322bd99a95baf0b2931182b9a4e8e491b602179e4adfeb",
+            "actual_sha256": "5b467220cca693ebde322bd99a95baf0b2931182b9a4e8e491b602179e4adfeb",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid.fits",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid.fits",
+            "expected_sha256": "4af13e79a81c4dd60e28a379436358041bb04b8921fec8c1673df8b6fb58c958",
+            "actual_sha256": "4af13e79a81c4dd60e28a379436358041bb04b8921fec8c1673df8b6fb58c958",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid.properties",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid.properties",
+            "expected_sha256": "d4bc34c82cb7e6a62413716ba655dea44d53336cfef0070cbc2df93c351104ce",
+            "actual_sha256": "d4bc34c82cb7e6a62413716ba655dea44d53336cfef0070cbc2df93c351104ce",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid.properties.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid.properties.request.json",
+            "expected_sha256": "f644c30de7c8fca8971e06a3e4bb3ea549a919734f5d7fb8cc041654caa57b28",
+            "actual_sha256": "f644c30de7c8fca8971e06a3e4bb3ea549a919734f5d7fb8cc041654caa57b28",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid.request.json",
+            "expected_sha256": "60f2814d6d79f7a702c678bb10413cf263f67c899e265d783f5902629b2839bf",
+            "actual_sha256": "60f2814d6d79f7a702c678bb10413cf263f67c899e265d783f5902629b2839bf",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid.xml",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid.xml",
+            "expected_sha256": "600a692cba442a508b0e5fc68c45909f789662b6bb9d08019f8f9c14f7f5ab6a",
+            "actual_sha256": "600a692cba442a508b0e5fc68c45909f789662b6bb9d08019f8f9c14f7f5ab6a",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/racs_mid_image.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/racs_mid_image.request.json",
+            "expected_sha256": "d5d87cf2b9266879f3164156cc914a0843eef6e0c0756052f23b83c31d031645",
+            "actual_sha256": "d5d87cf2b9266879f3164156cc914a0843eef6e0c0756052f23b83c31d031645",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/sumss.request.json",
+            "stored_path": "data/raw/candidate_382044802_radio/sumss.request.json",
+            "expected_sha256": "8ef38bfe120f54dc0f3d6aecb10660a4203476cdc9258eb0b7beeed25c3c0e5f",
+            "actual_sha256": "8ef38bfe120f54dc0f3d6aecb10660a4203476cdc9258eb0b7beeed25c3c0e5f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_radio/sumss.xml",
+            "stored_path": "data/raw/candidate_382044802_radio/sumss.xml",
+            "expected_sha256": "6387542254b7a823a953dfccc873724cb97f0d5f230e664dcfecfb49f2f309f0",
+            "actual_sha256": "6387542254b7a823a953dfccc873724cb97f0d5f230e664dcfecfb49f2f309f0",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/allwise.csv",
+            "stored_path": "data/raw/candidate_382044802_sed/allwise.csv",
+            "expected_sha256": "b0be8dfe981192839862c85c7234c0bd0592748647395258a39395c83c76d982",
+            "actual_sha256": "b0be8dfe981192839862c85c7234c0bd0592748647395258a39395c83c76d982",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/allwise.request.json",
+            "stored_path": "data/raw/candidate_382044802_sed/allwise.request.json",
+            "expected_sha256": "5b9b01489ca2f21ab75ef6e393f2a6efc248b898bc97537d1885993d213683ca",
+            "actual_sha256": "5b9b01489ca2f21ab75ef6e393f2a6efc248b898bc97537d1885993d213683ca",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/alpha_lyr_stis_011.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/alpha_lyr_stis_011.fits",
+            "expected_sha256": "60aebf5c193223f69061cd176d6309730c3210051fffad0dd6ad44475199ceaa",
+            "actual_sha256": "60aebf5c193223f69061cd176d6309730c3210051fffad0dd6ad44475199ceaa",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_6000.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_6000.fits",
+            "expected_sha256": "bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b",
+            "actual_sha256": "bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_6250.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_6250.fits",
+            "expected_sha256": "b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b",
+            "actual_sha256": "b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_6500.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_6500.fits",
+            "expected_sha256": "245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc",
+            "actual_sha256": "245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_6750.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_6750.fits",
+            "expected_sha256": "64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9",
+            "actual_sha256": "64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_7000.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_7000.fits",
+            "expected_sha256": "28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c",
+            "actual_sha256": "28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckm05_7250.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckm05_7250.fits",
+            "expected_sha256": "d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815",
+            "actual_sha256": "d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_6000.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_6000.fits",
+            "expected_sha256": "d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19",
+            "actual_sha256": "d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_6250.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_6250.fits",
+            "expected_sha256": "9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571",
+            "actual_sha256": "9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_6500.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_6500.fits",
+            "expected_sha256": "40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb",
+            "actual_sha256": "40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_6750.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_6750.fits",
+            "expected_sha256": "6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6",
+            "actual_sha256": "6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_7000.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_7000.fits",
+            "expected_sha256": "b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d",
+            "actual_sha256": "b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/ckp00_7250.fits",
+            "stored_path": "data/raw/candidate_382044802_sed/ckp00_7250.fits",
+            "expected_sha256": "0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552",
+            "actual_sha256": "0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_B.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_B.xml",
+            "expected_sha256": "887af6b6164fd2e41c5b17d450286819a4758b83e7a6b89bfe9bad73a28ee197",
+            "actual_sha256": "887af6b6164fd2e41c5b17d450286819a4758b83e7a6b89bfe9bad73a28ee197",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_BP.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_BP.xml",
+            "expected_sha256": "84bb0910753d4815c8638a0ea7a16cee8b75ede88ef4b188044f265afb2a5fd8",
+            "actual_sha256": "84bb0910753d4815c8638a0ea7a16cee8b75ede88ef4b188044f265afb2a5fd8",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_G.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_G.xml",
+            "expected_sha256": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+            "actual_sha256": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_H.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_H.xml",
+            "expected_sha256": "1d91e40c2943dcdc76226a7cdbbafaf7a23a8bd2a6395c2f14660d105702cf9f",
+            "actual_sha256": "1d91e40c2943dcdc76226a7cdbbafaf7a23a8bd2a6395c2f14660d105702cf9f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_J.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_J.xml",
+            "expected_sha256": "b4ed648ed9dd575234e84322dac582e34f5cb069f53fcab58cf6e32a9b3cd17f",
+            "actual_sha256": "b4ed648ed9dd575234e84322dac582e34f5cb069f53fcab58cf6e32a9b3cd17f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_Ks.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_Ks.xml",
+            "expected_sha256": "ac4009af55a5dabbebfc04a40440075d41c36aceb78da3f240a314b8998ec7ac",
+            "actual_sha256": "ac4009af55a5dabbebfc04a40440075d41c36aceb78da3f240a314b8998ec7ac",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_RP.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_RP.xml",
+            "expected_sha256": "d0c353d2d27eec571448fb90174d352f4ade323658049f9094ae626164a5c4b2",
+            "actual_sha256": "d0c353d2d27eec571448fb90174d352f4ade323658049f9094ae626164a5c4b2",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_V.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_V.xml",
+            "expected_sha256": "bbbbef8da2f3d074f2ab12307f6c85320d12e1a3306a27086c4564c227abacc6",
+            "actual_sha256": "bbbbef8da2f3d074f2ab12307f6c85320d12e1a3306a27086c4564c227abacc6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_W1.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_W1.xml",
+            "expected_sha256": "68ca3cae986e6aaf00b9563e54bd4cee1460cc36d79bfdf03cd7f6faa7f3efb3",
+            "actual_sha256": "68ca3cae986e6aaf00b9563e54bd4cee1460cc36d79bfdf03cd7f6faa7f3efb3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_W2.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_W2.xml",
+            "expected_sha256": "000513229c6c251be4f3f27b469a4e3775cd2751f9170756d74f6f059276f6a5",
+            "actual_sha256": "000513229c6c251be4f3f27b469a4e3775cd2751f9170756d74f6f059276f6a5",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_W3.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_W3.xml",
+            "expected_sha256": "2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6",
+            "actual_sha256": "2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/filter_W4.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/filter_W4.xml",
+            "expected_sha256": "30c2da000768ae6b34d2a893016285f234e4a3220d90f6572e3f6a65abbb9a32",
+            "actual_sha256": "30c2da000768ae6b34d2a893016285f234e4a3220d90f6572e3f6a65abbb9a32",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/gaia_dr3.request.json",
+            "stored_path": "data/raw/candidate_382044802_sed/gaia_dr3.request.json",
+            "expected_sha256": "d53375541462fd8f9f0f4e74a0609416adb333162c4ef8d535c129d8707e597f",
+            "actual_sha256": "d53375541462fd8f9f0f4e74a0609416adb333162c4ef8d535c129d8707e597f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/gaia_dr3.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/gaia_dr3.xml",
+            "expected_sha256": "da86893bd4ce717e53e1b59f10444616fd7c6f60860ab6b7c136fb205033416e",
+            "actual_sha256": "da86893bd4ce717e53e1b59f10444616fd7c6f60860ab6b7c136fb205033416e",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/galex.request.json",
+            "stored_path": "data/raw/candidate_382044802_sed/galex.request.json",
+            "expected_sha256": "d623a6f54f7ed7c6b52f3c0359cbd20302936e1af193ec27e6a340bc58935b70",
+            "actual_sha256": "d623a6f54f7ed7c6b52f3c0359cbd20302936e1af193ec27e6a340bc58935b70",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/galex.xml",
+            "stored_path": "data/raw/candidate_382044802_sed/galex.xml",
+            "expected_sha256": "71548208fb2782cb7ae6a5056de8b0b984a80f3d1cf59f1226415bee50762523",
+            "actual_sha256": "71548208fb2782cb7ae6a5056de8b0b984a80f3d1cf59f1226415bee50762523",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/model_filter_retrieval.json",
+            "stored_path": "data/raw/candidate_382044802_sed/model_filter_retrieval.json",
+            "expected_sha256": "94e41f0b7632d89dae8ebdc63d4d13bd2fd88fa50e7ebce98e8b4421aa1d94fd",
+            "actual_sha256": "94e41f0b7632d89dae8ebdc63d4d13bd2fd88fa50e7ebce98e8b4421aa1d94fd",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/stellar_context.json",
+            "stored_path": "data/raw/candidate_382044802_sed/stellar_context.json",
+            "expected_sha256": "2126ead0cf9000f1d348acdde7dc8e08f8071b03c3aade84d61366fa312950ba",
+            "actual_sha256": "2126ead0cf9000f1d348acdde7dc8e08f8071b03c3aade84d61366fa312950ba",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/twomass.csv",
+            "stored_path": "data/raw/candidate_382044802_sed/twomass.csv",
+            "expected_sha256": "b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874",
+            "actual_sha256": "b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/candidate_382044802_sed/twomass.request.json",
+            "stored_path": "data/raw/candidate_382044802_sed/twomass.request.json",
+            "expected_sha256": "3b6718df1379b993db8c2c66ea3fbe0b1c5970274bf3c286c9611c8ab5e4d6b3",
+            "actual_sha256": "3b6718df1379b993db8c2c66ea3fbe0b1c5970274bf3c286c9611c8ab5e4d6b3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/mast/tic_4763604543604790272.json",
+            "stored_path": "data/raw/mast/tic_4763604543604790272.json",
+            "expected_sha256": "9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd",
+            "actual_sha256": "9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/tic382044802_2mass/ji0720115.fits",
+            "stored_path": "data/raw/tic382044802_2mass/ji0720115.fits",
+            "expected_sha256": "2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8",
+            "actual_sha256": "2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "data/raw/tic382044802_2mass/ji0720127.fits",
+            "stored_path": "data/raw/tic382044802_2mass/ji0720127.fits",
+            "expected_sha256": "33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da",
+            "actual_sha256": "33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "inspect_382044802_event_centroids.py",
+            "stored_path": "inspect_382044802_event_centroids.py",
+            "expected_sha256": "a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9",
+            "actual_sha256": "a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "inspect_382044802_radio.py",
+            "stored_path": "inspect_382044802_radio.py",
+            "expected_sha256": "e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10",
+            "actual_sha256": "e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "inspect_382044802_sed.py",
+            "stored_path": "inspect_382044802_sed.py",
+            "expected_sha256": "2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4",
+            "actual_sha256": "2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "inspect_prf_centroids.py",
+            "stored_path": "inspect_prf_centroids.py",
+            "expected_sha256": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0",
+            "actual_sha256": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "mceg/evidence/20261207/tic382044802/review.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/review.json",
+            "expected_sha256": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c",
+            "actual_sha256": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "mceg/evidence/20261207/tic382044802/toolchain.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/toolchain.json",
+            "expected_sha256": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f",
+            "actual_sha256": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "mceg/evidence/20261207/tic382044802/validation.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/validation.json",
+            "expected_sha256": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1",
+            "actual_sha256": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "plot_382044802_pixel_field.py",
+            "stored_path": "plot_382044802_pixel_field.py",
+            "expected_sha256": "e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face",
+            "actual_sha256": "e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+            "expected_sha256": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21",
+            "actual_sha256": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+            "expected_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+            "actual_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv",
+            "expected_sha256": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3",
+            "actual_sha256": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+            "expected_sha256": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7",
+            "actual_sha256": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+            "expected_sha256": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88",
+            "actual_sha256": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+            "expected_sha256": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675",
+            "actual_sha256": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/radio/inputs.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/radio/inputs.json",
+            "expected_sha256": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3",
+            "actual_sha256": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+            "expected_sha256": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6",
+            "actual_sha256": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/sed/inputs.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/sed/inputs.json",
+            "expected_sha256": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa",
+            "actual_sha256": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+            "expected_sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+            "actual_sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "subject": "followup_snapshot",
+            "source": "validate_382044802_followup.py",
+            "stored_path": "validate_382044802_followup.py",
+            "expected_sha256": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627",
+            "actual_sha256": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          }
+        ],
+        "artifact_hashes": [
+          {
+            "evidence": "pixel_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+            "expected_sha256": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88",
+            "actual_sha256": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "pixel_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+            "expected_sha256": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21",
+            "actual_sha256": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "pixel_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+            "expected_sha256": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675",
+            "actual_sha256": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "pixel_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv",
+            "expected_sha256": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3",
+            "actual_sha256": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sky_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+            "expected_sha256": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7",
+            "actual_sha256": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sky_products",
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+            "expected_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+            "actual_sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sky_products",
+            "source": "data/raw/tic382044802_2mass/retrieval.json",
+            "stored_path": "data/raw/tic382044802_2mass/retrieval.json",
+            "expected_sha256": "74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22",
+            "actual_sha256": "74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sed_products",
+            "source": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+            "expected_sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+            "actual_sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sed_products",
+            "source": "results/compact_pilot_20261207/tic382044802/sed/photometry.csv",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/sed/photometry.csv",
+            "expected_sha256": "6886af403c2f6860e57a02dbe7abe3fdfc3492e5ca2315cbacf14aa932a108b4",
+            "actual_sha256": "6886af403c2f6860e57a02dbe7abe3fdfc3492e5ca2315cbacf14aa932a108b4",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "sed_products",
+            "source": "results/compact_pilot_20261207/tic382044802/sed/inputs.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/sed/inputs.json",
+            "expected_sha256": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa",
+            "actual_sha256": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "radio_products",
+            "source": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+            "expected_sha256": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6",
+            "actual_sha256": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "radio_products",
+            "source": "results/compact_pilot_20261207/tic382044802/radio/inputs.json",
+            "stored_path": "results/compact_pilot_20261207/tic382044802/radio/inputs.json",
+            "expected_sha256": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3",
+            "actual_sha256": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "followup_checks",
+            "source": "mceg/evidence/20261207/tic382044802/validation.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/validation.json",
+            "expected_sha256": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1",
+            "actual_sha256": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "followup_checks",
+            "source": "validate_382044802_followup.py",
+            "stored_path": "validate_382044802_followup.py",
+            "expected_sha256": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627",
+            "actual_sha256": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "followup_review",
+            "source": "mceg/evidence/20261207/tic382044802/review.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/review.json",
+            "expected_sha256": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c",
+            "actual_sha256": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          },
+          {
+            "evidence": "followup_review",
+            "source": "mceg/evidence/20261207/tic382044802/toolchain.json",
+            "stored_path": "mceg/evidence/20261207/tic382044802/toolchain.json",
+            "expected_sha256": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f",
+            "actual_sha256": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f",
+            "status": "PASS",
+            "message": "SHA-256 matches"
+          }
+        ]
+      }
+    }
+  ],
+  "layout": [
+    {
+      "path": "/home/kawahara/GaiaTessSLB/mceg",
+      "checks": [
+        {
+          "name": "metadata_layout",
+          "status": "PASS",
+          "message": "No Python source in the record directory; dependency separation is not checked",
+          "details": []
+        }
+      ]
+    }
+  ],
+  "context": null,
+  "context_source": null,
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "UNKNOWN": 0
+  },
+  "explain_command": "mceg explain mceg/contracts/tic382044802_followup.yaml --decision followup_interpretation --root . --digest-profile mceg-json-v1"
+}

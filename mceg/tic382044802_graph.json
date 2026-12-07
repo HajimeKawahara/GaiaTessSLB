@@ -1,0 +1,1868 @@
+{
+  "format": "mceg_graph_v1",
+  "sources": [
+    {
+      "id": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+      "provider": "GaiaTessSLB",
+      "path": "mceg/contracts/tic382044802_followup.yaml",
+      "sha256": "420d761ad27de342ae13b8e5d98b96dadf521427bc7a8ed7357f48d401683b5b",
+      "kind": "contract",
+      "version": "0.6"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "type": "assessment",
+      "label": "physical_identity_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "assessment",
+        "id": "physical_identity_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4"
+      },
+      "record": {
+        "id": "physical_identity_review",
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "method": {
+          "id": "saved_followup_review",
+          "revision": "1",
+          "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+        },
+        "evidence": [
+          "pixel_products",
+          "sed_products",
+          "radio_products",
+          "followup_review"
+        ],
+        "reasons": [
+          "Pixel outliers and unresolved-blend possibilities prevent unconditional on-target localization.",
+          "A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. A target-specific joint physical fit has not been performed."
+        ],
+        "kind": "evidence_support",
+        "claim": "physical_identity",
+        "claim_revision": "1",
+        "status": "unknown",
+        "origin": "reviewed",
+        "equation_pins": [],
+        "binding_pins": []
+      }
+    },
+    {
+      "id": "0a944848aeaa6c646a5432099e8d3927228824c742d1a8cb0fca4066e49fca3f",
+      "type": "evidence",
+      "label": "sky_products",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "sky_products",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/1"
+      },
+      "record": {
+        "id": "sky_products",
+        "kind": "observation",
+        "summary": "Real 1999-11-09 2MASS J-band mosaic, proper-motion-adjusted center, 21 arcsec TESS scale and manuscript figure.",
+        "sources": [
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+          "data/raw/tic382044802_2mass/retrieval.json"
+        ],
+        "scope": "Image provenance and scale/WCS checks only; not a photometric or companion measurement.",
+        "result": null,
+        "provenance": {
+          "role": "primary",
+          "location": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": []
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json",
+            "sha256": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf",
+            "sha256": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7"
+          },
+          {
+            "source": "data/raw/tic382044802_2mass/retrieval.json",
+            "sha256": "74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0e96aae629788a1f6d184716d563c26545bee3a9cd31f399bc5a81dd46291442",
+      "type": "claim",
+      "label": "sky_context",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "claim",
+        "id": "sky_context",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/1"
+      },
+      "record": {
+        "id": "sky_context",
+        "revision": "1",
+        "statement": "The added sky panel uses actual 2MASS data with recorded WCS and scale and matches the manuscript copy.",
+        "kind": "numerical_verification",
+        "scope": "Image provenance and presentation at the pinned Figure 1 snapshot.",
+        "equations": []
+      }
+    },
+    {
+      "id": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "type": "decision",
+      "label": "followup_interpretation",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "decision",
+        "id": "followup_interpretation",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0"
+      },
+      "record": {
+        "id": "followup_interpretation",
+        "revision": "1",
+        "question": "How should the candidate and diagnostic products be used?",
+        "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
+        "options": [
+          {
+            "id": "provisional",
+            "description": "Use the per-event pixel method and observed sky panel; retain provisional source/companion status."
+          },
+          {
+            "id": "confirmed",
+            "description": "Treat source localization and compact companion type as established."
+          }
+        ],
+        "selected": "provisional",
+        "reasons": [
+          "The user selected the Kawahara-style individual-pulse method used for TIC 272090787.",
+          "Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the physical nature."
+        ],
+        "basis": [
+          {
+            "kind": "assessment",
+            "id": "pixel_record_review",
+            "sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5"
+          },
+          {
+            "kind": "assessment",
+            "id": "sky_context_review",
+            "sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd"
+          },
+          {
+            "kind": "assessment",
+            "id": "sed_check_review",
+            "sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7"
+          },
+          {
+            "kind": "assessment",
+            "id": "radio_check_review",
+            "sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23"
+          },
+          {
+            "kind": "assessment",
+            "id": "physical_identity_review",
+            "sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2"
+          }
+        ],
+        "limitations": [
+          "The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.",
+          "No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record."
+        ],
+        "reconsider_when": [
+          "Independent source-localization or target-specific joint orbital/light-curve modeling resolves the current uncertainty.",
+          "Deeper calibrated infrared/radio data or a coherent pulse detection adds new evidence."
+        ],
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "supersedes": null
+      }
+    },
+    {
+      "id": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "type": "evidence",
+      "label": "pixel_products",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "pixel_products",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/0"
+      },
+      "record": {
+        "id": "pixel_products",
+        "kind": "observation",
+        "summary": "35 individual TESS pulse centroids and 67 injections per event; retain S32/S39 outliers.",
+        "sources": [
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv"
+        ],
+        "scope": "Historical analysis at commit 401c670; saved products reviewed here, not a new pixel refit.",
+        "result": null,
+        "provenance": {
+          "role": "primary",
+          "location": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": []
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json",
+            "sha256": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json",
+            "sha256": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json",
+            "sha256": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv",
+            "sha256": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "type": "context",
+      "label": "tic382044802_followup",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "context",
+        "id": "tic382044802_followup",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/contexts/0"
+      },
+      "record": {
+        "id": "tic382044802_followup",
+        "scope": "Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.",
+        "quantities": {},
+        "settings": {
+          "tic_id": "382044802",
+          "gaia_source_id": "4763604543604790272",
+          "mceg_schema": "0.6",
+          "mceg_core_version": "0.1.1",
+          "mceg_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+          "wise_used_in_fit": false
+        }
+      }
+    },
+    {
+      "id": "474d476d6f6ffd960a1fc36e6611d97e109078cccd1c9f8a5a4d3c59f4b5e754",
+      "type": "evidence",
+      "label": "method_sources",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "method_sources",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/6"
+      },
+      "record": {
+        "id": "method_sources",
+        "kind": "literature",
+        "summary": "Kawahara pixel method, CK04 model normalization, WISE calibration, 2MASS data and radio catalogue sources.",
+        "sources": [
+          "https://arxiv.org/html/1801.07874#A1",
+          "https://doi.org/10.26131/IRSA121",
+          "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/castelli-and-kurucz-atlas",
+          "https://irsa.ipac.caltech.edu/data/WISE/docs/release/All-Sky/expsup/sec4_4h.html",
+          "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/38.58",
+          "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/41.3",
+          "https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz"
+        ],
+        "scope": "Method/data sources; the retrieved catalogue rows and images, not literature alone, determine the target results.",
+        "result": null,
+        "provenance": {
+          "role": "primary",
+          "location": "https://arxiv.org/html/1801.07874#A1",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": []
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": []
+      }
+    },
+    {
+      "id": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "type": "assessment",
+      "label": "radio_check_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "assessment",
+        "id": "radio_check_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3"
+      },
+      "record": {
+        "id": "radio_check_review",
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "method": {
+          "id": "saved_followup_review",
+          "revision": "1",
+          "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+        },
+        "evidence": [
+          "radio_products",
+          "followup_checks"
+        ],
+        "reasons": [
+          "Zero catalogue matches within 10 arcsec; nearest RACS source is about 122 arcsec away.",
+          "Target values are -0.034 and -0.037 local RMS in RACS-low/mid. The displaced 3.36-RMS mid pixel is 8.44 arcsec away and is -1.21 RMS in the low map.",
+          "All 4503 ATNF 2.9.0 positions were parsed; none within 300 arcsec. HiPS images do not provide a calibrated flux upper limit."
+        ],
+        "kind": "evidence_support",
+        "claim": "radio_check",
+        "claim_revision": "1",
+        "status": "supported",
+        "origin": "reviewed",
+        "equation_pins": [],
+        "binding_pins": []
+      }
+    },
+    {
+      "id": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "type": "subject",
+      "label": "followup_snapshot",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "subject",
+        "id": "followup_snapshot",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/subjects/0"
+      },
+      "record": {
+        "id": "followup_snapshot",
+        "implementation": {
+          "repository": "local:GaiaTessSLB",
+          "revision": "source-sha256-snapshot:tic382044802-followup-20261207",
+          "entry_points": [
+            "inspect_382044802_event_centroids.py:main",
+            "plot_382044802_pixel_field.py:main",
+            "inspect_382044802_sed.py:main",
+            "inspect_382044802_radio.py:main"
+          ]
+        },
+        "selected_files": {
+          "data/raw/candidate_382044802_radio/atnf.request.json": "7ea1386072154c6e5a5cfd53f6ed87671f3f1fdda7fe5c951bd1dd6608569e94",
+          "data/raw/candidate_382044802_radio/casda_obscore.xml": "edc00e70c585da68c509e180ebccd5699b3240a81ed66b002cb00713fb77703c",
+          "data/raw/candidate_382044802_radio/casda_obscore.xml.request.json": "979134299705b36c0d84abab4f9f30c2311fa278a236ea64150f06c9e837c0eb",
+          "data/raw/candidate_382044802_radio/psrcat.db": "bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f",
+          "data/raw/candidate_382044802_radio/pulsars.request.json": "4374d5c5029fe86d2b8a5d87789cd0f6fd74fdc6b4138d2a7b9367c66849da2e",
+          "data/raw/candidate_382044802_radio/pulsars.xml": "691107ec6b47d9c862b54d7458f0ef0ccf1f431a1f4193a9d37809849875c993",
+          "data/raw/candidate_382044802_radio/racs_hips_discovery.json": "ba2a0f889f333ed9992ae91d90f9a0d688440a9ec71ce828275b1c46cade2ba0",
+          "data/raw/candidate_382044802_radio/racs_low.fits": "673c94c1d7d5c41f3512b2e89d6c494378589c50600e28ca24abf2851f4703ed",
+          "data/raw/candidate_382044802_radio/racs_low.properties": "d44be8b96c7457bc8df0c63c73e851b065e839c66c443974d201d01f74ca711a",
+          "data/raw/candidate_382044802_radio/racs_low.properties.request.json": "cdaec73b1fccdfbfb88ca88ee2ea57995995961fc99f745ce5cdc1f29b19810e",
+          "data/raw/candidate_382044802_radio/racs_low.request.json": "6a5fc7e6e3ea947f611d93e8f3f1cb93a44e5e294680573b4db515ae04c7a584",
+          "data/raw/candidate_382044802_radio/racs_low.xml": "c94711c17bd1b37f1ea7bcf0a0be5900ac4ae884068c44a79e7a75927e53d434",
+          "data/raw/candidate_382044802_radio/racs_low_image.request.json": "5b467220cca693ebde322bd99a95baf0b2931182b9a4e8e491b602179e4adfeb",
+          "data/raw/candidate_382044802_radio/racs_mid.fits": "4af13e79a81c4dd60e28a379436358041bb04b8921fec8c1673df8b6fb58c958",
+          "data/raw/candidate_382044802_radio/racs_mid.properties": "d4bc34c82cb7e6a62413716ba655dea44d53336cfef0070cbc2df93c351104ce",
+          "data/raw/candidate_382044802_radio/racs_mid.properties.request.json": "f644c30de7c8fca8971e06a3e4bb3ea549a919734f5d7fb8cc041654caa57b28",
+          "data/raw/candidate_382044802_radio/racs_mid.request.json": "60f2814d6d79f7a702c678bb10413cf263f67c899e265d783f5902629b2839bf",
+          "data/raw/candidate_382044802_radio/racs_mid.xml": "600a692cba442a508b0e5fc68c45909f789662b6bb9d08019f8f9c14f7f5ab6a",
+          "data/raw/candidate_382044802_radio/racs_mid_image.request.json": "d5d87cf2b9266879f3164156cc914a0843eef6e0c0756052f23b83c31d031645",
+          "data/raw/candidate_382044802_radio/sumss.request.json": "8ef38bfe120f54dc0f3d6aecb10660a4203476cdc9258eb0b7beeed25c3c0e5f",
+          "data/raw/candidate_382044802_radio/sumss.xml": "6387542254b7a823a953dfccc873724cb97f0d5f230e664dcfecfb49f2f309f0",
+          "data/raw/candidate_382044802_sed/allwise.csv": "b0be8dfe981192839862c85c7234c0bd0592748647395258a39395c83c76d982",
+          "data/raw/candidate_382044802_sed/allwise.request.json": "5b9b01489ca2f21ab75ef6e393f2a6efc248b898bc97537d1885993d213683ca",
+          "data/raw/candidate_382044802_sed/alpha_lyr_stis_011.fits": "60aebf5c193223f69061cd176d6309730c3210051fffad0dd6ad44475199ceaa",
+          "data/raw/candidate_382044802_sed/ckm05_6000.fits": "bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b",
+          "data/raw/candidate_382044802_sed/ckm05_6250.fits": "b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b",
+          "data/raw/candidate_382044802_sed/ckm05_6500.fits": "245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc",
+          "data/raw/candidate_382044802_sed/ckm05_6750.fits": "64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9",
+          "data/raw/candidate_382044802_sed/ckm05_7000.fits": "28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c",
+          "data/raw/candidate_382044802_sed/ckm05_7250.fits": "d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815",
+          "data/raw/candidate_382044802_sed/ckp00_6000.fits": "d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19",
+          "data/raw/candidate_382044802_sed/ckp00_6250.fits": "9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571",
+          "data/raw/candidate_382044802_sed/ckp00_6500.fits": "40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb",
+          "data/raw/candidate_382044802_sed/ckp00_6750.fits": "6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6",
+          "data/raw/candidate_382044802_sed/ckp00_7000.fits": "b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d",
+          "data/raw/candidate_382044802_sed/ckp00_7250.fits": "0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552",
+          "data/raw/candidate_382044802_sed/filter_B.xml": "887af6b6164fd2e41c5b17d450286819a4758b83e7a6b89bfe9bad73a28ee197",
+          "data/raw/candidate_382044802_sed/filter_BP.xml": "84bb0910753d4815c8638a0ea7a16cee8b75ede88ef4b188044f265afb2a5fd8",
+          "data/raw/candidate_382044802_sed/filter_G.xml": "5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371",
+          "data/raw/candidate_382044802_sed/filter_H.xml": "1d91e40c2943dcdc76226a7cdbbafaf7a23a8bd2a6395c2f14660d105702cf9f",
+          "data/raw/candidate_382044802_sed/filter_J.xml": "b4ed648ed9dd575234e84322dac582e34f5cb069f53fcab58cf6e32a9b3cd17f",
+          "data/raw/candidate_382044802_sed/filter_Ks.xml": "ac4009af55a5dabbebfc04a40440075d41c36aceb78da3f240a314b8998ec7ac",
+          "data/raw/candidate_382044802_sed/filter_RP.xml": "d0c353d2d27eec571448fb90174d352f4ade323658049f9094ae626164a5c4b2",
+          "data/raw/candidate_382044802_sed/filter_V.xml": "bbbbef8da2f3d074f2ab12307f6c85320d12e1a3306a27086c4564c227abacc6",
+          "data/raw/candidate_382044802_sed/filter_W1.xml": "68ca3cae986e6aaf00b9563e54bd4cee1460cc36d79bfdf03cd7f6faa7f3efb3",
+          "data/raw/candidate_382044802_sed/filter_W2.xml": "000513229c6c251be4f3f27b469a4e3775cd2751f9170756d74f6f059276f6a5",
+          "data/raw/candidate_382044802_sed/filter_W3.xml": "2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6",
+          "data/raw/candidate_382044802_sed/filter_W4.xml": "30c2da000768ae6b34d2a893016285f234e4a3220d90f6572e3f6a65abbb9a32",
+          "data/raw/candidate_382044802_sed/gaia_dr3.request.json": "d53375541462fd8f9f0f4e74a0609416adb333162c4ef8d535c129d8707e597f",
+          "data/raw/candidate_382044802_sed/gaia_dr3.xml": "da86893bd4ce717e53e1b59f10444616fd7c6f60860ab6b7c136fb205033416e",
+          "data/raw/candidate_382044802_sed/galex.request.json": "d623a6f54f7ed7c6b52f3c0359cbd20302936e1af193ec27e6a340bc58935b70",
+          "data/raw/candidate_382044802_sed/galex.xml": "71548208fb2782cb7ae6a5056de8b0b984a80f3d1cf59f1226415bee50762523",
+          "data/raw/candidate_382044802_sed/model_filter_retrieval.json": "94e41f0b7632d89dae8ebdc63d4d13bd2fd88fa50e7ebce98e8b4421aa1d94fd",
+          "data/raw/candidate_382044802_sed/stellar_context.json": "2126ead0cf9000f1d348acdde7dc8e08f8071b03c3aade84d61366fa312950ba",
+          "data/raw/candidate_382044802_sed/twomass.csv": "b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874",
+          "data/raw/candidate_382044802_sed/twomass.request.json": "3b6718df1379b993db8c2c66ea3fbe0b1c5970274bf3c286c9611c8ab5e4d6b3",
+          "data/raw/mast/tic_4763604543604790272.json": "9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd",
+          "data/raw/tic382044802_2mass/ji0720115.fits": "2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8",
+          "data/raw/tic382044802_2mass/ji0720127.fits": "33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da",
+          "inspect_382044802_event_centroids.py": "a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9",
+          "inspect_382044802_radio.py": "e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10",
+          "inspect_382044802_sed.py": "2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4",
+          "inspect_prf_centroids.py": "3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0",
+          "mceg/evidence/20261207/tic382044802/review.json": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c",
+          "mceg/evidence/20261207/tic382044802/toolchain.json": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f",
+          "mceg/evidence/20261207/tic382044802/validation.json": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1",
+          "plot_382044802_pixel_field.py": "e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json": "b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf": "baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv": "da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json": "ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json": "8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88",
+          "results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json": "82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675",
+          "results/compact_pilot_20261207/tic382044802/radio/inputs.json": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3",
+          "results/compact_pilot_20261207/tic382044802/radio/summary.json": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6",
+          "results/compact_pilot_20261207/tic382044802/sed/inputs.json": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa",
+          "results/compact_pilot_20261207/tic382044802/sed/summary.json": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+          "validate_382044802_followup.py": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627"
+        }
+      }
+    },
+    {
+      "id": "5e9d3500031099f34019a3e0ed4c73ca78a0cde35b0546c1506ec7a7e3cb8625",
+      "type": "claim",
+      "label": "radio_check",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "claim",
+        "id": "radio_check",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/3"
+      },
+      "record": {
+        "id": "radio_check",
+        "revision": "1",
+        "statement": "The specified archival radio checks identify no secure counterpart or known nearby pulsar.",
+        "kind": "numerical_verification",
+        "scope": "Listed radio catalogues and two continuum image epochs only; no time-domain pulsation search.",
+        "equations": []
+      }
+    },
+    {
+      "id": "715a1f0212dcbd311d0823bf9e794e76d7ec181aff0b6a367324b4dccf61a6bb",
+      "type": "decision_option",
+      "label": "confirmed",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "decision_option",
+        "id": "confirmed",
+        "revision": "1",
+        "parent": {
+          "id": "followup_interpretation",
+          "revision": "1"
+        }
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/options/1"
+      },
+      "record": {
+        "id": "confirmed",
+        "description": "Treat source localization and compact companion type as established."
+      }
+    },
+    {
+      "id": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "type": "evidence",
+      "label": "sed_products",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "sed_products",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/2"
+      },
+      "record": {
+        "id": "sed_products",
+        "kind": "observation",
+        "summary": "Optical/2MASS photosphere fits; W3 +0.44 sigma and W4 +2.07 sigma when WISE is held out.",
+        "sources": [
+          "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+          "results/compact_pilot_20261207/tic382044802/sed/photometry.csv",
+          "results/compact_pilot_20261207/tic382044802/sed/inputs.json"
+        ],
+        "scope": "CK04 single-star atmosphere with stated priors, 2% calibration/model floor and sensitivity fits; no UV upper limit.",
+        "result": null,
+        "provenance": {
+          "role": "primary",
+          "location": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": []
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+            "sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/sed/photometry.csv",
+            "sha256": "6886af403c2f6860e57a02dbe7abe3fdfc3492e5ca2315cbacf14aa932a108b4"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/sed/inputs.json",
+            "sha256": "63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "type": "assessment",
+      "label": "pixel_record_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "assessment",
+        "id": "pixel_record_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0"
+      },
+      "record": {
+        "id": "pixel_record_review",
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "method": {
+          "id": "saved_followup_review",
+          "revision": "1",
+          "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+        },
+        "evidence": [
+          "pixel_products",
+          "followup_checks"
+        ],
+        "reasons": [
+          "35 observed fits and 2345 mock fits succeeded in the recorded validation; 17 mock boundary fits were retained.",
+          "33/35 events lie within their own descriptive mock radial 95-percentile. S32 cycle 39 and S39 cycle 47 remain in the products."
+        ],
+        "kind": "evidence_support",
+        "claim": "pixel_record",
+        "claim_revision": "1",
+        "status": "supported",
+        "origin": "reviewed",
+        "equation_pins": [],
+        "binding_pins": []
+      }
+    },
+    {
+      "id": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "type": "evidence",
+      "label": "followup_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "followup_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5"
+      },
+      "record": {
+        "id": "followup_review",
+        "kind": "implementation",
+        "summary": "Joint record of the target-specific findings, decisions and limitations.",
+        "sources": [
+          "mceg/evidence/20261207/tic382044802/review.json",
+          "mceg/evidence/20261207/tic382044802/toolchain.json"
+        ],
+        "scope": "TIC 382044802 only; do not transfer TIC 272090787 physical-model support.",
+        "result": null,
+        "provenance": {
+          "role": "implementation",
+          "location": "mceg/evidence/20261207/tic382044802/review.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": [
+            {
+              "evidence": "pixel_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "sky_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "sed_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "radio_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            }
+          ]
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "mceg/evidence/20261207/tic382044802/review.json",
+            "sha256": "e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c"
+          },
+          {
+            "source": "mceg/evidence/20261207/tic382044802/toolchain.json",
+            "sha256": "ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "type": "evidence",
+      "label": "followup_checks",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "followup_checks",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4"
+      },
+      "record": {
+        "id": "followup_checks",
+        "kind": "numerical_test",
+        "summary": "18 explicit saved-input, interpolation, flux-unit, query and figure checks passed.",
+        "sources": [
+          "mceg/evidence/20261207/tic382044802/validation.json",
+          "validate_382044802_followup.py"
+        ],
+        "scope": "Numerical and data-integrity checks only; historical pixel validation is inspected rather than rerun.",
+        "result": "passed",
+        "provenance": {
+          "role": "implementation",
+          "location": "mceg/evidence/20261207/tic382044802/validation.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": [
+            {
+              "evidence": "pixel_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "sky_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "sed_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            },
+            {
+              "evidence": "radio_products",
+              "comparison": "consistent",
+              "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+            }
+          ]
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "mceg/evidence/20261207/tic382044802/validation.json",
+            "sha256": "2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1"
+          },
+          {
+            "source": "validate_382044802_followup.py",
+            "sha256": "73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "type": "assessment",
+      "label": "sky_context_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "assessment",
+        "id": "sky_context_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1"
+      },
+      "record": {
+        "id": "sky_context_review",
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "method": {
+          "id": "saved_followup_review",
+          "revision": "1",
+          "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+        },
+        "evidence": [
+          "sky_products",
+          "followup_checks"
+        ],
+        "reasons": [
+          "Native 1 arcsec pixels; 21 arcsec TESS scale; north up and east right.",
+          "Full display coverage, WCS round-trip error 1.46e-10 arcsec and identical project/manuscript figure hashes."
+        ],
+        "kind": "evidence_support",
+        "claim": "sky_context",
+        "claim_revision": "1",
+        "status": "supported",
+        "origin": "reviewed",
+        "equation_pins": [],
+        "binding_pins": []
+      }
+    },
+    {
+      "id": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "type": "assessment",
+      "label": "sed_check_review",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "assessment",
+        "id": "sed_check_review",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2"
+      },
+      "record": {
+        "id": "sed_check_review",
+        "subject": "followup_snapshot",
+        "context": "tic382044802_followup",
+        "method": {
+          "id": "saved_followup_review",
+          "revision": "1",
+          "description": "Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit applicability limits."
+        },
+        "evidence": [
+          "sed_products",
+          "followup_checks",
+          "method_sources"
+        ],
+        "reasons": [
+          "Optical/2MASS-only fit: Teff 6639 K, R 1.603 solar, Av 0.040 mag; W3 ratio 1.015 and W4 ratio 1.493.",
+          "W4 residual is +2.07 sigma including prediction uncertainty; sensitivity fits retain a marginal ~2.0--2.1-sigma residual.",
+          "The coarse CK04 IR grid requires log-log interpolation; independent continuum integration checks pass at <0.2%."
+        ],
+        "kind": "evidence_support",
+        "claim": "sed_check",
+        "claim_revision": "1",
+        "status": "supported",
+        "origin": "reviewed",
+        "equation_pins": [],
+        "binding_pins": []
+      }
+    },
+    {
+      "id": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "type": "model",
+      "label": "TIC 382044802 observational follow-up",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "model",
+        "id": "gaiatessslb.tic382044802.followup",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": ""
+      },
+      "record": {
+        "model": {
+          "id": "gaiatessslb.tic382044802.followup",
+          "name": "TIC 382044802 observational follow-up",
+          "description": "Per-event TESS centroid provenance, real 2MASS image, photosphere/excess analysis and archival radio checks.",
+          "implementation": {
+            "repository": "local:GaiaTessSLB",
+            "revision": "source-sha256-snapshot:tic382044802-followup-20261207",
+            "entry_points": [
+              "inspect_382044802_event_centroids.py:main",
+              "plot_382044802_pixel_field.py:main",
+              "inspect_382044802_sed.py:main",
+              "inspect_382044802_radio.py:main"
+            ]
+          }
+        },
+        "assumptions": [
+          {
+            "statement": "The photosphere calculation treats the optical/near-IR source as a single star and reserves all WISE bands for prediction checks.",
+            "evidence": [
+              "sed_products"
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "kind": "numerical_evaluation",
+            "status": "documented",
+            "description": "Pinned saved products and the explicit follow-up checks.",
+            "conditions": [
+              "Use the recorded target, input hashes, filters, atmosphere grid and radio query/image epochs."
+            ],
+            "evidence": [
+              "followup_checks"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "statement": "Companion identity and the origin of every pulse remain unknown; radio silence does not exclude an NS and no UV constraint is established.",
+            "evidence": [
+              "pixel_products",
+              "sed_products",
+              "radio_products"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e0d183cdab6efe405848c8ed34f8b9087f32a6fe506e48c6acb2e9444d2dbfde",
+      "type": "decision_option",
+      "label": "provisional",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "decision_option",
+        "id": "provisional",
+        "revision": "1",
+        "parent": {
+          "id": "followup_interpretation",
+          "revision": "1"
+        }
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/options/0"
+      },
+      "record": {
+        "id": "provisional",
+        "description": "Use the per-event pixel method and observed sky panel; retain provisional source/companion status."
+      }
+    },
+    {
+      "id": "ec1993bb29e819210fc6dc39d3b1201d7e46ee8836d9bf5463906dcaf777e049",
+      "type": "claim",
+      "label": "sed_check",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "claim",
+        "id": "sed_check",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/2"
+      },
+      "record": {
+        "id": "sed_check",
+        "revision": "1",
+        "statement": "The specified single-photosphere check yields no >=3-sigma positive W3/W4 excess.",
+        "kind": "numerical_verification",
+        "scope": "Conditional SED residual calculation, not proof that no excess exists at any wavelength or epoch.",
+        "equations": []
+      }
+    },
+    {
+      "id": "f579e5cfae85d64e21d989942fcf7270527184763c506b9c13f739b7258b45c7",
+      "type": "claim",
+      "label": "pixel_record",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "claim",
+        "id": "pixel_record",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/0"
+      },
+      "record": {
+        "id": "pixel_record",
+        "revision": "1",
+        "statement": "The retained per-event centroid record is consistent with its historical checks and retains discrepant events.",
+        "kind": "numerical_verification",
+        "scope": "Saved historical numerical evidence; not a fresh PRF rerun or a globally calibrated false-alarm probability.",
+        "equations": []
+      }
+    },
+    {
+      "id": "f8ff55e418eeafad13da9a58578383db3ab9d430f4357e81fb61f24040c2f3cf",
+      "type": "claim",
+      "label": "physical_identity",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "claim",
+        "id": "physical_identity",
+        "revision": "1"
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/4"
+      },
+      "record": {
+        "id": "physical_identity",
+        "revision": "1",
+        "statement": "The TESS pulses are localized securely on this star and the companion type is established.",
+        "kind": "physical_validation",
+        "scope": "TIC 382044802 companion nature and source association; distinct from the fitted TIC 272090787 system.",
+        "equations": []
+      }
+    },
+    {
+      "id": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "type": "evidence",
+      "label": "radio_products",
+      "ref": {
+        "provider": "GaiaTessSLB",
+        "path": "mceg/contracts/tic382044802_followup.yaml",
+        "type": "evidence",
+        "id": "radio_products",
+        "revision": null
+      },
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/3"
+      },
+      "record": {
+        "id": "radio_products",
+        "kind": "observation",
+        "summary": "No secure catalogue or map counterpart; no known ATNF pulsar nearby; retain the displaced 3.36-RMS mid-band pixel.",
+        "sources": [
+          "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+          "results/compact_pilot_20261207/tic382044802/radio/inputs.json"
+        ],
+        "scope": "RACS-low1/mid1 continuum images, RACS/SUMSS catalogues, ATNF 2.9.0; not a pulsation search or NS exclusion.",
+        "result": null,
+        "provenance": {
+          "role": "primary",
+          "location": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+          "inspection": "inspected",
+          "note": "Inspected saved records and the specifically described checks; no broader physical validation is implied.",
+          "derived_from": []
+        },
+        "subject": null,
+        "context": null,
+        "artifacts": [
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/radio/summary.json",
+            "sha256": "a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6"
+          },
+          {
+            "source": "results/compact_pilot_20261207/tic382044802/radio/inputs.json",
+            "sha256": "058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "09ad06c1bfcc56cfb174c783bab1427e3e725c17d9d22453d148e00ada61e808",
+      "type": "derived_from",
+      "source": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5/provenance/derived_from/3"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "108715b10e1dc380940fa846959f36176e9de2049618890bfe6ffd93696b3914",
+      "type": "uses_evidence",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/evidence/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "13694cb3d19b57f5c721f7db8b90e6a6898d332968021fc63cc3d0f05a45bd7b",
+      "type": "has_subject",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "13c14b56a770829985eb389f7346ee8c7ea6272943a477a7a49973f0662f3777",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "18f53d216ed9aea1702fc75b3f37c1bbbf28c675c3b17d7d99054f66c8b23ccf",
+      "type": "uses_evidence",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "1b418fdff7fb66faa24d2a88e800638c1dab8dac278bb57b2c723affd7078584",
+      "type": "has_context",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "224331911123aa3b2060a679afc99f712df1a23f6b4d6430b189288939d6d906",
+      "type": "uses_evidence",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/evidence/3"
+      },
+      "data": {}
+    },
+    {
+      "id": "226ba89b4a569eafc6c2709ae2869e5c6ef214091a69970c499505e81e057aac",
+      "type": "uses_evidence",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "2b645702b846e116ac465568801b7d1fe69f41af66f869d1c195869e2abb15f3",
+      "type": "considers",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "e0d183cdab6efe405848c8ed34f8b9087f32a6fe506e48c6acb2e9444d2dbfde",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/options/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "311e982deb2872cbb992996d815eebbaa54e308ff3be88f744346048ee89e82e",
+      "type": "uses_evidence",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/limitations/0/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "36df4ffa2eb4599c6872c4cdfe290459349af5caaeb198cd3d1d04b606c304db",
+      "type": "based_on",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/basis/0"
+      },
+      "data": {
+        "sha256": "4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5"
+      }
+    },
+    {
+      "id": "3b78dc19409fc41ad45ca7e9f6f2fff7f59059ce2afd2eba4399497aadaf058a",
+      "type": "assesses",
+      "source": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "target": "5e9d3500031099f34019a3e0ed4c73ca78a0cde35b0546c1506ec7a7e3cb8625",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3/claim"
+      },
+      "data": {}
+    },
+    {
+      "id": "3fffdbc95fb06e322f66f009a86d348864cf1f9789152d388d332f200095d39c",
+      "type": "assesses",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "f8ff55e418eeafad13da9a58578383db3ab9d430f4357e81fb61f24040c2f3cf",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/claim"
+      },
+      "data": {}
+    },
+    {
+      "id": "415c734582f4376edf2ccd320aeac1cad10dd80f9441b07f20e2c9aa3e5737dc",
+      "type": "derived_from",
+      "source": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "target": "0a944848aeaa6c646a5432099e8d3927228824c742d1a8cb0fca4066e49fca3f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4/provenance/derived_from/1"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "418124d9ee062926be1dc1b24fa336bd489d622de66653115e28dd930bca979d",
+      "type": "derived_from",
+      "source": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4/provenance/derived_from/2"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "444a1fc4a82e465669efe49d844d904dbaf5319e1f2adc37a9d8fc7c14144350",
+      "type": "uses_evidence",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/limitations/0/evidence/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "47643d0c89c5af002c9e630a49cef3ebd208cf165c20565e9035359c912c70ea",
+      "type": "selects",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "e0d183cdab6efe405848c8ed34f8b9087f32a6fe506e48c6acb2e9444d2dbfde",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/selected"
+      },
+      "data": {}
+    },
+    {
+      "id": "477cc66d967965f4f28780170ec1ec894feca2e35fd2766a1b596bbccaa9fff5",
+      "type": "based_on",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/basis/3"
+      },
+      "data": {
+        "sha256": "33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23"
+      }
+    },
+    {
+      "id": "4822c2d9bdae1269197d1eadbcf101ede7d091d181db24d9c1753e1bbf69c02c",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/3"
+      },
+      "data": {}
+    },
+    {
+      "id": "53bf561a5aa0a0c07db5b168b40c052d3aa8fcfb6cdeee44ebb4225eafa9e317",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "f579e5cfae85d64e21d989942fcf7270527184763c506b9c13f739b7258b45c7",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "55af593b3830d20a28a2f1eec1d32814b053974a46883f34fb71abc7fdfe2373",
+      "type": "derived_from",
+      "source": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4/provenance/derived_from/0"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "564ba17f0582155dfa20b8b6fa0e8b72dc752ede4caaa7d29b10d043198c85ff",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "474d476d6f6ffd960a1fc36e6611d97e109078cccd1c9f8a5a4d3c59f4b5e754",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/6"
+      },
+      "data": {}
+    },
+    {
+      "id": "57009e9a31c4f2372b08c34670d651eb993d59f814b6e492d17aa0a77eb0fdb8",
+      "type": "uses_evidence",
+      "source": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "57e6d2e07af5db0311f3985865ce0563e6d5aa7997a0475fbdbd8f8db600f12d",
+      "type": "has_subject",
+      "source": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "5ee9e470a46f5c307d74f7cdec9d68363dce391692455e6269fec017c363392d",
+      "type": "assesses",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "ec1993bb29e819210fc6dc39d3b1201d7e46ee8836d9bf5463906dcaf777e049",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/claim"
+      },
+      "data": {}
+    },
+    {
+      "id": "62cd3fcaed0343c8f7e3c564a50e7d2d761745846f1a0f890360f18d5b443f7e",
+      "type": "has_context",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "634133a9002928e44fa0e21e493b6e1a49eb89016d8030f543afa5e071a4d9eb",
+      "type": "uses_evidence",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "6434071b825b7912c5a4ddb72b68aa85212bc8443c8e56a7d3738063a459f3e0",
+      "type": "uses_evidence",
+      "source": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "65d38347c6a6fbeb0773f995f12fe743c4e72234b3d7db0749dab72d8e60c30b",
+      "type": "uses_evidence",
+      "source": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "6a50bafc5bc4a0f2a1746f16665791ad00370e0d3c79231dc4723dbf517c3adc",
+      "type": "considers",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "715a1f0212dcbd311d0823bf9e794e76d7ec181aff0b6a367324b4dccf61a6bb",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/options/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "7104af0e67d3cbd8c0f705603479737d729ed232a091ec961caca3dc241181eb",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "5e9d3500031099f34019a3e0ed4c73ca78a0cde35b0546c1506ec7a7e3cb8625",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/3"
+      },
+      "data": {}
+    },
+    {
+      "id": "71e8cd15cd3dbb7ff7e478e7f04677f41634223df7e684b5ca4903ecbe5034db",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "7c69434c6f229f4b3fcb8b3a952b7c13616c076fbdf4d294d4dfb903c4ec4b09",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "7cbfce4318bf2a9ac421de210af5a9eeffdf7994e185b06cbc4630dfac0bb608",
+      "type": "uses_evidence",
+      "source": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "83a2fba6c057509a9369f7a22cbefe4c4d6a04164aca569a210c573a1c06e5fb",
+      "type": "has_context",
+      "source": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "841c3450a8a73fc0782180a6b98a26bc54553c2390dc1296bc6db539594f78a1",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/subjects/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "8875dc5133a2a1e9234c42b94f8ccb78a6ebe7509b847e06794cef3aa1b7469c",
+      "type": "has_context",
+      "source": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "8a936219f0810acfcb378134a3c2de31f93c57fb3a31c7c352ef9473cfaa3b8a",
+      "type": "assesses",
+      "source": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "target": "0e96aae629788a1f6d184716d563c26545bee3a9cd31f399bc5a81dd46291442",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1/claim"
+      },
+      "data": {}
+    },
+    {
+      "id": "8e6b9843423733f9494f8c9ea1c2f527dd84fcbad747565c6795ba2c64626c5b",
+      "type": "has_subject",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "8f16b05e84867bfadac9be11a6c015224cbfc1a51d99d79261894894a2f7babe",
+      "type": "derived_from",
+      "source": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5/provenance/derived_from/0"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "90635ef98d45acee826d25b774da38d2ce2a671c89bb162c148249c4cac41bf5",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4"
+      },
+      "data": {}
+    },
+    {
+      "id": "930371ad1e37e4d5123dcc2d48b979f29706a295161af51c65418ec57b041655",
+      "type": "based_on",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/basis/2"
+      },
+      "data": {
+        "sha256": "2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7"
+      }
+    },
+    {
+      "id": "9419a1ef884241219f0adf9bd5c176a267799bf22c428dd24d197aa7104b44df",
+      "type": "based_on",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/basis/1"
+      },
+      "data": {
+        "sha256": "cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd"
+      }
+    },
+    {
+      "id": "9ca1a7791678f88bab7ee477d49ebadcbdb90015460f3d09dff7218dfece1b3f",
+      "type": "has_subject",
+      "source": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "a395521734c5f6fdb6d195a4c4b366654bd54b15daa98a90c9ff3217bb917300",
+      "type": "has_subject",
+      "source": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "a3c6f7389353ecfa439980114ee1a294f644a64a8b062991a71bf6b4bdf07f0c",
+      "type": "uses_evidence",
+      "source": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "target": "0a944848aeaa6c646a5432099e8d3927228824c742d1a8cb0fca4066e49fca3f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "a9d231e201b839d37f72bb1c68145c18e040535fda2946dd6f4f903212bc68f5",
+      "type": "uses_evidence",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assumptions/0/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "aa9311914b249b1dd190889fd15c8dac8c013c172fa6086f6472fc6fb274365a",
+      "type": "uses_evidence",
+      "source": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "ad77e5e0fbe5395e5d1aa8b20f64f515481ef7db60feac457a4dbe2dee42ecfa",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/contexts/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "b0fb4654687eeea365201bc07526e1c5b7ba0cfbb92c982ea278dd053ea6bb63",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "0e96aae629788a1f6d184716d563c26545bee3a9cd31f399bc5a81dd46291442",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "b2c68b51974ec58210bba6f883197a614f1436652d18254365f0b89688eeb3b2",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "b5bb4d9d2b16be1fbe76f9386cd3708d7151cde66a84857ecec98e3069b82c84",
+      "type": "derived_from",
+      "source": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "target": "8dbf7eecdf4faf38da66df7df3fc30793e4cbfaefd47775370a273c890715382",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5/provenance/derived_from/2"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "bb88b427c13f4a34c918d2ab0309f4af130a56f67779953194d76c8ce61b0f15",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4"
+      },
+      "data": {}
+    },
+    {
+      "id": "c0d94756d3455a4d65b5c213b7f964e47a20738b29e3675f4816a2f7663451b4",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "aa203413ff13f868329a8a62e0fd3f08020bc71ff336e95743778a0289d6f59f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "c1f03a42944bd5fecc0c91e7587bff911e080ae2aa0d02c757467887e5e53d68",
+      "type": "assesses",
+      "source": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "target": "f579e5cfae85d64e21d989942fcf7270527184763c506b9c13f739b7258b45c7",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0/claim"
+      },
+      "data": {}
+    },
+    {
+      "id": "c40f0a107a55571c5d1d9f9cb713adca88786743db26dbf9b16f2d32faa2054c",
+      "type": "uses_evidence",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "3b943b84ad0b3a3e31448b6c73cdb7999028e901eb6c753b620a1089d87d219c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/limitations/0/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "cadb03aaa2acb1df52f90b77c279997709d2e50b8a30cd19b36e479cf9372dd8",
+      "type": "based_on",
+      "source": "386ae02df5a2d7fbf78df12c523e5c9ba8f917e28e4a0d12bcf120614eb4e285",
+      "target": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/decisions/0/basis/4"
+      },
+      "data": {
+        "sha256": "9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2"
+      }
+    },
+    {
+      "id": "cfa10d0eae9bbc6cf98fe23a0a886672d4b9d6dd734a00436dfdfb3d7ad70388",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5"
+      },
+      "data": {}
+    },
+    {
+      "id": "d3dbfbc284859fc66dfa6333bb68a9e2109e8713219457351de9f22da364684e",
+      "type": "uses_evidence",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "474d476d6f6ffd960a1fc36e6611d97e109078cccd1c9f8a5a4d3c59f4b5e754",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/evidence/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "d7a7c81d93a082683d6c79fb8d9ae44b38a90ae1de3820a97520b6aa2f0148f3",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "9065ed5b7882fa626d8e66ac3395ca1a07669bf275777dfdac990531ba651b40",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "d7e3b4a2b62f88ded356e94f34dca0774781ba3c9a8212babe4a3ea6ac17e0b7",
+      "type": "has_context",
+      "source": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "d8d841a22ec5eecbcf47740900b800d80fbcabf8dd2be6d8097ff1f9153f0b52",
+      "type": "derived_from",
+      "source": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "target": "ff120b7fa119767257ad4d3dfc93c3d5aa881d6cf42d619d5e7f902954c6c14a",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/4/provenance/derived_from/3"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    },
+    {
+      "id": "d9b6eb33a721580be8caa6621f0df935592ee54c1f693b6f5b3ae0b5a2ee2a51",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "ec1993bb29e819210fc6dc39d3b1201d7e46ee8836d9bf5463906dcaf777e049",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/2"
+      },
+      "data": {}
+    },
+    {
+      "id": "dd08f80a94a5386c4822e265f5ef902dfe3fa64c063ea1dbc4f6210427625bc6",
+      "type": "has_subject",
+      "source": "0058350504fdfdad8599f257462e99eb840dee240c4a828f74aa944ca73d1da2",
+      "target": "5a63d11dcb1b671ee29427561f1879c96b72ac3d39803ed8f95a6474adbb2993",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/4/subject"
+      },
+      "data": {}
+    },
+    {
+      "id": "df73341350815e412cfdef50324bc13703db45b81735b61dd090a2b64e3f6081",
+      "type": "uses_evidence",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/domains/0/evidence/0"
+      },
+      "data": {}
+    },
+    {
+      "id": "e3413aa7564b41235e5bf2d6b5cd27034d04e1521a4d5c1871338da34cc413c5",
+      "type": "has_context",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "412e735af3c4b8a18ea1094ba98ad5fdba9a8f49bf0546fbe4d49dcde2c9ddac",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/context"
+      },
+      "data": {}
+    },
+    {
+      "id": "e63787b4038cbf606a5251877d01065a12781a1d8d241759d6e9644fa6e83173",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "f8ff55e418eeafad13da9a58578383db3ab9d430f4357e81fb61f24040c2f3cf",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/claims/4"
+      },
+      "data": {}
+    },
+    {
+      "id": "ebb0142ad21f84ea80b1b0d06727b8020d9b8bc4c5db1d56efaca94860961378",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "4c6fb63cc281eaba71d9f2074c1c3df6b527654948148c6f6ba8ebf3c3a67e3d",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/3"
+      },
+      "data": {}
+    },
+    {
+      "id": "ed54c0a7dcbe3f57b7a94e314027c91b918e0b4522f52f61066a1c02d26504d2",
+      "type": "contains",
+      "source": "bd43b9aeb2829236288c3513bccaa43138735b37bd3bdff79d0185dc51efc491",
+      "target": "0a944848aeaa6c646a5432099e8d3927228824c742d1a8cb0fca4066e49fca3f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "efea1f0b14af61339601fe39183e517df442e2258a2844caedb2d9042ce53173",
+      "type": "uses_evidence",
+      "source": "baf8b769c193694f57c14af4b03e38098eadf850c89f4caa7cc8969083593ef0",
+      "target": "9f6594c9a1666da8917a41d80fc09d3551b8f2bc08ddb06e4a99c305da9ce47c",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/assessments/2/evidence/1"
+      },
+      "data": {}
+    },
+    {
+      "id": "f739831a9b21fd4550fc67691347425363921f4ec7db337dfeb7c4e940dc0728",
+      "type": "derived_from",
+      "source": "9e1c8414fbf88e1972f78b8fd27b027e84aeca94932c944e4f3cc0e9644b0f15",
+      "target": "0a944848aeaa6c646a5432099e8d3927228824c742d1a8cb0fca4066e49fca3f",
+      "origin": {
+        "source": "24b81600b7d0fa2f93831c6776277718bcb0ad0eff6fa4528b4c02abcd8f9b9b",
+        "pointer": "/evidence/5/provenance/derived_from/1"
+      },
+      "data": {
+        "comparison": "consistent",
+        "note": "The check/review explicitly inspects the saved products and preserves their scope and limitations."
+      }
+    }
+  ],
+  "selections": []
+}

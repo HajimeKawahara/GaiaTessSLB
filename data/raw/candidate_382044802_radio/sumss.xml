@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.cfa.harvard.edu
+    Date: 2026-12-07T12:21:33 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-07T12:21:33">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-source=VIII%2F81B%2Fsumss212&amp;-c=79.35052259248339+-56.55281937425922&amp;-c.rs=300&amp;-out.all=&amp;-out.add=_r&amp;-out.max=10000">  Full request URL</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+<INFO ID="Target" name="-c" value="079.350523-56.552819,rs=300.">
+Constraint -out.max=10000</INFO>
+
+<RESOURCE ID="yCat_8081" name="VIII/81B" type="results">
+  <DESCRIPTION>Sydney University Molonglo Sky Survey (SUMSS V2.1) (Mauch+ 2008)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/viii/81b">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/viii/81b">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="Mauch T.">    First author or institution  </INFO>
+  <INFO name="cites" value="bibcode:2003MNRAS.342.1117M">    Article or Data origin sources  </INFO>
+  <INFO name="journal" value="MNRA">    Journal name  </INFO>
+  <INFO name="original_date" value="2003">    Year of the article publication  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/VIII/81B">    Dataset landing page  </INFO>
+  <INFO name="publication_date" value="2013-07-10">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <COOSYS ID="J2000" system="eq_FK5" equinox="J2000"/>
+  <TABLE ID="VIII_81B_sumss212" name="VIII/81B/sumss212">
+    <DESCRIPTION>The SUMSS Catalog, Version 2.1r (Feb-16-2012)</DESCRIPTION>
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: VIII/81B/sumss212 -->
+    <FIELD name="_r" ucd="pos.angDistance" datatype="double" width="7" precision="3"><!-- ucd="POS_ANG_DIST_GENERAL" -->
+      <DESCRIPTION>Distance from center (05 17 24.13-56 33 10.15)[FK5/J2000]</DESCRIPTION>
+    </FIELD>
+    <FIELD name="RAJ2000" ucd="pos.eq.ra;meta.main" ref="J2000" datatype="char" arraysize="11" xtype="hms"><!-- ucd="POS_EQ_RA_MAIN" -->
+      <DESCRIPTION>Right Ascension J2000</DESCRIPTION>
+    </FIELD>
+    <FIELD name="e_RAJ2000" ucd="stat.error;pos.eq.ra" datatype="float" width="4" precision="1" unit="arcsec"><!-- ucd="ERROR" -->
+      <DESCRIPTION>The uncertainty in Right Ascension (1)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEJ2000" ucd="pos.eq.dec;meta.main" ref="J2000" datatype="char" arraysize="12" xtype="dms"><!-- ucd="POS_EQ_DEC_MAIN" -->
+      <DESCRIPTION>Declination J2000</DESCRIPTION>
+    </FIELD>
+    <FIELD name="e_DEJ2000" ucd="stat.error;pos.eq.dec" datatype="float" width="4" precision="1" unit="arcsec"><!-- ucd="ERROR" -->
+      <DESCRIPTION>The uncertainty Declination</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Sp" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="float" width="7" precision="1" unit="mJy"><!-- ucd="PHOT_FLUX_RADIO_850M" -->
+      <DESCRIPTION>Peak brightness at 843MHz (in mJy.beam-1)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="e_Sp" ucd="stat.error;src.spType" datatype="float" width="6" precision="1" unit="mJy"><!-- ucd="ERROR" -->
+      <DESCRIPTION>Uncertainty on Sp</DESCRIPTION>
+    </FIELD>
+    <FIELD name="St" ucd="phot.flux.density;em.radio.750-1500MHz" datatype="double" width="8" precision="1" unit="mJy"><!-- ucd="PHOT_FLUX_RADIO_850M" -->
+      <DESCRIPTION>Total flux density at 843MHz</DESCRIPTION>
+    </FIELD>
+    <FIELD name="e_St" ucd="stat.error" datatype="float" width="6" precision="1" unit="mJy"><!-- ucd="ERROR" -->
+      <DESCRIPTION>Uncertainty on St</DESCRIPTION>
+    </FIELD>
+    <FIELD name="MajAxis" ucd="phys.angSize;meta.modelled" datatype="float" width="6" precision="1" unit="arcsec"><!-- ucd="EXTENSION_DIAM" -->
+      <DESCRIPTION>Fitted major axis</DESCRIPTION>
+    </FIELD>
+    <FIELD name="MinAxis" ucd="phys.angSize;meta.modelled" datatype="float" width="5" precision="1" unit="arcsec"><!-- ucd="EXTENSION_DIAM" -->
+      <DESCRIPTION>Fitted minor axis</DESCRIPTION>
+    </FIELD>
+    <FIELD name="PA" ucd="pos.posAng;meta.modelled" datatype="float" width="5" precision="1" unit="deg"><!-- ucd="POS_POS-ANG" -->
+      <DESCRIPTION>Fitted major axis position angle (N to E)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Mosaic" ucd="obs.image" datatype="char" arraysize="8"><!-- ucd="ID_IMAGE" -->
+      <DESCRIPTION>Mosaic in which the source appears ({\fg{blue3}the link gives an access to the {\bf FITS} image}) (3)</DESCRIPTION>
+      <LINK content-type="image/fits" title="Image" gref="SUMSS.fits,w Extragalactic ${Mosaic}"/>
+    </FIELD>
+    <FIELD name="Nm" ucd="meta.number" datatype="unsignedByte" width="1"><!-- ucd="NUMBER" -->
+      <DESCRIPTION>Number of mosaics with the source (4)</DESCRIPTION>
+    </FIELD>
+
+<!--  EMPTY result, no DATA part  -->
+
+</TABLE>
+</RESOURCE>
+</VOTABLE>

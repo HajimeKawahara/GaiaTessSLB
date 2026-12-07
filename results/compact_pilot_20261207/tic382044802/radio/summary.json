@@ -1,0 +1,289 @@
+{
+  "target": "TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "match_radius_arcsec": 10,
+  "search_radius_arcsec": 300,
+  "catalogues": [
+    {
+      "catalogue": "racs_low",
+      "table": "J_other_PASA_38_58_galcut",
+      "rows_within_300_arcsec": 1,
+      "matches_within_10_arcsec": 0,
+      "nearest": {
+        "_r": "121.989",
+        "recno": "508986",
+        "RACS-DR1": "J051709.5-563330",
+        "ID": "RACS_0517-56A_4795",
+        "Tile": "RACS_0517-56A",
+        "SBID": "8673",
+        "MJD": "58609.36562",
+        "Ng": "1",
+        "RAJ2000": "79.289862",
+        "DEJ2000": "-56.558349",
+        "e_RAJ2000": "0.44",
+        "e_DEJ2000": "0.52",
+        "Ftot": "5.871",
+        "e_Ftot": "0.416",
+        "s_Ftot": "1.001",
+        "Fpk": "5.184",
+        "e_Fpk": "0.221",
+        "amaj": "27.76",
+        "e_amaj": "1.23",
+        "bmin": "25.5",
+        "e_bmin": "1.04",
+        "PA": "173.99",
+        "e_PA": "21.37",
+        "amaj0": "12.06",
+        "e_amaj0": "1.23",
+        "bmin0": "5.03",
+        "e_bmin0": "1.04",
+        "PA0": "173.99",
+        "e_PA0": "21.37",
+        "Mult": "S",
+        "Sep": "0.2609",
+        "Noise": "0.215",
+        "GLON": "264.744229",
+        "GLAT": "-35.212592",
+        "Flag": "-"
+      }
+    },
+    {
+      "catalogue": "racs_low",
+      "table": "J_other_PASA_38_58_galreg",
+      "rows_within_300_arcsec": 0,
+      "matches_within_10_arcsec": 0,
+      "nearest": null
+    },
+    {
+      "catalogue": "racs_low",
+      "table": "J_other_PASA_38_58_gausscut",
+      "rows_within_300_arcsec": 1,
+      "matches_within_10_arcsec": 0,
+      "nearest": {
+        "_r": "121.989",
+        "recno": "590562",
+        "GID": "RACS_0517-56A_5428",
+        "ID": "RACS_0517-56A_4795",
+        "Tile": "RACS_0517-56A",
+        "SBID": "8673",
+        "MJD": "58609.36562",
+        "Ng": "1",
+        "RAJ2000": "79.289862",
+        "DEJ2000": "-56.558349",
+        "e_RAJ2000": "0.44",
+        "e_DEJ2000": "0.52",
+        "Fgauss": "5.871",
+        "e_Fgauss": "0.416",
+        "s_Fgauss": "1.001",
+        "Ftot": "5.871",
+        "e_Ftot": "0.416",
+        "s_Ftot": "1.001",
+        "Fpk": "5.184",
+        "e_Fpk": "0.221",
+        "amaj": "27.76",
+        "e_amaj": "1.23",
+        "bmin": "25.5",
+        "e_bmin": "1.04",
+        "PA": "173.99",
+        "e_PA": "21.37",
+        "amaj0": "12.06",
+        "e_amaj0": "1.23",
+        "bmin0": "5.03",
+        "e_bmin0": "1.04",
+        "PA0": "173.99",
+        "e_PA0": "21.37",
+        "Mult": "S",
+        "Sep": "0.2609",
+        "Noise": "0.215",
+        "GLON": "264.744229",
+        "GLAT": "-35.212592"
+      }
+    },
+    {
+      "catalogue": "racs_low",
+      "table": "J_other_PASA_38_58_gaussreg",
+      "rows_within_300_arcsec": 0,
+      "matches_within_10_arcsec": 0,
+      "nearest": null
+    },
+    {
+      "catalogue": "racs_mid",
+      "table": "J_other_PASA_41_3_sourcesm",
+      "rows_within_300_arcsec": 2,
+      "matches_within_10_arcsec": 0,
+      "nearest": {
+        "_r": "122.114",
+        "RACS-MID1": "RACS-MID J051709.6-563332",
+        "RAJ2000": "79.28996",
+        "DEJ2000": "-56.558864",
+        "DEdegc": "-56.55888",
+        "Ftot": "4.52",
+        "Fpeak": "3.12",
+        "Maj": "15.2",
+        "Min": "8.85",
+        "PA": "2.1",
+        "SCode": "M",
+        "NGauss": "2",
+        "Flag": "1"
+      }
+    },
+    {
+      "catalogue": "racs_mid",
+      "table": "J_other_PASA_41_3_gcompsm",
+      "rows_within_300_arcsec": 3,
+      "matches_within_10_arcsec": 0,
+      "nearest": {
+        "_r": "121.69",
+        "SourceID": "RACS_0506-55_1248",
+        "RAJ2000": "79.289999",
+        "DEJ2000": "-56.558295",
+        "DEdegc": "-56.55831",
+        "Ftot": "3.64",
+        "Fpeak": "3.2",
+        "Maj": "11.25",
+        "Min": "10.37",
+        "PA": "172.0",
+        "SCode": "M",
+        "Flag": "1"
+      }
+    },
+    {
+      "catalogue": "sumss",
+      "table": "VIII_81B_sumss212",
+      "rows_within_300_arcsec": 0,
+      "matches_within_10_arcsec": 0,
+      "nearest": null
+    },
+    {
+      "catalogue": "pulsars",
+      "table": "B_psr_psr",
+      "rows_within_300_arcsec": 0,
+      "matches_within_10_arcsec": 0,
+      "nearest": null
+    }
+  ],
+  "atnf": {
+    "version": "#CATALOGUE 2.9.0",
+    "total_entries": 4503,
+    "usable_positions": 4503,
+    "skipped": [],
+    "nearest": [
+      {
+        "name": "J0600-5756",
+        "separation_arcsec": 21680.430303091114,
+        "ra_deg": 90.19374999999998,
+        "dec_deg": -57.94833333333333
+      },
+      {
+        "name": "J0457-6337",
+        "separation_arcsec": 27016.628543665185,
+        "ra_deg": 74.28245833333332,
+        "dec_deg": -63.62511111111111
+      },
+      {
+        "name": "J0511-6508",
+        "separation_arcsec": 31016.90584304727,
+        "ra_deg": 77.98543718833332,
+        "dec_deg": -65.14344198611111
+      },
+      {
+        "name": "J0621-55",
+        "separation_arcsec": 31568.43248407836,
+        "ra_deg": 95.17499999999998,
+        "dec_deg": -56.083333333333336
+      },
+      {
+        "name": "J0505-6530_P",
+        "separation_arcsec": 32675.45655779862,
+        "ra_deg": 76.31574999999998,
+        "dec_deg": -65.51221944444444
+      }
+    ],
+    "matches_within_300_arcsec": [],
+    "caveat": "Positions at catalogue epochs; no pulsation time-series search or flux upper limit."
+  },
+  "images": [
+    {
+      "band": "RACS-low",
+      "frequency_MHz": 887.5,
+      "epoch_year_approximate": 2019.5,
+      "center_value_native": -1.578111855859076e-05,
+      "background_native": -1.059014266502345e-05,
+      "rms_native": 0.00015259412130713923,
+      "center_snr": -0.03401819053775335,
+      "max_pixel_snr_within_10_arcsec": 2.00279574651859,
+      "peak_within_10_arcsec": {
+        "ra_deg": 79.34553318218092,
+        "dec_deg": -56.552819274350796,
+        "west_arcsec": 9.940471804081252,
+        "north_arcsec": -0.06426621208636894,
+        "separation_arcsec": 9.940679545873628,
+        "other_band_snr": 0.4708042303314207
+      },
+      "finite_fraction": 1.0,
+      "background_pixels": 64938,
+      "annulus_sensitivity": [
+        {
+          "inner_arcsec": 45,
+          "outer_arcsec": 180,
+          "center_snr": 0.05103406673077219,
+          "rms_native": 0.00014884760499729414
+        },
+        {
+          "inner_arcsec": 90,
+          "outer_arcsec": 300,
+          "center_snr": -0.04526008204127843,
+          "rms_native": 0.000152651423088201
+        }
+      ],
+      "BUNIT": null,
+      "calibrated_flux_limit_mJy": null,
+      "caveat": "HiPS resampling correlates pixels. BUNIT/beam are absent; native pixel values are not promoted to a calibrated flux-density upper limit."
+    },
+    {
+      "band": "RACS-mid",
+      "frequency_MHz": 1367.5,
+      "epoch_year_approximate": 2021.5,
+      "center_value_native": -8.487068659577132e-06,
+      "background_native": -3.0354999580595177e-06,
+      "rms_native": 0.00014608382721571515,
+      "center_snr": -0.03731808513934632,
+      "max_pixel_snr_within_10_arcsec": 3.3589162027322166,
+      "peak_within_10_arcsec": {
+        "ra_deg": 79.35351636918656,
+        "dec_deg": -56.554469340316565,
+        "west_arcsec": -5.859087979260032,
+        "north_arcsec": -6.068539711043947,
+        "separation_arcsec": 8.435406698744687,
+        "other_band_snr": -1.2105608570578419
+      },
+      "finite_fraction": 1.0,
+      "background_pixels": 64939,
+      "annulus_sensitivity": [
+        {
+          "inner_arcsec": 45,
+          "outer_arcsec": 180,
+          "center_snr": -0.044385742021189306,
+          "rms_native": 0.0001443683477969918
+        },
+        {
+          "inner_arcsec": 90,
+          "outer_arcsec": 300,
+          "center_snr": -0.03838971744624012,
+          "rms_native": 0.00014625593395192087
+        }
+      ],
+      "BUNIT": null,
+      "calibrated_flux_limit_mJy": null,
+      "caveat": "HiPS resampling correlates pixels. BUNIT/beam are absent; native pixel values are not promoted to a calibrated flux-density upper limit."
+    }
+  ],
+  "conclusion": "No positional radio-continuum counterpart or catalogued pulsar identified; no significant positive signal at the target in the two inspected RACS HiPS maps.",
+  "weak_nearby_feature": "A 3.36 local-RMS pixel occurs about 8.5 arcsec from the star in RACS-mid. It is not a catalogue detection or a secure positional counterpart; inspect its cross-band value in the image measurements.",
+  "scope": "RACS-low1, RACS-mid1, SUMSS and the downloaded ATNF catalogue. Not an exhaustive all-epoch radio search.",
+  "ns_interpretation": "Non-detection does not exclude an NS companion: beaming, radio-quiet states, absorption, intermittency and finite continuum sensitivity remain possible. No radio pulsation search was performed.",
+  "not_covered": [
+    "NVSS and VLASS do not cover this declination."
+  ],
+  "reproduction": "Run .venv/bin/python inspect_382044802_radio.py with saved inputs."
+}

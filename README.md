@@ -104,6 +104,63 @@ retains all 38 epochs and gives 361 ppm at radius 1.6 pixels and 343 ppm at radi
 3.5 pixels, with sector-bootstrap scatter of 47 and 42 ppm. Self-lensing,
 companion type and novelty remain unconfirmed.
 
+### SED and radio follow-up of TIC 382044802
+
+The [SED figure](results/compact_pilot_20261207/tic382044802/sed/sed.png) compares
+TIC/Tycho optical, Gaia DR3, 2MASS and AllWISE photometry with a CK04 atmosphere.
+Only the optical and 2MASS bands enter the fit; all four WISE bands are held out.
+The conditional photosphere fit gives **6639 K**, **1.603 solar radii** and
+**Av = 0.040 mag**, using the Gaia DR4 parallax and the stated temperature/dust
+priors. A 2% model/calibration floor is included. Synthetic photometry integrates
+the SVO bandpasses against the atmosphere and CALSPEC Vega. The sparse CK04
+10--20 micron interval uses log-log continuum interpolation, independently
+checked against an analytic spectrum.
+
+| Band | Observed flux | Photosphere | Observed/model | Excess significance |
+| --- | --- | --- | --- | --- |
+| W3 | 8.684 +/- 0.176 mJy | 8.557 mJy | 1.015 | +0.44 sigma |
+| W4 | 3.388 +/- 0.537 mJy | 2.270 mJy | 1.493 | +2.07 sigma |
+
+**No secure infrared excess is established.** The W4 elevation remains marginal
+in metallicity, gravity, error-floor and near-IR-normalization checks. W1 has a
+large reported error and 1% saturated pixels. AllWISE has `cc_flags=0000` and
+`ext_flg=0`; the nearest other resolved entry is 33.7 arcsec away, but unresolved
+blends/backgrounds remain possible. W4 is a S/N 6.3 detection, not an upper limit.
+There is no GALEX AIS match within 30 arcsec; no UV flux limit is inferred without
+coverage/sensitivity information. See the [photometry table](results/compact_pilot_20261207/tic382044802/sed/photometry.csv)
+and [SED result and sensitivities](results/compact_pilot_20261207/tic382044802/sed/summary.json).
+
+The [radio images](results/compact_pilot_20261207/tic382044802/radio/radio_images.png)
+and [radio record](results/compact_pilot_20261207/tic382044802/radio/summary.json)
+show **no secure radio counterpart**. RACS-low1 (887.5 MHz), RACS-mid1 (1367.5 MHz)
+and SUMSS (843 MHz) have no catalogue match within 10 arcsec; the nearest RACS
+source is about 122 arcsec away. The two RACS images give target-position values
+of -0.034 and -0.037 local RMS. A displaced mid-band pixel reaches 3.36 RMS at
+8.44 arcsec, but the low-band value there is -1.21 RMS; this weak feature is
+retained explicitly. ATNF **2.9.0**, with all **4503** positions parsed, has no
+pulsar within 5 arcmin. This is a continuum/catalogue check, not a pulsation search.
+The HiPS products omit beam/BUNIT metadata, so no calibrated flux-density limit
+is claimed. **These non-detections do not exclude an NS companion.**
+
+Original catalogue responses, request URLs, atmosphere/filter files and radio
+cutouts are stored under `data/raw/candidate_382044802_sed/` and
+`data/raw/candidate_382044802_radio/`. Run the following with the project's
+NumPy/SciPy/Astropy/Matplotlib environment; no new dependency is required:
+
+```bash
+python inspect_382044802_sed.py
+python inspect_382044802_radio.py
+python validate_382044802_followup.py
+```
+
+The [MCEG follow-up contract](mceg/contracts/tic382044802_followup.yaml) records
+these findings together with the per-event centroids and real 2MASS sky panel.
+It uses schema 0.6 / Core 0.1.1, verified against upstream main on 2026-12-07.
+The [review](mceg/evidence/20261207/tic382044802/review.json) and
+[18-check verification](mceg/evidence/20261207/tic382044802/validation.json) retain
+all limitations. The candidate's physical identity remains **unknown** in this
+record. No TIC 272090787 model support is transferred to this target.
+
 ## Current results
 
 The saved production fit combines **8 TESS pulse windows + 4 occultation

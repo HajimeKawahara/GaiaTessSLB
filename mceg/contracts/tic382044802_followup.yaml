@@ -1,0 +1,462 @@
+schema_version: '0.6'
+model:
+  id: gaiatessslb.tic382044802.followup
+  name: TIC 382044802 observational follow-up
+  description: Per-event TESS centroid provenance, real 2MASS image, photosphere/excess analysis and archival radio
+    checks.
+  implementation: &id001
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:tic382044802-followup-20261207
+    entry_points:
+    - inspect_382044802_event_centroids.py:main
+    - plot_382044802_pixel_field.py:main
+    - inspect_382044802_sed.py:main
+    - inspect_382044802_radio.py:main
+assumptions:
+- statement: The photosphere calculation treats the optical/near-IR source as a single star and reserves all WISE
+    bands for prediction checks.
+  evidence:
+  - sed_products
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Pinned saved products and the explicit follow-up checks.
+  conditions:
+  - Use the recorded target, input hashes, filters, atmosphere grid and radio query/image epochs.
+  evidence:
+  - followup_checks
+limitations:
+- statement: Companion identity and the origin of every pulse remain unknown; radio silence does not exclude an
+    NS and no UV constraint is established.
+  evidence:
+  - pixel_products
+  - sed_products
+  - radio_products
+claims:
+- id: pixel_record
+  revision: '1'
+  kind: numerical_verification
+  statement: The retained per-event centroid record is consistent with its historical checks and retains discrepant
+    events.
+  scope: Saved historical numerical evidence; not a fresh PRF rerun or a globally calibrated false-alarm probability.
+- id: sky_context
+  revision: '1'
+  kind: numerical_verification
+  statement: The added sky panel uses actual 2MASS data with recorded WCS and scale and matches the manuscript copy.
+  scope: Image provenance and presentation at the pinned Figure 1 snapshot.
+- id: sed_check
+  revision: '1'
+  kind: numerical_verification
+  statement: The specified single-photosphere check yields no >=3-sigma positive W3/W4 excess.
+  scope: Conditional SED residual calculation, not proof that no excess exists at any wavelength or epoch.
+- id: radio_check
+  revision: '1'
+  kind: numerical_verification
+  statement: The specified archival radio checks identify no secure counterpart or known nearby pulsar.
+  scope: Listed radio catalogues and two continuum image epochs only; no time-domain pulsation search.
+- id: physical_identity
+  revision: '1'
+  kind: physical_validation
+  statement: The TESS pulses are localized securely on this star and the companion type is established.
+  scope: TIC 382044802 companion nature and source association; distinct from the fitted TIC 272090787 system.
+evidence:
+- id: pixel_products
+  kind: observation
+  summary: 35 individual TESS pulse centroids and 67 injections per event; retain S32/S39 outliers.
+  sources:
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv
+  scope: Historical analysis at commit 401c670; saved products reviewed here, not a new pixel refit.
+  artifacts:
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json
+    sha256: 8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json
+    sha256: b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json
+    sha256: 82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv
+    sha256: da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3
+  provenance:
+    role: primary
+    location: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+- id: sky_products
+  kind: observation
+  summary: Real 1999-11-09 2MASS J-band mosaic, proper-motion-adjusted center, 21 arcsec TESS scale and manuscript
+    figure.
+  sources:
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
+  - results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf
+  - data/raw/tic382044802_2mass/retrieval.json
+  scope: Image provenance and scale/WCS checks only; not a photometric or companion measurement.
+  artifacts:
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
+    sha256: ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7
+  - source: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf
+    sha256: baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7
+  - source: data/raw/tic382044802_2mass/retrieval.json
+    sha256: 74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22
+  provenance:
+    role: primary
+    location: results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+- id: sed_products
+  kind: observation
+  summary: Optical/2MASS photosphere fits; W3 +0.44 sigma and W4 +2.07 sigma when WISE is held out.
+  sources:
+  - results/compact_pilot_20261207/tic382044802/sed/summary.json
+  - results/compact_pilot_20261207/tic382044802/sed/photometry.csv
+  - results/compact_pilot_20261207/tic382044802/sed/inputs.json
+  scope: CK04 single-star atmosphere with stated priors, 2% calibration/model floor and sensitivity fits; no UV
+    upper limit.
+  artifacts:
+  - source: results/compact_pilot_20261207/tic382044802/sed/summary.json
+    sha256: 704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712
+  - source: results/compact_pilot_20261207/tic382044802/sed/photometry.csv
+    sha256: 6886af403c2f6860e57a02dbe7abe3fdfc3492e5ca2315cbacf14aa932a108b4
+  - source: results/compact_pilot_20261207/tic382044802/sed/inputs.json
+    sha256: 63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa
+  provenance:
+    role: primary
+    location: results/compact_pilot_20261207/tic382044802/sed/summary.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+- id: radio_products
+  kind: observation
+  summary: No secure catalogue or map counterpart; no known ATNF pulsar nearby; retain the displaced 3.36-RMS mid-band
+    pixel.
+  sources:
+  - results/compact_pilot_20261207/tic382044802/radio/summary.json
+  - results/compact_pilot_20261207/tic382044802/radio/inputs.json
+  scope: RACS-low1/mid1 continuum images, RACS/SUMSS catalogues, ATNF 2.9.0; not a pulsation search or NS exclusion.
+  artifacts:
+  - source: results/compact_pilot_20261207/tic382044802/radio/summary.json
+    sha256: a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6
+  - source: results/compact_pilot_20261207/tic382044802/radio/inputs.json
+    sha256: 058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3
+  provenance:
+    role: primary
+    location: results/compact_pilot_20261207/tic382044802/radio/summary.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+- id: followup_checks
+  kind: numerical_test
+  summary: 18 explicit saved-input, interpolation, flux-unit, query and figure checks passed.
+  sources:
+  - mceg/evidence/20261207/tic382044802/validation.json
+  - validate_382044802_followup.py
+  scope: Numerical and data-integrity checks only; historical pixel validation is inspected rather than rerun.
+  artifacts:
+  - source: mceg/evidence/20261207/tic382044802/validation.json
+    sha256: 2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1
+  - source: validate_382044802_followup.py
+    sha256: 73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261207/tic382044802/validation.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+    derived_from:
+    - evidence: pixel_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: sky_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: sed_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: radio_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+  result: passed
+- id: followup_review
+  kind: implementation
+  summary: Joint record of the target-specific findings, decisions and limitations.
+  sources:
+  - mceg/evidence/20261207/tic382044802/review.json
+  - mceg/evidence/20261207/tic382044802/toolchain.json
+  scope: TIC 382044802 only; do not transfer TIC 272090787 physical-model support.
+  artifacts:
+  - source: mceg/evidence/20261207/tic382044802/review.json
+    sha256: e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c
+  - source: mceg/evidence/20261207/tic382044802/toolchain.json
+    sha256: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261207/tic382044802/review.json
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+    derived_from:
+    - evidence: pixel_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: sky_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: sed_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+    - evidence: radio_products
+      comparison: consistent
+      note: The check/review explicitly inspects the saved products and preserves their scope and limitations.
+- id: method_sources
+  kind: literature
+  summary: Kawahara pixel method, CK04 model normalization, WISE calibration, 2MASS data and radio catalogue sources.
+  sources:
+  - https://arxiv.org/html/1801.07874#A1
+  - https://doi.org/10.26131/IRSA121
+  - https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/castelli-and-kurucz-atlas
+  - https://irsa.ipac.caltech.edu/data/WISE/docs/release/All-Sky/expsup/sec4_4h.html
+  - https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/38.58
+  - https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/41.3
+  - https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz
+  scope: Method/data sources; the retrieved catalogue rows and images, not literature alone, determine the target
+    results.
+  artifacts: []
+  provenance:
+    role: primary
+    location: https://arxiv.org/html/1801.07874#A1
+    inspection: inspected
+    note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+subjects:
+- id: followup_snapshot
+  implementation: *id001
+  selected_files:
+    data/raw/candidate_382044802_radio/atnf.request.json: 7ea1386072154c6e5a5cfd53f6ed87671f3f1fdda7fe5c951bd1dd6608569e94
+    data/raw/candidate_382044802_radio/casda_obscore.xml: edc00e70c585da68c509e180ebccd5699b3240a81ed66b002cb00713fb77703c
+    data/raw/candidate_382044802_radio/casda_obscore.xml.request.json: 979134299705b36c0d84abab4f9f30c2311fa278a236ea64150f06c9e837c0eb
+    data/raw/candidate_382044802_radio/psrcat.db: bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f
+    data/raw/candidate_382044802_radio/pulsars.request.json: 4374d5c5029fe86d2b8a5d87789cd0f6fd74fdc6b4138d2a7b9367c66849da2e
+    data/raw/candidate_382044802_radio/pulsars.xml: 691107ec6b47d9c862b54d7458f0ef0ccf1f431a1f4193a9d37809849875c993
+    data/raw/candidate_382044802_radio/racs_hips_discovery.json: ba2a0f889f333ed9992ae91d90f9a0d688440a9ec71ce828275b1c46cade2ba0
+    data/raw/candidate_382044802_radio/racs_low.fits: 673c94c1d7d5c41f3512b2e89d6c494378589c50600e28ca24abf2851f4703ed
+    data/raw/candidate_382044802_radio/racs_low.properties: d44be8b96c7457bc8df0c63c73e851b065e839c66c443974d201d01f74ca711a
+    data/raw/candidate_382044802_radio/racs_low.properties.request.json: cdaec73b1fccdfbfb88ca88ee2ea57995995961fc99f745ce5cdc1f29b19810e
+    data/raw/candidate_382044802_radio/racs_low.request.json: 6a5fc7e6e3ea947f611d93e8f3f1cb93a44e5e294680573b4db515ae04c7a584
+    data/raw/candidate_382044802_radio/racs_low.xml: c94711c17bd1b37f1ea7bcf0a0be5900ac4ae884068c44a79e7a75927e53d434
+    data/raw/candidate_382044802_radio/racs_low_image.request.json: 5b467220cca693ebde322bd99a95baf0b2931182b9a4e8e491b602179e4adfeb
+    data/raw/candidate_382044802_radio/racs_mid.fits: 4af13e79a81c4dd60e28a379436358041bb04b8921fec8c1673df8b6fb58c958
+    data/raw/candidate_382044802_radio/racs_mid.properties: d4bc34c82cb7e6a62413716ba655dea44d53336cfef0070cbc2df93c351104ce
+    data/raw/candidate_382044802_radio/racs_mid.properties.request.json: f644c30de7c8fca8971e06a3e4bb3ea549a919734f5d7fb8cc041654caa57b28
+    data/raw/candidate_382044802_radio/racs_mid.request.json: 60f2814d6d79f7a702c678bb10413cf263f67c899e265d783f5902629b2839bf
+    data/raw/candidate_382044802_radio/racs_mid.xml: 600a692cba442a508b0e5fc68c45909f789662b6bb9d08019f8f9c14f7f5ab6a
+    data/raw/candidate_382044802_radio/racs_mid_image.request.json: d5d87cf2b9266879f3164156cc914a0843eef6e0c0756052f23b83c31d031645
+    data/raw/candidate_382044802_radio/sumss.request.json: 8ef38bfe120f54dc0f3d6aecb10660a4203476cdc9258eb0b7beeed25c3c0e5f
+    data/raw/candidate_382044802_radio/sumss.xml: 6387542254b7a823a953dfccc873724cb97f0d5f230e664dcfecfb49f2f309f0
+    data/raw/candidate_382044802_sed/allwise.csv: b0be8dfe981192839862c85c7234c0bd0592748647395258a39395c83c76d982
+    data/raw/candidate_382044802_sed/allwise.request.json: 5b9b01489ca2f21ab75ef6e393f2a6efc248b898bc97537d1885993d213683ca
+    data/raw/candidate_382044802_sed/alpha_lyr_stis_011.fits: 60aebf5c193223f69061cd176d6309730c3210051fffad0dd6ad44475199ceaa
+    data/raw/candidate_382044802_sed/ckm05_6000.fits: bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b
+    data/raw/candidate_382044802_sed/ckm05_6250.fits: b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b
+    data/raw/candidate_382044802_sed/ckm05_6500.fits: 245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc
+    data/raw/candidate_382044802_sed/ckm05_6750.fits: 64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9
+    data/raw/candidate_382044802_sed/ckm05_7000.fits: 28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c
+    data/raw/candidate_382044802_sed/ckm05_7250.fits: d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815
+    data/raw/candidate_382044802_sed/ckp00_6000.fits: d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19
+    data/raw/candidate_382044802_sed/ckp00_6250.fits: 9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571
+    data/raw/candidate_382044802_sed/ckp00_6500.fits: 40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb
+    data/raw/candidate_382044802_sed/ckp00_6750.fits: 6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6
+    data/raw/candidate_382044802_sed/ckp00_7000.fits: b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d
+    data/raw/candidate_382044802_sed/ckp00_7250.fits: 0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552
+    data/raw/candidate_382044802_sed/filter_B.xml: 887af6b6164fd2e41c5b17d450286819a4758b83e7a6b89bfe9bad73a28ee197
+    data/raw/candidate_382044802_sed/filter_BP.xml: 84bb0910753d4815c8638a0ea7a16cee8b75ede88ef4b188044f265afb2a5fd8
+    data/raw/candidate_382044802_sed/filter_G.xml: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+    data/raw/candidate_382044802_sed/filter_H.xml: 1d91e40c2943dcdc76226a7cdbbafaf7a23a8bd2a6395c2f14660d105702cf9f
+    data/raw/candidate_382044802_sed/filter_J.xml: b4ed648ed9dd575234e84322dac582e34f5cb069f53fcab58cf6e32a9b3cd17f
+    data/raw/candidate_382044802_sed/filter_Ks.xml: ac4009af55a5dabbebfc04a40440075d41c36aceb78da3f240a314b8998ec7ac
+    data/raw/candidate_382044802_sed/filter_RP.xml: d0c353d2d27eec571448fb90174d352f4ade323658049f9094ae626164a5c4b2
+    data/raw/candidate_382044802_sed/filter_V.xml: bbbbef8da2f3d074f2ab12307f6c85320d12e1a3306a27086c4564c227abacc6
+    data/raw/candidate_382044802_sed/filter_W1.xml: 68ca3cae986e6aaf00b9563e54bd4cee1460cc36d79bfdf03cd7f6faa7f3efb3
+    data/raw/candidate_382044802_sed/filter_W2.xml: 000513229c6c251be4f3f27b469a4e3775cd2751f9170756d74f6f059276f6a5
+    data/raw/candidate_382044802_sed/filter_W3.xml: 2754377f88124a7cb86c82bc23b651337c0d7a8115bbb89ea4e253c19f3d65c6
+    data/raw/candidate_382044802_sed/filter_W4.xml: 30c2da000768ae6b34d2a893016285f234e4a3220d90f6572e3f6a65abbb9a32
+    data/raw/candidate_382044802_sed/gaia_dr3.request.json: d53375541462fd8f9f0f4e74a0609416adb333162c4ef8d535c129d8707e597f
+    data/raw/candidate_382044802_sed/gaia_dr3.xml: da86893bd4ce717e53e1b59f10444616fd7c6f60860ab6b7c136fb205033416e
+    data/raw/candidate_382044802_sed/galex.request.json: d623a6f54f7ed7c6b52f3c0359cbd20302936e1af193ec27e6a340bc58935b70
+    data/raw/candidate_382044802_sed/galex.xml: 71548208fb2782cb7ae6a5056de8b0b984a80f3d1cf59f1226415bee50762523
+    data/raw/candidate_382044802_sed/model_filter_retrieval.json: 94e41f0b7632d89dae8ebdc63d4d13bd2fd88fa50e7ebce98e8b4421aa1d94fd
+    data/raw/candidate_382044802_sed/stellar_context.json: 2126ead0cf9000f1d348acdde7dc8e08f8071b03c3aade84d61366fa312950ba
+    data/raw/candidate_382044802_sed/twomass.csv: b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874
+    data/raw/candidate_382044802_sed/twomass.request.json: 3b6718df1379b993db8c2c66ea3fbe0b1c5970274bf3c286c9611c8ab5e4d6b3
+    data/raw/mast/tic_4763604543604790272.json: 9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd
+    data/raw/tic382044802_2mass/ji0720115.fits: 2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8
+    data/raw/tic382044802_2mass/ji0720127.fits: 33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da
+    inspect_382044802_event_centroids.py: a762bd28d72278bd9277d4bd4065bdc18e39d704234bfa66a8f1772e3a0593b9
+    inspect_382044802_radio.py: e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10
+    inspect_382044802_sed.py: 2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4
+    inspect_prf_centroids.py: 3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0
+    mceg/evidence/20261207/tic382044802/review.json: e99dfc345182a8f0c7171a3cc85ce5379b629ce3b54a7ee5aa0f18a729b5d49c
+    mceg/evidence/20261207/tic382044802/toolchain.json: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
+    mceg/evidence/20261207/tic382044802/validation.json: 2aad45c1d6e60cdd974f10fd4039e076ea98fdfc24c29fdad314dcfab9262cc1
+    plot_382044802_pixel_field.py: e28042ddde474b7f097bb52677e22188ecb7ac33c9f06e40730a9e3c0e28face
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json: b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf: baf549315b9d0ed447127d626bc949e8c4d03f46b6541944f1831d241c44c8b7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv: da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json: ff22c0979fb204d057bde62f6f766169023cde7b2904232627eb82adb0bdf5e7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json: 8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json: 82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675
+    results/compact_pilot_20261207/tic382044802/radio/inputs.json: 058f75dab87044e36a3fd34980111d5546a52eb85239cdbbb26f8ecb088ac6b3
+    results/compact_pilot_20261207/tic382044802/radio/summary.json: a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6
+    results/compact_pilot_20261207/tic382044802/sed/inputs.json: 63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa
+    results/compact_pilot_20261207/tic382044802/sed/summary.json: 704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712
+    validate_382044802_followup.py: 73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627
+contexts:
+- id: tic382044802_followup
+  scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
+  settings:
+    tic_id: '382044802'
+    gaia_source_id: '4763604543604790272'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.1.1
+    mceg_commit: 6ec17655c20e3afa36dd0ef3a1685647a491d475
+    wise_used_in_fit: false
+assessments:
+- id: pixel_record_review
+  kind: evidence_support
+  claim: pixel_record
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: saved_followup_review
+    revision: '1'
+    description: Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit
+      applicability limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - pixel_products
+  - followup_checks
+  reasons:
+  - 35 observed fits and 2345 mock fits succeeded in the recorded validation; 17 mock boundary fits were retained.
+  - 33/35 events lie within their own descriptive mock radial 95-percentile. S32 cycle 39 and S39 cycle 47 remain
+    in the products.
+- id: sky_context_review
+  kind: evidence_support
+  claim: sky_context
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: saved_followup_review
+    revision: '1'
+    description: Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit
+      applicability limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - sky_products
+  - followup_checks
+  reasons:
+  - Native 1 arcsec pixels; 21 arcsec TESS scale; north up and east right.
+  - Full display coverage, WCS round-trip error 1.46e-10 arcsec and identical project/manuscript figure hashes.
+- id: sed_check_review
+  kind: evidence_support
+  claim: sed_check
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: saved_followup_review
+    revision: '1'
+    description: Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit
+      applicability limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - sed_products
+  - followup_checks
+  - method_sources
+  reasons:
+  - 'Optical/2MASS-only fit: Teff 6639 K, R 1.603 solar, Av 0.040 mag; W3 ratio 1.015 and W4 ratio 1.493.'
+  - W4 residual is +2.07 sigma including prediction uncertainty; sensitivity fits retain a marginal ~2.0--2.1-sigma
+    residual.
+  - The coarse CK04 IR grid requires log-log interpolation; independent continuum integration checks pass at <0.2%.
+- id: radio_check_review
+  kind: evidence_support
+  claim: radio_check
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: saved_followup_review
+    revision: '1'
+    description: Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit
+      applicability limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - radio_products
+  - followup_checks
+  reasons:
+  - Zero catalogue matches within 10 arcsec; nearest RACS source is about 122 arcsec away.
+  - Target values are -0.034 and -0.037 local RMS in RACS-low/mid. The displaced 3.36-RMS mid pixel is 8.44 arcsec
+    away and is -1.21 RMS in the low map.
+  - All 4503 ATNF 2.9.0 positions were parsed; none within 300 arcsec. HiPS images do not provide a calibrated flux
+    upper limit.
+- id: physical_identity_review
+  kind: evidence_support
+  claim: physical_identity
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: saved_followup_review
+    revision: '1'
+    description: Inspect target-specific saved inputs/results, their recorded numerical checks and the explicit
+      applicability limits.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - pixel_products
+  - sed_products
+  - radio_products
+  - followup_review
+  reasons:
+  - Pixel outliers and unresolved-blend possibilities prevent unconditional on-target localization.
+  - A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. A target-specific joint
+    physical fit has not been performed.
+decisions:
+- id: followup_interpretation
+  revision: '1'
+  question: How should the candidate and diagnostic products be used?
+  scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
+  options:
+  - id: provisional
+    description: Use the per-event pixel method and observed sky panel; retain provisional source/companion status.
+  - id: confirmed
+    description: Treat source localization and compact companion type as established.
+  selected: provisional
+  reasons:
+  - The user selected the Kawahara-style individual-pulse method used for TIC 272090787.
+  - Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the
+    physical nature.
+  limitations:
+  - The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.
+  - No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record.
+  reconsider_when:
+  - Independent source-localization or target-specific joint orbital/light-curve modeling resolves the current uncertainty.
+  - Deeper calibrated infrared/radio data or a coherent pulse detection adds new evidence.
+  subject: followup_snapshot
+  context: tic382044802_followup
+  basis:
+  - kind: assessment
+    id: pixel_record_review
+    sha256: 4f03964cf83eabcd8095527965571af808f9f55cc01f93125d9a559ae660baa5
+  - kind: assessment
+    id: sky_context_review
+    sha256: cc92aeeead73e238404a764c0051c3e345101d33880b991b366ed240abcfedbd
+  - kind: assessment
+    id: sed_check_review
+    sha256: 2885184d131c45c65d35d1ac23cfb1ee4023d1d4e1aa3b6ab2a24c182443d8c7
+  - kind: assessment
+    id: radio_check_review
+    sha256: 33dc719a60a5256d91b2fbd8c1fd806ea7a5ee51ba35b90bd009b896b9dfdc23
+  - kind: assessment
+    id: physical_identity_review
+    sha256: 9201d33616ae7ab8dc29b52389750219767bf9524dd0b6bc7f8c835ae29f36e2

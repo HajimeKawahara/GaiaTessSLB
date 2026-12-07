@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-12-07T12:40:02.355822+00:00",
+  "upstream_repository": "https://github.com/HajimeKawahara/mceg",
+  "upstream_main_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "installed_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "core_version": "0.1.1",
+  "contract_schema": "0.6",
+  "environment": {
+    "mceg": "0.1.1",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4"
+  },
+  "verification": "git ls-remote upstream refs/heads/main; installed package pinned by mceg/requirements.txt",
+  "scope": "TIC 382044802 observational follow-up only; existing TIC 272090787 contracts are unchanged."
+}
