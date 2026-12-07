@@ -1,0 +1,93 @@
+{
+  "reviewed_utc": "2026-12-07T13:52:34.561194+00:00",
+  "target": "TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "source_commit_before_update": "c14c68fee474ffce915fbb8b5a6504faa4d6d842",
+  "audit": {
+    "existing_pixel_source_closure_files": 17,
+    "previously_unpinned_source_files": [
+      "archive.py",
+      "candidate_pixels.py",
+      "check_382044802_pixel_robustness.py",
+      "download_lcs.py",
+      "fetch_tess.py",
+      "finish_centroid_checks.py",
+      "finish_sample.py",
+      "inspect_382044802_pixels.py",
+      "inspect_secondary.py",
+      "inspect_secondary_pixels.py",
+      "pixel_vet.py",
+      "prepare_382044802_pixels.py",
+      "pulse_search.py",
+      "summarize_382044802_pixels.py"
+    ],
+    "new_validator": "validate_pixel_bundle.py",
+    "bundle_files": 330,
+    "code_already_versioned": true,
+    "raw_tess_sectors": 34,
+    "raw_tess_bytes": 387290880,
+    "omission_policy": "Keep original large TESS FITS/ZIP local; retain URLs, hashes and retrieval instructions. Keep small calibration/2MASS images and reduced products in Git.",
+    "manuscript_review": "manuscript_placeholder_review.json is now linked as historical editorial evidence; its recorded contract hash describes the earlier snapshot."
+  },
+  "changes": [
+    "Pin the complete 17-file local pixel source closure, saved per-event/sector inputs, small calibration images, retrieval manifest and reproduction instructions.",
+    "Require raw FITS and reduced NPZ to exist before reusing complete pixel metadata; otherwise restore/reduce the image.",
+    "Add a pixel-only pinned environment and an isolated tracked-input validation."
+  ],
+  "verification": {
+    "result": "passed",
+    "checks": [
+      {
+        "name": "tracked_bundle_hashes",
+        "passed": true,
+        "files": 330
+      },
+      {
+        "name": "python_sources_parse",
+        "passed": true,
+        "files": 18
+      },
+      {
+        "name": "large_tess_images_untracked",
+        "passed": true,
+        "files": 34
+      },
+      {
+        "name": "figure1_offline_reproduction",
+        "passed": true,
+        "png_sha256": "0bb686e174595f7f03117c4a70bbc6f51e363f71be0dd5a8bbdd932f27860fac",
+        "sky_context_equal": true,
+        "network": false,
+        "raw_tess_images": false
+      },
+      {
+        "name": "missing_fits_and_npz_cache_recovery",
+        "passed": true,
+        "sector": 1,
+        "fixture_sha256": "9e4e65b5a80d5644f8e170c72a5a1c03b01b18523386453250f1b6dff79a456b",
+        "fits_sha256": "1f61a3d07a9c9cc08e2f2b01ef58c7c62e08203e4e84bd03babd52cb4e9d87e8",
+        "arrays_agree_rtol": 1e-12,
+        "arrays_agree_atol": 1e-12,
+        "fresh_archive_download": false
+      }
+    ],
+    "validation_sha256": "b395bb8817d2095cd4f013184de407beb915efb1d22d6e29726ad90d38b3050f",
+    "manifest_sha256": "07a121464538134c1898b9056e425bbc56002eee972b1530066b2a7a10c82091"
+  },
+  "unchanged": {
+    "archived_per_event_json": 35,
+    "archived_mock_fits": 2345,
+    "figure_pdf_sha256": "061b810f72b1a759a7bfde6a3c11b91a3402abf3ff892b27495aa082f4ffae13",
+    "manuscript_commit": "90d6adbdc0c7c4863ad061bf118186cb1a3551a8",
+    "joint_model_contract_sha256": {
+      "mceg/contracts/joint_slb_jax.yaml": "8f53c9ec0195cf37c4a3689931b68d66233a8b652eff89e8234e11b312ddde39",
+      "mceg/contracts/joint_slb.yaml": "7d52e7bf06242b4138d97a73535f52cf9bb30835e244e6f0cc341ebde3ffc1a3"
+    }
+  },
+  "limitations": [
+    "No new 2345-injection PRF fit or live 34-sector MAST retrieval was performed.",
+    "The cache regression check uses the original local sector-1 ZIP as a transport fixture.",
+    "New archive-generated FITS can have different bytes; numerical reanalysis must use its new provenance.",
+    "Scientific pixel, SED and radio conclusions and the unknown physical source/companion assessment are unchanged."
+  ]
+}

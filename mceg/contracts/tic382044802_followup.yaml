@@ -6,12 +6,15 @@ model:
     checks.
   implementation: &id001
     repository: local:GaiaTessSLB
-    revision: source-sha256-snapshot:tic382044802-followup-20261207-figure-style-r2
+    revision: source-sha256-snapshot:tic382044802-followup-20261207-pixel-bundle-r3
     entry_points:
     - inspect_382044802_event_centroids.py:main
     - plot_382044802_pixel_field.py:main
     - inspect_382044802_sed.py:main
     - inspect_382044802_radio.py:main
+    - prepare_382044802_pixels.py:main
+    - inspect_382044802_pixels.py:main
+    - validate_pixel_bundle.py:main
 assumptions:
 - statement: The photosphere calculation treats the optical/near-IR source as a single star and reserves all WISE
     bands for prediction checks.
@@ -59,6 +62,13 @@ claims:
   kind: physical_validation
   statement: The TESS pulses are localized securely on this star and the companion type is established.
   scope: TIC 382044802 companion nature and source association; distinct from the fitted TIC 272090787 system.
+- id: pixel_bundle
+  revision: '1'
+  kind: numerical_verification
+  statement: The recorded tracked-file bundle reproduces Figure 1 offline, and the local-fixture check restores
+    missing pixel FITS/NPZ despite cached metadata.
+  scope: Recorded environment and inputs, 330 file hashes, 17 existing local sources plus the validator, and a sector-1
+    transport fixture; no fresh archive or full PRF refit claim.
 evidence:
 - id: pixel_products
   kind: observation
@@ -183,12 +193,16 @@ evidence:
   sources:
   - mceg/evidence/20261207/tic382044802/review.json
   - mceg/evidence/20261207/tic382044802/toolchain.json
-  scope: TIC 382044802 only; do not transfer TIC 272090787 physical-model support.
+  - mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json
+  scope: TIC 382044802 only; do not transfer TIC 272090787 physical-model support. The editorial review retains
+    the hashes of its earlier manuscript/contract snapshot.
   artifacts:
   - source: mceg/evidence/20261207/tic382044802/review.json
     sha256: b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d
   - source: mceg/evidence/20261207/tic382044802/toolchain.json
     sha256: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
+  - source: mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json
+    sha256: 67561bb717fa3ae4626dc1a5bb13f17c862b2152aec5956d58e8e02e253baa0d
   provenance:
     role: implementation
     location: mceg/evidence/20261207/tic382044802/review.json
@@ -226,10 +240,72 @@ evidence:
     location: https://arxiv.org/html/1801.07874#A1
     inspection: inspected
     note: Inspected saved records and the specifically described checks; no broader physical validation is implied.
+- id: pixel_bundle_sources
+  kind: implementation
+  summary: Complete pixel source/import closure, small saved products and omitted-image provenance are recorded.
+  sources:
+  - mceg/evidence/20261207/tic382044802/pixel_bundle_manifest.json
+  - mceg/evidence/20261207/tic382044802/pixel_bundle_review.json
+  - README_pixels.md
+  - requirements-pixels.txt
+  scope: Repository contents and retrieval provenance, not renewed physical-model support.
+  artifacts:
+  - source: mceg/evidence/20261207/tic382044802/pixel_bundle_manifest.json
+    sha256: 07a121464538134c1898b9056e425bbc56002eee972b1530066b2a7a10c82091
+  - source: mceg/evidence/20261207/tic382044802/pixel_bundle_review.json
+    sha256: 3ef4f5e0a6b5e89f971fe1e84d69cc2e69aed7a61af779b4e8d6e9585d26c853
+  - source: README_pixels.md
+    sha256: 0fd9f406bfc356785dc2537ffb208b79611e6fbd6453944f1c777623974de7f3
+  - source: requirements-pixels.txt
+    sha256: 3448d31fdb1c9c217266326565caca0b200ede95146ca02d76795c2c3688bb4d
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261207/tic382044802/pixel_bundle_manifest.json
+    inspection: inspected
+    note: Inspected repository files and the explicitly scoped reproduction checks.
+    derived_from:
+    - evidence: pixel_products
+      comparison: consistent
+      note: Retains the archived numerical products and their stated interpretation limits.
+    - evidence: sky_products
+      comparison: consistent
+      note: Retains the archived numerical products and their stated interpretation limits.
+- id: pixel_bundle_checks
+  kind: numerical_test
+  summary: 'Five checks passed: tracked hashes, Python parsing, large-image exclusion, offline Figure 1 equality,
+    and missing FITS/NPZ recovery.'
+  sources:
+  - mceg/evidence/20261207/tic382044802/pixel_bundle_validation.json
+  - validate_pixel_bundle.py
+  scope: Temporary tracked-input checkout, no live archive call, original sector-1 ZIP fixture; no full PRF refit.
+  artifacts:
+  - source: mceg/evidence/20261207/tic382044802/pixel_bundle_validation.json
+    sha256: b395bb8817d2095cd4f013184de407beb915efb1d22d6e29726ad90d38b3050f
+  - source: validate_pixel_bundle.py
+    sha256: a2745d6e35b2bf5a014deee7d22c7887a3455ba1c55ad5b6a2962b4a564ee25a
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261207/tic382044802/pixel_bundle_validation.json
+    inspection: inspected
+    note: Inspected repository files and the explicitly scoped reproduction checks.
+    derived_from:
+    - evidence: pixel_products
+      comparison: consistent
+      note: Retains the archived numerical products and their stated interpretation limits.
+    - evidence: sky_products
+      comparison: consistent
+      note: Retains the archived numerical products and their stated interpretation limits.
+  result: passed
 subjects:
 - id: followup_snapshot
   implementation: *id001
   selected_files:
+    README_pixels.md: 0fd9f406bfc356785dc2537ffb208b79611e6fbd6453944f1c777623974de7f3
+    archive.py: c46b4c91a8d9a71109f82016caf223c1b06f3ece8ef0ee7e8fc9496754e001d4
+    candidate_pixels.py: 5e2df9d0ad8cde5c0ac72b7920b36a12f179d31d42e82d230ca8070bc806317c
+    check_382044802_pixel_robustness.py: 4c4f05e9b8d2d4f10560fc704b0560c68e2fd7ee988a03c3c6f36bc5cb8d0d5c
+    data/raw/candidate_382044802_pixel_neighbors.csv: 5d5cacf7a1bab29dc71ece4e33bc9dd7427e353e96a06c72d47ba824022c7910
+    data/raw/candidate_382044802_pixel_neighbors.request.json: f9bc7400a940570f799a658f80e847291e265dba877fa2374cd3a43cc40ed922
     data/raw/candidate_382044802_radio/atnf.request.json: 7ea1386072154c6e5a5cfd53f6ed87671f3f1fdda7fe5c951bd1dd6608569e94
     data/raw/candidate_382044802_radio/casda_obscore.xml: edc00e70c585da68c509e180ebccd5699b3240a81ed66b002cb00713fb77703c
     data/raw/candidate_382044802_radio/casda_obscore.xml.request.json: 979134299705b36c0d84abab4f9f30c2311fa278a236ea64150f06c9e837c0eb
@@ -287,19 +363,411 @@ subjects:
     data/raw/candidate_382044802_sed/twomass.csv: b3decc8c6e7727d3d43d90ca3ecf675478ffda43028978d6928fd159637dc874
     data/raw/candidate_382044802_sed/twomass.request.json: 3b6718df1379b993db8c2c66ea3fbe0b1c5970274bf3c286c9611c8ab5e4d6b3
     data/raw/mast/tic_4763604543604790272.json: 9a943cf083c4b3e265f52e008060c4855f5a589f48ff838813505d37938e50dd
+    data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row0513-col0557.fits: b9422ce1f743170c32e3bf395ba55bcaf2107b7533f1485d82d3f3cf5831e079
+    data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row0513-col1069.fits: 189c4ec1e405329af4da29ae51a9af870b4923132b4946b94124d5b8c9a643b4
+    data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row1025-col0557.fits: b67e75422c94f765ce5a95c0dbb511f6f5687fe6ae302b082509f69915491ba3
+    data/raw/prf/start_s0001/cam4_ccd1/tess2018243163601-prf-4-1-row1025-col1069.fits: a1d742036674af87e63fd40ff57d486d1e9cdbde29c545b70bf92c16a7cfae95
+    data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row1536-col1580.fits: 01a4e995a1dcf48e0b25c63f26819a19503c44ff6308e329814e3711e99b48cb
+    data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row1536-col2092.fits: ec47e1413479c1cd763d1ea6c052d5d0341d48708278c4ac80966964aa567e34
+    data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row2048-col1580.fits: 3ea382f5b4000250f4875813cf4b02c29b0d1701fcdab325e472eca26d94ceb0
+    data/raw/prf/start_s0001/cam4_ccd4/tess2018243163601-prf-4-4-row2048-col2092.fits: ad9f5f4008f016ad24bc78f4355c735814fab0733845adf2cda39b9e17a82c52
+    data/raw/prf/start_s0001_cam4_ccd1.html: c4669f6647b6da48bb3519375d8e0635d40171a10880688d852edc62260458ab
+    data/raw/prf/start_s0001_cam4_ccd4.html: d8271f735be7bb674f1f7daf30feb9c1bdd927b36ed8ef53c9b187e2ec8469ac
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col1069.fits: 9a36d9cf7ee8bb5bf7981ea5fb1819fd0df6d9b3e20c02a097dc211c5395a31e
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col1580.fits: 2312bc4159faedca92dd994ccacc1059aa552d86c1a0f98b23f3be22853cbad7
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0001-col2092.fits: 061b72b040b22330ffc27e4a173e568dfbf1734cccc6b386e91f70d95bb8080d
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col0557.fits: d2be3f28886f1fc9b5f606febe097ae0e16d1d34feb7ab3e1f18d5844edf9e80
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col1069.fits: b1857886049b09d3b969212202690c56f04d9b9dd719d922d0bad52390cb425f
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col1580.fits: 985af1a48e08cb5220f48116817c4fb222c8139db5a087eb254b09e4662fca66
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row0513-col2092.fits: 096b36538f243ff130adc39db3559f1221b2dd90e656e50de4850d62f22e58da
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col0045.fits: a56d3e29f1d7067def72ea74c1d9f835d29291eaaa7685a7d69fbe75c79d1072
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col0557.fits: e52206e2c478a3b473290ca136c96e2b4ad678cf14e70630081a31174e0c043c
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1025-col1069.fits: add9093a3efb0b2fc066793938fd698d0c59572455654b72678b73ec34ca11b0
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1536-col0045.fits: 63c9681a8da0ab57ca7ce58bd293bce5abe3db4b6916c726c023f5e143b0ef39
+    data/raw/prf/start_s0004/cam4_ccd1/tess2019107181902-prf-4-1-row1536-col0557.fits: d9e4804d9d02e8d34057837a9f2d3e838872d6736de93b4aa68efb443c6b7fe5
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col0045.fits: acfd1edeac63fe11d58de7521cb896a79208e15a72bc1b81573c8cd71156c14d
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col0557.fits: 15702f096a4bd522b5eee99113cb7b91ecadbd6e7eb3aaaa2ded8eac69df15a4
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col1069.fits: 6e385bfc3b721a7aaf1b5f75c4603e5020ef931244db7b4d3fb3b4d7f01b2b37
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col1580.fits: e0e8d3a4f77416c8c1ed860fc608fea8ff220c5b7378ba90e5f495e2d4118e05
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col0045.fits: bcc9672169185c11ff382ffbc1f7284ecdad74bb1c697eb18f04ec887ece7a33
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col0557.fits: 75244ecb65f4f3d48bcad34152d66f3156de2153facc48e3fc28e4cd05bb8cf4
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col1069.fits: c9e03cce46c8d810f0cab75f9da13cd3cf55a9ae81f757c33c44fa6d99af4259
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col1580.fits: ef6491b0960ec9829477ec2c9138d611c8d7651b6d371678df74120ca8de2f74
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1580.fits: 8b4fb1deafaa7e14fc4e31b8af5a3267d1570856dacb2da6b7d18860b222b58b
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col2092.fits: f00090f93954c751361dacf50aa7ce5f85d8318dd221fb2ae30621a547f300a4
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1580.fits: 9b6ab02a3db3196b04560575b8e5047040ad5e2fcd68860570cdeef97ea06f45
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col2092.fits: 66480ac8c98a485a39b5e068f40c6dc0aab4f7b1fbebcd78b52c5e3aa8142199
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row2048-col1580.fits: 5a716ba3abf084d690c29e3a3b5f0bf68259fb5c57fb49ebf5b971fa3beb7066
+    data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row2048-col2092.fits: 2053f9d2f82734ab269b44d4c50a734c07d7c895dbe6f4d9c8e68ec10bd340d7
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col1580.fits: 36b032fea076a90f10dc3245cec9daf83f36bc0ae61ca4d52d34d9291260f799
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col2092.fits: d0df6a800b2c2a76b6ced3a48238830e601e047b3aafde68dfe39945897c3ed1
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col1069.fits: 8c258a1f96d01db32f1bb8f9eb19d152e6b6d178e2c8ba1155294e1558a93b39
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col1580.fits: 95c2c1531fb66e2d865d161b127c447217397523f465c444f9cea5a0461c01a5
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col2092.fits: fe5ee3f655778bc3826949f13a06fce39e5227d072528f8e3157160e2f3640b4
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0045.fits: 61bcd37212ba3a9274a727f7bd9d30a7fa5c470e13407a4745f8c1008b20a80b
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col0557.fits: 762af8b39b475b4b9c2dfb11d701bf344f05470f0da1532785428a32fbaeb5a9
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col1069.fits: efa9d1656e02dbc79816ff45185630310bcd6e1ae71b4d8b1fed11c0095eb6d5
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1025-col1580.fits: 4397e7028ac60a6975998d94c23535b4ea507cd88d48549da9dfea31d11a52cc
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0045.fits: 6e3f6e5c043858a36a92ab5cfc431c29823906490894938e8102c6b6293b13e4
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row1536-col0557.fits: f5f20d198b04472c4e5357ac01eaeec5e6771c05dbf67c85d380834f220f2813
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row2048-col0045.fits: 3f333fcadab83dab112c176ca237b17f43373d7d82fb12973250512a2ae2ea3f
+    data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row2048-col0557.fits: c590532ab0ea98cf26b87a3d005b1b08ae739536bb0a33db494a26c9bae71f37
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col0557.fits: 92331121275d0ad03bbf6e19b7c73297684e9a97fdc42f19367716bedc7dfb26
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col1069.fits: 0a0f12963b8a7d34620fc55f6af27e7139d07e3e4bd1ab0b20dfb2da67a5b017
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col0557.fits: b9db4c4892291f286fdd6912a0927f5181f6063daf80942821a38592aa1afa40
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col1069.fits: e90805238d43a54cf4f017eb4c016c3d98aad54d047fa36584d3c6db0fd768f4
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col0557.fits: a5f67a77b9cd01e96852834b4389866c70db1e010b613aed701020c614ee47cf
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col1069.fits: f4fd317d0b63ec9b0b5a86feb43145728f2f899ed84971a1c59eb056cf744af2
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col1580.fits: 9c38ff1e60122a950522d5b31aaf2de4ec6f54042bedcf04ea663ca788eed495
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1025-col2092.fits: 47116287b219ef2a0c31c8a82c35bdf4963ba627c16ce03a4ebe65dc90299b73
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col1069.fits: 3e739d0574ddfa014ee9c823f21f82089fc9908baf2efb7b46c888681b84d5fd
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col1580.fits: f2141c52c9a527892cdbdc8df0f1ce6ccb31e21a93a49f0f5e666212d91d645b
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row1536-col2092.fits: bfb367fcb6944bc0b6a9914cad09464953bf5bcfbdc3e01816f2821239f7decb
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row2048-col1580.fits: 4db0ad3cde0d587e649c26656ecd85e948925e3d2c882c2d7fc4379ddb6fd791
+    data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row2048-col2092.fits: 10fd55f72c40cbbc43e7cc672c283935c2e5f68361242cc7644707dcab27bfa4
+    data/raw/prf/start_s0004_cam4_ccd1.html: 04182c35cc1ec2168785f8e28dc9b638b8f640bc9b13facff0f84b99f10322d4
+    data/raw/prf/start_s0004_cam4_ccd2.html: 91b58c7b983edb95ef6080d517314e9c28a3522d8fc614acd34178cb32aaf540
+    data/raw/prf/start_s0004_cam4_ccd3.html: 8cd41eb597a137689d37a5c39bb30f671aa68e8db29d1fd9395e3c46accd66ec
+    data/raw/prf/start_s0004_cam4_ccd4.html: 852acf3184667fa56c63acb2480918aecc63220d9799cf0ea2779f2487787f13
+    data/raw/tic382044802_2mass/image_search.tbl: a7a311671d7b8e3f017c0281ce2aff1f09029d2e1899dcb27fb8f321cc4e4e1d
     data/raw/tic382044802_2mass/ji0720115.fits: 2a98a1295d361e734522fb7ad3049ffff40b9b29864aa55e54d4f1b9445a1dd8
     data/raw/tic382044802_2mass/ji0720127.fits: 33c15b01b5b4fed5fe7772203601f577d890da992698f926846f191e6a9350da
+    data/raw/tic382044802_2mass/retrieval.json: 74e266269710184b296124e12b4fc2ff0c016ebb1f06cb6ed7e43417c463ef22
+    download_lcs.py: 8fc6e7e5c4a45a84c09ff54f344e1aaed2802268864b789cad25487e64d609a6
+    fetch_tess.py: 00ea6c2d42a343c7fc33ece14879ca1b768b001c7a7f0b3248edcf9f5755619a
+    finish_centroid_checks.py: aa2fdfd241c85b4b16f096801522fd0042ddb4ecf3a3bfb52299864597ec7afa
+    finish_sample.py: 8480c8602354a276ac1dcd552e571f5cfbb82110507f4fdc63553f00e1938f0e
     inspect_382044802_event_centroids.py: a55e674cf2b9bc2019d7e1c9cfefdfb263c0d3e2f1c9421521fcc1fa9fed8697
+    inspect_382044802_pixels.py: 7e80631138fe0013bb810d3feb48067a2a3637d31642a1465819770a675198d8
     inspect_382044802_radio.py: e4c8c5807c57f9dfbd5dbec0327ee6d24498f58ff45cd3251560d4db3cacda10
     inspect_382044802_sed.py: 2c7fc341fdb23def243aba4d2b315e01561d651428a5c469efcee74fec8e9ef4
     inspect_prf_centroids.py: 3788f636f7aba580713dc632e8e90661e187204acf87c83ec1db8f7a9961a7b0
+    inspect_secondary.py: 3654f0f1ff37805f9ce7a67fed716b7610b7db09927932bb2f30d2e9a4ec3642
+    inspect_secondary_pixels.py: 2e564280f7e167c9292168f9c9e6ad9b87835ebbadcc7c6c0d17e01a34591e56
+    mceg/evidence/20261207/tic382044802/figure_style_update.json: dcba682d7ec616dfd622843b009aa87bfe309e434cc539a9edaee325969bd255
+    mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json: 67561bb717fa3ae4626dc1a5bb13f17c862b2152aec5956d58e8e02e253baa0d
+    mceg/evidence/20261207/tic382044802/pixel_bundle_manifest.json: 07a121464538134c1898b9056e425bbc56002eee972b1530066b2a7a10c82091
+    mceg/evidence/20261207/tic382044802/pixel_bundle_review.json: 3ef4f5e0a6b5e89f971fe1e84d69cc2e69aed7a61af779b4e8d6e9585d26c853
+    mceg/evidence/20261207/tic382044802/pixel_bundle_validation.json: b395bb8817d2095cd4f013184de407beb915efb1d22d6e29726ad90d38b3050f
     mceg/evidence/20261207/tic382044802/review.json: b028dc3ba832c92a710ca2e6b6847800541075f0d92882a2057bc601983df21d
     mceg/evidence/20261207/tic382044802/toolchain.json: ce1560b434d8f1dec97f22ad0a3e7a38cf0258ec5fee98044fb11a5d854a769f
     mceg/evidence/20261207/tic382044802/validation.json: a65148cc23416c4c1ab82637ce63e0c03602ee674472c3b8c4381a8aadf0dd55
+    pixel_vet.py: 5a3a222aafb7f91cc2bcffc2517ea4518f947dd29289e6c9c421b19cbb67e2c6
     plot_382044802_pixel_field.py: 0794b51a8aa3c7c4f1e463ad927fb1abc80dd27fa01d6d641b4b827f07cbe5e5
+    prepare_382044802_pixels.py: de8ffc1dc3e11be3d4a4bece611ef37ec804324c8898de29415b35b6b7ccb5e2
+    pulse_search.py: d2b29b1437b7266c799f169866c1ca1421bac664f477f0b3168e8ebe7a414a6c
+    requirements-pixels.txt: 3448d31fdb1c9c217266326565caca0b200ede95146ca02d76795c2c3688bb4d
+    results/compact_pilot_20261207/gaia_parameters.csv: e801868de848a918b28d8bc420b4f717f83ad8e3de77828ad9fcf51d71aa8df1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0001_gaia4763604543604790272_compact_periodic_t1345.312566_d0.209394.json
+    : 276d7ce0d19854e8833a6da3b86ba506c32e9326c7ecdafc6d149731e000cfe1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0001_gaia4763604543604790272_compact_periodic_t1345.312566_d0.209394.npz
+    : cd801239cce7e45c3a3a4201f7d3e46d990de825c9350ceb333181e6fbafc5e0
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0003_gaia4763604543604790272_compact_periodic_t1388.723043_d0.209394.json
+    : 4e43eeef7bc32d2ed1778968232269f6a77544ebf36676314b31de0660333cf0
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0003_gaia4763604543604790272_compact_periodic_t1388.723043_d0.209394.npz
+    : 9261e8850341e37b02bc6ed12ec012d4703c0955fcee7acee1e2ecdc235b34d8
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0004_gaia4763604543604790272_compact_periodic_t1432.133521_d0.209394.json
+    : faa6ad174db0c91e324e9794083dd14a80c1ece9af1f42566b18caf70b9ec5f6
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0004_gaia4763604543604790272_compact_periodic_t1432.133521_d0.209394.npz
+    : 0bf4e3579f703789f370c72e00a3bd69baa8187543855e7284fe20fff8e01829
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0005_gaia4763604543604790272_compact_periodic_t1453.838760_d0.209394.json
+    : bd19270547f81cf42b12407ad879541b256254872c5b30e105b83757b2cb3d5d
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0005_gaia4763604543604790272_compact_periodic_t1453.838760_d0.209394.npz
+    : 857bbc169ff459ccee08e26e6fa9d8140886aea1497b41a203c089cbc58a65a8
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0006_gaia4763604543604790272_compact_periodic_t1475.543999_d0.209394.json
+    : a1b7bd9301b74d727d962e3503ed8ff863a070a2d682b436e667140025f07be1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0006_gaia4763604543604790272_compact_periodic_t1475.543999_d0.209394.npz
+    : 36291727e835c055939b5f65720b07d6003acc5c6f5b42ddeab6151ffa711b58
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0007_gaia4763604543604790272_compact_periodic_t1497.249238_d0.209394.json
+    : 56fb8c4b5a48fe22e2c6f32a32b3b467afd08f29fbe07592930a046b4a3b0fc8
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0007_gaia4763604543604790272_compact_periodic_t1497.249238_d0.209394.npz
+    : 2f0dd5ec16694b3506fe37a66880a7946720b64aca878b8336c34a41cb2afa45
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0008_gaia4763604543604790272_compact_periodic_t1518.954477_d0.209394.json
+    : d4f5c6d3898a317ad65d6b5c8134cee60a4f949a8eea2977125f31956b8e83c8
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0008_gaia4763604543604790272_compact_periodic_t1518.954477_d0.209394.npz
+    : 9003c014b188668a46fa76080ef36563ea1c400693caac64fb100e460ab54141
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0008_gaia4763604543604790272_compact_periodic_t1540.659716_d0.209394.json
+    : 0e06e53c082ecf9a65b5129ff41d21e11127dc748c9107545d61210f1f1aca76
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0008_gaia4763604543604790272_compact_periodic_t1540.659716_d0.209394.npz
+    : 77429ea3bfd490055b649dc560fde9fd1e77399b12398fbf3438c5f2f040ee14
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0009_gaia4763604543604790272_compact_periodic_t1562.364954_d0.209394.json
+    : 8a2fc754771f14abb72b2edd19859f428cca18802b35c9d23deaeaa125f71fe3
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0009_gaia4763604543604790272_compact_periodic_t1562.364954_d0.209394.npz
+    : b8207c3b22f2d85ed6ded9e3b7a6576ecc208243ea429a0100aa851117a0d4a9
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0011_gaia4763604543604790272_compact_periodic_t1605.775432_d0.209394.json
+    : 1540f02a75974d5c7d488a775882fd11f1c1c74fe59ef78094b26120256b48eb
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0011_gaia4763604543604790272_compact_periodic_t1605.775432_d0.209394.npz
+    : 7d1aea2894c92a8ebf34f2a90c2f85f31d7b08e060564152e8cf98f9bf87cf4a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0012_gaia4763604543604790272_compact_periodic_t1649.185910_d0.209394.json
+    : c93f10c1edc5501ba86d3470e3067646648a663683254b806dcf933e75f10003
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0012_gaia4763604543604790272_compact_periodic_t1649.185910_d0.209394.npz
+    : e1e31fc015359078bc1afd6233ffc8f547997281d410ac08e92ad74bfcb56b90
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0027_gaia4763604543604790272_compact_periodic_t2039.880209_d0.209394.json
+    : 266bd47c4979f41877dbb73693ac5b907d49986459184961f5fe07e137364334
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0027_gaia4763604543604790272_compact_periodic_t2039.880209_d0.209394.npz
+    : d34b2705215bf61bd399e239a60f1bcec17aa3527a73d85f99023987ce5a3452
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0028_gaia4763604543604790272_compact_periodic_t2083.290687_d0.209394.json
+    : c4fa498eb5e8af06388893360db5d9ffb58ec7ab1b526a4b4c00caa0ae2225f0
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0028_gaia4763604543604790272_compact_periodic_t2083.290687_d0.209394.npz
+    : b00f9a569d965eb3ebe092d9a9332e1539a42c11ca4988fed49fa595389643d9
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0029_gaia4763604543604790272_compact_periodic_t2104.995926_d0.209394.json
+    : 60f3b0d1d158446a5146eb7bae32acdffa4a9e4a7f8433992941cd22c2855fa3
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0029_gaia4763604543604790272_compact_periodic_t2104.995926_d0.209394.npz
+    : 9141aceef006e38d948cd68f44be343f4939f19414a260b40a072c63f266437a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0031_gaia4763604543604790272_compact_periodic_t2148.406404_d0.209394.json
+    : 91b781f25c8e977199b91742fa2ddfd7b25328d4f62abd8f098b281aa6de2d5c
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0031_gaia4763604543604790272_compact_periodic_t2148.406404_d0.209394.npz
+    : ce7994f730de5c01e16eeffc398d23887addb5cbd944ce24666c43b821e24aee
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0032_gaia4763604543604790272_compact_periodic_t2191.816881_d0.209394.json
+    : 113d3171a22e8b032146f97591a11749a16453d75e53cbfcd9cf41abe8f5ca3e
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0032_gaia4763604543604790272_compact_periodic_t2191.816881_d0.209394.npz
+    : 822b0035c3fc48d55b13de9862313627d1f46fe35128ca8b0d0a4f23c2ebb770
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0034_gaia4763604543604790272_compact_periodic_t2235.227359_d0.209394.json
+    : 79aff0bdb0dabccf7c63a4ec3e3583b8795fec81b6e722909bce04e4beda2924
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0034_gaia4763604543604790272_compact_periodic_t2235.227359_d0.209394.npz
+    : 8bd2cc0f388c654adcb20c0fc8e81a3e30b4c21cc309d8a2a3f59eeba844ec6a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0035_gaia4763604543604790272_compact_periodic_t2256.932598_d0.209394.json
+    : 1d37bfa51bcd7d223c9cd846ed2bf1c94af10f67cc75add4f00fbcfea7438aff
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0035_gaia4763604543604790272_compact_periodic_t2256.932598_d0.209394.npz
+    : 09cedd623c9377f0db8bf9be302a0f87fc944a4e1cc2ea83802fd4ef5d9c21f6
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0035_gaia4763604543604790272_compact_periodic_t2278.637837_d0.209394.json
+    : 7c859f7774d8388a7d0e1389b5ab30aeac9a01c0f765531a164541df5157f7f1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0035_gaia4763604543604790272_compact_periodic_t2278.637837_d0.209394.npz
+    : 13c632d03b990a06041f54d1c79d98675ba135632e75591afa0765624a729de1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0036_gaia4763604543604790272_compact_periodic_t2300.343076_d0.209394.json
+    : 7074af25c359a816bd059d8c414091b2ef3354598149e54fb23b11c415bb70a5
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0036_gaia4763604543604790272_compact_periodic_t2300.343076_d0.209394.npz
+    : b5a305684f02009114e365d82d7056b6134989728bd15b595885b525a8b0054a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0038_gaia4763604543604790272_compact_periodic_t2343.753553_d0.209394.json
+    : 28df34c2f53bf4eae3cba66e03c1a24f363967941a7726f3ec21866beffcd235
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0038_gaia4763604543604790272_compact_periodic_t2343.753553_d0.209394.npz
+    : 063641317aabf6ba086b011fa20f858ae9b2c2ab0acf3838492f8a05c7fc40aa
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0039_gaia4763604543604790272_compact_periodic_t2365.458792_d0.209394.json
+    : 66b5015dcf97b27bb6611a36e53f8275ca7747925586339bd5de8d9ee92e34e5
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0039_gaia4763604543604790272_compact_periodic_t2365.458792_d0.209394.npz
+    : 1a3502d2f08d1f95d0143f280a4864ce7901112a030c988214b7f8e56b65df11
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0039_gaia4763604543604790272_compact_periodic_t2387.164031_d0.209394.json
+    : 4662270c88cba590b4b3856143dd50a0b8702c60e6f5eb645f942b9e596c7d34
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0039_gaia4763604543604790272_compact_periodic_t2387.164031_d0.209394.npz
+    : 5840d759bc836f762482baf68339826b6814d73a2b85944016b199042805206a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0061_gaia4763604543604790272_compact_periodic_t2973.205480_d0.209394.json
+    : 24e2372a4a14b1c34c4fe0da85ea6dc71b2d4f351a6b71705014e38351c6e49a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0061_gaia4763604543604790272_compact_periodic_t2973.205480_d0.209394.npz
+    : c555a7ee4f7c196dce7c5bdd85706fb065a6f36e44af6ae2b16af35265a8b2d5
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0063_gaia4763604543604790272_compact_periodic_t3016.615958_d0.209394.json
+    : 42a2abc9b272742c45893b6c86e262bd3c3535ed816d6a34144243eaf7572635
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0063_gaia4763604543604790272_compact_periodic_t3016.615958_d0.209394.npz
+    : e5a49f9da41409a50ba41f533d747e273bdd2be97a4aef17511fafa9a7ccab6a
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0063_gaia4763604543604790272_compact_periodic_t3038.321197_d0.209394.json
+    : 6408fc522c5e0f51c24fe0f89bb1c73d8742768a4e4209fd70b2aacd9730b23d
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0063_gaia4763604543604790272_compact_periodic_t3038.321197_d0.209394.npz
+    : 20ade9497d1c9f2d7694f9015de326ee9f9de787ef9568da7812afb66b6d448e
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0064_gaia4763604543604790272_compact_periodic_t3060.026436_d0.209394.json
+    : 6e59413111c31a7a1e36e8398c203f60b2bfa3f0b083aef259283e91bcc66f33
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0064_gaia4763604543604790272_compact_periodic_t3060.026436_d0.209394.npz
+    : b0493200ce85fd6266f95eca45398b90a8183b864fde8e4cfcb32f0b0a4a9b31
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0066_gaia4763604543604790272_compact_periodic_t3103.436913_d0.209394.json
+    : 2b42404f56278c3d4370ae07b911d7bf51d54756b229b84029435492e410ba3f
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0066_gaia4763604543604790272_compact_periodic_t3103.436913_d0.209394.npz
+    : a8b9f8b2539c1e4a278390c02665ce91b4ff730d0d4a5c7b3675a9bc43d673f9
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0067_gaia4763604543604790272_compact_periodic_t3146.847391_d0.209394.json
+    : 1adc35bb5bc8f6e7cae7304d1462cbe03f5f5ce9650831583b49ed49b9ebfd30
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0067_gaia4763604543604790272_compact_periodic_t3146.847391_d0.209394.npz
+    : 3699cdf25a885f59b0568bd5f98f5b7263416a8aa7135376a9d7455b38530c10
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0069_gaia4763604543604790272_compact_periodic_t3190.257869_d0.209394.json
+    : 36dcfe4e329eb3193b8ef657775d6b21c60a000bbb27cea855e549427e471df1
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0069_gaia4763604543604790272_compact_periodic_t3190.257869_d0.209394.npz
+    : c86a9e0cd7de304b678a5814cd84c6da6446a47bb312a09039e507fd382342bf
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0087_gaia4763604543604790272_compact_periodic_t3667.773124_d0.209394.json
+    : 3f7374bc6dbfc5f196313f43fea3a7ac5949fad2af833685409d022bbfeb9680
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0087_gaia4763604543604790272_compact_periodic_t3667.773124_d0.209394.npz
+    : fb9f7e52930335dc330e6a65f94217d51eb7e98123400aebbeddfab5a0d1d3ca
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0088_gaia4763604543604790272_compact_periodic_t3711.183601_d0.209394.json
+    : 57c4f39c7606a4bb0e577fbf9601ee84909bf699dd29bd2227a74ae7cc9bd888
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0088_gaia4763604543604790272_compact_periodic_t3711.183601_d0.209394.npz
+    : f5cefeab3d6f56c22155ca4513a039d5f2542f1391785c00ebdaf900fbb2c0e8
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0090_gaia4763604543604790272_compact_periodic_t3754.594079_d0.209394.json
+    : 4c19652401b294855a51cc15370ea2deb03dd4cf7b7487f70c4f9fa262e26f9d
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0090_gaia4763604543604790272_compact_periodic_t3754.594079_d0.209394.npz
+    : 52427c544a2406d2be86ba2ff4c72995da48f3aa43cab0f4c58b38f8e3720c7f
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0094_gaia4763604543604790272_compact_periodic_t3863.120273_d0.209394.json
+    : 6dfac1afc4826f4177a3fec7591fd81289d253646269483bddd875872fc8c01e
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0094_gaia4763604543604790272_compact_periodic_t3863.120273_d0.209394.npz
+    : 093ba95656ac09bac41bdcf7e5b226e6b1738e397e49d3e243054325fb8a1fed
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0095_gaia4763604543604790272_compact_periodic_t3884.825512_d0.209394.json
+    : 74252811792ec377cf0bff1715ac1013f963ba0a115a678ac97cf2e6af0c0733
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0095_gaia4763604543604790272_compact_periodic_t3884.825512_d0.209394.npz
+    : 3231aae7aaa9b9f59c06258d1ca16a7189cef318248de2bfeded6a380feb6b99
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0096_gaia4763604543604790272_compact_periodic_t3928.235990_d0.209394.json
+    : 67c810b6edb34317c9dbeff4f0ae022a02a10030777de647e2384cef45a06592
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0096_gaia4763604543604790272_compact_periodic_t3928.235990_d0.209394.npz
+    : 21735962dde7a017ee3b684592fe8f406896f0999d1bb2b96edbc4c991522de2
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0097_gaia4763604543604790272_compact_periodic_t3971.646468_d0.209394.json
+    : a48e7bfe1720fbeb2eb1e474b1e3b9d6ab600726e4231187c40d039e97e4a18d
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0097_gaia4763604543604790272_compact_periodic_t3971.646468_d0.209394.npz
+    : 8f6238942bec68db1265a80e8d1ca451f77b7d702102aeb176ba574ab6e9c775
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0098_gaia4763604543604790272_compact_periodic_t4015.056945_d0.209394.json
+    : 4bc7e3d2ac942abbfb099340439423e2fac292356cc07dfab72c1699a3ff68d7
+    ? results/compact_pilot_20261207/pixels/tic382044802_s0098_gaia4763604543604790272_compact_periodic_t4015.056945_d0.209394.npz
+    : 70d801108e2d62ba11ae4f3108a523914970d3698848f69d4050b06c066b8b4b
+    results/compact_pilot_20261207/targets.csv: 3ba25a12fa0c9d92696ad7afb5088beba9f9100bf832913e48803ca247084f60
+    results/compact_pilot_20261207/tess_matches.csv: 870fef12f2d58f396792f2594653482727af0b91423ebfcfdada7ff5da309f4d
+    results/compact_pilot_20261207/tic382044802/all_predicted_pulses.csv: 55c637aadc47264074fdf04b2c46c24ad5c5c1960f480cacab6391761067ae1e
+    results/compact_pilot_20261207/tic382044802/prf_centroids/aperture_growth.csv: b8e849e02b1e829e62548f6fe7b0f91dc63ba34205fb06a0ae4e6eb7aa5a4698
+    results/compact_pilot_20261207/tic382044802/prf_centroids/assessment.json: f401d8bd9e88debd5a2d7e8d5ba2366d825ed6281e73850a6bd7457ad2bac1df
+    results/compact_pilot_20261207/tic382044802/prf_centroids/centroid_summary.csv: b063c3a47a2b6970c0aa32bb31483d06adaf610931ef43c48dda008deb4c0a06
+    results/compact_pilot_20261207/tic382044802/prf_centroids/event_summary.csv: a48bce69ff480f7816ab3bda39e85e3767591165cee98a72995940aac15640a8
+    results/compact_pilot_20261207/tic382044802/prf_centroids/image_retrieval.json: 6160ae3dad75ab49e5b7f01506ae486ef1cfd662ab8bc03d156f3d7f00cc5bbe
+    results/compact_pilot_20261207/tic382044802/prf_centroids/input_events.csv: da6843d2898f48c8cb13bf9975551e9710c3ace39297aa3c072dec830c39bfb6
+    results/compact_pilot_20261207/tic382044802/prf_centroids/input_manifest.json: a438e6ad5d2df106aed19efbf012b96ea3b7731d394ca0db637a81bc4451b94e
+    results/compact_pilot_20261207/tic382044802/prf_centroids/joint_all_mocks.npz: 256f6cd5a662fb28b98a219c694d1d8be2d6482a43e53c8c7d2e6395f0730e84
+    results/compact_pilot_20261207/tic382044802/prf_centroids/joint_early_mocks.npz: b50ad669c3552bcc390baad162c5880c5c111b08021a0a7dd41a717f2e193f02
+    results/compact_pilot_20261207/tic382044802/prf_centroids/joint_late_mocks.npz: d281725de4a583dafc09a8e3b056e74856bf4a914468b2e13e39c8f2461e38ad
+    results/compact_pilot_20261207/tic382044802/prf_centroids/neighbor_retrieval.json: 39c89cf4cce968310eb9c52b15268f8072c3040a8ecf94b7ebaf4b9429a167f6
+    results/compact_pilot_20261207/tic382044802/prf_centroids/neighbors.csv: 42a73fbda11d7303cdbd4eb2b601a7bb7a86fdab9deb853915b552a1bc9c9b19
+    results/compact_pilot_20261207/tic382044802/prf_centroids/robustness.json: 83703725d7ef12e998192833171ac3aca95dac474bb37e6dcec4406f723cdb53
+    results/compact_pilot_20261207/tic382044802/prf_centroids/run_summary.json: cfca029852a8952fb40e1b0fbd5efaf9747a7e76fed680e7ec4e1c7d5d91b099
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0001.json: 41c0cd4f833b3ee1c835e8d1276ce49e7e6acb06793e612c4e8d62626c364f65
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0001.npz: 2b6e8e64d99a9dfec528b32e342bca1587e0db0f847d0d2da3468f0dcc629d44
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0003.json: 312b081cf4acce69ec1d05dbe77a8eb6ea02b974bed02d33d87927466d3dcdf4
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0003.npz: fa3e2b8f27632405d54382fff7bc5225b526fe0dc05d8d9065b443fa3ba0285e
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0004.json: 87771f53b32ea87ae41873cf424c08c09de326eca5633c00cc6545453a266e51
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0004.npz: ffee84f729aebfe3eefc21b27673963a0acb1060c18714180068ba5148535541
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0005.json: 457f6beb1319e9ba30085b7ac55134f4452bcbf8689ad74bc7192773deef6aab
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0005.npz: 94a1e5d4e92417dc095e392b71b54e87249ec5c06a230b914d8a8a21d7096b74
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0006.json: 3f8d0615a5a3bbe3e10af0789df69e74ac1cfdcdd4cca8e0767675645931898a
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0006.npz: 8f5f79fe8422eedc6d7e05aa28536ac5ed35861f9dba7bbd44a7584783f42221
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0007.json: 946460c21e475ef2ad1786e8c5f0865188f5ef65fce11df6cb341afac0eaf090
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0007.npz: 89b080764457bbb575fa18981f25fdb7a2c57541d468119e4dd431039ad293a1
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0008.json: 73d81021520cee6314168db6e85111c7472b8d3af03803aff8cea52c1d1a7207
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0008.npz: 4d9cc62b66a8892029a5f720564f60d817cd1fc4c11dd9c43b9912a80494d2a1
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0009.json: ed80698d1d19c360461786a0464e3d2b2071f6a1e4c2a591b3c6a87642eade8c
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0009.npz: 58e125469a79af2940116c8f4055d428341eaf7a76b0a3442e52c889954a9352
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0011.json: beedc44e3b7389ed824877ab3fbff469719f9be3d341bbb555bbadddae0a6b22
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0011.npz: e3fbfaea67d1e5634c027ff0e66a7696e0180b46ceafacb9e6e98654372ecc10
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0012.json: 089f82b0390b45ac4704bd53461363a38abc19c0dd895919edc584b5fa9cff43
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0027.json: e44522ac9062bbb6607ac2def757f2e550121809a726b73f98a3185b89ffa83f
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0027.npz: dcf55a220591e129bd341725fe141580e1a3926210b691cd6323543fd644dd72
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0028.json: da4b383d30bb7101e7898cb054a8299b868dbbc49a3270ebe880d075a9587a9c
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0028.npz: 7775c424098b3d8282504f6651da851ab65e7974d6f74284ebcf25183642326e
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0029.json: a6f7dacfdc7f44046145c2d2a6fc16b36a07e80ae166c0c1f3b41d64b8b47924
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0029.npz: ba11ec752817e9b704826d49b3bd488e67140b5de71beb43c36e9bb12a6503a3
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0031.json: 9cfa600878e3b238a2da48b9553081f546bbbe5c281e7d45e213d4167a35952e
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0031.npz: 59a153479d6a54a818a3f517055a19b0ccfd90d1e2c3b95c88d7f47625e47160
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0032.json: be51fe6cb0b365eda4114fbfb0775d4836de44def116d83bf52290a3a12a4f34
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0032.npz: 1d2f50471e3fc6fdc4c1849d98cbfcd2dbd34a76fab53ec527e031e40f5cdf36
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0034.json: 40ae70aa1b6fc38f6e9a78ea515eb3822ae8dbb904893ca834a7cd0ea2662772
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0034.npz: 2d2d3f69ef167b27842fcc7caf84806ed33b01b4563f281f571d744c161466ee
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0035.json: 41fd12e2b8058990012fe8d2c5823973cae883975b29728c69160dd6598c1918
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0035.npz: 6651b504bcd221893cf970c96dc22a9738198ab26a2f91b6c74fef444be8e171
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0036.json: cb8f3b6e21967fe1be4fd42e3d46fecb525f37e42e5136f1ab486091a71b48db
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0036.npz: 191cc41031a77ebc8a18640d4c78b46beee64548e89ada29be42a107d5796ad0
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0038.json: 1ca64b1990d94976175f607a21aa1e02739ffdd77a3a057bd14d184d4b3d3da6
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0038.npz: 51146b356382415068f771ba86d51f3df99455a8ec978329a1aacb23cafd067b
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0039.json: 3e4899ee0d2233a64bad782301be70d5fe50908d7ce37b5bfed215c74836ff71
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0039.npz: 43f454b15087be6fe1d7a9c5a43793fec42326389bc04f740aa98e0a955a0a7d
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0061.json: e93e803b2138240d0b7e3a4beed8ae65abcabfd6059b2602490c1254993e8164
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0061.npz: 5dddb39c751ff8eff2f490dd8916024e2b66cc707f2a3aa474d916a510d3f3ba
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0063.json: 77d55658eba1fb94a08e304d2564f3a8a854bc9045eb47f7763e5907c76d6b66
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0063.npz: 82610cd18a7b964654f2b1402d2aef1f6476a305c8ab507409fd456c39d48ca4
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0064.json: 0b14d7f8e3e93157a5106678d59d895fe15dee69de932f823b9d8a5bb96ff7f8
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0064.npz: 7739a14cab20174d3f7fa0723057c7e5ce9c0c6ecc68b15b16c4b337b9dac163
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0066.json: 4bb07e4e82c63797d918bd0a63d9621467952ebdfb0b87ca5058da347280c05b
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0066.npz: cf05f6984b12f6272959fae33ab5b77041451a4486b5a988e94b4262315ac540
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0067.json: 6d8034badf2623e42266e3c5017af9733b16a57bc2529a277b92305b62601a12
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0069.json: b3d98ffaa6d3e351e0b9ab06ddf48ffb471697b362c2be65aa04820c2152afc0
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0069.npz: 98d4a9faeff799484e178405e19f9b0bd8a716e1827e360e8d7fac8b60396044
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0087.json: a387f05f4656a22ff43b737b718eb0e2cf8e53a8117c0b8b9b93c1092e6f2690
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0087.npz: 7039202f3812703d8a9c52019b13b3bc3433587f37f1ba76741e7fbed3baefd4
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0088.json: 6385262f1980b564f9804ec92361589272be27d73345173aeb0094aae23dfd2b
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0090.json: 4c7cdc5d6a80a0c31036d0402b34fcc0e1391488886074f43808a4dbfbd665fc
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0090.npz: 9718b530f0331e1d412c4359f3b2783ba8c385c718946ef9efa5ec42896619d0
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0094.json: 47d8a5fd3a6e08539d21c21b023a05b6e9dcbb11279f849de371bfa6d95ad70c
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0094.npz: ca98c3c7df47b9e54ae49ac9acbd866d278eec6fb78e22a406bc2d3a561e60be
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0095.json: 948de28062e37dc51987f86e6b31b234040d3b111f09e1e58def8a5d5612e4b4
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0095.npz: 2170e86d204828335bd12d5498097c305c592b7e72b6c3a1ac6bc910b4c5df94
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0096.json: 6c6685f19812e30b3347b0cc9c9e5ee60deaac77819a746760f4106065723c80
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0096.npz: 6e7f03227ee7d18ad38bd2cddafacbb787af2186acf11dd74b9156eb7e9cb2de
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0097.json: 1dcc2c3801779037b87c00867ba5adbbb3fdae5cfa2c8e52967a8f9059b7a7f9
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0097.npz: 9a7314bdb5bdc9734fb4b3056b38dbb740d6d09ac16e43d8043f57b97a6081a0
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0098.json: aaee5a8344491218eafe8167612762bfd8eb4b1028f43f1f14a900b712c36db4
+    results/compact_pilot_20261207/tic382044802/prf_centroids/s0098.npz: a9e169c919eb0294e2df4bf398dddf9299cf75b43d257ef884308c689ed0a67f
+    results/compact_pilot_20261207/tic382044802/prf_centroids/summary.json: 04f0775ff2b2f6e1175adb1c4824d5290cf740e81c25567ced94015199f74a42
+    results/compact_pilot_20261207/tic382044802/prf_centroids/validation.json: 4ec61a1825f9515fca340153978b0caa181d4e1bd123f68b491f49ba5767a3f7
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/assessment.json: b43cb9798009746ee748f5ce786af92c5829f9aa0d2cbf8d83fe255b5ec62e21
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.pdf: 061b810f72b1a759a7bfde6a3c11b91a3402abf3ff892b27495aa082f4ffae13
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_offsets_with_field.png: 0bb686e174595f7f03117c4a70bbc6f51e363f71be0dd5a8bbdd932f27860fac
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/centroid_summary.csv: da010fd983f1265a0123dc4e2cd245878c13e95a8046cd2d06c5afc8d4d826d3
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0001_n000.json: 770663c9ddc7093eeff96774cc80c807c17ad98ab3cb8f096ae9cb47a48eeb2c
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0001_n000.npz: 83680188480b6e3610428e3d25a0688542afc8067d50d0c375a93ddaa0ff0828
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0003_n002.json: 00e9ce17df0f3a03db2d92bf880cc31f2fe590a8bdf1d175c0482a5bdba9f856
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0003_n002.npz: 9520c0e895b2849b1ef9af02ba47a3ffac6a49a36741b3ece2ec8a024b0750af
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0004_n004.json: 3d5fcbf2b3aaf428b08f4e05bc6528a7e002ebb54f4c678177bc20d878d9d704
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0004_n004.npz: f90ed980bf1f18d026808b84d8744dbe1a5874a6b9584227515c48a1b5626431
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0005_n005.json: ed9098828dc7162d7de8cca8d4aaa7c7d67bb93ed57e3c56bfbee6cb50e08496
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0005_n005.npz: fb15920145a97e75b7a47abd51c4cd8f10579f32c18b93d20082bbc7d8e9e7d4
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0006_n006.json: f5f15da7e1f86a738168d5b124e683c73f993baf30eb27f36fb3b338c0bbf9a1
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0006_n006.npz: ae18d8a0e8fd98c74951afcf3c470a90ea86d972cb2fd6eccdb7c4cc538c7ee5
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0007_n007.json: 732f263d8ca53c46e2c89f2af19ce560b0238ed94b7889f2e6bf91b2d6a0469b
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0007_n007.npz: 54f311822d5be5b6c498d2bb1630961a40dd1615eb053247566ca750ad6bae51
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n008.json: e55fe33a337a1918552919caf60668bde9c4175e1b602428bd0d07463cdcb791
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n008.npz: 9131b5a903cef00e1db2daa258ba974bc6a38054fba62e381c29c712a427c0e1
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n009.json: 0bd84916f25fe80fc6509216ccac764b1d35a75620d3acd5b4ce5fec1dcd9ad0
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0008_n009.npz: 0914b2883d714a26f373948ed30375ac862bb56e52fd216f84883dcc59c764cc
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0009_n010.json: 8ff3c096b4647269e1afb0d5a5a7a334ec9687066f15d69c972d0b9bc111a351
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0009_n010.npz: aaa24910ff9b68ee981227427119659a25441ebbe25967390fd524a7a8584db9
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0011_n012.json: 975bc8e0d8b9afbd4d01c7b6c5fd60500b79a4459625ad771bedd126b6fad864
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0011_n012.npz: d62190addf8d5fd59d6b807656fe4eed413acc72d842d0bf8017cc89883768a2
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0027_n032.json: 3edd86fc03028e6ea53ef7d03f7c278d41f5c6055511f20a6cc8347138e9fe08
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0027_n032.npz: 4c693f84bcc003318aaf84e5c04da7ed9cf8c5773c02c49dfe05425234738aed
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0028_n034.json: a16259e73626e5e74dd96704b0692cd082b0c9a1fe2af90a8637cabd083a7a98
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0028_n034.npz: 2ab40e25f35278898aa5c3e23c2928dc5b0693f8db1e92498125ca729a8028fa
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0029_n035.json: 0a4014ed72d3641a17ad041ac9479ff2acb13e5fc524d8d0bdd4f55fcdffeb35
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0029_n035.npz: d3e0f38189edd0d7b731df5e4bfb768ddd1a5afc5c1514cdc9d8ad71a79743d7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0031_n037.json: f9a3be4b3608ed13364c8a73ad2dbc8618ca7ddc987f5077d4fa4f55d5afc8a9
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0031_n037.npz: fec64fc18dd1abd1606d4be38ce14df911ea2b2c5436018111f36df18fa9e9bc
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0032_n039.json: f74cd32687158339ed69bf348067a21522972c6b481c470962cea3fc262438f5
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0032_n039.npz: 68871e75eb4d0569c8c98010300d01238708738603af06e78369dcb2980c4d71
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0034_n041.json: 0e2b24b4cd060880626e24c7169efe5ec806f02301559193dfb95b463b098c31
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0034_n041.npz: 5ca29b14351765c9b93af31a4018cd3dd31a3824117ff2e900fd2548477f1a89
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n042.json: ce0c14b18557e4bee68073a92aabf65f99a86858db7ae3c8ad5a0ec907836040
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n042.npz: 6f61a5d4cdb634468802eafa37130dd010211e6121f42dfaec758fc9def7a517
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n043.json: 6b762f2498b0aede60a39eb5dba626b02fc737cd763a6ff326dff1be199dff8a
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0035_n043.npz: 5a116feb7974667ca1d84218b07de7fa1e5c8b216fcaf029f3f0a62bdf05f822
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0036_n044.json: 58572fc74d3c903d2032785e0aa855b8ac10eec6f0db9c00998b9c34a59e263b
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0036_n044.npz: 945415662ec83a8abdec2e986bd696b3351e9f802c2bc74de4495967bf11182b
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0038_n046.json: ee959f66c7bfa06271f8769b8d2f77ac7e40588720f79a45cbd540992c0b12c2
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0038_n046.npz: c1165db4a3a8942a645d118d16857e436e94bcfd8e7c4c594d01830fd2f1537b
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n047.json: 49438d311a2a8f6d1b75bcd4ce0a50f5f7ad408caae8e6bf6b899437ad73e7a7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n047.npz: 8e4e2ebb27744f71140564cdc87160ef60859dbc47529debc00efffa131664d0
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n048.json: d4f12a2c3b1ad069747ceb4ca47e2ae9cb22ec1c9791d3c54aa1b426293be84e
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0039_n048.npz: 92a782693dcee8c61c659bd26018a6bd92007ca5710826e4df064742cf40261a
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0061_n075.json: 05fb82916e7f4461aca404aecdae3f3f289025b06529380b30dab16ff24a9ee7
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0061_n075.npz: 9e90b2361132002bfe318cb60170e39c8acb5d377dfd65e820dc490dc15d0a64
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n077.json: d92707a644ea80c1107939d3c22ccc3af7b2b25ca60c81c1e46c82fb39b6569a
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n077.npz: fc32dc13b9268f5e87bee5b9b9e65a6e1eff3a2d806fd39227ddefc0d259d6ef
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n078.json: 03874bb4dac94d164b2ec1f9dffc7dab1a1d1d1dff021aeaea961b186477ed96
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0063_n078.npz: d5a85c14b3eadcc37772bb5c56ebb2c608be30d97531704b039541e64fe9a627
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0064_n079.json: 6e3dbd923d5259dec872624f2a7ea4b422e9977b6909bb5242ffbcd35f95d0e5
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0064_n079.npz: 6b6b8d4b94592461fb66afe2d3fbe684d717d6be034cc8f620e1564be8f3d4e1
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0066_n081.json: 9c8da2400690b1c673e3ca6f41f0bc45feeb5da3e5f16df2e417214d7840e8bf
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0066_n081.npz: 601f98bbc1524274afbba3d2dd9b836daee8194980459503283c2cccab40ac9e
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0069_n085.json: 7d1837c23da4c39584dc9736fa856c969e2f1eb7279d27e1e69f5cfa1ec43198
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0069_n085.npz: 7efc6cd03867381fa716229ee8a3ac9e3e19d7ad0dd76d7a22b0851a96968822
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0087_n107.json: fb994ed9a61b763c13fbaad388952fc342ac37acc8a59343ca0c3243f4738d8e
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0087_n107.npz: 03ace10d3f906c4666169649dbb6ac253701a471adf1dac86b170fdb44d4fdbb
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0090_n111.json: 9cdfdad2bf3e5317228e673481caae8a5e1f4f6eee38d7c7cf7a9b95f8ff8d17
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0090_n111.npz: a6abaa306b36b0b522c944df3880345d3bd4d48eaf9d922fd948279c288de6c0
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0094_n116.json: a65dd1d7e3c6acfd96f2dd2ea7ead3aab63df7ae00f7a69b416cabebee7b5222
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0094_n116.npz: f8293eda18ad859a971d466847f238d64fef1d5fe10fe60409da0dd8d9e1731e
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0095_n117.json: d1250a95d84ae72f4cb8d7b4f3b5d0e68971af17d79fe75ec37e72054d5b049b
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0095_n117.npz: 7a0e51ceb3146b6c7d21c165102b4d08c9f93930bf7cb84204b32a6208ef8781
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0096_n119.json: f7f96592f30256f129de73346971466b757475476943e481bb18a3979bad9650
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0096_n119.npz: fb0cd29a6b7542a02ea2d3d3085dd6f7b41e27902fd1c609d3ef8ae434866f04
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0097_n121.json: 10e67f4ae1341c1e87f40c1ea090c7d8e748f959daddc8880ab67ec41e7352ed
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0097_n121.npz: dfe2e086e242b042cda6de7e45e076305d93e42f5470087dcec6faa6099e3017
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0098_n123.json: bab5c58f67767eb6e2ae58b23f01f34f058d6616604e817eba15ef758cf6ffc5
+    results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/primary_s0098_n123.npz: f3bf658cec65693c6024ddf92ea9ffb723242c29eb493bb3c1464101d132e758
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/sky_context.json: e779eadf6817f5bca2f8c1191350710672201ba33c25d514104c9a34673a0326
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/summary.json: 8f21636492db3146e855c5df52a2256129d2107aa86ba68d4b6dab49c342dd88
     results/compact_pilot_20261207/tic382044802/prf_centroids_per_event/validation.json: 82e982ab73b6062ab15c1cf1b1a50b58ee2841507f1b11d119839a7b8c60e675
@@ -307,8 +775,9 @@ subjects:
     results/compact_pilot_20261207/tic382044802/radio/summary.json: a8f29781debee298558821fe26ce32b6b231137bc09d2bf35c022341cf8792a6
     results/compact_pilot_20261207/tic382044802/sed/inputs.json: 63dcebbb67f406ffb1718452ac037799c91336a4bec17555e3982233578e92fa
     results/compact_pilot_20261207/tic382044802/sed/summary.json: 704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712
+    summarize_382044802_pixels.py: 5628addcc11eaf09b234087611c37c40a939d43aa379960b2ba672ef0125793e
     validate_382044802_followup.py: 73d086ebebd57c01487ff501a66b2788d562d0eb7241a250172c6d0b1eeb7627
-    mceg/evidence/20261207/tic382044802/figure_style_update.json: dcba682d7ec616dfd622843b009aa87bfe309e434cc539a9edaee325969bd255
+    validate_pixel_bundle.py: a2745d6e35b2bf5a014deee7d22c7887a3455ba1c55ad5b6a2962b4a564ee25a
 contexts:
 - id: tic382044802_followup
   scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
@@ -425,9 +894,32 @@ assessments:
   - Pixel outliers and unresolved-blend possibilities prevent unconditional on-target localization.
   - A marginal W4 residual and radio non-detection do not distinguish WD and NS companions. A target-specific joint
     physical fit has not been performed.
+- id: pixel_bundle_review
+  kind: evidence_support
+  claim: pixel_bundle
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic382044802_followup
+  method:
+    id: isolated_pixel_bundle_check
+    revision: '1'
+    description: Copy only manifest-listed Git-tracked files to a temporary directory; compare offline Figure 1
+      and restore a missing image using an original ZIP fixture.
+  status: supported
+  origin: reviewed
+  evidence:
+  - pixel_bundle_sources
+  - pixel_bundle_checks
+  reasons:
+  - 330 file hashes matched. All 17 existing local Python sources and the validator parse.
+  - With raw TESS images absent and downloads disabled, the regenerated Figure 1 PNG and sky metadata exactly match
+    the saved products.
+  - Cached metadata with missing FITS triggers retrieval through the local ZIP fixture; a missing reduced NPZ is
+    regenerated with arrays agreeing at 1e-12 relative/absolute tolerance.
+  - 34 raw TESS FITS (369.35 MiB) stay untracked with original request URLs and SHA-256 values recorded.
 decisions:
 - id: followup_interpretation
-  revision: '1'
+  revision: '2'
   question: How should the candidate and diagnostic products be used?
   scope: Saved TESS individual-pulse centroids, 2MASS sky context, optical/IR SED and archival radio checks.
   options:
@@ -440,6 +932,8 @@ decisions:
   - The user selected the Kawahara-style individual-pulse method used for TIC 272090787.
   - Retain both centroid outliers, the marginal W4 residual and weak displaced radio pixel. None establishes the
     physical nature.
+  - The complete pixel bundle and scoped offline/cache checks are now recorded; source/companion interpretation
+    is unchanged.
   limitations:
   - The older sector-stack/common-position centroid is supplemental and is not the individual-pulse mean.
   - No joint WD/NS fit, radio pulsation search or calibrated radio flux limit is supplied by this record.
@@ -451,16 +945,19 @@ decisions:
   basis:
   - kind: assessment
     id: pixel_record_review
-    sha256: c959639fe0a4442547ba9a02be33b38d5cedfeaf1767e6e7600ad9f27a14baf2
+    sha256: c10842294acf0d7833c074bf2b0c3611cb8b8853ba3c8b4ef7a904ed58efba60
   - kind: assessment
     id: sky_context_review
-    sha256: 445125d6d01cbe5442a2b02970458132ce03057679ee584355214f74d8ee3c67
+    sha256: 9b27bed3bd34ac17987d6f2a1a43e485e61adf36e58d254518d1d0640a9f8e29
   - kind: assessment
     id: sed_check_review
-    sha256: 890dcc1e1b8b53ad82a963d13745908221eda36d712c86a733c499f52acd2c4e
+    sha256: 09c41a234a8bb1c743ef694ad11eb5796ac8286a6434954aa05e9c816d189e20
   - kind: assessment
     id: radio_check_review
-    sha256: 5018fd964d1c7943ddcd722f3fbb77787530650084ea891dedcccb9b505218a5
+    sha256: 1fb657cbd5191b09fb515de815346436e032515bcb1f797bdbb74a74c3ad0974
   - kind: assessment
     id: physical_identity_review
-    sha256: fb97df43c117f4969b3af913dce253a676e4acf2624616f56a7813e4c87ff91a
+    sha256: 773388ff19803bba604b86f5ddf812fe02dd11bd5793cd48a793e6ff223ebc84
+  - kind: assessment
+    id: pixel_bundle_review
+    sha256: c4a8ae56f9310e5fe8af8da2682d0804a454dfc8b7c8b258bfa0640d75a7dcc8

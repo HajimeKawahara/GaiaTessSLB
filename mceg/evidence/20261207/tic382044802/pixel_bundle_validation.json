@@ -1,0 +1,51 @@
+{
+  "scope": "Tracked inputs, offline Figure 1 regeneration, and optional local-fixture cache recovery; not a new PRF refit.",
+  "manifest_sha256": "07a121464538134c1898b9056e425bbc56002eee972b1530066b2a7a10c82091",
+  "validator_sha256": "a2745d6e35b2bf5a014deee7d22c7887a3455ba1c55ad5b6a2962b4a564ee25a",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "matplotlib": "3.11.2",
+    "TESS_PRF": "0.1.3",
+    "beautifulsoup4": "4.15.0",
+    "requests": "2.34.2"
+  },
+  "checks": [
+    {
+      "name": "tracked_bundle_hashes",
+      "passed": true,
+      "files": 330
+    },
+    {
+      "name": "python_sources_parse",
+      "passed": true,
+      "files": 18
+    },
+    {
+      "name": "large_tess_images_untracked",
+      "passed": true,
+      "files": 34
+    },
+    {
+      "name": "figure1_offline_reproduction",
+      "passed": true,
+      "png_sha256": "0bb686e174595f7f03117c4a70bbc6f51e363f71be0dd5a8bbdd932f27860fac",
+      "sky_context_equal": true,
+      "network": false,
+      "raw_tess_images": false
+    },
+    {
+      "name": "missing_fits_and_npz_cache_recovery",
+      "passed": true,
+      "sector": 1,
+      "fixture_sha256": "9e4e65b5a80d5644f8e170c72a5a1c03b01b18523386453250f1b6dff79a456b",
+      "fits_sha256": "1f61a3d07a9c9cc08e2f2b01ef58c7c62e08203e4e84bd03babd52cb4e9d87e8",
+      "arrays_agree_rtol": 1e-12,
+      "arrays_agree_atol": 1e-12,
+      "fresh_archive_download": false
+    }
+  ],
+  "passed": true
+}
