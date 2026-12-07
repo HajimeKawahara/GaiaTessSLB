@@ -1,0 +1,30 @@
+inputs: Teff 5575+-56  L 0.722+-0.020  R 0.903+-0.014  [Fe/H] 0.30+-0.12
+grid points: 174610  surface-minus-initial [Fe/H] median 0.048
+mist_Teff_L          M1 = 1.000 -0.040 +0.040   age = 2.4 -1.7 +3.0 Gyr (95%: 0.1-9.0)  logg 4.500  [Fe/H]i 0.20
+mist_Teff_R          M1 = 1.000 -0.040 +0.020   age = 1.6 -1.1 +2.1 Gyr (95%: 0.1-6.6)  logg 4.518  [Fe/H]i 0.15
+mist_Teff_plus100    M1 = 1.020 -0.040 +0.020   age = 1.7 -1.2 +2.4 Gyr (95%: 0.1-7.2)  logg 4.500  [Fe/H]i 0.18
+mist_age_gt_1p6Gyr   M1 = 0.980 -0.040 +0.040   age = 3.6 -1.5 +2.7 Gyr (95%: 1.7-9.7)  logg 4.487  [Fe/H]i 0.20
+  [Fe/H]=0.20: M1 = 1.000 -0.040 +0.020  age 2.6 -1.8 +2.9
+  [Fe/H]=0.30: M1 = 1.020 -0.020 +0.020  age 2.0 -1.4 +2.5
+  [Fe/H]=0.45: M1 = 1.040 -0.020 +0.020  age 1.6 -1.1 +2.0
+Torres 2010: 1.045 +- 0.072 ;  Eker 2018 MLR: 0.947 +- 0.012
+ADOPTED {"M1_Msun": [0.9966041309273552, 0.03892106129224932], "M1_stat_sd": 0.035946872987641106, "M1_sys": 0.014922175931325388, "M1_mean_by_variant": {"Teff_R": 0.9864507210882697, "Teff_plus100K": 1.0115263068586806}, "M1_mean_fixed_feh": {"0.20": [0.9867387811161062, 0.02523038628360376], "0.30": [1.012801247900845, 0.023288447351827956], "0.45": [1.0394524598209673, 0.02077397209556414]}, "min_chi2": 0.17775899303839043, "frac_age_lt_1Gyr": 0.22964445415195958, "frac_age_gt_8Gyr": 0.04566991902680435, "age_Gyr_68": [0.6914818394410496, 5.383582320441834], "age_Gyr_95": [0.1484307595722605, 9.047343224979844], "age_Gyr_median": 2.3770500786721223, "logg": 4.500197154532933}
+MIST [Fe/H]=0.25 progenitor tracks:
+  Mi 1.00  t_TPAGB 14.05 Gyr  t_end 14.05  Mc(RGBtip) 0.467  Mc(1TP) 0.510  Mfin 0.536  Rmax RGB 199 EAGB 103 TPAGB 405  R(core=0.61) nan
+  Mi 1.20  t_TPAGB 7.44 Gyr  t_end 7.44  Mc(RGBtip) 0.466  Mc(1TP) 0.514  Mfin 0.546  Rmax RGB 184 EAGB 98 TPAGB 460  R(core=0.61) nan
+  Mi 1.40  t_TPAGB 4.39 Gyr  t_end 4.39  Mc(RGBtip) 0.465  Mc(1TP) 0.518  Mfin 0.557  Rmax RGB 172 EAGB 94 TPAGB 498  R(core=0.61) nan
+  Mi 1.50  t_TPAGB 3.49 Gyr  t_end 3.49  Mc(RGBtip) 0.464  Mc(1TP) 0.519  Mfin 0.563  Rmax RGB 167 EAGB 92 TPAGB 529  R(core=0.61) nan
+  Mi 1.60  t_TPAGB 2.85 Gyr  t_end 2.85  Mc(RGBtip) 0.462  Mc(1TP) 0.521  Mfin 0.567  Rmax RGB 160 EAGB 90 TPAGB 497  R(core=0.61) nan
+  Mi 1.80  t_TPAGB 2.00 Gyr  t_end 2.00  Mc(RGBtip) 0.447  Mc(1TP) 0.515  Mfin 0.574  Rmax RGB 133 EAGB 88 TPAGB 496  R(core=0.61) nan
+  Mi 2.00  t_TPAGB 1.54 Gyr  t_end 1.55  Mc(RGBtip) 0.402  Mc(1TP) 0.504  Mfin 0.584  Rmax RGB 78 EAGB 86 TPAGB 578  R(core=0.61) nan
+  Mi 2.20  t_TPAGB 1.30 Gyr  t_end 1.30  Mc(RGBtip) 0.321  Mc(1TP) 0.498  Mfin 0.594  Rmax RGB 28 EAGB 86 TPAGB 517  R(core=0.61) nan
+  Mi 2.40  t_TPAGB 1.02 Gyr  t_end 1.02  Mc(RGBtip) 0.341  Mc(1TP) 0.507  Mfin 0.606  Rmax RGB 34 EAGB 84 TPAGB 603  R(core=0.61) nan
+  Mi 2.50  t_TPAGB 0.90 Gyr  t_end 0.91  Mc(RGBtip) 0.350  Mc(1TP) 0.513  Mfin 0.612  Rmax RGB 35 EAGB 82 TPAGB 594  R(core=0.61) 456
+  Mi 2.60  t_TPAGB 0.81 Gyr  t_end 0.81  Mc(RGBtip) 0.360  Mc(1TP) 0.525  Mfin 0.617  Rmax RGB 36 EAGB 84 TPAGB 612  R(core=0.61) 361
+  Mi 2.80  t_TPAGB 0.65 Gyr  t_end 0.65  Mc(RGBtip) 0.383  Mc(1TP) 0.549  Mfin 0.631  Rmax RGB 39 EAGB 89 TPAGB 573  R(core=0.61) 321
+  Mi 3.00  t_TPAGB 0.53 Gyr  t_end 0.53  Mc(RGBtip) 0.410  Mc(1TP) 0.582  Mfin 0.648  Rmax RGB 42 EAGB 110 TPAGB 638  R(core=0.61) 275
+  Mi 3.20  t_TPAGB 0.44 Gyr  t_end 0.44  Mc(RGBtip) 0.437  Mc(1TP) 0.614  Mfin 0.671  Rmax RGB 47 EAGB 133 TPAGB 671  R(core=0.61) 120
+  Mi 3.40  t_TPAGB 0.36 Gyr  t_end 0.36  Mc(RGBtip) 0.465  Mc(1TP) 0.650  Mfin 0.831  Rmax RGB 51 EAGB 167 TPAGB 628  R(core=0.61) 28
+  Mi 3.60  t_TPAGB 0.31 Gyr  t_end 0.31  Mc(RGBtip) 0.493  Mc(1TP) 0.685  Mfin 0.893  Rmax RGB 57 EAGB 203 TPAGB 644  R(core=0.61) 31
+  Mi 3.80  t_TPAGB 0.26 Gyr  t_end 0.26  Mc(RGBtip) 0.524  Mc(1TP) 0.720  Mfin 0.934  Rmax RGB 62 EAGB 238 TPAGB 664  R(core=0.61) 35
+  Mi 4.00  t_TPAGB 0.23 Gyr  t_end 0.23  Mc(RGBtip) 0.555  Mc(1TP) 0.752  Mfin 0.974  Rmax RGB 68 EAGB 273 TPAGB 681  R(core=0.61) 39

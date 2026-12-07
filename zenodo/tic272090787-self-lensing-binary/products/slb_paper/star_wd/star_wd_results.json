@@ -1,0 +1,1203 @@
+{
+ "meta": {
+  "target": "TIC 272090787 = Gaia DR3 5213080743808714112",
+  "date": "2026-11-15",
+  "folder": "/PROJECT_ROOT/discovery/slb_paper/star_wd",
+  "scripts": [
+   "s00_fetch.py",
+   "s00b_unpack_papers.py",
+   "s01_mist_compact.py",
+   "s02_primary.py",
+   "s03_nad_extinction.py",
+   "s04_mass_age.py",
+   "s05_rotation.py",
+   "s06_wd.py",
+   "s07_kinematics.py",
+   "s08_gyro.py",
+   "s09_context.py",
+   "s10_figures.py",
+   "s11_collect.py",
+   "phot.py"
+  ],
+  "figures": [
+   "fig/fig_sed_wd.pdf",
+   "fig/fig_rotation.pdf",
+   "fig/fig_ages.pdf"
+  ],
+  "note": "verified = recomputed here from data/models named in the method; False = number or coefficient not recomputed here and not checked against its source"
+ },
+ "extinction": {
+  "EBV_adopted": {
+   "value": 0.01802447612783622,
+   "unit": "mag",
+   "method": "prior N(0.015, 0.015) truncated at 0, motivated by the bounds below",
+   "script": "s02_primary.py",
+   "verified": true,
+   "minus": 0.011161620578135573,
+   "plus": 0.013685596742850269
+  },
+  "NaD_EW_D2_2sigma_upper_mA": {
+   "value": 86.03615830513371,
+   "unit": "mA",
+   "method": "matched filter for a line fixed in the barycentric frame in 3 FEROS spectra (stellar RV differs by 37 km/s); noise from placebo velocities (D2 15 mA, D1 17 mA), injection recovery 1.07; no significant line (best 2.2 sigma, D1 > D2)",
+   "script": "s03_nad_extinction.py",
+   "verified": true
+  },
+  "EBV_from_NaD_2sigma_upper": {
+   "value": 0.014787522424668338,
+   "unit": "mag",
+   "method": "N(NaI) linear curve of growth -> N(H) (Ferlet et al. 1985) -> E(B-V)=N(H)/5.8e21; allowing the 0.3-0.5 dex scatter of the relation gives 0.030-0.047",
+   "script": "s03_nad_extinction.py",
+   "verified": true,
+   "relation_check": "log N(NaI) = 1.04 log N(HI+H2) - 9.09 confirmed in citing papers (arXiv:astro-ph/0601363, astro-ph/0102147); original paper not read"
+  },
+  "SFD_total_line_of_sight_EBV": {
+   "value": 0.267,
+   "unit": "mag",
+   "method": "IRSA dust service, SFD98 (Schlafly & Finkbeiner 2011: 0.230); the star lies in front of nearly all of this column (Chamaeleon complex)",
+   "script": "s00_fetch.py (cache/ext/irsa_dust.xml)",
+   "verified": true
+  },
+  "gaia_field_stars_A0": {
+   "value": {
+    "60-115 pc": {
+     "n": 8,
+     "median_A0": 0.0009,
+     "frac_A0_lt_0p05": 0.875
+    },
+    "115-160 pc": {
+     "n": 17,
+     "median_A0": 0.0798,
+     "frac_A0_lt_0p05": 0.47058823529411764
+    },
+    "160-220 pc": {
+     "n": 34,
+     "median_A0": 0.055099999999999996,
+     "frac_A0_lt_0p05": 0.4411764705882353
+    },
+    "220-300 pc": {
+     "n": 72,
+     "median_A0": 0.16085,
+     "frac_A0_lt_0p05": 0.125
+    }
+   },
+   "unit": "",
+   "method": "GSP-Phot A0 of stars with Teff_gspphot > 5300 K within 2 deg, by distance; dust onset beyond ~115-200 pc; target at 123 pc has A0_gspphot = 0.002",
+   "script": "s11_collect.py (cache/gaia/field.csv)",
+   "verified": true
+  },
+  "shahaf2024_AV": {
+   "value": 0.008,
+   "unit": "mag",
+   "method": "A_V listed for this source in Table I of Shahaf et al. 2024",
+   "script": "s09_context.py",
+   "verified": true,
+   "err": 0.062
+  },
+  "three_d_maps": "NOT obtained: STILISM (DNS failure), EXPLORE/G-TOMO (discontinued), CDS/VizieR (unavailable) on 2026-11-15"
+ },
+ "primary": {
+  "Teff": {
+   "value": 5575.076992304119,
+   "unit": "K",
+   "method": "mean of two IRFM colour-Teff scales (Casagrande et al. 2010: B-V, V-Rc, V-Ic, V-J, V-H, V-Ks; Mucciarelli et al. 2021: six Gaia/2MASS colours) with [Fe/H]=0.30+-0.12, MC over photometry, reddening, calibration scatter, 20 K zero point",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 55.79579201437875,
+   "by_scale": {
+    "C10": [
+     5593.258666863924,
+     51.79980763247731
+    ],
+    "M21": [
+     5556.994653078659,
+     51.68937290783316
+    ]
+   },
+   "independent_check_Fbol_plus_interferometric_SBCR": [
+    5608.093685886934,
+    80.8611366924614
+   ],
+   "gaia_gspspec": 5650,
+   "shift_per_0p01_EBV": 35.419609869273906
+  },
+  "Fbol": {
+   "value": 1.5204964596826021e-09,
+   "unit": "erg s-1 cm-2",
+   "method": "direct integration of dereddened SED: Gaia XP 336-1020 nm (66 %), PHOENIX shape forced through 2MASS+WISE (31 %), UV tail tied to GALEX NUV (2.4 %); 1.2 % XP scale error included",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 4.1798398713886666e-11,
+   "check_casagrande2010_flux_calibration": [
+    1.5093651112412441e-09,
+    4.3352711813731294e-11
+   ],
+   "blackbody_NIR_variant_ratio": 0.9962802939248283
+  },
+  "L": {
+   "value": 0.7216288334694324,
+   "unit": "Lsun",
+   "method": "4 pi d^2 Fbol with NSS parallax 8.1149+-0.0146 mas",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 0.020025318094444567
+  },
+  "theta_LD": {
+   "value": 0.06873345913221403,
+   "unit": "mas",
+   "method": "2 sqrt(Fbol/sigma Teff^4)",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 0.0009347371949015118,
+   "others": {
+    "direct": [
+     0.06873345913221403,
+     0.0009347371949015118
+    ],
+    "C10": [
+     0.06693809145871663,
+     0.0013380596569246737
+    ],
+    "K04": [
+     0.06804925044160921,
+     0.0016609391182629222
+    ],
+    "B14": [
+     0.06748376196931687,
+     0.0033495811590450618
+    ]
+   }
+  },
+  "R1": {
+   "value": 0.903156018135902,
+   "unit": "Rsun",
+   "method": "mean of route a (SBCR/IRFM angular diameter) and route b (Fbol + colour Teff); error = MC scatter + half the route difference",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 0.01417541575159151,
+   "route_a": [
+    0.8957515335354195,
+    0.016089701870548326
+   ],
+   "route_a_members": {
+    "K04": [
+     0.9014812089915488,
+     0.02207416091926338
+    ],
+    "B14": [
+     0.8937868158420299,
+     0.04444036259042235
+    ],
+    "C10_IRFM": [
+     0.8867635528514539,
+     0.017799438342325842
+    ]
+   },
+   "route_b": [
+    0.9104652027145181,
+    0.01253775244584969
+   ],
+   "earlier_value": [
+    0.905,
+    0.03
+   ]
+  },
+  "distance": {
+   "value": 123.226719265548,
+   "unit": "pc",
+   "method": "1/parallax (NSS)",
+   "script": "s02_primary.py",
+   "verified": true,
+   "err": 0.22335392572713994
+  },
+  "M1": {
+   "value": 0.9966041309273552,
+   "unit": "Msun",
+   "method": "MIST v1.2 tracks, [Fe/H]_surface=0.30+-0.12, likelihood on Teff (+60 K model allowance) and L, flat priors in mass and age; posterior mean, sd + spread between input variants",
+   "script": "s04_mass_age.py",
+   "verified": true,
+   "err": 0.03892106129224932,
+   "by_feh": {
+    "0.20": [
+     0.9867387811161062,
+     0.02523038628360376
+    ],
+    "0.30": [
+     1.012801247900845,
+     0.023288447351827956
+    ],
+    "0.45": [
+     1.0394524598209673,
+     0.02077397209556414
+    ]
+   },
+   "torres2010": [
+    1.0445756716808392,
+    0.07172993483843787
+   ],
+   "eker2018_MLR": [
+    0.9474762779314532,
+    0.011676136933563208
+   ],
+   "earlier_value": [
+    0.95,
+    0.07
+   ]
+  },
+  "logg": {
+   "value": 4.500197154532933,
+   "unit": "cgs",
+   "method": "MIST posterior",
+   "script": "s04_mass_age.py",
+   "verified": true,
+   "err": 0.02
+  },
+  "age_MS": {
+   "value": 2.3770500786721223,
+   "unit": "Gyr",
+   "method": "MIST posterior (68 per cent); 95 per cent interval 0.15-9.0 Gyr -- the isochrone age is essentially unconstrained",
+   "script": "s04_mass_age.py",
+   "verified": true,
+   "minus": 1.6855682392310727,
+   "plus": 3.0065322417697113
+  },
+  "feh_prior": {
+   "value": 0.3,
+   "unit": "dex",
+   "method": "adopted from Gaia GSP-Spec ([M/H]=+0.43, [Fe/M]=-0.10), GSP-Phot (+0.20) and Shahaf et al. 2024 (+0.359+-0.026); not measured here",
+   "script": "-",
+   "verified": false,
+   "err": 0.12
+  }
+ },
+ "rotation": {
+  "P_rot": {
+   "value": 14.818195522942592,
+   "unit": "d",
+   "method": "median over 8 multi-sector stretches of (i) best fundamental of a 2-harmonic fit with free sector offsets and (ii) ACF peak near that period; scatter = 1.4826 MAD across stretches and methods",
+   "script": "s05_rotation.py",
+   "verified": true,
+   "err": 0.20348761702051593,
+   "long_stretch_values": [
+    14.719766713997842,
+    15.002015044669143,
+    14.818195522942592,
+    14.73442706757697,
+    14.976704120953363,
+    14.75108407535995
+   ],
+   "err_with_5pct_differential_rotation": 0.7683453043203153
+  },
+  "decision": "14.8 d, not 7.4 d: ACF peak at ~14.8 d exceeds that at ~7.4 d in 7 of 8 multi-sector stretches; fundamental amplitude exceeds first harmonic in 6 of 8; in the 138-d stretch S63-67 a single sinusoid at 14.82 d explains 72 % of the variance against 8 % at the 13.7-d TESS orbit and 13 % at 7.4 d",
+  "amplitude_Rvar": {
+   "value": 1.8392498808581736,
+   "unit": "percent (5-95 percentile range per sector)",
+   "method": "QLP SAP, 27 sectors; full range 0.34-3.11 %",
+   "script": "s05_rotation.py",
+   "verified": true,
+   "minus": 0.8900802303125084,
+   "plus": 0.3595356112215411
+  },
+  "harmonic_amplitudes_pct": {
+   "S3-4 (2 min)": [
+    0.3108140854396265,
+    0.33353018501292203
+   ],
+   "S6-7 (2 min)": [
+    0.9852477576193513,
+    0.44605355887415155
+   ],
+   "S10-13 (2 min)": [
+    0.6333631312042467,
+    0.34717001965115996
+   ],
+   "S33-34 (QLP)": [
+    0.6652724630281033,
+    0.4116209369667885
+   ],
+   "S36-39 (QLP)": [
+    0.4035484469598889,
+    0.39555560458031785
+   ],
+   "S63-67 (QLP)": [
+    0.890341485008086,
+    0.32899945188097934
+   ],
+   "S87-88 (QLP)": [
+    0.8942152303130079,
+    0.4658244244216884
+   ],
+   "S93-94 (QLP)": [
+    0.11054602661260521,
+    0.13721411530452782
+   ],
+   "S10-13 (2 min PDCSAP)": [
+    0.15349535804870262,
+    0.17685193727418141
+   ],
+   "S10-13 (QLP)": [
+    0.7352641906921751,
+    0.42846013104231456
+   ],
+   "S6-7 (2 min PDCSAP)": [
+    0.14520908048981498,
+    0.27380270275523894
+   ],
+   "S3-4 (2 min PDCSAP)": [
+    0.06929449917093924,
+    0.07403300881143525
+   ]
+  },
+  "asas3": {
+   "result": "no significant periodicity (strongest peak 7.28 d, permutation FAP 0.07, amplitude 5.0 mmag; at 12-18 d: 13.5 d, 4.6 mmag); not decisive",
+   "n": 704
+  },
+  "weakening": [
+   "PDCSAP suppresses the signal (S10-13: A1 0.15 %% vs 0.63 %% in SAP), so the amplitude rests on SAP/QLP photometry",
+   "two-sector stretches cannot separate 14.8 d from the 13.7-d spacecraft orbit; the decision rests on the three >100-d stretches",
+   "S3-4 and S93-94 (low-amplitude epochs) do not show a clear 14.8-d fundamental"
+  ],
+  "gyro_age": {
+   "value": 1.6082156525783984,
+   "unit": "Gyr",
+   "method": "interpolation in (log P, log t) between slow-rotator sequences of Praesepe, NGC 6811, NGC 6819, Ruprecht 147 at (BP-RP)0=0.890 (data of Curtis et al. 2020); P error includes 5 % differential rotation; calibration/metallicity systematics (~0.3 Gyr) not included",
+   "script": "s08_gyro.py",
+   "verified": true,
+   "minus": 0.1560748659811415,
+   "plus": 0.17030097108234332,
+   "MH08": [
+    1.279653551930708,
+    0.1254896366224179
+   ],
+   "Angus19": [
+    1.3007868712244703,
+    0.11082736474809742
+   ],
+   "cluster_sequences": {
+    "Pleiades": [
+     4.6106878327282725,
+     0.14609540936980653
+    ],
+    "Praesepe": [
+     8.617791568345709,
+     0.13823067503811387
+    ],
+    "NGC 6811": [
+     10.866617078131025,
+     0.14072682986605456
+    ],
+    "NGC 6819": [
+     19.854451905535345,
+     0.4524440628442234
+    ],
+    "Ruprecht 147": [
+     21.415844072068097,
+     2.245961012303448
+    ]
+   }
+  },
+  "P_expected_if_spun_up_at_WD_formation": {
+   "value": 12.152273241112505,
+   "unit": "d",
+   "method": "cluster-sequence period at t = cooling age 1.19 Gyr",
+   "script": "s08_gyro.py",
+   "verified": true
+  },
+  "half_period_note": "< Praesepe (0.67 Gyr): P/2 = 7.4 d is below the Praesepe sequence period"
+ },
+ "white_dwarf": {
+  "inputs": {
+   "delta_ppm": [
+    513.0,
+    73.0
+   ],
+   "delta_ppm_plus_minus": [
+    66.0,
+    80.0
+   ],
+   "M2": [
+    0.615,
+    0.021
+   ],
+   "distance_pc": [
+    123.226719265548,
+    0.22335392572713994
+   ],
+   "EBV": 0.01802447612783622,
+   "F1_sys": 0.02,
+   "T_AB_primary_dereddened": 10.319534260836598
+  },
+  "DA": {
+   "Teff": {
+    "value": 8027.680921691811,
+    "unit": "K",
+    "method": "TESS-band flux ratio delta/(1-delta), delta and M2 as listed under white_dwarf.inputs (final light-curve depth and joint mass), real TESS response; model spectra x Montreal radius; MC",
+    "script": "s06_wd.py",
+    "verified": true,
+    "minus": 498.522809180422,
+    "plus": 408.7492242962953
+   },
+   "R": {
+    "value": 0.012499799025847538,
+    "unit": "Rsun",
+    "method": "Montreal sequences (Bedard et al. 2020)",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.0002752388409365023
+   },
+   "logg": {
+    "value": 8.033001620981178,
+    "unit": "cgs",
+    "method": "same",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.033778659461470635
+   },
+   "L": {
+    "value": 0.0005873369419411925,
+    "unit": "Lsun",
+    "method": "R^2 Teff^4",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.00012681036042352847
+   },
+   "t_cool": {
+    "value": 1.156047672469266,
+    "unit": "Gyr",
+    "method": "Montreal sequences; statistical only (other model families differ by ~5-10 per cent, not evaluated here)",
+    "script": "s06_wd.py",
+    "verified": true,
+    "minus": 0.13182392282515407,
+    "plus": 0.2044348160122063
+   },
+   "apparent_AB_mag": {
+    "FUV": [
+     25.606973704372326,
+     1.2178697329158812
+    ],
+    "NUV": [
+     20.31943394803026,
+     0.5536279499035525
+    ],
+    "uvw2": [
+     21.007019121521967,
+     0.6378915707770422
+    ],
+    "uvm2": [
+     20.446979204098383,
+     0.6100643888051375
+    ],
+    "uvw1": [
+     19.855439113821213,
+     0.4318774843230854
+    ],
+    "uvot_u": [
+     19.071574284275094,
+     0.2827382872816339
+    ],
+    "uvot_b": [
+     18.703478747516336,
+     0.24960547620117818
+    ],
+    "U": [
+     19.013607075402774,
+     0.27199400537008533
+    ],
+    "B": [
+     18.702455099016532,
+     0.24848616810758611
+    ],
+    "V": [
+     18.526082530522945,
+     0.2168495208940177
+    ],
+    "G": [
+     18.589036681928192,
+     0.20139891003006133
+    ],
+    "TESS": [
+     18.582196555320103,
+     0.1656892887237076
+    ]
+   },
+   "occultation_depth_ppm": {
+    "NUV": [
+     40123.556700674744,
+     16619.82952235837,
+     16505.28496552453
+    ],
+    "uvw2": [
+     17552.310324475686,
+     8340.863723897844,
+     9631.057149314032
+    ],
+    "uvm2": [
+     63403.06514538571,
+     27884.24257388679,
+     27431.14577879388
+    ],
+    "uvw1": [
+     8811.97036935493,
+     3069.102135603902,
+     2927.0634452547556
+    ],
+    "uvot_u": [
+     2674.737620124802,
+     662.3117066229213,
+     571.7569860962742
+    ],
+    "uvot_b": [
+     1142.4120785100624,
+     255.23425268925115,
+     225.2240510867054
+    ],
+    "U": [
+     2573.4776845440715,
+     616.9196536005622,
+     529.1864337177523
+    ],
+    "B": [
+     1147.9117917481647,
+     255.45138406963835,
+     225.23731574639874
+    ],
+    "V": [
+     739.5260760351279,
+     146.31087532752647,
+     127.81062131963334
+    ],
+    "G": [
+     664.0601555488879,
+     123.60269950869521,
+     105.32070837252188
+    ],
+    "TESS": [
+     513.4552139017513,
+     80.23371545930652,
+     66.45437281267512
+    ]
+   }
+  },
+  "DB_pure_He": {
+   "Teff": {
+    "value": 8264.395111364864,
+    "unit": "K",
+    "method": "TESS-band flux ratio delta/(1-delta), delta and M2 as listed under white_dwarf.inputs (final light-curve depth and joint mass), real TESS response; model spectra x Montreal radius; MC",
+    "script": "s06_wd.py",
+    "verified": true,
+    "minus": 509.8092042826929,
+    "plus": 447.83812919288175
+   },
+   "R": {
+    "value": 0.01209216954305056,
+    "unit": "Rsun",
+    "method": "Montreal sequences (Bedard et al. 2020)",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.0002601650243913612
+   },
+   "logg": {
+    "value": 8.061817613193298,
+    "unit": "cgs",
+    "method": "same",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.03342085007744046
+   },
+   "L": {
+    "value": 0.0006169788404842072,
+    "unit": "Lsun",
+    "method": "R^2 Teff^4",
+    "script": "s06_wd.py",
+    "verified": true,
+    "err": 0.0001377074102462409
+   },
+   "t_cool": {
+    "value": 1.1658270204220471,
+    "unit": "Gyr",
+    "method": "Montreal sequences; statistical only (other model families differ by ~5-10 per cent, not evaluated here)",
+    "script": "s06_wd.py",
+    "verified": true,
+    "minus": 0.13731109151236712,
+    "plus": 0.20074812265614103
+   },
+   "apparent_AB_mag": {
+    "FUV": [
+     22.813564572063985,
+     0.7422556971263246
+    ],
+    "NUV": [
+     20.245501103668175,
+     0.4418486024809585
+    ],
+    "uvw2": [
+     20.777097618244373,
+     0.47909187174252366
+    ],
+    "uvm2": [
+     20.367504258583807,
+     0.45908974377664796
+    ],
+    "uvw1": [
+     19.80062956219806,
+     0.38914607241812704
+    ],
+    "uvot_u": [
+     18.955501451508063,
+     0.303625593104498
+    ],
+    "uvot_b": [
+     18.630181094658397,
+     0.24948453936174003
+    ],
+    "U": [
+     18.89046792237758,
+     0.2942727726552268
+    ],
+    "B": [
+     18.629425608833664,
+     0.24872451869315104
+    ],
+    "V": [
+     18.495752913680516,
+     0.20677027461907474
+    ],
+    "G": [
+     18.55663215676924,
+     0.19825210391208914
+    ],
+    "TESS": [
+     18.582076408430403,
+     0.1635017808084016
+    ]
+   },
+   "occultation_depth_ppm": {
+    "NUV": [
+     42823.48353604105,
+     14721.715106252937,
+     15880.69828135926
+    ],
+    "uvw2": [
+     21614.980422592467,
+     8031.78783252631,
+     9174.857959880357
+    ],
+    "uvm2": [
+     67936.53370375957,
+     23647.42108219587,
+     25323.07350606096
+    ],
+    "uvw1": [
+     9278.414784030056,
+     2951.590670208764,
+     3113.6616056541397
+    ],
+    "uvot_u": [
+     2976.039432905213,
+     774.662965471207,
+     756.4812711411801
+    ],
+    "uvot_b": [
+     1222.6205605895673,
+     270.50629355664495,
+     248.5107834727081
+    ],
+    "U": [
+     2881.984277779818,
+     730.7474232218758,
+     708.2322507769114
+    ],
+    "B": [
+     1228.2617822271993,
+     271.08178457836726,
+     248.83409286582946
+    ],
+    "V": [
+     760.3933794236707,
+     143.2568681522605,
+     125.2190787964354
+    ],
+    "G": [
+     683.9509204805544,
+     124.1783309657772,
+     108.24234893147339
+    ],
+    "TESS": [
+     513.6278894713449,
+     78.88409310181878,
+     65.67827407366036
+    ]
+   }
+  },
+  "sensitivity": {
+   "dTeff_per_50ppm": 283.65297666606057,
+   "dTeff_per_0p03Msun": 193.74694909134996,
+   "Teff_for_M2_0p622": 8083.455441184789,
+   "Teff_blackbody_same_radius": 7761.93861279323
+  },
+  "notes": [
+   "depth taken as intrinsic (dilution-corrected); if 500 ppm were still diluted by 5.6 % (CROWDSAP 0.944) Teff rises by ~170 K",
+   "top-hat 600-1000 nm instead of the real response changes the model flux ratio by -1.4 % (~8 K)",
+   "UVOT/Johnson U and B magnitudes are AB; depths are flux fractions F_WD/(F_WD+F_1)",
+   "model spectra: Tremblay et al. 2011 1D pure-H grid, Cukanovaite et al. 2021 pure-He grid (Warwick); my synthetic magnitudes reproduce the Montreal tables to <= 0.01 mag (g r i z NUV V)"
+  ]
+ },
+ "uv_predictions": {
+  "galex": {
+   "DA": {
+    "NUV_WD": 20.31943394803026,
+    "NUV_WD_err": 0.5536279499035525,
+    "frac_of_observed_NUV": 0.041117473461600544,
+    "FUV_WD": 25.606973704372326,
+    "FUV_WD_err": 1.2178697329158812,
+    "FUV_limit_3sigma": 21.33,
+    "FUV_marginal_2p5sigma": 22.36,
+    "WD_FUV_flux_over_3sigma_limit": 0.01946303296637171,
+    "Teff_max_from_FUV_limit_K": 10173.110235990596,
+    "consistent_with_FUV_limit": true
+   },
+   "DB_He": {
+    "NUV_WD": 20.245501103668175,
+    "NUV_WD_err": 0.4418486024809585,
+    "frac_of_observed_NUV": 0.04401488368682728,
+    "FUV_WD": 22.813564572063985,
+    "FUV_WD_err": 0.7422556971263246,
+    "FUV_limit_3sigma": 21.33,
+    "FUV_marginal_2p5sigma": 22.36,
+    "WD_FUV_flux_over_3sigma_limit": 0.2550199587569679,
+    "Teff_max_from_FUV_limit_K": 9427.70998638654,
+    "consistent_with_FUV_limit": true
+   },
+   "primary_chromospheric_FUV_expected": [
+    22.454500000000003,
+    23.5545
+   ]
+  },
+  "FUV_depth_fraction_with_chromosphere": {
+   "value": {
+    "DA": [
+     0.05197906307243,
+     0.1311990801870163
+    ],
+    "DB_He": [
+     0.4180677107984802,
+     0.6642801071284675
+    ]
+   },
+   "unit": "",
+   "method": "WD FUV flux over WD + K-star chromospheric FUV (FUV-NUV = 5.6-6.7 of FUV-detected field dwarfs of the same colour; earlier sample in harden/priorart_A_catalogues/uv_empirical.json)",
+   "script": "s11_collect.py",
+   "verified": false,
+   "why_unverified": "chromospheric FUV of this star is not measured; range from a biased (FUV-detected) field sample"
+  },
+  "consistency": "GALEX NUV (16.855+-0.018): the WD supplies 4.1 % (DA) / 4.4 % (He) of the observed flux, far below the +-0.2 mag scatter of the NUV-G locus of field dwarfs, so no excess is expected or seen (Shahaf et al. 2024 list UV excess 0.9+-1.2). GALEX FUV 3-sigma limit 21.33: predicted WD FUV 25.6 (DA) / 22.8 (He), both fainter; the limit alone requires Teff < 10173 K (DA) / 9428 K (He).",
+  "best_bands": "NUV/uvm2 (depth 4-6 %); uvw2 and uvw1 are diluted by the K star through their red leaks (1.5-2 % and 0.8 %); U 0.25 %, B 0.11 %"
+ },
+ "progenitor_and_system_age": {
+  "M_init_IFMR": {
+   "value": 1.6447474110477631,
+   "unit": "Msun",
+   "method": "Cummings et al. 2018, M_f = 0.080 M_i + 0.489 (0.83 < M_i < 2.85), scatter 0.03 Msun; draws older than 13.8 Gyr removed; point value 1.57",
+   "script": "s06_wd.py",
+   "verified": true,
+   "minus": 0.37032962807269554,
+   "plus": 0.4218555076939028
+  },
+  "t_progenitor": {
+   "value": 2.6120398421437043,
+   "unit": "Gyr",
+   "method": "MIST v1.2 [Fe/H]=+0.25 time to the end of the AGB",
+   "script": "s06_wd.py",
+   "verified": true,
+   "minus": 1.146426829018046,
+   "plus": 3.428267638661193,
+   "point_by_feh": {
+    "0.00": 2.50861220895669,
+    "0.25": 2.9898460999693235,
+    "0.50": 3.271903856260092
+   }
+  },
+  "t_total": {
+   "value": 3.8130140610736545,
+   "unit": "Gyr",
+   "method": "cooling age + progenitor lifetime (single-star IFMR)",
+   "script": "s06_wd.py",
+   "verified": true,
+   "minus": 1.1776235822101846,
+   "plus": 3.4337633818713194
+  },
+  "t_total_minimum": {
+   "value": 1.5898972223997934,
+   "unit": "Gyr",
+   "method": "if the AGB was truncated by the interaction the progenitor can be as massive as 3.21 Msun (MIST core mass at the first thermal pulse = 0.61), lifetime 0.43 Gyr",
+   "script": "s06_wd.py",
+   "verified": true
+  },
+  "mist_theoretical_IFMR": {
+   "M_init": 2.573537296528683,
+   "t_Gyr": 0.8346420329429292,
+   "note": "MIST own final masses at [Fe/H]=+0.25 give a more massive progenitor than the semi-empirical IFMR"
+  },
+  "comparison": {
+   "gyro_age_Gyr": {
+    "median": 1.6082156525783984,
+    "minus": 0.1560748659811415,
+    "plus": 0.17030097108234332
+   },
+   "cooling_age_Gyr": 1.156047672469266,
+   "primary_isochrone_age_Gyr_68": [
+    0.6914818394410496,
+    5.383582320441834
+   ],
+   "statement": "rotation age (1.6 Gyr) is below the IFMR-based system age (3.9 +3.7/-1.2 Gyr) and close to the minimum (1.65 Gyr) and to the cooling age (1.2 Gyr): either the progenitor was >~ 2.5 Msun or the primary was spun up when the white dwarf formed (then P ~ 12 d would be expected today, 14.8 d observed)"
+  }
+ },
+ "kinematics": {
+  "UVW_LSR": {
+   "value": {
+    "U": [
+     10.743203514826918,
+     0.0619254709415478
+    ],
+    "V": [
+     -38.816650567779654,
+     0.15750602625010088
+    ],
+    "W": [
+     -6.309783259916039,
+     0.0739845361477631
+    ]
+   },
+   "unit": "km/s",
+   "method": "NSS astrometry + gamma; LSR of Schoenrich et al. 2010",
+   "script": "s07_kinematics.py",
+   "verified": true
+  },
+  "v_tot_LSR": {
+   "value": 40.767169975964904,
+   "unit": "km/s",
+   "method": "same",
+   "script": "s07_kinematics.py",
+   "verified": true
+  },
+  "TD_over_D": {
+   "value": 0.029233287910685267,
+   "unit": "",
+   "method": "Bensby et al. velocity ellipsoids",
+   "script": "s07_kinematics.py",
+   "verified": false,
+   "why_unverified": "local fractions not checked against the source"
+  },
+  "statement": "thin-disc kinematics with a 39 km/s lag in V: compatible with an age of several Gyr, not diagnostic"
+ },
+ "context": {
+  "dynamics": {
+   "mass_function_Msun": 0.09268303206993603,
+   "M2_for_adopted_M1": [
+    0.6246450773393795,
+    0.017007329369447953
+   ],
+   "M2_for_M1_0p94": 0.604743097169695,
+   "dM2_dM1": 0.3465074351319075,
+   "note": "sin i = 1 (i = 91.5 deg); spectroscopic mass function from the Gaia K1, P; astrometric a0 not used here",
+   "a_AU": 0.42544361025998795,
+   "a_Rsun": 91.48405663046553
+  },
+  "kepler_self_lensing_binaries": {
+   "KOI-3278": {
+    "P": 88.18,
+    "e": null,
+    "ecosw": 0.014713,
+    "M_WD": 0.634,
+    "M1": 1.04,
+    "ref": "Kruse & Agol 2014"
+   },
+   "SLB1 (KIC 3835482)": {
+    "P": 683.27,
+    "e": 0.061,
+    "M_WD": 0.52,
+    "M1": 1.3,
+    "ref": "Kawahara et al. 2018"
+   },
+   "SLB2 (KIC 6233093)": {
+    "P": 727.98,
+    "e": 0.1,
+    "M_WD": 0.53,
+    "M1": 1.1,
+    "ref": "Kawahara et al. 2018"
+   },
+   "SLB3 (KIC 12254688)": {
+    "P": 418.72,
+    "e": 0.2,
+    "M_WD": 0.5,
+    "M1": 1.4,
+    "ref": "Kawahara et al. 2018"
+   },
+   "KIC 8145411": {
+    "P": 455.83,
+    "e": 0.143,
+    "M_WD": 0.2,
+    "M1": null,
+    "ref": "Masuda et al. 2019"
+   }
+  },
+  "kepler_note": "this system has the shortest period of the six self-lensing binaries (79.6 d vs 88.2-728 d)",
+  "gaia_population": {
+   "target_row_table_I": {
+    "source_id": "5213080743808714112",
+    "ra": "115.747",
+    "dec": "-77.189",
+    "parallax": "8.11",
+    "m1": "0.9",
+    "feh": "0.359(26)",
+    "absV": "5.260(14)",
+    "B-I": "1.5544(44)",
+    "Av": "0.008(62)",
+    "CE": "-0.10(11)",
+    "red prob": "16.840"
+   },
+   "in_table_I": true,
+   "n_table_I": 9786,
+   "n_with_nss_orbit": 9786,
+   "period_percentiles_all_d": [
+    141.0507689471772,
+    216.22871844697121,
+    406.5846549952407,
+    650.9522721886876,
+    882.289966450472
+   ],
+   "frac_all_with_P_lt_80d": 0.001430615164520744,
+   "n_all_with_P_lt_80d": 14,
+   "frac_all_with_P_lt_100d": 0.002861230329041488,
+   "n_no_colour_excess_proxy": 2772,
+   "frac_nce_with_P_lt_80d": 0.0007215007215007215,
+   "n_nce_with_P_lt_80d": 2,
+   "period_percentiles_nce_d": [
+    141.86023703738752,
+    207.55109362200446,
+    321.07208015820396,
+    643.157411494144,
+    883.3428963935337
+   ],
+   "ecc_median_all": 0.21016923343676935,
+   "ecc_median_nce": 0.1360386368678776,
+   "ecc_median_P_lt_150d": 0.12561238113354986,
+   "n_P_lt_150d": 128,
+   "frac_ecc_lt_0p03_P_lt_150d": 0.0625,
+   "frac_ecc_lt_0p03_all": 0.01624770079705702,
+   "target_period_rank_percent_nce": 0.03607503607503607,
+   "note": "class proxy: colour excess CE < 0.01 in Table I; Gaia eccentricities of near-circular orbits are biased high (Lucy-Sweeney)"
+  },
+  "yamaguchi2024": {
+   "sample": "31 Gaia AstroSpectroSB1 WD+MS candidates with P = 40-300 d followed up with RVs (29 confirmed)",
+   "median_e": 0.1,
+   "formation": "CEE starting on the AGB, initial separations 2-5 au",
+   "ref": "Yamaguchi et al. 2024 (arXiv:2405.06020), abstract"
+  },
+  "agb": {
+   "table": [
+    {
+     "M_init": 1.2,
+     "Rmax_RGB": 183.51400639105537,
+     "Rmax_EAGB": 98.37332340702841,
+     "Rmax_TPAGB": 459.92939815231745,
+     "R_at_core_0p61": NaN,
+     "R_donor_used": 459.92939815231745,
+     "a_initial_Rsun": 1164.0883722276017,
+     "a_initial_AU": 5.413554863911191,
+     "P_initial_d": 3104.117415331544,
+     "shrink_factor": 12.724494464972635,
+     "alpha_lambda": 0.5196671368103679,
+     "Mcore_first_TP": 0.5140305216528648,
+     "M_final_single": 0.5464252963518249
+    },
+    {
+     "M_init": 1.5,
+     "Rmax_RGB": 167.21078015648715,
+     "Rmax_EAGB": 92.21027995291657,
+     "Rmax_TPAGB": 528.8241097530529,
+     "R_at_core_0p61": NaN,
+     "R_donor_used": 528.8241097530529,
+     "a_initial_Rsun": 1275.0324268341692,
+     "a_initial_AU": 5.929496557657432,
+     "P_initial_d": 3337.6601548180843,
+     "shrink_factor": 13.937209102832512,
+     "alpha_lambda": 0.8816779574551787,
+     "Mcore_first_TP": 0.5189247877960301,
+     "M_final_single": 0.5625640142706364
+    },
+    {
+     "M_init": 1.6,
+     "Rmax_RGB": 160.05165823441644,
+     "Rmax_EAGB": 89.67212198905176,
+     "Rmax_TPAGB": 497.0922615489261,
+     "R_at_core_0p61": NaN,
+     "R_donor_used": 497.0922615489261,
+     "a_initial_Rsun": 1182.227443341518,
+     "a_initial_AU": 5.497910020270724,
+     "P_initial_d": 2922.0241064830084,
+     "shrink_factor": 12.922770227788728,
+     "alpha_lambda": 1.1508157157454972,
+     "Mcore_first_TP": 0.5210219684034929,
+     "M_final_single": 0.5671935319811046
+    },
+    {
+     "M_init": 2.0,
+     "Rmax_RGB": 78.49043598979101,
+     "Rmax_EAGB": 86.29200147952176,
+     "Rmax_TPAGB": 578.4786233010412,
+     "R_at_core_0p61": NaN,
+     "R_donor_used": 578.4786233010412,
+     "a_initial_Rsun": 1313.8071225312503,
+     "a_initial_AU": 6.109817010550478,
+     "P_initial_d": 3186.5287603215606,
+     "shrink_factor": 14.361050120876836,
+     "alpha_lambda": 1.7985758911391583,
+     "Mcore_first_TP": 0.5039565673374055,
+     "M_final_single": 0.5837608981279468
+    },
+    {
+     "M_init": 2.4,
+     "Rmax_RGB": 33.94878412173813,
+     "Rmax_EAGB": 84.0192371480438,
+     "Rmax_TPAGB": 602.8581393348552,
+     "R_at_core_0p61": NaN,
+     "R_donor_used": 602.8581393348552,
+     "a_initial_Rsun": 1320.4846043177968,
+     "a_initial_AU": 6.140870420984483,
+     "P_initial_d": 3015.870283098116,
+     "shrink_factor": 14.434040782118707,
+     "alpha_lambda": 2.8308473291503113,
+     "Mcore_first_TP": 0.5068194200738554,
+     "M_final_single": 0.6056444346788628
+    },
+    {
+     "M_init": 2.5,
+     "Rmax_RGB": 35.000845114576855,
+     "Rmax_EAGB": 82.47787427657984,
+     "Rmax_TPAGB": 593.7368837315438,
+     "R_at_core_0p61": 455.55627049592374,
+     "R_donor_used": 455.55627049592374,
+     "a_initial_Rsun": 989.9609877417613,
+     "a_initial_AU": 4.603781163122821,
+     "P_initial_d": 1929.4743027009192,
+     "shrink_factor": 10.821131290018569,
+     "alpha_lambda": 4.8002277783174865,
+     "Mcore_first_TP": 0.5130494116943364,
+     "M_final_single": 0.6116353550975673
+    },
+    {
+     "M_init": 2.8,
+     "Rmax_RGB": 38.72364401771068,
+     "Rmax_EAGB": 89.24387137250977,
+     "Rmax_TPAGB": 573.4964398751536,
+     "R_at_core_0p61": 321.41570029899697,
+     "R_donor_used": 321.41570029899697,
+     "a_initial_Rsun": 683.5021538834586,
+     "a_initial_AU": 3.178604389432143,
+     "P_initial_d": 1062.3002527704778,
+     "shrink_factor": 7.471270722551697,
+     "alpha_lambda": 13.923517448223395,
+     "Mcore_first_TP": 0.5494771379094847,
+     "M_final_single": 0.630954919289509
+    },
+    {
+     "M_init": 3.0,
+     "Rmax_RGB": 42.297545276903115,
+     "Rmax_EAGB": 110.47629911341596,
+     "Rmax_TPAGB": 637.8459488408996,
+     "R_at_core_0p61": 275.41745174082445,
+     "R_donor_used": 275.41745174082445,
+     "a_initial_Rsun": 578.162964108704,
+     "a_initial_AU": 2.688727936088367,
+     "P_initial_d": 805.4988922040742,
+     "shrink_factor": 6.319822113312007,
+     "alpha_lambda": 31.67888306574885,
+     "Mcore_first_TP": 0.582452367062681,
+     "M_final_single": 0.6480099179640146
+    },
+    {
+     "M_init": 3.2,
+     "Rmax_RGB": 46.65089422524267,
+     "Rmax_EAGB": 133.1154040085414,
+     "Rmax_TPAGB": 671.1591376274104,
+     "R_at_core_0p61": 119.53615742804513,
+     "R_donor_used": 119.53615742804513,
+     "a_initial_Rsun": 247.9606198147815,
+     "a_initial_AU": 1.1531327444565258,
+     "P_initial_d": 220.78022905323468,
+     "shrink_factor": 2.7104244056030082,
+     "alpha_lambda": -22.765641913193704,
+     "Mcore_first_TP": 0.6139178113450998,
+     "M_final_single": 0.6709377624513885
+    }
+   ],
+   "present_a_Rsun": 91.48405663046553,
+   "present_a_AU": 0.42544361025998795,
+   "present_roche_radius_of_WD_progenitor_Rsun_if_Md_1p5": 37.943328958563015,
+   "note": "MIST v1.2 [Fe/H]=+0.25; core mass 0.61 Msun exceeds the RGB-tip core mass (0.47 Msun) so the interaction happened on the AGB; a 0.61 Msun core is only reached on the TP-AGB, at R = 120-600 Rsun >> a = 91 Rsun"
+  },
+  "ecosw": {
+   "dt_occ_min": [
+    30.0,
+    43.0
+   ],
+   "light_travel_delay_min": 1.6235692486372748,
+   "ecosw": [
+    0.0004772455980486097,
+    5.173967379607354e-05
+   ],
+   "ecosw_range": [
+    0.0003888662327173656,
+    0.0005669747159573207
+   ],
+   "e_min": 0.00039318469323065824,
+   "gaia_e": [
+    0.027,
+    0.014
+   ],
+   "gaia_omega_deg": [
+    45,
+    20
+   ],
+   "gaia_predicted_ecosw": [
+    0.01731641586109153,
+    0.0114228646197979
+   ],
+   "gaia_predicted_occultation_offset_d": 0.8775390959309793,
+   "frac_gaia_draws_with_abs_ecosw_lt_0p001": 0.01778757696300636,
+   "koi3278_ecosw": 0.014713,
+   "note": "e >= |e cos w|; if omega is not within ~2 deg of +-90 deg, e ~ 0.0005-0.01, i.e. the Gaia value e = 0.027 +- 0.014 (1.9 sigma) mostly reflects the positive bias of e for a circular orbit"
+  },
+  "tides": {
+   "t_circ_present_yr": 2.501732715090041e+16,
+   "R1_over_a": 0.009872277765119761,
+   "assumed": {
+    "Menv": 0.025,
+    "Renv_over_R": 0.3,
+    "f_conv": 1.0
+   },
+   "note": ">> Hubble time: the main-sequence star cannot circularise or synchronise the orbit (P_rot = 14.8 d vs P_orb = 79.6 d); the near-circular orbit was set while the white-dwarf progenitor filled a large fraction of its Roche lobe"
+  }
+ },
+ "lensing_consistency": {
+  "value": {
+   "M2=0.610": {
+    "R_E_Rsun": 0.02173376317684499,
+    "lens_ppm": 1158.175293446308,
+    "wd_transit_ppm": 191.54926966101377,
+    "net_ppm": 966.6260237852941
+   },
+   "M2=0.625": {
+    "R_E_Rsun": 0.022026398394334297,
+    "lens_ppm": 1189.5738687573237,
+    "wd_transit_ppm": 191.54926966101377,
+    "net_ppm": 998.0245990963098
+   }
+  },
+  "unit": "",
+  "method": "uniform-disc pulse amplitude 2(R_E/R1)^2 - (R_WD/R1)^2 for the R1, M1 derived here; SUPERSEDED by joint/system_solution.json (measured K = 974 +- 57 ppm, predicted 978 +- 53 ppm); limb darkening and impact parameter not modelled here",
+  "script": "s11_collect.py",
+  "verified": true
+ }
+}

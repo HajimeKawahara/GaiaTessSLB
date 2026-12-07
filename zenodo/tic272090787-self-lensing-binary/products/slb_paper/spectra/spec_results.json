@@ -1,0 +1,1165 @@
+{
+ "target": {
+  "names": [
+   "TIC 272090787",
+   "Gaia DR3 5213080743808714112",
+   "CPD-76 472"
+  ],
+  "ra_deg": 115.74718853,
+  "dec_deg": -77.18864788
+ },
+ "data": {
+  "instrument": "FEROS / MPG-ESO 2.2 m, La Silla",
+  "programme": "112.2650.001",
+  "object_header": "wd_TARG5213080743808714112",
+  "mode": "OBJCAL (simultaneous ThAr+Ne lamp in the second fibre)",
+  "pipeline": "FEROS-DRS (MIDAS) via ESO Phase 3 'FERN_DRS_1.0'",
+  "wavelength_frame_ADP": "air wavelengths (TUCD1 em.wl;obs.atmos), shifted to the solar-system barycentre by the pipeline (SPECSYS = BARYCENT)",
+  "flux": "uncalibrated, flat-fielded, orders merged; no error array (ERR = NaN)",
+  "sampling_A": 0.03,
+  "nominal_R": 48000,
+  "header_pointing_note": "header RA/DEC are telescope encoder values 70-77 arcsec from the star (known 2.2-m pointing offsets); the OB target coordinates (ESO TEL TARG ALPHA/DELTA) are within 0.26 arcsec of the Gaia position and the velocities follow the orbit, so the target is correct",
+  "epochs": [
+   {
+    "file": "ADP.2024-01-07T13_49_12.397.fits",
+    "date_obs_utc_start": "2023-12-12T03:40:00.335",
+    "exptime_s": 600.0449,
+    "mjd_mid_utc": 60290.15625414206,
+    "bjd_tdb_mid": 2460290.6558178677,
+    "btjd_mid": 3290.6558178677224,
+    "airmass": 1.657396,
+    "snr_header_median": 30.0662908217387,
+    "barycorr_header_kms": 1.88535,
+    "barycorr_astropy_kms": 1.8556104192423022,
+    "header_minus_astropy_kms": 0.029739580757697892,
+    "thar_solution_rms_A": 0.0278299,
+    "thar_solution_nlines": 166,
+    "phase_tess": 0.6360482026752798,
+    "tess_cycle": 22
+   },
+   {
+    "file": "ADP.2024-02-15T03_39_43.363.fits",
+    "date_obs_utc_start": "2024-01-28T04:18:33.846",
+    "exptime_s": 600.0432,
+    "mjd_mid_utc": 60337.18303087222,
+    "bjd_tdb_mid": 2460337.683246933,
+    "btjd_mid": 3337.683246932924,
+    "airmass": 1.4927,
+    "snr_header_median": 32.23302098254057,
+    "barycorr_header_kms": 6.04873,
+    "barycorr_astropy_kms": 6.042680964156513,
+    "header_minus_astropy_kms": 0.00604903584348726,
+    "thar_solution_rms_A": 0.0272796,
+    "thar_solution_nlines": 377,
+    "phase_tess": 0.22682426916039589,
+    "tess_cycle": 23
+   },
+   {
+    "file": "ADP.2024-11-21T14_13_22.797.fits",
+    "date_obs_utc_start": "2024-03-30T01:37:48.149",
+    "exptime_s": 600.0441,
+    "mjd_mid_utc": 60399.07139086743,
+    "bjd_tdb_mid": 2460399.5729419366,
+    "btjd_mid": 3399.5729419365525,
+    "airmass": 1.538993,
+    "snr_header_median": 32.3,
+    "barycorr_header_kms": 5.53581,
+    "barycorr_astropy_kms": 5.569404408639005,
+    "header_minus_astropy_kms": -0.0335944086390052,
+    "thar_solution_rms_A": 0.00523842,
+    "thar_solution_nlines": 908,
+    "phase_tess": 0.004305651770412311,
+    "tess_cycle": 24
+   }
+  ],
+  "source": "s00b_keyhdr.py, s03_times_barycorr.py"
+ },
+ "barycentric_correction_check": {
+  "max_abs_header_minus_astropy_kms": 0.0335944086390052,
+  "sign": "positive values added to observed velocities; telluric lines sit at +BARYCORR in the delivered spectra, i.e. the shift was applied",
+  "method": "astropy radial_velocity_correction(kind='barycentric') at the header geodetic position, mid-exposure, proper-motion-corrected Gaia position"
+ },
+ "wavelength_solution_problem": {
+  "statement": "The archival pipeline dispersion solutions of 2023-12-12 and 2024-01-28 are corrupted (166 and 377 ThAr lines used, rms 0.028 A, against 908 lines and 0.0052 A on 2024-03-30): within every echelle order the wavelength error ramps up to tens of km/s, worst in the blue.",
+  "error_of_ADP_wavelengths_kms": {
+   "epoch1_4300_5700A": {
+    "min": 3.134073078305292,
+    "max": 40.29021908572055,
+    "median": 20.506551449993168,
+    "rms": 22.589504023090967,
+    "n": 25
+   },
+   "epoch1_5700_6860A": {
+    "min": -4.238449069386931,
+    "max": 20.414434875907915,
+    "median": -0.6651717325769653,
+    "rms": 5.8158274571056126,
+    "n": 45
+   },
+   "epoch2_4300_5700A": {
+    "min": -34.76510014022189,
+    "max": 1.639974410230316,
+    "median": -7.965480486826269,
+    "rms": 15.649035408342627,
+    "n": 34
+   },
+   "epoch2_5700_6860A": {
+    "min": -3.732850808621695,
+    "max": 2.567961336934726,
+    "median": 0.761555011966145,
+    "rms": 1.4512898888539212,
+    "n": 47
+   },
+   "epoch3_4300_6860A": {
+    "min": -1.0112271179441379,
+    "max": 0.5481488065284452,
+    "median": -0.037035152629943724,
+    "rms": 0.27841720903519157,
+    "n": 102
+   }
+  },
+  "method": "stellar velocity against a PHOENIX template in 25-A chunks of the merged ADP spectra minus the final velocity of the epoch (s08_wavemap.py)",
+  "recalibration": "object-fibre orders in native pixels (DRS stage 5 products from the ESO ancillary archives) were assigned the 2024-03-30 dispersion relation (recovered per order to <= 0.012 pixel by matching extracted and rebinned spectra; s11_dispersion.py, s11b_dispersion_refine.py) shifted by the pixel drift of the simultaneous-lamp spectrum of each night relative to 2024-03-30 (s12_lamp_drift.py)",
+  "lamp_drift_px": {
+   "epoch1_median": 0.8777161740015935,
+   "epoch2_median": 0.6798493920222703,
+   "model_resid_sd_px": [
+    0.013294130723173168,
+    0.01184648166024325
+   ],
+   "approx_kms_per_px": 2.6
+  },
+  "validation_telluric_kms": {
+   "note": "telluric velocity of epochs 1, 2 minus epoch 3 in the same band and order after re-calibration (should be 0); joint star+telluric fits against the ESO SkyCalc model (s15_telluric_zero.py)",
+   "epoch1": {
+    "bands": [
+     "O2 gamma",
+     "O2 B",
+     "H2O 7200 (o31)",
+     "H2O 7200 (o32)",
+     "O2 A (o33)",
+     "O2 A (o34)",
+     "H2O 8200 (o35)",
+     "H2O 8200 (o36)"
+    ],
+    "values": [
+     0.13770410510575948,
+     0.13604919965692386,
+     -0.600549649870678,
+     0.07661833601927473,
+     0.08443852068947671,
+     0.0604668918879476,
+     -0.0418041931843776,
+     0.009639366212981011
+    ],
+    "errors": [
+     0.21446936121216992,
+     0.05299151366592567,
+     0.4360627996668869,
+     0.0645104538084358,
+     0.07223574293719329,
+     0.11723070921344408,
+     0.08667745009138983,
+     0.095125444054396
+    ],
+    "wmean": 0.07316254449086461,
+    "err": 0.029729440982010413,
+    "chi2": 6.130050983519475,
+    "dof": 7,
+    "unweighted_mean": -0.017179677935336535,
+    "sd": 0.24327161267437258
+   },
+   "epoch2": {
+    "bands": [
+     "O2 gamma",
+     "O2 B",
+     "H2O 7200 (o31)",
+     "H2O 7200 (o32)",
+     "O2 A (o33)",
+     "O2 A (o34)",
+     "H2O 8200 (o35)",
+     "H2O 8200 (o36)"
+    ],
+    "values": [
+     -0.03933572936370581,
+     0.054398250462227904,
+     0.05435006661314954,
+     0.07313623001848901,
+     0.06969680131218414,
+     -0.009392341526325176,
+     -0.02085358049842108,
+     0.06070059141736949
+    ],
+    "errors": [
+     0.21480153131304017,
+     0.05935233900592683,
+     0.0970815041461676,
+     0.034807875280297655,
+     0.05720124509790318,
+     0.12511174034293743,
+     0.05419325302830206,
+     0.058000648356375036
+    ],
+    "wmean": 0.05006720089932726,
+    "err": 0.021108719916480206,
+    "chi2": 2.709586208788481,
+    "dof": 7,
+    "unweighted_mean": 0.030337536054371003,
+    "sd": 0.045531264297677586
+   },
+   "before_recalibration": {
+    "epoch1_O2gamma": -2.1066551453648494,
+    "epoch1_O2B": 2.0991646761627303,
+    "epoch2_O2gamma": 1.446586743178442,
+    "epoch2_O2B": -0.9003747423487451
+   }
+  },
+  "zero_point_reference_epoch_kms": {
+   "telluric_bands": [
+    0.07453276057328466,
+    0.7273870850757718,
+    0.05150072353072228,
+    -0.04606089376856079,
+    0.3236986486076609,
+    -0.29336693533498764,
+    0.13906354066706067,
+    0.028592826771085662
+   ],
+   "sky_lines": [
+    0.0899636831260428,
+    -0.11787608728715276
+   ],
+   "median": 0.06301674205200347,
+   "mean": 0.09774353519609276,
+   "sd": 0.27424086652389107,
+   "sem": 0.0867225765713719,
+   "mean_excl_O2B": 0.02778314076501731
+  }
+ },
+ "radial_velocities": {
+  "method": "chi2 template matching (PHOENIX 5600/4.5/0.0, R=48000, vmac 3, vsini 4 km/s) in 512-px segments of orders 9-30 (4114-6958 A), wavelengths re-calibrated with the 2024-03-30 dispersion relation plus simultaneous-lamp drift; telluric-referenced relative zero points",
+  "units": "km/s, barycentric",
+  "table": [
+   {
+    "epoch": 1,
+    "date_obs": "2023-12-12T03:40:00.335",
+    "bjd_tdb_mid": 2460290.6558178677,
+    "phase_tess": 0.6360482026752798,
+    "rv": 66.50537400227938,
+    "err_relative_to_epoch3": 0.044175126631636974,
+    "err_stat": 0.05171287809453354,
+    "err_total_incl_zero_point": 0.20657739895937333,
+    "telluric_correction_applied": -0.07316254449086461,
+    "rv_without_telluric_correction": 66.57853699966849
+   },
+   {
+    "epoch": 2,
+    "date_obs": "2024-01-28T04:18:33.846",
+    "bjd_tdb_mid": 2460337.683246933,
+    "phase_tess": 0.22682426916039589,
+    "rv": 27.89723977940658,
+    "err_relative_to_epoch3": 0.038761936098956,
+    "err_stat": 0.04717274253250994,
+    "err_total_incl_zero_point": 0.2054878771072359,
+    "telluric_correction_applied": -0.05006720089932726,
+    "rv_without_telluric_correction": 27.94730798949091
+   },
+   {
+    "epoch": 3,
+    "date_obs": "2024-03-30T01:37:48.149",
+    "bjd_tdb_mid": 2460399.5729419366,
+    "phase_tess": 0.004305651770412311,
+    "rv": 49.22410867611037,
+    "err_relative_to_epoch3": 0.0,
+    "err_stat": 0.026884567095248613,
+    "err_total_incl_zero_point": 0.2017988601253707,
+    "telluric_correction_applied": 0.0,
+    "rv_without_telluric_correction": 49.22410867611037
+   }
+  ],
+  "error_budget": {
+   "segment_scatter_sem_epoch3": 0.026884567095248613,
+   "n_segments": 109,
+   "segment_sd_epoch3": 0.2806831208337665,
+   "relative_weighted_err": [
+    0.03267418173142706,
+    0.03251014662574041
+   ],
+   "relative_bootstrap": [
+    0.011765578601888465,
+    0.011209409911202005
+   ],
+   "blue_minus_red_half": [
+    0.010701936142215374,
+    -0.012925106459700686
+   ],
+   "telluric_zero_point_err": [
+    0.029729440982010413,
+    0.021108719916480206
+   ],
+   "template_choice_max_shift": 0.007272824762715402,
+   "absolute_zero_point_systematic_adopted": 0.2,
+   "activity_jitter_allowance_in_orbit_fit": 0.05
+  },
+  "quicklook_comparison": {
+   "quicklook_task": [
+    65.6,
+    28.5,
+    49.2
+   ],
+   "quicklook_linefit_A": [
+    65.341,
+    28.602,
+    49.253
+   ],
+   "quicklook_linefit_B": [
+    65.62960483311169,
+    28.52366921877972,
+    49.16605397897207
+   ],
+   "this_minus_quicklook": [
+    0.9053740022793875,
+    -0.6027602205934208,
+    0.024108676110365934
+   ],
+   "explanation": "the quick-look values were measured on the pipeline wavelength scale; their mutual agreement (0.3 km/s) reflected the shared corrupted scale, not accuracy"
+  },
+  "source": "s14_rv_orders.py, s15_telluric_zero.py, s16_rv_final.py"
+ },
+ "instrumental_profile": {
+  "lamp_fibre_fwhm_kms_p25": {
+   "epoch1": {
+    "4100-4700": 7.28477632524792,
+    "4700-5300": 6.815634660966856,
+    "5300-5900": 6.591729645157536,
+    "5900-6500": 6.403938152820986,
+    "6500-7100": 6.013747962647774,
+    "7100-7700": 5.746334735064917
+   },
+   "epoch2": {
+    "4100-4700": 7.813116748743621,
+    "4700-5300": 7.229163728893212,
+    "5300-5900": 7.012196485534632,
+    "5900-6500": 6.788991638363745,
+    "6500-7100": 6.286522124329464,
+    "7100-7700": 5.981278474870922
+   },
+   "epoch3": {
+    "4100-4700": 6.939279488336882,
+    "4700-5300": 6.498790294767124,
+    "5300-5900": 6.330797866722242,
+    "5900-6500": 6.1310901319644735,
+    "6500-7100": 5.858573165465694,
+    "7100-7700": 5.592814077694105
+   }
+  },
+  "object_fibre_over_lamp": {
+   "telluric": {
+    "O2 gamma": 0.7917623944181447,
+    "O2 B": 1.015675205376298,
+    "H2O 7200 (o31)": 0.992726823440754,
+    "H2O 7200 (o32)": 0.9098236316400002,
+    "O2 A (o33)": 0.9299675109371958,
+    "O2 A (o34)": 1.0198171771557956,
+    "H2O 8200 (o35)": 0.9896095214877955,
+    "H2O 8200 (o36)": 1.0844314300067008
+   },
+   "sky_lines": 0.9195380785604437,
+   "sky_err": 0.06878590127907479,
+   "mean": 0.9614835303359032,
+   "sd": 0.08474199245698416,
+   "adopted_sigma": 0.05992163751759275
+  },
+  "O2B_R_object_fibre": [
+   48546.53054669279,
+   49362.263167965095,
+   49762.0417572241
+  ],
+  "sky_lines": [
+   {
+    "line": 5577.338,
+    "epoch": 1,
+    "order": 22,
+    "fwhm": 7.445686505510046,
+    "e_fwhm": 0.7034172485648122,
+    "fwhm_deconv": 7.4088222774159185,
+    "lamp_p25": 6.600186537604654,
+    "ratio": 1.1225171039036625,
+    "e_ratio": 0.10657535882616086,
+    "snr": 12.088936366905045,
+    "v": 1.5587169429871806,
+    "amp_over_cont": 0.36322977518513466
+   },
+   {
+    "line": 5577.338,
+    "epoch": 2,
+    "order": 22,
+    "fwhm": 6.769765981904506,
+    "e_fwhm": 0.7077176249578514,
+    "fwhm_deconv": 6.729199911560919,
+    "lamp_p25": 7.020391338316286,
+    "ratio": 0.958522052016376,
+    "e_ratio": 0.1008088567791414,
+    "snr": 10.430352800955628,
+    "v": 0.3450317010643884,
+    "amp_over_cont": 0.4504838093822916
+   },
+   {
+    "line": 5577.338,
+    "epoch": 3,
+    "order": 22,
+    "fwhm": 5.245647608169951,
+    "e_fwhm": 0.5292309036318354,
+    "fwhm_deconv": 5.193189658494973,
+    "lamp_p25": 6.337142940729497,
+    "ratio": 0.8194843807479528,
+    "e_ratio": 0.08351254004867267,
+    "snr": 10.538018895398857,
+    "v": 0.07139173610053252,
+    "amp_over_cont": 0.6061844375915422
+   },
+   {
+    "line": 6300.304,
+    "epoch": 3,
+    "order": 27,
+    "fwhm": 5.304762708366525,
+    "e_fwhm": 0.6670327537441043,
+    "fwhm_deconv": 5.057717606991927,
+    "lamp_p25": 6.0855325622849845,
+    "ratio": 0.8311051753033205,
+    "e_ratio": 0.10960959405229903,
+    "snr": 8.589640131327812,
+    "v": 0.008767568761921106,
+    "amp_over_cont": 0.33401812119369895
+   }
+  ],
+  "source": "s18_lsf_lamp.py, s21a_lsf_skylines.py, s15_telluric_zero.py"
+ },
+ "orbit": {
+  "model": "Keplerian; P fixed to the TESS value; e cos(omega) = +0.0005 +- 0.0003 (TESS occultation timing); e sin(omega) free with the Gaia prior; (gamma, K1) marginalised analytically",
+  "adopted": {
+   "fit": "FEROS + Gaia DR3 prior, conjunction (companion in front) fixed to the TESS mid-pulse time",
+   "K1": 22.178554687710534,
+   "K1_err": 0.061666241523860854,
+   "gamma": 49.822666152340204,
+   "gamma_err_stat": 0.05812024539130165,
+   "gamma_err_zero_point": 0.2,
+   "esinw": 0.0022147159097936167,
+   "esinw_err": 0.004468488828716379,
+   "ecosw_fixed": 0.0005,
+   "e_upper_95": 0.009718823794478755,
+   "residuals_kms": [
+    0.011835719262965227,
+    0.018531715827407425,
+    -0.007063093765847461
+   ]
+  },
+  "feros_only_tess_phase": {
+   "K1": 22.17350980782173,
+   "K1_err": 0.06351093084225963,
+   "gamma": 49.82721634614519,
+   "gamma_err": 0.05886484005278551,
+   "esinw": 0.00223074240681194,
+   "esinw_err": 0.004514793318647913
+  },
+  "feros_only_flat_esinw": {
+   "K1": 22.161643337621257,
+   "K1_err": 0.06532770732191512,
+   "esinw": 0.0007108533540495269,
+   "esinw_err": 0.004960403620634899,
+   "note": "3 data, 3 parameters: exact solution"
+  },
+  "conjunction_vs_tess": {
+   "definition": "time of conjunction with the companion in front from the velocities minus the TESS mid-pulse ephemeris",
+   "feros_gaia_prior_d": -0.03161847654832528,
+   "err_d": 0.06688605751895749,
+   "hours": -0.7588434371598067,
+   "err_hours": 1.6052653804549797,
+   "feros_only_d": -0.046807254817439595,
+   "feros_only_err_d": 0.06750219019177311,
+   "K1_with_dt_free": 22.19898874198249,
+   "K1_err_with_dt_free": 0.07205732405257709,
+   "quantiles_d_0p13_2p3_16_50_84_97p7_99p87": [
+    -0.216346955874588,
+    -0.16038708519860093,
+    -0.10034325905624172,
+    -0.035930987975936704,
+    0.03312890575868159,
+    0.10703561294780427,
+    0.18593006209998736
+   ],
+   "tess_ephemeris_uncertainty_at_epochs_d": 0.0103,
+   "in_phase_units": -0.0003972030700970981,
+   "err_phase": 0.0008402475480631019
+  },
+  "opposite_orientation": {
+   "statement": "companion behind the star at the pulses",
+   "chi2_3dof": 27444.05707876059,
+   "chi2_front_3dof": 1.8432589952755574,
+   "equivalent_sigma": 165.66247939337558,
+   "ln_bayes_factor": 13935.476250136602,
+   "predicted_front": [
+    66.0346300647436,
+    27.343275495777597,
+    48.831217221147824
+   ],
+   "predicted_behind": [
+    32.43115573887131,
+    71.42847009584614,
+    49.99391019296517
+   ],
+   "observed": [
+    66.50537400227938,
+    27.89723977940658,
+    49.22410867611037
+   ],
+   "K1_over_sigma_signed": 349.12903202274697
+  },
+  "gaia_alone": {
+   "K1": {
+    "value": 22.410330635323525,
+    "err": 0.27087163487002525
+   },
+   "gamma": {
+    "value": 49.478161067695616,
+    "err": 0.17989956428357293
+   },
+   "prior_mean_K_gamma_ecosw_esinw": [
+    22.410330635323525,
+    49.478161067695616,
+    0.018846292717821785,
+    0.019111033353541657
+   ],
+   "prior_sd": [
+    0.27087163487002525,
+    0.17989956428357293,
+    0.011208933268819414,
+    0.012232738642734223
+   ]
+  },
+  "K1_improvement": {
+   "gaia_err": 0.27087163487002525,
+   "feros_err": 0.06351093084225963,
+   "combined_err": 0.061666241523860854,
+   "factor": 4.392543280997844,
+   "feros_minus_gaia": -0.2368208275017949,
+   "nsig": -0.8512069478317998,
+   "dK1_d_esinw": 8.306592718116777,
+   "answer": "yes: with the conjunction tied to the TESS pulses the three velocities give K1 four times more precisely than Gaia DR3 and constrain e sin(omega) to +-0.005"
+  },
+  "gamma_feros_minus_gaia": {
+   "diff": 0.3490552784495762,
+   "err_stat": 0.18928529426201976,
+   "err_with_zero_points": 0.4072209751766962
+  },
+  "zero_point_caveat": "FEROS velocities are on the scale of PHOENIX synthetic line positions (no correction for gravitational redshift, ~+0.66 km/s for this star, or convective blueshift, ~-0.3 km/s); Gaia DR3 RVS velocities are tied to their own templates and standards with a zero point good to ~0.2-0.3 km/s. The +0.35 km/s difference in gamma is within these systematics (0.19 km/s statistical, ~0.4 km/s including both zero points); gamma must not be combined across instruments without a free offset. K1 and the conjunction time do not depend on the zero point.",
+  "derived": {
+   "a1sini_AU": 0.16227874056984373,
+   "a1sini_err": 0.00045067939994574335,
+   "mass_function_Msun": 0.08997348310860681,
+   "mass_function_err": 0.000749610013320773,
+   "M2_for_M1_0p94pm0p07_i_91p54": {
+    "median": 0.5970759983482065,
+    "err": 0.024604237067746035
+   },
+   "M2_for_M1_fixed_0p94": {
+    "median": 0.5970619863690694,
+    "err": 0.002256093727998649
+   },
+   "a0_over_a1_with_gaia_a0_AU_0p16455pm0p0020": {
+    "value": 1.0136297891949368,
+    "err": 0.01264210627462991
+   }
+  },
+  "source": "s17_orbit.py"
+ },
+ "stellar_parameters": {
+  "method": "PHOENIX-ACES grid fit (Teff 5000-6200, log g 4.0-5.0, [M/H] -0.5..+1.0; spline interpolation) of the three-epoch rest-frame co-add in nine windows between 4990 and 6790 A, calibrated differentially on the Kurucz (2005) solar flux atlas degraded to the FEROS profile; pixels where PHOENIX misses the Sun by > 4 per cent masked",
+  "teff": 5551.367412507378,
+  "teff_err": 100.0,
+  "teff_err_internal": 69.36852358188294,
+  "logg_spec": 4.6531638562653885,
+  "logg_err": 0.15,
+  "logg_err_internal": 0.10105914704376588,
+  "logg_parallax": 4.502426446878441,
+  "mh": 0.34358009569016723,
+  "mh_err": 0.1,
+  "mh_err_internal": 0.05637502802178007,
+  "calibrated_free_logg": {
+   "teff": 5582.484085520538,
+   "logg": 4.6531638562653885,
+   "mh": 0.3642955916995159
+  },
+  "calibrated_logg_fixed": {
+   "teff": 5520.250739494216,
+   "logg": 4.502426446878441,
+   "mh": 0.32286459968081854
+  },
+  "raw_phoenix_scale_star": {
+   "teff": 5482.239246549479,
+   "logg": 4.537516020399773,
+   "mh": 0.2746440049972845,
+   "redchi": 5.42543421798885
+  },
+  "solar_fit": {
+   "teff": 5671.75516102894,
+   "logg": 4.322352164134384,
+   "mh": -0.08965158670223146,
+   "offsets": {
+    "teff": -100.24483897105983,
+    "logg": -0.11564783586561589,
+    "mh": -0.08965158670223146
+   }
+  },
+  "window_scatter_calibrated": {
+   "sd": [
+    35.69578062798377,
+    0.0787349896223096,
+    0.02675728631028056
+   ],
+   "mean": [
+    5556.500067269692,
+    4.647314388595225,
+    0.3613440760512276
+   ],
+   "n": 9
+  },
+  "coadd_snr_per_kms_bin": {
+   "blue_4400_4800": 54,
+   "green_5000_5400": 81,
+   "red_6000_6860": 100
+  },
+  "limits": "model line-list mismatch (reduced chi2 ~5; 10-50 per cent of the pixels masked in the blue-green windows), extrapolation of the solar calibration to a cooler, metal-rich star on a grid with 0.5-dex steps in log g and [M/H], continuum placement; photon noise is negligible",
+  "comparison": {
+   "gspphot": {
+    "teff": 5423,
+    "logg": 4.44,
+    "mh": 0.2
+   },
+   "gspspec": {
+    "teff": 5650,
+    "teff_lo": 5634,
+    "teff_hi": 5680,
+    "logg": 4.64,
+    "mh": 0.43,
+    "alphafe": -0.11
+   },
+   "sed": {
+    "teff": 5600,
+    "e_teff": 120
+   },
+   "rvs_template": {
+    "teff": 5500,
+    "logg": 4.5,
+    "feh": 0.25
+   },
+   "vbroad": {
+    "value": 5.65,
+    "err": 3.57
+   }
+  },
+  "comparison_text": "Teff agrees with the SED value (5600 +- 120) and GSP-Spec (5650) within 1 sigma and is 130 K hotter than GSP-Phot (5423); [M/H] = +0.34 confirms the high GSP-Spec metallicity (+0.43) rather than GSP-Phot (+0.20); spectroscopic log g (4.65) is 1 sigma above the parallax-based 4.50 and equals GSP-Spec (4.64)",
+  "source": "s19_coadd.py, s20_params.py, s26_params_final.py"
+ },
+ "vsini": {
+  "value": 0.9292823966504437,
+  "plus": 1.5787511037133526,
+  "minus": 0.915753102445709,
+  "upper_limit_95": 3.094313000497684,
+  "upper_limit_99p7": 3.7765500152590645,
+  "hard_maximum": {
+   "lsf_scale": 0.85,
+   "zeta": 0.0,
+   "vsini": 3.9405649838404466,
+   "ul95": 4.25
+  },
+  "priors": {
+   "lsf_scale": [
+    0.9614835303359032,
+    0.05992163751759275
+   ],
+   "zeta_RT": [
+    2.6612433064625405,
+    0.73
+   ]
+  },
+  "grid": {
+   "lsf_scales": [
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05
+   ],
+   "zetas": [
+    0.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5
+   ],
+   "vsini": [
+    [
+     3.9405649838404466,
+     3.650865663845967,
+     3.4024420451516986,
+     3.04758681546844,
+     2.5552404622632925,
+     1.8073904032601622
+    ],
+    [
+     3.564480589112494,
+     3.231925871217851,
+     2.9392671925219935,
+     2.5125096879768187,
+     1.8735054918884706,
+     0.4477153353753901
+    ],
+    [
+     3.1093941127049476,
+     2.705813617400984,
+     2.340874750849188,
+     1.756908402907089,
+     0.4860830198158978,
+     0.0
+    ],
+    [
+     2.5183691519677036,
+     1.987887562233752,
+     1.4378187039774313,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.674612709508744,
+     0.6017758644684487,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "ul95_stat": [
+    [
+     4.25,
+     4.0,
+     3.75,
+     3.25,
+     2.75,
+     2.0
+    ],
+    [
+     3.75,
+     3.5,
+     3.25,
+     2.75,
+     2.25,
+     0.75
+    ],
+    [
+     3.25,
+     3.0,
+     2.5,
+     2.0,
+     1.0,
+     0.25
+    ],
+    [
+     2.75,
+     2.25,
+     1.75,
+     0.5,
+     0.25,
+     0.25
+    ],
+    [
+     2.0,
+     1.0,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "median_per_window": [
+    [
+     3.8932023148769055,
+     3.599500924166812,
+     3.3479147773312605,
+     2.9874437098499613,
+     2.485385745793576,
+     1.7132385425069507
+    ],
+    [
+     3.510750203247992,
+     3.170609215730238,
+     2.8741605869708886,
+     2.4302490135710433,
+     1.7492510899851699,
+     0.0
+    ],
+    [
+     3.038331058186954,
+     2.6326650482061527,
+     2.2452071451994398,
+     1.643561910907637,
+     0.0,
+     0.0
+    ],
+    [
+     2.435838603728496,
+     1.88609272425617,
+     1.2808457141786462,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5294826151641308,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "sd_per_window_first8": [
+    [
+     0.10053219916200391,
+     0.11292146897434015,
+     0.12600900791297454,
+     0.14463147596661977,
+     0.18476731688555637,
+     0.3143681835379793
+    ],
+    [
+     0.1215731781862089,
+     0.13940704125424325,
+     0.16063295426958132,
+     0.199508732168787,
+     0.3197440411733278,
+     0.3271921906565669
+    ],
+    [
+     0.15769765930387322,
+     0.19167227409380788,
+     0.2352326751627778,
+     0.3959809075805496,
+     0.33488321043846625,
+     0.0
+    ],
+    [
+     0.2317855794564569,
+     0.34053981650187665,
+     0.5198232377635849,
+     0.18105807192261886,
+     0.0,
+     0.0
+    ],
+    [
+     0.5948454443894537,
+     0.45167227831377743,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "solar_validation": {
+   "true": 1.8,
+   "recovered_zeta3p2": 1.8868262216280467,
+   "inj_3p1": {
+    "recovered": 3.583043511492515,
+    "expected_quadrature": 3.5846896657869842,
+    "per_window": [
+     3.9309809499666972,
+     3.684684942720233,
+     3.3976415468121743,
+     3.6647804033346674,
+     3.5457511212431494,
+     3.5606604094527183,
+     3.222262807682357,
+     3.3082254063422196,
+     3.701793193047362
+    ]
+   },
+   "inj_6p2": {
+    "recovered": 6.36628310008961,
+    "expected_quadrature": 6.45600495662759,
+    "per_window": [
+     6.637690158967898,
+     6.396783251413467,
+     6.182131516315841,
+     6.478603691808361,
+     6.380646230315928,
+     6.265200261399962,
+     6.205127649025638,
+     6.124553718126113,
+     6.434066153497022
+    ]
+   },
+   "lsf_wrong_by_5pc": [
+    0.4538993660547293,
+    2.649208212504182
+   ]
+  },
+  "v_eq_kms": {
+   "P7p4": 6.153170070671225,
+   "P14p8": 3.0765850353356123,
+   "R1": 0.9
+  },
+  "prob_vsini_ge_veq": {
+   "P14p8": 0.05243,
+   "P7p4": 0.0
+  },
+  "sini_needed_for_7p4d_95": 0.5028811108678064,
+  "i_max_deg_for_7p4d": 30.190796525103043,
+  "prot_over_sini_lower_limit_95_d": 14.715207710287723,
+  "gaia_vbroad": {
+   "value": 5.65,
+   "err": 3.57
+  },
+  "verdict": "v sin i is not resolved: the lines are no broader than instrumental profile plus macroturbulence. 7.4 d (6.2 km/s equator-on) is excluded unless the spin axis is inclined by < 30 deg to the line of sight; 14.8 d (3.1 km/s) sits at the 95 per cent upper limit and is acceptable; the spectra cannot distinguish 14.8 d from any longer period.",
+  "limits": "knowledge of the object-fibre instrumental profile (+-6 per cent) and of the macroturbulence (+-0.7 km/s)",
+  "source": "s18_lsf_lamp.py, s21_vsini.py, s21a_lsf_skylines.py, s27_vsini_final.py"
+ },
+ "lithium": {
+  "ew_mA": -7.32836935816159,
+  "err_formal_mA": 1.0174472114208937,
+  "err_empirical_mA": 3.5356843213300286,
+  "upper_limit_3sigma_mA": 10.607052963990085,
+  "detected": false,
+  "note": "no absorption at 6707.81 A; the 6707.4 A feature is the Fe I + CN blend (present at similar strength in the scaled solar spectrum). The negative fitted EW reflects the imperfect blend model, hence the empirical error.",
+  "A_Li_upper_limit_approx": 1.2,
+  "A_Li_note": "rough estimate, not recomputed here",
+  "age_implication": "well below the Hyades sequence (tens of mA at this Teff): older than ~1 Gyr, with the caveat that Li depletion is faster at [M/H] = +0.3",
+  "source": "s23_lines.py"
+ },
+ "s_process": {
+  "method": "equivalent widths in fixed windows, observed / PHOENIX solar-scaled model at the fitted parameters, divided by the same ratio for the Sun (D); Fe II lines as reference of the same ionisation stage",
+  "D_mean": {
+   "BaII": {
+    "mean": 1.0207925729782266,
+    "sem": 0.014368554915723926,
+    "n": 3,
+    "sd": 0.024887067145377386
+   },
+   "YII": {
+    "mean": 0.9822914644301411,
+    "sem": 0.03308834745071749,
+    "n": 5,
+    "sd": 0.07398779416293617
+   },
+   "FeII": {
+    "mean": 1.0623008093150936,
+    "sem": 0.02333747871398445,
+    "n": 8,
+    "sd": 0.06600835781782045
+   },
+   "FeI": {
+    "mean": 1.0319259146173614,
+    "sem": 0.024249099192972218,
+    "n": 12,
+    "sd": 0.08400134368001068
+   }
+  },
+  "Ba_Fe": {
+   "value": -0.015135568517155303,
+   "err_total": 0.10492917419166281,
+   "err_stat": 0.031085402961183232
+  },
+  "Y_Fe": {
+   "value": -0.04534285608196246,
+   "err_total": 0.10269653059950239,
+   "err_stat": 0.02328724254570325
+  },
+  "slopes_assumed": {
+   "BaII": [
+    0.45,
+    0.15
+   ],
+   "YII": [
+    0.75,
+    0.15
+   ],
+   "FeII": [
+    0.75,
+    0.15
+   ],
+   "note": "curve-of-growth slopes are assumed, not computed; 0.10 dex added in quadrature for model/parameter systematics"
+  },
+  "Ba_lines": {
+   "Ba II 5853.67": {
+    "ew_obs_mA": 88.47754493388355,
+    "ew_err_mA": 1.7292187695589616,
+    "ew_model_mA": 71.47430972605544,
+    "D": 1.0462479774355253
+   },
+   "Ba II 6141.71": {
+    "ew_obs_mA": 158.88621983237832,
+    "ew_err_mA": 1.6670170758041984,
+    "ew_model_mA": 127.75499014472983,
+    "D": 0.9965157193073706
+   },
+   "Ba II 6496.90": {
+    "ew_obs_mA": 133.34706009549856,
+    "ew_err_mA": 1.9064880006276352,
+    "ew_model_mA": 112.0987583034943,
+    "D": 1.0196140221917833
+   },
+   "Y II 4883.68": {
+    "ew_obs_mA": 82.3255139963993,
+    "ew_err_mA": 1.843369202132413,
+    "ew_model_mA": 68.30312807417775,
+    "D": 1.043587900768207
+   },
+   "Y II 5087.42": {
+    "ew_obs_mA": 72.37227076660191,
+    "ew_err_mA": 1.6987183587761412,
+    "ew_model_mA": 60.144218352394105,
+    "D": 1.050820819226256
+   },
+   "Y II 5200.41": {
+    "ew_obs_mA": 67.01828467516349,
+    "ew_err_mA": 1.6924154494396557,
+    "ew_model_mA": 84.01339914557333,
+    "D": 0.9157938498543754
+   },
+   "Y II 5402.77": {
+    "ew_obs_mA": 36.05161787987057,
+    "ew_err_mA": 1.4166100108880844,
+    "ew_model_mA": 19.537343319490308,
+    "D": 0.891398635464947
+   },
+   "Y II 4900.12": {
+    "ew_obs_mA": 117.6903745527869,
+    "ew_err_mA": 1.8628726570226513,
+    "ew_model_mA": 108.72359108309816,
+    "D": 1.0098561168369207
+   }
+  },
+  "verdict": "no barium or yttrium enhancement: Ba II and Y II lines have the strength expected for solar-scaled abundances at [M/H] = +0.34 to within 5 per cent in equivalent width; [Ba/Fe] = 0.0 +- 0.15, classical or mild barium-star enhancements (> +0.25 dex) are excluded. The quoted [X/Fe] rest on assumed curve-of-growth slopes (no spectrum synthesis was run): a rough statement only.",
+  "source": "s23_lines.py"
+ },
+ "activity": {
+  "CaHK": {
+   "usable": false,
+   "core_flux_K": [
+    0.15514033350192938,
+    0.1184896354317604
+   ],
+   "core_flux_H": [
+    -0.18157295249419234,
+    0.1515178686584623
+   ],
+   "per_epoch_K": [
+    0.31974560573879496,
+    -0.07480446928349929,
+    0.22047986405049244
+   ],
+   "per_epoch_H": [
+    0.07122907099207257,
+    -0.45268521555990354,
+    -0.1632627129147461
+   ],
+   "photosphere_K_H": [
+    0.1388841566924848,
+    0.16089186709506137
+   ],
+   "verdict": "not measurable: S/N ~9 per 0.05 A at 3950 A and < 1 in the cores, and the zero level of the blue orders is wrong by up to ~0.4 of the local pseudo-continuum (negative core fluxes; background over-subtraction / lamp contamination in OBJCAL mode). An earlier impression of emission was a selection artefact of discarding non-positive pixels."
+  },
+  "Halpha": {
+   "index_1p6A_star": 0.4088443330948599,
+   "index_1p6A_sun_degraded": 0.36918625595244947,
+   "index_0p6A_star": 0.2444700499696188,
+   "index_0p6A_sun": 0.20609085023690626,
+   "core_min_star": 0.22604041503372166,
+   "core_min_sun": 0.18792276335658895,
+   "phoenix_star_minus_sun_1p6A": 0.0477310773966757,
+   "observed_star_minus_sun_1p6A": 0.03965807714241043,
+   "per_epoch_0p6A": [
+    0.24452346011836854,
+    0.24331817245929532,
+    0.2449325849925679
+   ],
+   "telluric_depth_max": 0.11352507770061493,
+   "definition": "index = mean flux in 6562.808 +- 0.8 A (and +- 0.3 A; and minimum) / mean of 6550.87 +- 5.375 and 6580.31 +- 4.375 A",
+   "verdict": "H-alpha is a normal absorption line; its core is 0.04 of the continuum shallower than in the Sun observed at the same resolution, which is the difference expected from the lower Teff alone (PHOENIX: +0.05); no measurable chromospheric filling (< ~0.02 of the continuum) and no variation between epochs (0.6-A index constant to 0.002)"
+  },
+  "source": "s24_activity.py"
+ },
+ "second_spectrum": {
+  "epochs": [
+   {
+    "epoch": 1,
+    "v_primary": 66.50537400227938,
+    "v_secondary_expected": 23.68642385410216,
+    "separation": -42.81895014817722,
+    "alpha_at_v2": 0.0018816061140093634,
+    "sd_alpha": 0.0030310426565251236,
+    "formal": 0.001601687422005441,
+    "injected": 0.05,
+    "recovered": 0.045335791827265826,
+    "response": 0.9067158365453165,
+    "alpha_at_v2_corrected": 0.0020751883204979437,
+    "ul3_corrected": 0.012103829712955753,
+    "max_abs_alpha_far": 0.008217193420270165,
+    "v_at_max_far": 110.0
+   },
+   {
+    "epoch": 2,
+    "v_primary": 27.89723977940658,
+    "v_secondary_expected": 84.17250080326954,
+    "separation": 56.27526102386297,
+    "alpha_at_v2": -0.0007925321869467297,
+    "sd_alpha": 0.0025533403981181694,
+    "formal": 0.0014960678855654942,
+    "injected": 0.05,
+    "recovered": 0.04531935514792288,
+    "response": 0.9063871029584576,
+    "alpha_at_v2_corrected": -0.0008743859928720255,
+    "ul3_corrected": 0.008451158637796273,
+    "max_abs_alpha_far": 0.009014088734181839,
+    "v_at_max_far": 264.0
+   },
+   {
+    "epoch": 3,
+    "v_primary": 49.22410867611037,
+    "v_secondary_expected": 50.760406198433614,
+    "separation": 1.5362975223232453,
+    "alpha_at_v2": -0.05497055160330102,
+    "sd_alpha": 0.002599347922663126,
+    "formal": 0.0014154993111263477,
+    "injected": 0.05,
+    "recovered": 0.03692023412874633,
+    "response": 0.7384046825749265,
+    "alpha_at_v2_corrected": -0.07444502032626683,
+    "ul3_corrected": 0.01056066402612243,
+    "max_abs_alpha_far": 0.007680817443165584,
+    "v_at_max_far": 288.0
+   }
+  ],
+  "flux_ratio_upper_limit_3sigma": 0.012103829712955753,
+  "template": "PHOENIX 5000 K, log g 4.5, [M/H] +0.5",
+  "verdict": "no second set of absorption lines: at the velocities a 0.6 Msun main-sequence companion would have at epochs 1 and 2 (43 and 56 km/s from the primary) the flux ratio is 0.002 +- 0.003 and -0.001 +- 0.003; a 5 per cent secondary injected into the data is recovered at 4.5 per cent. 3-sigma limit 1.2 per cent for lines like those of a 5000 K dwarf (a K7-M0 dwarf of 0.6 Msun would contribute ~5-8 per cent in V).",
+  "white_dwarf_features": "none expected and none seen: a 7900 K, ~0.012 Rsun white dwarf contributes ~5e-4 of the optical flux; no broad Balmer wings in excess of the model, no emission lines (H-alpha, H-beta, He I) in any epoch",
+  "source": "s25_second_lines.py"
+ },
+ "figure": {
+  "files": [
+   "/PROJECT_ROOT/discovery/slb_paper/spectra/fig_rv_orbit.pdf",
+   "/PROJECT_ROOT/discovery/slb_paper/spectra/fig_rv_orbit.png"
+  ],
+  "data": "/PROJECT_ROOT/discovery/slb_paper/spectra/data/fig_rv_orbit_data.json",
+  "source": "s22_fig_rv.py"
+ },
+ "not_done": [
+  "H-alpha wing Teff (line sits within 20-30 A of the ends of orders 28 and 29; continuum not trustworthy)",
+  "Ca II H&K activity index (zero level unusable)",
+  "detailed abundance synthesis for Ba/Y (EW-ratio estimate only)",
+  "Mt-Wilson-calibrated S index"
+ ]
+}

@@ -1,0 +1,8 @@
+547 targets
+/PROJECT_ROOT/discovery/gaia_tess/orbits.py:121: UserWarning: Warning: converting a masked element to nan.
+  val = {k: float(row[k]) if k in row and row[k] is not None else np.nan for k in names}
+/PROJECT_ROOT/discovery/gaia_tess/orbits.py:121: UserWarning: Warning: converting a masked element to nan.
+  val = {k: float(row[k]) if k in row and row[k] is not None else np.nan for k in names}
+audit rows: 1567; well-covered conjunctions (q>=0.5 and >=50% of the 2-sigma window observed): 510 on 256 targets, 10 s
+  conj A: 245 covered; with vetted dip: 15; with vetted pulse: 8; deep-scan < -1%: 58
+  conj B: 265 covered; with vetted dip: 27; with vetted pulse: 9; deep-scan < -1%: 53

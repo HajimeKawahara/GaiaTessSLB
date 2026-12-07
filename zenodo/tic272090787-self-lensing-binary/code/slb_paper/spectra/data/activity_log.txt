@@ -1,0 +1,5 @@
+Ca II K: mean flux in 1.0 A core / F(3945-3960) = 0.050 +- 0.026 (formal), epochs [ 0.32  -0.075  0.22 ] -> sem 0.118; PHOENIX photosphere 0.139; degraded Sun 0.133
+Ca II H: mean flux in 1.0 A core / F(3945-3960) = -0.241 +- 0.018 (formal), epochs [ 0.071 -0.453 -0.163] -> sem 0.152; PHOENIX photosphere 0.161; degraded Sun 0.143
+Ca II core fluxes (epoch means): K 0.16 +- 0.12, H -0.18 +- 0.15 (photosphere 0.14, 0.16); H+K excess -0.33 +- 0.19 A; 2-sigma upper limit 0.06 A -> log R_excess < -5.31
+H-alpha index (1.6 A, 0.6 A, core minimum): star [0.409 0.244 0.226]  degraded Sun [0.369 0.206 0.188]  PHOENIX star [0.576 0.428 0.398]  PHOENIX Sun [0.529 0.391 0.367]
+   per epoch: [[np.float64(0.412), np.float64(0.245), np.float64(0.194)], [np.float64(0.404), np.float64(0.243), np.float64(0.211)], [np.float64(0.408), np.float64(0.245), np.float64(0.226)]]  max telluric depth in the core band (model, wet nights): 0.114

@@ -1,0 +1,389 @@
+{
+ "epochs": [
+  {
+   "sector": 11,
+   "quantity": "amplitude",
+   "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript",
+   "M": [
+    "499",
+    "167"
+   ],
+   "V": [
+    499.368,
+    166.191
+   ],
+   "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"
+  },
+  {
+   "sector": 34,
+   "quantity": "mid-time",
+   "kind": "rounding",
+   "M": "2245.0208",
+   "E": "2245.02085",
+   "E_rounded_half_up": "2245.0209",
+   "R_full_precision": 2245.0208487,
+   "R_rounded": "2245.0208",
+   "comment": "epochs_table.csv is printed with 5 decimals; the manuscript value is the 4-decimal print of that 5-decimal number (double rounding)"
+  },
+  {
+   "sector": 34,
+   "quantity": "amplitude",
+   "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript",
+   "M": [
+    "453",
+    "141"
+   ],
+   "V": [
+    448.676,
+    141.501
+   ],
+   "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"
+  },
+  {
+   "sector": 37,
+   "quantity": "amplitude",
+   "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript",
+   "M": [
+    "518",
+    "139"
+   ],
+   "V": [
+    508.675,
+    138.498
+   ],
+   "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"
+  },
+  {
+   "sector": 39,
+   "quantity": "mid-time",
+   "kind": "manuscript differs from tab_epochs.tex",
+   "M": [
+    "2364.3950",
+    "0.0108"
+   ],
+   "X": [
+    "2364.3949",
+    "0.0108"
+   ]
+  },
+  {
+   "sector": 66,
+   "quantity": "amplitude",
+   "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript",
+   "M": [
+    "529",
+    "121"
+   ],
+   "V": [
+    527.172,
+    120.776
+   ],
+   "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"
+  },
+  {
+   "sector": 87,
+   "quantity": "mid-time",
+   "kind": "manuscript gives no mid-time; epochs_table.csv, lc_results.json and tab_epochs.tex list one",
+   "M": "(none)",
+   "E": "3677.90291 +- 0.04184",
+   "X": "3677.9029 +- 0.0418",
+   "R": "3677.902909 +- 0.041840 (chi2)",
+   "comment": "time scan of a 15 +- 182 ppm signal: 3677.9029 +- 0.0418 (57 min after the prediction, error 60 min) carries no information; omitting it is a choice of the manuscript"
+  },
+  {
+   "sector": 88,
+   "quantity": "mid-time",
+   "kind": "manuscript differs from tab_epochs.tex",
+   "M": [
+    "3717.6535",
+    "0.0128"
+   ],
+   "X": [
+    "3717.6535",
+    "0.0129"
+   ]
+  },
+  {
+   "sector": "all 11 pulses",
+   "quantity": "amplitude (column 'Height or depth')",
+   "kind": "labelling in the manuscript",
+   "comment": "the tabulated pulse values are single-epoch amplitude parameters K (coefficient of the model shape normalised to K; s10_epochs.py, tab_epochs.tex heads the column 'Amplitude'): weighted mean 1000.4 +- 43.5 ppm. The pulse height is S(b) = 1.0672 times larger (1068 +- 46 ppm for the mean; adopted height 1064 ppm, adopted K 976 ppm, MAP K 1000 ppm). The manuscript heads the column 'Height or depth' and its note says 'Pulse heights'."
+  },
+  {
+   "sector": "17 timed events",
+   "quantity": "O-C panel of the occultation figure",
+   "kind": "remark",
+   "comment": "the plotted O-C are relative to the weighted straight line through the 11 pulse mid-times (timing.json: T0 = BTJD 1488.75789, P = 79.603064 d), not to the adopted ephemeris (1488.7591, 79.60302); that line lies -1.7 to +0.2 min from the adopted ephemeris over n = 0 to 31. The column OmC of dbf_epochs.csv holds the plotted values."
+  },
+  {
+   "sector": "6 fitted occultations",
+   "quantity": "depth",
+   "kind": "remark",
+   "comment": "weighted mean of the six tabulated depths 527.0 +- 55.2 ppm = depth of the MAP model drawn in the figures (526.9 ppm); the depth adopted in the manuscript is the posterior median, 513 ppm"
+  }
+ ],
+ "rv": [],
+ "weighted_mean_pulse_amp": [
+  1000.3896648359538,
+  43.49373392226453
+ ],
+ "weighted_mean_occ6_depth": [
+  527.0488700965636,
+  55.18784502989233
+ ],
+ "S_b": 1.067199029356523,
+ "recomputed": {
+  "6": {
+   "tmid": 1488.7590747291092,
+   "e_tmid_chi2": 0.006076388888888889,
+   "amp": 1135.736205802509,
+   "e_amp": 143.63643587395987,
+   "peak_shape": 1.0671953330190838,
+   "n": 1425,
+   "order": 1,
+   "rms": 1057.1526180325388,
+   "beta": 1.48756,
+   "share": 0.93576163,
+   "cad": 120,
+   "product": "s2_sap"
+  },
+  "11": {
+   "tmid": 1608.1609671152362,
+   "e_tmid_chi2": 0.013020833333333332,
+   "amp": 499.35451087409325,
+   "e_amp": 166.62045658090966,
+   "peak_shape": 1.0,
+   "n": 860,
+   "order": 2,
+   "rms": 1039.4130406083787,
+   "beta": 1.4142,
+   "share": 0.93420488,
+   "cad": 120,
+   "product": "s2_sap"
+  },
+  "12": {
+   "tmid": 1647.9583659141738,
+   "e_tmid_chi2": 0.005555555555555556,
+   "amp": 953.0180610800774,
+   "e_amp": 188.008007505615,
+   "peak_shape": 1.0671953330190838,
+   "n": 1439,
+   "order": 2,
+   "rms": 1157.1945509330258,
+   "beta": 1.65079,
+   "share": 0.94559562,
+   "cad": 120,
+   "product": "s2_sap"
+  },
+  "27": {
+   "tmid": 2045.975963185587,
+   "e_tmid_chi2": 0.0059027777777777785,
+   "amp": 1365.9964399918758,
+   "e_amp": 204.77934046343756,
+   "peak_shape": 1.0671953330190838,
+   "n": 287,
+   "order": 4,
+   "rms": 566.6327796362394,
+   "beta": 1.51481,
+   "share": 0.9306207038918056,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "30": {
+   "tmid": 2125.5879605043215,
+   "e_tmid_chi2": 0.004340277777777778,
+   "amp": 1124.1234594303526,
+   "e_amp": 138.69553266958786,
+   "peak_shape": 1.0671953330190838,
+   "n": 280,
+   "order": 2,
+   "rms": 480.55544842699703,
+   "beta": 1.31,
+   "share": 0.9328870509913323,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "33": {
+   "tmid": 2205.185617373943,
+   "e_tmid_chi2": 0.004166666666666667,
+   "amp": 986.9168676886668,
+   "e_amp": 131.84978078100562,
+   "peak_shape": 1.0671953330190838,
+   "n": 288,
+   "order": 1,
+   "rms": 516.0457976763599,
+   "beta": 1.2502,
+   "share": 0.9381516198135534,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "34": {
+   "tmid": 2245.020848741262,
+   "e_tmid_chi2": 0.010763888888888887,
+   "amp": 452.76418137078076,
+   "e_amp": 140.97122202451104,
+   "peak_shape": 1.0,
+   "n": 286,
+   "order": 2,
+   "rms": 497.2851174925649,
+   "beta": 1.31256,
+   "share": 0.9356053131969282,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "36": {
+   "tmid": 2284.7940051344804,
+   "e_tmid_chi2": 0.008159722222222221,
+   "amp": 1088.6035839709145,
+   "e_amp": 140.63818659558618,
+   "peak_shape": 1.0671953330190838,
+   "n": 285,
+   "order": 3,
+   "rms": 496.7453694434739,
+   "beta": 1.28748,
+   "share": 0.9393152546602215,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "37": {
+   "tmid": 2324.608360136152,
+   "e_tmid_chi2": 0.00798611111111111,
+   "amp": 517.5174852205384,
+   "e_amp": 138.8675724773635,
+   "peak_shape": 1.0,
+   "n": 288,
+   "order": 3,
+   "rms": 516.7162229224914,
+   "beta": 1.24457,
+   "share": 0.9329150862121294,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "39": {
+   "tmid": 2364.394953841349,
+   "e_tmid_chi2": 0.010763888888888889,
+   "amp": 787.4864913084049,
+   "e_amp": 125.87952815820962,
+   "peak_shape": 1.0671953330190838,
+   "n": 287,
+   "order": 3,
+   "rms": 433.5458424874667,
+   "beta": 1.3209,
+   "share": 0.933541835106729,
+   "cad": 600,
+   "product": "own_ap5"
+  },
+  "65": {
+   "tmid": 3080.811069122573,
+   "e_tmid_chi2": 0.00920138888888889,
+   "amp": 1006.6767231085389,
+   "e_amp": 154.86377550897595,
+   "peak_shape": 1.0671953330190838,
+   "n": 864,
+   "order": 2,
+   "rms": 923.8231906540283,
+   "beta": 1.32315,
+   "share": 0.9279587862483829,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "66": {
+   "tmid": 3120.627314102517,
+   "e_tmid_chi2": 0.007638888888888889,
+   "amp": 528.7427900050056,
+   "e_amp": 120.84772138734651,
+   "peak_shape": 1.0,
+   "n": 864,
+   "order": 3,
+   "rms": 832.5080910897426,
+   "beta": 1.16872,
+   "share": 0.9233505452520628,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "87": {
+   "tmid": 3677.902908919657,
+   "e_tmid_chi2": 0.041840277777777775,
+   "amp": 15.22217643212282,
+   "e_amp": 182.02560431395415,
+   "peak_shape": 1.0,
+   "n": 864,
+   "order": 2,
+   "rms": 1053.6574822420832,
+   "beta": 1.39091,
+   "share": 0.9383357912782039,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "88": {
+   "tmid": 3717.653497891426,
+   "e_tmid_chi2": 0.012847222222222222,
+   "amp": 1003.0823964472595,
+   "e_amp": 187.44735459650173,
+   "peak_shape": 1.0671953330190838,
+   "n": 429,
+   "order": 2,
+   "rms": 916.8985957262275,
+   "beta": 1.28165,
+   "share": 0.9273021823457075,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "90": {
+   "tmid": 3757.4662940711323,
+   "e_tmid_chi2": 0.0062499999999999995,
+   "amp": 564.7366878146886,
+   "e_amp": 141.05037847353483,
+   "peak_shape": 1.0,
+   "n": 864,
+   "order": 3,
+   "rms": 763.4886989779981,
+   "beta": 1.48747,
+   "share": 0.940676314310026,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "93": {
+   "tmid": 3837.069735493332,
+   "e_tmid_chi2": 0.003993055555555556,
+   "amp": 571.3906823812235,
+   "e_amp": 118.15493699329225,
+   "peak_shape": 1.0,
+   "n": 614,
+   "order": 1,
+   "rms": 826.0787588025788,
+   "beta": 1.16088,
+   "share": 0.9347162764481629,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "94": {
+   "tmid": 3876.8499556498923,
+   "e_tmid_chi2": 0.0034722222222222216,
+   "amp": 918.1853168995581,
+   "e_amp": 124.3981175953983,
+   "peak_shape": 1.0671953330190838,
+   "n": 735,
+   "order": 3,
+   "rms": 816.9642566998015,
+   "beta": 1.14698,
+   "share": 0.9392444104331714,
+   "cad": 200,
+   "product": "own_ap5"
+  },
+  "97": {
+   "tmid": 3956.4516224886593,
+   "e_tmid_chi2": 0.0036458333333333334,
+   "amp": 922.1682787147305,
+   "e_amp": 118.63266522592751,
+   "peak_shape": 1.0671953330190838,
+   "n": 864,
+   "order": 2,
+   "rms": 816.3853756919885,
+   "beta": 1.14698,
+   "share": 0.9351186098145565,
+   "cad": 200,
+   "product": "own_ap5"
+  }
+ }
+}

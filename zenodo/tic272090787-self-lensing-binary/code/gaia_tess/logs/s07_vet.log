@@ -1,0 +1,5 @@
+/PROJECT_ROOT/discovery/gaia_tess/orbits.py:121: UserWarning: Warning: converting a masked element to nan.
+  val = {k: float(row[k]) if k in row and row[k] is not None else np.nan for k in names}
+events with S/N >= 5.5 passing automated cuts: 199  (52 pulses, 147 dips) on 115 targets
+  pulses: at predicted conjunction A: 20, B: 20, elsewhere: 12;  with coincident events on other stars: 13
+  dips: at predicted conjunction A: 63, B: 65, elsewhere: 19;  with coincident events on other stars: 22

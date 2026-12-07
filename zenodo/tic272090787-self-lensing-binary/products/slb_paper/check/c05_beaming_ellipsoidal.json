@@ -1,0 +1,54 @@
+{
+ "inputs": {
+  "K1_kms": 22.13,
+  "P_days": 79.60302,
+  "Teff_K": 5575.0,
+  "M1": 0.997,
+  "MWD": 0.615,
+  "a_over_R1": 101.1,
+  "pulse_hours": 4.8,
+  "pulse_ppm": 1064.0
+ },
+ "beaming_band_centre_786nm": {
+  "factor": 3.4094510456077773,
+  "semi_amplitude_ppm": 251.67795128221707,
+  "slope_ppm_per_day": 19.865316738453966,
+  "change_across_pulse_ppm": 3.9730633476907933,
+  "fraction_of_pulse_height": 0.0037340820936943545
+ },
+ "beaming_tophat_600_1000nm": {
+  "factor": 3.463648759342225,
+  "semi_amplitude_ppm": 255.67870371256453,
+  "slope_ppm_per_day": 20.181102105491828,
+  "change_across_pulse_ppm": 4.036220421098365,
+  "fraction_of_pulse_height": 0.0037934402453932005
+ },
+ "ellipsoidal_ppm": {
+  "alpha_1.0": 0.5969342400835829,
+  "alpha_1.3": 0.7760145121086578
+ },
+ "baseline_orders": {
+  "pulses": [
+   1,
+   2,
+   4,
+   2,
+   1,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2
+  ],
+  "occultations": [
+   2,
+   2,
+   3,
+   3,
+   3,
+   1
+  ],
+  "all_include_linear_term": true
+ }
+}

@@ -1,0 +1,11 @@
+[free a_free C_formal_R1_nominal] s 0.9972 -0.0718 +0.0711  R_WD(amp) 0.01266 -0.00270 +0.00246  (M-R 0.01249)  P(R^2<=0) 0.0078 = 2.42 sigma  K meas 977 -60 +55 pred 983 -51 +56  b 0.603 -0.033 +0.028  a/R1 101.13 -1.85 +2.03  ESS 1350/1349 maxw 1.6e-03
+[free a_free C_formal_R1_mist_0p934] s 1.0642 -0.0794 +0.0894  R_WD(amp) 0.01032 -0.00405 +0.00296  (M-R 0.01250)  P(R^2<=0) 0.1186 = 1.18 sigma  K meas 990 -58 +57 pred 918 -57 +61  b 0.636 -0.036 +0.034  a/R1 97.88 -2.60 +2.61  ESS 1220/1218 maxw 1.9e-03
+[free a_free C_broad_R1_nominal] s 0.9969 -0.0848 +0.0849  R_WD(amp) 0.01277 -0.00313 +0.00278  (M-R 0.01248)  P(R^2<=0) 0.0185 = 2.09 sigma  K meas 976 -58 +56 pred 986 -75 +74  b 0.602 -0.035 +0.031  a/R1 101.23 -2.33 +2.38  ESS 2082/2078 maxw 1.0e-03
+[free a_free C_broad_R1_mist_0p934] s 1.0654 -0.0916 +0.1072  R_WD(amp) 0.01058 -0.00429 +0.00310  (M-R 0.01249)  P(R^2<=0) 0.1459 = 1.05 sigma  K meas 989 -58 +58 pred 919 -75 +81  b 0.636 -0.038 +0.035  a/R1 97.89 -2.81 +2.93  ESS 1915/1907 maxw 1.3e-03
+[light travel j02] K1 22.1317 -0.0681 +0.0687  esw -0.00364 -0.00526 +0.00532  gamma 49.8104 -0.0626 +0.0634  M_dyn 0.61460 -0.01360 +0.01339
+[light travel full] K1 22.1297 -0.0679 +0.0684  esw -0.00398 -0.00524 +0.00532  gamma 49.8058 -0.0625 +0.0632  M_dyn 0.61452 -0.01360 +0.01340
+[prior flat in M2 instead of K1] K1 22.1298 -0.0679 +0.0685  M_dyn 0.61477 -0.01360 +0.01337
+[Gaia vs FEROS+TESS only, C] a1sini,gam,P,ecw,esw,lam0: chi2 6.30 / 6, p = 0.390  pulls {'a1sini': 0.92, 'gam': -0.8, 'P': -1.01, 'ecw': 1.65, 'esw': 1.64, 'lam0': 0.71}
+[Gaia vs FEROS+TESS only, C] a1sini,P,ecw,esw,lam0: chi2 5.07 / 5, p = 0.407  pulls {'a1sini': 0.92, 'P': -1.01, 'ecw': 1.65, 'esw': 1.64, 'lam0': 0.71}
+saved
+exit 0

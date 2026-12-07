@@ -1,0 +1,47 @@
+target  t5600p00: RV_bary = 66.579+-0.033  27.947+-0.033  49.224+-0.000   (reference night sem 0.027; 113 common segments); blue-red of differences: +0.011, -0.013
+   telluric zero point night1 - night3: all bands +0.073+-0.030 (chi2 6.2/7, sd 0.245); O2 B+A +0.118+-0.043; per band O2gamma:+0.14 O2B:+0.14 H2O7200/o31:-0.60 H2O7200/o32:+0.08 O2A/o33:+0.08 O2A/o34:+0.06 H2O8200/o35:-0.04 H2O8200/o36:+0.01
+   telluric zero point night2 - night3: all bands +0.050+-0.021 (chi2 2.7/7, sd 0.046); O2 B+A +0.062+-0.041; per band O2gamma:-0.04 O2B:+0.05 H2O7200/o31:+0.05 H2O7200/o32:+0.07 O2A/o33:+0.07 O2A/o34:-0.01 H2O8200/o35:-0.02 H2O8200/o36:+0.06
+wd569   t5600p00: RV_bary = 16.051+-0.038  2.738+-0.038  17.150+-0.000   (reference night sem 0.033; 109 common segments); blue-red of differences: +0.039, +0.036
+   telluric zero point night1 - night3: all bands +0.144+-0.036 (chi2 7.9/6, sd 0.109); O2 B+A +0.104+-0.045; per band O2gamma:+0.19 O2B:+0.11 H2O7200/o32:+0.08 O2A/o33:+0.08 O2A/o34:+0.31 H2O8200/o35:+0.13 H2O8200/o36:+0.35
+   telluric zero point night2 - night3: all bands +0.099+-0.020 (chi2 1.7/7, sd 0.055); O2 B+A +0.077+-0.038; per band O2gamma:+0.21 O2B:+0.08 H2O7200/o31:+0.12 H2O7200/o32:+0.09 O2A/o33:+0.07 O2A/o34:+0.22 H2O8200/o35:+0.12 H2O8200/o36:+0.11
+wd661   t5600p00: RV_bary = 17.087+-0.093  30.391+-0.094  44.687+-0.000   (reference night sem 0.076; 88 common segments); blue-red of differences: -0.086, +0.145
+wd661   t5800p00: RV_bary = 17.190+-0.075  30.498+-0.075  44.767+-0.000   (reference night sem 0.063; 105 common segments); blue-red of differences: -0.072, +0.124
+   telluric zero point night1 - night3: all bands +0.098+-0.028 (chi2 4.3/7, sd 0.170); O2 B+A +0.118+-0.045; per band O2gamma:-0.03 O2B:+0.14 H2O7200/o31:-0.35 H2O7200/o32:+0.10 O2A/o33:+0.07 O2A/o34:+0.17 H2O8200/o35:-0.00 H2O8200/o36:+0.13
+   telluric zero point night2 - night3: all bands +0.129+-0.022 (chi2 3.2/7, sd 0.073); O2 B+A +0.091+-0.048; per band O2gamma:+0.25 O2B:+0.12 H2O7200/o31:+0.04 H2O7200/o32:+0.14 O2A/o33:+0.05 O2A/o34:+0.22 H2O8200/o35:+0.11 H2O8200/o36:+0.18
+faint stars night1 wmean: [0.073 0.144 0.098] +- [0.03  0.036 0.028] -> weighted mean +0.100 +- 0.019 (chi2 2.27/2)
+faint stars night1 O2_wmean: [0.118 0.104 0.118] +- [0.043 0.045 0.045] -> weighted mean +0.113 +- 0.025 (chi2 0.07/2)
+faint stars night2 wmean: [0.05  0.099 0.129] +- [0.021 0.02  0.022] -> weighted mean +0.092 +- 0.022 (chi2 6.81/2)
+faint stars night2 O2_wmean: [0.062 0.077 0.091] +- [0.041 0.038 0.048] -> weighted mean +0.075 +- 0.024 (chi2 0.20/2)
+   sky [O I] 5577 target_e1  order 22 pixel 3093: v = +1.673 +- 0.188 km/s  S/N 15.0 sigma 2.50  template depth at line 0.56
+   sky [O I] 6300 target_e1  order 27 pixel 2167: v = -1.985 +- 0.787 km/s  S/N 8.7 sigma 6.00  template depth at line 0.01
+   sky [O I] 5577 target_e2  order 22 pixel 3093: v = -0.063 +- 0.152 km/s  S/N 19.2 sigma 2.68  template depth at line 0.06
+   sky [O I] 5577 target_e2  order 23 pixel 445: v = -4.279 +- 0.346 km/s  S/N 8.4 sigma 2.61  template depth at line 0.08
+   sky [O I] 6300 target_e2  order 27 pixel 2167: v = +4.916 +- 0.622 km/s  S/N 11.1 sigma 6.00  template depth at line 0.01
+   sky [O I] 5577 target_e3  order 22 pixel 3092: v = +0.090 +- 0.094 km/s  S/N 27.1 sigma 2.35  template depth at line 0.01
+   sky [O I] 5577 target_e3  order 23 pixel 444: v = -4.569 +- 0.326 km/s  S/N 9.3 sigma 2.74  template depth at line 0.01
+   sky [O I] 6300 target_e3  order 27 pixel 2166: v = -0.118 +- 0.125 km/s  S/N 20.5 sigma 2.28  template depth at line 0.01
+   sky [O I] 5577 wd569_n1   order 22 pixel 3093: v = +0.236 +- 0.117 km/s  S/N 25.2 sigma 2.72  template depth at line 0.01
+   sky [O I] 5577 wd569_n1   order 23 pixel 445: v = -3.923 +- 0.264 km/s  S/N 11.0 sigma 2.66  template depth at line 0.00
+   sky [O I] 6300 wd569_n1   order 27 pixel 2167: v = +0.625 +- 0.111 km/s  S/N 23.3 sigma 2.34  template depth at line 0.02
+   sky [O I] 5577 wd569_n2   order 22 pixel 3093: v = +0.457 +- 0.093 km/s  S/N 27.9 sigma 2.40  template depth at line 0.01
+   sky [O I] 5577 wd569_n2   order 23 pixel 445: v = -4.775 +- 0.263 km/s  S/N 12.2 sigma 2.93  template depth at line 0.00
+   sky [O I] 6300 wd569_n2   order 27 pixel 2167: v = +0.184 +- 0.242 km/s  S/N 12.7 sigma 2.72  template depth at line 0.02
+   sky [O I] 5577 wd569_n3   order 22 pixel 3092: v = +0.035 +- 0.050 km/s  S/N 50.9 sigma 2.46  template depth at line 0.01
+   sky [O I] 5577 wd569_n3   order 23 pixel 444: v = -4.558 +- 0.110 km/s  S/N 23.8 sigma 2.53  template depth at line 0.01
+   sky [O I] 6300 wd569_n3   order 27 pixel 2166: v = +0.079 +- 0.046 km/s  S/N 56.5 sigma 2.49  template depth at line 0.07
+   sky [O I] 5577 wd661_n1   order 22 pixel 3093: v = -0.008 +- 0.149 km/s  S/N 18.2 sigma 2.46  template depth at line 0.00
+   sky [O I] 6300 wd661_n1   order 27 pixel 2167: v = +0.397 +- 0.442 km/s  S/N 8.9 sigma 3.50  template depth at line 0.01
+   sky [O I] 5577 wd661_n2   order 22 pixel 3093: v = +0.397 +- 0.170 km/s  S/N 17.0 sigma 2.62  template depth at line 0.01
+   sky [O I] 5577 wd661_n2   order 23 pixel 445: v = -4.082 +- 0.417 km/s  S/N 7.4 sigma 2.82  template depth at line 0.04
+   sky [O I] 6300 wd661_n2   order 27 pixel 2167: v = +0.426 +- 0.162 km/s  S/N 14.6 sigma 2.14  template depth at line 0.05
+   sky [O I] 5577 wd661_n3   order 22 pixel 3092: v = +1.744 +- 0.098 km/s  S/N 39.8 sigma 3.59  template depth at line 0.40
+   sky [O I] 5577 wd661_n3   order 23 pixel 444: v = -3.688 +- 0.164 km/s  S/N 19.8 sigma 3.02  template depth at line 0.56
+   sky [O I] 6300 wd661_n3   order 27 pixel 2166: v = -0.039 +- 0.108 km/s  S/N 28.4 sigma 2.82  template depth at line 0.01
+[O I] 5577 (order 22, unblended) night1: [ 0.236 -0.008] +- [0.117 0.149] -> +0.143 +- 0.092 (chi2 1.7)
+[O I] 5577 (order 22, unblended) night2: [-0.063  0.457  0.397] +- [0.152 0.093 0.17 ] -> +0.331 +- 0.072 (chi2 8.7)
+[O I] 5577 (order 22, unblended) night3: [0.09  0.035] +- [0.094 0.05 ] -> +0.047 +- 0.044 (chi2 0.3)
+   night1 - night3: +0.096 +- 0.102 km/s
+   night2 - night3: +0.284 +- 0.085 km/s
+Gaia orbit target : P 79.57+-0.04 d, e 0.027, K1 22.4 km/s, 37.1 cycles since 2016.0 (phase error 0.017 cycles) | observed differences (n1-n3, n2-n3) [ 17.28 -21.33]; predicted [ 22.86 -18.96] +- [4.4  2.95]; residual [-5.58 -2.36]; chi2 1.65/2
+Gaia orbit wd569  : P 221.79+-0.14 d, e 0.117, K1 16.7 km/s, 13.3 cycles since 2016.0 (phase error 0.008 cycles) | observed differences (n1-n3, n2-n3) [ -1.1  -14.41]; predicted [  1.13 -13.47] +- [1.85 0.97]; residual [-2.23 -0.94]; chi2 1.46/2
+Gaia orbit wd661  : P 142.76+-0.13 d, e 0.191, K1 21.5 km/s, 20.7 cycles since 2016.0 (phase error 0.018 cycles) | observed differences (n1-n3, n2-n3) [-27.6 -14.3]; predicted [-22.63  -9.25] +- [2.78 5.18]; residual [-4.97 -5.04]; chi2 7.27/2

@@ -1,0 +1,48 @@
+row-by-row comparison (M = manuscript; E = epochs_table.csv; L = lc_results.json; X = tab_epochs.tex; V = lightcurve_v2; R = recomputed here)
+event           n  S |            M mid-time |                      E |             R (chi2 err) |     M amp |                 E |                 R | V
+Pulse           0  6 |  1488.7591 +- 0.0061 | 1488.75907 +- 0.00608 | 1488.759075 +- 0.006076 | 1136+-144 | 1135.736+-143.636 | 1135.736+-143.636 | 
+Occultation   1.5 11 |  1608.1610 +- 0.0130 | 1608.16097 +- 0.01302 | 1608.160967 +- 0.013021 |  499+-167 |  499.355+-166.620 |  499.355+-166.620 | t3 499.35+-166.62; t2 499.37+-166.19
+Pulse           2 12 |  1647.9584 +- 0.0056 | 1647.95837 +- 0.00556 | 1647.958366 +- 0.005556 |  953+-188 |  953.018+-188.008 |  953.018+-188.008 | 
+Pulse           7 27 |  2045.9760 +- 0.0059 | 2045.97596 +- 0.00590 | 2045.975963 +- 0.005903 | 1366+-205 | 1365.996+-204.779 | 1365.996+-204.779 | 
+Pulse           8 30 |  2125.5880 +- 0.0050 | 2125.58796 +- 0.00504 | 2125.587961 +- 0.004340 | 1124+-139 | 1124.123+-138.696 | 1124.123+-138.696 | 
+Pulse           9 33 |  2205.1856 +- 0.0047 | 2205.18562 +- 0.00468 | 2205.185617 +- 0.004167 |  987+-132 |  986.917+-131.850 |  986.917+-131.850 | 
+Occultation   9.5 34 |  2245.0208 +- 0.0108 | 2245.02085 +- 0.01076 | 2245.020849 +- 0.010764 |  453+-141 |  452.764+-140.971 |  452.764+-140.971 | t3 452.76+-140.97; t2 448.68+-141.50   <-- mid-time: M 2245.0208, E 2245.02085, R 2245.020849
+Pulse          10 36 |  2284.7940 +- 0.0082 | 2284.79401 +- 0.00816 | 2284.794005 +- 0.008160 | 1089+-141 | 1088.604+-140.638 | 1088.604+-140.638 | 
+Occultation  10.5 37 |  2324.6084 +- 0.0094 | 2324.60836 +- 0.00943 | 2324.608360 +- 0.007986 |  518+-139 |  517.517+-138.868 |  517.517+-138.868 | t3 517.52+-138.87; t2 508.67+-138.50
+Pulse          11 39 |  2364.3950 +- 0.0108 | 2364.39495 +- 0.01076 | 2364.394954 +- 0.010764 |  787+-126 |  787.486+-125.880 |  787.486+-125.880 | 
+Pulse          20 65 |  3080.8111 +- 0.0092 | 3080.81107 +- 0.00920 | 3080.811069 +- 0.009201 | 1007+-155 | 1006.677+-154.864 | 1006.677+-154.864 | 
+Occultation  20.5 66 |  3120.6273 +- 0.0076 | 3120.62731 +- 0.00764 | 3120.627314 +- 0.007639 |  529+-121 |  528.743+-120.848 |  528.743+-120.848 | t3 528.74+-120.85; t2 527.17+-120.78
+Occultation  27.5 87 |        ... +-    ... | 3677.90291 +- 0.04184 | 3677.902909 +- 0.041840 |   15+-182 |   15.222+-182.026 |   15.222+-182.026 | t1 15.22+-182.03
+Pulse          28 88 |  3717.6535 +- 0.0128 | 3717.65350 +- 0.01285 | 3717.653498 +- 0.012847 | 1003+-187 | 1003.082+-187.447 | 1003.082+-187.447 |    <-- time error: 5-decimal value rounds differently
+Occultation  28.5 90 |  3757.4663 +- 0.0088 | 3757.46629 +- 0.00878 | 3757.466294 +- 0.006250 |  565+-141 |  564.737+-141.050 |  564.737+-141.050 | t3 564.74+-141.05; t2 564.74+-141.19
+Occultation  29.5 93 |  3837.0697 +- 0.0072 | 3837.06974 +- 0.00722 | 3837.069735 +- 0.003993 |  571+-118 |  571.391+-118.155 |  571.391+-118.155 | t3 571.39+-118.15; t2 571.39+-117.96
+Pulse          30 94 |  3876.8500 +- 0.0038 | 3876.84996 +- 0.00377 | 3876.849956 +- 0.003472 |  918+-124 |  918.185+-124.398 |  918.185+-124.398 | 
+Pulse          31 97 |  3956.4516 +- 0.0044 | 3956.45162 +- 0.00438 | 3956.451622 +- 0.003646 |  922+-119 |  922.168+-118.633 |  922.168+-118.633 | 
+
+weighted mean of the 11 tabulated pulse amplitudes: 1000.4 +- 43.5 ppm; of the 6 fitted occultation depths: 527.0 +- 55.2 ppm
+peak of the unit-amplitude pulse shape used in the single-epoch fits (s10_epochs.py, shape()): [1.0672]  = S(b) = H/K = 1.0672 of the MAP model (K = 1000.3 ppm, height 1067.5 ppm)
+  => the pulse column of the table is the amplitude parameter K of each epoch (mean 1000 ppm, to be compared with K), not the pulse height; as heights the values would be 1.067 times larger (mean 1068 +- 46 ppm, against 1064 ppm adopted)
+
+11 differences / remarks:
+   {"sector": 11, "quantity": "amplitude", "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript", "M": ["499", "167"], "V": [499.368, 166.191], "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"}
+   {"sector": 34, "quantity": "mid-time", "kind": "rounding", "M": "2245.0208", "E": "2245.02085", "E_rounded_half_up": "2245.0209", "R_full_precision": 2245.0208487, "R_rounded": "2245.0208", "comment": "epochs_table.csv is printed with 5 decimals; the manuscript value is the 4-decimal print of that 5-decimal number (double rounding)"}
+   {"sector": 34, "quantity": "amplitude", "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript", "M": ["453", "141"], "V": [448.676, 141.501], "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"}
+   {"sector": 37, "quantity": "amplitude", "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript", "M": ["518", "139"], "V": [508.675, 138.498], "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"}
+   {"sector": 39, "quantity": "mid-time", "kind": "manuscript differs from tab_epochs.tex", "M": ["2364.3950", "0.0108"], "X": ["2364.3949", "0.0108"]}
+   {"sector": 66, "quantity": "amplitude", "kind": "lightcurve_v2 t2_s11 (six_epoch_comparison, adopted_*) rounds differently from the manuscript", "M": ["529", "121"], "V": [527.172, 120.776], "comment": "t2_s11.py of lightcurve_v2 re-measures every occultation depth in its own grid of windows and baseline orders; the 'adopted' cell of that grid is not the number of s10_epochs.py that the manuscript tabulates (t3_loo.py and, for sector 87, t1_s87.py repeat the tabulated numbers exactly)"}
+   {"sector": 87, "quantity": "mid-time", "kind": "manuscript gives no mid-time; epochs_table.csv, lc_results.json and tab_epochs.tex list one", "M": "(none)", "E": "3677.90291 +- 0.04184", "X": "3677.9029 +- 0.0418", "R": "3677.902909 +- 0.041840 (chi2)", "comment": "time scan of a 15 +- 182 ppm signal: 3677.9029 +- 0.0418 (57 min after the prediction, error 60 min) carries no information; omitting it is a choice of the manuscript"}
+   {"sector": 88, "quantity": "mid-time", "kind": "manuscript differs from tab_epochs.tex", "M": ["3717.6535", "0.0128"], "X": ["3717.6535", "0.0129"]}
+   {"sector": "all 11 pulses", "quantity": "amplitude (column 'Height or depth')", "kind": "labelling in the manuscript", "comment": "the tabulated pulse values are single-epoch amplitude parameters K (coefficient of the model shape normalised to K; s10_epochs.py, tab_epochs.tex heads the column 'Amplitude'): weighted mean 1000.4 +- 43.5 ppm. The pulse height is S(b) = 1.0672 times larger (1068 +- 46 ppm for the mean; adopted height 1064 ppm, adopted K 976 ppm, MAP K 1000 ppm). The manuscript heads the column 'Height or depth' and its note says 'Pulse heights'."}
+   {"sector": "17 timed events", "quantity": "O-C panel of the occultation figure", "kind": "remark", "comment": "the plotted O-C are relative to the weighted straight line through the 11 pulse mid-times (timing.json: T0 = BTJD 1488.75789, P = 79.603064 d), not to the adopted ephemeris (1488.7591, 79.60302); that line lies -1.7 to +0.2 min from the adopted ephemeris over n = 0 to 31. The column OmC of dbf_epochs.csv holds the plotted values."}
+   {"sector": "6 fitted occultations", "quantity": "depth", "kind": "remark", "comment": "weighted mean of the six tabulated depths 527.0 +- 55.2 ppm = depth of the MAP model drawn in the figures (526.9 ppm); the depth adopted in the manuscript is the posterior median, 513 ppm"}
+written /PROJECT_ROOT/ms/slb_apj/data/dbf_epochs.csv: 18 rows
+
+FEROS radial velocities: manuscript against joint_v4/v02_results.json (meta)
+  BJD M 2460290.6558  meta 2460290.6558179 | phase M 0.636  from the adopted ephemeris 0.63603 (orbit 22) | RV M 66.579  meta 66.57854 | stat. error M 0.042  meta 0.04231 | fit error: sqrt(stat^2 + 0.05^2 + 0.05^2) = 0.08240, meta model C 0.08240, from the rounded M error 0.08224
+  BJD M 2460337.6832  meta 2460337.6832469 | phase M 0.227  from the adopted ephemeris 0.22681 (orbit 23) | RV M 27.947  meta 27.94731 | stat. error M 0.042  meta 0.04219 | fit error: sqrt(stat^2 + 0.05^2 + 0.05^2) = 0.08234, meta model C 0.08234, from the rounded M error 0.08224
+  BJD M 2460399.5729  meta 2460399.5729419 | phase M 0.004  from the adopted ephemeris 0.00429 (orbit 24) | RV M 49.224  meta 49.22411 | stat. error M 0.027  meta 0.02688 | fit error: sqrt(stat^2 + 0.05^2 + 0.05^2) = 0.07565, meta model C 0.07565, from the rounded M error 0.07569
+  velocity models in meta: A0: [0.06672, 0.06327, 0.05]; A: [0.0655, 0.06542, 0.05677]; B: [0.11954, 0.1195, 0.11499]; C: [0.0824, 0.08234, 0.07565]
+  meta: jitter 0.05, calibration_systematic_C 0.05, calibration_systematic_B 0.1, telluric_correction: not applied (rv_without_telluric_correction)
+  0 differences
+written /PROJECT_ROOT/ms/slb_apj/data/dbf_rv.csv: 3 rows
+analysis folders (lightcurve, lightcurve_v2, joint_v4) after the run: 0 changed, 0 new, 0 removed files

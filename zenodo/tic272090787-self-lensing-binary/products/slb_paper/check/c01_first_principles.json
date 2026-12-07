@@ -1,0 +1,232 @@
+{
+ "f(M) [Msun] (K1=22.179)": {
+  "mine": 0.08998130993439478,
+  "mine_err": 0.0007454567890248301,
+  "analysts": 0.08997,
+  "analysts_err": 0.00075,
+  "diff": 1.1309934394784782e-05,
+  "unit": ""
+ },
+ "a1 sin i [AU]": {
+  "mine": 0.16228243767101447,
+  "mine_err": 0.0004481545033478834,
+  "analysts": 0.16228,
+  "analysts_err": 0.00045,
+  "diff": 2.437671014460241e-06,
+  "unit": ""
+ },
+ "f(M) [Msun] joint K1=22.190": {
+  "mine": 0.0901205227342245,
+  "mine_err": NaN,
+  "analysts": 0.09012,
+  "analysts_err": 0.00072,
+  "diff": 5.227342244895627e-07,
+  "unit": ""
+ },
+ "M2 dyn [Msun] (M1=0.9966+-0.039)": {
+  "mine": 0.616270525161842,
+  "mine_err": 0.013329525155837463,
+  "analysts": 0.6173,
+  "analysts_err": 0.0135,
+  "diff": -0.0010294748381579621,
+  "unit": ""
+ },
+ "dM2_dM1": 0.341783002959859,
+ "a [AU]": {
+  "mine": 0.4247116152467785,
+  "mine_err": 0.004529098312516383,
+  "analysts": 0.4247,
+  "analysts_err": 0.0038,
+  "diff": 1.1615246778451382e-05,
+  "unit": ""
+ },
+ "a/R1": {
+  "mine": 101.11916141427062,
+  "mine_err": 1.8911303689955759,
+  "analysts": 101.1,
+  "analysts_err": 1.4,
+  "diff": 0.01916141427062712,
+  "unit": ""
+ },
+ "a/R1 (LC prior value)": {
+  "mine": 101.11916141427062,
+  "mine_err": 1.8911303689955759,
+  "analysts": 101.24,
+  "analysts_err": 1.93,
+  "diff": -0.12083858572937345,
+  "unit": ""
+ },
+ "v_rel_kms": 58.04383796517831,
+ "t_central_h": 6.01391748548391,
+ "chord at b=0.595 [h]": {
+  "mine": 4.833540037618292,
+  "mine_err": 0.09040541397570401,
+  "analysts": 4.8,
+  "analysts_err": 0.11,
+  "diff": 0.03354003761829194,
+  "unit": ""
+ },
+ "inclination from b,a/R1 [deg from 90]": {
+  "mine": 0.3371387287992178,
+  "mine_err": NaN,
+  "analysts": 0.34,
+  "analysts_err": 0.017,
+  "diff": -0.0028612712007822227,
+  "unit": ""
+ },
+ "R_E [Rsun]": {
+  "mine": 0.021860894213617012,
+  "mine_err": 0.00035218922823222927,
+  "analysts": 0.02183,
+  "analysts_err": 0.00029,
+  "diff": 3.089421361701303e-05,
+  "unit": ""
+ },
+ "K predicted [ppm]": {
+  "mine": 980.6227312447961,
+  "mine_err": 48.42641699205126,
+  "analysts": 978.0,
+  "analysts_err": 53.0,
+  "diff": 2.622731244796114,
+  "unit": ""
+ },
+ "K predicted vs LC measured (aR prior)": {
+  "mine": 980.6227312447961,
+  "mine_err": 48.42641699205126,
+  "analysts": 974.0,
+  "analysts_err": 59.0,
+  "diff": 6.622731244796114,
+  "unit": ""
+ },
+ "Rwd_term_ppm": 190.92984925099842,
+ "Rwd_over_RE": 0.5709557770622744,
+ "limb_factor_at_b": 1.0933497990901389,
+ "peak height = K * I(b)/<I> [ppm]": {
+  "mine": 1072.163666189721,
+  "mine_err": 52.947013288914434,
+  "analysts": 1065.0,
+  "analysts_err": 45.0,
+  "diff": 7.163666189720971,
+  "unit": ""
+ },
+ "peak from measured K=974 [ppm]": {
+  "mine": 1064.9227043137953,
+  "mine_err": NaN,
+  "analysts": 1064.0,
+  "analysts_err": 60.0,
+  "diff": 0.9227043137952933,
+  "unit": ""
+ },
+ "M_lens [Msun] (fixed R_WD; K=974+-59)": {
+  "mine": 0.6135095361340986,
+  "mine_err": 0.0313149460735091,
+  "analysts": 0.616,
+  "analysts_err": 0.027,
+  "diff": -0.002490463865901349,
+  "unit": ""
+ },
+ "ratio_lens_dyn": [
+  0.9956789398143755,
+  0.05566409507161141,
+  0.05801708907447378
+ ],
+ "light-travel delay [min]": {
+  "mine": 1.6663073756302684,
+  "mine_err": 0.07559258110622524,
+  "analysts": 1.67,
+  "analysts_err": 0.05,
+  "diff": -0.003692624369731501,
+  "unit": ""
+ },
+ "e cos w from +27.59 min (1st order)": {
+  "mine": 0.0003552149094173064,
+  "mine_err": NaN,
+  "analysts": 0.000352,
+  "analysts_err": 0.000105,
+  "diff": 3.2149094173064075e-06,
+  "unit": ""
+ },
+ "ecosw_total_err_stat_sys": 0.00018622314084074785,
+ "ecosw_err_jackknife": 0.00019678059504636783,
+ "BB occultation depth star_wd (7922 K, 0.01256) [ppm]": {
+  "mine": 559.082912550268,
+  "mine_err": NaN,
+  "analysts": 500.0,
+  "analysts_err": 50.0,
+  "diff": 59.08291255026802,
+  "unit": ""
+ },
+ "BB occultation depth joint (8050 K, 0.01248) [ppm]": {
+  "mine": 575.0225201595022,
+  "mine_err": NaN,
+  "analysts": 513.0,
+  "analysts_err": 51.300000000000004,
+  "diff": 62.022520159502164,
+  "unit": ""
+ },
+ "T_blackbody_for_513ppm": 7710.136415934655,
+ "dT_per_50ppm_blackbody": 273.295727977732,
+ "v_eq for 14.82 d [km/s]": {
+  "mine": 3.083222470794004,
+  "mine_err": 0.06363016536399013,
+  "analysts": 3.0766,
+  "analysts_err": null,
+  "diff": 0.00662247079400391,
+  "unit": ""
+ },
+ "veq_vs_vsini_ul95": "v_eq 3.08 vs v sin i < 3.09 (95%)",
+ "log g from M1,R1": {
+  "mine": 4.525033428913785,
+  "mine_err": 0.02167308631256315,
+  "analysts": 4.525,
+  "analysts_err": 0.015,
+  "diff": 3.342891378466106e-05,
+  "unit": ""
+ },
+ "log g star_wd file (MIST posterior)": {
+  "mine": 4.525033428913785,
+  "mine_err": 0.02167308631256315,
+  "analysts": 4.5,
+  "analysts_err": 0.02,
+  "diff": 0.025033428913785016,
+  "unit": ""
+ },
+ "(M1+M2)/R1^3 [solar]": {
+  "mine": 2.189414021764482,
+  "mine_err": 0.12288491022086068,
+  "analysts": 2.19,
+  "analysts_err": 0.13,
+  "diff": -0.000585978235517981,
+  "unit": ""
+ },
+ "orbital parallax a0/(a1 sin i) [mas]": {
+  "mine": 8.235963322781451,
+  "mine_err": NaN,
+  "analysts": 8.24,
+  "analysts_err": 0.11,
+  "diff": -0.004036677218548945,
+  "unit": ""
+ },
+ "distance 1/8.104 mas [pc]": {
+  "mine": 123.39585389930899,
+  "mine_err": NaN,
+  "analysts": 123.4,
+  "analysts_err": 0.18,
+  "diff": -0.004146100691016841,
+  "unit": ""
+ },
+ "Pdot*P [s/orbit]": {
+  "mine": -2.0633103302399998,
+  "mine_err": NaN,
+  "analysts": -2.1,
+  "analysts_err": 4.0,
+  "diff": 0.03668966976000032,
+  "unit": ""
+ },
+ "corr_T0_P": -0.7869366339823409,
+ "n_zero_cov": 15.546600149372141,
+ "sigma_stat_min_n12": 2.823574194932949,
+ "sigma_stat_min_n36.5": 5.39146168263043,
+ "sigma_stat_min_n37": 5.48786762845532,
+ "sigma_stat_min_n45": 7.089544584165276
+}

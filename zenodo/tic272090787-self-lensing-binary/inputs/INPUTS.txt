@@ -1,0 +1,111 @@
+PUBLIC INPUT DATA OF THE TIC 272090787 ANALYSIS
+===============================================
+
+None of these files is in the archive.  This list identifies them; the two CSV tables give one row per file with size
+and SHA-256 of the copy that was analysed, and input_manifest.json holds the same two tables in JSON.
+
+Target: TIC 272090787 = CPD-76 472 = Gaia DR3 5213080743808714112; RA 115.74719, Dec -77.18865 (ICRS, epoch 2016.0).
+
+1. TESS  (MAST, https://archive.stsci.edu ; table: tess_products.csv)
+---------------------------------------------------------------------
+The 18 events of Table 1 (sector, camera-CCD, product):
+    pulse n=0           sector  6  camera 4 CCD 4  SPOC 2-min light curve (SAP)             tess2018349182500-s0006-0000000272090787-0126-s_lc.fits
+    occultation n=1.5   sector 11  camera 3 CCD 4  SPOC 2-min light curve (SAP)             tess2019112060037-s0011-0000000272090787-0143-s_lc.fits
+    pulse n=2           sector 12  camera 3 CCD 3  SPOC 2-min light curve (SAP)             tess2019140104343-s0012-0000000272090787-0144-s_lc.fits
+    pulse n=7           sector 27  camera 4 CCD 2  TESScut cutout of the calibrated FFIs    tess-s0027-4-2_115.747190_-77.188650_21x21_astrocut.fits
+    pulse n=8           sector 30  camera 4 CCD 3  TESScut cutout of the calibrated FFIs    tess-s0030-4-3_115.747190_-77.188650_21x21_astrocut.fits
+    pulse n=9           sector 33  camera 4 CCD 4  TESScut cutout of the calibrated FFIs    tess-s0033-4-4_115.747190_-77.188650_21x21_astrocut.fits
+    occultation n=9.5   sector 34  camera 4 CCD 4  TESScut cutout of the calibrated FFIs    tess-s0034-4-4_115.747190_-77.188650_15x15_astrocut.fits
+    pulse n=10          sector 36  camera 4 CCD 1  TESScut cutout of the calibrated FFIs    tess-s0036-4-1_115.747190_-77.188650_21x21_astrocut.fits
+    occultation n=10.5  sector 37  camera 4 CCD 1  TESScut cutout of the calibrated FFIs    tess-s0037-4-1_115.747190_-77.188650_15x15_astrocut.fits
+    pulse n=11          sector 39  camera 3 CCD 3  TESScut cutout of the calibrated FFIs    tess-s0039-3-3_115.747190_-77.188650_21x21_astrocut.fits
+    pulse n=20          sector 65  camera 3 CCD 4  TESScut cutout of the calibrated FFIs    tess-s0065-3-4_115.747190_-77.188650_15x15_astrocut.fits
+    occultation n=20.5  sector 66  camera 3 CCD 3  TESScut cutout of the calibrated FFIs    tess-s0066-3-3_115.747190_-77.188650_15x15_astrocut.fits
+    occultation n=27.5  sector 87  camera 4 CCD 4  TESScut cutout of the calibrated FFIs    tess-s0087-4-4_115.747190_-77.188650_15x15_astrocut.fits
+    pulse n=28          sector 88  camera 4 CCD 4  TESScut cutout of the calibrated FFIs    tess-s0088-4-4_115.747190_-77.188650_15x15_astrocut.fits
+    occultation n=28.5  sector 90  camera 4 CCD 1  TESScut cutout of the calibrated FFIs    tess-s0090-4-1_115.747190_-77.188650_15x15_astrocut.fits
+    occultation n=29.5  sector 93  camera 3 CCD 3  TESScut cutout of the calibrated FFIs    tess-s0093-3-3_115.747190_-77.188650_15x15_astrocut.fits
+    pulse n=30          sector 94  camera 4 CCD 2  TESScut cutout of the calibrated FFIs    tess-s0094-4-2_115.747190_-77.188650_15x15_astrocut.fits
+    pulse n=31          sector 97  camera 4 CCD 3  TESScut cutout of the calibrated FFIs    tess-s0097-4-3_115.747190_-77.188650_15x15_astrocut.fits
+  SPOC 2-minute light curves (simple-aperture photometry), sectors 6, 11, 12 for the events and 3, 4, 6, 7, 10, 11, 12, 13
+      for the rotation analysis.  MAST DOI 10.17909/t9-nmc8-f686.  Jenkins et al. 2016, Proc. SPIE 9913, 99133E.
+  TESScut cutouts of the calibrated full-frame images, centre RA 115.74719, Dec -77.18865: 21x21 pixels for sectors 6, 12,
+      27, 30, 33, 36, 39; 15x15 pixels for sectors 11, 34, 37, 62, 65, 66, 87, 88, 90, 93, 94, 97.  Full-frame images: MAST DOI
+      10.17909/0cp4-2j79.  Cutout service: Brasseur et al. 2019, Astrophysics Source Code Library, ascl:1905.007.
+  QLP light curves (high-level science product), 27 sectors of the target (4 ... 97; none exists for sector 3); for the search,
+      16,616 sector light curves of 1968 stars, sectors 1-105, file names
+      hlsp_qlp_tess_ffi_s<sector>-<TIC, 16 digits>_tess_v01_llc.fits (v02 where v01 does not exist).  MAST DOI
+      10.17909/t9-r086-e880.  Huang et al. 2020, RNAAS 4, 204 and 206; Kunimoto et al. 2021, RNAAS 5, 234; 2022, RNAAS 6, 236.
+      The list of the searched stars is not part of this archive.
+  TESS-SPOC full-frame-image light curves (high-level science product), sectors 3, 6, 11, 12, 27, 30, 33, 34, 36, 37, 39, 65,
+      66.  MAST DOI 10.17909/t9-wpz1-8s54.  Caldwell et al. 2020, RNAAS 4, 201.
+  SPOC 2-minute target pixel file of sector 3 (conjunction n = -1).  MAST DOI 10.17909/t9-yk4w-zc73.
+  TESS Input Catalog (cone searches for the cross-match of the search).  MAST DOI 10.17909/fwdt-2x66.  Stassun et al. 2019,
+      AJ 158, 138.
+  Sector start and end times (code/gaia_tess/aux/sector_times_mast.csv) were compiled from MAST observation records.
+
+2. FEROS  (ESO Science Archive Facility, https://archive.eso.org ; table: feros_archive_files.csv)
+--------------------------------------------------------------------------------------------------
+Pipeline-processed spectra (Phase 3, collection DOI 10.18727/archive/24) and, through the datalink of each spectrum, the
+ANCILLARY.FEROSTAR archive with the intermediate products of the pipeline (FEROS-DRS, "FERN_DRS_1.0").  MPG/ESO 2.2 m,
+FEROS, object-calibration mode (lamp in the second fibre).  Kaufer et al. 1999, The Messenger, No. 95.
+  Target, programme 112.2650.001, 600 s each:
+    epoch 1  2023-12-12T03:40:00.335  ADP.2024-01-07T13:49:12.397.fits  raw frame FEROS.2023-12-12T03:40:00.335.fits  ancillary FEROS.2023-12-12T03:40:00.335_DRS_FERN_1.0.tgz
+    epoch 2  2024-01-28T04:18:33.846  ADP.2024-02-15T03:39:43.363.fits  raw frame FEROS.2024-01-28T04:18:33.846.fits  ancillary FEROS.2024-01-28T04:18:33.846_DRS_FERN_1.0.tgz
+    epoch 3  2024-03-30T01:37:48.149  ADP.2024-11-21T14:13:22.797.fits  raw frame FEROS.2024-03-30T01:37:48.149.fits  ancillary FEROS.2024-03-30T01:37:48.149_DRS_FERN_1.0.tgz
+  Velocity standards tau Cet (HD 10700) and HD 72673, calibration programme 60.A-9700(A), 16 frames on ten nights between
+      2023 December and 2024 March (on two of them the lamp fibre was faint); two other stars of programme 112.2650.001 observed on all three nights
+      (Gaia DR3 5693000492552356480 and 661148268907314432), 6 frames.  One row per frame in the table.
+  Catalogue velocities of the standards: Soubiran et al. 2018, A&A 616, A7 (VizieR J/A+A/616/A7); Nidever et al. 2002,
+      ApJS 141, 503.
+
+3. Gaia DR3  (ESA; mirrors used: https://gaia.ari.uni-heidelberg.de/tap , https://gaia.aip.de/tap ; https://gea.esac.esa.int)
+--------------------------------------------------------------------------------------------------------------------------
+Gaia Collaboration 2016, A&A 595, A1; 2023, A&A 674, A1 (DR3) and A34 (non-single stars); Halbwachs et al. 2023, A&A 674, A9.
+Archive DOI 10.5270/esa-qa4lep3.
+  gaiadr3.nss_two_body_orbit joined with gaiadr3.gaia_source, all rows (search; code/upstream/fetch_nss_chunks.py), and the
+      column corr_vec for the best-ranked systems (gaia_tess/s02_fetch_corr.py).
+  For the target (source_id 5213080743808714112): nss_two_body_orbit (solution type AstroSpectroSB1), gaia_source,
+      astrophysical_parameters, synthetic_photometry_gspc, xp_sampled_mean_spectrum, binary_masses; gaia_source within
+      240 arcsec (neighbours in the photometric aperture) and field stars for the extinction (star_wd/s00_fetch.py).
+  For the comparison stars of the FEROS validation: gaia_source, nss_two_body_orbit, nss_acceleration_astro
+      (spectra/validation/v02_query_catalogues.py).
+  Candidate white-dwarf companions among the Gaia orbits: Shahaf et al. 2023, MNRAS 518, 2991 (VizieR table) and
+      2024, MNRAS 529, 3729 (table distributed with arXiv:2309.15143).
+
+4. Catalogues and photometry
+----------------------------
+  2MASS Point Source Catalog (Skrutskie et al. 2006, AJ 131, 1163); AllWISE (Wright et al. 2010, AJ 140, 1868; Mainzer et al.
+      2011, ApJ 731, 53); GALEX GUVcat_AIS (Bianchi et al. 2017, ApJS 230, 24; MAST DOI 10.17909/t9-pyxy-kg53); Gaia DR3
+      photometry.  The values are written in star_wd/s02_primary.py and s06_wd.py; they were taken through VizieR
+      (Ochsenbein et al. 2000, A&AS 143, 23; DOI 10.26093/cds/vizier) and SIMBAD (Wenger et al. 2000, A&AS 143, 9).
+  Limb-darkening coefficients for the TESS band: Claret 2017, A&A 600, A30; VizieR J/A+A/600/A30, table25 and tableab
+      (https://vizier.cfa.harvard.edu ; lightcurve/s02_limbdark.py).
+  ASAS-3 V-band light curve 074259-7711.3 (https://www.astrouw.edu.pl ; rotation check in star_wd/s05_rotation.py).
+  Line-of-sight reddening from the IRSA dust service (https://irsa.ipac.caltech.edu ; used as an upper bound only).
+  Rotation data of benchmark open clusters: Curtis et al. 2020, ApJ 904, 140 (file distributed with arXiv:2010.02272).
+  Colour and angular-diameter relations: Casagrande et al. 2010, A&A 512, A54; Mucciarelli et al. 2021, A&A 653, A90;
+      Kervella et al. 2004, A&A 426, 297; Boyajian et al. 2014, AJ 147, 47 (coefficients read from the papers).
+
+5. Model grids and calibration files
+------------------------------------
+  PHOENIX-ACES-AGSS-COND-2011 high-resolution spectra, Husser et al. 2013, A&A 553, A6
+      (https://ftp.gwdg.de/pub/misc/phoenix/HiResFITS/): velocity templates, stellar parameters, shape of the SED.
+  MIST v1.2 evolutionary tracks, [Fe/H] = 0.00, +0.25, +0.50, v/vcrit = 0.4 (https://mist.science/data/tarballs_v1.2/):
+      Dotter 2016, ApJS 222, 8; Choi et al. 2016, ApJ 823, 102.
+  White-dwarf cooling sequences and tables, thick and thin hydrogen layers
+      (https://www.astro.umontreal.ca/~bergeron/CoolingModels/): Bedard et al. 2020, ApJ 901, 93.
+  White-dwarf model spectra (https://warwick.ac.uk/fac/sci/physics/research/astro/people/tremblay/modelgrids/): pure
+      hydrogen, Tremblay et al. 2011, ApJ 730, 128, with the Lyman-alpha opacity of Kowalski & Saumon 2006, ApJ 651, L137,
+      (the 3D pure-hydrogen grid of the same page is read by star_wd/phot.py as an alternative); helium atmospheres,
+      Cukanovaite et al. 2021, MNRAS 501, 5274.
+  Atmospheric transmission and emission: Cerro Paranal sky model computed for La Silla with the ESO SkyCalc service
+      (request in spectra/s05_fetch_skycalc.py; Noll et al. 2012, A&A 543, A92; Jones et al. 2013, A&A 560, A91).
+  Solar flux atlas of Kurucz (2005; file solarfluxintwl.asc), used to calibrate the spectroscopic parameters
+      differentially on the Sun (spectra/s20_params.py and later).
+  Filter curves and calibration: STScI throughput tables (https://ssb.stsci.edu/trds/comp/nonhst/ : GALEX, Johnson-Cousins,
+      SDSS, 2MASS, WISE, Gaia), CALSPEC Vega spectra (alpha_lyr_stis_011, alpha_lyr_mod_004), the TESS response function v2.0
+      (https://heasarc.gsfc.nasa.gov/docs/tess/data/tess-response-function-v2.0.csv) and Swift/UVOT effective areas
+      (HEASARC calibration database).  The exact URLs and sizes are in code/slb_paper/star_wd/cache/fetch_log.txt.
+  Initial-final mass relation: Cummings et al. 2018, ApJ 866, 21.  Mass-luminosity and mass-radius relations: Eker et al.
+      2018, MNRAS 479, 5491; Torres et al. 2010, A&ARv 18, 67.

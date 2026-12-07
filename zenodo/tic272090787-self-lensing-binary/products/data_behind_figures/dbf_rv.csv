@@ -1,0 +1,14 @@
+# Title: A Self-lensing White Dwarf 123 pc Away: TESS Pulses and Occultations in the Gaia Astrometric Binary TIC 272090787
+# Authors: Aryg G.
+# Table: Radial velocities of TIC 272090787 from archival FEROS spectra (the velocities given in Section 4.3 of the paper; data behind Figure 3, left)
+# File: dbf_rv.csv; 3 rows, values as printed in the paper
+# Columns:
+#   BJD      [d]    Barycentric Julian Date (TDB) of the observation
+#   Phase           orbital phase from T_n = BJD_TDB 2458488.7591 + 79.60302 n; phase zero is mid-pulse (white dwarf in front)
+#   RV       [km/s] radial velocity, on the scale of the synthetic template
+#   e_RV     [km/s] statistical error
+#   e_RVfit  [km/s] error used in the orbit fit: e_RV with 0.05 km/s (stellar jitter) and 0.05 km/s (wavelength calibration) added in quadrature
+BJD,Phase,RV,e_RV,e_RVfit
+2460290.6558,0.636,66.579,0.042,0.082
+2460337.6832,0.227,27.947,0.042,0.082
+2460399.5729,0.004,49.224,0.027,0.076

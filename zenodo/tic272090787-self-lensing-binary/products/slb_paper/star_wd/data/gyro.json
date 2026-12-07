@@ -1,0 +1,75 @@
+{
+ "P_rot_d": [
+  14.818195522942592,
+  0.7683453043203153
+ ],
+ "BPRP0": 0.8900286705563697,
+ "cluster_sequences": {
+  "Pleiades": {
+   "age": 0.12,
+   "P_seq": 4.6106878327282725,
+   "P_err": 0.14609540936980653,
+   "n": 15,
+   "half_width": 0.08,
+   "rms": 0.5055080818714289,
+   "slope_d_per_mag": 5.976219065242872
+  },
+  "Praesepe": {
+   "age": 0.67,
+   "P_seq": 8.617791568345709,
+   "P_err": 0.13823067503811387,
+   "n": 14,
+   "half_width": 0.08,
+   "rms": 0.32656852672862113,
+   "slope_d_per_mag": 6.716130712185159
+  },
+  "NGC 6811": {
+   "age": 1.0,
+   "P_seq": 10.866617078131025,
+   "P_err": 0.14072682986605456,
+   "n": 32,
+   "half_width": 0.08,
+   "rms": 0.5965283506599661,
+   "slope_d_per_mag": 5.908494201494768
+  },
+  "NGC 752": null,
+  "NGC 6819": {
+   "age": 2.5,
+   "P_seq": 19.854451905535345,
+   "P_err": 0.4524440628442234,
+   "n": 14,
+   "half_width": 0.08,
+   "rms": 0.8550824073917939,
+   "slope_d_per_mag": 30.614843855256744
+  },
+  "Ruprecht 147": {
+   "age": 2.7,
+   "P_seq": 21.415844072068097,
+   "P_err": 2.245961012303448,
+   "n": 6,
+   "half_width": 0.08,
+   "rms": 1.017477340806201,
+   "slope_d_per_mag": 28.736921101244512
+  }
+ },
+ "age_cluster_interp_Gyr": {
+  "median": 1.6082156525783984,
+  "minus": 0.1560748659811415,
+  "plus": 0.17030097108234332
+ },
+ "age_MH08_Gyr": [
+  1.279653551930708,
+  0.1254896366224179
+ ],
+ "age_Angus19_Gyr": [
+  1.3007868712244703,
+  0.11082736474809742
+ ],
+ "P_expected_at_cooling_age_d": 12.152273241112505,
+ "cooling_age_Gyr": 1.185296583134335,
+ "age_if_P_were_half_Gyr": "< Praesepe (0.67 Gyr): P/2 = 7.4 d is below the Praesepe sequence period",
+ "caveats": [
+  "[Fe/H] ~ +0.3: metal-rich stars have deeper convection zones and spin down faster at fixed Teff (Amard & Matt 2020), so a solar-metallicity calibration overestimates the age",
+  "the star may have been spun up by accretion when the white dwarf formed; then the rotation clock measures time since mass transfer (compare cooling age) not stellar age"
+ ]
+}

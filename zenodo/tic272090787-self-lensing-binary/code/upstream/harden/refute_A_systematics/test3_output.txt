@@ -1,0 +1,79 @@
+TEST 3: difference-image centroid (PSF fit, 7x7 box). Offsets = difference centroid minus target direct centroid
+ n  sec nin  dx[pix]        dy[pix]        dE["]   dN["]   |d|/sig  nbr(G13.65) offset[pix]  dist to nbr [sig]  chi2(target) chi2(nbr)  dF_t(2src)   dF_n(2src)  pk S/N
+ 0    6   9  -0.114±0.131  -0.025±0.133    -1.9    -1.3    0.9    (+0.98,+0.88)           10.8           65.0     111.6     12.0±2.1    +0.1±1.1  5.8
+ 2   12   9  -0.002±0.161  +0.067±0.158    +0.9    -1.0    0.4    (-1.22,-0.50)            8.4           54.1      87.9     12.3±2.3    -0.3±1.1  4.4
+ 7   27  28  +0.229±0.218  -0.634±0.336    +4.0   -12.5    2.2    (+0.57,+1.19)            5.6          160.4     173.9     11.4±3.7    +3.9±1.7  5.4
+ 8   30  28  -0.115±0.133  +0.238±0.113    -4.3    -3.2    2.3    (+1.05,-0.79)           12.7           46.4      91.5     14.0±2.1    -1.2±0.9  4.7
+ 9   33  28  -0.194±0.128  +0.134±0.123    -4.3    +1.5    1.9    (+0.87,+0.99)           10.8           42.7      90.8     11.1±1.6    -0.3±1.0  4.9
+10   36  28  -0.088±0.127  +0.018±0.135    +0.4    -1.7    0.7    (+0.82,-1.03)           10.6           49.0      74.3     11.5±2.3    +1.3±1.0  3.1
+11   39  28  +0.032±0.115  +0.007±0.127    -0.5    -0.5    0.3    (-1.17,-0.62)           11.6           53.9     112.0     12.1±1.7    +1.0±0.9  4.0
+20   65  85  +0.158±0.120  -0.072±0.124    -3.0    -2.0    1.4    (-1.28,-0.13)           12.0           43.4      80.1     13.1±2.1    -1.2±0.9  5.3
+28   88  73  -0.010±0.459  +0.062±0.575    +0.1    +1.3    0.1    (+0.28,+1.27)            2.2          162.9     205.4     23.8±7.0    -0.8±3.0  7.3
+30   94  85  +0.227±0.121  -0.377±0.135    +4.6    -6.8    3.4    (+0.67,+1.16)           11.9           55.9      75.7     10.6±2.6    +0.8±1.0  4.0
+31   97  85  -0.170±0.103  +0.182±0.108    -3.3    -3.8    2.4    (+1.11,-0.70)           15.0           45.1     110.1     12.7±1.6    -1.0±0.9  4.1
+
+  combined offset (all epochs, N=11): dE=-1.22±0.80"  dN=-2.33±0.83"  chi2=24.0/20; unweighted mean dE=-0.66±0.93" dN=-2.74±1.20" (empirical scatter)
+    error inflation applied for neighbour test: x1.09; |offset| = 2.63" ; 3-sigma radius ~ 2.68"
+    Gaia sources within 85": sep, G, T, exclusion significance (sigma), fractional brightening needed to mimic 1084 ppm
+      5213080675088367104  sep= 14.6"  G=20.39 T~19.81  excluded at   14.8 sigma   needs x9.713 (871.3%)
+      5213080675088801024  sep= 19.8"  G=20.83 T~20.07  excluded at   21.0 sigma   needs x12.010 (1101.0%)
+      5213080670791816704  sep= 21.9"  G=19.33 T~18.60  excluded at   22.9 sigma   needs x3.859 (285.9%)
+      5213080743809660672  sep= 26.7"  G=13.65 T~13.03  excluded at   32.1 sigma   needs x1.017 (1.7%)
+      5213080743809660544  sep= 30.2"  G=19.92 T~19.08  excluded at   35.9 sigma   needs x5.429 (442.9%)
+      5213080739512844800  sep= 32.7"  G=19.95 T~18.84  excluded at   38.6 sigma   needs x4.548 (354.8%)
+      5213080670791815808  sep= 33.8"  G=19.33 T~18.81  excluded at   40.0 sigma   needs x4.451 (345.1%)
+      5212986838643332224  sep= 35.9"  G=19.31 T~18.47  excluded at   36.4 sigma   needs x3.531 (253.1%)
+      5213080675088452480  sep= 38.2"  G=20.54 T~19.64  excluded at   40.6 sigma   needs x8.409 (740.9%)
+      5213127674913906560  sep= 46.7"  G=19.55 T~18.77  excluded at   54.1 sigma   needs x4.323 (332.3%)
+      5212986834346688000  sep= 58.0"  G=19.00 T~18.45  excluded at   61.1 sigma   needs x3.471 (247.1%)
+      5213127679208980480  sep= 60.7"  G=18.88 T~17.90  excluded at   69.9 sigma   needs x2.489 (148.9%)
+      5212986903066168448  sep= 62.7"  G=20.55 T~19.76  excluded at   66.4 sigma   needs x9.314 (831.4%)
+      5213080709448979840  sep= 68.4"  G=16.73 T~16.15  excluded at   78.5 sigma   needs x1.298 (29.8%)
+      5213127674913907968  sep= 70.0"  G=19.27 T~18.53  excluded at   80.1 sigma   needs x3.669 (266.9%)
+      5213033842764456832  sep= 70.1"  G=20.80 T~20.20  excluded at   79.6 sigma   needs x13.442 (1244.2%)
+      5212986834346689280  sep= 70.7"  G=19.85 T~19.26  excluded at   74.7 sigma   needs x6.247 (524.7%)
+      5213080778168455424  sep= 74.2"  G=14.95 T~14.30  excluded at   83.9 sigma   needs x1.054 (5.4%)
+      5213080468930808320  sep= 79.1"  G=18.64 T~17.78  excluded at   86.8 sigma   needs x2.333 (133.3%)
+      5213080705151557248  sep= 80.5"  G=19.73 T~19.09  excluded at   91.7 sigma   needs x5.479 (447.9%)
+      5212986632484902400  sep= 82.1"  G=17.49 T~16.85  excluded at   88.6 sigma   needs x1.566 (56.6%)
+      5213080773871035264  sep= 84.9"  G=19.02 T~18.32  excluded at   95.9 sigma   needs x3.197 (219.7%)
+
+  combined offset (excluding S27 (background event) and one-sided, N=10): dE=-1.42±0.82"  dN=-2.17±0.84"  chi2=19.8/18; unweighted mean dE=-1.12±0.89" dN=-1.76±0.77" (empirical scatter)
+    error inflation applied for neighbour test: x1.05; |offset| = 2.59" ; 3-sigma radius ~ 2.60"
+    Gaia sources within 85": sep, G, T, exclusion significance (sigma), fractional brightening needed to mimic 1084 ppm
+      5213080675088367104  sep= 14.6"  G=20.39 T~19.81  excluded at   15.6 sigma   needs x9.713 (871.3%)
+      5213080675088801024  sep= 19.8"  G=20.83 T~20.07  excluded at   22.0 sigma   needs x12.010 (1101.0%)
+      5213080670791816704  sep= 21.9"  G=19.33 T~18.60  excluded at   24.0 sigma   needs x3.859 (285.9%)
+      5213080743809660672  sep= 26.7"  G=13.65 T~13.03  excluded at   33.1 sigma   needs x1.017 (1.7%)
+      5213080743809660544  sep= 30.2"  G=19.92 T~19.08  excluded at   37.1 sigma   needs x5.429 (442.9%)
+      5213080739512844800  sep= 32.7"  G=19.95 T~18.84  excluded at   39.9 sigma   needs x4.548 (354.8%)
+      5213080670791815808  sep= 33.8"  G=19.33 T~18.81  excluded at   41.3 sigma   needs x4.451 (345.1%)
+      5212986838643332224  sep= 35.9"  G=19.31 T~18.47  excluded at   37.8 sigma   needs x3.531 (253.1%)
+      5213080675088452480  sep= 38.2"  G=20.54 T~19.64  excluded at   42.3 sigma   needs x8.409 (740.9%)
+      5213127674913906560  sep= 46.7"  G=19.55 T~18.77  excluded at   55.8 sigma   needs x4.323 (332.3%)
+      5212986834346688000  sep= 58.0"  G=19.00 T~18.45  excluded at   63.5 sigma   needs x3.471 (247.1%)
+      5213127679208980480  sep= 60.7"  G=18.88 T~17.90  excluded at   72.0 sigma   needs x2.489 (148.9%)
+      5212986903066168448  sep= 62.7"  G=20.55 T~19.76  excluded at   68.4 sigma   needs x9.314 (831.4%)
+      5213080709448979840  sep= 68.4"  G=16.73 T~16.15  excluded at   80.9 sigma   needs x1.298 (29.8%)
+      5213127674913907968  sep= 70.0"  G=19.27 T~18.53  excluded at   82.7 sigma   needs x3.669 (266.9%)
+      5213033842764456832  sep= 70.1"  G=20.80 T~20.20  excluded at   81.4 sigma   needs x13.442 (1244.2%)
+      5212986834346689280  sep= 70.7"  G=19.85 T~19.26  excluded at   77.1 sigma   needs x6.247 (524.7%)
+      5213080778168455424  sep= 74.2"  G=14.95 T~14.30  excluded at   86.8 sigma   needs x1.054 (5.4%)
+      5213080468930808320  sep= 79.1"  G=18.64 T~17.78  excluded at   90.0 sigma   needs x2.333 (133.3%)
+      5213080705151557248  sep= 80.5"  G=19.73 T~19.09  excluded at   94.5 sigma   needs x5.479 (447.9%)
+      5212986632484902400  sep= 82.1"  G=17.49 T~16.85  excluded at   92.0 sigma   needs x1.566 (56.6%)
+      5213080773871035264  sep= 84.9"  G=19.02 T~18.32  excluded at   99.0 sigma   needs x3.197 (219.7%)
+
+  PRF-weighted pulse amplitude per epoch (target PRF + const + plane fitted to the amplitude map):
+    n= 0 S6:   1001 ±  165 ppm   (S/N 6.1); smooth residual background amplitude +0.040 ± 0.024 e-/s/pix; neighbour share dF_n/dF_t = +0.01 ± 0.09
+    n= 2 S12:    890 ±  162 ppm   (S/N 5.5); smooth residual background amplitude +0.028 ± 0.024 e-/s/pix; neighbour share dF_n/dF_t = -0.03 ± 0.09
+    n= 7 S27:   1054 ±  278 ppm   (S/N 3.8); smooth residual background amplitude +0.334 ± 0.047 e-/s/pix; neighbour share dF_n/dF_t = +0.35 ± 0.15
+    n= 8 S30:    983 ±  147 ppm   (S/N 6.7); smooth residual background amplitude +0.088 ± 0.023 e-/s/pix; neighbour share dF_n/dF_t = -0.09 ± 0.07
+    n= 9 S33:    945 ±  132 ppm   (S/N 7.2); smooth residual background amplitude +0.042 ± 0.020 e-/s/pix; neighbour share dF_n/dF_t = -0.02 ± 0.09
+    n=10 S36:    997 ±  179 ppm   (S/N 5.6); smooth residual background amplitude +0.059 ± 0.021 e-/s/pix; neighbour share dF_n/dF_t = +0.11 ± 0.09
+    n=11 S39:    914 ±  118 ppm   (S/N 7.7); smooth residual background amplitude -0.081 ± 0.023 e-/s/pix; neighbour share dF_n/dF_t = +0.08 ± 0.08
+    n=20 S65:    854 ±  135 ppm   (S/N 6.3); smooth residual background amplitude +0.062 ± 0.026 e-/s/pix; neighbour share dF_n/dF_t = -0.09 ± 0.07
+    n=28 S88:   1932 ±  551 ppm   (S/N 3.5); smooth residual background amplitude -0.032 ± 0.051 e-/s/pix; neighbour share dF_n/dF_t = -0.03 ± 0.13
+    n=30 S94:    872 ±  197 ppm   (S/N 4.4); smooth residual background amplitude +0.032 ± 0.023 e-/s/pix; neighbour share dF_n/dF_t = +0.08 ± 0.09
+    n=31 S97:    887 ±  108 ppm   (S/N 8.2); smooth residual background amplitude -0.023 ± 0.022 e-/s/pix; neighbour share dF_n/dF_t = -0.08 ± 0.07
+    weighted mean 932 ± 46 ppm, chi2 = 4.6/10

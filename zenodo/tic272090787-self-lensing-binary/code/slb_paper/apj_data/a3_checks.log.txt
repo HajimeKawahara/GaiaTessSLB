@@ -1,0 +1,109 @@
+(a) points per event  [event, n, sector: points | flag | cadence | product | window in h from mid-event as plotted]
+    pulse       n= 0.0 S6 :  1425 | flag 0 | 120 s | SPOC-2min-SAP |  -23.87 ..  +24.09
+    occultation n= 1.5 S11:   860 | flag 0 | 120 s | SPOC-2min-SAP |   -4.44 ..  +24.20
+    pulse       n= 2.0 S12:  1439 | flag 0 | 120 s | SPOC-2min-SAP |  -23.90 ..  +24.07
+    pulse       n= 7.0 S27:   287 | flag 1 | 600 s | own-FFI-5x5   |  -23.92 ..  +23.92
+    pulse       n= 8.0 S30:   280 | flag 0 | 600 s | own-FFI-5x5   |  -23.93 ..  +23.90
+    pulse       n= 9.0 S33:   288 | flag 0 | 600 s | own-FFI-5x5   |  -23.92 ..  +23.92
+    occultation n= 9.5 S34:   286 | flag 0 | 600 s | own-FFI-5x5   |  -23.78 ..  +24.06
+    pulse       n=10.0 S36:   285 | flag 0 | 600 s | own-FFI-5x5   |  -23.85 ..  +23.81
+    occultation n=10.5 S37:   288 | flag 0 | 600 s | own-FFI-5x5   |  -23.71 ..  +24.12
+    pulse       n=11.0 S39:   287 | flag 0 | 600 s | own-FFI-5x5   |  -23.97 ..  +23.86
+    pulse       n=20.0 S65:   864 | flag 0 | 200 s | own-FFI-5x5   |  -24.02 ..  +23.92
+    occultation n=20.5 S66:   864 | flag 0 | 200 s | own-FFI-5x5   |  -23.90 ..  +24.04
+    occultation n=27.5 S87:   864 | flag 2 | 200 s | own-FFI-5x5   |  -23.92 ..  +24.02
+    pulse       n=28.0 S88:   429 | flag 1 | 200 s | own-FFI-5x5   |  -24.06 ..   +6.33
+    occultation n=28.5 S90:   864 | flag 0 | 200 s | own-FFI-5x5   |  -23.97 ..  +23.98
+    occultation n=29.5 S93:   614 | flag 0 | 200 s | own-FFI-5x5   |  -10.15 ..  +23.96
+    pulse       n=30.0 S94:   735 | flag 0 | 200 s | own-FFI-5x5   |  -16.93 ..  +23.85
+    pulse       n=31.0 S97:   864 | flag 0 | 200 s | own-FFI-5x5   |  -24.05 ..  +23.89
+    events: 18 (11 pulses, 7 occultations); sectors in the order of the manuscript table: True; points: 11823 in total = 7183 (pulses) + 4640 (occultations; 3776 in the six fitted epochs); flags 1: sectors [27, 88], flag 2: sectors [87]  -> OK
+
+(b) exported points re-binned as in s13_figures.py (weights 1/e_Flux^2; pulses 20-min bins, 11 epochs; occultations 30-min bins, the six fitted epochs)
+    pulses, abscissa of the figures (dtFig)        : 73 bins; largest |difference| flux 0.0034 ppm (at -0.33 h; rms 0.0008), error 0.0006 ppm, model 0.0045 ppm; bins with a different number of points: 0; chi2 of (data - model) within 9 h: 32.3 / 54 bins
+    occultations, abscissa of the figures (dtFig)  : 49 bins; largest |difference| flux 0.0017 ppm (at +7.00 h; rms 0.0008), error 0.0006 ppm, model 0.0030 ppm; bins with a different number of points: 0; chi2 of (data - model) within 9 h: 24.9 / 35 bins
+    pulses, adopted ephemeris (dtEph)              : 73 bins; largest |difference| flux 55.7930 ppm (at +0.00 h; rms 16.4377), error 1.0523 ppm, model 9.9907 ppm; bins with a different number of points: 15; chi2 of (data - model) within 9 h: 31.9 / 54 bins
+    occultations, adopted ephemeris + 27.6 min    : 49 bins; largest |difference| flux 67.3460 ppm (at -6.50 h; rms 28.1561), error 2.2385 ppm, model 12.0604 ppm; bins with a different number of points: 1; chi2 of (data - model) within 9 h: 22.7 / 35 bins
+    occultations, adopted ephemeris, phase 0.5     : 49 bins; largest |difference| flux 425.8573 ppm (at -2.50 h; rms 194.2205), error 28.3841 ppm, model 455.2842 ppm; bins with a different number of points: 9; chi2 of (data - model) within 9 h: 24.2 / 35 bins
+    (s13_figures.log.txt quotes chi2 = 32.3 / 54 bins for the pulse and 24.9 / 35 bins for the occultation on the abscissa of the figures; the printing precision of folded_*_binned.csv is 6 significant digits)
+    median error of a bin: 140 ppm (pulse), 145 ppm (occultation)
+
+(c) weighted mean level in the event (|dt| < 2.0 h) minus out of the event (3.0 h < |dt| < 12.0 h); weights 1/e_Flux^2; the same statistic of the Model column in brackets
+    pulse       n= 0.0 S6 :  +1002.7 +- 159.1 ppm   [model  +1004.9]   (120 / 525 points)
+    occultation n= 1.5 S11:   -554.7 +- 157.8 ppm   [model   -526.9]   (120 / 314 points)
+    pulse       n= 2.0 S12:   +878.5 +- 193.5 ppm   [model  +1005.0]   (119 / 540 points)
+    pulse       n= 7.0 S27:  +1322.1 +- 193.7 ppm   [model  +1004.9]   (24 / 108 points)
+    pulse       n= 8.0 S30:  +1029.1 +- 142.4 ppm   [model  +1004.9]   (24 / 105 points)
+    pulse       n= 9.0 S33:   +940.5 +- 145.6 ppm   [model  +1004.9]   (24 / 108 points)
+    occultation n= 9.5 S34:   -466.2 +- 147.6 ppm   [model   -526.9]   (24 / 106 points)
+    pulse       n=10.0 S36:  +1074.1 +- 144.3 ppm   [model  +1004.5]   (24 / 108 points)
+    occultation n=10.5 S37:   -553.1 +- 145.1 ppm   [model   -526.9]   (24 / 108 points)
+    pulse       n=11.0 S39:   +819.8 +- 129.2 ppm   [model  +1004.6]   (24 / 108 points)
+    pulse       n=20.0 S65:   +984.6 +- 159.3 ppm   [model  +1004.9]   (72 / 324 points)
+    occultation n=20.5 S66:   -582.5 +- 126.8 ppm   [model   -526.9]   (72 / 324 points)
+    occultation n=27.5 S87:    +18.1 +- 190.9 ppm   [model   -526.9]   (72 / 324 points)
+    pulse       n=28.0 S88:  +1006.8 +- 180.3 ppm   [model  +1000.1]   (57 / 167 points)
+    occultation n=28.5 S90:   -574.9 +- 148.0 ppm   [model   -526.9]   (72 / 324 points)
+    occultation n=29.5 S93:   -545.2 +- 126.3 ppm   [model   -526.9]   (72 / 290 points)
+    pulse       n=30.0 S94:   +915.6 +- 122.1 ppm   [model  +1004.9]   (72 / 324 points)
+    pulse       n=31.0 S97:   +891.3 +- 122.0 ppm   [model  +1004.9]   (72 / 324 points)
+    11 pulses (dtFig)                             :   +967.7 +-  44.6 ppm   [model  +1004.5]   (632 / 2741 points)
+    9 pulses without sectors 27 and 88 (dtFig)    :   +943.1 +-  47.4 ppm   [model  +1004.8]   (551 / 2466 points)
+    6 fitted occultations (dtFig)                 :   -548.5 +-  57.2 ppm   [model   -526.9]   (384 / 1466 points)
+    7 occultations with sector 87 (dtFig)         :   -501.9 +-  54.8 ppm   [model   -526.9]   (456 / 1790 points)
+    11 pulses (dtEph)                             :   +967.4 +-  44.6 ppm   [model  +1004.7]   (631 / 2741 points)
+    6 fitted occultations (dtEph - 27.6 min)      :   -547.5 +-  57.2 ppm   [model   -526.9]   (384 / 1464 points)
+    6 fitted occultations (dtEph, phase 0.5)      :   -530.4 +-  57.2 ppm   [model   -503.8]   (384 / 1443 points)
+    weighted least-squares scale of the Model column onto Flux: pulses 1.0002 +- 0.0382 (x 1067.5 = 1068 ppm height), occultations 1.0000 +- 0.0909 (x 526.9 = 527 ppm depth)
+
+(d) dbf_photometry.txt read back
+    astropy.io.ascii.read(format='mrt'): 11823 rows, 13 columns ['Event', 'n', 'Sector', 'Cad', 'Product', 'Share', 'BJD', 'dtEph', 'dtFig', 'Flux', 'e_Flux', 'Model', 'Flag']
+       same column names as the CSV: True; largest |difference| over all numerical columns: 0.0; string columns identical: True; masked values: 0; warnings: 0  -> OK
+       units read back: {'Event': '---', 'n': '---', 'Sector': '---', 'Cad': 's', 'Product': '---', 'Share': '---', 'BJD': 'd', 'dtEph': 'h', 'dtFig': 'h', 'Flux': 'ppm', 'e_Flux': 'ppm', 'Model': 'ppm', 'Flag': '---'}
+    astropy.io.ascii.read(format='cds'): 11823 rows, 13 columns ['Event', 'n', 'Sector', 'Cad', 'Product', 'Share', 'BJD', 'dtEph', 'dtFig', 'Flux', 'e_Flux', 'Model', 'Flag']
+       same column names as the CSV: True; largest |difference| over all numerical columns: 0.0; string columns identical: True; masked values: 0; warnings: 0  -> OK
+       units read back: {'Event': '---', 'n': '---', 'Sector': '---', 'Cad': 's', 'Product': '---', 'Share': '---', 'BJD': 'd', 'dtEph': 'h', 'dtFig': 'h', 'Flux': 'ppm', 'e_Flux': 'ppm', 'Model': 'ppm', 'Flag': '---'}
+    byte slicing from the file's own Byte-by-byte block: 13 columns ['Event', 'n', 'Sector', 'Cad', 'Product', 'Share', 'BJD', 'dtEph', 'dtFig', 'Flux', 'e_Flux', 'Model', 'Flag']; widths agree with the formats; one blank between columns: True; data lines of [108] bytes (last byte in the description: 108); header lines <= 80 characters; string mismatches 0; largest numerical |difference| to the CSV 0.0  -> OK
+    header keys: Title: A Self-lensing White Dwarf 123 pc Away: TESS Pulses a | Authors: Aryg G. | Table: Detrended TESS photometry of TIC 272090787 at the 11 
+    non-ASCII characters in the file: 0 lines; tabs: 0 lines
+    internal consistency: |(BJD - T_n) x 24 - dtEph| <= 6.0e-06 h; spread of dtEph - dtFig within an event <= 6.0e-04 min (print precision 1e-5 h = 6e-4 min)
+
+(e) units and dilution convention
+    Flux, e_Flux, Model: parts per million of the flux of the target alone (dilution corrected), relative to the sector median; Flux = 1e6 (f - B),
+    f = 1 + (F/Fmed - 1)/Share, B = polynomial baseline of the epoch (subtracted, not divided out).  A depth quoted in the diluted aperture flux is Share x smaller.
+    sector  6, SPOC 2-min file read directly: CROWDSAP 0.93576163 (Share in the table 0.93576); cadences matched within 0.00 s; f - Flux/1e6 is a polynomial of order 1 to 0.0933 ppm rms with the dilution correction, 71.1 ppm without it; allowing for the different normalising median (ratio - 1 = -8.4e-05) the rms is 0.0029 ppm [without the correction the same fit needs a flux scale of 0.9357 = Share]
+    sector 11, SPOC 2-min file read directly: CROWDSAP 0.93420488 (Share in the table 0.93420); cadences matched within 0.00 s; f - Flux/1e6 is a polynomial of order 2 to 0.4752 ppm rms with the dilution correction, 68.3 ppm without it; allowing for the different normalising median (ratio - 1 = +4.5e-04) the rms is 0.0028 ppm [without the correction the same fit needs a flux scale of 0.9346 = Share]
+    sector 12, SPOC 2-min file read directly: CROWDSAP 0.94559562 (Share in the table 0.94560); cadences matched within 0.00 s; f - Flux/1e6 is a polynomial of order 2 to 0.4278 ppm rms with the dilution correction, 64.7 ppm without it; allowing for the different normalising median (ratio - 1 = -3.6e-04) the rms is 0.0030 ppm [without the correction the same fit needs a flux scale of 0.9453 = Share]
+    full-frame-image events (15): f - Flux/1e6 is a polynomial of the tabulated order to <= 0.0057 ppm rms with f = 1 + (F/Fmed - 1)/Share, and 32 to 70 ppm without the correction; |Share(table) - share(analysis)| <= 4.9e-06; cadences matched within 0.004 s
+    share of the target: 0.9234 .. 0.9456 (correction of 5.8 to 8.3 per cent); e_Flux 573 .. 1910 ppm per point, red-noise factor 1.15 .. 1.65 included; e_Flux = rms x beta of dbf_epochs.csv to <= 0.53 ppm (rounded factors)
+    Model column: maximum 1067.53 ppm, minimum -526.92 ppm (cadence-averaged; instantaneous MAP values 1067.54 and -526.92)
+
+dbf_epochs.csv:
+      Event    n  Sector      Tmid e_Tmid  Amp  e_Amp  Flag   OmC  Cad       Product  Npts  Order    rms  beta   Share
+      pulse  0.0       6 1488.7591 0.0061 1136    144     0   1.7  120 SPOC-2min-SAP  1425      1 1057.2 1.488 0.93576
+occultation  1.5      11 1608.1610 0.0130  499    167     0  -2.2  120 SPOC-2min-SAP   860      2 1039.4 1.414 0.93420
+      pulse  2.0      12 1647.9584 0.0056  953    188     0  -8.1  120 SPOC-2min-SAP  1439      2 1157.2 1.651 0.94560
+      pulse  7.0      27 2045.9760 0.0059 1366    205     1  -4.9  600   own-FFI-5x5   287      4  566.6 1.515 0.93062
+      pulse  8.0      30 2125.5880 0.0050 1124    139     0   8.0  600   own-FFI-5x5   280      2  480.6 1.310 0.93289
+      pulse  9.0      33 2205.1856 0.0047  987    132     0   0.2  600   own-FFI-5x5   288      1  516.0 1.250 0.93815
+occultation  9.5      34 2245.0208 0.0108  453    141     0  48.7  600   own-FFI-5x5   286      2  497.3 1.313 0.93561
+      pulse 10.0      36 2284.7940 0.0082 1089    141     0   7.9  600   own-FFI-5x5   285      3  496.7 1.287 0.93932
+occultation 10.5      37 2324.6084 0.0094  518    139     0  26.4  600   own-FFI-5x5   288      3  516.7 1.245 0.93292
+      pulse 11.0      39 2364.3950 0.0108  787    126     0   4.8  600   own-FFI-5x5   287      3  433.5 1.321 0.93354
+      pulse 20.0      65 3080.8111 0.0092 1007    155     0 -11.7  200   own-FFI-5x5   864      2  923.8 1.323 0.92796
+occultation 20.5      66 3120.6273 0.0076  529    121     0   9.5  200   own-FFI-5x5   864      3  832.5 1.169 0.92335
+occultation 27.5      87                    15    182     2        200   own-FFI-5x5   864      2 1053.7 1.391 0.93834
+      pulse 28.0      88 3717.6535 0.0128 1003    187     1  14.2  200   own-FFI-5x5   429      2  916.9 1.282 0.92730
+occultation 28.5      90 3757.4663 0.0088  565    141     0  30.4  200   own-FFI-5x5   864      3  763.5 1.487 0.94068
+occultation 29.5      93 3837.0697 0.0072  571    118     0  30.9  200   own-FFI-5x5   614      1  826.1 1.161 0.93472
+      pulse 30.0      94 3876.8500 0.0038  918    124     0   0.2  200   own-FFI-5x5   735      3  817.0 1.147 0.93924
+      pulse 31.0      97 3956.4516 0.0044  922    119     0  -1.8  200   own-FFI-5x5   864      2  816.4 1.147 0.93512
+dbf_rv.csv:
+         BJD  Phase     RV  e_RV  e_RVfit
+2460290.6558  0.636 66.579 0.042    0.082
+2460337.6832  0.227 27.947 0.042    0.082
+2460399.5729  0.004 49.224 0.027    0.076
+    phases recomputed from the adopted ephemeris: [0.636, 0.2268, 0.0043]; e_RVfit from e_RV: [0.0822, 0.0822, 0.0757]
+    O-C of the tabulated mid-times against the adopted ephemeris (min; occultations relative to phase 0.5): +0.0, -3.8, -9.7, -6.1, +6.8, -1.0, +47.5, +6.8, +25.3, +3.9, -12.1, +9.1, +14.2, +30.4, +31.0, +0.4, -1.6
+
+analysis folders (lightcurve, lightcurve_v2, joint_v4) after the run: 0 changed, 0 new, 0 removed files

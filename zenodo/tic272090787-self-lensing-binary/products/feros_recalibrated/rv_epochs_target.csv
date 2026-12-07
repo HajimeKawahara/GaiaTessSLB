@@ -1,0 +1,10 @@
+# Radial velocities of TIC 272090787 (FEROS, ESO programme 112.2650.001), as used in the paper.
+# rv_topo = clipped mean over segments (epoch 3) or that mean plus the weighted mean difference (epochs 1, 2), observatory frame;
+# rv = barycentric velocity on the scale of the synthetic template, WITHOUT the telluric zero-point correction (adopted);
+# e_stat = statistical error; e_fit = sqrt(e_stat^2 + 0.05^2 + 0.05^2), the error used in the orbit fit (jitter, calibration);
+# rv_telluric_corrected = alternative with the telluric zero-point correction of spectra/s16_rv_final.py (not adopted).
+# Units: d, km/s.  Phase from T_n = BJD_TDB 2458488.7591 + 79.60302 n (zero = mid-pulse).
+epoch,date_obs_utc,bjd_tdb_mid,phase,barycorr,rv_topo,rv,e_stat,e_fit,rv_telluric_corrected,arcfile
+1,2023-12-12T03:40:00.335,2460290.6558179,0.63603,1.85561,64.72253,66.57854,0.04231,0.08240,66.50537,ADP.2024-01-07T13:49:12.397.fits
+2,2024-01-28T04:18:33.846,2460337.6832469,0.22681,6.04268,21.90419,27.94731,0.04219,0.08234,27.89724,ADP.2024-02-15T03:39:43.363.fits
+3,2024-03-30T01:37:48.149,2460399.5729419,0.00429,5.56940,43.65389,49.22411,0.02688,0.07565,49.22411,ADP.2024-11-21T14:13:22.797.fits

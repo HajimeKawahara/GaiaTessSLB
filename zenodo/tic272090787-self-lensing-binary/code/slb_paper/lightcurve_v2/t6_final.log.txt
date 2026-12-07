@@ -1,0 +1,7 @@
+adopted (lc_results.json): 512.9 +54.5 -56.7 (stat); systematic parts {'products': 18.408990622999138, 'qlp': 29.54191248744769, 'baselines': 12.00669382021194, 'dilution': 6.794415001360694} -> 37.4 ppm; total +66.1 -67.9
+sector 87 included by the paper's rule: shift -27.1 ppm with the empirical error (MAP refits -26.9/-27.3); -43.0 ppm with the formal error (MAP -41.1/-43.5); all treatments: -43.9 .. -4.9 ppm (empirical weights: -32.1 .. -5.3, median -10.6)
+RECOMMENDED: delta = 513 +54 -57 (stat) +37 -46 (sys) ppm = 513 +66 -73 ppm   [exact: stat +54.50/-56.67; sys +37.44/-46.25; total +66.12/-73.15]
+alternatives: sector 87 not folded in: +66.1/-67.9; conservative (formal-error shift 43.0 ppm): sys -57.1, total +66.1/-80.4
+temperature: 5.674 K/ppm; depth error alone +375/-415 K (was +-385 K); sector-87 term 154 K (formal weight 244 K)
+   Teff (H atmosphere, log_s06.txt) 8054 +390 -417 K  ->  8054 +390 -445 K (recommended);  -483 K (conservative)
+   central value if sector 87 were included: -154 K (paper rule, empirical error), -244 K (formal error); all treatments -249 .. -28 K
