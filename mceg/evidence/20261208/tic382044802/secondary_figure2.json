@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-08T13:05:53.113761+00:00",
-  "status": "validated_figure_prepared",
+  "status": "published",
   "target": "SLB6 / TIC 382044802",
   "fit_record": "mceg/evidence/20261208/tic382044802/secondary_fit.json",
   "figure_record": "results/runs/slb6_secondary_DA_v4_20261208/figure2/tic382044802_joint_fit_orbit_inset.json",
@@ -67,7 +67,41 @@
     "tic382044802_joint_fit_orbit_inset_sky_constraints.csv": "990fd8e609c29863d22bb52765155c4848dfd57ab410af83f91466275617d0fd",
     "tic382044802_joint_fit_orbit_inset_sky_display.npz": "6dc6ea9651bd2cfb95e31a1d8d18aa1d267c21c5c03c08d0682b5189e2216f47"
   },
-  "publication": "Pending manuscript copy, final build and push; final publication receipt records commit IDs.",
+  "publication": {
+    "analysis_commit": "338f7d8acce041e755d43bb5886567bced75602f",
+    "manuscript_commit": "7e9a6c9f2fa398c7f1d6e87e6bf8068599613863",
+    "integrated_manuscript_commit": "cadf4b81e813881093daa782f2a1dded1de4d8e7",
+    "analysis_url": "https://github.com/HajimeKawahara/GaiaTessSLB/commit/338f7d8acce041e755d43bb5886567bced75602f",
+    "manuscript_url": "https://github.com/HajimeKawahara/doc_SLB6/commit/7e9a6c9f2fa398c7f1d6e87e6bf8068599613863",
+    "manuscript_files_sha256": {
+      "sample701.tex": "897d11825a417ec0b5123351d491ab26b598ff475f3016fdab0df8d37800d964",
+      "sample701.pdf": "f1940d762f8f136acc7792eac73169c60e72b9f88e1a4012a5851755a284c412",
+      "figures/tic382044802_joint_fit_orbit_inset.pdf": "8654a972bdda6ba18526ce0a7684570f20e4a3f0a185f460c95f0ea5724dab74",
+      "figures/tic382044802_joint_fit_orbit_inset.png": "fa1548900facf2d0f834719f7162f27d7e39421192cf097f531271717ac6bd6b",
+      "figures/tic382044802_joint_fit_orbit_inset.json": "eba1ff6bddfd92fc8707e410271361f9faaac737668eb78fbbf26b5044a75344",
+      "figures/tic382044802_sky_orbit.csv": "d9d5eb7232184c2e344dc75f22fe1f3c5b4e6b0bff1447b5c0b54754005b298f",
+      "figures/tic382044802_sky_constraints.csv": "990fd8e609c29863d22bb52765155c4848dfd57ab410af83f91466275617d0fd",
+      "joint_fit_provenance.json": "9e65964b4e6ba65d35aee03615f89dadb8133724a480fb52b36e82f016b0031b"
+    },
+    "validation": {
+      "outside_caption_sha256": "7228a10400e9e3cbed1eb709a44fbd14527e05a486bdd6ce0911356f6319c640",
+      "unchanged_other_tracked_files": true,
+      "byte_identical_figure_copies": true,
+      "tex_build_succeeded": true,
+      "build_log_sha256": "32a010bf64a3862596e6371ae6b873b08d79b4549cfc25978df48e41f8466d4c",
+      "compiled_pages": 11,
+      "figure2_page_visually_reviewed": 5,
+      "warnings_match_unmodified_upstream": true,
+      "existing_undefined_citations": [
+        "XXX"
+      ],
+      "existing_float_placement_warnings": 2,
+      "overfull_boxes": false
+    },
+    "numerical_reference": "Table 1 and the period-mass comparison retain their recorded primary-only SLB6 posterior. Historical entries in this provenance file are preserved.",
+    "upstream_note": "The incoming Overleaf edit renumbers the unchanged period-mass plot to Figure 5. The Figure 2 caption uses its existing LaTeX label; the analysis reproduction task remains named figure4.",
+    "pushes_succeeded": true
+  },
   "reproduction_validation": "mceg/evidence/20261208/tic382044802/secondary_reproduction_validation.json",
   "visual_review": {
     "standalone_figure_reviewed": true,
@@ -75,7 +109,8 @@
     "matches_figure3_format": true,
     "additional_titles_or_annotations": false
   },
-  "manuscript_preparation": {
+  "published_at_utc": "2026-12-08T13:15:46.875558+00:00",
+  "initial_manuscript_preparation": {
     "baseline_commit": "3747541ba44a126b79d5cd6f70e9346a6f1b3d31",
     "outside_caption_sha256": "3377bf019771fffe7aea58f43708c2659c48a4da9e2e9b8816a70831b05617ea",
     "caption_sha256": "753b6d066b95e7ab64ad12da293ec2a1e4835ea2cb761a719580b6d4641099cc",
