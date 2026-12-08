@@ -1,0 +1,265 @@
+
+\documentclass[twocolumn]{aastex701}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[section]{placeins}
+\graphicspath{{figures/}}
+\shorttitle{}
+\shortauthors{}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\Rsun}{R_{\odot}}
+\newcommand{\Twd}{T_{\rm WD}}
+\newcommand{\Rwd}{R_{\rm WD}}
+\newcommand{\Mwd}{M_{\rm WD}}
+\newcommand{\gaia}{\textit{Gaia}}
+\begin{document}
+
+
+\title{Self-Lensing Binaries Identified with \gaia\ DR4 and TESS:}
+
+
+
+\begin{abstract}
+We report new self-lensing binaries, identified using \textit{Gaia} Data Release 4 (DR4) and TESS.
+We inspected TESS light curves of 3,912 binary candidates selected from \textit{Gaia} DR4 and identified two systems consisting of a compact object and a normal star with an orbital period of 79.6 days and 21.7 days. 
+A centroid analysis of the TESS time-series images reveals no evidence that the self-lensing pulses originate from nearby sources.
+% AUTHOR CHECK: Add the quantitative centroid constraints. The saved PRF
+% analysis is consistent with the target but does not exclude every blend.
+We also find evidence for a secondary eclipse near orbital phase 0.5 and no significant infrared excess in the spectral energy distribution.
+% AUTHOR CHECK: Quantify the secondary-eclipse significance with correlated
+% noise included, and document the photospheric baseline for the SED comparison.
+% The saved W3 calculation checks consistency with the WD model; it is not
+% an absolute SED fit, and the SED is not included in the joint likelihood.
+\end{abstract}
+
+%% Keywords should appear after the \end{abstract} command.
+%% The AAS Journals now uses Unified Astronomy Thesaurus (UAT) concepts:
+%% https://astrothesaurus.org
+%% You will be asked to selected these concepts during the submission process
+%% but this old "keyword" functionality is maintained in case authors want
+%% to include these concepts in their preprints.
+%%
+%% You can use the \uat command to link your UAT concepts back its source.
+\keywords{}
+
+%% From the front matter, we move on to the body of the paper.
+%% Sections are demarcated by \section and \subsection, respectively.
+%% Observe the use of the LaTeX \label
+%% command after the \subsection to give a symbolic KEY to the
+%% subsection for cross-referencing in a \ref command.
+%% You can use LaTeX's \ref and \label commands to keep track of
+%% cross-references to sections, equations, tables, and figures.
+%% That way, if you change the order of any elements, LaTeX will
+%% automatically renumber them.
+
+\section{Introduction}
+
+When a compact object passes in front of its stellar companion, gravitational lensing magnifies the light of the companion.
+Such systems, known as self-lensing binaries (SLBs), were theoretically predicted about 60 years ago \citep{1969ApJ...156.1013T, Leibovitz1971,Maeder1973} and have since been identified and characterized using \textit{Kepler} light curves \citep{Kruse2014,2018AJ....155..144K,Masuda2019,Yamaguchi2024Triple}.
+The compact object in an SLB can be a white dwarf (WD), a neutron star (NS), or a black hole; however, all known SLBs contain a WD and a main-sequence (MS) star.
+
+WD--MS binaries that produce net self-lensing brightenings generally have relatively long orbital periods, from tens to thousands of days, because the lensing magnification must exceed the flux blocked by the WD. These systems therefore provide valuable probes of binary evolution.
+Large samples of long-period WD--MS binaries have recently been identified with \textit{Gaia} \citep{Shahaf2024}.
+About 1\% of solar-type stars are estimated to have WD companions with orbital periods of 100--1000 days \citep{Yamaguchi2024TESS}.
+Proposed formation channels include stable mass transfer \citep[e.g.,][]{2018AJ....155..144K,2026ApJ..1009...74Z} and common-envelope evolution \citep[e.g.,][]{Belloni2024,Yamaguchi2024Formation,2026arXiv261113502S}.
+
+The five SLBs discovered in \textit{Kepler} photometry are relatively faint, with \textit{Kepler}-band magnitudes of $Kp\simeq13.1$--14.7 \citep{Kruse2014,2018AJ....155..144K,Masuda2019}.
+Searches of TESS light curves have reported additional SLB candidates requiring further confirmation \citep{Yamaguchi2024TESS}.
+TESS self-lensing pulses have also been detected from the previously known system KIC~12254688 \citep{Sorabella2024}.
+
+\section{Identification and Confirmation}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{tic382044802_centroid_offsets.pdf}
+\caption{Archival imaging and difference-image centroid offsets for TIC~382044802.
+\textit{Left:} Observed $J$-band images from the \href{https://doi.org/10.26131/IRSA121}{2MASS All-Sky Atlas}. The field spans $310\times310$~arcsec, matching the middle panel, with north up and east to the right. The horizontal scale bar represents the apparent size of a TESS pixel ($\simeq21$~arcsec).
+The dashed squares in the left and middle panels mark the $70\times70$~arcsec region enlarged on the right.
+\textit{Middle and right:} Centroid offsets following \citet{2018AJ....155..144K}.
+Large outlined symbols show 35 individual pulses in 31 TESS sectors, relative to the PRF centroid of each pulse-masked sector-mean image. Faint dots show 67 artificial pulses per event, injected in the same sector. These mock scatter provides an empirical localization diagnostic of the centroid shift\citep{2018AJ....155..144K}.
+% with a peak of 323~ppm and a duration of 5.03~hr.
+%Eight colors combined with upward/downward triangles, squares, and circles identify sectors; observed and artificial pulses share the same sector symbols. 
+The purple cross marks the unweighted observed mean, $(-1.83,+4.25)$~arcsec (east, north). 
+%Both S39 events are retained separately; the weak displaced fit labeled $n=47$ corresponds to BTJD~2365.459 and remains in the mean. 
+Only events with incomplete in-pulse or adjacent out-of-pulse windows were excluded. }
+\label{fig:tic382044802-pixels}
+\end{figure*}
+
+We searched archival TESS photometry of 3,912 stars with astrometric or spectroscopic binary solutions selected from the \textit{Gaia} DR4 catalogue \citep{GaiaDR4NSS}.
+These are the targets with usable photometry among 3,979 assessed sources; 67 sources lacked usable TESS coverage.
+We selected SLB candidates from the main and supplementary \gaia\ DR4 non-single-star catalogues, requiring orbital \texttt{significance}$>10$, \texttt{gof}$<5$, and $\varpi/\sigma_\varpi>10$ with positive parallax.
+
+For WD candidates, we selected \texttt{Orbital} or \texttt{AstroSpectroSB1} solutions with $G<13$, $50\leq P/{\rm d}\leq1000$, $80^\circ\leq i\leq100^\circ$, and $\sigma_i<5^\circ$ (Selection 1). For more massive WD/NS/BH candidates, we adopted broader criteria of $G<13$, $0.5\leq P/{\rm d}<3000$, $70^\circ<i<110^\circ$, and $\sigma_i<10^\circ$, also including \texttt{SB1} solutions with mass functions $f(M)>0.15\,\Msun$ and assuming isotropic inclinations (Selection 2). We applied primary mass and radius constraints based on FLAME estimates.
+
+Assuming negligible companion light, we retained systems whose sampled orbital parameters yielded transiting configurations with positive net lensing amplification and companion masses of $0.3$--$1.4\,\Msun$ for Selection 1 or $1.2$--$100\,\Msun$ for Selection 2. Additional constraints on the nominal companion mass and Roche-lobe filling were imposed for NS/BH candidates. Candidates were prioritized according to the fraction of viable transit configurations, expected pulse signal-to-noise ratio, and orbital period.
+
+We cross-matched the selected sources with the TESS Input Catalog using \gaia\ identifiers or proper-motion-corrected positions within $1$~arcsec and $G$-magnitude differences below $0.75$~mag. We searched all usable TESS sectors, supplementing available light curves with TESScut aperture photometry where necessary.
+
+We associated the selected \gaia\ sources with the TESS Input Catalog using a unique matching \gaia\ identifier where available.
+Otherwise, we required a unique positional match within $1$~arcsec after propagating the TIC proper motions from J2000 to J2017.5, together with a $G$-magnitude difference below $0.75$~mag.
+We searched the available usable TESS sectors, supplementing supplied light curves with TESScut aperture photometry where needed.
+% Selection provenance: GaiaTessSLB/fetch_gaia.py, rank_candidates.py,
+% relax_mass_sample.py, expand_compact.py, search_compact.py, and fetch_tess.py.
+% Counts: mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json.
+We searched for positive pulses and compared their timing with the conjunctions predicted by the \textit{Gaia} orbital solutions.
+This search was performed automatically using GPT-6.2 Astra. As a results, we identified a 79.6- and 21.7-day repeating brightening in TIC~272090787 (\textit{Gaia} source 5213080743808714112) and TIC~382044802 (\textit{Gaia} source 4763604543604790272; hereafter SLB6). The former one was identified in Selection 1 and the latter Selection 2.
+
+After independently identifying TIC~272090787, we found Zenodo entry by Gary Aryg \citep{Aryg2026}. The archive, published on 2026 November 24, reports TIC~272090787 as a new SLB based on \textit{Gaia} DR3 (not DR4) and TESS data. The detailed analysis and their submission plan are included in this repository. Therefore we focus mainly on TIC~382044802 in this paper and do not claim the first identification of TIC~272090787 and.
+
+The centroid shift during pulse events provides a diagnostic of contamination from nearby sources. Following \citet{2018AJ....155..144K}, we fitted pixel response functions (PRFs) to individual in-minus-out pulse images and compared their centroids with those of the sector-mean images after pulse masking.
+For each event, we assessed the localization scatter using 67 artificial pulses injected at other times in the same sector. Figure~\ref{fig:tic382044802-pixels} shows the results of the centroid shift analysis for TIC~382044802.
+Most offsets cluster near the target, the event in Sector~39 has the largest centroid offset ($99.9$~arcsec). However, offsets at least this level occur in 28 of the 2345 artificial pulses ($ \sim 1.2\% $), compared with one of the 35 observed pulses ($\sim 2.9\%$). The Sector~39 event is therefore compatible with the tail of the empirical localization scatter. This analysis yielded no evidence that the observed pulses originated from nearby stars rather than the target itself. We note that we also found no evidence of the nearby star contamination for TIC~272090787 too.
+
+We also retrieved 31 valid epoch radial velocities (RVs) for TIC~382044802 from \textit{Gaia} DR4 for joint modeling of the orbital parameters.
+The simultaneous fit to the primary photometry, epoch RVs, and epoch astrometry is presented in Section~\ref{sec:system-parameters}.
+
+For TIC~382044802, a photospheric fit to the optical and 2MASS photometry predicts WISE fluxes consistent with no significant infrared excess: the W3 and W4 residuals are $+0.44\sigma$ and $+2.07\sigma$, respectively.
+The WISE bands were excluded from this photospheric fit.
+We find no secure radio counterpart in RACS at 887.5 and 1367.5~MHz \citep{Hale2021RACS,Duchesne2024RACS} or SUMSS at 843~MHz \citep{Mauch2003SUMSS}, and no positional match in the ATNF pulsar catalogue \citep[version 2.9.0;][]{Manchester2005ATNF}.
+These checks concern radio continuum images and catalogue matches, rather than a radio pulsation search, and do not exclude an NS companion.
+
+%%% 以下は AI slop writing　を直し中
+
+\section{The System Parameters}
+\label{sec:system-parameters}
+
+We jointly fitted the TESS primary pulses, the 31 \gaia\ epoch RVs, and, the 681 each astrometric positions, i.e. along-scan (AL) astrometric CCD measurements in 77 field-of-view transits for TIC~382044802.
+
+%The photometric data comprise 40 primary-event windows, each extending one day on either side of the predicted conjunction, with 10,877 points binned to 10-minute exposures from the native SPOC/TESS-SPOC PDCSAP light curves.
+%The window selection used temporal coverage rather than measured flux.
+
+The epoch astrometric likelihood replaces the catalogue orbital and parallax likelihoods, avoiding reuse of the same measurements as independent constraints.
+
+One Keplerian orbit, including binary light-travel time, describes all three datasets.
+In the WD+MS model, the primary signal is the sum of the positive self-lensing term and the negative geometric transit of the WD, evaluated with the limb-darkened occultation kernel in \texttt{jaxoplanet} and integrated over each exposure.
+The astrometric model projects the luminous photocentre onto the scan direction of each CCD observation. The orbital AL displacement is this projected angular displacement after removing the position, proper-motion, parallax, and colour terms.
+We marginalize over local quadratic photometric baselines with an exponential correlated-noise covariance, and over linear astrometric position, proper-motion, colour, and parallax-zero-point terms.
+Additional RV and photometric white noise, and both white and same-transit correlated astrometric noise, are inferred.
+The two signs of $\cos i$ are marginalized explicitly with equal prior weights.
+
+We adopt Gaussian primary-star priors $M_1=1.3622\pm0.2043\,\Msun$, $R_1=1.6083\pm0.2412\,\Rsun$, and $T_1=6630\pm200$~K, based on the catalogue stellar estimates with broadened uncertainties.
+The WD radius follows a finite-temperature CO-core, thick-hydrogen cooling grid \citep{Bedard2020}, and blackbody spectra approximate the TESS and \gaia\ flux ratios.
+The WD-temperature prior is uniform in $\log\Twd$ between approximately 3000 and 40,000~K.
+These stellar and WD assumptions define the conditional physical interpretation of the fit.
+
+We sampled the WD+MS posterior using JAX and NumPyro NUTS on an NVIDIA A100 GPU, with four chains and 1000 warm-up iterations per chain.
+Continuation of the same chains yielded 3750 retained draws per chain, for 15,000 posterior draws in total.
+There were no divergent transitions or maximum-tree-depth hits; the maximum rank-normalized $\hat R$ was 1.0056, the minimum bulk and tail effective sample sizes were 555 and 440, and all chain energy-BFMI values exceeded 0.84.
+These diagnostics assess sampling within the adopted model.
+
+Figure~\ref{fig:tic382044802-joint-fit} shows the WD+MS joint fit, and Table~\ref{tab:tic382044802-joint-fit} compares the two SLB6 models with the WD+MS fit to TIC~272090787 (SLB5).
+The inferred WD mass is $\Mwd=1.034^{+0.070}_{-0.066}\,\Msun$.
+Its uncertainty depends strongly on the primary-mass prior: the posterior correlation between $M_1$ and $\Mwd$ is 0.994.
+Without secondary photometry or an SED likelihood, $\Twd$ remains weakly constrained, with a broad 16--84\% interval of approximately 4500--24,900~K that is close to the adopted prior.
+The inferred WD radius therefore depends on the cooling-grid assumption.
+
+For comparison, we fitted an NS+MS model with zero geometric occultation and zero companion light, so that the photocentre follows the luminous star.
+We used the same data and primary mass/radius priors, with a uniform companion-mass prior between $0.4$ and $3\,\Msun$ and no NS population prior.
+Secondary photometry and the SED were excluded from both fits.
+The NS+MS fit used four A100 NUTS chains with 1000 warm-up iterations and 3250 retained draws per chain.
+There were no divergences or maximum-tree-depth hits; the maximum $\hat R$ was 1.0056 and the minimum bulk and tail effective sample sizes were 1089 and 470.
+
+\begin{table*}[tp]
+\centering
+\caption{System properties and selected joint-fit parameters for SLB6 and SLB5. Posterior values are medians with 16--84\% intervals. Subscripts 1 and 2 denote the luminous star and compact companion, respectively.}
+\label{tab:tic382044802-joint-fit}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{TIC~382044802 (SLB6)} & TIC~272090787 (SLB5) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+Quantity & WD+MS & NS+MS & WD+MS \\
+\midrule
+\multicolumn{4}{l}{\textit{Catalogue properties}} \\
+\gaia\ source ID & \multicolumn{2}{c}{4763604543604790272} & 5213080743808714112 \\
+Primary class (approx.) & \multicolumn{2}{c}{F-type dwarf} & G-type dwarf \\
+$G$ (mag) & \multicolumn{2}{c}{9.907} & 10.540 \\
+$T$ (mag) & \multicolumn{2}{c}{9.585} & 10.045 \\
+\midrule
+\multicolumn{4}{l}{\textit{Joint fit and derived quantities}} \\
+$P$ (d) & $21.705309^{+0.000043}_{-0.000044}$ & $21.705309^{+0.000043}_{-0.000045}$ & $79.603105^{+0.000115}_{-0.000113}$ \\
+$M_1$ ($\Msun$) & $1.372^{+0.177}_{-0.159}$ & $1.350^{+0.192}_{-0.187}$ & $1.076^{+0.143}_{-0.137}$ \\
+$R_1$ ($\Rsun$) & $1.602^{+0.104}_{-0.090}$ & $1.652^{+0.098}_{-0.104}$ & $0.937^{+0.063}_{-0.068}$ \\
+$T_1$ (K) &  &  & $5792^{+207}_{-206}$ \\
+$M_2$ ($\Msun$) & $1.034^{+0.070}_{-0.066}$ & $1.025^{+0.075}_{-0.078}$ & $0.637^{+0.047}_{-0.046}$ \\
+$R_2$ ($\Rsun$) & $0.00770^{+0.00076}_{-0.00081}$ & $\ldots$ & $0.01224^{+0.00059}_{-0.00056}$ \\
+$T_2$ (K) &  &  & $8735^{+1068}_{-944}$ \\
+$e$ & $0.0075^{+0.0053}_{-0.0039}$ & $0.0075^{+0.0051}_{-0.0039}$ & $0.0045^{+0.0049}_{-0.0032}$ \\
+$K_1$ (km\,s$^{-1}$) & $43.946^{+0.215}_{-0.207}$ & $43.939^{+0.216}_{-0.209}$ & $22.029^{+0.120}_{-0.118}$ \\
+$\gamma$ (km\,s$^{-1}$) & $36.570^{+0.185}_{-0.181}$ & $36.575^{+0.187}_{-0.191}$ & $49.697^{+0.131}_{-0.130}$ \\
+$|i-90^\circ|$ (deg) & $0.593^{+0.240}_{-0.329}$ & $0.814^{+0.173}_{-0.222}$ & $0.359^{+0.036}_{-0.039}$ \\
+$a$ (au) & $0.2040^{+0.0068}_{-0.0065}$ & $0.2032^{+0.0073}_{-0.0079}$ & $0.4333^{+0.0153}_{-0.0160}$ \\
+$\varpi$ (mas) & $4.329^{+0.020}_{-0.021}$ & $4.328^{+0.021}_{-0.020}$ & $8.145\pm0.020$ \\
+$d$ (pc) & $231.02^{+1.10}_{-1.07}$ & $231.05^{+1.07}_{-1.09}$ & $122.78\pm0.30$ \\
+Primary peak (ppm) & $303\pm18$ & $304^{+18}_{-19}$ & $1030^{+74}_{-73}$ \\
+Secondary depth (ppm) &  &  & $507^{+70}_{-69}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.98\textwidth}{\footnotesize\textit{Notes.} $G$ and $T$ are the catalogue \gaia\ and TIC magnitudes. The F/G classes are approximate temperature-based descriptions, consistent with the dwarf sequence of \citet{PecautMamajek2013}; no measured MK subtype is assigned. The orbital semimajor axis $a$ is the relative separation, and $d=1000/\varpi$ is evaluated for each joint-fit draw with $\varpi$ in mas. The inclination is reported as its absolute offset from edge-on because both signs of $\cos i$ are retained. Temperatures and secondary depth are left blank for SLB6 because they are not measured by its primary-only fit; the SLB5 primary temperature remains dominated by its TIC prior. WD radii follow the adopted CO-core, thick-H cooling relation. The NS-radius ellipsis denotes neglected occultation, not a measured zero radius. Primary peaks are averaged over a 10-minute exposure.}
+\end{table*}
+
+\begin{figure*}[!htp]
+\centering
+\includegraphics[width=\textwidth]{tic382044802_joint_fit_orbit_inset.pdf}
+\caption{Simultaneous WD+MS fit to the TESS primary events, \gaia\ epoch astrometry, and \gaia\ epoch RVs of TIC~382044802.
+\textit{Left:} Primary photometry after removal of the conditional-mean local quadratic baselines; gray points show the 10-minute fitted data and black points show 20-minute display bins. No realization of the correlated-noise process is subtracted.
+The thick blue curve is the combined signal at one representative posterior draw.
+The thin orange and magenta curves are its additive lensing pulse and WD-transit dip, respectively; the dip occurs at primary conjunction and is not a secondary eclipse.
+\textit{Middle:} Transit-averaged orbital AL displacements after subtracting the fitted position, proper-motion, parallax, and colour terms. Blue marks show the model at the actual observation times and scan angles. The enlarged inset shows the same draw's photocentre orbit with equal angular scales, east left and north up; the cross marks the barycentre. All 77 transits are displayed using the one-dimensional measurement convention illustrated by \citet{Torres2007HR6046}. Short black segments indicate the allowed position loci perpendicular to each scan; their lengths are illustrative, not across-scan uncertainties. Dotted links show the AL residuals from the model locations (blue points), and gray bars span $\pm1\sigma$ along scan. The unmeasured across-scan coordinates are anchored to the model; these are not independent two-coordinate position measurements.
+\textit{Right:} Phase-folded epoch RVs and the shared orbital model.
+Dark and light cyan intervals in the main panels show pointwise 68\% and 95\% posterior model intervals, estimated from 512 draws; the astrometric intervals also include conditional nuisance-parameter uncertainty.
+The lower panels show residuals to the same representative draw. Astrometric and RV error bars include the inferred additional noise.
+Secondary photometry is excluded from the fit.}
+\label{fig:tic382044802-joint-fit}
+\end{figure*}
+
+
+For TIC~272090787 (SLB5), we jointly fitted 11 primary and six secondary TESS windows, 40 epoch RVs, and 660 AL CCD measurements in 74 transits.
+The 4710 photometric points include QLP primary events in Sectors~88, 94, and 97 and secondary events in Sectors~90 and 93, using the quality-filtered \texttt{SYS\_RM\_FLUX} product with separate correlated-noise and calibration-scale terms.
+We use a DA WD atmosphere \citep{Tremblay2011} integrated through the TESS and \gaia\ responses, retaining the thick-H cooling-radius relation and a blackbody primary spectrum.
+The primary-star priors are $M_1=1.040\pm0.156\,\Msun$, $R_1=0.9747\pm0.1462\,\Rsun$, and $T_1=5787\pm200$~K.
+Four A100 NUTS chains retain 2750 draws each after 1000 warm-up iterations, with no divergences or depth-limit hits, maximum $\hat R=1.0054$, and minimum bulk/tail effective sample sizes of 884/474.
+Figure~\ref{fig:tic272090787-joint-fit} shows the resulting fit; its parameters are given in the right-hand column of Table~\ref{tab:tic382044802-joint-fit}.
+
+\begin{figure*}[!htp]
+\centering
+\includegraphics[width=\textwidth]{tic272090787_joint_fit_pulsedip_epochs.pdf}
+\caption{Simultaneous DA WD+MS fit to TIC~272090787 (SLB5). From left to right: primary pulse, secondary eclipse, epoch astrometry, and epoch RVs. Gray points show the fitted 10-minute photometry after removing conditional-mean quadratic baselines and applying the inferred QLP signal scale; black points are 20-minute display bins. The correlated-noise realization is retained. The thick blue curves show one representative posterior draw; the thin orange and magenta primary curves separate lensing and the WD shadow. Photometric curves are exposure averaged. The astrometric points are transit-averaged orbital AL displacements, with model marks at the actual epochs and scan directions and no connecting line. The inset shows the same draw's photocentre orbit with equal angular scales, east left and north up, and a cross at the barycentre. All 74 transits follow the one-dimensional measurement convention of \citet{Torres2007HR6046}: short black segments mark allowed positions perpendicular to each scan, gray bars span $\pm1\sigma$ along scan, and dotted links show the AL residuals to the blue model points. Segment lengths are illustrative; the unmeasured across-scan coordinates are anchored to the model, so these are not independent two-coordinate positions. Dark/light cyan intervals show pointwise 68\%/95\% model intervals from 512 posterior draws; astrometric intervals also propagate conditional linear nuisance uncertainty. Residuals to the same draw appear below each panel. Astrometric and RV error bars include the inferred extra noise.}
+\label{fig:tic272090787-joint-fit}
+\end{figure*}
+
+Figure~\ref{fig:slb6-period-mass} places TIC~382044802 (SLB6) in the orbital-period--compact-object-mass plane alongside TIC~272090787 and the comparison sample used in the earlier period--mass diagram.
+The added point uses the WD+MS simultaneous-fit posterior, $P=21.705309^{+0.000043}_{-0.000044}$~d and $M_2=1.034^{+0.070}_{-0.066}\,\Msun$.
+Within the adopted WD model, SLB6 has a shorter period and a more massive compact companion than the other highlighted self-lensing systems.
+The catalogue sample, literature replacements, and reference curves are retained from the previous diagram; the comparison is not a homogeneous or complete sample.
+
+
+\begin{figure*}[!htp]
+\centering
+\includegraphics[width=\textwidth]{period_mass_updated.pdf}
+\caption{Orbital period versus compact object mass, updating the comparison based on Figure~8 of \citet{2018AJ....155..144K} with TIC~382044802.
+The red-outlined star shows TIC~382044802 (SLB6) from the primary-photometry plus epoch-RV and epoch-astrometry fit, and the blue-outlined star shows the updated primary/secondary plus epoch-data result for TIC~272090787 (SLB5) in Table~\ref{tab:tic382044802-joint-fit}.
+Their error bars give the 16--84\% posterior intervals, conditional on the stellar priors and WD cooling models. The SLB6 designation identifies a self-lensing binary without specifying that its companion is a WD; its plotted mass is conditional on the WD model adopted for this fit.
+The background uses the \citet{vanSon2026} catalogue snapshot at commit \texttt{e408acb}; small translucent points, circles, and triangles denote astrometric WD--MS candidates, other WD--MS systems, and EL~CVn/pre-WD systems, respectively.
+Colour encodes the stellar companion mass and saturates above $2.5\,\Msun$.
+The five literature self-lensing systems retain the adopted updates from \citet{Yahalomi2019,Masuda2020,Yamaguchi2024Triple}; KOI-3278 is shown as a pentagon.
+Faint counterparts of the highlighted symbols mark $P(1-e)^{3/2}$.
+The solid curve and shaded factor-of-2.4 range show the \citet{Rappaport1995} relation; the dashed curve shows \citet{Lin2011}.
+Dotted curves indicate lensing-to-occultation amplitude ratios of 2 and $1/2$ for a circular orbit, a $1\,\Msun$ primary, and the \citet{Nauenberg1972} zero-temperature WD mass--radius relation.
+These curves are physical references rather than detection-completeness boundaries.}
+\label{fig:slb6-period-mass}
+\end{figure*}
+
+\section{Discussion}
+
+\subsection{WD-MS or NS-MS ?}
+
+In this section, we discuss whether SLB6 is an MS--WD or MS--NS binary based on the inferred companion mass and orbital properties. As shown in Section 2, the compact-object mass of SLB6 is estimated to be $1.03^{+0.07}_{-0.07}\,M_\odot$ under the MS--WD model and $1.03^{+0.08}_{-0.08}\,M_\odot$ under the MS--NS model. Both observational measurements and theoretical calculations suggest a minimum NS mass of $\simeq 1.17\,M_\odot$ \citep{Suwa2018MNRAS}. The companion mass inferred for SLB6 is therefore lower than the known and theoretically expected NS mass range, favoring an MS--WD interpretation.
+
+The orbital properties of SLB6 provide additional support for the WD scenario, following an argument similar to that presented by \citet{Yamaguchi2024Formation} for analogous systems. The nearly circular orbit of SLB6 is consistent with an MS--WD binary formed through common-envelope evolution. By contrast, if the compact object were an NS formed through a core-collapse supernova, supernova mass loss and natal kicks would generally be expected to impart a finite orbital eccentricity. Although an NS formed through accretion-induced collapse could retain a nearly circular orbit because of the small amount of mass ejected during the collapse, such a formation channel appears unlikely for SLB6. The system is too widely separated for Roche-lobe overflow from the main-sequence star, while its relatively low mass implies a weak stellar wind and thus inefficient wind accretion. Taken together, the inferred companion mass and orbital properties favor the interpretation that SLB6 is an MS–WD binary.
+
+\clearpage
+\bibliography{sample701}
+\bibliographystyle{aasjournalv7}
+\end{document}

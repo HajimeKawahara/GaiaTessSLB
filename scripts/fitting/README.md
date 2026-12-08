@@ -1,0 +1,67 @@
+# Three adopted joint fits
+
+Run commands from the repository root. The retained likelihood implementations
+are `slc6` (SLB6 WD), `slb6_ns` (SLB6 NS limit), and `slb5_epochs` (SLB5 DA WD).
+They share parts of `joint_slb`; its catalogue-summary runner is historical.
+The [MCEG index](../../mceg/README.md) identifies the adopted completed runs.
+
+## Environment and new runs
+
+Use Python 3.12 and a compatible NVIDIA CUDA 12 GPU runtime:
+
+```bash
+python3.12 -m venv .venv-nuts
+.venv-nuts/bin/python -m pip install -r requirements-cuda12.txt
+export JAX_PLATFORMS=cuda
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MPLCONFIGDIR=/tmp/slb-fitting-mpl
+
+.venv-nuts/bin/python -m scripts.fitting.run slb6-wd --outdir results/runs/slb6_wd_new
+.venv-nuts/bin/python -m scripts.fitting.run slb6-ns --outdir results/runs/slb6_ns_new
+.venv-nuts/bin/python -m scripts.fitting.run slb5-wd --outdir results/runs/slb5_wd_new
+```
+
+Run only the desired case. Each requires an unused directory under
+`results/runs/`; the completed scientific products remain unchanged. The
+entry point redirects output paths in memory and records the requested case.
+It uses the retained input selection, atmosphere grid and model sources.
+All runners require a GPU and execute their existing numerical preflight.
+Extra sampler options, such as `--seed` or `--warmup`, are passed to the
+underlying runner. The SLB6 WD defaults retain the parallel OU filter and
+fixed Hessian metric, with four chains and 3750 draws per chain.
+
+SLB6 NS and SLB5 stop after two consecutive passing diagnostic checkpoints.
+SLB6 WD's fixed-length runner requires checking the subsequent posterior
+analysis; reaching the requested draw count alone does not establish convergence.
+Saved-state resume additionally verifies the original source/input hashes.
+
+```bash
+.venv-nuts/bin/python -m scripts.fitting.run slb5-wd \
+  --outdir results/runs/slb5_wd_new --resume --max-samples 8000
+.venv-nuts/bin/python -m scripts.fitting.run slb6-ns \
+  --outdir results/runs/slb6_ns_new --resume --max-samples 8000
+```
+
+For SLB6 WD, `extend_slc6.py` preserves the historical continuation procedure;
+its CLI operates on prefixes in the original SLB6 result directory. Use the
+`--samples` option when planning a new isolated WD run.
+
+## Posterior analysis
+
+```bash
+.venv-nuts/bin/python -m scripts.fitting.analyze results/runs/slb5_wd_new
+```
+
+The same command accepts either SLB6 run directory and selects its analyzer
+from `run_request.json`. It writes diagnostic summaries and fit plots within
+that run. Assess convergence and model assumptions before adopting new results.
+These plots describe the new run; `run_results.sh` reproduces the manuscript's
+explicitly adopted saved results.
+
+Both SLB6 cases use primary photometry, epoch RV and epoch AL, excluding
+secondary and SED data. SLB5 `full_DA` includes primary/secondary photometry,
+additional QLP events, epoch RV and epoch AL. Epoch astrometry replaces the
+catalogue orbital/parallax likelihood. The SLB5 `old_BB` and posterior-transport
+comparisons remain documented in the preserved refit record and source README.

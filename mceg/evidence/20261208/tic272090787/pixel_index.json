@@ -1,0 +1,40 @@
+{
+  "record_type": "Retained evidence index; no new PRF fit or formal physical assessment.",
+  "target": "SLB5 / TIC 272090787",
+  "primary_events": 10,
+  "secondary_events": 7,
+  "injections": 1139,
+  "original_assessment": "results/full_sample/candidate_272090787/prf_centroids/assessment.json",
+  "files_sha256": {
+    "results/full_sample/candidate_272090787/prf_centroids/assessment.json": "df9e16d7451a236663b844f68f9474da0bf0ceab4d107c6d528c34ad61938622",
+    "results/full_sample/candidate_272090787/prf_centroids/centroid_summary.csv": "f3e5c33b1a148c9caf662c18fdd2512b1ee07562fce5ca6fca0a68c9fbfebbb4",
+    "results/full_sample/candidate_272090787/prf_centroids/field_stars.json": "57f52e9ba3a3e19010b88ac938259cc1156c29871d3749d2cfe2604325522a1d",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0006.json": "bbada33a65da8f59cd960b983c19f2694a59682d84dcbb6a5c7bc3c7857e47e1",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0012.json": "3ec7b392fef751bb6c0d57460e4b7a5c85aa262388ef9b2333be420ea40f7c89",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0027.json": "8ebe195a1d06cd38ec1572ee36114ae841c6e8595444fd2c0b6b85b48dc4ea03",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0030.json": "cd7371ce45188fb5cd81019128fd5295106e935e97e711209a240763a9d4e73e",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0033.json": "1d382da7f83d65e182a67ce711417a0d58cada261d8198a30696bc82b2e1cbc8",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0036.json": "694c6524b64725bd688f698ee3ebeaec7a6c81bb4535aabe9501b6b4dc6e8b63",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0039.json": "1418b7ac342f725faa643c56ff99c4d6bb162fc14f3d22f1f34faaac17ac470a",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0065.json": "b63745ce739c06cd5265573083be7e270a1edeb7d4943eebee097400aa9caa49",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0094.json": "49bf49e80799d4a6f113074188ff550a253783ae9857456eba7d24fe8826aa8f",
+    "results/full_sample/candidate_272090787/prf_centroids/primary_s0097.json": "f2fb7a28a94ac58c5e0e35a7bd3b22db2b8e2788f6e1573d1904ea6f27644e9e",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0011.json": "44e03d5693da0cadd1a82c5af4c847e3412a1974df3667af1b5184e58a09aeaa",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0034.json": "f8c1e8b743be44642b7c25ad0106566c20540bb7c321f400f055dc2db511b70e",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0037.json": "c79b154b6d16a487e22f54daf527f3478fa4b86efa77c498b3eac35f288b92df",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0066.json": "7c3cad5f22edb873f3612e057b6da353560f2245f55bf83cd6a5b83b6c3bffb4",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0087.json": "b6ab92c069f22e0f171db27a9987b2b27cb49c74b77141639b0e4fbdb585f88d",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0090.json": "acff5bbc88013103d6ec6fa55549f1e6b972df09514e66ecc9fc23759eead399",
+    "results/full_sample/candidate_272090787/prf_centroids/secondary_s0093.json": "d0ec20e5d9aca0e70025bad9a0079813f685ecc7914f39aef4aab112474930bc",
+    "results/full_sample/candidate_272090787/prf_centroids/validation.json": "7191ea80076632bf316ae18b0af9b3cbdef8047078bf4dd400477b87ae9911e2"
+  },
+  "current_entry_point": "python -m scripts.pixels.run slb5 --outdir results/runs/slb5_pixels_new",
+  "saved_display": "bash run_results.sh pixels-slb5",
+  "limitations": [
+    "A single PRF describes the sector-mean image; unresolved neighbours can bias this reference. No multi-source deblending fit was made.",
+    "The injections use the fitted PRF and assumed amplitudes of 1000 ppm for pulses and 325 ppm for fading. They do not calibrate PRF-model errors.",
+    "The 67 injection windows per event may overlap in time. Their empirical ranks are localization diagnostics, not detection p-values or false-alarm probabilities.",
+    "Secondary group means in summary.json include boundary solutions and must not be interpreted as source positions.",
+    "Absolute PRF/WCS systematics are not calibrated. The secondary feature remains tentative."
+  ]
+}

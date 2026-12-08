@@ -1,0 +1,224 @@
+{
+  "atmosphere": "DA",
+  "configuration": {
+    "case": "full_DA",
+    "chain_method": "vectorized",
+    "chains": 4,
+    "chunk": 250,
+    "max_samples": 5000,
+    "max_tree_depth": 10,
+    "order": 40,
+    "oversample": 15,
+    "seed": 272090788,
+    "target_accept": 0.95,
+    "warmup": 1000
+  },
+  "input_manifest_sha256": "29669663217b5094235808478e721e2ed5b258ed901b5bfd53d4f1427867f042",
+  "prior_note": "Original TIC stellar and WD thick-H cooling priors; no SED. Half-normal noise-amplitude priors include log-coordinate Jacobians. Equal inclination signs marginalized exactly.",
+  "reused_initialization_sha256": "28eae1816d1ec12c5ad337efccdf07f97d3a6cbe829e3d279c21a8a905b458bc",
+  "runtime": {
+    "backend": "gpu",
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "secondary": "Uniform WD disc during occultation, atmosphere band-integrated flux; exposure averaged.",
+  "source_sha256": {
+    "joint_slb/__init__.py": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+    "joint_slb/analyze_nuts.py": "6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c",
+    "joint_slb/check_w3.py": "4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8",
+    "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "joint_slb/plot_pulsedip.py": "1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431",
+    "joint_slb/test_jax_likelihood.py": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+    "joint_slb/test_jax_model.py": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+    "joint_slb/test_likelihood.py": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+    "joint_slb/test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+    "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+    "slb5_epochs/__init__.py": "456fdc0030f053eeea27beebb552b4033f00d8b256cd9c916815ddf557e53f06",
+    "slb5_epochs/atmosphere.py": "f11de5cb9a685ad5d7ce04ab5e8cfc69931281c2b97924186abec2bd9a50acd6",
+    "slb5_epochs/data.py": "bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede",
+    "slb5_epochs/likelihood.py": "81a496678d41599a33ee9d825d1a65f72b0655803e82209bb0a2628c9578ce6b",
+    "slb5_epochs/model.py": "e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1",
+    "slb5_epochs/run.py": "ecd568a63d7c3f6d3602221ff01d39fabeb655f80391f1792654e03d9b7ce153",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/run.py": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a",
+    "slc6_parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e"
+  },
+  "specifications": {
+    "cosi": [
+      0.006,
+      0.003,
+      1e-08,
+      0.025
+    ],
+    "gamma": [
+      49.7,
+      1.0,
+      40.0,
+      60.0
+    ],
+    "h": [
+      0.0,
+      0.01,
+      -0.1,
+      0.1
+    ],
+    "k": [
+      0.0,
+      0.01,
+      -0.1,
+      0.1
+    ],
+    "lambda0": [
+      1.5707963267948966,
+      0.005,
+      1.1,
+      2.1
+    ],
+    "log_astrom_transit": [
+      -3.912023005428146,
+      1.0,
+      -16.0,
+      0.0
+    ],
+    "log_astrom_white": [
+      -3.6888794541139363,
+      1.0,
+      -16.0,
+      0.0
+    ],
+    "log_phot_jitter": [
+      -9.210340371976182,
+      1.0,
+      -16.0,
+      -5.0
+    ],
+    "log_qlp_error_scale": [
+      0.0,
+      0.1,
+      -0.6,
+      0.6
+    ],
+    "log_qlp_red_amp": [
+      -6.907755278982137,
+      1.0,
+      -16.0,
+      -3.0
+    ],
+    "log_qlp_red_tau": [
+      -1.8971199848858813,
+      1.0,
+      -3.912023005428146,
+      0.6931471805599453
+    ],
+    "log_qlp_signal_scale": [
+      0.0,
+      0.1,
+      -0.6,
+      0.6
+    ],
+    "log_red_amp": [
+      -8.517193191416238,
+      1.0,
+      -16.0,
+      -4.0
+    ],
+    "log_red_tau": [
+      -1.8971199848858813,
+      1.0,
+      -3.912023005428146,
+      0.6931471805599453
+    ],
+    "log_rv_jitter": [
+      -1.8971199848858813,
+      1.0,
+      -9.0,
+      2.0
+    ],
+    "m1": [
+      1.04,
+      0.1,
+      0.5,
+      1.8
+    ],
+    "m2": [
+      0.623,
+      0.05,
+      0.400001,
+      1.199999
+    ],
+    "node": [
+      3.04,
+      0.02,
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "parallax": [
+      8.1428,
+      0.02,
+      7.5,
+      8.8
+    ],
+    "period": [
+      79.60339182785012,
+      0.0002,
+      79.0,
+      80.2
+    ],
+    "q1": [
+      0.4,
+      0.2,
+      0.001,
+      0.999
+    ],
+    "q2": [
+      0.3,
+      0.2,
+      0.001,
+      0.999
+    ],
+    "r1": [
+      0.975,
+      0.1,
+      0.5,
+      1.8
+    ],
+    "t1": [
+      5787.0,
+      200.0,
+      4000.0,
+      7500.0
+    ],
+    "t2": [
+      7000.0,
+      1000.0,
+      3000.01,
+      39999.9
+    ],
+    "third_light": [
+      0.01,
+      0.03,
+      0.0,
+      0.3
+    ]
+  },
+  "validated_physics_unchanged": true
+}

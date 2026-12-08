@@ -1,0 +1,112 @@
+{
+  "dense_phot_loglike_difference": 3.128661774098873e-10,
+  "dense_astrometry_loglike_difference": -5.447736839414574e-08,
+  "events": [
+    {
+      "sector": 6,
+      "kind": "primary",
+      "rms_ppm": 425.2273168068793,
+      "loglike": 1779.821096380488
+    },
+    {
+      "sector": 11,
+      "kind": "secondary",
+      "rms_ppm": 432.711757429442,
+      "loglike": 1778.8843125901842
+    },
+    {
+      "sector": 12,
+      "kind": "primary",
+      "rms_ppm": 435.20441657298653,
+      "loglike": 1774.1129938636666
+    },
+    {
+      "sector": 27,
+      "kind": "primary",
+      "rms_ppm": 469.7518954995535,
+      "loglike": 1755.9462283280275
+    },
+    {
+      "sector": 30,
+      "kind": "primary",
+      "rms_ppm": 439.68888332928367,
+      "loglike": 1771.9812120355832
+    },
+    {
+      "sector": 33,
+      "kind": "primary",
+      "rms_ppm": 452.8220384431895,
+      "loglike": 1770.0763726737712
+    },
+    {
+      "sector": 34,
+      "kind": "secondary",
+      "rms_ppm": 455.25002715335626,
+      "loglike": 1767.8712748119756
+    },
+    {
+      "sector": 36,
+      "kind": "primary",
+      "rms_ppm": 634.5744576936968,
+      "loglike": 1645.5534648059595
+    },
+    {
+      "sector": 37,
+      "kind": "secondary",
+      "rms_ppm": 475.08580410661745,
+      "loglike": 1755.0602462211527
+    },
+    {
+      "sector": 39,
+      "kind": "primary",
+      "rms_ppm": 413.0870866073398,
+      "loglike": 1789.7253768315725
+    },
+    {
+      "sector": 65,
+      "kind": "primary",
+      "rms_ppm": 652.4897616490517,
+      "loglike": 1645.7648314701264
+    },
+    {
+      "sector": 66,
+      "kind": "secondary",
+      "rms_ppm": 487.35971944638914,
+      "loglike": 1747.1018526969376
+    },
+    {
+      "sector": 88,
+      "kind": "primary",
+      "rms_ppm": 591.4687913219933,
+      "loglike": 1000.4425291945859
+    },
+    {
+      "sector": 90,
+      "kind": "secondary",
+      "rms_ppm": 452.22244226423936,
+      "loglike": 1786.8372378724664
+    },
+    {
+      "sector": 93,
+      "kind": "secondary",
+      "rms_ppm": 517.9821008556012,
+      "loglike": 1552.7297452543012
+    },
+    {
+      "sector": 94,
+      "kind": "primary",
+      "rms_ppm": 437.6303241280826,
+      "loglike": 1581.371127475183
+    },
+    {
+      "sector": 97,
+      "kind": "primary",
+      "rms_ppm": 391.32449417789184,
+      "loglike": 1826.587826292818
+    }
+  ],
+  "representative_negative_cosi_probability": 0.5172075308197948,
+  "sky_inset_above_all_measurement_error_bars": true,
+  "astrometry_transit_standardized_residual_rms": 0.9313308270733235,
+  "display": "Photometry subtracts conditional quadratic baseline and OU mean, and divides QLP signal scale. Blue/orange faint points are PDCSAP/QLP. Larger points are 0.01-day phase bins; their error bars propagate white measurement errors only, whereas parameter bands come from the correlated-noise posterior. AL points are transit means; model marks are not connected across changing scan angles. Sky inset shows the representative signed orbit and occupies reserved blank space above all AL error bars."
+}

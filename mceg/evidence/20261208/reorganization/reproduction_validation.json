@@ -1,0 +1,39 @@
+{
+  "all_passed": true,
+  "checks": {
+    "snapshot_files_verified": 177,
+    "unchanged_model_files": 38,
+    "relocated_scripts": 73,
+    "archived_utility_scripts": 3,
+    "script_syntax_and_local_import_paths": true,
+    "slb5_frozen_artifacts": 135,
+    "slb6_wd_sampling_sources": 13,
+    "slb6_ns_sampling_sources": 14,
+    "slb5_wd_sampling_sources": 28,
+    "six_product_receipts": true,
+    "figure1_saved_events_and_sky": true,
+    "figure2_sky_orbit_and_constraints": true,
+    "figure3_sky_orbit_and_constraints": true,
+    "table1_all_numeric_values_and_formatted_cells": true,
+    "figure4_updated_slb5_and_3452_preserved_rows": true,
+    "figure4_manuscript_highlighted_systems": true,
+    "slb5_pixel_field_preserved": true
+  },
+  "png_byte_matches": {
+    "figure1": false,
+    "figure2": true,
+    "figure3": true,
+    "figure4": true,
+    "pixels-slb5": false
+  },
+  "runtime": {
+    "numpy": "2.1.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.1",
+    "astropy": "7.0.1",
+    "jax": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "TESS_PRF": "0.1.3"
+  },
+  "scope": "Saved-product reproduction and source/input integrity. No new HMC or full injection fits. PNG byte comparisons are informational across rendering environments."
+}

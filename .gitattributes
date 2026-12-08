@@ -13,3 +13,10 @@
 # Preserve original atmosphere/calibration and radio FITS byte streams.
 /data/raw/candidate_382044802_sed/*.fits binary
 /data/raw/candidate_382044802_radio/*.fits binary
+
+# FITS headers can look like text before the binary table starts.
+*.fits binary
+# Frozen scientific receipts keep their original whitespace and line endings.
+/data/** -text -whitespace
+/results/** -text -whitespace
+/mceg/history/** -whitespace

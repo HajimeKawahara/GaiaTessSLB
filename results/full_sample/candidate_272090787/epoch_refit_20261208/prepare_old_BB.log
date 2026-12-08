@@ -1,0 +1,13 @@
+RUNTIME {'backend': 'gpu', 'device_kinds': ['NVIDIA A100 80GB PCIe'], 'versions': {'jax': '0.10.0', 'jaxlib': '0.10.0', 'numpyro': '0.21.0', 'jaxoplanet': '0.2.0', 'numpy': '2.1.0', 'scipy': '1.17.1', 'arviz': '0.21.0'}}
+PREFLIGHT_START
+PREFLIGHT {'transform_roundtrip': True, 'jacobian_once': True, 'finite_actual_data_gradient': True, 'finite_circular_gradient': True, 'finite_difference_gradient': True, 'exposure_quadrature': True, 'old_bb_model_recovered': True, 'old_rv_recovered': True, 'reflection_invariance': True, 'transit_covariance_dense_check': True, 'correct_event_counts': True, 'epoch_only': True}
+INITIALIZING 0 -21364.470748648004
+INITIALIZING 50 -21367.442765465188
+INITIALIZING 100 -21367.524361576976
+INITIALIZING 150 -21367.54461688185
+INITIALIZING 200 -21367.547789824737
+INITIALIZING 250 -21367.54855419787
+INITIALIZING 300 -21367.5489115727
+INITIALIZING 350 -21367.54898857459
+INITIALIZING 400 -21367.549014897922
+INITIALIZED -21367.54903487836 {'phot': Array(20988.31235352, dtype=float64), 'rv': Array(-47.91575816, dtype=float64), 'astrometry': Array(500.5290866, dtype=float64), 'negative_cosi_probability': Array(0.52723596, dtype=float64), 'rv_chi2': Array(33.00402876, dtype=float64), 'phot_pdcsap': Array(20988.31235352, dtype=float64), 'phot_qlp': Array(0., dtype=float64)}

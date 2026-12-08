@@ -1,0 +1,97 @@
+{
+  "recorded_at_utc": "2026-12-08T03:19:28.444804+00:00",
+  "status": "complete",
+  "scope": "Add the Figure 2 sky-orbit convention to the Figure 3 astrometry panel; reuse the completed SLB5 posterior and unchanged original display data.",
+  "baseline_doc_commit": "fa30eec90f2dc46ba0a49b5ca6d0ffc194f18128",
+  "checks": {
+    "all_installed_files_match": true,
+    "all_18_original_SLB6_cells_preserved": true,
+    "SLB6_temperature_cells_blank": true,
+    "earlier_user_text_and_discussion_preserved": true,
+    "original_figures_1_2_unchanged": true,
+    "all_frozen_refit_inputs_products_sources_preserved": true,
+    "figure_numbering_correct": true,
+    "no_undefined_references_or_box_overflow": true,
+    "period_mass_SLB5_matches_table": true,
+    "other_3452_comparison_rows_unchanged": true,
+    "only_Figure3_caption_changed_in_latest_manuscript": true,
+    "latest_Overleaf_discussion_preserved": true,
+    "table_and_figures_1_2_4_unchanged": true,
+    "original_display_data_unchanged": true,
+    "all_74_transit_constraints_in_inset": true,
+    "inset_coordinates_project_to_original_AL_model": true,
+    "AL_residuals_and_errors_preserved": true,
+    "equal_angular_scales_and_no_overlap": true,
+    "pdf_page6_visually_checked": true
+  },
+  "frozen_refit_hash_counts": {
+    "inputs": 44,
+    "products": 66,
+    "execution_artifacts": 12,
+    "analysis_sources": 13
+  },
+  "pdf_pages": 9,
+  "caption_pages": {
+    "Table 1.": 3,
+    "Figure 2.": 5,
+    "Figure 3.": 6,
+    "Figure 4.": 7
+  },
+  "latex_warnings": [
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 254.",
+    "Class aastex701 Warning: Deferred float stuck during \\clearpage processing.",
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 254.",
+    "Class aastex701 Warning: Deferred float stuck during \\clearpage processing."
+  ],
+  "layout_note": "AAS float-placement warnings remain; all four figures and Table 1 are present, with no clipped text or missing references.",
+  "document_sha256": {
+    "README.txt": "696eb48867a491e7db7826b7e34b07f6ef8a237528d52c8f83af6239d0998247",
+    "figures/period_mass_provenance.json": "a876dfaf9502315780f0078972987d8a3a03e6f56ff0e477029ca12aae3b2013",
+    "figures/period_mass_slb_comparison.csv": "02f92c784ba63f70aa306b340f714f9ab04ceabadeb6e3833fa103aff844490f",
+    "figures/period_mass_updated.pdf": "e0b9db1d6bb9baa739343d0069a9fa6134a7da7730a7a5e0b809ec1a155c0160",
+    "figures/period_mass_updated.png": "2eb7bbab3108ae1158ee21940320b8b36c126f49f531277e38450e1d9095552b",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.json": "3dc2ffb580be2476b847ba05175e330bc3405689c2fbf96dffc388ab3b5eaf68",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.pdf": "86ddcd7988cd73ecc41cb251d6306c0c9596c1f36ff7b518ac088f752b2b9608",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.png": "63040f1ca19bd171a58290ed745870bf0ceab4fae148817968337a94bbeea437",
+    "figures/tic272090787_joint_fit_pulsedip_epochs_display.npz": "3872eae015dc9123e733e692417fd25c21fa9da657d0e543fefc58de49698a84",
+    "sample701.bib": "8ba6bb97c772966efc9d887e28a471d4991f4d5e5ee5c293dca8b6977affcb8f",
+    "sample701.tex": "f1d8fdbb49f0050f6b316532e24e9d3c8bf57d476bd2ad2d4d33083731cc3881",
+    "tables/joint_system_parameters.csv": "852d423df3854081ec977c23d0e2f56fc335ca8a842cdc99884ab5ce0d0710f1",
+    "tables/joint_system_parameters.json": "5f0643f17b83f00d37b91c81704a73fd72e12d1be1f6d9a6f820eb44a78435be",
+    "sample701.pdf": "4867dbdc3877aef70ac59ca949d7f4f08f5828082f9cd36b240cf0d84c3302ee",
+    "figures/tic272090787_joint_fit_pulsedip_epochs_sky_display.npz": "b81957413c68821cc0c6fc0f8264a5e4b57d55db4bc1b80d059c28c90bb68935",
+    "figures/tic272090787_joint_fit_pulsedip_epochs_sky.csv": "bf5bbb03b7402a69de0050a964ea336fffb871e75a88fd0d9a843b99f345ddf5",
+    "figures/tic272090787_joint_fit_pulsedip_epochs_sky_constraints.csv": "0073723cd6fbc0070efd3a80addf81a1323a26c7012701c1d48a03f7708c0347"
+  },
+  "analysis_source_sha256": {
+    "slb5_manuscript.py": "8f4c105f83657decbbf293b67a6f7f7f6c52019695690390b2cf9843da5d06e8",
+    "slb5_document.py": "80178bbab268cb0e620afa0ff94f7f3289bbd1cfd8fdf7ddd47c472c79a7436b",
+    "slb5_orbit_inset.py": "2eaa067a22967e5f33799ca54c553f556d53ad945ce63eb6655f41a3bbe2ab7a"
+  },
+  "fit_evidence_sha256": "2451043978386f28464a0dfbf7ba19e4b28c52f4c3177970d9a51d386dfa432e",
+  "previous_validation_sha256": "0071ab178e648f433c3b25661eb09f748823048c636dadd9488ba904099545e6",
+  "sky_inset_checks": {
+    "transits": 74,
+    "omitted_transits": 0,
+    "orbit_closure_max_error_mas": 3.465435403915418e-15,
+    "ccd_sky_to_al_max_error_mas": 6.256106743762757e-14,
+    "residual_recovery_max_error_mas": 1.1102230246251565e-16,
+    "sigma_recovery_max_error_mas": 1.3877787807814457e-17,
+    "unmeasured_ac_offset_max_mas": 1.0495077029659683e-16,
+    "equal_angular_scales": true,
+    "east_left_north_up": true,
+    "no_titles": true,
+    "unconnected_AL_predictions": true,
+    "all_data_and_intervals_below_inset": true,
+    "clearance_pixels": 19.326552118764084
+  },
+  "publication_note": "This validation record precedes git publication; the MCEG inset update records the push commit separately.",
+  "figure_record": "results/doc_slb6_slb5_orbit_inset_20261208/tic272090787_joint_fit_pulsedip_epochs.json",
+  "push": {
+    "repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "branch": "main",
+    "commit": "f868ee73df6dd0708738dd1d6bf6283a42b838de",
+    "confirmed_at_utc": "2026-12-08T03:20:32.870751+00:00",
+    "working_tree_clean": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "results/full_sample/candidate_272090787/epoch_refit_20261208/atmosphere_band_grid.npz": "910129171267eb9bef7e08e4abb31ec4225fc1fad8a55f7e4f572a9a224e6a31",
+    "results/full_sample/candidate_272090787/epoch_refit_20261208/atmosphere_validation.json": "71eb3e45a923e40a4c37240209a4a2b12c4de2dbb7246b86c9f07570df48e821"
+  },
+  "note": "Processed WD photon grid matches its pre-HMC validation digest; raw grid tar hashes are also pinned in each input manifest.",
+  "initialization_and_selection_files": {
+    "results/full_sample/candidate_272090787/summary.json": "9093027d97d03ef766cfc3e7798eee86a464c53e978e531cc9570607d67b6812",
+    "results/full_sample/candidate_272090787/joint_model/nuts_gpu_samples.npz": "961ba6ae94857f60c58b3266664aafe4e8f98e1e8b4140cebe94a8b376f5be27"
+  },
+  "import_time_only_dependencies": {
+    "data/raw/slc6_wd_extension/seq_125_thick.txt": "45435b4430c2ca10f658157a7b8114cd4a13af5a068ccac5cf8422c3f41ec569",
+    "data/raw/slc6_wd_extension/seq_130_thick.txt": "eb742c69f306a56783492680551bafb377d506e4200d2386898710f154e479d6"
+  },
+  "import_note": "Reused slc6 likelihood/parallel-OU modules load their original extended cooling tracks at import. Those extra tracks are not used by the SLB5 physical model, whose WD mass support remains 0.4\u20131.2 Msun."
+}

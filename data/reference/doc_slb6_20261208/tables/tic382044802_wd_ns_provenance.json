@@ -1,0 +1,186 @@
+{
+  "target": "TIC 382044802 / SLB6",
+  "table": 1,
+  "analysis_repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+  "analysis_commit": "703ed5745ffa9505d5140b3bcc70da76104f4704",
+  "integrated_user_commit": "748874c2857da67136dba8ec498016315b43fcd0",
+  "source_sha256": {
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/analysis/analysis.json": "6c567f8fc1b87403d226bd26fa0b2f5b1a2fae0b40a9294d0683fad4f895fd88",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/fit_definition.json": "aaf8237f9ecd1606c92ba1a114e00e2491c001449fdfaa79107311d0c93be6fc",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/nuts_gpu_ns_summary.json": "0f3d3b8a7ef8050e8a049be7f3f69bdc0c56cf20a9658327677a0a0975a261a6",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/validation.json": "acf892284106fed7d600c9e6bfd94ed715df9493f40c972846752f99241bfa94",
+    "mceg/evidence/20261208/tic382044802/ns_joint_primary_epochs.json": "6b88f9a8c2d60ac81f47c68e29306555a3720266cc79135b2dfb1463c577c03b"
+  },
+  "posterior_sha256": {
+    "WD+MS": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+    "NS+MS": "56ea7a34b769e8baf2069c4124e59aeb27663660c7cdbca7924c2f56aad02df7"
+  },
+  "ns_model": "Zero geometric occultation and zero companion optical light; photocentre equals luminous primary. Same selected data and primary mass/radius priors. Uniform M2 between 0.400001 and 3 solar masses; no NS population/EOS prior. Temperatures integrate out.",
+  "ns_diagnostics": {
+    "divergences": 0,
+    "e_bfmi_by_chain": [
+      0.8224486884006974,
+      0.8588562571360531,
+      0.8948146735214001,
+      0.9156083688591238
+    ],
+    "max_rank_rhat": 1.0056106561655256,
+    "mean_accept_probability": 0.9450995261274497,
+    "mean_num_steps": 17.175384615384615,
+    "min_bulk_ess": 1089.329805830183,
+    "min_tail_ess": 470.4821718838542,
+    "passes_scoped_thresholds": true,
+    "tree_depth_limit_hits": 0
+  },
+  "ns_chains": 4,
+  "ns_draws_per_chain": 3250,
+  "rows": [
+    {
+      "parameter": "period",
+      "label_tex": "$P$ (d)",
+      "wd_tex": "$21.705309^{+0.000043}_{-0.000044}$",
+      "ns_tex": "$21.705309^{+0.000043}_{-0.000045}$",
+      "wd": {
+        "median": 21.705308842830036,
+        "p16": 21.705264390112497,
+        "p84": 21.705351687750145
+      },
+      "ns": {
+        "median": 21.705308679051313,
+        "p16": 21.705264142980905,
+        "p84": 21.705351439445472
+      }
+    },
+    {
+      "parameter": "m1",
+      "label_tex": "$M_1$ ($\\Msun$)",
+      "wd_tex": "$1.372^{+0.177}_{-0.159}$",
+      "ns_tex": "$1.350^{+0.192}_{-0.187}$",
+      "wd": {
+        "median": 1.371914091273684,
+        "p16": 1.213126694430957,
+        "p84": 1.5484948509249081
+      },
+      "ns": {
+        "median": 1.349820224296143,
+        "p16": 1.1628801060538578,
+        "p84": 1.5416919161956288
+      }
+    },
+    {
+      "parameter": "r1",
+      "label_tex": "$R_1$ ($\\Rsun$)",
+      "wd_tex": "$1.602^{+0.104}_{-0.090}$",
+      "ns_tex": "$1.652^{+0.098}_{-0.104}$",
+      "wd": {
+        "median": 1.602278953385244,
+        "p16": 1.511868124016866,
+        "p84": 1.7059550702554371
+      },
+      "ns": {
+        "median": 1.6515014721575871,
+        "p16": 1.547788566304201,
+        "p84": 1.7490552062997817
+      }
+    },
+    {
+      "parameter": "m2",
+      "label_tex": "$M_2$ ($\\Msun$)",
+      "wd_tex": "$1.034^{+0.070}_{-0.066}$",
+      "ns_tex": "$1.025^{+0.075}_{-0.078}$",
+      "wd": {
+        "median": 1.033659271114166,
+        "p16": 0.9680476218593889,
+        "p84": 1.1035209966526327
+      },
+      "ns": {
+        "median": 1.0248201581415959,
+        "p16": 0.9470066670567968,
+        "p84": 1.1001905707493462
+      }
+    },
+    {
+      "parameter": "rwd_solar",
+      "label_tex": "$R_2$ ($\\Rsun$)",
+      "wd_tex": "$0.00770^{+0.00076}_{-0.00081}$",
+      "ns_tex": "$\\ldots$",
+      "wd": {
+        "median": 0.007696055344123848,
+        "p16": 0.006888145177904506,
+        "p84": 0.008454577536389427
+      },
+      "ns": null
+    },
+    {
+      "parameter": "e",
+      "label_tex": "$e$",
+      "wd_tex": "$0.0075^{+0.0053}_{-0.0039}$",
+      "ns_tex": "$0.0075^{+0.0051}_{-0.0039}$",
+      "wd": {
+        "median": 0.0074976653860291086,
+        "p16": 0.0035906288524347662,
+        "p84": 0.012796285714193435
+      },
+      "ns": {
+        "median": 0.007462521864219909,
+        "p16": 0.0036003987698752424,
+        "p84": 0.012569863883086053
+      }
+    },
+    {
+      "parameter": "K_kms",
+      "label_tex": "$K_1$ (km\\,s$^{-1}$)",
+      "wd_tex": "$43.946^{+0.215}_{-0.207}$",
+      "ns_tex": "$43.939^{+0.216}_{-0.209}$",
+      "wd": {
+        "median": 43.94608224348488,
+        "p16": 43.7393897349958,
+        "p84": 44.16100052677821
+      },
+      "ns": {
+        "median": 43.9394598612611,
+        "p16": 43.73004593894253,
+        "p84": 44.15592951454437
+      }
+    },
+    {
+      "parameter": "parallax",
+      "label_tex": "$\\varpi$ (mas)",
+      "wd_tex": "$4.329^{+0.020}_{-0.021}$",
+      "ns_tex": "$4.328^{+0.021}_{-0.020}$",
+      "wd": {
+        "median": 4.328555186572498,
+        "p16": 4.308039211414542,
+        "p84": 4.348730656157594
+      },
+      "ns": {
+        "median": 4.328126954386102,
+        "p16": 4.308089639565605,
+        "p84": 4.348627101611011
+      }
+    },
+    {
+      "parameter": "primary_peak_10min_ppm",
+      "label_tex": "Primary peak (ppm)",
+      "wd_tex": "$303\\pm18$",
+      "ns_tex": "$304^{+18}_{-19}$",
+      "wd": {
+        "median": 302.7545229675069,
+        "p16": 284.6153209499505,
+        "p84": 320.8971880380502
+      },
+      "ns": {
+        "median": 304.01581280769165,
+        "p16": 285.45024351644435,
+        "p84": 322.4743450270983
+      }
+    }
+  ],
+  "checks": {
+    "all_nine_original_wd_values_preserved": true,
+    "ns_values_formatted_from_saved_posterior": true,
+    "user_text_before_system_parameters_preserved": true
+  },
+  "note": "The NS radius is not a measured zero. Ellipsis means occultation is neglected. Figures 2 and 3 retain the WD+MS model. No WD/NS model-selection statistic is computed."
+}

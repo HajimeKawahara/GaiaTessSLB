@@ -1,0 +1,27 @@
+{
+  "rows": [
+    {
+      "primary_metallicity": 0.0,
+      "TESS_surface_flux_ratio_CK04_to_BB": 0.9927288042499044,
+      "reference_Twd": 8989.399668568292,
+      "mapped_Twd": 8965.439609903442,
+      "temperature_difference_K": -23.960058664850294
+    },
+    {
+      "primary_metallicity": 0.3636,
+      "TESS_surface_flux_ratio_CK04_to_BB": 1.0202918400007661,
+      "reference_Twd": 8989.399668568292,
+      "mapped_Twd": 9059.37346129078,
+      "temperature_difference_K": 69.9737927224869
+    },
+    {
+      "primary_metallicity": 0.5,
+      "TESS_surface_flux_ratio_CK04_to_BB": 1.0308280321105332,
+      "reference_Twd": 8989.399668568292,
+      "mapped_Twd": 9095.543342849762,
+      "temperature_difference_K": 106.14367428146943
+    }
+  ],
+  "scope": "At the initializer, fixed stellar Teff, gravity, mass, radii relation and measured TESS light ratio. A temperature-conversion sensitivity, not a new posterior fit.",
+  "distinction": "The larger published primary-flux difference also changes Teff, radius and absolute flux constraints; it cannot be attributed to blackbody spectral shape alone."
+}

@@ -1,0 +1,293 @@
+{
+  "toolchain_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "checks": [
+    {
+      "contract": "mceg/contracts/joint_slb.yaml",
+      "kind": "assessments",
+      "id": "coupling_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb.yaml",
+      "kind": "assessments",
+      "id": "physical_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 2
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb.yaml",
+      "kind": "decisions",
+      "id": "exploratory_closures",
+      "returncode": 0,
+      "summary": {
+        "PASS": 4,
+        "FAIL": 0,
+        "UNKNOWN": 3
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "coupling_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "physical_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 2
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "sampling_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "nuts_execution_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 8,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "production_diagnostics_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "reflection_reconstruction_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "conditional_parameter_summary_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "w3_consistency_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "epoch_data_status_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "assessments",
+      "id": "slb0_comparison_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 6,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "decisions",
+      "id": "exploratory_closures",
+      "returncode": 0,
+      "summary": {
+        "PASS": 4,
+        "FAIL": 0,
+        "UNKNOWN": 3
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "decisions",
+      "id": "jax_backend",
+      "returncode": 0,
+      "summary": {
+        "PASS": 4,
+        "FAIL": 0,
+        "UNKNOWN": 3
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "decisions",
+      "id": "report_conditional_posterior",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "decisions",
+      "id": "sed_external_only",
+      "returncode": 0,
+      "summary": {
+        "PASS": 6,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/joint_slb_jax.yaml",
+      "kind": "decisions",
+      "id": "astrometry_schedule",
+      "returncode": 0,
+      "summary": {
+        "PASS": 6,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "pixel_record_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "sky_context_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "sed_check_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "radio_check_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "physical_identity_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "pixel_bundle_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "assessments",
+      "id": "centroid_tail_review",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "contract": "mceg/contracts/tic382044802_followup.yaml",
+      "kind": "decisions",
+      "id": "followup_interpretation",
+      "returncode": 0,
+      "summary": {
+        "PASS": 7,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      }
+    }
+  ],
+  "all_passed": true,
+  "scope": "Historical assessments and decisions at the preserved source layout; unknown scientific conclusions remain unknown."
+}

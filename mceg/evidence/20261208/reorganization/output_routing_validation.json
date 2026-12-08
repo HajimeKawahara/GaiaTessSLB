@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "cases": [
+    "slb6-wd",
+    "slb6-ns",
+    "slb5-wd"
+  ],
+  "checks": [
+    "Load each case through the isolated-output gateway",
+    "Write manifests only to each temporary run directory",
+    "Compare the full selected-input manifest with its frozen adopted counterpart"
+  ],
+  "scope": "Real input loaders and output routing on CPU; no sampling or GPU execution."
+}

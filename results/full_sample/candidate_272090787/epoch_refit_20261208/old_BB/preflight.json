@@ -1,0 +1,158 @@
+{
+  "all_passed": true,
+  "checks": {
+    "correct_event_counts": true,
+    "epoch_only": true,
+    "exposure_quadrature": true,
+    "finite_actual_data_gradient": true,
+    "finite_circular_gradient": true,
+    "finite_difference_gradient": true,
+    "jacobian_once": true,
+    "old_bb_model_recovered": true,
+    "old_rv_recovered": true,
+    "reflection_invariance": true,
+    "transform_roundtrip": true,
+    "transit_covariance_dense_check": true
+  },
+  "details": {
+    "bb_rephase_max_ppm": 8.881784197001252e-09,
+    "exposure_quadrature": [
+      {
+        "cosi": 0.002,
+        "max_ppm": 0.1656962682616836,
+        "weighted_square": 9.611202421511915e-07
+      },
+      {
+        "cosi": 0.006061800367130263,
+        "max_ppm": 0.13790084141263037,
+        "weighted_square": 8.956889514077202e-07
+      },
+      {
+        "cosi": 0.009,
+        "max_ppm": 0.05172414585530305,
+        "weighted_square": 1.1265180876891604e-07
+      }
+    ],
+    "gradient_comparison": {
+      "cosi": {
+        "autodiff": -6.458260684531439,
+        "finite_difference": -6.458260213548782,
+        "scaled_error": 7.292716714872492e-08
+      },
+      "gamma": {
+        "autodiff": -0.020778403243535314,
+        "finite_difference": -0.020778497855644673,
+        "scaled_error": 9.461210935882147e-08
+      },
+      "h": {
+        "autodiff": 3.9487335398140617,
+        "finite_difference": 3.9348135032923888,
+        "scaled_error": 0.0035251901353486664
+      },
+      "k": {
+        "autodiff": -0.11408593036631615,
+        "finite_difference": -0.11408592399675398,
+        "scaled_error": 6.369562169372678e-09
+      },
+      "lambda0": {
+        "autodiff": -22.035731895778888,
+        "finite_difference": -22.035722395230547,
+        "scaled_error": 4.3114285406348333e-07
+      },
+      "log_astrom_transit": {
+        "autodiff": 2.9600574773988484,
+        "finite_difference": 2.960057463496923,
+        "scaled_error": 4.696505218153317e-09
+      },
+      "log_astrom_white": {
+        "autodiff": -5.245150047533424,
+        "finite_difference": -5.245150168775581,
+        "scaled_error": 2.31150978827952e-08
+      },
+      "log_phot_jitter": {
+        "autodiff": -1.2461955960310358,
+        "finite_difference": -1.246195643034298,
+        "scaled_error": 3.771740352881131e-08
+      },
+      "log_red_amp": {
+        "autodiff": 1.1405655794142555,
+        "finite_difference": 1.1405654731788673,
+        "scaled_error": 9.314272689055808e-08
+      },
+      "log_red_tau": {
+        "autodiff": 0.008485244093147232,
+        "finite_difference": 0.008485221769660711,
+        "scaled_error": 2.2323486521119706e-08
+      },
+      "log_rv_jitter": {
+        "autodiff": -0.3951050804893993,
+        "finite_difference": -0.3951052349293604,
+        "scaled_error": 1.544399610975411e-07
+      },
+      "m1": {
+        "autodiff": -0.23292220447012285,
+        "finite_difference": -0.23292177502298725,
+        "scaled_error": 4.2944713560255643e-07
+      },
+      "m2": {
+        "autodiff": -1.258346905630537,
+        "finite_difference": -1.2583477655425668,
+        "scaled_error": 6.833664277768019e-07
+      },
+      "node": {
+        "autodiff": -0.02015654999169805,
+        "finite_difference": -0.020156585378572345,
+        "scaled_error": 3.538687429541221e-08
+      },
+      "parallax": {
+        "autodiff": 0.02499956145954982,
+        "finite_difference": 0.024999644665513184,
+        "scaled_error": 8.320596336583441e-08
+      },
+      "period": {
+        "autodiff": 0.13330390715140297,
+        "finite_difference": 0.13330245565157384,
+        "scaled_error": 1.4514998291359493e-06
+      },
+      "q1": {
+        "autodiff": -0.21803534608753936,
+        "finite_difference": -0.21803516574436796,
+        "scaled_error": 1.8034317139647982e-07
+      },
+      "q2": {
+        "autodiff": -0.11188297510845459,
+        "finite_difference": -0.11188276403117924,
+        "scaled_error": 2.1107727535274456e-07
+      },
+      "r1": {
+        "autodiff": 4.300471137033534,
+        "finite_difference": 4.300470754969865,
+        "scaled_error": 8.884228181704818e-08
+      },
+      "t1": {
+        "autodiff": 0.2691765942299349,
+        "finite_difference": 0.2691765985218808,
+        "scaled_error": 4.291945909784545e-09
+      },
+      "t2": {
+        "autodiff": -0.8215204764221439,
+        "finite_difference": -0.8215207344619556,
+        "scaled_error": 2.580398117402183e-07
+      },
+      "third_light": {
+        "autodiff": -0.9924854997235407,
+        "finite_difference": -0.9924857295118271,
+        "scaled_error": 2.2978828639885762e-07
+      }
+    },
+    "initial_components": {
+      "astrometry": 497.7917162376791,
+      "negative_cosi_probability": 0.5156363534952673,
+      "phot": 20987.92728294467,
+      "phot_pdcsap": 20987.92728294467,
+      "phot_qlp": 0.0,
+      "rv": -47.80897478763943,
+      "rv_chi2": 34.56766618879595
+    }
+  }
+}

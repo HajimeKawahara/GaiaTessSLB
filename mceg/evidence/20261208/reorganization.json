@@ -1,0 +1,182 @@
+{
+  "recorded_at_utc": "2026-12-08T04:04:44.043392+00:00",
+  "record_type": "Repository organization and saved-product reproduction; not a new physical-adequacy assessment.",
+  "base_commit": "703ed5745ffa9505d5140b3bcc70da76104f4704",
+  "all_scoped_checks_passed": true,
+  "primary_analyses": [
+    {
+      "analysis": "SLB6 pixels",
+      "adopted": "35 individual events and 2345 injections",
+      "product": "Figure 1",
+      "entry_point": "python -m scripts.pixels.run slb6 --outdir results/runs/slb6_pixels_new"
+    },
+    {
+      "analysis": "SLB5 pixels",
+      "adopted": "10 primary and 7 secondary events; 1139 injections",
+      "product": "Contamination discussion and pixel diagnostics",
+      "entry_point": "python -m scripts.pixels.run slb5 --outdir results/runs/slb5_pixels_new"
+    },
+    {
+      "analysis": "SLB6 WD+MS",
+      "adopted": "nuts_gpu_primary_epochs_final; 4 chains of 3750 draws",
+      "product": "Figure 2, Table 1, Figure 4 mass",
+      "entry_point": "python -m scripts.fitting.run slb6-wd --outdir results/runs/slb6_wd_new"
+    },
+    {
+      "analysis": "SLB6 NS+MS",
+      "adopted": "nuts_gpu_ns; 4 chains of 3250 draws",
+      "product": "Table 1",
+      "entry_point": "python -m scripts.fitting.run slb6-ns --outdir results/runs/slb6_ns_new"
+    },
+    {
+      "analysis": "SLB5 WD+MS",
+      "adopted": "full_DA epoch refit; 4 chains of 2750 draws",
+      "product": "Figure 3, Table 1, Figure 4 mass",
+      "entry_point": "python -m scripts.fitting.run slb5-wd --outdir results/runs/slb5_wd_new"
+    },
+    {
+      "analysis": "Compact-object mass versus orbital period",
+      "adopted": "SLB6 WD and SLB5 DA posteriors with frozen comparison sample",
+      "product": "Figure 4",
+      "entry_point": "bash run_results.sh figure4 --outdir results/figure4_check"
+    }
+  ],
+  "organization": {
+    "current_commands": "README.md",
+    "current_evidence_index": "mceg/README.md",
+    "historical_records": "mceg/history/pre_reorganization_20261208/README.md",
+    "source_snapshot": "mceg/history/pre_reorganization_20261208/source.tar.gz",
+    "source_snapshot_files": 177,
+    "path_mapping": "mceg/history/pre_reorganization_20261208/path_mapping.json",
+    "root_python_files_before": 80,
+    "root_python_files_after": 4,
+    "relocated_scripts": 73,
+    "archived_finalization_utilities": [
+      "finalize_slb6_ns.py",
+      "slb5_document.py",
+      "validate_pixel_bundle.py"
+    ],
+    "unchanged_source_roots": [
+      "joint_slb/",
+      "slc6/",
+      "slb5_epochs/"
+    ],
+    "unchanged_root_sources": [
+      "slb6_ns.py",
+      "slc6_parallel_ou.py",
+      "run_slb6_ns.py",
+      "extend_slc6.py"
+    ],
+    "readme_lines": 104,
+    "mceg_index_lines": 76,
+    "new_entry_points": "Saved-figure, fit, and pixel commands use new output directories. Figure reproduction needs no sibling manuscript checkout.",
+    "pixel_display_adjustments": [
+      "Select numeric sector suffixes so field_stars.json is not mistaken for an event.",
+      "Use retained field-star metadata when redrawing SLB5 without the original raw field catalogue."
+    ]
+  },
+  "retained_artifacts": {
+    "slb5_evidence": "mceg/evidence/20261208/tic272090787/epoch_refit.json",
+    "slb5_original_hashes_verified": {
+      "inputs": 44,
+      "products": 66,
+      "execution_artifacts": 12,
+      "analysis_sources": 13
+    },
+    "manuscript_baseline": "data/reference/doc_slb6_20261208/manifest.json",
+    "policy": "Retain selected scientific inputs, posteriors, displays and evidence dependencies. Large raw TESS pixel cubes and survey caches remain omitted.",
+    "preexisting_local_work": "Previously untracked SLB5 code, adopted results and records are retained; the original source bytes are also archived."
+  },
+  "validation": {
+    "saved_products_command": "SLB_PYTHON=<Python 3.12 figure environment> bash run_results.sh all --outdir results/reproduced",
+    "model_tests": {
+      "command": "JAX_PLATFORMS=cpu python -m pytest joint_slb -q",
+      "passed": 25,
+      "receipt": "mceg/evidence/20261208/reorganization/model_tests.txt"
+    },
+    "historical_mceg": {
+      "selections": 26,
+      "failures": 0,
+      "unknown_statuses": "Preserved; no new physical or sampling assessment inferred.",
+      "receipt": "mceg/evidence/20261208/reorganization/historical_mceg_validation.json"
+    },
+    "clean_checkout": {
+      "copied_git_files": 3151,
+      "tested_sources_verified_unchanged": 138,
+      "receipt": "mceg/evidence/20261208/reorganization/clean_checkout.json",
+      "validation": "mceg/evidence/20261208/reorganization/clean_checkout_validation.json"
+    },
+    "fit_input_and_output_routing": "mceg/evidence/20261208/reorganization/output_routing_validation.json",
+    "entry_points_and_output_guards": "mceg/evidence/20261208/reorganization/entry_point_checks.json",
+    "adopted_product_comparisons": {
+      "snapshot_files_verified": 177,
+      "unchanged_model_files": 38,
+      "relocated_scripts": 73,
+      "archived_utility_scripts": 3,
+      "script_syntax_and_local_import_paths": true,
+      "slb5_frozen_artifacts": 135,
+      "slb6_wd_sampling_sources": 13,
+      "slb6_ns_sampling_sources": 14,
+      "slb5_wd_sampling_sources": 28,
+      "six_product_receipts": true,
+      "figure1_saved_events_and_sky": true,
+      "figure2_sky_orbit_and_constraints": true,
+      "figure3_sky_orbit_and_constraints": true,
+      "table1_all_numeric_values_and_formatted_cells": true,
+      "figure4_updated_slb5_and_3452_preserved_rows": true,
+      "figure4_manuscript_highlighted_systems": true,
+      "slb5_pixel_field_preserved": true
+    },
+    "archived_png_byte_matches": {
+      "figure1": false,
+      "figure2": true,
+      "figure3": true,
+      "figure4": true,
+      "pixels-slb5": false
+    },
+    "figure1_same_environment_original_renderer_comparison": "mceg/evidence/20261208/reorganization/pixel_renderer_equivalence.json",
+    "runtime": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "matplotlib": "3.10.1",
+      "astropy": "7.0.1",
+      "jax": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "TESS_PRF": "0.1.3"
+    }
+  },
+  "limitations": [
+    "No new HMC chains, full PRF/injection calculation, or survey reprocessing was performed during reorganization.",
+    "Pixel PNG bytes differ from archived images across rendering environments. Saved event and field inputs are unchanged; the original and relocated Figure 1 renderers give identical PNG bytes in the same validation environment.",
+    "SLB6 WD continuation retains the historical runner and result path; new isolated WD runs use an explicit fixed sample count and require convergence review.",
+    "The validation environment used Python 3.12 with system site packages and the recorded package versions. Clean-checkout validation isolates repository inputs, not an independently rebuilt operating-system environment.",
+    "The sibling doc_SLB6 manuscript repository was read for its baseline and was not edited."
+  ],
+  "files_sha256": {
+    "mceg/history/pre_reorganization_20261208/source.tar.gz": "45f7a72d7ad9743cad364628f89fa990524ff344ca0a919dc8490e287b02be2e",
+    "mceg/history/pre_reorganization_20261208/manifest.json": "6805890662ffc1d5ab9454e891dc4c9bb8f0853330808eaafa270601b9aec4b4",
+    "mceg/history/pre_reorganization_20261208/path_mapping.json": "a4cdb3f4c81efa6a82bef0a133f8ebebef252c7532c6ec7332780a79636b2ffa",
+    "README.md": "7866b3ff50fef5e24e8810c21378d23406cd9bc179696328e605965b6e63e3be",
+    "README_pixels.md": "f8b20ec710a34310cfe0a1dada3422e696a3499aa5cb2285453e775311751415",
+    "mceg/README.md": "3e467847346221467d0e1f46f56588928e738b3e82d2e103531d173bb5679dae",
+    "scripts/fitting/README.md": "58cad1ba9599e492eb1b019b5c44d3bfd01ba63b2613c36605905e01b169bb3c",
+    "requirements-figures.txt": "8ea0f0c356dceb8832a4fe48fb7c53b0eb9048733e77973c5a3b353afdac0c77",
+    "run_results.sh": "c92bc10cbee10a728012baff1a3748cb7cd300c8e762ac2fbabdae3d59e8557d",
+    "scripts/figures/reproduce.py": "480181e82c82fefdd8c8ffb3036f1fdad53b7b5b0a856c9efe6a937cfb0be004",
+    "scripts/figures/period_mass.py": "56a5143e57756e495db7cb59dbb15ac73a63e072b861ea9edc94d439f731e632",
+    "scripts/figures/table1.py": "658aa9dba95534697481593e904cefc8414d777cf23c99dca51899e81bdffb76",
+    "scripts/fitting/run.py": "91d969a4331a9771c6b9dda676447b359fc2f4b78c1e24b5fd1d62fb326b1e99",
+    "scripts/fitting/analyze.py": "60a6b9074669ac03f522a9e4f6822a6571ebee0660c2572ca909b2ef92a04987",
+    "scripts/pixels/run.py": "c726dcaceda148563cae1cd57792aedd995d9a798cda71438bc40fd4ceb9d050",
+    "scripts/history.py": "54d49ec1472917e8bf7dd28fdc1edf29ab875ee75be0b63d536b62788f296822",
+    "scripts/validate_reproduction.py": "0657fc2aa4f63838a4089e9246c68e8283b2b9ef172c8ec2da8e2f410d206d2d",
+    "mceg/evidence/20261208/reorganization/clean_checkout.json": "79c64dc28e5e8f83bb8aa853126b775776455efff550aa3071673a41af022f20",
+    "mceg/evidence/20261208/reorganization/clean_checkout_validation.json": "3de3ed4acbf4a7bc1119100a8378c80999bf11baae5e01fb7c122cc26b64d9bf",
+    "mceg/evidence/20261208/reorganization/entry_point_checks.json": "9b4fe44cdc1411919c6ede2de4b0b865fe1aa8b5168ea0c0e186da68af826a34",
+    "mceg/evidence/20261208/reorganization/historical_mceg_validation.json": "c12d03526521aecbe428448ea5002b6c3a0e65b65f4c88b4092b8a77115338e4",
+    "mceg/evidence/20261208/reorganization/model_tests.txt": "a3ed086559d98bdced553aa1240ac71282854e2f29d805888635a746654d407d",
+    "mceg/evidence/20261208/reorganization/output_routing_validation.json": "80939d95992943fd0debab67b359b47918a845b87e5c86385aaa7603e1b29d1b",
+    "mceg/evidence/20261208/reorganization/pixel_renderer_equivalence.json": "27165e11ad2e18a6c58e896aa873f599f86ecee8e0db5055c03dfe92503fa6ab",
+    "mceg/evidence/20261208/reorganization/reproduction_validation.json": "3de3ed4acbf4a7bc1119100a8378c80999bf11baae5e01fb7c122cc26b64d9bf"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "full_BB_transport_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "52ff42715df33d0bfcc6099deb777eee5474e9f8d29bcac10094421173c38ddd",
+      "max_raw_vs_PSIS_16_50_84_temperature_difference_K": 0.04900752697722055,
+      "range_K": [
+        5606.397817255589,
+        12813.511716746661
+      ]
+    },
+    "full_He_transport_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "c2b64a228984134c8cb2b5cab75d2beac5653f1b6cdb901a1f7e2649cc581f4c",
+      "max_raw_vs_PSIS_16_50_84_temperature_difference_K": 0.9961278252758348,
+      "range_K": [
+        5631.68838678726,
+        14198.92886129044
+      ]
+    },
+    "longer_ou_matched_diffusion_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "b71a134bb14a75e235c49ed1fedbb43ddb9e9aaaf34fcb06021dc33bc88bc97f"
+    },
+    "qlp_scale_20percent_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "51a9e3856d5123996e56bba57358976ead11953554fec11240fcd256e1f26858"
+    },
+    "tight_MRT_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "3d6c1fb523549fb4da5f3ca5ee31953b052925ba70eb06aaad35234423563d1e"
+    },
+    "tight_MR_samples": {
+      "finite_normalized_weights": true,
+      "sum": 1.0,
+      "positive": 11000,
+      "samples_sha256": "c993dc4ac39e02653f4f22b05ffdfb52b534a09f000c3359e1c16299e61899c8"
+    }
+  },
+  "passes": true,
+  "note": "Validation of final importance weights, including checks after an ArviZ internal exponential-overflow warning in this run. All weights are finite and normalized; raw and PSIS spectral temperature quantiles agree within 1 K. No importance-sampling acceptance criterion is relaxed."
+}

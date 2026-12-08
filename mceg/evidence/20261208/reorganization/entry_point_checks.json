@@ -1,0 +1,74 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "arguments": [
+        "-m",
+        "scripts.fitting.run",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.fitting.analyze",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.pixels.run",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.figures.reproduce",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.fitting.run",
+        "slb5-wd",
+        "--outdir",
+        "results/full_sample"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.pixels.run",
+        "slb6",
+        "--outdir",
+        "results/full_sample"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2
+    },
+    {
+      "arguments": [
+        "-m",
+        "scripts.figures.reproduce",
+        "all",
+        "--outdir",
+        "results/full_sample"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2
+    }
+  ]
+}
