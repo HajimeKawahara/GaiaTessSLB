@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-08T23:27:48.390670+00:00",
-  "status": "validated",
+  "status": "published",
   "request": "Remove the dilution-corrected comparison from manuscript text and Figure 4. Show the beaming and ellipsoidal contributions and briefly explain the visible beaming modulation and the absence of a detectable ellipsoidal signal. Pull and directly push the manuscript.",
   "baseline": {
     "paper": "94f800fa3931a993d5b76e6160af5a2972436dd1",
@@ -46,5 +46,67 @@
     "one_column": true,
     "minimum_sectors_per_bin": 20
   },
-  "manuscript_scope": "Section 3.1 correction paragraph, brief interpretation, and Figure 4 caption/plot. Retain the latest Overleaf edits and all other manuscript material."
+  "manuscript_scope": "Section 3.1 correction paragraph, brief interpretation, and Figure 4 caption/plot. Retain the latest Overleaf edits and all other manuscript material.",
+  "publication": {
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_commit": "a563db7c95067e8bbdf58c26de5e7a9d05fc01f2",
+    "manuscript_branch": "main",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_commit": "0841c34d836125ccbcebe57025fcbd4973c39ece",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  },
+  "manuscript_validation": {
+    "recorded_at_utc": "2026-12-08T23:31:52.335426+00:00",
+    "document_base_commit": "94f800fa3931a993d5b76e6160af5a2972436dd1",
+    "checks": {
+      "text_changes_confined_to_section3_1_and_figure4": true,
+      "correction_discussion_removed": true,
+      "beaming_interpretation_and_ellipsoidal_nondetection_stated": true,
+      "one_column_width_and_enlarged_plot_fonts_preserved": true,
+      "all_other_figures_and_tables_unchanged": true,
+      "previous_total_model_and_band_exactly_preserved": true,
+      "components_sum_to_total": true,
+      "original_data_and_intrinsic_residual_fold_unchanged": true,
+      "data_and_residual_errorbars_use_intrinsic_residual_sem": true,
+      "two_panels_without_projected_model": true,
+      "posterior_and_amplitude_diagnostics_unchanged": true,
+      "figure_pdf_png_reproduction_byte_identical": true,
+      "labels_inside_figure": true,
+      "latexmk_build_passed_and_references_resolved": true,
+      "figure_and_paper_visually_reviewed": true
+    },
+    "numerical_checks": {
+      "previous_intrinsic_total_and_intervals_exactly_reproduced": true,
+      "previous_intrinsic_fold_and_errors_byte_identical": true,
+      "components_sum_to_total": true,
+      "ellipsoidal_peak_ppm": 48.13146610271843,
+      "displayed_bin_error_min_ppm": 56.66955608311308,
+      "displayed_bin_error_median_ppm": 79.67000479576541
+    },
+    "display_selection": {
+      "minimum_sectors_per_bin": 20,
+      "displayed_bins": 36
+    },
+    "compiled_pages": 11,
+    "figure4_page": 7,
+    "build_warnings": [
+      "LaTeX Warning: A float is stuck (cannot be placed) on input line 273.",
+      "Class aastex701 Warning: Deferred float stuck during \\clearpage processing."
+    ],
+    "layout_note": "AASTeX reports a deferred float warning at the section barrier. Figure 4 is fully placed and visually checked; the original one-column [p] placement is retained.",
+    "scope": "Qualitative beaming check with intrinsic total, beaming and ellipsoidal curves; no projected comparison or correction description in Section 3.1/Figure 4. No inference update.",
+    "sha256": {
+      "sample701.tex": "d76e2a12135d95b0ecae3d2260ff639e743e7a693eb787be3f2029ca1f908e40",
+      "sample701.pdf": "2a94e2f4e8bd4897713552e3f7f316fc326e8e1358f3b0f7f62be82dba70c9a4",
+      "plot_phasecurve_results.py": "aa71b55d5ecb0a1dc848b9a050d4c737037be0724ef59642c76d0e6b3fbc5fdd",
+      "figures/tic382044802_phasecurve_data.json": "62e7710b1b1005b46bcb58a45972eda6336a817aa2ef05538136df4053a0ed0d",
+      "figures/tic382044802_phasecurve_fold.csv": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+      "figures/tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa",
+      "figures/tic382044802_phasecurve_intrinsic_fold.csv": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc",
+      "figures/tic382044802_phasecurve_prediction.pdf": "f2a05200b29c78e4daccc2f67ccb016bd9b37541a73dd9b2bde4935417766401",
+      "figures/tic382044802_phasecurve_prediction.png": "dabe5fc4cecfbc6bcd1387d8b8419b676552376653a42fdced4ea408b4082672",
+      "figures/tic382044802_phasecurve_provenance.json": "07b8bfad74c4e5682d72fca9fc161f6629fd2b083a39b0d6791003ddf74a61be"
+    }
+  }
 }
