@@ -193,5 +193,38 @@
       "figures/period_mass_provenance.json": "c4ea872546cc67516ceeaa1f9989d45216dc7d06c26875666abeea870f239749",
       "figures/period_mass_plotted_systems.csv": "244a889f2933e699b73a08a1152d9ba7c6bc68706c55fa8e1f6304dd3f4e0eae"
     }
+  },
+  "publication_after_upstream_merge": {
+    "recorded_at_utc": "2026-12-08T06:58:09.346874+00:00",
+    "manuscript_commit": "66bc4a16817c8496a0ce48eae7d11966a9d63141",
+    "analysis_implementation_commit": "39d4ce1f18bf6d0964b1cb4218e76760e556e960",
+    "reason": "The first manuscript push found an incoming Overleaf commit. Its text and bibliography were merged, the PDF rebuilt, and the merged manuscript pushed without overwriting upstream work.",
+    "validation": {
+      "remote_baseline_commit": "852bdf1ed5af602b9fa654c1fe11f060ee91d6e4",
+      "merged_manuscript_pages": 10,
+      "figure4_page": 7,
+      "manuscript_outside_caption_identical_to_remote": true,
+      "all_five_figures_present": true,
+      "no_undefined_figure4_citations": true,
+      "no_overfull_boxes": true,
+      "build_warnings_match_remote_baseline": [
+        "Package natbib Warning: Citation `XXX' on page 3 undefined on input line N.",
+        "LaTeX Warning: A float is stuck (cannot be placed) on input line N.",
+        "Class aastex701 Warning: Deferred float stuck during \\clearpage processing.",
+        "Package natbib Warning: There were undefined citations.",
+        "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right."
+      ],
+      "scope": "Preserve the incoming Overleaf text, including its existing XXX citation placeholder; only Figure 4 caption is edited by this task.",
+      "figure4_page_visually_inspected": true
+    },
+    "files_sha256": {
+      "sample701.tex": "cf33faa693ff77ec85227e326aaa391cb32941ff6044982afcac8fb9f260bd37",
+      "sample701.bib": "f67ec4e6b767d8565c6545589eae4ac8bf5de233ab77e2ee9199a9d26293a666",
+      "sample701.pdf": "5cccaf15f847b66266873c0d868b3806292d893eadda027c531e1ca4f007a42b",
+      "figures/period_mass_updated.pdf": "86124e03921d69b42aef3ee1c1dc3850b31135f211681573764ec79fcd3afa95",
+      "figures/period_mass_updated.png": "2a139ffaa3830c9a6a24bcbe0d654d0beacb4d602940f5aa9b5d183b6b3db2e6",
+      "figures/period_mass_provenance.json": "c4ea872546cc67516ceeaa1f9989d45216dc7d06c26875666abeea870f239749",
+      "figures/period_mass_plotted_systems.csv": "244a889f2933e699b73a08a1152d9ba7c6bc68706c55fa8e1f6304dd3f4e0eae"
+    }
   }
 }
