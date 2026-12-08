@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-08T22:11:42.208623+00:00",
-  "status": "analysis_validated",
+  "status": "published",
   "request": "Update manuscript Figure 4 to the secondary-inclusive posterior, remove the right amplitude-diagnostic panels, shorten Section 3.1 using blue deletions and red additions, and push doc_SLB6 directly after pulling.",
   "baseline": {
     "code": "287fb32cac06f6590b6ff13ae7b8cc44575e786a",
@@ -208,5 +208,87 @@
   ],
   "source_support": "The cached CK04 temperature range contains 7984 of 8000 draws. The fixed 256-draw selection uses only supported draws; no extrapolation. The blackbody approximation for the WD beaming coefficient affects a contribution smaller than 0.054 ppm.",
   "manuscript_scope": "Only Section 3.1 text and its Figure 4 caption, renderer, data, figure files, PDF and provenance. All other manuscript text, fits, Table 1 and figures stay unchanged.",
-  "publication": null
+  "publication": {
+    "manuscript_commit": "6dbf4eabffdd3cb7b207eac6c7a7a749c6174d9a",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_commit": "d61f5fcc05d0c55862999e451f05b21509157710",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "analysis_default_branch_unchanged": true
+  },
+  "manuscript_validation": {
+    "recorded_at_utc": "2026-12-08T22:15:53.442685+00:00",
+    "document_base_commit": "0e13370fedc208850ffc362eabfb7b9d7f04340b",
+    "checks": {
+      "latexmk_pdf_build_passed": true,
+      "no_undefined_references_or_citations": true,
+      "no_overfull_boxes": true,
+      "text_outside_section3_1_and_figure4_caption_unchanged": true,
+      "all_other_figures_and_tables_byte_identical": true,
+      "posterior_matches_secondary_inclusive_fit": true,
+      "numerical_values_match_validated_analysis": true,
+      "all_76_fit_windows_excluded_including_native_exposure": true,
+      "figure4_only_comparison_and_residuals": true,
+      "display_selection_uses_sector_count_only": true,
+      "diagnostic_fits_retain_all_selected_data": true,
+      "figure_pdf_png_reproduction_byte_identical": true,
+      "blue_deletions_and_red_additions": true,
+      "figure4_and_revised_text_visually_reviewed": true
+    },
+    "body_words": {
+      "before": 577,
+      "after_accepting_revisions": 188
+    },
+    "display_selection": {
+      "minimum_sectors_per_bin": 20,
+      "displayed_bins": 36,
+      "omitted_nonempty_bins": 2,
+      "diagnostics_use_all_selected_data": true
+    },
+    "secondary_checks": {
+      "all_76_fitted_windows_excluded_including_exposure": true,
+      "primary_windows": 40,
+      "secondary_windows": 36,
+      "old_points": 106239,
+      "new_points": 100536,
+      "wd_beaming_contribution_max_ppm": 0.05320133680410598,
+      "old_posterior_draws": 15000,
+      "new_posterior_draws": 8000,
+      "selected_draws": 256
+    },
+    "compiled_pages": 11,
+    "figure4_page": 7,
+    "build_warnings": [],
+    "scope": "Figure 4 updated from the existing secondary-inclusive posterior; no new posterior sampling. Section 3.1 shortened and diagnostic panels replaced by a brief text summary. Numerical/model and count-level injection checks passed; systematic uncertainties remain uncalibrated.",
+    "sha256": {
+      "figures/tic382044802_phasecurve_data.json": "5067c903719e0a8de396bb0b33622fc28508a45ae7dc0c148af5f5f8b2cab433",
+      "figures/tic382044802_phasecurve_fold.csv": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+      "figures/tic382044802_phasecurve_prediction.pdf": "a8c3b3404a32b20fafd564b6cbc68f8615ca1b7ac301942830998021dabe3663",
+      "figures/tic382044802_phasecurve_prediction.png": "237362726bd4de399006c7fcb7996cca5a89f1e31bb22976396306024b6c6f35",
+      "figures/tic382044802_phasecurve_provenance.json": "3511349b672891b3578cdabef39616106ed1afa110fc65ded75462c376709042",
+      "plot_phasecurve_results.py": "0401404cf56108928382d4cbbba7ebc8aea214e3239db344a49b1c95e1927154",
+      "sample701.tex": "1296fc9f3404224a916c4e9012f8335e4ee0c58c2726e1a9c1d141a6a9ef5246"
+    },
+    "compiled_pdf_sha256": "c840d1facf1f9083f16e4cc45f2688f5537ac88b0244da31830b555f58912dae"
+  },
+  "display_selection": {
+    "minimum_sectors_per_bin": 20,
+    "displayed_bins": 36,
+    "omitted_nonempty_bins": 2,
+    "diagnostics_use_all_selected_data": true
+  },
+  "display_selection_note": "Only the plotted phase bins require at least 20 contributing sectors. Two nonempty bins have only 2 and 4 sectors and are omitted from the display; the saved folds and all amplitude diagnostics retain all selected data. This coverage-only rule is documented in the caption.",
+  "manuscript_files_sha256": {
+    "sample701.tex": "1296fc9f3404224a916c4e9012f8335e4ee0c58c2726e1a9c1d141a6a9ef5246",
+    "sample701.pdf": "c840d1facf1f9083f16e4cc45f2688f5537ac88b0244da31830b555f58912dae",
+    "plot_phasecurve_results.py": "0401404cf56108928382d4cbbba7ebc8aea214e3239db344a49b1c95e1927154",
+    "figures/tic382044802_phasecurve_prediction.pdf": "a8c3b3404a32b20fafd564b6cbc68f8615ca1b7ac301942830998021dabe3663",
+    "figures/tic382044802_phasecurve_prediction.png": "237362726bd4de399006c7fcb7996cca5a89f1e31bb22976396306024b6c6f35",
+    "figures/tic382044802_phasecurve_data.json": "5067c903719e0a8de396bb0b33622fc28508a45ae7dc0c148af5f5f8b2cab433",
+    "figures/tic382044802_phasecurve_fold.csv": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+    "figures/tic382044802_phasecurve_provenance.json": "3511349b672891b3578cdabef39616106ed1afa110fc65ded75462c376709042",
+    "figures/tic382044802_phasecurve_validation.json": "deba1ed3b85b6e949669865879f746079c50b4e3e2b68d010e5e0744a3c7f200"
+  }
 }
