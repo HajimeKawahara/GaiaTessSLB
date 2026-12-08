@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-12-08T23:27:48.390670+00:00",
+  "status": "validated",
+  "request": "Remove the dilution-corrected comparison from manuscript text and Figure 4. Show the beaming and ellipsoidal contributions and briefly explain the visible beaming modulation and the absence of a detectable ellipsoidal signal. Pull and directly push the manuscript.",
+  "baseline": {
+    "paper": "94f800fa3931a993d5b76e6160af5a2972436dd1",
+    "analysis": "52eab2e2bdc4233b6584df5bb1040c53d1441125"
+  },
+  "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+  "posterior_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+  "implementation": "scripts/followup/slb6_phasecheck/export_intrinsic.py",
+  "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_components_20261209",
+  "calculation": {
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "source_sha256": "446751fa64e4264842ed13b4aa6450e3f45bb286c6f05da1594577255e847ecb",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "draws": 256,
+    "curve": "Intrinsic total, beaming and ellipsoidal means on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+    "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+    "checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "components_sum_to_total": true,
+      "no_refitting": true
+    },
+    "products_sha256": {
+      "intrinsic_curve.csv": "14307cdbba9482b1934a66446ae95aac0ad950a0ddd6043884fd60dded1b1d41",
+      "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+    }
+  },
+  "checks": {
+    "previous_intrinsic_total_and_intervals_exactly_reproduced": true,
+    "previous_intrinsic_fold_and_errors_byte_identical": true,
+    "components_sum_to_total": true,
+    "ellipsoidal_peak_ppm": 48.13146610271843,
+    "displayed_bin_error_min_ppm": 56.66955608311308,
+    "displayed_bin_error_median_ppm": 79.67000479576541
+  },
+  "scope": "Qualitative comparison with intrinsic total, beaming and ellipsoidal curves. The same linearly detrended SAP data and intrinsic-model residuals are retained. No correction is applied to the displayed predictions; the detailed projected comparison and amplitude diagnostics remain as historical analysis products. No posterior or amplitude refit.",
+  "display": {
+    "panel_order": [
+      "data and intrinsic total/beaming/ellipsoidal",
+      "data minus intrinsic total"
+    ],
+    "font_scale": 1.5,
+    "one_column": true,
+    "minimum_sectors_per_bin": 20
+  },
+  "manuscript_scope": "Section 3.1 correction paragraph, brief interpretation, and Figure 4 caption/plot. Retain the latest Overleaf edits and all other manuscript material."
+}

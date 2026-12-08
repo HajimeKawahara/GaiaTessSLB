@@ -68,16 +68,21 @@ def main():
     total = curves["beam"] + curves["ellip"]
     save_fold(args.outdir / "intrinsic_curve.csv", dict(
         phase=phase, prediction=total.mean(axis=1),
-        lower=np.quantile(total, .16, axis=1), upper=np.quantile(total, .84, axis=1)))
+        lower=np.quantile(total, .16, axis=1), upper=np.quantile(total, .84, axis=1),
+        beaming=curves["beam"].mean(axis=1), ellipsoidal=curves["ellip"].mean(axis=1)))
+    np.testing.assert_allclose(total.mean(axis=1),
+                               curves["beam"].mean(axis=1) + curves["ellip"].mean(axis=1),
+                               atol=1e-10, rtol=0)
     receipt = dict(
         input_manifest_sha256=inputs.fingerprint(),
         source_sha256=sha(Path(__file__)),
         summary_sha256=sha(args.products / "summary.json"),
         draws=summary["prediction"]["draws"],
-        curve="Intrinsic beaming plus ellipsoidal mean on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+        curve="Intrinsic total, beaming and ellipsoidal means on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
         residual="The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
         checks=dict(pinned_inputs_and_model_verified=True,
                     existing_data_prediction_and_sector_counts_reproduced=True,
+                    components_sum_to_total=True,
                     no_refitting=True),
         products_sha256={p.name: sha(p) for p in sorted(args.outdir.glob("*.csv"))})
     (args.outdir / "provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")

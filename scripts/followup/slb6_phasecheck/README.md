@@ -163,9 +163,9 @@ and stellar draws. The mask excludes all 76 fitted windows, including the 36
 secondary windows. The original primary-only products remain unchanged.
 The CK04 atmosphere assumptions, alpha=1.3, projection and bootstrap method
 are retained; the tiny WD beaming coefficient still uses a blackbody.
-Only the fixed-prediction comparison and its residuals appear in the updated
-manuscript Figure 4. The separate amplitude diagnostics remain in the saved
-products and are summarized in the text.
+The manuscript uses this as a qualitative consistency check of beaming;
+the expected ellipsoidal signal is below the precision of this comparison.
+The detailed correction and amplitude diagnostics remain in the saved products.
 
 To also export the intrinsic curve before crowding dilution and trend removal:
 
@@ -174,10 +174,12 @@ OPENBLAS_NUM_THREADS=1 .venv-nuts/bin/python \
   -m scripts.followup.slb6_phasecheck.export_intrinsic \
   --input-manifest results/compact_pilot_20261207/tic382044802/phasecheck_secondary_inputs_20261209/input_sources.json \
   --products results/compact_pilot_20261207/tic382044802/phasecheck_secondary_20261209 \
-  --outdir results/compact_pilot_20261207/tic382044802/phasecheck_intrinsic_20261209
+  --outdir results/compact_pilot_20261207/tic382044802/phasecheck_components_20261209
 ```
 
-`intrinsic_curve.csv` gives the smooth prediction on a dense phase grid.
+`intrinsic_curve.csv` gives the smooth total, beaming and ellipsoidal predictions
+on a dense phase grid. Figure 4 shows these components and one residual panel;
+the projected model is not displayed.
 `intrinsic_fold.csv` averages the same prediction over the actual observing
 times and phase-bin weights for residuals against the existing detrended SAP
 data. Its errors are standard errors of the corresponding sector residual

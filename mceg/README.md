@@ -26,9 +26,10 @@ likelihoods. The SLB6 DA posterior uses 40 primary and 36 secondary PDCSAP
 windows and the original Gaia epoch data. It is adopted in Figure 2, Table 1,
 the text's WD numerical results, and Figure 5. The updated [SAP prediction
 check](evidence/20261209/tic382044802/phasecurve_secondary_update.json) uses
-the same posterior and excludes all 76 fit windows. Figure 4 compares the
-[intrinsic and projected predictions](evidence/20261209/tic382044802/phasecurve_intrinsic_display.json)
-with separate residual panels; amplitude diagnostics are summarized in the text.
+the same posterior and excludes all 76 fit windows. Figure 4 shows the
+[intrinsic beaming and ellipsoidal components](evidence/20261209/tic382044802/phasecurve_components_display.json)
+as a qualitative check, with one residual panel. The projected comparison and
+amplitude diagnostics remain in the historical analysis records.
 The [numerically equivalent Kepler derivative](evidence/20261208/tic382044802/secondary_fit_acceleration.json),
 [sampler configuration review](evidence/20261208/tic382044802/secondary_sampler_review.json),
 and [legacy source compatibility checks](evidence/20261208/tic382044802/secondary_legacy_compatibility.json)
