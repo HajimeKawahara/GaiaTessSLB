@@ -95,10 +95,21 @@ def main():
         checks[task + '_sky_orbit_and_constraints'] = True
     actual=read(products / 'table1/joint_system_parameters.json')
     expected=read(REFERENCE / 'tables/joint_system_parameters.json')
-    assert actual['rows'] == expected['rows']
+    from scripts.figures.table1 import secondary_summary
+    secondary=secondary_summary()
+    assert len(actual['rows'])==len(expected['rows'])==16
+    for a,b in zip(actual['rows'],expected['rows']):
+        assert a['parameter']==b['parameter']
+        assert all(a[k]==b[k] for k in ['label_tex','slb6_ns','slb6_ns_tex','slb5_wd','slb5_wd_tex'])
+        assert a['slb6_wd']==secondary[a['parameter']]
     assert actual['catalogue_rows'] == expected['catalogue_rows']
-    assert (products / 'table1/joint_system_parameters.csv').read_bytes() == (REFERENCE / 'tables/joint_system_parameters.csv').read_bytes()
-    checks['table1_all_numeric_values_and_formatted_cells'] = True
+    cells=list(csv.DictReader((products / 'table1/joint_system_parameters.csv').open()))
+    oldcells=list(csv.DictReader((REFERENCE / 'tables/joint_system_parameters.csv').open()))
+    assert len(cells)==len(oldcells)==20
+    assert cells[:4]==oldcells[:4]
+    for cell,row in zip(cells[4:],actual['rows']):
+        assert all(value==row[key] for key,value in cell.items())
+    checks['table1_secondary_inclusive_wd_other_columns_preserved'] = True
     points=list(csv.DictReader((products / 'figure4/plotted_systems.csv').open()))
     baseline=list(csv.DictReader((SLB6 / 'period_mass_comparison/plotted_systems.csv').open()))
     updates=read(ROOT / 'data/reference/figure4_literature_updates_20261208.json')
@@ -106,7 +117,14 @@ def main():
     assert len(baseline) == 3453 and len(points) == 3456
     assert len({r['name'] for r in points}) == len(points)
     for a,b in zip(points,baseline):
-        if b['name'] == 'TIC 272090787':
+        if b['name'] == 'TIC 382044802':
+            for field,key,stat in [('mwd_msun','m2','median'),('mms_msun','m1','median'),
+                ('period_days','period','median'),('eccentricity','e','median'),
+                ('periastron_equivalent_period_days','periastron_equivalent_period_days','median'),
+                ('mwd_error_minus','m2','minus'),('mwd_error_plus','m2','plus'),
+                ('period_error_minus','period','minus'),('period_error_plus','period','plus')]:
+                assert float(a[field])==secondary[key][stat]
+        elif b['name'] == 'TIC 272090787':
             assert float(a['mwd_msun']) == epoch['posterior']['m2']['median']
             assert float(a['period_days']) == epoch['posterior']['period']['median']
         else:
@@ -120,8 +138,11 @@ def main():
                 np.testing.assert_allclose(float(a[key]),value,atol=1e-12,rtol=0)
             else:
                 assert a[key] == ('' if value is None else value), (a['name'],key)
-    checks['figure4_updated_slb5_corrected_j1314_three_additions_and_3451_preserved_rows'] = True
-    assert (products / 'figure4/slb_comparison.csv').read_bytes() == (REFERENCE / 'figures/period_mass_slb_comparison.csv').read_bytes()
+    checks['figure4_updated_slb6_slb5_corrected_j1314_three_additions_and_3450_preserved_rows'] = True
+    comparison=list(csv.DictReader((products / 'figure4/slb_comparison.csv').open()))
+    previous=list(csv.DictReader((REFERENCE / 'figures/period_mass_slb_comparison.csv').open()))
+    assert len(comparison)==len(previous)
+    assert [p for p in comparison if p['name']!='TIC 382044802'] == [p for p in previous if p['name']!='TIC 382044802']
     checks['figure4_manuscript_highlighted_systems'] = True
     checks['slb5_pixel_field_preserved'] = read(products / 'pixels-slb5/field_stars.json') == read(SLB5 / 'prf_centroids/field_stars.json')
     assert checks['slb5_pixel_field_preserved']

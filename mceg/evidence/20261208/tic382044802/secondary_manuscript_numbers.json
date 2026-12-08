@@ -1,0 +1,347 @@
+{
+  "recorded_at_utc": "2026-12-08T13:37:26.844472+00:00",
+  "status": "published_to_review_branches",
+  "request": "Adopt the completed secondary-inclusive SLB6 WD posterior in manuscript numbers; mark minimal fit-method deletions blue and additions red; update Figure 5 and remove this work; push.",
+  "baseline": {
+    "code": "6189bb23b50f817b3e883960bf4bfab83d160fed",
+    "paper": "867ce159d61cab24ce2aae5501611dee0ab01ca5"
+  },
+  "run": "results/runs/slb6_secondary_DA_v4_20261208",
+  "posterior_sources": {
+    "results/runs/slb6_secondary_DA_v4_20261208/analysis.json": "1b40ad453e3a0bb31571d9d48de04b6a8ba13a9d03ac1b33c7ba15db34703b39",
+    "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_summary.json": "2f3a73219652204627be6dd3c6b9e5af9d91bbfa4423273cdabd108840b5029e",
+    "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+    "results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6"
+  },
+  "posterior": {
+    "m2": {
+      "median": 1.0401551169407257,
+      "minus": 0.06631341408818081,
+      "plus": 0.06400532337729103,
+      "q16": 0.9738417028525449,
+      "q84": 1.1041604403180167,
+      "q025": 0.910942021215031,
+      "q975": 1.1620457597665863,
+      "q95": 1.142755095447721
+    },
+    "t2": {
+      "median": 12694.944663371636,
+      "minus": 2262.021467172841,
+      "plus": 3898.7956035459065,
+      "q16": 10432.923196198795,
+      "q84": 16593.740266917543,
+      "q025": 8943.319645917429,
+      "q975": 21445.670610090223,
+      "q95": 19761.300440895517
+    },
+    "e": {
+      "median": 0.0069017517840742285,
+      "minus": 0.004548550419004654,
+      "plus": 0.005603150877556055,
+      "q16": 0.002353201365069574,
+      "q84": 0.012504902661630284,
+      "q025": 0.0005301994842915429,
+      "q975": 0.018058713214422508,
+      "q95": 0.01643437658163862
+    },
+    "secondary_depth_ppm": {
+      "median": 92.23466881768655,
+      "minus": 15.852954231151784,
+      "plus": 15.753082788984628,
+      "q16": 76.38171458653477,
+      "q84": 107.98775160667118,
+      "q025": 60.89180815733787,
+      "q975": 123.85528575378359,
+      "q95": 118.66435332870387
+    }
+  },
+  "mass_correlation": 0.9937071764344221,
+  "adoption": "SLB6 WD column of Table 1, the corresponding numerical results in the text, and the SLB6 point in Figure 5 now use the same DA primary/secondary posterior as Figure 2.",
+  "retained": "SLB6 NS+MS and SLB5 posteriors and formatted table cells; 3455 other comparison rows; Figure 1--4 assets; original primary-only SAP prediction check, now explicitly identified in red; historical evidence.",
+  "figure5": "Same plot style, markers and reference curves; update only the SLB6 numbers and remove ; this work from its label. No labels added. Reproduction task keeps its historical name figure4.",
+  "manuscript_changes": {
+    "table": [
+      {
+        "parameter": "period",
+        "before": "$21.705309^{+0.000043}_{-0.000044}$",
+        "after": "$21.705295^{+0.000041}_{-0.000044}$"
+      },
+      {
+        "parameter": "m1",
+        "before": "$1.372^{+0.177}_{-0.159}$",
+        "after": "$1.390^{+0.163}_{-0.162}$"
+      },
+      {
+        "parameter": "r1",
+        "before": "$1.602^{+0.104}_{-0.090}$",
+        "after": "$1.612^{+0.094}_{-0.090}$"
+      },
+      {
+        "parameter": "t1",
+        "before": "",
+        "after": "$6640^{+204}_{-196}$"
+      },
+      {
+        "parameter": "m2",
+        "before": "$1.034^{+0.070}_{-0.066}$",
+        "after": "$1.040^{+0.064}_{-0.066}$"
+      },
+      {
+        "parameter": "rwd_solar",
+        "before": "$0.00770^{+0.00076}_{-0.00081}$",
+        "after": "$0.00763\\pm0.00071$"
+      },
+      {
+        "parameter": "t2",
+        "before": "",
+        "after": "$12695^{+3899}_{-2262}$"
+      },
+      {
+        "parameter": "e",
+        "before": "$0.0075^{+0.0053}_{-0.0039}$",
+        "after": "$0.0069^{+0.0056}_{-0.0045}$"
+      },
+      {
+        "parameter": "K_kms",
+        "before": "$43.946^{+0.215}_{-0.207}$",
+        "after": "$43.932\\pm0.209$"
+      },
+      {
+        "parameter": "gamma",
+        "before": "$36.570^{+0.185}_{-0.181}$",
+        "after": "$36.595^{+0.182}_{-0.178}$"
+      },
+      {
+        "parameter": "absolute_tilt_from_edge_on_deg",
+        "before": "$0.593^{+0.240}_{-0.329}$",
+        "after": "$0.622^{+0.222}_{-0.324}$"
+      },
+      {
+        "parameter": "a_au",
+        "before": "$0.2040^{+0.0068}_{-0.0065}$",
+        "after": "$0.2047^{+0.0062}_{-0.0066}$"
+      },
+      {
+        "parameter": "parallax",
+        "before": "$4.329^{+0.020}_{-0.021}$",
+        "after": "$4.328\\pm0.020$"
+      },
+      {
+        "parameter": "distance_pc",
+        "before": "$231.02^{+1.10}_{-1.07}$",
+        "after": "$231.03^{+1.08}_{-1.09}$"
+      },
+      {
+        "parameter": "primary_peak_10min_ppm",
+        "before": "$303\\pm18$",
+        "after": "$302\\pm18$"
+      },
+      {
+        "parameter": "secondary_depth_ppm",
+        "before": "",
+        "after": "$92\\pm16$"
+      }
+    ],
+    "text": [
+      [
+        "3750 retained draws per chain, for 15,000",
+        "2000 retained draws per chain, for 8000"
+      ],
+      [
+        "sample sizes were 555",
+        "sample sizes were 1038"
+      ],
+      [
+        "energy-BFMI values exceeded 0.84",
+        "energy-BFMI values exceeded 0.83"
+      ],
+      [
+        "\\Mwd=1.034^{+0.070}_{-0.066}",
+        "\\Mwd=1.040^{+0.064}_{-0.066}"
+      ],
+      [
+        "e<0.017",
+        "e<0.016"
+      ],
+      [
+        "$1.03^{+0.07}_{-0.07}\\,M_\\odot$ under the MS--WD",
+        "$1.04^{+0.06}_{-0.07}\\,M_\\odot$ under the MS--WD"
+      ]
+    ],
+    "markup": [
+      {
+        "before": "\\newcommand{\\gaia}{\\textit{Gaia}}",
+        "after": "\\newcommand{\\gaia}{\\textit{Gaia}}\n% Fit-method revisions: blue text is proposed for removal; red text is added.\n\\newcommand{\\fitdel}[1]{\\textcolor{blue}{#1}}\n\\newcommand{\\fitadd}[1]{\\textcolor{red}{#1}}"
+      },
+      {
+        "before": "simultaneous fit to the primary photometry, epoch RVs",
+        "after": "simultaneous fit to the primary \\fitadd{and secondary }photometry, epoch RVs"
+      },
+      {
+        "before": "the TESS primary pulses in the Presearch",
+        "after": "the TESS \\fitdel{primary pulses} \\fitadd{primary and secondary events} in the Presearch"
+      },
+      {
+        "before": "describes tne three datasets.",
+        "after": "describes tne three datasets. \\fitadd{The photometry comprises 40 primary and 36 secondary windows, totaling 20,671 quality-zero PDCSAP measurements binned to 10 minutes. Secondary windows were selected by time coverage, with eclipse timing inferred from the shared orbit.}"
+      },
+      {
+        "before": "and integrated over each exposure. The astrometric",
+        "after": "and integrated over each exposure. \\fitadd{The secondary eclipse is modeled as occultation of a uniformly bright WD disc by the primary.} The astrometric"
+      },
+      {
+        "before": "blackbody spectra approximate the TESS and \\gaia\\ flux ratios",
+        "after": "\\fitdel{blackbody spectra approximate the TESS and \\gaia\\ flux ratios} \\fitadd{a DA WD atmosphere \\citep{Tremblay2011} and a blackbody primary spectrum set the TESS and \\gaia\\ flux ratios}"
+      },
+      {
+        "before": "1000 warm-up iterations per chain.",
+        "after": "1000 warm-up iterations per chain. \\fitadd{A dense mass matrix was adapted during warm-up.}"
+      },
+      {
+        "before": "We used the same data and primary mass/radius priors",
+        "after": "We used the same \\fitdel{data} \\fitadd{primary photometry, epoch RVs, and epoch astrometry} and primary mass/radius priors"
+      },
+      {
+        "before": "Secondary photometry was excluded from fits.",
+        "after": "Secondary photometry was excluded from \\fitdel{fits} \\fitadd{the NS+MS fit}."
+      },
+      {
+        "before": "Table~\\ref{tab:tic382044802-joint-fit} and Figure~\\ref{fig:slb6-period-mass} retain the primary-only SLB6 numerical results.",
+        "after": "\\fitdel{Table~\\ref{tab:tic382044802-joint-fit} and Figure~\\ref{fig:slb6-period-mass} retain the primary-only SLB6 numerical results.}"
+      },
+      {
+        "before": "were fixed by the WD+MS posterior before",
+        "after": "were fixed by the \\fitadd{primary-only }WD+MS posterior before"
+      },
+      {
+        "before": "from the primary-photometry plus epoch-RV",
+        "after": "from the \\fitdel{primary-photometry} \\fitadd{primary/secondary-photometry} plus epoch-RV"
+      }
+    ],
+    "whitespace": {
+      "before": "The temperature of WD priors is uniform in $\\log\\Twd$ between 3000 and 40,000~K. ",
+      "after": "The temperature of WD priors is uniform in $\\log\\Twd$ between 3000 and 40,000~K."
+    }
+  },
+  "primary_peak_definition": "DA total light curve at apparent primary conjunction, averaged over a 10-minute exposure with the fitted quadrature; all retained draws.",
+  "source_sha256": {
+    "scripts/fitting/summarize_slb6_manuscript.py": "bc77ed920e78ea2173f388f54d3342628836965484d6b04810bc7820276f27b8",
+    "scripts/figures/table1.py": "1a860f1a599bea9f4e6ac62152cbc1146fcc32bdb3346a9fec2bee260b55af02",
+    "scripts/figures/period_mass.py": "954f0e43df9f37ae90cda760ff9a77595c8d7a5c3dd78263de536963d1dc4746",
+    "scripts/figures/plot_slc6_period_mass.py": "d6f73bf0d7a9eed47b852bee446c9cb77fb82a7fc11607b879b47a5a56c2b49d",
+    "scripts/validate_reproduction.py": "887dda609b7a5b4ec1b51b632b0a27c08dc178ffecced490e6623fbf39cbf53a"
+  },
+  "products_sha256": {
+    "results/doc_slb6_secondary_numbers_20261208/figure4/period_mass_updated.png": "fdf444f7176476834adb911bb5740743c3a85bae6071aa574da5b263875ccd4f",
+    "results/doc_slb6_secondary_numbers_20261208/figure4/slb_comparison.csv": "dcf36b226d6ea1dbd0248a58dc41d257ae85e667b28bd2b4797be2256c86dc55",
+    "results/doc_slb6_secondary_numbers_20261208/figure4/provenance.json": "861393a66ed0f8184f01c6f065c49dc1b21655b9b36f0242a4b73421292942e3",
+    "results/doc_slb6_secondary_numbers_20261208/figure4/period_mass_updated.pdf": "d887b470db411fceb9a139269aef903feb4162cc3796e5a0c81e437ec3f3fd63",
+    "results/doc_slb6_secondary_numbers_20261208/figure4/plotted_systems.csv": "82fe1c77ed47e17d92ce0b3f27622c943a3d7ebf8ac8c4f68a64bd7b6769f293",
+    "results/doc_slb6_secondary_numbers_20261208/figure4/reproduction.json": "9da8f8fbb8d9a8fc577620c41a628052d7785b5b8730fb7ca891a390814e3096",
+    "results/doc_slb6_secondary_numbers_20261208/table1/joint_system_parameters.json": "56b3c63863ce327c9d5a3d73ab96aeb234d5a15caca470958e4ddd1c1a234da5",
+    "results/doc_slb6_secondary_numbers_20261208/table1/joint_system_parameters.csv": "c13d9bd79169fe178abf5300d036e78729b078b8b44b2a43c38a78a6ea8cbee4",
+    "results/doc_slb6_secondary_numbers_20261208/table1/joint_system_parameters.tex": "d7809c4092a307bb34cdd66fbedf0f784c48dc92c6a6cbe78832e434638bfa01",
+    "results/doc_slb6_secondary_numbers_20261208/table1/reproduction.json": "847f72b647bf534cc9cdfe2ac7764e3c63e75b6f250b11a16c427ae873a68127",
+    "results/runs/slb6_secondary_DA_v4_20261208/manuscript_numbers.json": "704ac9ee597f27de3a51d21ca20215ec0b914df426d7dc38284741d4b305bb56"
+  },
+  "reproduction_validation": {
+    "all_passed": true,
+    "checks": {
+      "snapshot_files_verified": 177,
+      "recorded_model_sources_verified": 38,
+      "relocated_scripts": 73,
+      "archived_utility_scripts": 3,
+      "script_syntax_and_local_import_paths": true,
+      "slb5_frozen_artifacts": 135,
+      "slb6_wd_sampling_sources": 13,
+      "slb6_ns_sampling_sources": 14,
+      "slb5_wd_sampling_sources": 28,
+      "slb6_secondary_sampling_sources": 34,
+      "six_product_receipts": true,
+      "figure1_saved_events_and_sky": true,
+      "figure2_sky_orbit_and_constraints": true,
+      "figure3_sky_orbit_and_constraints": true,
+      "table1_secondary_inclusive_wd_other_columns_preserved": true,
+      "figure4_updated_slb6_slb5_corrected_j1314_three_additions_and_3450_preserved_rows": true,
+      "figure4_manuscript_highlighted_systems": true,
+      "slb5_pixel_field_preserved": true
+    },
+    "png_byte_matches": {
+      "figure1": false,
+      "figure2": true,
+      "figure3": true,
+      "figure4": false,
+      "pixels-slb5": false
+    },
+    "runtime": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "matplotlib": "3.10.1",
+      "astropy": "7.0.1",
+      "jax": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "TESS_PRF": "0.1.3"
+    },
+    "scope": "Saved-product reproduction and source/input integrity. No new HMC or full injection fits. PNG byte comparisons are informational across rendering environments."
+  },
+  "manuscript_validation": {
+    "all_passed": true,
+    "baseline_manuscript_commit": "867ce159d61cab24ce2aae5501611dee0ab01ca5",
+    "checks": {
+      "table_16_slb6_wd_cells_match_posterior": true,
+      "body_rounding_matches_posterior": true,
+      "slb6_ns_and_slb5_columns_unchanged": true,
+      "catalogue_properties_unchanged": true,
+      "figure5_slb6_point_matches_table": true,
+      "other_3455_plotted_rows_unchanged": true,
+      "figure5_this_work_removed": true,
+      "figure5_no_added_labels": true,
+      "all_prose_changes_explicit_blue_deletion_red_addition": true,
+      "all_other_manuscript_files_unchanged": true,
+      "figures1_to4_assets_unchanged": true,
+      "separate_SAP_primary_only_posterior_identified": true,
+      "compiled_without_warnings": true
+    },
+    "visually_reviewed_pages": [
+      3,
+      4,
+      5,
+      9
+    ],
+    "compiled_pages": 11,
+    "compiled_pdf_sha256": "e3711034a45a68f1bc699976241522257f64026e69bc4978a1a94dcb3a2d9fe0",
+    "tex_sha256": "5fb9f3a00c5940a3133732bc0f525500ff65f66f1027db69c92bfdbd2707c806",
+    "source_samples_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+    "new_table_cells": {
+      "period": "$21.705295^{+0.000041}_{-0.000044}$",
+      "m1": "$1.390^{+0.163}_{-0.162}$",
+      "r1": "$1.612^{+0.094}_{-0.090}$",
+      "t1": "$6640^{+204}_{-196}$",
+      "m2": "$1.040^{+0.064}_{-0.066}$",
+      "rwd_solar": "$0.00763\\pm0.00071$",
+      "t2": "$12695^{+3899}_{-2262}$",
+      "e": "$0.0069^{+0.0056}_{-0.0045}$",
+      "K_kms": "$43.932\\pm0.209$",
+      "gamma": "$36.595^{+0.182}_{-0.178}$",
+      "absolute_tilt_from_edge_on_deg": "$0.622^{+0.222}_{-0.324}$",
+      "a_au": "$0.2047^{+0.0062}_{-0.0066}$",
+      "parallax": "$4.328\\pm0.020$",
+      "distance_pc": "$231.03^{+1.08}_{-1.09}$",
+      "primary_peak_10min_ppm": "$302\\pm18$",
+      "secondary_depth_ppm": "$92\\pm16$"
+    },
+    "markup": "Blue text is proposed for deletion; red text is proposed for addition. Numerical replacements are uncoloured.",
+    "scope": "Adopt the completed secondary-inclusive SLB6 DA posterior; no new sampling, NS/SLB5 refit or SAP reanalysis."
+  },
+  "validation_scope": "Two changed products regenerated; four unaffected product receipts revalidated. All 34 sampled sources remain frozen. No new posterior sampling, NS/SLB5 refit, SAP reanalysis or physical-adequacy claim.",
+  "publication": {
+    "analysis_commit": "d33aa306889d35b3cd8a3914e15a01e3bf8ce399",
+    "manuscript_commit": "d89495335625d294d066c7033d9fc276720c704c",
+    "analysis_branch": "codex/slb6-numbers-20261208",
+    "manuscript_branch": "codex/slb6-secondary-numbers-20261208",
+    "analysis_pull_request": "https://github.com/HajimeKawahara/GaiaTessSLB/pull/1",
+    "main_updated": false,
+    "approval_note": "Automatic approval review rejected a direct push to main because it requires explicit authorization for the default branch. Changes are published on review branches; no default branch has been changed.",
+    "manuscript_pull_request": "https://github.com/HajimeKawahara/doc_SLB6/pull/1"
+  }
+}

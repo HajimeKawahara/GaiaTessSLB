@@ -91,8 +91,8 @@ selects the blackbody comparison in another unused output directory.
 Analysis writes posterior summaries, primary/secondary fit plots and conditional
 depths by observing season inside the run directory. Season errors hold geometry
 and noise fixed; they do not constitute a separate posterior or a calibrated
-eclipse-detection significance. The MCEG index distinguishes this fit from the
-primary-only posterior retained for Table 1 and Figure 4.
+eclipse-detection significance. The MCEG index records this fit's adoption in
+Figure 2, Table 1, Figure 5 and the corresponding WD numerical results.
 
 Prepare the four-column Figure 2 display from a completed, validated run:
 
@@ -105,5 +105,14 @@ JAX_PLATFORMS=cpu .venv-nuts/bin/python -m scripts.figures.slb6_secondary \
 ```
 
 The second command uses the cached display arrays without loading the likelihood.
-Figure 2's source posterior is recorded separately from the manuscript's
-unchanged Table 1 and Figure 4 numerical references.
+The same posterior supplies Table 1 and the SLB6 point in Figure 5. Prepare
+its additional manuscript quantities (including the 10-minute primary peak):
+
+```bash
+JAX_PLATFORMS=cpu .venv-nuts/bin/python -m scripts.fitting.summarize_slb6_manuscript \
+  results/runs/slb6_secondary_DA_new
+```
+
+Saved-product reproduction uses the retained `manuscript_numbers.json`; no
+new sampling is required. The historical primary-only posterior remains
+available for the independent SAP prediction check.
