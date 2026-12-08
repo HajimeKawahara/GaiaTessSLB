@@ -20,8 +20,8 @@ in [MCEG](mceg/README.md).
 The pixel and fitting selections serve different purposes and have different
 event counts. Figure 2, Table 1 and the SLB6 point in Figure 5 use the
 secondary-inclusive DA posterior. The SLB6 mass remains conditional on the WD
-model. The original primary-only posterior remains available for the separate
-SAP prediction check. The earlier SLB5 catalogue-summary fit is a historical comparison.
+model. The SAP prediction check uses the same secondary-inclusive posterior, excluding
+all fitted windows. The earlier SLB5 catalogue-summary fit is a historical comparison.
 
 ## Reproduce the saved figures and table
 

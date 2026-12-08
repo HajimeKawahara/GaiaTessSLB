@@ -1,0 +1,344 @@
+{
+  "recorded_utc": "2026-12-08T04:21:19.636210+00:00",
+  "target": "SLB6 / TIC 382044802",
+  "gaia_source_id": "4763604543604790272",
+  "question": "Does the frozen WD fiducial posterior predict beaming and ellipsoidal modulation in SAP phases excluded from the adopted primary-window fit?",
+  "scope": "Supplemental numerical and held-out-phase prediction check. No orbital/posterior refit, manuscript adoption, or renewal of a formal MCEG physical-adequacy assessment.",
+  "inputs": {
+    "adopted_fit": "nuts_gpu_primary_epochs_final; primary PDCSAP windows plus Gaia epoch RV and astrometry",
+    "pinned_manifest": "scripts/followup/slb6_phasecheck/input_sources.json",
+    "manifest_sha256": "51e7db8fe1a156bfeade10b1b9a355e8b4fc532b13fc09c1dd2b75dc64fc3403",
+    "pinned_file_count": 60,
+    "all_pinned_files_present_hash_verified_and_git_tracked": true,
+    "photometry": "40 cached SPOC/TESS-SPOC light-curve FITS files, SAP with a PDCSAP control",
+    "atmosphere": "Cached CK04 grid and TESS photon response; fixed logg=4.1398, metallicity=-0.0445, Av=0.03970846"
+  },
+  "implementation": {
+    "directory": "scripts/followup/slb6_phasecheck",
+    "source_sha256": {
+      "test_phasecheck.py": "3a4127685b0aeb4f6d9165f41124871de8de4107bac1e7da59462a86651e7977",
+      "validate.py": "02d46f15b39c1efcca14ec77c5415c47fd790304ef70e1b82743f1009aa36ca9",
+      "inputs.py": "76de33fcd5f012d0355a87d730125b59f33339b2c0b2ffed6157ea3807e0397d",
+      "__init__.py": "636e15f4f2d5a7fcebed3d68d87b53c2c059a6286537deed669387286bfb5344",
+      "run.py": "f276f32771ed17d982f5e79a8354b39f287db45937db60b5cb595b3db7c1e1a3",
+      "core.py": "72a33d40a1b63578e4df9fc64d4afd097cc72411518a413276216ee96248dfa8"
+    },
+    "run_command": "OPENBLAS_NUM_THREADS=1 .venv-nuts/bin/python -m scripts.followup.slb6_phasecheck.run --outdir results/compact_pilot_20261207/tic382044802/phasecheck_20261208",
+    "validation_command": "OPENBLAS_NUM_THREADS=1 .venv-nuts/bin/python -m scripts.followup.slb6_phasecheck.validate --products results/compact_pilot_20261207/tic382044802/phasecheck_20261208",
+    "output_directory_must_be_new": true,
+    "versions": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "astropy": "7.0.1",
+      "matplotlib": "3.10.1"
+    }
+  },
+  "method": {
+    "prediction": "256 seeded joint draws from the frozen posterior, constructed before reading SAP fluxes; unsupported 0.14% CK04 temperature tail excluded",
+    "beaming": "Photon-weighted CK04 response times full eccentric retarded-time RV, including the opposite-sign WD contribution",
+    "ellipsoidal": "Leading circular -A*cos(4*pi*phase), alpha=1.3; alpha=1.2 and 1.6 saved as sensitivity cases",
+    "selection": "Common quality-zero finite SAP/PDCSAP/background/centroid cadences; all frozen fiducial +/-1 d windows excluded before binning, plus every primary +/-1 d and secondary +/-0.4 d; exposure overlap guarded; no flux clipping.",
+    "comparison": "The same weighted per-sector nuisance projection is applied to data and every fixed predicted curve; main display uses a linear trend. No fitted orbital signal is removed from or added to the plotted data.",
+    "dilution": "SAP: sector CROWDSAP once; PDCSAP control: no additional CROWDSAP correction. Fiducial residual third_light is a separate sensitivity case.",
+    "diagnostics": "Separate simultaneous four-component linear fits: beaming, -cos2 ellipsoidal, cos1 and sin2. These never set the fixed-prediction amplitude or phase.",
+    "error_interpretation": "Reported diagnostic uncertainties are sector-bootstrap standard deviations; sectors are assumed independent. They do not calibrate stellar or shared instrumental systematic errors."
+  },
+  "result": {
+    "prediction": {
+      "draws": 256,
+      "available_draws": 15000,
+      "ck04_supported_draws": 14979,
+      "beam_intrinsic_ppm": {
+        "p16": 408.77303676521535,
+        "median": 420.2369650950941,
+        "p84": 434.7118239143153
+      },
+      "ellip_intrinsic_ppm": {
+        "p16": 44.006777276926364,
+        "median": 47.53972558605281,
+        "p84": 52.05439512710671
+      },
+      "alpha_ellip": 1.3,
+      "alpha_sensitivity": [
+        1.2,
+        1.6
+      ],
+      "atmosphere": {
+        "metallicity": -0.0445,
+        "logg": 4.1398,
+        "Av": 0.03970846
+      },
+      "theory_band": "Conditional 16--84% frozen posterior, fixed atmosphere and alpha; sensitivity cases are separate.",
+      "dilution": "SAP: sector CROWDSAP once; PDCSAP control: no additional CROWDSAP correction. Fiducial residual third_light is a separate sensitivity case."
+    },
+    "mean_intrinsic_semiamplitudes_ppm": {
+      "beam_ppm": 420.90688992298885,
+      "ellip_ppm": 48.045791694370486
+    },
+    "photometry": {
+      "sectors": 40,
+      "points": 106239,
+      "exposure_days": 735.5095649635373,
+      "fiducial_native_overlap": 0
+    },
+    "diagnostic_coefficient_order": [
+      "beaming",
+      "ellipsoidal (-cos2)",
+      "cos1",
+      "sin2"
+    ],
+    "diagnostics": {
+      "sap_constant": {
+        "coefficients_ppm": [
+          423.98655429110033,
+          -4.643917821511589,
+          1.3396380937044985,
+          -5.4458140320199755
+        ],
+        "sector_bootstrap_std_ppm": [
+          65.21784858187922,
+          46.0506733958526,
+          59.906471721743536,
+          39.961574131390705
+        ],
+        "sectors_with_smaller_fixed_residual": 29
+      },
+      "sap_linear": {
+        "coefficients_ppm": [
+          431.87097217027383,
+          31.456500159798217,
+          -9.209426736611597,
+          7.675267887153774
+        ],
+        "sector_bootstrap_std_ppm": [
+          43.20534359895249,
+          38.97052778600752,
+          53.3402708589604,
+          31.377381911590042
+        ],
+        "sectors_with_smaller_fixed_residual": 34
+      },
+      "sap_quadratic": {
+        "coefficients_ppm": [
+          484.912744382029,
+          11.964638588147704,
+          74.7997862819754,
+          47.900985482309615
+        ],
+        "sector_bootstrap_std_ppm": [
+          72.71793125617812,
+          45.42246741950742,
+          62.919532219092034,
+          35.43060036406203
+        ],
+        "sectors_with_smaller_fixed_residual": 30
+      },
+      "sap_linear_auxiliary": {
+        "coefficients_ppm": [
+          466.97483591445797,
+          13.43255946634983,
+          91.18269058899698,
+          -12.274069115126963
+        ],
+        "sector_bootstrap_std_ppm": [
+          39.61537259067644,
+          29.9323700899907,
+          41.380909387709856,
+          25.353604087031854
+        ],
+        "sectors_with_smaller_fixed_residual": 31
+      },
+      "sap_quadratic_auxiliary": {
+        "coefficients_ppm": [
+          511.7169983409456,
+          32.99788371662879,
+          166.60199871402915,
+          2.5035149969682777
+        ],
+        "sector_bootstrap_std_ppm": [
+          62.23663148743423,
+          38.18109139357814,
+          63.42266845140372,
+          27.4686555662896
+        ],
+        "sectors_with_smaller_fixed_residual": 35
+      },
+      "pdc_linear": {
+        "coefficients_ppm": [
+          19.502037930322402,
+          11.697641786914945,
+          2.8765885442119026,
+          15.802110164863855
+        ],
+        "sector_bootstrap_std_ppm": [
+          6.49653816650142,
+          9.795635784244109,
+          5.531353952135953,
+          7.219115342001544
+        ],
+        "sectors_with_smaller_fixed_residual": 0
+      }
+    },
+    "sap_linear_seasons": {
+      "S1-13": {
+        "coefficients_ppm": [
+          356.90539704920855,
+          93.423084313827,
+          -98.04602441955197,
+          -3.217316474965589
+        ],
+        "sector_bootstrap_std_ppm": [
+          92.27802279750352,
+          96.43520257347782,
+          113.85011845175703,
+          55.868417974624904
+        ]
+      },
+      "S27-39": {
+        "coefficients_ppm": [
+          501.6161358593065,
+          59.82631524495996,
+          20.575831771034828,
+          -4.327748078174793
+        ],
+        "sector_bootstrap_std_ppm": [
+          44.020911760867676,
+          42.30222090394274,
+          75.62598317371996,
+          35.49983635848624
+        ]
+      },
+      "S61-69": {
+        "coefficients_ppm": [
+          377.1829628013129,
+          -62.24098963621387,
+          34.156962095786916,
+          62.625159817773465
+        ],
+        "sector_bootstrap_std_ppm": [
+          57.996657617763866,
+          100.02800144823443,
+          167.38870994068185,
+          94.75675575934962
+        ]
+      },
+      "S87-96": {
+        "coefficients_ppm": [
+          472.3105082223628,
+          -41.59282249208526,
+          29.06784940111482,
+          22.035838776541453
+        ],
+        "sector_bootstrap_std_ppm": [
+          149.34874624334745,
+          59.12104903811102,
+          62.07468858309002,
+          86.64314995459307
+        ]
+      }
+    },
+    "interpretation": "The SAP beaming coefficient agrees with the frozen prediction. Ellipsoidal modulation is not detected by these diagnostics. Phase-structured residuals remain, and SAP beaming coefficients vary from about 424 to 512 ppm across the specified baseline/auxiliary corrections. The PDCSAP coefficient is much smaller; this comparison alone does not calibrate the PDC transfer function."
+  },
+  "validation": {
+    "passed": true,
+    "numerical_tests_run": 10,
+    "checks": {
+      "numerical_tests": true,
+      "pinned_inputs_verified": true,
+      "input_manifest_matches": true,
+      "source_hashes_match": true,
+      "zero_fiducial_overlap": true,
+      "count_level_injections": true,
+      "sap_constant_statistics_reproduced": true,
+      "sap_linear_statistics_reproduced": true,
+      "sap_quadratic_statistics_reproduced": true,
+      "sap_linear_auxiliary_statistics_reproduced": true,
+      "sap_quadratic_auxiliary_statistics_reproduced": true,
+      "pdc_linear_statistics_reproduced": true,
+      "expected_products_present": true
+    },
+    "count_level_injection_checks": [
+      {
+        "injected_beam_ppm": 420.0,
+        "injected_ellip_ppm": 0.0,
+        "recovered_coefficients_ppm": [
+          420.02269124731356,
+          -0.0826637419076075,
+          -0.14449336450265116,
+          -0.054813058961663774
+        ],
+        "max_absolute_coefficient_error_ppm": 0.14449336450265116
+      },
+      {
+        "injected_beam_ppm": 0.0,
+        "injected_ellip_ppm": 50.0,
+        "recovered_coefficients_ppm": [
+          -5.26981141224514e-05,
+          50.00007613985824,
+          -9.105704625156363e-05,
+          0.0025865379031323743
+        ],
+        "max_absolute_coefficient_error_ppm": 0.0025865379031323743
+      },
+      {
+        "injected_beam_ppm": 420.0,
+        "injected_ellip_ppm": 50.0,
+        "recovered_coefficients_ppm": [
+          420.02263854919926,
+          49.91741239795064,
+          -0.14458442154889184,
+          -0.05222652105852266
+        ],
+        "max_absolute_coefficient_error_ppm": 0.14458442154889184
+      },
+      {
+        "injected_beam_ppm": -420.0,
+        "injected_ellip_ppm": 50.0,
+        "recovered_coefficients_ppm": [
+          -420.0227439454275,
+          50.082739881765875,
+          0.1444023074563674,
+          0.057399596864779134
+        ],
+        "max_absolute_coefficient_error_ppm": 0.1444023074563674
+      }
+    ],
+    "scope": "Numerics, data exclusion, frozen-input/source integrity, linear correction and count-level injections. No calibrated astrophysical significance or model-adequacy assessment.",
+    "injection_scope": "Added SAP counts using frozen original normalization before masking/binning/projection. Does not validate pixel extraction, PDC, or astrophysical systematic assumptions."
+  },
+  "limitations": [
+    "SAP and PDCSAP share the same observations; this is a held-out-phase check, not an independent mission.",
+    "Main figure projects both data and fixed predictions using the same operator; no fitted orbital component is removed or restored.",
+    "Ellipsoidal curve uses the leading circular equilibrium-tide harmonic; eccentricity is retained in beaming.",
+    "Theory bands condition on CK04 logg/metallicity/extinction and alpha=1.3; sensitivity folds use blackbody, alpha=1.2/1.6 and residual third light separately.",
+    "CROWDSAP is applied once to SAP predictions; its uncertainty is not calibrated here.",
+    "No CBV retrieval or pixel-level extraction is included. Available background and centroid regressors are sensitivity cases.",
+    "Sector bootstrap assumes independent sectors; stellar variability and shared systematic errors remain uncalibrated.",
+    "Free-amplitude diagnostics are separate and never used to tune the fixed prediction or its display."
+  ],
+  "products": {
+    "directory": "results/compact_pilot_20261207/tic382044802/phasecheck_20261208",
+    "retention": "Generated in the repository ignored results tree; reproducible from the pinned Git-tracked inputs and this implementation.",
+    "sha256": {
+      "diagnostic_amplitudes.png": "ce59ae77f98f148b1b6df92f47aeec7c2b5e3317f15c30ca7a72c7aba95e7acc",
+      "diagnostic_sufficient_statistics.npz": "8cbf35862776e75a311aaf2e9a23ec1783e07919be1ffca88102ec68a36ac24f",
+      "fixed_prediction_overlay.pdf": "417ffa38e28e16274a35b508c1c2168ed7fe0217f5984a23a8afa57576f991e0",
+      "fixed_prediction_overlay.png": "8ce03163841391d7d596e1a68feda80350bd896707c0ff1a30bce0863d764e6c",
+      "mask_audit.csv": "9210557bb8317848f47065c5210df245d071614341fb3c5246046389345fb231",
+      "pdc_linear_fold.csv": "5b44345c071d5e172a9704767124d2ab8fda51d9e1aa468617d275dc14e66abe",
+      "sap_constant_fold.csv": "2c84f6685a4fb1e69d275feeb4da69f7eb66a15ae8c26239ad89c35ae86189ed",
+      "sap_linear_auxiliary_fold.csv": "10da372f37e8a14de4a8e772d02cb68642af281892d31432dd2bf843890a0ff4",
+      "sap_linear_fold.csv": "7e288fce5cd01a7ba370cd1c57120220b11bdd483fc6569c21022f231384c538",
+      "sap_quadratic_auxiliary_fold.csv": "747690622c1b7881ea6cd8d69c4cb8174caf2c2c0e341b4593422a227bb156f4",
+      "sap_quadratic_fold.csv": "e0ae549d9a1740ff291c47d495e5baa78d8ba5dd8099a701740fda489130c21b",
+      "season_checks.pdf": "cc30a2627f36ed3c13aac8e10330dbd20c9f996a1f7f99cd1ec7dc44fd544245",
+      "season_checks.png": "a670dd488e2d553f3a2851276d9186609cf6c8a380969e08e0a26b892cb24f2a",
+      "summary.json": "177e4d36b3635ae55e49f157098e604b18894b33dc912649798b5b2434e2084a",
+      "validation.json": "5a11471e3bcb1f346966c19d883b3d0876d4c9465f7679e9535cb4af65b3bb65"
+    }
+  },
+  "references": [
+    "https://arxiv.org/html/2408.01033v1",
+    "https://doi.org/10.1088/0004-637X/761/1/53"
+  ]
+}

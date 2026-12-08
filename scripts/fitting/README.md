@@ -114,5 +114,5 @@ JAX_PLATFORMS=cpu .venv-nuts/bin/python -m scripts.fitting.summarize_slb6_manusc
 ```
 
 Saved-product reproduction uses the retained `manuscript_numbers.json`; no
-new sampling is required. The historical primary-only posterior remains
-available for the independent SAP prediction check.
+new sampling is required. The updated [SAP prediction check](../followup/slb6_phasecheck/README.md)
+uses this same posterior with all fitted primary and secondary windows excluded.
