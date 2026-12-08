@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-08T13:37:26.844472+00:00",
-  "status": "validated_for_publication",
+  "status": "published_to_review_branches",
   "request": "Adopt the completed secondary-inclusive SLB6 WD posterior in manuscript numbers; mark minimal fit-method deletions blue and additions red; update Figure 5 and remove this work; push.",
   "baseline": {
     "code": "6189bb23b50f817b3e883960bf4bfab83d160fed",
@@ -334,5 +334,14 @@
     "scope": "Adopt the completed secondary-inclusive SLB6 DA posterior; no new sampling, NS/SLB5 refit or SAP reanalysis."
   },
   "validation_scope": "Two changed products regenerated; four unaffected product receipts revalidated. All 34 sampled sources remain frozen. No new posterior sampling, NS/SLB5 refit, SAP reanalysis or physical-adequacy claim.",
-  "publication": null
+  "publication": {
+    "analysis_commit": "d33aa306889d35b3cd8a3914e15a01e3bf8ce399",
+    "manuscript_commit": "d89495335625d294d066c7033d9fc276720c704c",
+    "analysis_branch": "codex/slb6-numbers-20261208",
+    "manuscript_branch": "codex/slb6-secondary-numbers-20261208",
+    "analysis_pull_request": "https://github.com/HajimeKawahara/GaiaTessSLB/pull/1",
+    "main_updated": false,
+    "approval_note": "Automatic approval review rejected a direct push to main because it requires explicit authorization for the default branch. Changes are published on review branches; no default branch has been changed.",
+    "manuscript_pull_request": "https://github.com/HajimeKawahara/doc_SLB6/pull/1"
+  }
 }
