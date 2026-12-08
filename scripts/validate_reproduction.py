@@ -101,16 +101,26 @@ def main():
     checks['table1_all_numeric_values_and_formatted_cells'] = True
     points=list(csv.DictReader((products / 'figure4/plotted_systems.csv').open()))
     baseline=list(csv.DictReader((SLB6 / 'period_mass_comparison/plotted_systems.csv').open()))
-    assert len(points) == len(baseline) == 3453
+    updates=read(ROOT / 'data/reference/figure4_literature_updates_20261208.json')
+    corrections={r['name']:r['values'] for r in updates['corrections']}
+    assert len(baseline) == 3453 and len(points) == 3456
+    assert len({r['name'] for r in points}) == len(points)
     for a,b in zip(points,baseline):
         if b['name'] == 'TIC 272090787':
             assert float(a['mwd_msun']) == epoch['posterior']['m2']['median']
             assert float(a['period_days']) == epoch['posterior']['period']['median']
         else:
+            b={**b, **corrections.get(b['name'], {})}
             for key in a:
                 try: np.testing.assert_allclose(float(a[key]),float(b[key]),atol=1e-12,rtol=0)
                 except ValueError: assert a[key] == b[key], (a['name'],key)
-    checks['figure4_updated_slb5_and_3452_preserved_rows'] = True
+    for a,b in zip(points[len(baseline):],updates['additions']):
+        for key,value in b.items():
+            if isinstance(value,(int,float)):
+                np.testing.assert_allclose(float(a[key]),value,atol=1e-12,rtol=0)
+            else:
+                assert a[key] == ('' if value is None else value), (a['name'],key)
+    checks['figure4_updated_slb5_corrected_j1314_three_additions_and_3451_preserved_rows'] = True
     assert (products / 'figure4/slb_comparison.csv').read_bytes() == (REFERENCE / 'figures/period_mass_slb_comparison.csv').read_bytes()
     checks['figure4_manuscript_highlighted_systems'] = True
     checks['slb5_pixel_field_preserved'] = read(products / 'pixels-slb5/field_stars.json') == read(SLB5 / 'prf_centroids/field_stars.json')

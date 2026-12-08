@@ -14,7 +14,7 @@ subsequent adoption is identified here without rewriting earlier evidence.
 | SLB6 WD+MS | [Epoch-data fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Figure 2; Table 1; Figure 4 mass |
 | SLB6 NS+MS | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Table 1 |
 | SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 3; Table 1; Figure 4 mass |
-| Compact mass–period plot | [Updated SLB5 point and retained comparison sample](evidence/20261208/tic272090787/manuscript_update.json) | Figure 4; SLB6 WD and SLB5 DA posteriors |
+| Compact mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 WD and SLB5 DA posteriors |
 
 The SLB6 WD fit adopts `nuts_gpu_primary_epochs_final` (3750 draws per chain);
 the NS fit adopts `nuts_gpu_ns` (3250). SLB5 adopts `full_DA` (2750).

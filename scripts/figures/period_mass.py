@@ -34,8 +34,17 @@ def generate(outdir):
         references='results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/analysis.json',
         origin='Full TESS primary + secondary, Gaia epoch RV and AL, DA WD atmosphere',
         notes='SLB5; updated 2026-12-08 epoch posterior, original TIC priors and thick-H CO cooling relation.')
+    updates_path=ROOT/'data/reference/figure4_literature_updates_20261208.json'
+    updates=json.loads(updates_path.read_text())
+    for correction in updates['corrections']:
+        row=next(p for p in points if p['name']==correction['name'])
+        assert all(row[key]==value for key,value in correction['expected'].items())
+        row.update(correction['values'])
+    changed={'TIC 272090787'} | {p['name'] for p in updates['corrections']}
     assert len(points)==3453
-    assert all(a==b for a,b in zip(points,oldpoints) if a['name']!='TIC 272090787')
+    assert all(a==b for a,b in zip(points,oldpoints) if a['name'] not in changed)
+    points.extend(updates['additions'])
+    assert len(points)==len({p['name'] for p in points})==3456
     destination=Path(outdir);destination.mkdir(parents=True,exist_ok=True);plot.OUT=destination;plot.draw(points)
     with (destination/'slb_comparison.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=list(points[0]),lineterminator='\n');writer.writeheader()
@@ -43,15 +52,17 @@ def generate(outdir):
     with (destination/'plotted_systems.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(points[0]),lineterminator='\n')
         writer.writeheader();writer.writerows(points)
-    inputs=[source,FIT/'full_DA/analysis.json',FIT/'full_DA/nuts_gpu_samples.npz',
+    inputs=[source,updates_path,FIT/'full_DA/analysis.json',FIT/'full_DA/nuts_gpu_samples.npz',
         SLB6/'joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz',
         SLB6/'joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json',
         ROOT/'data/raw/wdms_period_mass_20261207/slb_literature_updates.json']
     save(destination/'provenance.json',dict(figure='Figure 4',
         model='SLB6 WD+MS and SLB5 full_DA WD+MS; compact-object mass on the horizontal axis.',
-        background='Frozen comparison sample and reference curves from the adopted diagram.',
+        background='Frozen comparison sample with three literature additions and corrected J1314+3818 masses; existing markers, labels and reference curves.',
+        literature_updates=updates,
         target=point,input_sha256={str(p.relative_to(ROOT)):sha(p) for p in inputs},
         source_sha256={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),Path(plot.__file__),Path(plot.old.__file__)]},
-        checks=dict(plotted_rows=len(points),other_3452_rows_unchanged=True,
+        checks=dict(plotted_rows=len(points),other_3451_rows_unchanged=True,
+                    unique_names=True,three_literature_additions=True,j1314_masses_corrected=True,
                     slb6_matches_adopted_wd_posterior=True,slb5_samples_hash_matches=True),
         outputs_sha256={p.name:sha(p) for p in destination.iterdir() if p.suffix in ['.pdf','.png','.csv']}))

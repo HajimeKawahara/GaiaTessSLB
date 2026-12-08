@@ -1,0 +1,678 @@
+{
+  "recorded_at_utc": "2026-12-08T06:36:59.663125+00:00",
+  "record_type": "Exploratory literature screening for possible Figure 4 additions; no new adoption or model assessment.",
+  "scope": "Shiraishi et al. (2026) and the most relevant references behind its Figure 10; not an exhaustive literature census.",
+  "baseline": {
+    "path": "results/compact_pilot_20261207/tic382044802/period_mass_comparison/plotted_systems.csv",
+    "sha256": "a4ca9607d7ae299a75a5f276a1300c2cf5f5e24de44d3aef4fadf982f51c2748",
+    "rows": 3453,
+    "note": "Current Figure 4 reuses this comparison sample and replaces only the SLB5 adopted point.",
+    "catalogue_path": "data/raw/wdms_period_mass_20261207/post_mt_systems.json",
+    "catalogue_sha256": "8eda5e6fad77291960dd6a471e5b5558f5f6ed767382c824fb69271a379bf51d",
+    "current_selection": "WD/pre-WD plus MS-labelled non-substellar companion; no assumed or minimum-only WD mass; no currently transferring systems; mass 0.06-1.4 Msun, period 0.04-4000 d."
+  },
+  "recommended_or_conditional_additions": [
+    {
+      "name": "J0144+5106",
+      "gaia_dr3_source_id": "406025665338103808",
+      "tic_id": "410502040",
+      "ra_deg": 26.04806436144,
+      "dec_deg": 51.11577193221,
+      "period_days": {
+        "value": 1.370714,
+        "minus": 8.9e-05,
+        "plus": 9e-05
+      },
+      "mcompact_msun": {
+        "value": 1.13,
+        "minus": 0.08,
+        "plus": 0.11
+      },
+      "mstar_msun": {
+        "value": 0.891,
+        "minus": 0.02,
+        "plus": 0.027
+      },
+      "reference": "Shiraishi2026",
+      "locator": "Table 2; Section 4.3",
+      "status": "recommended_as_conditional_WD_candidate",
+      "mass_method": "RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization.",
+      "nearest_existing_point": {
+        "name": "Gaia DR3 405785318968101248",
+        "separation_arcsec": 3391.488,
+        "within_5_arcsec": false
+      }
+    },
+    {
+      "name": "J2013+1734",
+      "gaia_dr3_source_id": "1809974711191044864",
+      "tic_id": "87645385",
+      "ra_deg": 303.31584864315,
+      "dec_deg": 17.56768996582,
+      "period_days": {
+        "value": 2.75736,
+        "minus": 0.00012,
+        "plus": 0.00012
+      },
+      "mcompact_msun": {
+        "value": 1.05,
+        "minus": 0.1,
+        "plus": 0.15
+      },
+      "mstar_msun": {
+        "value": 0.974,
+        "minus": 0.05,
+        "plus": 0.052
+      },
+      "reference": "Shiraishi2026",
+      "locator": "Table 2; Table 8; Section 4.3",
+      "status": "recommended_as_conditional_WD_candidate",
+      "mass_method": "RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization.",
+      "period_note": "The abstract states 2.67 d, inconsistent with Table 2 and Table 8 (2.75736 d). Use the tabulated orbital fit.",
+      "nearest_existing_point": {
+        "name": "Gaia DR3 1822534810477428992",
+        "separation_arcsec": 7955.904,
+        "within_5_arcsec": false
+      }
+    },
+    {
+      "name": "CPD-65 264",
+      "gaia_dr3_source_id": "4672702561514172544",
+      "tic_id": "237917228",
+      "ra_deg": 56.35235614193,
+      "dec_deg": -65.08087340009,
+      "period_days": {
+        "value": 1.3704,
+        "minus": 0.0001,
+        "plus": 0.0001
+      },
+      "mcompact_msun": {
+        "value": 0.87,
+        "minus": 0.06,
+        "plus": 0.06
+      },
+      "mstar_msun": {
+        "value": 1.0,
+        "minus": 0.05,
+        "plus": 0.05
+      },
+      "reference": "Hernandez2022",
+      "locator": "Table 2; Section 3.3",
+      "status": "recommended_WD_MS_addition",
+      "mass_method": "HST WD spectrum, atmosphere and mass-radius models; orbital period from RVs.",
+      "uncertainty_note": "Use the original Table 2 uncertainty, including systematics (0.06 Msun), rather than 0.01 Msun quoted in the later compilation.",
+      "nearest_existing_point": {
+        "name": "Gaia DR3 4669403786112446336",
+        "separation_arcsec": 6797.902,
+        "within_5_arcsec": false
+      }
+    },
+    {
+      "name": "2MASS J15274848+3536572",
+      "short_name": "J1527",
+      "ra_deg": 231.95199999999997,
+      "dec_deg": 35.61588888888889,
+      "period_days": {
+        "value": 0.2556698,
+        "minus": null,
+        "plus": null
+      },
+      "mcompact_msun": {
+        "value": 0.69,
+        "minus": 0.02,
+        "plus": 0.02
+      },
+      "mstar_msun": {
+        "value": 0.63,
+        "minus": 0.02,
+        "plus": 0.02
+      },
+      "reference": "Zhang2024",
+      "locator": "Section 4",
+      "status": "additional_conditional_candidate",
+      "mass_method": "Rotational broadening with tidal locking and a distorted-star model.",
+      "scope_note": "Mass differs from the earlier neutron-star interpretation; retain the adopted method explicitly.",
+      "nearest_existing_point": {
+        "name": "SDSSJ152821.45+344314.9",
+        "separation_arcsec": 3247.543,
+        "within_5_arcsec": false
+      }
+    }
+  ],
+  "existing_point_requiring_correction": {
+    "name": "J1314+3818",
+    "current_point": {
+      "name": "J1314+3818",
+      "catalogue_index": "4590",
+      "class": "Astrometric WD + MS",
+      "mwd_msun": "0.712",
+      "mms_msun": "0.71",
+      "period_days": "45.515",
+      "eccentricity": "0.0503",
+      "periastron_equivalent_period_days": "42.124446172991284",
+      "mwd_error_minus": "",
+      "mwd_error_plus": "",
+      "period_error_minus": "",
+      "period_error_plus": "",
+      "ra_deg": "198.5173421",
+      "dec_deg": "38.3011865",
+      "references": "2024MNRAS.52711719Y",
+      "origin": "van Son catalogue",
+      "notes": "Gaia DR3 source ID: 1522897482203494784"
+    },
+    "reference": "Yamaguchi2024_SB1",
+    "locator": "Table 6, Astrometry + RV column",
+    "correct_mwd_msun": {
+      "value": 1.324,
+      "minus": 0.037,
+      "plus": 0.037
+    },
+    "correct_mstar_msun": {
+      "value": 0.712,
+      "minus": 0.049,
+      "plus": 0.049
+    },
+    "period_days_rounded": 45.519,
+    "finding": "The imported catalogue M2=0.712 is the published luminous-star mass, not the WD mass. Correct this existing row instead of adding a duplicate."
+  },
+  "astrometric_sample_screening": {
+    "reference": "Yamaguchi2024_astrometry",
+    "locator": "Tables 1 and 6; Sections 5.1 and 5.2",
+    "existing_count": 18,
+    "missing_count": 13,
+    "existing_objects": [
+      {
+        "literature_name": "J2006+1234",
+        "gaia_dr3_source_id": "1803080360967961856",
+        "existing_name": "Gaia DR3 1803080360967961856"
+      },
+      {
+        "literature_name": "J0145-0208",
+        "gaia_dr3_source_id": "2505477938150534016",
+        "existing_name": "Gaia DR3 2505477938150534016"
+      },
+      {
+        "literature_name": "J0547-2018",
+        "gaia_dr3_source_id": "2966114550741693440",
+        "existing_name": "Gaia DR3 2966114550741693440"
+      },
+      {
+        "literature_name": "J0602-1747",
+        "gaia_dr3_source_id": "2990664622462566528",
+        "existing_name": "Gaia DR3 2990664622462566528"
+      },
+      {
+        "literature_name": "J2000-0047",
+        "gaia_dr3_source_id": "4237613470960339456",
+        "existing_name": "Gaia DR3 4237613470960339456"
+      },
+      {
+        "literature_name": "J1553-1117",
+        "gaia_dr3_source_id": "4346259930053416064",
+        "existing_name": "Gaia DR3 4346259930053416064"
+      },
+      {
+        "literature_name": "J1628+1408",
+        "gaia_dr3_source_id": "4463782295536949632",
+        "existing_name": "Gaia DR3 4463782295536949632"
+      },
+      {
+        "literature_name": "J0127-6350",
+        "gaia_dr3_source_id": "4712016939794270720",
+        "existing_name": "Gaia DR3 4712016939794270720"
+      },
+      {
+        "literature_name": "J0320-6129",
+        "gaia_dr3_source_id": "4722462403337867520",
+        "existing_name": "Gaia DR3 4722462403337867520"
+      },
+      {
+        "literature_name": "J0222-5032",
+        "gaia_dr3_source_id": "4746089877426994048",
+        "existing_name": "Gaia DR3 4746089877426994048"
+      },
+      {
+        "literature_name": "J0525-4059",
+        "gaia_dr3_source_id": "4807112532250705280",
+        "existing_name": "Gaia DR3 4807112532250705280"
+      },
+      {
+        "literature_name": "J0502-2803",
+        "gaia_dr3_source_id": "4877335724279916032",
+        "existing_name": "Gaia DR3 4877335724279916032"
+      },
+      {
+        "literature_name": "J0050-5739",
+        "gaia_dr3_source_id": "4907589061595812224",
+        "existing_name": "Gaia DR3 4907589061595812224"
+      },
+      {
+        "literature_name": "J0223-2354",
+        "gaia_dr3_source_id": "5119937334246966656",
+        "existing_name": "Gaia DR3 5119937334246966656"
+      },
+      {
+        "literature_name": "J1758-4658",
+        "gaia_dr3_source_id": "5953913841603513984",
+        "existing_name": "Gaia DR3 5953913841603513984"
+      },
+      {
+        "literature_name": "J2209-6024",
+        "gaia_dr3_source_id": "6409382723774888448",
+        "existing_name": "Gaia DR3 6409382723774888448"
+      },
+      {
+        "literature_name": "J1844-6103",
+        "gaia_dr3_source_id": "6632738920293491584",
+        "existing_name": "Gaia DR3 6632738920293491584"
+      },
+      {
+        "literature_name": "J1848-5709",
+        "gaia_dr3_source_id": "6637389068504460288",
+        "existing_name": "Gaia DR3 6637389068504460288"
+      }
+    ],
+    "missing_objects": [
+      {
+        "name": "J1134-2456",
+        "gaia_dr3_source_id": "3533798283973293056",
+        "period_days": 166.88,
+        "period_sigma_days": 0.04,
+        "eccentricity": 0.025,
+        "mcompact_msun": 0.52,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.7,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 3533879304236243968",
+          "separation_arcsec": 1935.251,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J2007-0840",
+        "gaia_dr3_source_id": "4192464229290454912",
+        "period_days": 212.72,
+        "period_sigma_days": 0.07,
+        "eccentricity": 0.086,
+        "mcompact_msun": 0.51,
+        "mcompact_sigma_msun": 0.03,
+        "mstar_msun": 0.8,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 4195942843564260224",
+          "separation_arcsec": 9360.683,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J1951-0305",
+        "gaia_dr3_source_id": "4233885203132760320",
+        "period_days": 157.96,
+        "period_sigma_days": 0.04,
+        "eccentricity": 0.152,
+        "mcompact_msun": 0.58,
+        "mcompact_sigma_msun": 0.01,
+        "mstar_msun": 0.99,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 4238635127725660672",
+          "separation_arcsec": 10727.707,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J1834+1525",
+        "gaia_dr3_source_id": "4509912512048265088",
+        "period_days": 193.96,
+        "period_sigma_days": 0.08,
+        "eccentricity": 0.054,
+        "mcompact_msun": 0.5,
+        "mcompact_sigma_msun": 0.05,
+        "mstar_msun": 0.89,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 4521877191422702592",
+          "separation_arcsec": 7693.998,
+          "within_5_arcsec": false
+        },
+        "status": "defer_Gaia_RV_orbit_discrepancy"
+      },
+      {
+        "name": "J0115-5039",
+        "gaia_dr3_source_id": "4928000193592001920",
+        "period_days": 201.38,
+        "period_sigma_days": 0.01,
+        "eccentricity": 0.037,
+        "mcompact_msun": 0.75,
+        "mcompact_sigma_msun": 0.01,
+        "mstar_msun": 0.96,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 4917286036895061248",
+          "separation_arcsec": 9344.226,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J0204-2602",
+        "gaia_dr3_source_id": "5120822131869574784",
+        "period_days": 44.51,
+        "period_sigma_days": null,
+        "eccentricity": 0.078,
+        "mcompact_msun": 0.59,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.65,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 5120791964019316608",
+          "separation_arcsec": 1845.547,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review",
+        "period_uncertainty_note": "Table 6 rounds the uncertainty to 0.00 d; this does not imply zero uncertainty."
+      },
+      {
+        "name": "J0621-5218",
+        "gaia_dr3_source_id": "5501078229653801600",
+        "period_days": 165.87,
+        "period_sigma_days": 0.07,
+        "eccentricity": 0.037,
+        "mcompact_msun": 0.51,
+        "mcompact_sigma_msun": 0.08,
+        "mstar_msun": 0.8,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 5500831148780688000",
+          "separation_arcsec": 2566.711,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review",
+        "note": "Low inclination and broad mass/flux-ratio constraints; check triple ambiguity before adoption."
+      },
+      {
+        "name": "J1533-4345",
+        "gaia_dr3_source_id": "6001340936385389440",
+        "period_days": 144.89,
+        "period_sigma_days": 0.05,
+        "eccentricity": 0.178,
+        "mcompact_msun": 0.55,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.82,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 6000615808469189632",
+          "separation_arcsec": 6437.481,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J1639-2827",
+        "gaia_dr3_source_id": "6032398738252562688",
+        "period_days": 139.44,
+        "period_sigma_days": 0.02,
+        "eccentricity": 0.245,
+        "mcompact_msun": 0.65,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.87,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 6032254152481010432",
+          "separation_arcsec": 2802.079,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J2234-6856",
+        "gaia_dr3_source_id": "6385252016957373824",
+        "period_days": 296.89,
+        "period_sigma_days": 0.05,
+        "eccentricity": 0.033,
+        "mcompact_msun": 0.58,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.65,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "TIC 471013508",
+          "separation_arcsec": 5135.479,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J1956-6409",
+        "gaia_dr3_source_id": "6428833084470488704",
+        "period_days": 280.24,
+        "period_sigma_days": 0.15,
+        "eccentricity": 0.351,
+        "mcompact_msun": 0.56,
+        "mcompact_sigma_msun": 0.15,
+        "mstar_msun": 1.05,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 6441225886185109632",
+          "separation_arcsec": 6378.098,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review",
+        "note": "Low inclination and broad mass/flux-ratio constraints; check triple ambiguity before adoption."
+      },
+      {
+        "name": "J2103-4747",
+        "gaia_dr3_source_id": "6479954396567118976",
+        "period_days": 268.72,
+        "period_sigma_days": 0.09,
+        "eccentricity": 0.45,
+        "mcompact_msun": 0.75,
+        "mcompact_sigma_msun": 0.06,
+        "mstar_msun": 0.86,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 6479954052969723008",
+          "separation_arcsec": 579.831,
+          "within_5_arcsec": false
+        },
+        "status": "candidate_requires_individual_quality_review"
+      },
+      {
+        "name": "J1922-4624",
+        "gaia_dr3_source_id": "6663317786070516736",
+        "period_days": 274.55,
+        "period_sigma_days": 0.15,
+        "eccentricity": 0.127,
+        "mcompact_msun": 0.64,
+        "mcompact_sigma_msun": 0.02,
+        "mstar_msun": 0.88,
+        "mstar_sigma_msun": 0.03,
+        "nearest_existing_point": {
+          "name": "Gaia DR3 6663596031232250496",
+          "separation_arcsec": 2781.748,
+          "within_5_arcsec": false
+        },
+        "status": "defer_Gaia_RV_orbit_discrepancy"
+      }
+    ],
+    "adoption_note": "Do not bulk-add all 13. Defer the two reported Gaia/RV discrepancies. Five of the full 31-object sample do not exclude triples; complete object-by-object group checks before adoption. Existing 18 objects should be updated, not duplicated, if the new joint solutions are adopted.",
+    "useful_short_period_candidate": "J0204-2602: P=44.51 d, M_WD=0.59 +/- 0.02 Msun, M_star=0.65 +/- 0.03 Msun."
+  },
+  "other_reference_triage": [
+    {
+      "reference": "Parsons2023",
+      "status": "different_luminous_star_category",
+      "objects": [
+        {
+          "name": "2MASS J18361702-5110583",
+          "period_days": 461.48,
+          "mwd_msun": 0.4
+        },
+        {
+          "name": "TYC 6992-827-1",
+          "period_days": 41.45,
+          "mwd_msun": 0.28
+        },
+        {
+          "name": "TYC 8394-1331-1",
+          "period_days": 51.851,
+          "mwd_msun": 0.24
+        }
+      ],
+      "note": "All three have subgiant companions. Add only with an explicit WD+subgiant category; TYC 8394 is an inner binary of a triple."
+    },
+    {
+      "reference": "Yamaguchi2024_SB1",
+      "status": "minimum_mass_only",
+      "objects": [
+        "J2117+0332",
+        "J1111+5515",
+        "J2034-5037",
+        "J0107-2827"
+      ],
+      "note": "Four systems only have lower mass limits. They do not satisfy the present point-selection rule; limit arrows would require a deliberate display change."
+    },
+    {
+      "reference": "Rowan2024",
+      "status": "defer_unique_mass_choice",
+      "objects": [
+        "J1208",
+        "J1721"
+      ],
+      "note": "Periods about 0.463 and 0.447 d. Starspot models and sectors give differing inclination/mass solutions; do not select a single mass without a stated model."
+    },
+    {
+      "reference": "Qi2023",
+      "status": "conditional_light_curve_candidates",
+      "objects": [
+        {
+          "name": "J034813",
+          "period_days": 3.9289,
+          "mcompact_msun": {
+            "value": 0.98,
+            "minus": 0.2,
+            "plus": 0.46
+          }
+        },
+        {
+          "name": "J063350",
+          "period_days": 0.6934,
+          "mcompact_msun": {
+            "value": 1.12,
+            "minus": 0.08,
+            "plus": 0.1
+          }
+        },
+        {
+          "name": "J064850",
+          "period_days": 1.2292,
+          "mcompact_msun": {
+            "value": 1.08,
+            "minus": 0.26,
+            "plus": 0.46
+          }
+        }
+      ],
+      "note": "Section 4.2 ellipsoidal-model masses, not the Table 2 minimum masses. Check luminous-star evolutionary state and Roche geometry; the Table 2 filling factor for J063350 exceeds unity and the paper discusses this inconsistency."
+    },
+    {
+      "reference": "Zhu2025",
+      "status": "defer_inclination_model_review",
+      "objects": [
+        "LAMOST J230854.08+355132.4"
+      ],
+      "note": "P approximately 0.953 d; the inclination inference is affected by spots and a weak ellipsoidal signal."
+    },
+    {
+      "reference": "Ding2024",
+      "status": "defer_mass_transfer_classification",
+      "objects": [
+        "TIC 157365951 / TMTS J15530469+4457458"
+      ],
+      "followup_reference": "Liu2025",
+      "note": "Ding considers possible ongoing mass transfer. The later study favours a detached system with wind accretion and M_WD=0.56 +/- 0.09 Msun. Review consistency with the figure non-accreting selection before addition."
+    },
+    {
+      "reference": "Brown2016",
+      "status": "do_not_bulk_import",
+      "note": "The ELM sample is predominantly double-degenerate, not a WD+MS comparison sample."
+    }
+  ],
+  "next_step": "Correct J1314 first; add CPD-65 264 and the two Shiraishi systems with appropriate method labels; assess the newly identified astrometric subset and J1527 individually.",
+  "changes_in_this_review": "This record only. Figure data, plotting code, manuscript and scientific adoption records were not changed.",
+  "sources": {
+    "Shiraishi2026": {
+      "url": "https://arxiv.org/pdf/2509.12808v2",
+      "doi": "10.1093/pasj/psaf148",
+      "read": "Final paper, especially Table 2 and Figure 10",
+      "pdf_sha256": "c1f2aff7467e8e861d96667fb3ba65d4a600fde4372efc76e5452ec5f471b7dd"
+    },
+    "Hernandez2022": {
+      "url": "https://arxiv.org/pdf/2209.15591",
+      "doi": "10.1093/mnras/stac2837",
+      "read": "Table 2; WD spectral mass and systematic errors",
+      "pdf_sha256": "2b113475fe004557e2a4f96865784d2ceadd8c89ce4cd362266697b825a01f58"
+    },
+    "Yamaguchi2024_astrometry": {
+      "url": "https://arxiv.org/pdf/2405.06020v2",
+      "doi": "10.1088/1538-3873/ad6809",
+      "read": "Tables 1 and 6; Sections 5.1 and 5.2",
+      "pdf_sha256": "06e8085d75256ae213629c4f0cf8ffe3c7fe68536f2aeef91cc17c905a4ed77b"
+    },
+    "Yamaguchi2024_SB1": {
+      "url": "https://arxiv.org/pdf/2309.15905v2",
+      "doi": "10.1093/mnras/stad4005",
+      "read": "Tables 4, 5 and 6; minimum versus measured masses",
+      "pdf_sha256": "237097cc27291ede22b0ad401e3b86fc955bfcacdced8f8cd483687c50cc3874"
+    },
+    "Zhang2024": {
+      "url": "https://arxiv.org/pdf/2401.08289",
+      "doi": "10.3847/2041-8213/ad1eef",
+      "read": "Section 4; mass and inclination reassessment",
+      "pdf_sha256": "40d729b6dd9be9cc340fa6492dfed5a80b532fbbf8cd368f6b2cd1761de385d8"
+    },
+    "Parsons2023": {
+      "url": "https://arxiv.org/pdf/2211.08440",
+      "read": "Tables 1-4; subgiant classification",
+      "pdf_sha256": "598a9dfe3582f2b53ecc2c2a44ffc830801ed857fb2c274b83be23c29aacef9f"
+    },
+    "Rowan2024": {
+      "url": "https://arxiv.org/pdf/2307.11146",
+      "doi": "10.1093/mnras/stae517",
+      "read": "Tables 1, 4 and 5; starspot/inclination degeneracy",
+      "pdf_sha256": "56c13e7318e3190ce21f91e7cbc67f95928241e577e1633c95eaf47f989880c2"
+    },
+    "Qi2023": {
+      "url": "https://arxiv.org/pdf/2303.06083",
+      "doi": "10.3847/1538-3881/acc389",
+      "read": "Table 2; Section 4.2",
+      "pdf_sha256": "86b0c9fcd295c6a6cd148555e1eeda0da846e002fabc019a1f07ba8444f2815a"
+    },
+    "Zhu2025": {
+      "url": "https://arxiv.org/pdf/2501.11865",
+      "doi": "10.1016/j.jheap.2025.01.015",
+      "read": "Abstract; Sections 3 and 4.3",
+      "pdf_sha256": "06dc8f4768d96cc5a97408beb2346b02ab955619218d1b8f2729151f4b228d16"
+    },
+    "Ding2024": {
+      "url": "https://arxiv.org/abs/2410.18518",
+      "read": "Abstract; detached and semidetached model ambiguity"
+    },
+    "Liu2025": {
+      "url": "https://arxiv.org/abs/2504.18202",
+      "doi": "10.1051/0004-6361/202553732",
+      "read": "Later abstract for the same TIC 157365951/J1553 system; detached with probable wind accretion"
+    },
+    "Brown2016": {
+      "url": "https://doi.org/10.3847/0004-637X/818/2/155",
+      "read": "Abstract and sample description; predominantly double-degenerate systems"
+    },
+    "CPD65_identifiers": {
+      "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=CPD-65%20264",
+      "read": "Gaia/TIC identifiers and J2000 coordinates"
+    }
+  }
+}

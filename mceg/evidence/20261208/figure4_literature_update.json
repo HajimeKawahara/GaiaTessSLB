@@ -1,0 +1,197 @@
+{
+  "recorded_at_utc": "2026-12-08T06:53:17.097086+00:00",
+  "scope": "Adoption of three literature points and one mass correction in manuscript Figure 4. No new fitting or formal physical-adequacy assessment.",
+  "literature_screening": "mceg/evidence/20261208/figure4_literature_screening.json",
+  "updates_path": "data/reference/figure4_literature_updates_20261208.json",
+  "adopted_additions": [
+    {
+      "name": "J0144+5106",
+      "class": "Spectroscopic WD + MS",
+      "period_days": 1.370714,
+      "mwd_msun": 1.13,
+      "mwd_error_minus": 0.08,
+      "mwd_error_plus": 0.11,
+      "mms_msun": 0.891,
+      "references": "10.1093/pasj/psaf148",
+      "notes": "Gaia DR3 source ID: 406025665338103808; RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization."
+    },
+    {
+      "name": "J2013+1734",
+      "class": "Spectroscopic WD + MS",
+      "period_days": 2.75736,
+      "mwd_msun": 1.05,
+      "mwd_error_minus": 0.1,
+      "mwd_error_plus": 0.15,
+      "mms_msun": 0.974,
+      "references": "10.1093/pasj/psaf148",
+      "notes": "Gaia DR3 source ID: 1809974711191044864; RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization."
+    },
+    {
+      "name": "CPD-65 264",
+      "class": "WD + MS",
+      "period_days": 1.3704,
+      "mwd_msun": 0.87,
+      "mwd_error_minus": 0.06,
+      "mwd_error_plus": 0.06,
+      "mms_msun": 1.0,
+      "references": "10.1093/mnras/stac2837",
+      "notes": "Gaia DR3 source ID: 4672702561514172544; HST WD spectrum, atmosphere and mass-radius models; orbital period from RVs."
+    }
+  ],
+  "corrections": [
+    {
+      "name": "J1314+3818",
+      "expected": {
+        "mwd_msun": 0.712,
+        "mms_msun": 0.71
+      },
+      "values": {
+        "mwd_msun": 1.324,
+        "mms_msun": 0.712,
+        "mwd_error_minus": 0.037,
+        "mwd_error_plus": 0.037,
+        "origin": "van Son catalogue; masses corrected from Yamaguchi et al. (2024), Table 6, Astrometry + RV",
+        "notes": "Gaia DR3 source ID: 1522897482203494784; catalogue WD mass 0.712 was the luminous-star mass. Orbital values retain the catalogue snapshot."
+      }
+    }
+  ],
+  "selection_notes": [
+    "Only J0144+5106, J2013+1734 and CPD-65 264 are added; the other screened candidates are not adopted.",
+    "Shiraishi et al. masses assume tidal synchronization. Use the final Table 2 values, including the 2.75736 d period for J2013+1734.",
+    "CPD-65 264 uses the original Table 2 WD mass uncertainty of 0.06 Msun, including systematics.",
+    "J1314+3818 adopts the joint astrometry + RV WD and luminous-star masses; its orbital values retain the catalogue snapshot.",
+    "All additions use the existing Other WD + MS circular marker. No annotations, legend entries, axes, curves or highlighted SLB values are changed."
+  ],
+  "sources": {
+    "Shiraishi2026": {
+      "url": "https://arxiv.org/pdf/2509.12808v2",
+      "doi": "10.1093/pasj/psaf148",
+      "read": "Final paper, especially Table 2 and Figure 10",
+      "pdf_sha256": "c1f2aff7467e8e861d96667fb3ba65d4a600fde4372efc76e5452ec5f471b7dd"
+    },
+    "Hernandez2022": {
+      "url": "https://arxiv.org/pdf/2209.15591",
+      "doi": "10.1093/mnras/stac2837",
+      "read": "Table 2; WD spectral mass and systematic errors",
+      "pdf_sha256": "2b113475fe004557e2a4f96865784d2ceadd8c89ce4cd362266697b825a01f58"
+    },
+    "Yamaguchi2024_SB1": {
+      "url": "https://arxiv.org/pdf/2309.15905v2",
+      "doi": "10.1093/mnras/stad4005",
+      "read": "Tables 4, 5 and 6; minimum versus measured masses",
+      "pdf_sha256": "237097cc27291ede22b0ad401e3b86fc955bfcacdced8f8cd483687c50cc3874"
+    }
+  },
+  "input_sha256": {
+    "results/compact_pilot_20261207/tic382044802/period_mass_comparison/plotted_systems.csv": "a4ca9607d7ae299a75a5f276a1300c2cf5f5e24de44d3aef4fadf982f51c2748",
+    "data/reference/figure4_literature_updates_20261208.json": "0ed5e62acdfc53e3e04135aed77f7074ea1beae56f242f8d8b54de6f31805089",
+    "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/analysis.json": "41cad6c19e276f2455241d2b868bdf1392c738e01505ac8bd854aeef92ea646f",
+    "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+    "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json": "6bd9dbd4c83b756f975c9040956a7895572d2253a771f5353762cda3ea13b90b",
+    "data/raw/wdms_period_mass_20261207/slb_literature_updates.json": "a6bcebade96518dfd610fa5a55de08d52c011aaba1c8f052e4e61b7fb9139f2a"
+  },
+  "source_sha256": {
+    "scripts/figures/period_mass.py": "1e0424860ba7a31a83444d15f2c11bbd53074aeb56d7f42253c147346d3add74",
+    "scripts/figures/plot_slc6_period_mass.py": "82dfe685710c4aa036dd11741bbef4984fdf579e2d9a93df57b8489c4c3a2adb",
+    "scripts/figures/plot_wdms_period_mass.py": "0f89cbf5d02b669f3d054ac79dae36fa7740a931d27f75f61cbaa8d24cbf5513"
+  },
+  "generated_products": {
+    "directory": "results/figure4_literature_update_20261208",
+    "sha256": {
+      "period_mass_updated.png": "2a139ffaa3830c9a6a24bcbe0d654d0beacb4d602940f5aa9b5d183b6b3db2e6",
+      "slb_comparison.csv": "02f92c784ba63f70aa306b340f714f9ab04ceabadeb6e3833fa103aff844490f",
+      "period_mass_updated.pdf": "86124e03921d69b42aef3ee1c1dc3850b31135f211681573764ec79fcd3afa95",
+      "plotted_systems.csv": "244a889f2933e699b73a08a1152d9ba7c6bc68706c55fa8e1f6304dd3f4e0eae"
+    },
+    "reproduction_receipt_sha256": "f4c8bbd666df447848ecdde3d1841001ebf167719be56786c9114bf3b8621e4e"
+  },
+  "commands": {
+    "figure": "bash scripts/figures/run_results.sh figure4 --outdir results/figure4_literature_update_20261208",
+    "validation": "JAX_PLATFORMS=cpu /tmp/gaiatessslb-reorg-env/bin/python -m scripts.validate_reproduction --products /tmp/slb6_figure4_update_20261208/reproduction",
+    "manuscript": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build sample701.tex"
+  },
+  "validation": {
+    "plotted_rows": 3456,
+    "added_names": [
+      "J0144+5106",
+      "J2013+1734",
+      "CPD-65 264"
+    ],
+    "corrected_name": "J1314+3818",
+    "other_baseline_rows_preserved": 3451,
+    "all_figure_text_identical": true,
+    "highlighted_slb_csv_byte_identical": true,
+    "manuscript_changes_confined_to_figure4_caption": true,
+    "existing_bibliography_preserved": true,
+    "adopted_values_verified": true,
+    "manuscript_pages": 10,
+    "figure4_page": 7,
+    "figure4_page_visually_inspected": true,
+    "no_undefined_references_or_citations": true,
+    "no_overfull_boxes": true,
+    "latex_warnings_match_baseline": [
+      "LaTeX Warning: A float is stuck (cannot be placed) on input line N.",
+      "Class aastex701 Warning: Deferred float stuck during \\clearpage processing."
+    ]
+  },
+  "reproduction_validation": {
+    "all_passed": true,
+    "checks": {
+      "snapshot_files_verified": 177,
+      "recorded_model_sources_verified": 38,
+      "relocated_scripts": 73,
+      "archived_utility_scripts": 3,
+      "script_syntax_and_local_import_paths": true,
+      "slb5_frozen_artifacts": 135,
+      "slb6_wd_sampling_sources": 13,
+      "slb6_ns_sampling_sources": 14,
+      "slb5_wd_sampling_sources": 28,
+      "six_product_receipts": true,
+      "figure1_saved_events_and_sky": true,
+      "figure2_sky_orbit_and_constraints": true,
+      "figure3_sky_orbit_and_constraints": true,
+      "table1_all_numeric_values_and_formatted_cells": true,
+      "figure4_updated_slb5_corrected_j1314_three_additions_and_3451_preserved_rows": true,
+      "figure4_manuscript_highlighted_systems": true,
+      "slb5_pixel_field_preserved": true
+    },
+    "png_byte_matches": {
+      "figure1": false,
+      "figure2": true,
+      "figure3": true,
+      "figure4": false,
+      "pixels-slb5": false
+    },
+    "runtime": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "matplotlib": "3.10.1",
+      "astropy": "7.0.1",
+      "jax": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "TESS_PRF": "0.1.3"
+    },
+    "scope": "Saved-product reproduction and source/input integrity. No new HMC or full injection fits. PNG byte comparisons are informational across rendering environments."
+  },
+  "validation_scope": [
+    "The current working tree includes independent pending source-layout cleanup. The shared validator was run with those files and cached unaffected products; this change commits only its Figure 4 validation update.",
+    "Figure 4 was regenerated. The other five product receipts and numerical checks use retained reproduced products without rerunning those analyses.",
+    "The first full-validation invocation in .venv-nuts reached runtime metadata collection but lacked TESS_PRF metadata. Repeating in the existing figure environment completed all checks.",
+    "The two LaTeX float-placement warnings match an unmodified-caption baseline build; all five figures are present and Figure 4 is on page 7."
+  ],
+  "manuscript": {
+    "repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "commit": "beb479b9c042d6e8eab052e5b60eb151f60fbd80",
+    "edited_text": "Figure 4 caption only; three required bibliography entries appended.",
+    "files_sha256": {
+      "sample701.tex": "3a153661a3af52f29329c5de47d61b4e854d17392cd56f646a071b5d1a96af2c",
+      "sample701.bib": "91f5e3908598b9ada250f72cd313bbd32b296cb6223e0f236626c3e55bc00a2f",
+      "sample701.pdf": "0854ac706cc0276249e706a497f1d3b03025901220e57796523ec70672f66797",
+      "figures/period_mass_updated.pdf": "86124e03921d69b42aef3ee1c1dc3850b31135f211681573764ec79fcd3afa95",
+      "figures/period_mass_updated.png": "2a139ffaa3830c9a6a24bcbe0d654d0beacb4d602940f5aa9b5d183b6b3db2e6",
+      "figures/period_mass_provenance.json": "c4ea872546cc67516ceeaa1f9989d45216dc7d06c26875666abeea870f239749",
+      "figures/period_mass_plotted_systems.csv": "244a889f2933e699b73a08a1152d9ba7c6bc68706c55fa8e1f6304dd3f4e0eae"
+    }
+  }
+}

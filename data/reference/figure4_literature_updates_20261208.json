@@ -1,0 +1,101 @@
+{
+  "scope": "Three literature additions and one mass correction to manuscript Figure 4.",
+  "review": "mceg/evidence/20261208/figure4_literature_screening.json",
+  "sources": {
+    "Shiraishi2026": {
+      "url": "https://arxiv.org/pdf/2509.12808v2",
+      "doi": "10.1093/pasj/psaf148",
+      "read": "Final paper, especially Table 2 and Figure 10",
+      "pdf_sha256": "c1f2aff7467e8e861d96667fb3ba65d4a600fde4372efc76e5452ec5f471b7dd"
+    },
+    "Hernandez2022": {
+      "url": "https://arxiv.org/pdf/2209.15591",
+      "doi": "10.1093/mnras/stac2837",
+      "read": "Table 2; WD spectral mass and systematic errors",
+      "pdf_sha256": "2b113475fe004557e2a4f96865784d2ceadd8c89ce4cd362266697b825a01f58"
+    },
+    "Yamaguchi2024_SB1": {
+      "url": "https://arxiv.org/pdf/2309.15905v2",
+      "doi": "10.1093/mnras/stad4005",
+      "read": "Tables 4, 5 and 6; minimum versus measured masses",
+      "pdf_sha256": "237097cc27291ede22b0ad401e3b86fc955bfcacdced8f8cd483687c50cc3874"
+    }
+  },
+  "corrections": [
+    {
+      "name": "J1314+3818",
+      "expected": {
+        "mwd_msun": 0.712,
+        "mms_msun": 0.71
+      },
+      "values": {
+        "mwd_msun": 1.324,
+        "mms_msun": 0.712,
+        "mwd_error_minus": 0.037,
+        "mwd_error_plus": 0.037,
+        "origin": "van Son catalogue; masses corrected from Yamaguchi et al. (2024), Table 6, Astrometry + RV",
+        "notes": "Gaia DR3 source ID: 1522897482203494784; catalogue WD mass 0.712 was the luminous-star mass. Orbital values retain the catalogue snapshot."
+      }
+    }
+  ],
+  "additions": [
+    {
+      "name": "J0144+5106",
+      "catalogue_index": null,
+      "class": "Spectroscopic WD + MS",
+      "mwd_msun": 1.13,
+      "mms_msun": 0.891,
+      "period_days": 1.370714,
+      "eccentricity": null,
+      "periastron_equivalent_period_days": null,
+      "mwd_error_minus": 0.08,
+      "mwd_error_plus": 0.11,
+      "period_error_minus": 8.9e-05,
+      "period_error_plus": 9e-05,
+      "ra_deg": 26.04806436144,
+      "dec_deg": 51.11577193221,
+      "references": "10.1093/pasj/psaf148",
+      "origin": "Shiraishi2026; Table 2; Section 4.3",
+      "notes": "Gaia DR3 source ID: 406025665338103808; RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization."
+    },
+    {
+      "name": "J2013+1734",
+      "catalogue_index": null,
+      "class": "Spectroscopic WD + MS",
+      "mwd_msun": 1.05,
+      "mms_msun": 0.974,
+      "period_days": 2.75736,
+      "eccentricity": null,
+      "periastron_equivalent_period_days": null,
+      "mwd_error_minus": 0.1,
+      "mwd_error_plus": 0.15,
+      "period_error_minus": 0.00012,
+      "period_error_plus": 0.00012,
+      "ra_deg": 303.31584864315,
+      "dec_deg": 17.56768996582,
+      "references": "10.1093/pasj/psaf148",
+      "origin": "Shiraishi2026; Table 2; Table 8; Section 4.3",
+      "notes": "Gaia DR3 source ID: 1809974711191044864; RV mass function plus rotational broadening and stellar radius, assuming tidal synchronization."
+    },
+    {
+      "name": "CPD-65 264",
+      "catalogue_index": null,
+      "class": "WD + MS",
+      "mwd_msun": 0.87,
+      "mms_msun": 1.0,
+      "period_days": 1.3704,
+      "eccentricity": null,
+      "periastron_equivalent_period_days": null,
+      "mwd_error_minus": 0.06,
+      "mwd_error_plus": 0.06,
+      "period_error_minus": 0.0001,
+      "period_error_plus": 0.0001,
+      "ra_deg": 56.35235614193,
+      "dec_deg": -65.08087340009,
+      "references": "10.1093/mnras/stac2837",
+      "origin": "Hernandez2022; Table 2; Section 3.3",
+      "notes": "Gaia DR3 source ID: 4672702561514172544; HST WD spectrum, atmosphere and mass-radius models; orbital period from RVs."
+    }
+  ],
+  "display": "Use existing population markers without new labels or legend entries. Published uncertainties are retained in the data; background populations are shown without error bars, as before."
+}
