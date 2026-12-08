@@ -18,6 +18,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.ticker import MaxNLocator
 from slb5_epochs.data import ROOT, OUT as FIT, load_data, save, sha
 from slb5_epochs import model
+from scripts.common.source_layout import verify_sources
 
 BASE = ROOT/'results/doc_slb6_slb5_20261208'
 OUT = ROOT/'results/doc_slb6_slb5_orbit_inset_20261208'
@@ -29,8 +30,7 @@ def prepare():
     old = json.loads((BASE/(STEM+'.json')).read_text())
     summary = json.loads((FIT/'full_DA/nuts_gpu_summary.json').read_text())
     assert summary['status'] == 'complete'
-    for name, digest in summary['source_sha256'].items():
-        assert sha(ROOT/name) == digest, name
+    verify_sources(summary['source_sha256'])
     assert sha(FIT/'full_DA/nuts_gpu_samples.npz') == old['samples_sha256']
     assert sha(BASE/(STEM+'_display.npz')) == old['outputs_sha256'][STEM+'_display.npz']
     with np.load(BASE/(STEM+'_display.npz')) as archive:

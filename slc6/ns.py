@@ -6,6 +6,7 @@ the WD grid's upper limit. No NS mass-population or EOS prior is imposed.
 Temperatures integrate out because this likelihood does not depend on them.
 """
 import numpy as np
+from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
@@ -18,6 +19,7 @@ from slc6.data import ROOT, OUT as WD_OUT, TREF, sha, load_data
 from slc6.likelihood import (Likelihood as WDLikelihood, SPECS as WD_SPECS,
                             transit_whiten, marginal_gaussian)
 from slc6.model import radial_velocity
+from scripts.common.source_layout import verify_sources
 
 OUT = WD_OUT.parent/'joint_primary_epochs_ns'
 SPECS = {k:v for k,v in WD_SPECS.items() if k not in ('t1', 't2')}
@@ -136,8 +138,7 @@ def checked_data():
     """Read the original selection, verify its frozen inputs and WD source closure."""
     import json
     run = json.loads((WD_OUT/'nuts_gpu_primary_epochs_final_summary.json').read_text())
-    for name, digest in run['source_sha256'].items():
-        assert sha(ROOT/name) == digest, name
+    verify_sources(run['source_sha256'])
     assert sha(WD_OUT/'input_manifest.json') == run['input_manifest_sha256']
     data = load_data(write=False)
     assert data['manifest'] == json.loads((WD_OUT/'input_manifest.json').read_text())
@@ -146,4 +147,4 @@ def checked_data():
 
 def source_hashes():
     from slc6.run import source_hashes as wd_sources
-    return {**wd_sources(), 'slb6_ns.py':sha(__file__)}
+    return {**wd_sources(), str(Path(__file__).resolve().relative_to(ROOT)):sha(__file__)}

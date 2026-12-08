@@ -8,12 +8,14 @@ import json
 import tarfile
 from pathlib import Path
 import numpy as np
+from scripts.common.source_layout import verify_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / 'mceg/history/pre_reorganization_20261208'
 SLB6 = ROOT / 'results/compact_pilot_20261207/tic382044802'
 SLB5 = ROOT / 'results/full_sample/candidate_272090787'
 REFERENCE = ROOT / 'data/reference/doc_slb6_20261208'
+SECONDARY = ROOT / 'results/runs/slb6_secondary_DA_v4_20261208'
 
 
 def sha(path):
@@ -26,10 +28,7 @@ def read(path):
 
 
 def check_hashes(files):
-    for name, digest in files.items():
-        if sha(ROOT / name) != digest:
-            raise AssertionError(f'Frozen artifact changed: {name}')
-    return len(files)
+    return verify_sources(files)
 
 
 def main():
@@ -48,7 +47,7 @@ def main():
     models = {name:digest for name,digest in snapshot['files'].items()
               if name.startswith(('joint_slb/', 'slc6/', 'slb5_epochs/')) or name in
               ('slb6_ns.py', 'slc6_parallel_ou.py', 'run_slb6_ns.py', 'extend_slc6.py')}
-    checks['unchanged_model_files'] = check_hashes(models)
+    checks['recorded_model_sources_verified'] = check_hashes(models)
     mapping = read(HISTORY / 'path_mapping.json')
     for item in mapping:
         assert item['before_sha256'] == snapshot['files'][item['old']]
@@ -72,6 +71,7 @@ def main():
                          ('slb6_ns', SLB6 / 'joint_primary_epochs_ns/nuts_gpu_ns_summary.json'),
                          ('slb5_wd', SLB5 / 'epoch_refit_20261208/full_DA/nuts_gpu_summary.json')]:
         checks[target + '_sampling_sources'] = check_hashes(read(path)['source_sha256'])
+    checks['slb6_secondary_sampling_sources'] = check_hashes(read(SECONDARY / 'nuts_gpu_summary.json')['source_sha256'])
     for task in ('figure1', 'figure2', 'figure3', 'figure4', 'table1', 'pixels-slb5'):
         receipt = read(products / task / 'reproduction.json')
         assert receipt['task'] == task
@@ -86,7 +86,7 @@ def main():
         np.testing.assert_allclose(sky[key], original[key], atol=1e-10, rtol=0)
     checks['figure1_saved_events_and_sky'] = True
     for task, folder, stem in [
-        ('figure2', SLB6 / 'joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis', 'joint_fit_orbit_inset'),
+        ('figure2', SECONDARY / 'figure2', 'tic382044802_joint_fit_orbit_inset'),
         ('figure3', ROOT / 'results/doc_slb6_slb5_orbit_inset_20261208', 'tic272090787_joint_fit_pulsedip_epochs')]:
         for suffix in ('_sky.csv', '_sky_constraints.csv'):
             a=np.loadtxt(products / task / (stem+suffix), delimiter=',', skiprows=1)
@@ -128,7 +128,7 @@ def main():
     image_matches = {}
     for task, baseline_path, name in [
         ('figure1', SLB6/'prf_centroids_per_event', 'centroid_offsets_with_field.png'),
-        ('figure2', SLB6/'joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis', 'joint_fit_orbit_inset.png'),
+        ('figure2', SECONDARY/'figure2', 'tic382044802_joint_fit_orbit_inset.png'),
         ('figure3', ROOT/'results/doc_slb6_slb5_orbit_inset_20261208', 'tic272090787_joint_fit_pulsedip_epochs.png'),
         ('figure4', ROOT/'results/doc_slb6_slb5_20261208/period_mass', 'period_mass_updated.png'),
         ('pixels-slb5', SLB5/'prf_centroids', 'centroid_offsets_zoom.png')]:

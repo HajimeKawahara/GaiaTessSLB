@@ -12,14 +12,17 @@ in [MCEG](mceg/README.md).
 | --- | --- | --- |
 | SLB6 pixels | Individual PRF centroids, 35 events and 2345 injections | Figure 1 |
 | SLB5 pixels | 10 primary and 7 secondary PRF events, 1139 injections | Contamination discussion and saved diagnostics |
-| SLB6 WD+MS | Primary TESS + epoch RV + epoch AL, blackbody WD | Figure 2; Table 1 |
+| SLB6 WD+MS | 40 primary + 36 secondary PDCSAP events, epoch RV + epoch AL, DA WD | Figure 2 |
+| SLB6 WD+MS numerical reference | Primary-only TESS + epoch RV + epoch AL, blackbody WD | Table 1; Figure 4 |
 | SLB6 NS+MS | Same data, dark pointlike companion | Table 1 |
 | SLB5 WD+MS | `full_DA`: 11 primary + 6 secondary windows, epoch RV + epoch AL | Figure 3; Table 1 |
 | Compact mass–period comparison | Adopted SLB6 WD and SLB5 DA posteriors, frozen comparison sample | Figure 4 |
 
 The pixel and fitting selections serve different purposes and have different
-event counts. The mass plotted for SLB6 in Figure 4 is conditional on its WD
-model. The earlier SLB5 catalogue-summary fit is a historical comparison.
+event counts. Figure 2 uses the secondary-inclusive DA fit. Table 1 and the
+SLB6 point in Figure 4 retain the earlier primary-only WD posterior; the
+figure update does not revise those numbers. The SLB6 mass remains conditional
+on the WD model. The earlier SLB5 catalogue-summary fit is a historical comparison.
 
 ## Reproduce the saved figures and table
 
@@ -41,14 +44,15 @@ SLB_PYTHON=.venv-figures/bin/python bash run_results.sh figure4 --outdir results
 ```
 
 Tasks are `figure1`, `figure2`, `figure3`, `figure4`, `table1`, `pixels-slb5`,
-and `all`. Existing output directories are rejected. Figure 3 retains the
-correlated-noise realization and includes the adopted sky-orbit inset.
+and `all`. Existing output directories are rejected. Figures 2 and 3 retain the
+correlated-noise realization and include the adopted sky-orbit insets.
 The generators do not require a sibling manuscript checkout or edit its text.
 
 ## Refit or recompute pixels
 
 Use the separate [fitting guide](scripts/fitting/README.md) for GPU sampling,
-continuation and posterior analysis. The three case names are `slb6-wd`,
+continuation and posterior analysis, including the dedicated
+`run_slb6_secondary` entry point for the Figure 2 fit. The three older case names are `slb6-wd`,
 `slb6-ns`, and `slb5-wd`. A typical new run is:
 
 ```bash
@@ -73,9 +77,10 @@ separate from saved-result figure reproduction.
 - `data/`, `results/`: retained inputs, posterior samples and scientific products.
 - `zenodo/`: the supplied comparison archive and its original licences.
 
-Four source files remain at the root because the completed fits check their
-exact paths and hashes: `slb6_ns.py`, `slc6_parallel_ou.py`, `run_slb6_ns.py`,
-and `extend_slc6.py`. The fitting guide provides the current entry points.
+The former root fit modules now use `slc6/ns.py`, `slc6/parallel_ou.py`,
+`scripts/fitting/run_slb6_ns.py`, and `scripts/fitting/extend_slc6.py`.
+Verification checks the archived original bytes and the pinned current files;
+the fitting guide provides the supported entry points.
 Historical `candidate_272090787` and `compact_pilot_20261207` result paths are
 retained to preserve evidence references.
 

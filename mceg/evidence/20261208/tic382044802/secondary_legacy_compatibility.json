@@ -1,0 +1,61 @@
+{
+  "recorded_at_utc": "2026-12-08T10:36:19.201309+00:00",
+  "all_passed": true,
+  "checks": {
+    "slb6_wd": {
+      "recorded_sources_verified": 13,
+      "current_sources": 14
+    },
+    "slb6_ns": {
+      "recorded_sources_verified": 14,
+      "current_sources": 16
+    },
+    "slb5_wd": {
+      "recorded_sources_verified": 28,
+      "current_sources": 30
+    },
+    "parallel_ou_benchmark.json": {
+      "recorded_sources_verified": 11,
+      "historical_driver_excluded_as_in_original_runner": true
+    },
+    "initial_metric.json": {
+      "recorded_sources_verified": 8,
+      "historical_driver_excluded_as_in_original_runner": true
+    },
+    "slb6_exact_input_manifest": true,
+    "slb5_exact_input_manifest": true,
+    "slc6/ns.py_numerical_definitions_unchanged": [
+      "to_physical",
+      "to_unconstrained",
+      "derived",
+      "positions",
+      "primary_curve",
+      "photocentre_al",
+      "Likelihood",
+      "primary_properties"
+    ],
+    "slc6/ns.py_global_assignments_unchanged": true,
+    "slc6/parallel_ou.py_numerical_definitions_unchanged": [
+      "parallel_ou",
+      "main"
+    ],
+    "slc6/parallel_ou.py_global_assignments_unchanged": true,
+    "slb5_epochs/likelihood.py_numerical_definitions_unchanged": [
+      "Transform",
+      "Likelihood"
+    ],
+    "slb5_epochs/likelihood.py_global_assignments_unchanged": true
+  },
+  "cli": {
+    "scripts.fitting.run": true,
+    "scripts.fitting.run_slb6_ns": true,
+    "scripts.fitting.extend_slc6": true,
+    "scripts.fitting.analyze_slc6": true,
+    "scripts.fitting.analyze_slb6_ns": true
+  },
+  "guard_tests": 5,
+  "scope": "Dependency closure needed by the secondary fit source verification. Four original root fit files are preserved in the pinned archive and use their documented package paths. Legacy physical definitions, global assignments, selected inputs and saved-fit verification are preserved; no legacy posterior is recomputed.",
+  "source_mapping_sha256": "d5b1a80f4bbc683eb72cd8de6691635be3dae967718373addfb06dce7e73e26d",
+  "source_snapshot_sha256": "8428babba65651486499102f916ca88a06e74fca46b944ba525bace0f0a84ded",
+  "cli_scope": "The fitting entrypoints and WD analyzer accept --help. The legacy NS analyzer has no help parser and completed its saved-posterior analysis; its regenerated outputs were discarded in the isolated publication worktree so the historical products remain unchanged. No legacy sampler was run."
+}

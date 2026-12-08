@@ -11,16 +11,25 @@ subsequent adoption is identified here without rewriting earlier evidence.
 | --- | --- | --- |
 | SLB6 pixels | [Follow-up review](evidence/20261207/tic382044802/review.json), [bundle](evidence/20261207/tic382044802/pixel_bundle_review.json), [centroid-tail interpretation](evidence/20261208/tic382044802/centroid_tail_review.json) | Figure 1; 35 events / 2345 injections |
 | SLB5 pixels | [Retained PRF index](evidence/20261208/tic272090787/pixel_index.json) | Contamination discussion; 10 primary + 7 secondary events |
-| SLB6 WD+MS | [Epoch-data fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Figure 2; Table 1; Figure 4 mass |
+| SLB6 WD+MS with secondary | [DA primary/secondary fit](evidence/20261208/tic382044802/secondary_fit.json), [Figure 2 update](evidence/20261208/tic382044802/secondary_figure2.json) | Figure 2 and its caption |
+| SLB6 WD+MS numerical reference | [Primary-only epoch fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [original sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Unchanged Table 1 and Figure 4 mass |
 | SLB6 NS+MS | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Table 1 |
 | SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 3; Table 1; Figure 4 mass |
 | Compact mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 WD and SLB5 DA posteriors |
 
-The SLB6 WD fit adopts `nuts_gpu_primary_epochs_final` (3750 draws per chain);
+The SLB6 WD numerical reference adopts `nuts_gpu_primary_epochs_final` (3750 draws per chain);
 the NS fit adopts `nuts_gpu_ns` (3250). SLB5 adopts `full_DA` (2750).
 All three use four chains and epoch astrometry in place of the catalogue
 orbital/parallax term. SLB5 includes primary and secondary photometry; SLB6
-uses primary photometry only. SED data are outside these joint likelihoods.
+uses primary photometry only in those numerical references. SED data are outside
+these joint likelihoods. Figure 2 instead uses the separately recorded DA
+primary/secondary posterior, with 40 primary and 36 secondary PDCSAP windows
+and the same Gaia epoch data. Only its figure and caption are updated; the
+main manuscript text, Table 1 and Figure 4 retain their earlier results.
+The [numerically equivalent Kepler derivative](evidence/20261208/tic382044802/secondary_fit_acceleration.json),
+[sampler configuration review](evidence/20261208/tic382044802/secondary_sampler_review.json),
+and [legacy source compatibility checks](evidence/20261208/tic382044802/secondary_legacy_compatibility.json)
+record the execution and reproduction support for this fit.
 
 The NS receipt's statement that it had not entered the manuscript describes
 its recording time. The later manuscript record includes it in Table 1.
@@ -31,7 +40,7 @@ as limitations. The two pixel selections are independent of the fit selections.
 
 ## Record scope
 
-The three current fit records are evidence indexes, not new formal MCEG
+The fit records are evidence indexes, not new formal MCEG
 physical-adequacy assessments. Their adoption does not transfer support from
 the older SLB5 catalogue-summary contract. WD radii remain conditional on the
 cooling relation; SLB6's WD and dark-companion fits do not independently settle

@@ -12,6 +12,7 @@ from scipy.optimize import minimize
 from .data import load_data,OUT,ROOT,sha,TREF
 from .likelihood import Likelihood,KEYS,SPECS,initial,to_physical,to_unconstrained
 from .validate import run_checks
+from scripts.common.source_layout import support_paths, verify_recorded_source
 
 
 def clean(value):
@@ -30,8 +31,9 @@ def save_json(path,value):
 
 
 def source_hashes():
-    paths=list((ROOT/"slc6").glob("*.py"))+[ROOT/"joint_slb/jax_model.py",ROOT/"joint_slb/jax_fit.py",ROOT/"joint_slb/data.py",
-              ROOT/"joint_slb/model.py",ROOT/"joint_slb/fit.py",ROOT/"slc6_parallel_ou.py"]
+    paths=[ROOT/"slc6"/name for name in ("__init__.py", "data.py", "likelihood.py", "model.py", "run.py", "validate.py", "parallel_ou.py")]
+    paths += [ROOT/"joint_slb/jax_model.py",ROOT/"joint_slb/jax_fit.py",ROOT/"joint_slb/data.py",
+              ROOT/"joint_slb/model.py",ROOT/"joint_slb/fit.py", *support_paths()]
     return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 
 
@@ -68,12 +70,12 @@ def main():
         if benchmark["backend"]!="gpu" or len(benchmark["full_potential_checks"])<5:
             raise RuntimeError("Missing complete GPU equivalence validation")
         for name,digest in benchmark["source_sha256"].items():
-            if name!="slc6/run.py" and sha(ROOT/name)!=digest:
-                raise RuntimeError("Parallel filter validation source changed: "+name)
+            if name!="slc6/run.py":
+                verify_recorded_source(name, digest)
         if sha(OUT/"input_manifest.json")!=benchmark["input_manifest_sha256"]:
             raise RuntimeError("Parallel filter validation inputs changed")
         import joint_slb.jax_fit as original
-        from slc6_parallel_ou import parallel_ou
+        from slc6.parallel_ou import parallel_ou
         original.ou_whiten=parallel_ou
     likelihood=Likelihood(data,args.oversample)
     hashes=source_hashes()
@@ -149,8 +151,8 @@ def main():
         metric_path=Path(args.initial_metric)
         metric_record=json.loads(metric_path.with_suffix(".json").read_text())
         for key,value in metric_record["source_sha256"].items():
-            if key!="slc6/run.py" and hashes.get(key)!=value:
-                raise RuntimeError("Initial metric does not match likelihood sources")
+            if key!="slc6/run.py":
+                verify_recorded_source(key, value)
         with np.load(metric_path) as archive:metric=np.array(archive["inverse_mass_matrix"])
         if metric.shape!=(len(KEYS),len(KEYS)) or not np.allclose(metric,metric.T):raise ValueError("Invalid initial metric")
         np.linalg.cholesky(metric)

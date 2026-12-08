@@ -22,9 +22,9 @@ def configure(case, out):
                      '--fixed-metric', '--target-accept', '0.95',
                      '--initial-metric', str(out / 'initial_metric.npz')]
     if case == 'slb6-ns':
-        import slb6_ns
-        import run_slb6_ns as run
-        slb6_ns.OUT = out
+        from slc6 import ns
+        from scripts.fitting import run_slb6_ns as run
+        ns.OUT = out
         return run, []
     from slb5_epochs import data, run
     # Import the likelihood first: its validated atmosphere grid remains a frozen input.
@@ -45,7 +45,7 @@ def main():
         parser.error('--outdir must be a case directory beneath results/runs/')
     if args.resume:
         if args.case == 'slb6-wd':
-            parser.error('SLB6 WD continuation uses the retained extend_slc6.py runner')
+            parser.error('SLB6 WD continuation uses python -m scripts.fitting.extend_slc6')
         record = json.loads((out / 'run_request.json').read_text())
         if record['case'] != args.case:
             parser.error('Cannot resume a different model case')

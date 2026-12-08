@@ -16,6 +16,7 @@ from numpyro.infer import MCMC, NUTS
 from slc6.data import ROOT, OUT, load_data, sha
 from slc6.likelihood import Likelihood, KEYS, to_physical
 from slc6.run import source_hashes, save_json
+from scripts.common.source_layout import verify_sources
 
 
 def main():
@@ -34,9 +35,7 @@ def main():
     if Path(str(prefix)+"_samples.npz").exists():raise FileExistsError(prefix)
     run=json.loads(Path(str(old_prefix)+"_summary.json").read_text())
     if run["status"]!="complete":raise RuntimeError("Only completed checkpoint sets may be continued")
-    for name,digest in run["source_sha256"].items():
-        if sha(ROOT/name)!=digest:raise RuntimeError("Changed source: "+name)
-    if not set(source_hashes()).issubset(run["source_sha256"]):raise RuntimeError("Incomplete source provenance")
+    verify_sources(run["source_sha256"], current=source_hashes())
     for package,version in run["runtime"]["versions"].items():
         if importlib.metadata.version(package)!=version:raise RuntimeError("Changed dependency: "+package)
     if sha(OUT/"input_manifest.json")!=run["input_manifest_sha256"]:raise RuntimeError("Changed manifest")
@@ -45,7 +44,7 @@ def main():
         if sha(OUT/"parallel_ou_benchmark.json")!=run["runtime"]["parallel_validation_sha256"]:
             raise RuntimeError("Changed parallel-filter validation")
         import joint_slb.jax_fit as original
-        from slc6_parallel_ou import parallel_ou
+        from slc6.parallel_ou import parallel_ou
         original.ou_whiten=parallel_ou
     data=load_data(write=False)
     if data["manifest"]!=json.loads((OUT/"input_manifest.json").read_text()):raise RuntimeError("Changed raw inputs")
@@ -66,7 +65,7 @@ def main():
                      gradient_max_abs_difference=float(jnp.max(jnp.abs(gradient-state.z_grad))),
                      step_sizes=np.asarray(state.adapt_state.step_size))
     print("RESTORED_STATE",state_check,flush=True)
-    hashes={**run["source_sha256"],str(Path(__file__).resolve().relative_to(ROOT)):sha(__file__)}
+    hashes={**source_hashes(),str(Path(__file__).resolve().relative_to(ROOT)):sha(__file__)}
     provenance=dict(prefix=args.prefix,samples_sha256=sha(str(old_prefix)+"_samples.npz"),
                     state_sha256=sha(str(old_prefix)+"_state.pkl"),summary_sha256=sha(str(old_prefix)+"_summary.json"),
                     previous_per_chain=n0,maximum_additional_per_chain=args.additional,restored_state_check=state_check,

@@ -1,0 +1,88 @@
+{
+  "recorded_at_utc": "2026-12-08T13:05:53.113761+00:00",
+  "status": "validated_figure_prepared",
+  "target": "SLB6 / TIC 382044802",
+  "fit_record": "mceg/evidence/20261208/tic382044802/secondary_fit.json",
+  "figure_record": "results/runs/slb6_secondary_DA_v4_20261208/figure2/tic382044802_joint_fit_orbit_inset.json",
+  "requested_scope": "Match Figure 3 format; update Figure 2 and its caption only, then push. Main text and tables are unchanged.",
+  "display": "Four columns: primary, secondary, epoch AL, epoch RV, with residuals below. Conditional quadratic baselines removed; OU realization retained. Ten-minute points and model integration, twenty-minute display bins. Pointwise 68/95 percent model bands; AL bands also propagate conditional linear nuisance uncertainty. Equal-scale sky inset with east left, north up, barycentre cross and one-dimensional scan constraints.",
+  "checks": {
+    "component_sum": true,
+    "dense_phot_loglike_difference": 1.3387762010097504e-09,
+    "astrometry_conditional_mean_agreement": true
+  },
+  "sky_inset": {
+    "signed_representative": {
+      "period": 21.70530567239841,
+      "lambda0": 1.57226096881043,
+      "h": 0.0001695985180348858,
+      "k": -0.00784866928228621,
+      "cosi": -0.010810734586937388,
+      "node": 0.8234460523815756,
+      "m1": 1.3515563912708077,
+      "r1": 1.6077454631193673,
+      "t1": 6762.073077021152,
+      "m2": 1.0251965701324095,
+      "t2": 12799.959799939854,
+      "parallax": 4.326862865708005,
+      "gamma": 36.53481735127098,
+      "q1": 0.3864521330269172,
+      "q2": 0.3584875563682983,
+      "third_light": 0.02390277084631311,
+      "log_rv_jitter": -1.1160073111261113,
+      "log_phot_jitter": -10.50145759589072,
+      "log_red_amp": -8.945571103053684,
+      "log_red_tau": -0.5799963042453307,
+      "log_astrom_white": -3.1219596260072784,
+      "log_astrom_transit": -4.685791834366439
+    },
+    "photocentre_semimajor_mas": 0.3791653514989963,
+    "construction": "For model r and scan v: anchor=r+(observed_AL-model_AL)*v/(v.v), sigma_vector=error_AL*v/(v.v). AC positions are anchored to the model; these are not measured two-coordinate positions.",
+    "locus_half_length_mas": 0.01327078730246487,
+    "locus_length_meaning": "Illustrative, not an across-scan uncertainty.",
+    "geometry_checks": {
+      "transits": 77,
+      "omitted_transits": 0,
+      "orbit_closure_max_error_mas": 5.372872285969166e-15,
+      "ccd_sky_to_al_max_error_mas": 4.2271741662602835e-14,
+      "residual_recovery_max_error_mas": 2.7755575615628914e-17,
+      "sigma_recovery_max_error_mas": 1.3877787807814457e-17,
+      "unmeasured_ac_offset_max_mas": 2.862293735361732e-17
+    },
+    "layout_checks": {
+      "equal_angular_scales": true,
+      "east_left_north_up": true,
+      "no_titles": true,
+      "unconnected_AL_predictions": true,
+      "all_data_and_intervals_below_inset": true,
+      "clearance_pixels": 18.80799206349201
+    }
+  },
+  "samples_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+  "figure_outputs_sha256": {
+    "tic382044802_joint_fit_orbit_inset.pdf": "8654a972bdda6ba18526ce0a7684570f20e4a3f0a185f460c95f0ea5724dab74",
+    "tic382044802_joint_fit_orbit_inset.png": "fa1548900facf2d0f834719f7162f27d7e39421192cf097f531271717ac6bd6b",
+    "tic382044802_joint_fit_orbit_inset_display.npz": "7b1a87b6d8195b62fbcbb65e4cdb7634c1ae027eef54264d08b6d69b443fed0d",
+    "tic382044802_joint_fit_orbit_inset_sky.csv": "d9d5eb7232184c2e344dc75f22fe1f3c5b4e6b0bff1447b5c0b54754005b298f",
+    "tic382044802_joint_fit_orbit_inset_sky_constraints.csv": "990fd8e609c29863d22bb52765155c4848dfd57ab410af83f91466275617d0fd",
+    "tic382044802_joint_fit_orbit_inset_sky_display.npz": "6dc6ea9651bd2cfb95e31a1d8d18aa1d267c21c5c03c08d0682b5189e2216f47"
+  },
+  "publication": "Pending manuscript copy, final build and push; final publication receipt records commit IDs.",
+  "reproduction_validation": "mceg/evidence/20261208/tic382044802/secondary_reproduction_validation.json",
+  "visual_review": {
+    "standalone_figure_reviewed": true,
+    "manuscript_page_reviewed": 5,
+    "matches_figure3_format": true,
+    "additional_titles_or_annotations": false
+  },
+  "manuscript_preparation": {
+    "baseline_commit": "3747541ba44a126b79d5cd6f70e9346a6f1b3d31",
+    "outside_caption_sha256": "3377bf019771fffe7aea58f43708c2659c48a4da9e2e9b8816a70831b05617ea",
+    "caption_sha256": "753b6d066b95e7ab64ad12da293ec2a1e4835ea2cb761a719580b6d4641099cc",
+    "compiled_pages": 11,
+    "build_succeeded": true,
+    "undefined_citations_or_references": false,
+    "overfull_boxes": false,
+    "warnings": "Same two float-placement warnings as the current unmodified manuscript baseline."
+  }
+}

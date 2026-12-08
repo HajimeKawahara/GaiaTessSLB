@@ -11,13 +11,14 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-import slb6_ns as ns
+from slc6 import ns
 from slc6.likelihood import Likelihood as WDLikelihood, transit_whiten
 from slc6.model import primary_curve as wd_curve
 from joint_slb.fit import ou_whiten
 from joint_slb import jax_fit
-from slc6_parallel_ou import parallel_ou
-from run_slb6_ns import diagnostics, save_json
+from slc6.parallel_ou import parallel_ou
+from scripts.fitting.run_slb6_ns import diagnostics, save_json
+from scripts.common.source_layout import verify_sources
 
 
 def table(path, rows):
@@ -42,7 +43,7 @@ def main():
     prefix=ns.OUT/'nuts_gpu_ns'
     run=json.loads(Path(str(prefix)+'_summary.json').read_text())
     if run['status']!='complete':raise RuntimeError('NS inference has not passed its stopping criteria')
-    for name,digest in run['source_sha256'].items():assert ns.sha(ns.ROOT/name)==digest,name
+    verify_sources(run['source_sha256'])
     data,wd_run=ns.checked_data()
     jax_fit.ou_whiten=parallel_ou
     like=ns.Likelihood(data,15,40)

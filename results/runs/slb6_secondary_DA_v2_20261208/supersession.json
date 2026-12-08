@@ -1,0 +1,21 @@
+{
+  "recorded_at_utc": "2026-12-08T09:51:56.492471+00:00",
+  "status": "superseded_before_convergence",
+  "retained_checkpoint_draws_per_chain": 0,
+  "replacement": "results/runs/slb6_secondary_DA_v3_20261208",
+  "reason": "Equivalent implicit Kepler derivative passes all 26 preflight checks and the actual full-data potential/gradient comparison at four chain starts; about twice faster. Reuse initialization and sampler settings, restart all four chains with full warmup. No incomplete v2 samples are adopted.",
+  "stopped_own_processes": [
+    {
+      "pid": 2557413,
+      "role": "v2 postprocessing watcher"
+    },
+    {
+      "pid": 2536801,
+      "role": "superseded fixed-source v2 production"
+    },
+    {
+      "pid": 2550241,
+      "role": "unused suspended adaptive-metric probe"
+    }
+  ]
+}

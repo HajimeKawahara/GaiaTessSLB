@@ -18,6 +18,7 @@ from slc6.likelihood import Likelihood,KEYS,SPECS,transit_whiten
 from slc6.model import derived,primary_curve,radial_velocity,photocentre_al,positions
 from slc6.run import source_hashes,save_json
 from joint_slb.model import RSUN_AU
+from scripts.common.source_layout import verify_sources
 
 
 def primary_properties(p):
@@ -64,11 +65,7 @@ def main():
     run=json.loads(Path(str(prefix)+"_summary.json").read_text())
     if run["status"]!="complete":raise RuntimeError("Sampling is not complete")
     current=source_hashes()
-    if not set(current).issubset(run["source_sha256"]):
-        raise RuntimeError("Run provenance does not cover current fit sources")
-    for name,digest in run["source_sha256"].items():
-        if sha(ROOT/name)!=digest:
-            raise RuntimeError("Fit implementation differs from sampled snapshot: "+name)
+    verify_sources(run["source_sha256"], current=current)
     if sha(OUT/"input_manifest.json")!=run["input_manifest_sha256"]:raise RuntimeError("Input manifest changed")
     data=load_data(write=False);like=Likelihood(data,run["configuration"]["oversample"])
     if data["manifest"]!=json.loads((OUT/"input_manifest.json").read_text()):

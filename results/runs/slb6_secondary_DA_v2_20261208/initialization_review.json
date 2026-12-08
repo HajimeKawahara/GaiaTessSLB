@@ -1,0 +1,356 @@
+{
+  "scope": "Initialization diagnostics, not posterior results",
+  "atmosphere_comparison": {
+    "atmosphere": "DA",
+    "temperature_K": 12911.7875022279,
+    "full_depth_ppm": 94.29776801537682,
+    "bb_depth_at_same_temperature_ppm": 107.4712235528162,
+    "bb_temperature_at_same_depth_K": 12103.567243213696,
+    "scope": "Flux conversion at the representative posterior draw, retaining the temperature-dependent SLB6 WD radius and fixing all other parameters. This is not a BB posterior or a refit of the primary or Gaia data."
+  },
+  "season_diagnostic": {
+    "groups": [
+      {
+        "group": "S1-13",
+        "events": 14,
+        "depth_ppm": 112.1175680762584,
+        "error_ppm": 26.02024176205312
+      },
+      {
+        "group": "S27-39",
+        "events": 12,
+        "depth_ppm": 104.30672618761841,
+        "error_ppm": 27.57177577947583
+      },
+      {
+        "group": "S61-69",
+        "events": 5,
+        "depth_ppm": 114.95602336965909,
+        "error_ppm": 43.065177125456934
+      },
+      {
+        "group": "S87+",
+        "events": 5,
+        "depth_ppm": 4.976219321487113,
+        "error_ppm": 42.77775093199244
+      },
+      {
+        "group": "All",
+        "events": 36,
+        "depth_ppm": 94.76536794837808,
+        "error_ppm": 16.057981260827944
+      }
+    ],
+    "events": [
+      {
+        "sector": 1,
+        "cycle": -1,
+        "information": 106798714.19655108,
+        "score": 23063.654220265536,
+        "fitted_depth_ppm": 215.95441849439743,
+        "error_ppm": 96.76470745876017
+      },
+      {
+        "sector": 2,
+        "cycle": 0,
+        "information": 100459894.2988449,
+        "score": 4141.880882102454,
+        "fitted_depth_ppm": 41.22919808955122,
+        "error_ppm": 99.77084295847821
+      },
+      {
+        "sector": 2,
+        "cycle": 1,
+        "information": 96417845.03739145,
+        "score": 23524.54195204594,
+        "fitted_depth_ppm": 243.98535294916593,
+        "error_ppm": 101.8406798089796
+      },
+      {
+        "sector": 3,
+        "cycle": 2,
+        "information": 110828117.8260986,
+        "score": 20978.78904027077,
+        "fitted_depth_ppm": 189.29121464634792,
+        "error_ppm": 94.98937302283736
+      },
+      {
+        "sector": 5,
+        "cycle": 4,
+        "information": 109791630.75344728,
+        "score": 26998.745767882087,
+        "fitted_depth_ppm": 245.90896029690654,
+        "error_ppm": 95.43669300693306
+      },
+      {
+        "sector": 6,
+        "cycle": 6,
+        "information": 112440277.80902213,
+        "score": 9473.82485941792,
+        "fitted_depth_ppm": 84.25650526681416,
+        "error_ppm": 94.30593929150618
+      },
+      {
+        "sector": 7,
+        "cycle": 7,
+        "information": 108340642.20180906,
+        "score": 2144.8247221635984,
+        "fitted_depth_ppm": 19.79704641373987,
+        "error_ppm": 96.07365146225526
+      },
+      {
+        "sector": 9,
+        "cycle": 9,
+        "information": 107920631.01734728,
+        "score": -12081.174838124773,
+        "fitted_depth_ppm": -111.9449981364808,
+        "error_ppm": 96.2604221610704
+      },
+      {
+        "sector": 10,
+        "cycle": 10,
+        "information": 109911477.4494758,
+        "score": 14469.047687950624,
+        "fitted_depth_ppm": 131.64273671602467,
+        "error_ppm": 95.38464706860265
+      },
+      {
+        "sector": 10,
+        "cycle": 11,
+        "information": 108487943.0910061,
+        "score": 12769.902873894305,
+        "fitted_depth_ppm": 117.70803750221494,
+        "error_ppm": 96.00840669484698
+      },
+      {
+        "sector": 11,
+        "cycle": 12,
+        "information": 101757833.29815584,
+        "score": 24887.175928461686,
+        "fitted_depth_ppm": 244.57258101733495,
+        "error_ppm": 99.1325035986208
+      },
+      {
+        "sector": 12,
+        "cycle": 13,
+        "information": 91023025.30256155,
+        "score": 3718.901910041691,
+        "fitted_depth_ppm": 40.856716173517846,
+        "error_ppm": 104.81522405898652
+      },
+      {
+        "sector": 13,
+        "cycle": 14,
+        "information": 103618877.20091107,
+        "score": 13483.58696360817,
+        "fitted_depth_ppm": 130.12674261528878,
+        "error_ppm": 98.2382367834704
+      },
+      {
+        "sector": 13,
+        "cycle": 15,
+        "information": 109192377.23118179,
+        "score": -1977.2550689407472,
+        "fitted_depth_ppm": -18.10799543959473,
+        "error_ppm": 95.69821548665276
+      },
+      {
+        "sector": 27,
+        "cycle": 32,
+        "information": 108915651.54056986,
+        "score": 13665.29199269128,
+        "fitted_depth_ppm": 125.46674237725247,
+        "error_ppm": 95.81971021539142
+      },
+      {
+        "sector": 29,
+        "cycle": 34,
+        "information": 107916458.19994581,
+        "score": -12355.379598706211,
+        "fitted_depth_ppm": -114.49022516856854,
+        "error_ppm": 96.26228319917578
+      },
+      {
+        "sector": 30,
+        "cycle": 36,
+        "information": 110644874.86150661,
+        "score": 7800.346812807688,
+        "fitted_depth_ppm": 70.498943783626,
+        "error_ppm": 95.0679981447381
+      },
+      {
+        "sector": 31,
+        "cycle": 37,
+        "information": 108477292.47228295,
+        "score": 14078.096201394368,
+        "fitted_depth_ppm": 129.77919968818787,
+        "error_ppm": 96.01311977263792
+      },
+      {
+        "sector": 32,
+        "cycle": 38,
+        "information": 108602447.3219176,
+        "score": 15079.146529118048,
+        "fitted_depth_ppm": 138.8472074153236,
+        "error_ppm": 95.95778045084994
+      },
+      {
+        "sector": 33,
+        "cycle": 39,
+        "information": 112750577.40205011,
+        "score": 15217.017592707387,
+        "fitted_depth_ppm": 134.96177086921685,
+        "error_ppm": 94.17608072817222
+      },
+      {
+        "sector": 33,
+        "cycle": 40,
+        "information": 112719681.4238928,
+        "score": 8970.013635973128,
+        "fitted_depth_ppm": 79.57806057169876,
+        "error_ppm": 94.18898647250289
+      },
+      {
+        "sector": 34,
+        "cycle": 41,
+        "information": 110214653.21299765,
+        "score": -11754.63610876315,
+        "fitted_depth_ppm": -106.65220790602572,
+        "error_ppm": 95.25336585187857
+      },
+      {
+        "sector": 36,
+        "cycle": 43,
+        "information": 110007451.1076616,
+        "score": 15795.277885593132,
+        "fitted_depth_ppm": 143.5837093446941,
+        "error_ppm": 95.34302983751301
+      },
+      {
+        "sector": 37,
+        "cycle": 44,
+        "information": 112089916.99477237,
+        "score": 20461.19608182117,
+        "fitted_depth_ppm": 182.5426999180973,
+        "error_ppm": 94.45321090875221
+      },
+      {
+        "sector": 38,
+        "cycle": 46,
+        "information": 104036199.56046167,
+        "score": 19322.703352664277,
+        "fitted_depth_ppm": 185.73057680211295,
+        "error_ppm": 98.0410063548617
+      },
+      {
+        "sector": 39,
+        "cycle": 47,
+        "information": 109063221.24461265,
+        "score": 30930.001271588837,
+        "fitted_depth_ppm": 283.5969900633819,
+        "error_ppm": 95.75486309061532
+      },
+      {
+        "sector": 61,
+        "cycle": 75,
+        "information": 111192334.5369719,
+        "score": 12855.707434495578,
+        "fitted_depth_ppm": 115.61684974085155,
+        "error_ppm": 94.83367391588109
+      },
+      {
+        "sector": 64,
+        "cycle": 78,
+        "information": 107667682.65011622,
+        "score": 10535.23763154345,
+        "fitted_depth_ppm": 97.8495809720307,
+        "error_ppm": 96.37343022346165
+      },
+      {
+        "sector": 65,
+        "cycle": 79,
+        "information": 107365617.76276518,
+        "score": 13820.602473381632,
+        "fitted_depth_ppm": 128.72465842761324,
+        "error_ppm": 96.50890461132241
+      },
+      {
+        "sector": 66,
+        "cycle": 81,
+        "information": 111304245.97248444,
+        "score": 19712.781348469493,
+        "fitted_depth_ppm": 177.1071819968368,
+        "error_ppm": 94.78598641955396
+      },
+      {
+        "sector": 69,
+        "cycle": 85,
+        "information": 101667190.11997752,
+        "score": 5059.622211701967,
+        "fitted_depth_ppm": 49.766519618877076,
+        "error_ppm": 99.17668541987562
+      },
+      {
+        "sector": 88,
+        "cycle": 108,
+        "information": 110930781.1753951,
+        "score": -15926.05912942928,
+        "fitted_depth_ppm": -143.567537888769,
+        "error_ppm": 94.94540783838771
+      },
+      {
+        "sector": 90,
+        "cycle": 111,
+        "information": 108714833.18128341,
+        "score": 8906.668188615484,
+        "fitted_depth_ppm": 81.92689008466303,
+        "error_ppm": 95.90816860921463
+      },
+      {
+        "sector": 93,
+        "cycle": 115,
+        "information": 109191373.31181487,
+        "score": -3323.726302461021,
+        "fitted_depth_ppm": -30.439458737912794,
+        "error_ppm": 95.69865541642086
+      },
+      {
+        "sector": 94,
+        "cycle": 116,
+        "information": 109168553.67098287,
+        "score": 6953.12420931942,
+        "fitted_depth_ppm": 63.69163990461081,
+        "error_ppm": 95.7086568992752
+      },
+      {
+        "sector": 96,
+        "cycle": 118,
+        "information": 108461665.03889062,
+        "score": 6109.333704894513,
+        "fitted_depth_ppm": 56.32712445179517,
+        "error_ppm": 96.02003643112107
+      }
+    ],
+    "joint_model_full_depth_ppm": 94.29776801537682,
+    "scope": "Signed linear eclipse amplitude with geometry, OU noise and multiplicative baseline design fixed to the representative draw; quadratic coefficients integrated with the same 0.02 priors. Formal conditional errors, not an independent fit or calibrated detection significance."
+  },
+  "properties": {
+    "a_au": 0.20486567299286748,
+    "B": 0.4279022287394558,
+    "rwd_solar": 0.0076114789293167074,
+    "f_tess": 9.682885755903996e-05,
+    "f_g": 0.0001434818187193631,
+    "beta_g": 0.00014346123464050115,
+    "e": 0.008679273938393807,
+    "K_kms": 43.93638662415684,
+    "photocenter_mas": 0.37931254402430614,
+    "logg_wd": 8.692947021663773,
+    "secondary_depth_ppm": 94.29776801537682,
+    "secondary_epoch_reference_btjd": 2376.31115987843,
+    "secondary_phase": 0.5002593273716188,
+    "secondary_impact_parameter": 0.3247189649695638,
+    "secondary_depth_10min_ppm": 94.29776801539447
+  },
+  "initialization_sha256": "9b8bd399cf417c6e286067302fc51792f2a496af85a4810a25c8d733f66edff3",
+  "input_manifest_sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6"
+}

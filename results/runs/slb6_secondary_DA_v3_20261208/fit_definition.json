@@ -1,0 +1,215 @@
+{
+  "atmosphere": "DA",
+  "configuration": {
+    "case": "slb6_primary_secondary_DA",
+    "chain_method": "vectorized",
+    "chains": 4,
+    "chunk": 250,
+    "kepler_derivative": "implicit; unchanged ten-step forward solution",
+    "max_samples": 5000,
+    "max_tree_depth": 10,
+    "order": 40,
+    "oversample": 15,
+    "seed": 382044803,
+    "target_accept": 0.95,
+    "warmup": 1000
+  },
+  "initialization_reference": {
+    "files_sha256": {
+      "initial_metric.npz": "fe955784dd9a491ceef42835c569275dc1fdab16e45b033e526e695eb15cecce",
+      "initialization.json": "9b8bd399cf417c6e286067302fc51792f2a496af85a4810a25c8d733f66edff3"
+    },
+    "run": "results/runs/slb6_secondary_DA_v2_20261208",
+    "scope": "Reuse the original four-chain initial point and fixed regularized Hessian metric after full-data target/gradient parity checks. Recomputed initialization products are retained for comparison. All four new chains run the full 1000-step warmup."
+  },
+  "input_manifest_sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6",
+  "prior_note": "SLB6 FLAME mass/radius priors with 15% widths and 200 K temperature width; log-uniform WD temperature; extended CO thick-H radius grid; no SED. Half-normal noise-amplitude priors include log-coordinate Jacobians. Equal inclination signs marginalized exactly.",
+  "reused_initialization_sha256": "9b8bd399cf417c6e286067302fc51792f2a496af85a4810a25c8d733f66edff3",
+  "runtime": {
+    "backend": "gpu",
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "secondary": "Uniform WD disc during occultation, atmosphere band-integrated flux; exposure averaged.",
+  "source_sha256": {
+    "joint_slb/__init__.py": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+    "joint_slb/analyze_nuts.py": "6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c",
+    "joint_slb/check_w3.py": "4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8",
+    "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "joint_slb/plot_pulsedip.py": "1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431",
+    "joint_slb/test_jax_likelihood.py": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+    "joint_slb/test_jax_model.py": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+    "joint_slb/test_likelihood.py": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+    "joint_slb/test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+    "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+    "scripts/common/source_layout.json": "d5b1a80f4bbc683eb72cd8de6691635be3dae967718373addfb06dce7e73e26d",
+    "scripts/common/source_layout.py": "6c75588e6a2c1999aecce03184a758514d9d1741debdc8b3256e035d3b3c5d5e",
+    "scripts/fitting/run_slb6_secondary.py": "2ff1c5240ed121f77d6a54b7ce1c8a304772b41861f24e21e8aeaf8ee9b97ae0",
+    "slb5_epochs/__init__.py": "456fdc0030f053eeea27beebb552b4033f00d8b256cd9c916815ddf557e53f06",
+    "slb5_epochs/atmosphere.py": "f11de5cb9a685ad5d7ce04ab5e8cfc69931281c2b97924186abec2bd9a50acd6",
+    "slb5_epochs/data.py": "bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede",
+    "slb5_epochs/likelihood.py": "b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432",
+    "slb5_epochs/model.py": "e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1",
+    "slb5_epochs/run.py": "d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/kepler.py": "b4149da1d3545a25a0876d85a86ef9cdc172aa59fbd6aca485f88d2f4658a521",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+    "slc6/run.py": "22856c7cdb8e9272a4a55fd32bde08f0a0ce04b2a2972225513d19e839f7e688",
+    "slc6/secondary.py": "c194ec8ed698f268c7b5a05ef7dbc8064b351720e6ac15aeaf14db8863c293d4",
+    "slc6/secondary_checks.py": "bd198e3640f681622f26a5f8466b8d184d1a14098165cc8ad534e54e14ce1692",
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a"
+  },
+  "specifications": {
+    "cosi": [
+      0.016,
+      0.008,
+      1e-08,
+      0.08
+    ],
+    "gamma": [
+      36.42,
+      0.5,
+      0.0,
+      80.0
+    ],
+    "h": [
+      0.005,
+      0.005,
+      -0.1,
+      0.1
+    ],
+    "k": [
+      -0.009,
+      0.005,
+      -0.1,
+      0.1
+    ],
+    "lambda0": [
+      1.5607963267948965,
+      0.01,
+      1.3,
+      1.85
+    ],
+    "log_astrom_transit": [
+      -4.199705077879927,
+      1.0,
+      -16.0,
+      0.0
+    ],
+    "log_astrom_white": [
+      -3.6888794541139363,
+      1.0,
+      -16.0,
+      0.0
+    ],
+    "log_phot_jitter": [
+      -10.126631103850338,
+      1.0,
+      -16.0,
+      -5.0
+    ],
+    "log_red_amp": [
+      -9.210340371976182,
+      1.0,
+      -16.0,
+      -4.0
+    ],
+    "log_red_tau": [
+      -2.120263536200091,
+      1.0,
+      -4.605170185988091,
+      0.6931471805599453
+    ],
+    "log_rv_jitter": [
+      -1.6094379124341003,
+      1.0,
+      -12.0,
+      2.3
+    ],
+    "m1": [
+      1.362198,
+      0.18,
+      0.5,
+      3.0
+    ],
+    "m2": [
+      1.03,
+      0.08,
+      0.400001,
+      1.299999
+    ],
+    "node": [
+      0.8166,
+      0.03,
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "parallax": [
+      4.3181,
+      0.03,
+      2.0,
+      7.0
+    ],
+    "period": [
+      21.705238857850134,
+      0.0002,
+      21.69,
+      21.72
+    ],
+    "q1": [
+      0.35,
+      0.2,
+      0.001,
+      0.999
+    ],
+    "q2": [
+      0.3,
+      0.2,
+      0.001,
+      0.999
+    ],
+    "r1": [
+      1.6083181,
+      0.15,
+      0.7,
+      3.0
+    ],
+    "t1": [
+      6630.0854,
+      200.0,
+      4500.0,
+      8500.0
+    ],
+    "t2": [
+      10000.0,
+      5000.0,
+      3000.01,
+      39999.9
+    ],
+    "third_light": [
+      0.015,
+      0.02,
+      0.0,
+      0.3
+    ]
+  },
+  "validated_physics_unchanged": true
+}

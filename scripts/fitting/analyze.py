@@ -16,9 +16,9 @@ def main():
         analysis.OUT = out
         sys.argv = [analysis.__file__, '--prefix', 'nuts']
     elif case == 'slb6-ns':
-        import slb6_ns
+        from slc6 import ns
         from scripts.fitting import analyze_slb6_ns as analysis
-        slb6_ns.OUT = out
+        ns.OUT = out
         sys.argv = [analysis.__file__]
     elif case == 'slb5-wd':
         from slb5_epochs import analyze as analysis

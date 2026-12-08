@@ -1,0 +1,202 @@
+{
+  "configuration": {
+    "adapt_mass_matrix_during_warmup": true,
+    "case": "slb6_primary_secondary_DA",
+    "chain_method": "vectorized",
+    "chains": 4,
+    "chunk": 250,
+    "kepler_derivative": "implicit; unchanged ten-step forward solution",
+    "max_samples": 5000,
+    "max_tree_depth": 10,
+    "order": 40,
+    "oversample": 15,
+    "seed": 382044803,
+    "target_accept": 0.95,
+    "warmup": 1000
+  },
+  "consecutive_passing_checkpoints": 2,
+  "diagnostics": {
+    "by_parameter": {
+      "cosi": {
+        "bulk_ess": 1037.8107554776009,
+        "rank_rhat": 1.0056106515738716,
+        "tail_ess": 578.5245824663114
+      },
+      "gamma": {
+        "bulk_ess": 7769.706967909908,
+        "rank_rhat": 1.000646322349339,
+        "tail_ess": 5776.075185057012
+      },
+      "h": {
+        "bulk_ess": 5242.313479483759,
+        "rank_rhat": 1.001602045786635,
+        "tail_ess": 4021.9639046053567
+      },
+      "k": {
+        "bulk_ess": 7183.263074963169,
+        "rank_rhat": 1.0006864124943273,
+        "tail_ess": 5666.6430203638865
+      },
+      "lambda0": {
+        "bulk_ess": 5052.292096157168,
+        "rank_rhat": 1.0010317273343972,
+        "tail_ess": 4155.930914676969
+      },
+      "log_astrom_transit": {
+        "bulk_ess": 5418.6338427170385,
+        "rank_rhat": 1.0005373800455828,
+        "tail_ess": 3228.023453777219
+      },
+      "log_astrom_white": {
+        "bulk_ess": 3199.1899212285566,
+        "rank_rhat": 1.0021708214952563,
+        "tail_ess": 1219.6922621097822
+      },
+      "log_phot_jitter": {
+        "bulk_ess": 3090.8186689897557,
+        "rank_rhat": 1.0026046698561706,
+        "tail_ess": 1240.5018536774237
+      },
+      "log_red_amp": {
+        "bulk_ess": 2004.7142395073595,
+        "rank_rhat": 1.0010981414606603,
+        "tail_ess": 3187.5087804051946
+      },
+      "log_red_tau": {
+        "bulk_ess": 1647.3247458047574,
+        "rank_rhat": 1.0019246446196506,
+        "tail_ess": 1353.7317831808343
+      },
+      "log_rv_jitter": {
+        "bulk_ess": 5778.707129468401,
+        "rank_rhat": 1.000169892742619,
+        "tail_ess": 3509.0427122595815
+      },
+      "m1": {
+        "bulk_ess": 1818.1819102279223,
+        "rank_rhat": 1.001993576786057,
+        "tail_ess": 2873.9655160976936
+      },
+      "m2": {
+        "bulk_ess": 1760.0838089760148,
+        "rank_rhat": 1.0021120762131195,
+        "tail_ess": 2518.7953365918684
+      },
+      "node": {
+        "bulk_ess": 8540.425522473079,
+        "rank_rhat": 0.9998102191478208,
+        "tail_ess": 4943.256670673401
+      },
+      "parallax": {
+        "bulk_ess": 8843.377956899036,
+        "rank_rhat": 1.0007640369849204,
+        "tail_ess": 6166.645324976795
+      },
+      "period": {
+        "bulk_ess": 7036.754934548449,
+        "rank_rhat": 1.0008795145743035,
+        "tail_ess": 5297.9470063229655
+      },
+      "q1": {
+        "bulk_ess": 6436.632734406269,
+        "rank_rhat": 0.9999037308362794,
+        "tail_ess": 4113.762511432795
+      },
+      "q2": {
+        "bulk_ess": 8172.890869357413,
+        "rank_rhat": 1.0001458723445433,
+        "tail_ess": 4552.742157120166
+      },
+      "r1": {
+        "bulk_ess": 1520.0681907593641,
+        "rank_rhat": 1.0029597682517637,
+        "tail_ess": 2767.9427405366205
+      },
+      "t1": {
+        "bulk_ess": 8575.232206044144,
+        "rank_rhat": 1.0006274992554365,
+        "tail_ess": 5322.479762101873
+      },
+      "t2": {
+        "bulk_ess": 2103.922136039946,
+        "rank_rhat": 1.0007508233774711,
+        "tail_ess": 2975.4210974284983
+      },
+      "third_light": {
+        "bulk_ess": 4451.837348740498,
+        "rank_rhat": 1.0001765451484659,
+        "tail_ess": 2634.6130009818685
+      }
+    },
+    "divergences": 0,
+    "e_bfmi_by_chain": [
+      0.835428387226768,
+      0.9015941812000405,
+      0.904826719164478,
+      0.9021763646453043
+    ],
+    "max_rank_rhat": 1.0056106515738716,
+    "mean_accept_probability": 0.9533552912404746,
+    "mean_num_steps": 53.554,
+    "min_bulk_ess": 1037.8107554776009,
+    "min_tail_ess": 578.5245824663114,
+    "passes_scoped_thresholds": true,
+    "tree_depth_limit_hits": 0
+  },
+  "elapsed_seconds": 8893.80462936312,
+  "input_manifest_sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6",
+  "retained_per_chain": 2000,
+  "runtime": {
+    "backend": "gpu",
+    "device_kinds": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "source_sha256": {
+    "joint_slb/__init__.py": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+    "joint_slb/analyze_nuts.py": "6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c",
+    "joint_slb/check_w3.py": "4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8",
+    "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+    "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+    "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+    "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+    "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+    "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+    "joint_slb/plot_pulsedip.py": "1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431",
+    "joint_slb/test_jax_likelihood.py": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+    "joint_slb/test_jax_model.py": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+    "joint_slb/test_likelihood.py": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+    "joint_slb/test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+    "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+    "scripts/common/source_layout.json": "d5b1a80f4bbc683eb72cd8de6691635be3dae967718373addfb06dce7e73e26d",
+    "scripts/common/source_layout.py": "6c75588e6a2c1999aecce03184a758514d9d1741debdc8b3256e035d3b3c5d5e",
+    "scripts/fitting/run_slb6_secondary.py": "edbf463567ea1df4dd021b7ff33bd7577ce292023f3e4f3323da21b791bf7fe9",
+    "slb5_epochs/__init__.py": "456fdc0030f053eeea27beebb552b4033f00d8b256cd9c916815ddf557e53f06",
+    "slb5_epochs/atmosphere.py": "f11de5cb9a685ad5d7ce04ab5e8cfc69931281c2b97924186abec2bd9a50acd6",
+    "slb5_epochs/data.py": "bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede",
+    "slb5_epochs/likelihood.py": "b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432",
+    "slb5_epochs/model.py": "e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1",
+    "slb5_epochs/run.py": "d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1",
+    "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+    "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+    "slc6/kepler.py": "b4149da1d3545a25a0876d85a86ef9cdc172aa59fbd6aca485f88d2f4658a521",
+    "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+    "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+    "slc6/parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+    "slc6/run.py": "22856c7cdb8e9272a4a55fd32bde08f0a0ce04b2a2972225513d19e839f7e688",
+    "slc6/secondary.py": "c194ec8ed698f268c7b5a05ef7dbc8064b351720e6ac15aeaf14db8863c293d4",
+    "slc6/secondary_checks.py": "bd198e3640f681622f26a5f8466b8d184d1a14098165cc8ad534e54e14ce1692",
+    "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a"
+  },
+  "status": "complete",
+  "stopping_rule": "At least 1000/chain, two consecutive checkpoints Rhat<1.01, bulk/tail ESS>400, BFMI>0.3, zero divergences/depth hits."
+}

@@ -1,0 +1,56 @@
+{
+  "recorded_at_utc": "2026-12-08T07:34:02.391050+00:00",
+  "status": "sampling",
+  "target": "SLB6 / TIC 382044802",
+  "request": "Include secondary eclipse data in the WD+MS NUTS fit and evaluate the SLB5 settings.",
+  "new_run": "results/runs/slb6_secondary_DA_v2_20261208",
+  "configuration_comparison": {
+    "data": "Retain the 40 adopted primary PDCSAP events and add 36 secondary PDCSAP events selected by time coverage, quality flags and error validity. No QLP points or QLP scale nuisance parameters.",
+    "photometric_likelihood": "As in SLB5: multiplicative event-specific quadratic baselines integrated with an exponential OU covariance plus white jitter; common PDCSAP noise hyperparameters for primary and secondary.",
+    "wd_spectrum": "Adopt the same DA TESS/G band-flux grid as SLB5; inspect BB sensitivity. Primary stellar spectrum remains a blackbody.",
+    "wd_radius": "Retain the SLB6 CO thick-H cooling grid extended to 1.3 solar masses; the SLB5 cooling grid alone does not cover the whole SLB6 prior.",
+    "stellar_priors": "Retain SLB6 FLAME mass/radius with 15% widths and Teff with 200 K width; do not copy SLB5 numerical priors.",
+    "orbit": "Shared Kepler orbit with binary light travel; occultation phase and duration follow the orbit. Gaia epoch RV and AL likelihoods replace catalogue orbit/parallax information. Both inclination signs marginalized.",
+    "sampler": "SLB5 settings: four vectorized GPU chains, 1000 warmup, 250-draw checkpoints, target_accept=0.95, maximum tree depth 10, dense Hessian metric with step-size adaptation. Stop after two consecutive checkpoints with >=1000 draws/chain, Rhat<1.01, bulk/tail ESS>400, BFMI>0.3 and no divergences or depth hits."
+  },
+  "data_counts": {
+    "primary_count": 40,
+    "secondary_count": 36,
+    "phot_points": 20671,
+    "rv_points": 31,
+    "astrometry_ccds": 681,
+    "astrometry_transits": 77
+  },
+  "selection_manifest_sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6",
+  "adoption_scope": "Separate new fit; current manuscript and adopted primary-only posterior remain the reference until results and diagnostics are evaluated. No automatic renewal of formal MCEG physical adequacy support.",
+  "preflight_initialization_note": {
+    "first_attempt": "results/runs/slb6_secondary_DA_20261208/preflight.json",
+    "finding": "23 of 24 checks passed; only the centered temperature derivative at the exact 10000 K DA interpolation knot differed (scaled error 0.074). This point has different left/right slopes. The retry initializes at 10237 K, leaving the physical model, prior and numerical tolerance unchanged."
+  },
+  "preflight_validation": {
+    "all_passed": true,
+    "checks": 24,
+    "receipt": "results/runs/slb6_secondary_DA_v2_20261208/preflight.json"
+  },
+  "running_source_snapshot": "results/runs/slb6_secondary_DA_v2_20261208/source_snapshot.tar.gz",
+  "temperature_prior": {
+    "distribution": "log-uniform",
+    "lower_K": 3000.01,
+    "upper_K": 39999.9,
+    "prior_q16_q50_q84_K": [
+      4540.592159402612,
+      10954.455714411375,
+      26428.29300370107
+    ]
+  },
+  "primary_only_temperature_q16_q50_q84_K": [
+    4460.2003558549895,
+    10310.597218026382,
+    24869.43448452555
+  ],
+  "requested_publication": {
+    "figure": "Replace Figure 2 using the current Figure 3 layout after convergence.",
+    "push": "Code and manuscript figure updates authorized by the user.",
+    "text_scope": "The user explicitly approved updating Figure 2 caption only. Main manuscript prose and Table 1 must remain unchanged."
+  }
+}

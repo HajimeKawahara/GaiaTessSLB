@@ -26,14 +26,11 @@ def reproduce(task, out):
         figure.OUT = pixels.OUT = out
         figure.main()
     elif task == 'figure2':
-        from scripts.figures import plot_slc6_orbit_inset as figure
-        source = figure.DEST
-        names = ['analysis.json', 'joint_fit_pulsedip.json', 'joint_fit_primary_points.csv',
-                 'joint_fit_primary_bins.csv', 'joint_fit_pulsedip_components.csv',
-                 'epoch_astrometry_fit.csv', 'epoch_rv_fit.csv', 'joint_fit_model_bands.npz']
-        copy_inputs(source, out, names)
-        figure.DEST = out
-        figure.main()
+        from scripts.figures import slb6_secondary as figure
+        copy_inputs(figure.OUT, out, [figure.STEM + suffix for suffix in
+                    ('.json', '_display.npz', '_sky_display.npz', '_sky.csv', '_sky_constraints.csv')])
+        figure.OUT = out
+        figure.plot()
     elif task == 'figure3':
         from scripts.figures import slb5_orbit_inset as figure
         copy_inputs(figure.OUT, out, [figure.STEM + suffix for suffix in

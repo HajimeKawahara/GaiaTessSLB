@@ -1,0 +1,165 @@
+{
+  "scope": "Mechanical directory, import and provenance updates only; numerical model functions are preserved. Both historical and current checksums must match.",
+  "snapshot": "mceg/history/top_level_cleanup_20261208/source.tar.gz",
+  "snapshot_sha256": "8428babba65651486499102f916ca88a06e74fca46b944ba525bace0f0a84ded",
+  "support_sha256": {
+    "scripts/common/source_layout.py": "6c75588e6a2c1999aecce03184a758514d9d1741debdc8b3256e035d3b3c5d5e"
+  },
+  "files": {
+    "README.md": {
+      "new": "README.md",
+      "before_sha256": "f4725af2bda8e010c61210b42d6a7697d75f96d567e96ec7743717460e4ae217",
+      "after_sha256": "f2e8346def9bc66f3e0e2e36ae187880938e616b32e672505703f9e50618a7a2"
+    },
+    "README_pixels.md": {
+      "new": "scripts/pixels/README.md",
+      "before_sha256": "f8b20ec710a34310cfe0a1dada3422e696a3499aa5cb2285453e775311751415",
+      "after_sha256": "4184e78cd1773340d0521c0eb4d95a3f401f9e6b1fe119552b067d20cd180b42"
+    },
+    "extend_slc6.py": {
+      "new": "scripts/fitting/extend_slc6.py",
+      "before_sha256": "ae5fed8a3755d78f27a8c66937df8b3b3bbeb68f28b1ceb5cf0e8360c3ed4b81",
+      "after_sha256": "937e05f99f5c01e09da0252992c8bb23978f77ab69ce02a9621ab59219c02625"
+    },
+    "nuts_transfer_files.txt": {
+      "new": "mceg/history/top_level_cleanup_20261208/nuts_transfer_files.txt",
+      "before_sha256": "2d6995ea4af22e76b4dbb9d32bf3318d88f28cda058b1ae2b81642e244ddff85",
+      "after_sha256": "2d6995ea4af22e76b4dbb9d32bf3318d88f28cda058b1ae2b81642e244ddff85"
+    },
+    "requirements-cuda12.txt": {
+      "new": "requirements/cuda12.txt",
+      "before_sha256": "2f02b3344dc2915e6bd75ba1270131bbcfcf631536c1bb2fd82ca5e55f9b5c3e",
+      "after_sha256": "dddb73447831446a6616facacda2b52bd64aeca97ffaa1d3faba6a0673cebf39"
+    },
+    "requirements-figures.txt": {
+      "new": "requirements/figures.txt",
+      "before_sha256": "8ea0f0c356dceb8832a4fe48fb7c53b0eb9048733e77973c5a3b353afdac0c77",
+      "after_sha256": "8e431446e8db99d1263fb6de7cb210e6a44cd5d929abdbe850763ce339001262"
+    },
+    "requirements-original.txt": {
+      "new": "requirements/original.txt",
+      "before_sha256": "d2ec562d60c36e67ede7daec0b6bbfe815282802493d2811737c35d05ebd37c1",
+      "after_sha256": "d2ec562d60c36e67ede7daec0b6bbfe815282802493d2811737c35d05ebd37c1"
+    },
+    "requirements-pixels.txt": {
+      "new": "requirements/pixels.txt",
+      "before_sha256": "3448d31fdb1c9c217266326565caca0b200ede95146ca02d76795c2c3688bb4d",
+      "after_sha256": "3448d31fdb1c9c217266326565caca0b200ede95146ca02d76795c2c3688bb4d"
+    },
+    "requirements.txt": {
+      "new": "requirements/base.txt",
+      "before_sha256": "aa25dd64d8944cdc0935bb07fd44ee58b27c79a2687cdada65969163d2e9ffdf",
+      "after_sha256": "acca63888d8b388518b5bbc5b7878946567991a40b71171f973d07edbe9bb52b"
+    },
+    "run_nuts.sh": {
+      "new": "scripts/fitting/run_nuts.sh",
+      "before_sha256": "2bcb6678aa87b622e05e5d1741e2f1919b47322cb19b86aeecde97a5eb8df10d",
+      "after_sha256": "414ba8f2c210d9566b571e7a75e83ebc1f2cded1ad4dffc4b13cf964729dd680"
+    },
+    "run_results.sh": {
+      "new": "scripts/figures/run_results.sh",
+      "before_sha256": "c92bc10cbee10a728012baff1a3748cb7cd300c8e762ac2fbabdae3d59e8557d",
+      "after_sha256": "2a696b7cc836409a23714485fcb402a98105974a0f6405bd470e054ad870ae54"
+    },
+    "run_slb6_ns.py": {
+      "new": "scripts/fitting/run_slb6_ns.py",
+      "before_sha256": "f79beb9c563cf5138bb268487173091abd04fa8aa4dafa4b543859d4b101eaee",
+      "after_sha256": "6b4922c29334d768c7b141242bf937a6cf9f02e8330b263c57f67f9f19569374"
+    },
+    "run_slc6_nuts.sh": {
+      "new": "scripts/fitting/run_slc6_nuts.sh",
+      "before_sha256": "0a81fead5565fb139073a9330ddd4028c0db43163a124b89c7a688cc392beb8a",
+      "after_sha256": "ed5e7f156fd94767187fe67ec375377f4c8997dfbbca3d59f34c262cd4baf1c0"
+    },
+    "scripts/figures/plot_slc6_orbit_inset.py": {
+      "new": "scripts/figures/plot_slc6_orbit_inset.py",
+      "before_sha256": "42cd9f0e21c189a448bd794a45724fe38ed336df95b3f0a13e93097bf3f9d6a4",
+      "after_sha256": "5b8887daae74972b8adcc6751a71722cd02cfe997b2049afa416123897c28331"
+    },
+    "scripts/figures/plot_slc6_pulsedip.py": {
+      "new": "scripts/figures/plot_slc6_pulsedip.py",
+      "before_sha256": "79593234cf33465dc4839373796eeb90a1a0af7fcce33f8aab36df4c35f4ce27",
+      "after_sha256": "3ca3212873aa1a22da037b219769fbaf15b5cf56e3329ee26293e7154a5be6d0"
+    },
+    "scripts/figures/slb5_manuscript.py": {
+      "new": "scripts/figures/slb5_manuscript.py",
+      "before_sha256": "8f4c105f83657decbbf293b67a6f7f7f6c52019695690390b2cf9843da5d06e8",
+      "after_sha256": "ad326546733e4f9ddbb5b19f83bd6151177d08e4db4ddf5539e72ab13a3fc7c7"
+    },
+    "scripts/figures/slb5_orbit_inset.py": {
+      "new": "scripts/figures/slb5_orbit_inset.py",
+      "before_sha256": "2eaa067a22967e5f33799ca54c553f556d53ad945ce63eb6655f41a3bbe2ab7a",
+      "after_sha256": "9cfe2fe97836b036529d873570d06bddee82924ab86256ea4b66cda43ad80c8d"
+    },
+    "scripts/fitting/README.md": {
+      "new": "scripts/fitting/README.md",
+      "before_sha256": "58cad1ba9599e492eb1b019b5c44d3bfd01ba63b2613c36605905e01b169bb3c",
+      "after_sha256": "2e0926e4785b50e412a9116623269a824d50805308b4d5fe27a630fbed522c9c"
+    },
+    "scripts/fitting/analyze.py": {
+      "new": "scripts/fitting/analyze.py",
+      "before_sha256": "60a6b9074669ac03f522a9e4f6822a6571ebee0660c2572ca909b2ef92a04987",
+      "after_sha256": "ad94ecf62ec978d28afc763ff154696be25eaf050c3af04605386990499a9b1a"
+    },
+    "scripts/fitting/analyze_slb6_ns.py": {
+      "new": "scripts/fitting/analyze_slb6_ns.py",
+      "before_sha256": "63cdaee227047df530582b769db791cc11c04ec7f9f15ef84527099d48dabea8",
+      "after_sha256": "cbc21df1a27721294d1b29363b422d3c7499a135b1413165ff17caf3becc0bef"
+    },
+    "scripts/fitting/analyze_slc6.py": {
+      "new": "scripts/fitting/analyze_slc6.py",
+      "before_sha256": "d073f306a4fa2f5176bc5cba5c0a8c7e742032f3bb31fa46c974577b5ec109f1",
+      "after_sha256": "16eabf6a56e279ced5a53882decac67c0c5fca1a3540799f6414b9d19fd0b879"
+    },
+    "scripts/fitting/run.py": {
+      "new": "scripts/fitting/run.py",
+      "before_sha256": "91d969a4331a9771c6b9dda676447b359fc2f4b78c1e24b5fd1d62fb326b1e99",
+      "after_sha256": "4a7b84a9b64236d80cd79aa2df4edc64554dcde0f7311487fe9bccf47144e213"
+    },
+    "scripts/search/README.md": {
+      "new": "scripts/search/README.md",
+      "before_sha256": "99a2bd39c751226a67fa9406b9df1f4d9df552b622afd2b21ed85600fb7d3adc",
+      "after_sha256": "c9481c58024b3044a055a3222197eaf76a4ecde1ccab527b16f0b1759dde62d5"
+    },
+    "scripts/validate_reproduction.py": {
+      "new": "scripts/validate_reproduction.py",
+      "before_sha256": "0657fc2aa4f63838a4089e9246c68e8283b2b9ef172c8ec2da8e2f410d206d2d",
+      "after_sha256": "1d3a6689e96682811463ca742f08f9004890c15519b4c222856105343d6295b4"
+    },
+    "slb5_epochs/analyze.py": {
+      "new": "slb5_epochs/analyze.py",
+      "before_sha256": "5577d898d573a47d10f40650093ab4c7a508c0a49051ccad9436fc3611b66bd6",
+      "after_sha256": "af85a35454348c3ee0afafc39558a1990575ef66b971cce0429af4311396e490"
+    },
+    "slb5_epochs/finalize.py": {
+      "new": "slb5_epochs/finalize.py",
+      "before_sha256": "62efbf6012de92254ea95975fec9eeb3903d59dc6c99f958698fc47e94d9ae8f",
+      "after_sha256": "8d0868649e93fbec91b35fd4217c8b054756605cbbe6b8300d09f5c5deb02062"
+    },
+    "slb5_epochs/likelihood.py": {
+      "new": "slb5_epochs/likelihood.py",
+      "before_sha256": "81a496678d41599a33ee9d825d1a65f72b0655803e82209bb0a2628c9578ce6b",
+      "after_sha256": "b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432"
+    },
+    "slb5_epochs/run.py": {
+      "new": "slb5_epochs/run.py",
+      "before_sha256": "ecd568a63d7c3f6d3602221ff01d39fabeb655f80391f1792654e03d9b7ce153",
+      "after_sha256": "d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1"
+    },
+    "slb6_ns.py": {
+      "new": "slc6/ns.py",
+      "before_sha256": "4204a5f47fa70aad62347bfa04a973a071874b8024d12618e2700001dadc3f63",
+      "after_sha256": "39a629aa92a5efbaabf1e8eef0f9aa07c7e3f415aee3f4042c70523dd31e5b04"
+    },
+    "slc6/run.py": {
+      "new": "slc6/run.py",
+      "before_sha256": "30ce3546fc1d370471357b1a9b4f90a95e2cc97015fa1eb0084e72e5e1022a6a",
+      "after_sha256": "22856c7cdb8e9272a4a55fd32bde08f0a0ce04b2a2972225513d19e839f7e688"
+    },
+    "slc6_parallel_ou.py": {
+      "new": "slc6/parallel_ou.py",
+      "before_sha256": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+      "after_sha256": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e"
+    }
+  }
+}

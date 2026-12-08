@@ -17,6 +17,8 @@ from . import model
 from joint_slb import jax_model as original
 from joint_slb.jax_fit import JaxJointLikelihood
 from joint_slb.model import EPOCH
+from slc6.run import source_hashes as wd_source_hashes
+from scripts.common.source_layout import verify_recorded_source, verify_sources
 
 
 def write(path,value):
@@ -24,9 +26,8 @@ def write(path,value):
 
 
 def source_hashes():
-    paths=[*[ROOT/'slb5_epochs'/n for n in ['__init__.py','data.py','atmosphere.py','model.py','likelihood.py','run.py']],*sorted((ROOT/'joint_slb').glob('*.py')),
-           *sorted((ROOT/'slc6').glob('*.py')),ROOT/'slc6_parallel_ou.py']
-    return {str(p.relative_to(ROOT)):sha(p) for p in paths}
+    paths=[*[ROOT/'slb5_epochs'/n for n in ['__init__.py','data.py','atmosphere.py','model.py','likelihood.py','run.py']],*sorted((ROOT/'joint_slb').glob('*.py'))]
+    return {**wd_source_hashes(), **{str(p.relative_to(ROOT)):sha(p) for p in paths}}
 
 
 def preflight(like,p,vg):
@@ -113,7 +114,7 @@ def main():
         max_samples=args.max_samples,oversample=args.oversample,order=40,seed=args.seed,target_accept=.95,max_tree_depth=10)
     print('RUNTIME',runtime,flush=True);vg=jax.jit(jax.value_and_grad(like.potential));started=time.monotonic();previous=0.;streak=0
     if args.resume:
-        run=json.loads(Path(str(prefix)+'_summary.json').read_text());assert run['source_sha256']==hashes
+        run=json.loads(Path(str(prefix)+'_summary.json').read_text());verify_sources(run['source_sha256'], current=hashes)
         assert run['input_manifest_sha256']==inputhash
         with np.load(str(prefix)+'_samples.npz') as a:payload={k:a[k].copy() for k in a.files}
         with Path(str(prefix)+'_state.pkl').open('rb') as f:state=jax.device_put(pickle.load(f))
@@ -129,7 +130,7 @@ def main():
         if Path(str(prefix)+'_samples.npz').exists():raise FileExistsError('Existing samples; use --resume')
         definition=json.loads((out/'fit_definition.json').read_text())
         for name,digest in definition['source_sha256'].items():
-            if name!='slb5_epochs/run.py':assert sha(ROOT/name)==digest,name
+            if name!='slb5_epochs/run.py':verify_recorded_source(name,digest)
         assert definition['input_manifest_sha256']==inputhash
         assert definition['configuration']['oversample']==args.oversample
         assert json.loads((out/'preflight.json').read_text())['all_passed']

@@ -20,6 +20,7 @@ from slb5_epochs.likelihood import Likelihood
 from slb5_epochs import model
 from slb5_epochs.analyze import batch,phot_condition,ast_condition,quantiles
 from slc6.likelihood import transit_whiten
+from scripts.common.source_layout import verify_sources
 
 OUT=ROOT/'results/doc_slb6_slb5_20261208'
 STEM='tic272090787_joint_fit_pulsedip_epochs'
@@ -41,7 +42,7 @@ def prepare():
     folder=FIT/'full_DA';analysis=json.loads((folder/'analysis.json').read_text())
     run=json.loads((folder/'nuts_gpu_summary.json').read_text())
     assert run['status']=='complete' and run['diagnostics']['passes_scoped_thresholds']
-    for name,digest in run['source_sha256'].items():assert sha(ROOT/name)==digest,name
+    verify_sources(run['source_sha256'])
     assert sha(folder/'nuts_gpu_samples.npz')==analysis['samples_sha256']
     data=load_data(True);like=Likelihood(data,'DA');keys=like.transform.keys
     with np.load(folder/'nuts_gpu_samples.npz') as a:flat={k:a[k].ravel().copy() for k in keys}

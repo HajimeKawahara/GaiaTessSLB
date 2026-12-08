@@ -1,0 +1,7 @@
+{
+  "recorded_at_utc": "2026-12-08T10:27:30.222362+00:00",
+  "status": "superseded_during_warmup",
+  "retained_checkpoint_draws_per_chain": 0,
+  "replacement": "results/runs/slb6_secondary_DA_v4_20261208",
+  "reason": "Fixed local Hessian metric produced slow exploration. A complete 300-warmup/30-draw single-chain dense-adaptation probe had mean32.6 steps, acceptance0.943 and no divergences/depth hits. Adopt standard dense adaptation in full four-chain warmup; physics, data, initial point and stopping rules unchanged. Probe draws and incomplete v3 warmup are never included in the final posterior."
+}

@@ -1,0 +1,157 @@
+{
+  "all_passed": false,
+  "checks": {
+    "all_circular_gradients_finite": true,
+    "all_initial_gradients_finite": true,
+    "all_parameter_gradient_agreement": false,
+    "dense_event_covariance_and_baselines": true,
+    "epoch_data_counts": true,
+    "exposure_quadrature_error_budget": true,
+    "extended_wd_grid_overlap_parity": true,
+    "high_mass_da_model_finite": true,
+    "linear_nuisance_marginalization_dense_parity": true,
+    "no_catalogue_orbit_likelihood": true,
+    "parameter_transform_roundtrip": true,
+    "primary_arrays_unchanged": true,
+    "primary_bb_model_unchanged": true,
+    "primary_kernel_reference_parity": true,
+    "reflection_photometry_invariant": true,
+    "reflection_rv_invariant": true,
+    "secondary_dimming_present": true,
+    "secondary_exposure_quadrature": true,
+    "secondary_reflection_invariant": true,
+    "secondary_windows_added": true,
+    "selected_gradient_finite_difference_agreement": true,
+    "slb5_da_model_recovered_after_rephase": true,
+    "transit_logdet_dense_parity": true,
+    "transit_whitening_dense_parity": true
+  },
+  "details": {
+    "all_parameter_gradient_scaled_errors": {
+      "cosi": 2.3979932415188577e-07,
+      "gamma": 6.560698809810221e-07,
+      "h": 6.898699838780658e-06,
+      "k": 1.9858132603578493e-06,
+      "lambda0": 0.0007711062058095667,
+      "log_astrom_transit": 9.76292960808145e-07,
+      "log_astrom_white": 5.9260022446053323e-08,
+      "log_phot_jitter": 4.758320095624148e-08,
+      "log_red_amp": 3.5563188629262646e-09,
+      "log_red_tau": 6.873249452471605e-08,
+      "log_rv_jitter": 1.4960677942599254e-06,
+      "m1": 8.038969167480846e-08,
+      "m2": 3.5814186591931474e-06,
+      "node": 1.5177922298159618e-07,
+      "parallax": 1.6566281271779282e-07,
+      "period": 9.444248411760725e-06,
+      "q1": 2.035585141946239e-06,
+      "q2": 9.67736403734154e-07,
+      "r1": 9.71827903413929e-06,
+      "t1": 1.278707533858281e-06,
+      "t2": 0.07398146906069666,
+      "third_light": 2.516813987774036e-07
+    },
+    "both_events_exposure_quadrature": [
+      {
+        "cosi": 0.002,
+        "max_ppm": 0.2536237776462613,
+        "weighted_square": 1.3740466219034169e-05
+      },
+      {
+        "cosi": 0.010347701885438439,
+        "max_ppm": 0.23119339798149952,
+        "weighted_square": 1.1528528706571049e-05
+      },
+      {
+        "cosi": 0.03,
+        "max_ppm": 0.0705145343227187,
+        "weighted_square": 1.4335169092582372e-06
+      }
+    ],
+    "dense_event_loglike_absolute_errors": [
+      1.418811734765768e-10,
+      1.418811734765768e-10,
+      8.685674401931465e-11,
+      3.1377567211166024e-11
+    ],
+    "exposure_quadrature_against_61_nodes": [
+      {
+        "cosi": 0.002,
+        "max_abs_ppm": 0.1537355069913815,
+        "noise_weighted_square": 3.919093228862782e-06,
+        "rms_ppm": 0.004867451945671975
+      },
+      {
+        "cosi": 0.016,
+        "max_abs_ppm": 0.08460812783717131,
+        "noise_weighted_square": 1.7599783286953457e-06,
+        "rms_ppm": 0.0032661104471059864
+      },
+      {
+        "cosi": 0.03,
+        "max_abs_ppm": 0.04306009215859774,
+        "noise_weighted_square": 3.7334016002134346e-07,
+        "rms_ppm": 0.00150040615157079
+      }
+    ],
+    "gradient_comparison": {
+      "cosi": {
+        "autodiff": 15.722402406779109,
+        "finite_difference": 15.722413809271528,
+        "relative_difference": 7.252385560233554e-07
+      },
+      "h": {
+        "autodiff": -26.58898134042466,
+        "finite_difference": -26.589247136143964,
+        "relative_difference": 9.996461161913841e-06
+      },
+      "k": {
+        "autodiff": 0.2715336431025221,
+        "finite_difference": 0.27153437258675694,
+        "relative_difference": 7.294842348515296e-07
+      },
+      "lambda0": {
+        "autodiff": -61.63236093324342,
+        "finite_difference": -61.63254656712524,
+        "relative_difference": 3.01195474275425e-06
+      },
+      "log_astrom_transit": {
+        "autodiff": 2.1583708781483395,
+        "finite_difference": 2.158370625693351,
+        "relative_difference": 1.1696552757711802e-07
+      },
+      "log_astrom_white": {
+        "autodiff": -4.098061878513345,
+        "finite_difference": -4.098061617696658,
+        "relative_difference": 6.364391146118382e-08
+      },
+      "m1": {
+        "autodiff": 6.759171894513544,
+        "finite_difference": 6.759172538295387,
+        "relative_difference": 9.524566810746045e-08
+      },
+      "m2": {
+        "autodiff": 1.1784649208767173,
+        "finite_difference": 1.1784642993006855,
+        "relative_difference": 5.274455104644576e-07
+      },
+      "node": {
+        "autodiff": 0.0730167332631724,
+        "finite_difference": 0.07301641744561493,
+        "relative_difference": 3.15817557466902e-07
+      },
+      "parallax": {
+        "autodiff": -0.6922207999539628,
+        "finite_difference": -0.6922207830939441,
+        "relative_difference": 1.686001871448184e-08
+      },
+      "period": {
+        "autodiff": -7.157129168763325,
+        "finite_difference": -7.157132495194673,
+        "relative_difference": 4.6477173582102283e-07
+      }
+    },
+    "initial_compile_seconds": 48.43019562214613
+  },
+  "scope": "Numerical implementation checks for this source snapshot; no statement of astrophysical adequacy or posterior convergence."
+}

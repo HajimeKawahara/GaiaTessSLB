@@ -12,12 +12,13 @@ from scipy.optimize import minimize
 import arviz as az
 from numpyro.infer import MCMC, NUTS
 
-import slb6_ns as ns
+from slc6 import ns
 from slc6.run import save_json as _save_json
 from slc6.model import derived as wd_derived, primary_curve as wd_curve, positions as wd_positions
 from slc6.likelihood import Likelihood as WDLikelihood
 from joint_slb import jax_fit
-from slc6_parallel_ou import parallel_ou
+from slc6.parallel_ou import parallel_ou
+from scripts.common.source_layout import verify_recorded_source, verify_sources
 
 
 def save_json(path, value):
@@ -124,10 +125,10 @@ def main():
     data, wd_run = ns.checked_data()
     benchmark = json.loads((ns.WD_OUT/'parallel_ou_benchmark.json').read_text())
     for name,digest in benchmark['source_sha256'].items():
-        if name!='slc6/run.py': assert ns.sha(ns.ROOT/name)==digest,name
+        if name!='slc6/run.py': verify_recorded_source(name,digest)
     jax_fit.ou_whiten = parallel_ou
     like = ns.Likelihood(data,15,40)
-    hashes = {**ns.source_hashes(),'run_slb6_ns.py':ns.sha(__file__)}
+    hashes = {**ns.source_hashes(),str(Path(__file__).resolve().relative_to(ns.ROOT)):ns.sha(__file__)}
     runtime = dict(backend=jax.default_backend(),devices=[str(d) for d in jax.devices()],
                    device_kinds=[d.device_kind for d in jax.devices()],
                    versions={k:importlib.metadata.version(k) for k in ['jax','jaxlib','numpyro','jaxoplanet','numpy','scipy','arviz']})
@@ -141,7 +142,7 @@ def main():
     streak = 0
     if args.resume:
         run = json.loads(Path(str(prefix)+'_summary.json').read_text())
-        assert run['source_sha256']==hashes
+        verify_sources(run['source_sha256'], current=hashes)
         assert run['runtime']==runtime
         with np.load(str(prefix)+'_samples.npz') as archive:
             payload = {k:archive[k].copy() for k in archive.files}

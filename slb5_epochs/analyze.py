@@ -15,6 +15,7 @@ from matplotlib.lines import Line2D
 from .data import OUT,ROOT,TREF,load_data,save,sha
 from .likelihood import Likelihood
 from . import model
+from scripts.common.source_layout import verify_sources
 
 
 def quantiles(values,weights=None):
@@ -183,7 +184,7 @@ def main():
     data=load_data(args.case.startswith('full'));like=Likelihood(data,args.case.split('_')[1]);keys=like.transform.keys
     with np.load(out/'nuts_gpu_samples.npz') as archive:
         chain={k:archive[k].copy() for k in keys};flat={k:v.ravel() for k,v in chain.items()}
-    for name,digest in run['source_sha256'].items():assert sha(ROOT/name)==digest,name
+    verify_sources(run['source_sha256'])
     derived=batch(lambda p:model.derived(p,like.atmosphere),flat)
     negative=batch(lambda p:jax.nn.softmax(like.astrometry_loglikes(p))[1],flat)
     summaries={k:quantiles(v) for k,v in {**flat,**derived}.items()}

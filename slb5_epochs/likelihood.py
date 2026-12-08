@@ -6,7 +6,7 @@ from jax.scipy.special import logsumexp
 from joint_slb.fit import SPECS as OLD_SPECS
 from joint_slb import jax_fit
 from slc6.likelihood import Likelihood as EpochBase,transit_whiten,marginal_gaussian
-from slc6_parallel_ou import parallel_ou
+from slc6.parallel_ou import parallel_ou
 from . import model
 from .data import BASE,TREF
 from joint_slb.model import EPOCH
