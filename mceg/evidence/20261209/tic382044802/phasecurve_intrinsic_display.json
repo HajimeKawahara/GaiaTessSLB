@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-12-08T23:08:41.595353+00:00",
+  "status": "validated",
+  "request": "Add the intrinsic curve to Figure 4; order panels as data/models, residuals to the intrinsic model, residuals to the projected model; enlarge in-figure text by 1.5 and preserve the one-column layout. Pull and push the manuscript directly.",
+  "manuscript_baseline": "c1b4abfbfeba6fc1a9adbe121ba2911709226ed3",
+  "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+  "posterior_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+  "implementation": "scripts/followup/slb6_phasecheck/export_intrinsic.py",
+  "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_intrinsic_20261209",
+  "calculation": {
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "source_sha256": "523855378ef11e472238be3f106fa5d55d9c3fb019bdf071e60ae16b42603dd0",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "draws": 256,
+    "curve": "Intrinsic beaming plus ellipsoidal mean on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+    "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+    "checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "no_refitting": true
+    },
+    "products_sha256": {
+      "intrinsic_curve.csv": "c34c6f6a7301849a5cbb425244f95bd162230fee4e773d63b6157ba06e849ce4",
+      "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+    }
+  },
+  "scope": "Only a new display/comparison of the existing posterior. Existing SAP data, projected prediction, selection, posterior, and amplitude diagnostics are unchanged. Both residual panels use the same detrended data, with matching time sampling and bin averaging for each prediction. The intrinsic comparison alone is not a calibrated detection or improved-fit claim.",
+  "display": {
+    "font_scale": 1.5,
+    "caption_font_unchanged": true,
+    "panel_order": [
+      "data and both predictions",
+      "data minus intrinsic",
+      "data minus projected"
+    ],
+    "shared_residual_limits": true,
+    "minimum_sectors_per_bin": 20
+  },
+  "manuscript_changes": "Figure 4 caption and plot only; all body text and numerical results remain as in the pulled Overleaf version."
+}

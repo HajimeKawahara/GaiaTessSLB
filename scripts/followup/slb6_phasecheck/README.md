@@ -166,3 +166,20 @@ are retained; the tiny WD beaming coefficient still uses a blackbody.
 Only the fixed-prediction comparison and its residuals appear in the updated
 manuscript Figure 4. The separate amplitude diagnostics remain in the saved
 products and are summarized in the text.
+
+To also export the intrinsic curve before crowding dilution and trend removal:
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv-nuts/bin/python \
+  -m scripts.followup.slb6_phasecheck.export_intrinsic \
+  --input-manifest results/compact_pilot_20261207/tic382044802/phasecheck_secondary_inputs_20261209/input_sources.json \
+  --products results/compact_pilot_20261207/tic382044802/phasecheck_secondary_20261209 \
+  --outdir results/compact_pilot_20261207/tic382044802/phasecheck_intrinsic_20261209
+```
+
+`intrinsic_curve.csv` gives the smooth prediction on a dense phase grid.
+`intrinsic_fold.csv` averages the same prediction over the actual observing
+times and phase-bin weights for residuals against the existing detrended SAP
+data. Its errors are standard errors of the corresponding sector residual
+means. The exporter verifies that the original data and projected prediction
+are reproduced; it does not refit the orbit or amplitudes.
