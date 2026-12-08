@@ -8,6 +8,7 @@ from slb5_epochs.data import ROOT, OUT as FIT, save, sha
 SLB6 = ROOT/'results/compact_pilot_20261207/tic382044802'
 DISPLAY = ROOT/'results/doc_slb6_slb5_20261208'
 REFERENCE = ROOT/'data/reference/doc_slb6_20261208'
+SECONDARY = ROOT/'results/runs/slb6_secondary_DA_v4_20261208'
 
 def q(values):
     a=np.quantile(values,[.16,.5,.84]);return dict(median=float(a[1]),minus=float(a[1]-a[0]),plus=float(a[2]-a[1]))
@@ -22,15 +23,24 @@ def slb6_summary(path):
     a=json.loads(path.read_text());return {r['parameter']:dict(median=r['median'],minus=r['median']-r['p16'],plus=r['p84']-r['median']) for r in a['parameters']+a['derived']}
 
 
+def secondary_summary():
+    extra=json.loads((SECONDARY/'manuscript_numbers.json').read_text())
+    for name,digest in {**extra['input_sha256'],**extra['source_sha256']}.items():
+        assert sha(ROOT/name)==digest, name
+    posterior=json.loads((SECONDARY/'analysis.json').read_text())['posterior']
+    return {k:{field:v[field] for field in ['median','minus','plus']}
+            for k,v in {**posterior,**extra['posterior']}.items()}
+
+
 def generate(outdir):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     previous = json.loads((REFERENCE/'tables/tic382044802_wd_ns_provenance.json').read_text())
     kept = {r['parameter']:r for r in previous['rows']}
-    wdpath=SLB6/'joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/analysis.json'
+    wdpath=SECONDARY/'analysis.json'
     nspath=SLB6/'joint_primary_epochs_ns/analysis/analysis.json'
-    summaries=[slb6_summary(wdpath),slb6_summary(nspath),json.loads((FIT/'full_DA/analysis.json').read_text())['posterior']]
-    sample_paths=[SLB6/'joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz',
+    summaries=[secondary_summary(),slb6_summary(nspath),json.loads((FIT/'full_DA/analysis.json').read_text())['posterior']]
+    sample_paths=[SECONDARY/'nuts_gpu_samples.npz',
                   SLB6/'joint_primary_epochs_ns/nuts_gpu_ns_samples.npz',FIT/'full_DA/nuts_gpu_samples.npz']
     for s,path in zip(summaries,sample_paths):
         with np.load(path) as a:
@@ -49,10 +59,10 @@ def generate(outdir):
     for key,label,decimals in config:
         values=[];cells=[]
         for j,s in enumerate(summaries):
-            missing=(j<2 and key in ['t1','t2','secondary_depth_ppm']) or (j==1 and key=='rwd_solar')
+            missing=j==1 and key in ['t1','t2','secondary_depth_ppm','rwd_solar']
             value=None if missing else s[key];values.append(value)
             cell='' if missing else tex(value,decimals)
-            if j<2 and key in kept:cell=kept[key]['wd_tex' if j==0 else 'ns_tex']
+            if j==1 and key in kept:cell=kept[key]['ns_tex']
             cells.append(cell)
         body.append(label+' & '+' & '.join(cells)+r' \\')
         rows.append(dict(parameter=key,label_tex=label,slb6_wd_tex=cells[0],slb6_ns_tex=cells[1],slb5_wd_tex=cells[2],
@@ -82,7 +92,7 @@ Quantity & WD+MS & NS+MS & WD+MS \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\parbox{0.98\textwidth}{\footnotesize\textit{Notes.} $G$ and $T$ are the catalogue \gaia\ and TIC magnitudes. The F/G classes are approximate temperature-based descriptions, consistent with the dwarf sequence of \citet{PecautMamajek2013}; no measured MK subtype is assigned. The orbital semimajor axis $a$ is the relative separation, and $d=1000/\varpi$ is evaluated for each joint-fit draw with $\varpi$ in mas. The inclination is reported as its absolute offset from edge-on because both signs of $\cos i$ are retained. Temperatures and secondary depth are left blank for SLB6 because they are not measured by its primary-only fit; the SLB5 primary temperature remains dominated by its TIC prior. WD radii follow the adopted CO-core, thick-H cooling relation. The NS-radius ellipsis denotes neglected occultation, not a measured zero radius. Primary peaks are averaged over a 10-minute exposure.}
+\parbox{0.98\textwidth}{\footnotesize\textit{Notes.} $G$ and $T$ are the catalogue \gaia\ and TIC magnitudes. The F/G classes are approximate temperature-based descriptions, consistent with the dwarf sequence of \citet{PecautMamajek2013}; no measured MK subtype is assigned. The orbital semimajor axis $a$ is the relative separation, and $d=1000/\varpi$ is evaluated for each joint-fit draw with $\varpi$ in mas. The inclination is reported as its absolute offset from edge-on because both signs of $\cos i$ are retained. Temperatures and secondary depth are left blank for the SLB6 NS+MS model; the primary temperatures remain dominated by their catalogue priors. WD radii follow the adopted CO-core, thick-H cooling relation. The NS-radius ellipsis denotes neglected occultation, not a measured zero radius. Primary peaks are averaged over a 10-minute exposure.}
 \end{table*}'''
     table=head+catalog_tex+'\n'+r'\midrule'+'\n'+r'\multicolumn{4}{l}{\textit{Joint fit and derived quantities}} \\'+'\n'+'\n'.join(body)+tail
     (outdir/'joint_system_parameters.tex').write_text(table+'\n')
@@ -94,15 +104,17 @@ Quantity & WD+MS & NS+MS & WD+MS \\
             writer.writerow(dict(parameter=row['parameter'],label_tex=row['label_tex'],
                 slb6_wd_tex=row['slb6'],slb6_ns_tex=row['slb6'],slb5_wd_tex=row['slb5']))
         writer.writerows({k:row[k] for k in fields} for row in rows)
-    sources = [wdpath,nspath,FIT/'full_DA/analysis.json',*sample_paths,
+    sources = [wdpath,nspath,FIT/'full_DA/analysis.json',*sample_paths,SECONDARY/'manuscript_numbers.json',
         DISPLAY/'slb5_derived_for_table.npz',REFERENCE/'tables/tic382044802_wd_ns_provenance.json',
         SLB6.parent/'gaia_parameters.csv',ROOT/'data/raw/mast/tic_4763604543604790272.json',
         ROOT/'results/full_sample/candidate_272090787/star_parameters.json']
     save(outdir/'joint_system_parameters.json',dict(table='Table 1',
         columns=['SLB6 WD+MS','SLB6 NS+MS','SLB5 DA WD+MS'],rows=rows,catalogue_rows=catalog,
         input_sha256={str(p.relative_to(ROOT)):sha(p) for p in sources},source_sha256=sha(__file__),
-        formatting_reference='Preserve the adopted SLB6 numeric formatting; recompute posterior quantiles and derived distances.'))
+        formatting_reference='Update SLB6 WD from the secondary-inclusive DA posterior; preserve SLB6 NS, SLB5 and catalogue cells.'))
     expected = list(csv.DictReader((REFERENCE/'tables/joint_system_parameters.csv').open()))
     actual = list(csv.DictReader((outdir/'joint_system_parameters.csv').open()))
-    if actual != expected:
-        raise AssertionError('Table 1 differs from the manuscript baseline')
+    assert len(actual)==len(expected)
+    for a,b in zip(actual,expected):
+        assert {k:v for k,v in a.items() if k!='slb6_wd_tex'} == {k:v for k,v in b.items() if k!='slb6_wd_tex'}
+        if a['parameter'] in [r['parameter'] for r in catalog]:assert a==b

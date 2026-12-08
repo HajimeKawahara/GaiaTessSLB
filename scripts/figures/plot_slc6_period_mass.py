@@ -107,7 +107,7 @@ def draw(points, zoom=False):
         "KIC 8145411":("SLB4", (.38, 320)),
         "KOI 3278":("KOI-3278", (.41, 43)),
         old.TARGET_NAME:("TIC 272090787\n(SLB5)", (.79, 80)),
-        NAME:("TIC 382044802\n(SLB6; this work)", (.94, 48)),
+        NAME:("TIC 382044802\n(SLB6)", (.94, 48)),
     }
     if zoom:
         labels.update({"KIC 3835482":("SLB1", (.76, 900)),
@@ -116,7 +116,7 @@ def draw(points, zoom=False):
                        "KIC 8145411":("SLB4", (.48, 300)),
                        "KOI 3278":("KOI-3278", (.46, 65)),
                        old.TARGET_NAME:("TIC 272090787\n(SLB5)", (.73, 90)),
-                       NAME:("TIC 382044802\n(SLB6; this work)", (.93, 43))})
+                       NAME:("TIC 382044802\n(SLB6)", (.93, 43))})
     elif "IK Peg" in lookup:
         old.label(ax, lookup["IK Peg"], "IK Peg", (1.16, 33))
     for name, (text, xy) in labels.items():

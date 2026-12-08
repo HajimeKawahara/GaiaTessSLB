@@ -1,0 +1,61 @@
+{
+  "run": "results/runs/slb6_secondary_DA_v4_20261208",
+  "chains": 4,
+  "draws_per_chain": 2000,
+  "posterior": {
+    "primary_peak_10min_ppm": {
+      "median": 302.25935622847766,
+      "minus": 17.65622448338371,
+      "plus": 18.213932330962677,
+      "q16": 284.60313174509395,
+      "q84": 320.47328855944033,
+      "q025": 267.9896450772016,
+      "q975": 337.68715340261025,
+      "q95": 332.05948775677183
+    },
+    "distance_pc": {
+      "median": 231.0271711057726,
+      "minus": 1.0860379349545042,
+      "plus": 1.076336214390892,
+      "q16": 229.9411331708181,
+      "q84": 232.1035073201635,
+      "q025": 228.96297163406206,
+      "q975": 233.18518489946592,
+      "q95": 232.83440350087466
+    },
+    "absolute_tilt_from_edge_on_deg": {
+      "median": 0.6220877128788487,
+      "minus": 0.32350239667417346,
+      "plus": 0.22237893449141033,
+      "q16": 0.2985853162046752,
+      "q84": 0.844466647370259,
+      "q025": 0.05533895463175239,
+      "q975": 1.0206694076878822,
+      "q95": 0.9679084849890204
+    },
+    "periastron_equivalent_period_days": {
+      "median": 21.48098753909601,
+      "minus": 0.18148794406259583,
+      "plus": 0.14776128506475672,
+      "q16": 21.299499595033414,
+      "q84": 21.628748824160766,
+      "q025": 21.120056343327867,
+      "q975": 21.688031117495843,
+      "q95": 21.676772330067884
+    }
+  },
+  "mass_correlation": 0.9937071764344221,
+  "primary_peak_definition": "DA total light curve at apparent primary conjunction, averaged over a 10-minute exposure with the fitted quadrature; all retained draws.",
+  "input_sha256": {
+    "results/runs/slb6_secondary_DA_v4_20261208/analysis.json": "1b40ad453e3a0bb31571d9d48de04b6a8ba13a9d03ac1b33c7ba15db34703b39",
+    "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_summary.json": "2f3a73219652204627be6dd3c6b9e5af9d91bbfa4423273cdabd108840b5029e",
+    "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+    "results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6"
+  },
+  "source_sha256": {
+    "scripts/fitting/summarize_slb6_manuscript.py": "bc77ed920e78ea2173f388f54d3342628836965484d6b04810bc7820276f27b8",
+    "scripts/fitting/analyze_slb6_secondary.py": "7e871667a7283d35b5d400ed450a3503f360aba3c0e17e0363cbc031e0f239de",
+    "slb5_epochs/analyze.py": "af85a35454348c3ee0afafc39558a1990575ef66b971cce0429af4311396e490"
+  },
+  "sampling_sources_verified": 34
+}

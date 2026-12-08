@@ -12,17 +12,16 @@ in [MCEG](mceg/README.md).
 | --- | --- | --- |
 | SLB6 pixels | Individual PRF centroids, 35 events and 2345 injections | Figure 1 |
 | SLB5 pixels | 10 primary and 7 secondary PRF events, 1139 injections | Contamination discussion and saved diagnostics |
-| SLB6 WD+MS | 40 primary + 36 secondary PDCSAP events, epoch RV + epoch AL, DA WD | Figure 2 |
-| SLB6 WD+MS numerical reference | Primary-only TESS + epoch RV + epoch AL, blackbody WD | Table 1; Figure 4 |
-| SLB6 NS+MS | Same data, dark pointlike companion | Table 1 |
+| SLB6 WD+MS | 40 primary + 36 secondary PDCSAP events, epoch RV + epoch AL, DA WD | Figure 2; Table 1; Figure 5 |
+| SLB6 NS+MS | Primary-only TESS + epoch RV + epoch AL, dark pointlike companion | Table 1 |
 | SLB5 WD+MS | `full_DA`: 11 primary + 6 secondary windows, epoch RV + epoch AL | Figure 3; Table 1 |
-| Compact mass–period comparison | Adopted SLB6 WD and SLB5 DA posteriors, frozen comparison sample | Figure 4 |
+| Compact mass–period comparison | Adopted SLB6 WD and SLB5 DA posteriors, frozen comparison sample | Figure 5 |
 
 The pixel and fitting selections serve different purposes and have different
-event counts. Figure 2 uses the secondary-inclusive DA fit. Table 1 and the
-SLB6 point in Figure 4 retain the earlier primary-only WD posterior; the
-figure update does not revise those numbers. The SLB6 mass remains conditional
-on the WD model. The earlier SLB5 catalogue-summary fit is a historical comparison.
+event counts. Figure 2, Table 1 and the SLB6 point in Figure 5 use the
+secondary-inclusive DA posterior. The SLB6 mass remains conditional on the WD
+model. The original primary-only posterior remains available for the separate
+SAP prediction check. The earlier SLB5 catalogue-summary fit is a historical comparison.
 
 ## Reproduce the saved figures and table
 
@@ -34,7 +33,7 @@ python3.12 -m venv .venv-figures
 SLB_PYTHON=.venv-figures/bin/python bash run_results.sh all
 ```
 
-This generates Figures 1–4, Table 1 (CSV/JSON/TeX), and the SLB5 pixel figures
+This generates Figures 1–3 and 5, Table 1 (CSV/JSON/TeX), and the SLB5 pixel figures
 under `results/reproduced/`, using the CPU and saved inputs. It does not start
 sampling or download data. Each task records its generated-file hashes.
 Choose a new output directory for another run:
@@ -44,8 +43,9 @@ SLB_PYTHON=.venv-figures/bin/python bash run_results.sh figure4 --outdir results
 ```
 
 Tasks are `figure1`, `figure2`, `figure3`, `figure4`, `table1`, `pixels-slb5`,
-and `all`. Existing output directories are rejected. Figures 2 and 3 retain the
-correlated-noise realization and include the adopted sky-orbit insets.
+and `all`. The historical task name `figure4` produces the period–mass plot,
+now Figure 5 in the manuscript. Existing output directories are rejected.
+Figures 2 and 3 retain the correlated-noise realization and include the adopted sky-orbit insets.
 The generators do not require a sibling manuscript checkout or edit its text.
 
 ## Refit or recompute pixels
@@ -68,7 +68,7 @@ separate from saved-result figure reproduction.
 
 - `scripts/pixels/`: image preparation, PRF fits, injections and diagnostics.
 - `scripts/fitting/`: fit entry points, posterior analysis and epoch retrieval.
-- `scripts/figures/`: manuscript renderers, Table 1 and Figure 4.
+- `scripts/figures/`: manuscript renderers, Table 1 and Figure 5.
 - `scripts/search/`: survey selection, search and candidate review.
 - `scripts/followup/`: supplemental SED, radio, secondary and beaming checks.
 - `scripts/common/`: archive clients and shared pulse-search utilities.
