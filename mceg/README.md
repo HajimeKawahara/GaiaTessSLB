@@ -15,7 +15,7 @@ subsequent adoption is identified here without rewriting earlier evidence.
 | SLB6 primary-only reference | [Primary-only epoch fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [original sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Historical results and the original SAP prediction check |
 | SLB6 NS+MS | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Table 1 |
 | SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 2 (lower); Table 1; Figure 4 mass |
-| Compact mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 and SLB5 DA posteriors |
+| WD mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json), [WD mass label](evidence/20261209/figure4_wd_mass_label.json) | Figure 4; SLB6 and SLB5 DA posteriors |
 | WD cooling ages | [Mass--temperature propagation](evidence/20261209/wd_cooling_age.json), [provisional comparison and layout](evidence/20261209/age_comparison.json), [fitted isochrone ages adopted in the manuscript](evidence/20261209/isochrone_manuscript.json) | Figure 5; Table 1; SLB5 and SLB6 cooling ages |
 
 SLB6 WD adopts `slb6_secondary_DA_v4_20261208` (2000 draws per chain);

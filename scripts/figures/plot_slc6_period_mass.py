@@ -81,7 +81,7 @@ def draw(points, zoom=False):
     ax.set_yscale("log")
     ax.set_xlim((.45, 1.17) if zoom else old.XLIM)
     ax.set_ylim((12, 1600) if zoom else old.YLIM)
-    ax.set_xlabel(r"Compact object mass ($M_\odot$)", fontsize=15)
+    ax.set_xlabel(r"White dwarf mass ($M_\odot$)", fontsize=15)
     ax.set_ylabel("Orbital period (days)", fontsize=15)
     ax.tick_params(which="both", direction="in", top=True, right=True, labelsize=11)
     ax.grid(axis="y", which="major", color="#eeeeee", linewidth=.6, zorder=0)
@@ -203,8 +203,8 @@ def main():
         validation=dict(original_3452_rows_preserved=True, legacy_target_unchanged=True,
                         target_percentiles_match_final_posterior=True, target_catalogue_matches_within_3arcsec=duplicates,
                         unique_names=True, five_literature_slbs_preserved=True, no_titles=True),
-        styling="Same background sample, axis ranges, colour scale and reference curves as old_figures/period_mass_updated.pdf. The x axis is labelled Compact object mass and the colour bar Stellar companion mass. TIC 272090787 has a blue outline; TIC 382044802 (SLB6) has a red outline. The zoom axes expand to include SLB6.",
-        companion_identity="SLB6 is the adopted self-lensing-binary designation; it does not establish that the companion is a WD. Its plotted mass is conditional on the WD cooling grid used in the current fit. WD-specific reference curves retain that interpretation.",
+        styling="Same background sample, axis ranges, colour scale and reference curves as old_figures/period_mass_updated.pdf. The x axis is labelled White dwarf mass and the colour bar Stellar companion mass. TIC 272090787 has a blue outline; TIC 382044802 (SLB6) has a red outline. The zoom axes expand to include SLB6.",
+        companion_identity="The plotted SLB6 mass is inferred under the adopted WD+MS model and its WD cooling grid.",
         intervals="Target mass and period errors are posterior 16--84% intervals; colour uses median primary mass. Conditional on the adopted WD grid and stellar priors.",
         reproduce=".venv-nuts/bin/python plot_slc6_period_mass.py")
     (OUT/"provenance.json").write_text(json.dumps(receipt, indent=2)+"\n")

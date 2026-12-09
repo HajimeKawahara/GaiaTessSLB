@@ -1,4 +1,4 @@
-"""Generate manuscript Figure 5 (task figure4) from the adopted WD posteriors."""
+"""Generate manuscript Figure 4 from the adopted WD posteriors."""
 import csv
 import json
 from pathlib import Path
@@ -59,8 +59,8 @@ def generate(outdir):
     inputs=[source,updates_path,FIT/'full_DA/analysis.json',FIT/'full_DA/nuts_gpu_samples.npz',
         SECONDARY/'nuts_gpu_samples.npz',SECONDARY/'analysis.json',SECONDARY/'manuscript_numbers.json',
         ROOT/'data/raw/wdms_period_mass_20261207/slb_literature_updates.json']
-    save(destination/'provenance.json',dict(figure='Figure 5',reproduction_task='figure4',
-        model='SLB6 primary/secondary DA WD+MS and SLB5 full_DA WD+MS; compact-object mass on the horizontal axis.',
+    save(destination/'provenance.json',dict(figure='Figure 4',reproduction_task='figure4',
+        model='SLB6 primary/secondary DA WD+MS and SLB5 full_DA WD+MS; white dwarf mass on the horizontal axis.',
         background='Frozen comparison sample with three literature additions and corrected J1314+3818 masses; existing markers, labels and reference curves.',
         literature_updates=updates,
         target=point,slb6_target=wd,input_sha256={str(p.relative_to(ROOT)):sha(p) for p in inputs},
