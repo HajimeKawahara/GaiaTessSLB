@@ -2,6 +2,13 @@
 
 Gaia DR4 RVS の分光温度、表面 [Fe/H] の弱い制約、2MASS の Ks、Gaia DR4 の連星視差を用いた jaxstar.mistfit（MIST v1.2）の結果。主星が Ks の光を支配すると仮定した。[実行済みノートブック](TIC272090787.ipynb)
 
+## 入力と誤差
+
+- **分光**　Gaia RVS（GSP-Spec）較正温度 **5588 ± 100 K**（外部誤差）を採用。カタログの16–84%区間は 5568–5618 K。表面 [Fe/H] は合意した **+0.50 ± 0.50 dex** のガウス尤度とした。これは金属過剰側を緩く優先する近似で、RVS の鉄組成は +0.446［−0.225, +0.474］dex。較正済み [M/H] は +0.301 dex で、RV の金属量フラグ `vradM = 2` は Medium Quality 基準を外れる。RVS の log g は図中の比較値に用いた。[対象行](inputs/gaia_dr4.csv) · [Gaia の品質フラグ](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_gspspec.html)
+- **視差**　Gaia DR4 `gaia_source` の代表値は約79.57日周期の位置天文解 `Orbital` と一致する。`parallax − tentative_parallax_bias` = 8.084252 − (−0.058549) = **8.142801 ± 0.006051 mas**。ゼロ点を固定し、軌道解の形式誤差を用いた。[NSS の各軌道解](inputs/nss_orbit.csv) · [Gaia の補正規約](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html)
+- **Ks**　2MASS J07425931−7711196 の **8.999 ± 0.019 mag**（測光品質 AAA）は TIC とも一致する。Gaia XP の小さな減光補正 A_Ks = 0.004 mag を固定し、フィットには **8.995 ± 0.019 mag** を使用した。XP 由来の温度・金属量は尤度に含めていない。[2MASS 原典](inputs/twomass.tsv) · [TIC 照合](inputs/tic.csv)
+- **モデル**　MIST v1.2（回転率0.4、太陽スケールの組成、UBVRIplus）の同梱グリッドを使用。年齢 0.01–13.8 Gyr、初期 [Fe/H] は −1.0～+0.5 dex、EEP は 202–600。表面 [Fe/H] にガウス尤度、初期 [Fe/H] に上限がかかる。開始値は +0.25 dex。格子の SHA-256、質量と距離の prior、NUTS 設定は notebook と実行記録に保存した。[実行記録](posterior/run.json)
+
 ## 光度曲線・RV フィットで主星の質量・半径・有効温度を事前分布として使う場合の推奨値
 
 | 主星の量 | MIST 中央値［16–84%］ | 推奨する独立ガウス prior（平均 ± 1σ） |
@@ -13,13 +20,6 @@ Gaia DR4 RVS の分光温度、表面 [Fe/H] の弱い制約、2MASS の Ks、Ga
 表の推奨幅は系統差を見込んだ総誤差。質量・半径には、MIST の68%区間の広い側と、外部精度の目安（質量5%、半径4%）の大きい方を使い、0.01太陽単位に切り上げた。今回は質量の幅を MIST 区間、半径の幅を外部精度が決める。温度には RVS の観測値と採用した外部誤差を用いる。[Tayar et al. 2022](https://doi.org/10.3847/1538-4357/ac4bbc) · [推奨 prior の CSV](posterior/lc_rv_priors.csv)
 
 MIST 内の相関は ρ(M, R) = +0.03、ρ(M, Teff) = −0.20、ρ(R, Teff) = −0.71。独立ガウスは系統差込みの概算で、MIST 内の相関は NetCDF の同一サンプルの `star_mass`、`radius`、`teff` で扱える。[同時事後サンプル](posterior/posterior.nc)
-
-## 入力と仮定
-
-- **分光**　Gaia RVS（GSP-Spec）較正値 5588 K に外部誤差 100 K を採用。カタログの16–84%区間は 5568–5618 K。表面 [Fe/H] は合意した **+0.50 ± 0.50 dex** のガウス尤度とした。これは金属過剰側を緩く優先する近似で、RVS の鉄組成は +0.446［−0.225, +0.474］dex。較正済み [M/H] は +0.301 dex で、RV の金属量フラグ `vradM = 2` は Medium Quality 基準を外れる。RVS の log g は図中の比較値に用いた。[対象行](inputs/gaia_dr4.csv) · [Gaia の品質フラグ](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_gspspec.html)
-- **視差**　Gaia DR4 `gaia_source` の代表値は約79.57日周期の位置天文解 `Orbital` と一致する。`parallax − tentative_parallax_bias` = 8.084252 − (−0.058549) = **8.142801 ± 0.006051 mas**。ゼロ点を固定し、軌道解の形式誤差を用いた。[NSS の各軌道解](inputs/nss_orbit.csv) · [Gaia の補正規約](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html)
-- **Ks**　2MASS J07425931−7711196 の **8.999 ± 0.019 mag**（測光品質 AAA）は TIC とも一致する。Gaia XP の小さな減光補正 A_Ks = 0.004 mag を固定し、フィットには **8.995 ± 0.019 mag** を使用した。XP 由来の温度・金属量は尤度に含めていない。[2MASS 原典](inputs/twomass.tsv) · [TIC 照合](inputs/tic.csv)
-- **モデル**　MIST v1.2（回転率0.4、太陽スケールの組成、UBVRIplus）の同梱グリッドを使用。年齢 0.01–13.8 Gyr、初期 [Fe/H] は −1.0～+0.5 dex、EEP は 202–600。表面 [Fe/H] にガウス尤度、初期 [Fe/H] に上限がかかる。開始値は +0.25 dex。格子の SHA-256、質量と距離の prior、NUTS 設定は notebook と実行記録に保存した。[実行記録](posterior/run.json)
 
 ## 金属量への感度と比較
 
