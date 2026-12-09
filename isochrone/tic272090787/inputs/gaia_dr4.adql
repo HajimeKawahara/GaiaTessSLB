@@ -1,0 +1,8 @@
+SELECT c.dr3_source_id,c.source_id,c.probable_match,c.angular_distance,g.ap_origin,g.astrometry_origin,g.parallax,g.parallax_error,g.tentative_parallax_bias,
+ r.teff_gspspec_calib,r.teff_gspspec_lower_calib,r.teff_gspspec_upper_calib,r.logg_gspspec_calib,r.mh_gspspec_calib,r.feh_gspspec,r.feh_gspspec_lower,r.feh_gspspec_upper,r.flags_gspspec,
+ x.teff_gspphot,x.feh_gspphot,x.aks_gspphot,x.aks_gspphot_lower,x.aks_gspphot_upper,x.mass_flame,x.mass_flame_lower,x.mass_flame_upper,x.radius_flame,x.radius_flame_lower,x.radius_flame_upper
+FROM gaiadr4.dr3_neighbourhood c
+JOIN gaiadr4.gaia_source g ON c.source_id=g.source_id
+JOIN gaiadr4.ap_rvs r ON c.source_id=r.source_id
+JOIN gaiadr4.ap_xp x ON c.source_id=x.source_id
+WHERE c.dr3_source_id=5213080743808714112 AND c.probable_match='true'

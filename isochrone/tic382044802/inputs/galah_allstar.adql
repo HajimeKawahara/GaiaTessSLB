@@ -1,0 +1,5 @@
+SELECT sobject_id, tmass_id, gaiadr3_source_id, teff, e_teff, logg, e_logg,
+       fe_h, e_fe_h, flag_sp, flag_sp_fit, flag_red, flag_fe_h,
+       parallax, parallax_error, ks_m, ks_msigcom, ruwe, ebv, a_ks
+FROM galah_dr4.mainstartable
+WHERE gaiadr3_source_id = 4763604543604790272
