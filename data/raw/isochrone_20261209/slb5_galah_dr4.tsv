@@ -1,0 +1,72 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T02:45:58 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T02:45:58	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2Fother%2FPASA%2F42.51%2Fallstar&-c=115.7471913098+-77.1886348245&-c.rs=10&-out.all=&-out.max=10	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=115.747191-77.188635,rs=10.	
+#Constraint -out.max=10
+
+#RESOURCE=yCat_1019004206
+#Name: J/other/PASA/42.51
+#Title: GALAH survey DR4 (Buder+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/other/pasa/42.51	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/other/pasa/42.51	    IVOID of underlying data collection
+#INFO	creator=Buder S.	    First author or institution
+#INFO	cites=bibcode:2025PASA...42...51B	    Article or Data origin sources
+#INFO	journal=PASA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PASA/42.51	    Dataset landing page
+#INFO	publication_date=2026-08-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_other_PASA_42_51_allstar:
+#Name: J/other/PASA/42.51/allstar
+#Title: GALAH DR4 all stars catalog (24-07-05 version)
+#Column	GALAH	(I15)	GALAH identifier (sobject_id)	[ucd=meta.id;meta.main]
+#Column	2MASS	(A17)	2MASS identifier (tmass_id)	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id (gaiadr3_source_id)	[ucd=meta.id]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000) propagated from Gaia DR3 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000) propagated from Gaia DR3 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Teff	(F7.2)	? Spectroscopic effective temperature (used for fitting) (teff)	[ucd=phys.temperature.effective]
+#Column	logg	(F9.6)	? Surface gravity adjusted via parallax information (logg)	[ucd=meta.note;pos.parallax]
+#Column	[Fe/H]	(F9.6)	? Abundance of Fe and all other elements not fitted in GALAH (Fe: 1D-NLTE) (fe_h)	[ucd=phys.abund.Fe;meta.modelled]
+#Column	vmic	(F9.6)	? Microturbulence velocity (fitted) (vmic)	[ucd=phys.veloc.microTurb]
+#Column	vsini	(F8.5)	? Broadening velocity (fitted sme.vsini with sme.vmac=0) (vsini)	[ucd=phys.veloc]
+#Column	[Li/Fe]	(F9.6)	? Elemental abundance for [Li/Fe] (li_fe)	[ucd=phys.abund]
+#Column	[C/Fe]	(F9.6)	? Elemental abundance for [C/Fe] (c_fe)	[ucd=phys.abund]
+#Column	[N/Fe]	(F9.6)	? Elemental abundance for [N/Fe] (n_fe)	[ucd=phys.abund]
+#Column	[O/Fe]	(F9.6)	? Elemental abundance for [O/Fe] (o_fe)	[ucd=phys.abund]
+#Column	[Na/Fe]	(F9.6)	? Elemental abundance for [Na/Fe] (na_fe)	[ucd=phys.abund]
+#Column	[Mg/Fe]	(F9.6)	? Elemental abundance for [Mg/Fe] (mg_fe)	[ucd=phys.abund]
+#Column	[Al/Fe]	(F9.6)	? Elemental abundance for [Al/Fe] (al_fe)	[ucd=phys.abund]
+#Column	[Si/Fe]	(F9.6)	? Elemental abundance for [Si/Fe] (si_fe)	[ucd=phys.abund]
+#Column	[K/Fe]	(F9.6)	? Elemental abundance for [K/Fe] (k_fe)	[ucd=phys.abund]
+#Column	[Ca/Fe]	(F9.6)	? Elemental abundance for [Ca/Fe] (ca_fe)	[ucd=phys.abund]
+#Column	[Sc/Fe]	(F9.6)	? Elemental abundance for [Sc/Fe] (sc_fe)	[ucd=phys.abund]
+#Column	[Ti/Fe]	(F9.6)	? Elemental abundance for [Ti/Fe] (ti_fe)	[ucd=phys.abund]
+#Column	[V/Fe]	(F9.6)	? Elemental abundance for [V/Fe] (v_fe)	[ucd=phys.abund]
+#Column	[Cr/Fe]	(F9.6)	? Elemental abundance for [Cr/Fe] (cr_fe)	[ucd=phys.abund]
+#Column	[Mn/Fe]	(F9.6)	? Elemental abundance for [Mn/Fe] (mn_fe)	[ucd=phys.abund]
+#Column	[Co/Fe]	(F9.6)	? Elemental abundance for [Co/Fe] (co_fe)	[ucd=phys.abund]
+#Column	[Ni/Fe]	(F9.6)	? Elemental abundance for [Ni/Fe] (ni_fe)	[ucd=phys.abund]
+#Column	[Cu/Fe]	(F9.6)	? Elemental abundance for [Cu/Fe] (cu_fe)	[ucd=phys.abund]
+#Column	[Zn/Fe]	(F9.6)	? Elemental abundance for [Zn/Fe] (zn_fe)	[ucd=phys.abund]
+#Column	[Rb/Fe]	(F9.6)	? Elemental abundance for [Rb/Fe] (rb_fe)	[ucd=phys.abund]
+#Column	[Sr/Fe]	(F9.6)	? Elemental abundance for [Sr/Fe] (sr_fe)	[ucd=phys.abund]
+#Column	[Y/Fe]	(F9.6)	? Elemental abundance for [Y/Fe] (y_fe)	[ucd=phys.abund]
+#Column	[Zr/Fe]	(F9.6)	? Elemental abundance for [Zr/Fe] (zr_fe)	[ucd=phys.abund]
+#Column	[Mo/Fe]	(F9.6)	? Elemental abundance for [Mo/Fe] (mo_fe)	[ucd=phys.abund]
+#Column	[Ru/Fe]	(F9.6)	? Elemental abundance for [Ru/Fe] (ru_fe)	[ucd=phys.abund]
+#Column	[Ba/Fe]	(F9.6)	? Elemental abundance for [Ba/Fe] (ba_fe)	[ucd=phys.abund]
+#Column	[La/Fe]	(F9.6)	? Elemental abundance for [La/Fe] (la_fe)	[ucd=phys.abund]
+#Column	[Ce/Fe]	(F9.6)	? Elemental abundance for [Ce/Fe] (ce_fe)	[ucd=phys.abund]
+#Column	[Nd/Fe]	(F9.6)	? Elemental abundance for [Nd/Fe] (nd_fe)	[ucd=phys.abund]
+#Column	[Sm/Fe]	(F9.6)	? Elemental abundance for [Sm/Fe] (sm_fe)	[ucd=phys.abund]
+#Column	[Eu/Fe]	(F9.6)	? Elemental abundance for [Eu/Fe] (eu_fe)	[ucd=phys.abund]

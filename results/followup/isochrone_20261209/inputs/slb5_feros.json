@@ -1,0 +1,37 @@
+{
+  "label": "TIC 272090787 (SLB5): FEROS + joint-fit parallax",
+  "jaxstar_commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+  "observations": {
+    "teff": [
+      5534.75,
+      100.0
+    ],
+    "feh": [
+      0.1909999999999998,
+      0.1
+    ],
+    "kmag": [
+      8.9936,
+      0.01975246820020222
+    ],
+    "parallax": [
+      8.144944959797655,
+      0.020171303982559338
+    ]
+  },
+  "input_notes": {
+    "spectroscopy": "Yamaguchi et al. 2026, PASP 138 024201, Table 4; corrected source IDs in Corrigendum 079201 (10.1088/1538-3873/ae862b), revision2 supplement3. One exact Gaia ID match. Teff=5534.75+/-13 K and surface [Fe/H]=0.191+/-0.01638 dex.",
+    "uncertainties": "Use 100 K and 0.1 dex floors rather than internal errors alone. These are explicit analysis assumptions, not errors quoted by the authors.",
+    "logg": "The spectroscopy fixed logg=4.458 to an XP-based estimate. Do not additionally fit logg, mass, radius or an isochrone-derived age. Correlations and fixed-gravity systematics are not supplied.",
+    "kmag": "2MASS Ks=8.999+/-0.019; quality AAA, contamination 000. Adopt E(B-V)=0.015+/-0.015 from the existing local SLB5 SED prior, not a new dust measurement. Subtract AK=0.36 E(B-V); marginalize its Gaussian approximation into the Ks error.",
+    "parallax": "Gaussian approximation to the adopted primary+secondary epoch-fit marginal; no repeated zeropoint correction.",
+    "gaia_spectroscopy": "DR3 flags start 000112; DR4 flags start 000002. Both have vradM=2, so their metallicities are excluded."
+  },
+  "raw_extinction": {
+    "ebv": 0.015,
+    "ebv_error": 0.015,
+    "ak_per_ebv": 0.36,
+    "ak": 0.0054
+  },
+  "model_kwargs": {}
+}

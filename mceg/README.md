@@ -50,6 +50,12 @@ maps unused figure assets and reproduction inputs to `doc_SLB6/old_figures/`.
 Only manuscript images remain in `figures/`; Table 1 includes the derived WD
 cooling ages. Existing figures and other table values are preserved.
 
+The [isochrone reproduction and SLB5 feasibility study](evidence/20261209/isochrone_age.md)
+uses pinned `kemasuda/jaxstar` with GALAH DR4 for SLB6 and corrected published
+FEROS parameters for SLB5. It reproduces the supplied SLB6 age approximately;
+SLB5's broad age is strongly prior-dependent. These exploratory results have
+not replaced the provisional manuscript age comparison or the joint fits.
+
 ## Record scope
 
 The fit records are evidence indexes, not new formal MCEG

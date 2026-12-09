@@ -1,0 +1,563 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: sobject_id, datatype: int64}
+# - {name: tmass_id, datatype: string}
+# - {name: gaiadr3_source_id, datatype: int64}
+# - {name: survey_name, datatype: string}
+# - {name: field_id, datatype: int32}
+# - {name: setup, datatype: string}
+# - {name: mjd, datatype: float32}
+# - {name: ra, datatype: float64}
+# - {name: dec, datatype: float64}
+# - {name: flag_sp, datatype: int32}
+# - {name: flag_sp_fit, datatype: int32}
+# - {name: opt_loop, datatype: int32}
+# - {name: flag_red, datatype: int32}
+# - {name: snr_px_ccd1, datatype: float32}
+# - {name: snr_px_ccd2, datatype: float32}
+# - {name: snr_px_ccd3, datatype: float32}
+# - {name: snr_px_ccd4, datatype: float32}
+# - {name: chi2_sp, datatype: float32}
+# - {name: px_used_perc, datatype: int64}
+# - {name: model_name, datatype: string}
+# - {name: closest_model, datatype: string}
+# - {name: comp_time, datatype: float32}
+# - {name: fit_global_rv, datatype: bool}
+# - {name: rv_comp_1, datatype: float32}
+# - {name: e_rv_comp_1, datatype: float32}
+# - {name: rv_comp_2, datatype: float32}
+# - {name: e_rv_comp_2, datatype: float32}
+# - {name: rv_gaia_dr3, datatype: float32}
+# - {name: e_rv_gaia_dr3, datatype: float32}
+# - {name: v_bary_eff, datatype: float64}
+# - {name: teff, datatype: float32}
+# - {name: e_teff, datatype: float32}
+# - {name: logg, datatype: float32}
+# - {name: e_logg, datatype: float32}
+# - {name: fe_h, datatype: float32}
+# - {name: e_fe_h, datatype: float32}
+# - {name: flag_fe_h, datatype: int32}
+# - {name: vmic, datatype: float32}
+# - {name: e_vmic, datatype: float32}
+# - {name: vsini, datatype: float32}
+# - {name: e_vsini, datatype: float32}
+# - {name: nn_li_fe, datatype: float32}
+# - {name: nn_e_li_fe, datatype: float32}
+# - {name: nn_flag_li_fe, datatype: int32}
+# - {name: c_fe, datatype: float32}
+# - {name: e_c_fe, datatype: float32}
+# - {name: flag_c_fe, datatype: int32}
+# - {name: n_fe, datatype: float32}
+# - {name: e_n_fe, datatype: float32}
+# - {name: flag_n_fe, datatype: int32}
+# - {name: o_fe, datatype: float32}
+# - {name: e_o_fe, datatype: float32}
+# - {name: flag_o_fe, datatype: int32}
+# - {name: na_fe, datatype: float32}
+# - {name: e_na_fe, datatype: float32}
+# - {name: flag_na_fe, datatype: int32}
+# - {name: mg_fe, datatype: float32}
+# - {name: e_mg_fe, datatype: float32}
+# - {name: flag_mg_fe, datatype: int32}
+# - {name: al_fe, datatype: float32}
+# - {name: e_al_fe, datatype: float32}
+# - {name: flag_al_fe, datatype: int32}
+# - {name: si_fe, datatype: float32}
+# - {name: e_si_fe, datatype: float32}
+# - {name: flag_si_fe, datatype: int32}
+# - {name: k_fe, datatype: float32}
+# - {name: e_k_fe, datatype: float32}
+# - {name: flag_k_fe, datatype: int32}
+# - {name: ca_fe, datatype: float32}
+# - {name: e_ca_fe, datatype: float32}
+# - {name: flag_ca_fe, datatype: int32}
+# - {name: sc_fe, datatype: float32}
+# - {name: e_sc_fe, datatype: float32}
+# - {name: flag_sc_fe, datatype: int32}
+# - {name: ti_fe, datatype: float32}
+# - {name: e_ti_fe, datatype: float32}
+# - {name: flag_ti_fe, datatype: int32}
+# - {name: v_fe, datatype: float32}
+# - {name: e_v_fe, datatype: float32}
+# - {name: flag_v_fe, datatype: int32}
+# - {name: cr_fe, datatype: float32}
+# - {name: e_cr_fe, datatype: float32}
+# - {name: flag_cr_fe, datatype: int32}
+# - {name: mn_fe, datatype: float32}
+# - {name: e_mn_fe, datatype: float32}
+# - {name: flag_mn_fe, datatype: int32}
+# - {name: co_fe, datatype: float32}
+# - {name: e_co_fe, datatype: float32}
+# - {name: flag_co_fe, datatype: int32}
+# - {name: ni_fe, datatype: float32}
+# - {name: e_ni_fe, datatype: float32}
+# - {name: flag_ni_fe, datatype: int32}
+# - {name: cu_fe, datatype: float32}
+# - {name: e_cu_fe, datatype: float32}
+# - {name: flag_cu_fe, datatype: int32}
+# - {name: zn_fe, datatype: float32}
+# - {name: e_zn_fe, datatype: float32}
+# - {name: flag_zn_fe, datatype: int32}
+# - {name: rb_fe, datatype: float32}
+# - {name: e_rb_fe, datatype: float32}
+# - {name: flag_rb_fe, datatype: int32}
+# - {name: sr_fe, datatype: float32}
+# - {name: e_sr_fe, datatype: float32}
+# - {name: flag_sr_fe, datatype: int32}
+# - {name: y_fe, datatype: float32}
+# - {name: e_y_fe, datatype: float32}
+# - {name: flag_y_fe, datatype: int32}
+# - {name: zr_fe, datatype: float32}
+# - {name: e_zr_fe, datatype: float32}
+# - {name: flag_zr_fe, datatype: int32}
+# - {name: mo_fe, datatype: float32}
+# - {name: e_mo_fe, datatype: float32}
+# - {name: flag_mo_fe, datatype: int32}
+# - {name: ru_fe, datatype: float32}
+# - {name: e_ru_fe, datatype: float32}
+# - {name: flag_ru_fe, datatype: int32}
+# - {name: ba_fe, datatype: float32}
+# - {name: e_ba_fe, datatype: float32}
+# - {name: flag_ba_fe, datatype: int32}
+# - {name: la_fe, datatype: float32}
+# - {name: e_la_fe, datatype: float32}
+# - {name: flag_la_fe, datatype: int32}
+# - {name: ce_fe, datatype: float32}
+# - {name: e_ce_fe, datatype: float32}
+# - {name: flag_ce_fe, datatype: int32}
+# - {name: nd_fe, datatype: float32}
+# - {name: e_nd_fe, datatype: float32}
+# - {name: flag_nd_fe, datatype: int32}
+# - {name: sm_fe, datatype: float32}
+# - {name: e_sm_fe, datatype: float32}
+# - {name: flag_sm_fe, datatype: int32}
+# - {name: eu_fe, datatype: float32}
+# - {name: e_eu_fe, datatype: float32}
+# - {name: flag_eu_fe, datatype: int32}
+# - {name: mass, datatype: float32}
+# - {name: age, datatype: float32}
+# - {name: bc_ks, datatype: float32}
+# - {name: a_ks, datatype: float32}
+# - {name: lbol, datatype: float32}
+# - {name: r_med, datatype: float32}
+# - {name: r_lo, datatype: float32}
+# - {name: r_hi, datatype: float32}
+# - {name: sb2_rv_16, datatype: float32}
+# - {name: sb2_rv_50, datatype: float32}
+# - {name: sb2_rv_84, datatype: float32}
+# - {name: ew_h_beta, datatype: float32}
+# - {name: ew_h_alpha, datatype: float32}
+# - {name: res_h_beta, datatype: float32}
+# - {name: res_h_alpha, datatype: float32}
+# - {name: ew_k_is, datatype: float32}
+# - {name: sigma_k_is, datatype: float32}
+# - {name: rv_k_is, datatype: float32}
+# - {name: ew_dib5780, datatype: float32}
+# - {name: sigma_dib5780, datatype: float32}
+# - {name: rv_dib5780, datatype: float32}
+# - {name: ew_dib5797, datatype: float32}
+# - {name: sigma_dib5797, datatype: float32}
+# - {name: rv_dib5797, datatype: float32}
+# - {name: ew_dib6613, datatype: float32}
+# - {name: sigma_dib6613, datatype: float32}
+# - {name: rv_dib6613, datatype: float32}
+# - {name: ebv, datatype: float32}
+# - {name: phot_g_mean_mag, unit: mag, datatype: float32}
+# - {name: bp_rp, unit: mag, datatype: float32}
+# - {name: j_m, unit: mag, datatype: float32}
+# - {name: j_msigcom, unit: mag, datatype: float32}
+# - {name: h_m, unit: mag, datatype: float32}
+# - {name: h_msigcom, unit: mag, datatype: float32}
+# - {name: ks_m, unit: mag, datatype: float32}
+# - {name: ks_msigcom, unit: mag, datatype: float32}
+# - {name: W2mag, unit: mag, datatype: float64}
+# - {name: e_W2mag, unit: mag, datatype: float64}
+# - {name: ruwe, datatype: float32}
+# - {name: parallax, unit: mas, datatype: float64}
+# - {name: parallax_error, unit: mas, datatype: float32}
+# - {name: ew_li, datatype: float32}
+# - {name: e_ew_li_low, datatype: float32}
+# - {name: e_ew_li_upp, datatype: float32}
+# - {name: a_li, datatype: float32}
+# - {name: a_li_upp_lim, datatype: float32}
+# - {name: e_a_li_low, datatype: float32}
+# - {name: e_a_li_upp, datatype: float32}
+# - {name: e_a_li_teff, datatype: float32}
+# - {name: flag_a_li, datatype: int64}
+# meta: !!omap
+# - {EXTNAME: Joined}
+# - {TCOMM1: GALAH identifier}
+# - {TUCD1: meta.id}
+# - {TCOMM2: 2MASS identifier}
+# - {TUCD2: meta.id.cross}
+# - {TCOMM3: Gaia DR3 source_id}
+# - {TUCD3: meta.id.cross}
+# - {TCOMM4: HERMES-2dF Survey/Program/Pointing (other if not available)}
+# - {TUCD4: meta.id}
+# - {TCOMM5: GALAH Field ID (-1 if not available)}
+# - {TUCD5: meta.number}
+# - {TCOMM6: 'Analysis setup: single/binary/coadds'}
+# - {TUCD6: meta.version}
+# - {TCOMM7: Modified Julian Date}
+# - {TUCD7: time.epoch}
+# - {TCOMM8: Gaia DR3 Right ascension}
+# - {TUCD8: pos.eq.ra;meta.main}
+# - {TCOMM9: Gaia DR3 Declination}
+# - {TUCD9: pos.eq.dec;meta.main}
+# - {TCOMM10: Major spectroscopic quality bitmask flag}
+# - {TUCD10: 'meta.code.qual,stat.fit'}
+# - {TCOMM11: Major spectroscopic fitting quality bitmask flag}
+# - {TUCD11: 'meta.code.qual,stat.fit'}
+# - {TCOMM12: Nr of optimisation loops used for fitting}
+# - {TUCD12: meta.modelled}
+# - {TCOMM13: Quality bitmask flag of reduction pipeline}
+# - {TUCD13: 'meta.code.qual,stat.fit'}
+# - {TCOMM14: Average signal-to-noise ratio (per pixel) of CCD1}
+# - {TUCD14: stat.snr}
+# - {TCOMM15: Average signal-to-noise ratio (per pixel) of CCD2}
+# - {TUCD15: stat.snr}
+# - {TCOMM16: Average signal-to-noise ratio (per pixel) of CCD3}
+# - {TUCD16: stat.snr}
+# - {TCOMM17: Average signal-to-noise ratio (per pixel) of CCD4}
+# - {TUCD17: stat.snr}
+# - {TCOMM18: Chi2 value of spectroscopic fitting}
+# - {TUCD18: stat.fit.chi2}
+# - {TCOMM19: Percentage of spectrum used for spectroscopic fit}
+# - {TUCD19: fit.param}
+# - {TCOMM20: Neural network model used for creating synthetic spectra}
+# - {TUCD20: meta.modelled}
+# - {TCOMM21: 'Neural network model closest for Teff/logg/[Fe/H] combination'}
+# - {TUCD21: meta.modelled}
+# - {TCOMM22: Computation time spent on spectrum}
+# - {TUCD22: meta.number}
+# - {TCOMM23: 'Are spectra coadded (without RV shifts) and then a global RV fitted?'}
+# - {TUCD23: meta.modelled}
+# - {TCOMM24: Radial velocity of primary source}
+# - {TUCD24: spect.dopplerVeloc.opt}
+# - {TCOMM25: Uncertainty of rv_comp_1}
+# - {TUCD25: stat.error;spect.dopplerVeloc.opt}
+# - {TCOMM26: Radial velocity of potential secondary source}
+# - {TUCD26: spect.dopplerVeloc.opt}
+# - {TCOMM27: Uncertainty of rv_comp_1}
+# - {TUCD27: stat.error;spect.dopplerVeloc.opt}
+# - {TCOMM28: Radial velocity in Gaia DR3}
+# - {TUCD28: spect.dopplerVeloc.opt}
+# - {TCOMM29: Uncertainty of rv_gaia_dr3}
+# - {TUCD29: stat.error;spect.dopplerVeloc.opt}
+# - {TCOMM30: Barycentric velocity applied to reduced spectra}
+# - {TUCD30: arith.factor;phys.veloc}
+# - {TCOMM31: Spectroscopic effective temperature (used for fitting)}
+# - {TUCD31: phys.temperature.effective}
+# - {TCOMM32: Uncertainty teff}
+# - {TUCD32: stat.error;phys.temperature.effective}
+# - {TCOMM33: Surface gravity adjusted via parallax information}
+# - {TUCD33: phys.gravity}
+# - {TCOMM34: Uncertainty logg_plx}
+# - {TUCD34: stat.error;phys.gravity}
+# - {TCOMM35: 'Abundance of Fe and all other elements not fitted in GALAH (Fe: 1D-NLTE)'}
+# - {TUCD35: phys.abund.Fe}
+# - {TCOMM36: Uncertainty fe_h}
+# - {TUCD36: stat.error;phys.abund.Fe}
+# - {TCOMM37: Quality flag fe_h}
+# - {TUCD37: 'meta.code.qual,stat.fit'}
+# - {TCOMM38: Microturbulence velocity (fitted)}
+# - {TUCD38: phys.veloc.microTurb}
+# - {TCOMM39: Uncertainty vmic}
+# - {TUCD39: stat.error;phys.veloc.microTurb}
+# - {TCOMM40: Broadening velocity (fitted sme.vsini with sme.vmac=0)}
+# - {TUCD40: phys.veloc.rotat}
+# - {TCOMM41: Uncertainty of vsini}
+# - {TUCD41: stat.error;phys.veloc.rotat}
+# - {TCOMM42: 'Neural Network Elemental abundance for [Li/Fe]'}
+# - {TUCD42: phys.abund}
+# - {TCOMM43: Uncertainty nn_li_fe}
+# - {TUCD43: phys.abund}
+# - {TCOMM44: Quality bitmask flag of nn_li_fe}
+# - {TUCD44: phys.abund}
+# - {TCOMM45: 'Elemental abundance for [C/Fe]'}
+# - {TUCD45: phys.abund}
+# - {TCOMM46: Uncertainty C_fe}
+# - {TUCD46: stat.error;phys.abund}
+# - {TCOMM47: Quality bitmask flag of C_fe}
+# - {TUCD47: 'meta.code.qual,stat.fit'}
+# - {TCOMM48: 'Elemental abundance for [N/Fe]'}
+# - {TUCD48: phys.abund}
+# - {TCOMM49: Uncertainty N_fe}
+# - {TUCD49: stat.error;phys.abund}
+# - {TCOMM50: Quality bitmask flag of N_fe}
+# - {TUCD50: 'meta.code.qual,stat.fit'}
+# - {TCOMM51: 'Elemental abundance for [O/Fe]'}
+# - {TUCD51: phys.abund}
+# - {TCOMM52: Uncertainty O_fe}
+# - {TUCD52: stat.error;phys.abund}
+# - {TCOMM53: Quality bitmask flag of O_fe}
+# - {TUCD53: 'meta.code.qual,stat.fit'}
+# - {TCOMM54: 'Elemental abundance for [Na/Fe]'}
+# - {TUCD54: phys.abund}
+# - {TCOMM55: Uncertainty Na_fe}
+# - {TUCD55: stat.error;phys.abund}
+# - {TCOMM56: Quality bitmask flag of Na_fe}
+# - {TUCD56: 'meta.code.qual,stat.fit'}
+# - {TCOMM57: 'Elemental abundance for [Mg/Fe]'}
+# - {TUCD57: phys.abund}
+# - {TCOMM58: Uncertainty Mg_fe}
+# - {TUCD58: stat.error;phys.abund}
+# - {TCOMM59: Quality bitmask flag of Mg_fe}
+# - {TUCD59: 'meta.code.qual,stat.fit'}
+# - {TCOMM60: 'Elemental abundance for [Al/Fe]'}
+# - {TUCD60: phys.abund}
+# - {TCOMM61: Uncertainty Al_fe}
+# - {TUCD61: stat.error;phys.abund}
+# - {TCOMM62: Quality bitmask flag of Al_fe}
+# - {TUCD62: 'meta.code.qual,stat.fit'}
+# - {TCOMM63: 'Elemental abundance for [Si/Fe]'}
+# - {TUCD63: phys.abund}
+# - {TCOMM64: Uncertainty Si_fe}
+# - {TUCD64: stat.error;phys.abund}
+# - {TCOMM65: Quality bitmask flag of Si_fe}
+# - {TUCD65: 'meta.code.qual,stat.fit'}
+# - {TCOMM66: 'Elemental abundance for [K/Fe]'}
+# - {TUCD66: phys.abund}
+# - {TCOMM67: Uncertainty K_fe}
+# - {TUCD67: stat.error;phys.abund}
+# - {TCOMM68: Quality bitmask flag of K_fe}
+# - {TUCD68: 'meta.code.qual,stat.fit'}
+# - {TCOMM69: 'Elemental abundance for [Ca/Fe]'}
+# - {TUCD69: phys.abund}
+# - {TCOMM70: Uncertainty Ca_fe}
+# - {TUCD70: stat.error;phys.abund}
+# - {TCOMM71: Quality bitmask flag of Ca_fe}
+# - {TUCD71: 'meta.code.qual,stat.fit'}
+# - {TCOMM72: 'Elemental abundance for [Sc/Fe]'}
+# - {TUCD72: phys.abund}
+# - {TCOMM73: Uncertainty Sc_fe}
+# - {TUCD73: stat.error;phys.abund}
+# - {TCOMM74: Quality bitmask flag of Sc_fe}
+# - {TUCD74: 'meta.code.qual,stat.fit'}
+# - {TCOMM75: 'Elemental abundance for [Ti/Fe]'}
+# - {TUCD75: phys.abund}
+# - {TCOMM76: Uncertainty Ti_fe}
+# - {TUCD76: stat.error;phys.abund}
+# - {TCOMM77: Quality bitmask flag of Ti_fe}
+# - {TUCD77: 'meta.code.qual,stat.fit'}
+# - {TCOMM78: 'Elemental abundance for [V/Fe]'}
+# - {TUCD78: phys.abund}
+# - {TCOMM79: Uncertainty V_fe}
+# - {TUCD79: stat.error;phys.abund}
+# - {TCOMM80: Quality bitmask flag of V_fe}
+# - {TUCD80: 'meta.code.qual,stat.fit'}
+# - {TCOMM81: 'Elemental abundance for [Cr/Fe]'}
+# - {TUCD81: phys.abund}
+# - {TCOMM82: Uncertainty Cr_fe}
+# - {TUCD82: stat.error;phys.abund}
+# - {TCOMM83: Quality bitmask flag of Cr_fe}
+# - {TUCD83: 'meta.code.qual,stat.fit'}
+# - {TCOMM84: 'Elemental abundance for [Mn/Fe]'}
+# - {TUCD84: phys.abund}
+# - {TCOMM85: Uncertainty Mn_fe}
+# - {TUCD85: stat.error;phys.abund}
+# - {TCOMM86: Quality bitmask flag of Mn_fe}
+# - {TUCD86: 'meta.code.qual,stat.fit'}
+# - {TCOMM87: 'Elemental abundance for [Co/Fe]'}
+# - {TUCD87: phys.abund}
+# - {TCOMM88: Uncertainty Co_fe}
+# - {TUCD88: stat.error;phys.abund}
+# - {TCOMM89: Quality bitmask flag of Co_fe}
+# - {TUCD89: 'meta.code.qual,stat.fit'}
+# - {TCOMM90: 'Elemental abundance for [Ni/Fe]'}
+# - {TUCD90: phys.abund}
+# - {TCOMM91: Uncertainty Ni_fe}
+# - {TUCD91: stat.error;phys.abund}
+# - {TCOMM92: Quality bitmask flag of Ni_fe}
+# - {TUCD92: 'meta.code.qual,stat.fit'}
+# - {TCOMM93: 'Elemental abundance for [Cu/Fe]'}
+# - {TUCD93: phys.abund}
+# - {TCOMM94: Uncertainty Cu_fe}
+# - {TUCD94: stat.error;phys.abund}
+# - {TCOMM95: Quality bitmask flag of Cu_fe}
+# - {TUCD95: 'meta.code.qual,stat.fit'}
+# - {TCOMM96: 'Elemental abundance for [Zn/Fe]'}
+# - {TUCD96: phys.abund}
+# - {TCOMM97: Uncertainty Zn_fe}
+# - {TUCD97: stat.error;phys.abund}
+# - {TCOMM98: Quality bitmask flag of Zn_fe}
+# - {TUCD98: 'meta.code.qual,stat.fit'}
+# - {TCOMM99: 'Elemental abundance for [Rb/Fe]'}
+# - {TUCD99: phys.abund}
+# - {TCOMM100: Uncertainty Rb_fe}
+# - {TUCD100: stat.error;phys.abund}
+# - {TCOMM101: Quality bitmask flag of Rb_fe}
+# - {TUCD101: 'meta.code.qual,stat.fit'}
+# - {TCOMM102: 'Elemental abundance for [Sr/Fe]'}
+# - {TUCD102: phys.abund}
+# - {TCOMM103: Uncertainty Sr_fe}
+# - {TUCD103: stat.error;phys.abund}
+# - {TCOMM104: Quality bitmask flag of Sr_fe}
+# - {TUCD104: 'meta.code.qual,stat.fit'}
+# - {TCOMM105: 'Elemental abundance for [Y/Fe]'}
+# - {TUCD105: phys.abund}
+# - {TCOMM106: Uncertainty Y_fe}
+# - {TUCD106: stat.error;phys.abund}
+# - {TCOMM107: Quality bitmask flag of Y_fe}
+# - {TUCD107: 'meta.code.qual,stat.fit'}
+# - {TCOMM108: 'Elemental abundance for [Zr/Fe]'}
+# - {TUCD108: phys.abund}
+# - {TCOMM109: Uncertainty Zr_fe}
+# - {TUCD109: stat.error;phys.abund}
+# - {TCOMM110: Quality bitmask flag of Zr_fe}
+# - {TUCD110: 'meta.code.qual,stat.fit'}
+# - {TCOMM111: 'Elemental abundance for [Mo/Fe]'}
+# - {TUCD111: phys.abund}
+# - {TCOMM112: Uncertainty Mo_fe}
+# - {TUCD112: stat.error;phys.abund}
+# - {TCOMM113: Quality bitmask flag of Mo_fe}
+# - {TUCD113: 'meta.code.qual,stat.fit'}
+# - {TCOMM114: 'Elemental abundance for [Ru/Fe]'}
+# - {TUCD114: phys.abund}
+# - {TCOMM115: Uncertainty Ru_fe}
+# - {TUCD115: stat.error;phys.abund}
+# - {TCOMM116: Quality bitmask flag of Ru_fe}
+# - {TUCD116: 'meta.code.qual,stat.fit'}
+# - {TCOMM117: 'Elemental abundance for [Ba/Fe]'}
+# - {TUCD117: phys.abund}
+# - {TCOMM118: Uncertainty Ba_fe}
+# - {TUCD118: stat.error;phys.abund}
+# - {TCOMM119: Quality bitmask flag of Ba_fe}
+# - {TUCD119: 'meta.code.qual,stat.fit'}
+# - {TCOMM120: 'Elemental abundance for [La/Fe]'}
+# - {TUCD120: phys.abund}
+# - {TCOMM121: Uncertainty La_fe}
+# - {TUCD121: stat.error;phys.abund}
+# - {TCOMM122: Quality bitmask flag of La_fe}
+# - {TUCD122: 'meta.code.qual,stat.fit'}
+# - {TCOMM123: 'Elemental abundance for [Ce/Fe]'}
+# - {TUCD123: phys.abund}
+# - {TCOMM124: Uncertainty Ce_fe}
+# - {TUCD124: stat.error;phys.abund}
+# - {TCOMM125: Quality bitmask flag of Ce_fe}
+# - {TUCD125: 'meta.code.qual,stat.fit'}
+# - {TCOMM126: 'Elemental abundance for [Nd/Fe]'}
+# - {TUCD126: phys.abund}
+# - {TCOMM127: Uncertainty Nd_fe}
+# - {TUCD127: stat.error;phys.abund}
+# - {TCOMM128: Quality bitmask flag of Nd_fe}
+# - {TUCD128: 'meta.code.qual,stat.fit'}
+# - {TCOMM129: 'Elemental abundance for [Sm/Fe]'}
+# - {TUCD129: phys.abund}
+# - {TCOMM130: Uncertainty Sm_fe}
+# - {TUCD130: stat.error;phys.abund}
+# - {TCOMM131: Quality bitmask flag of Sm_fe}
+# - {TUCD131: 'meta.code.qual,stat.fit'}
+# - {TCOMM132: 'Elemental abundance for [Eu/Fe]'}
+# - {TUCD132: phys.abund}
+# - {TCOMM133: Uncertainty Eu_fe}
+# - {TUCD133: stat.error;phys.abund}
+# - {TCOMM134: Quality bitmask flag of Eu_fe}
+# - {TUCD134: 'meta.code.qual,stat.fit'}
+# - {TCOMM135: Mass used for calculating logg(plx)}
+# - {TUCD135: fit.param;phys.mass}
+# - {TCOMM136: Age estimated when calculating mass}
+# - {TUCD136: fit.param;time.age}
+# - {TCOMM137: 'Bolometric Correction of Ks, BC(Ks), used for calculating logg(plx)'}
+# - {TUCD137: phot.mag.bc;em.IR.K}
+# - {TCOMM138: Attenuation in Ks-band A(Ks) used for calculating logg(plx)}
+# - {TUCD138: phys.absorption.gal}
+# - {TCOMM139: Bolometric Luminosity used for calculating logg(plx)}
+# - {TUCD139: fit.param;phys.luminosity}
+# - {TCOMM140: Median Distance used for calculating logg(plx)}
+# - {TUCD140: pos.distance}
+# - {TCOMM141: Lower Limit Distance used for calculating logg(plx)}
+# - {TUCD141: stat.error;stat.min;pos.distance}
+# - {TCOMM142: Higher Limit Distance used for calculating logg(plx)}
+# - {TUCD142: stat.error;stat.max;pos.distance}
+# - {TCOMM143: 16th perc. radial velocity of fit to syn-obs residuals}
+# - {TUCD143: stat.error;spect.dopplerVeloc.opt}
+# - {TCOMM144: 50th perc. radial velocity of fit to syn-obs residuals}
+# - {TUCD144: spect.dopplerVeloc.opt}
+# - {TCOMM145: 84th perc. radial velocity of fit to syn-obs residuals}
+# - {TUCD145: stat.error;spect.dopplerVeloc.opt}
+# - {TCOMM146: Equivalent Width of observed Hbeta core}
+# - {TUCD146: fit.param;spect.line.eqWidth}
+# - {TCOMM147: Equivalent Width of observed Halpha core}
+# - {TUCD147: fit.param;spect.line.eqWidth}
+# - {TCOMM148: Residual Equivalent Width of syn-obs residuals at Hbeta core}
+# - {TUCD148: fit.param;spect.line.eqWidth}
+# - {TCOMM149: Residual Equivalent Width of syn-obs residuals at Halpha core}
+# - {TUCD149: fit.param;spect.line.eqWidth}
+# - {TCOMM150: Equivalent Width of fit for K7699 Interstellar Line}
+# - {TUCD150: fit.param;spect.line.eqWidth}
+# - {TCOMM151: Sigma auf Gaussian fit for K7699 Interstellar Line}
+# - {TUCD151: fit.param}
+# - {TCOMM152: Radial velocity of fit to syn-obs residuals around K7699 line}
+# - {TUCD152: fit.param;spect.dopplerVeloc.opt}
+# - {TCOMM153: Equivalent Width of fit for 5780 Diffiuse Interstellar Band}
+# - {TUCD153: fit.param;spect.line.eqWidth}
+# - {TCOMM154: Sigma auf Gaussian fit for 5780 DIB}
+# - {TUCD154: fit.param}
+# - {TCOMM155: Radial velocity of fit to syn-obs residuals around 5780 DIB}
+# - {TUCD155: fit.param;spect.dopplerVeloc.opt}
+# - {TCOMM156: Equivalent Width of fit for 5797 Diffiuse Interstellar Band}
+# - {TUCD156: fit.param;spect.line.eqWidth}
+# - {TCOMM157: Sigma auf Gaussian fit for 5797 DIB}
+# - {TUCD157: fit.param}
+# - {TCOMM158: Radial velocity of fit to syn-obs residuals around 5797 DIB}
+# - {TUCD158: fit.param;spect.dopplerVeloc.opt}
+# - {TCOMM159: Equivalent Width of fit for 6613 Diffiuse Interstellar Band}
+# - {TUCD159: fit.param;spect.line.eqWidth}
+# - {TCOMM160: Sigma auf Gaussian fit for 6613 DIB}
+# - {TUCD160: fit.param}
+# - {TCOMM161: Radial velocity of fit to syn-obs residuals around 6613 DIB}
+# - {TUCD161: fit.param;spect.dopplerVeloc.opt}
+# - {TCOMM162: Extinction E(B-V)}
+# - {TUCD162: phys.absorption.gal}
+# - {TCOMM163: Gaia DR3 G-band mean magnitude}
+# - {TUCD163: phot.mag;em.opt}
+# - {TCOMM164: Gaia DR3 BP - RP colour}
+# - {TUCD164: phot.color;em.opt.B;em.opt.R}
+# - {TCOMM165: 2MASS J-band magnitude}
+# - {TUCD165: phot.mag;em.IR.J}
+# - {TCOMM166: 2MASS Uncertainty of j_m}
+# - {TUCD166: stat.error;phot.mag;em.IR.J}
+# - {TCOMM167: 2MASS H-band magnitude}
+# - {TUCD167: phot.mag;em.IR.H}
+# - {TCOMM168: 2MASS Uncertainty of h_m}
+# - {TUCD168: stat.error;phot.mag;em.IR.H}
+# - {TCOMM169: 2MASS Ks-band magnitude}
+# - {TUCD169: phot.mag;em.IR.K}
+# - {TCOMM170: 2MASS Uncertainty of ks_m}
+# - {TUCD170: stat.error;phot.mag;em.IR.K}
+# - {TCOMM171: AllWISE W2-band magnitude}
+# - {TUCD171: phot.mag;em.IR.4-8um}
+# - {TCOMM172: AllWISE uncertainty of W2mag}
+# - {TUCD172: stat.error;phot.mag}
+# - {TCOMM173: Gaia DR3 Renormalised unit weight error}
+# - {TUCD173: stat.error}
+# - {TCOMM174: Astrometric parallax used for GALAH DR4}
+# - {TUCD174: pos.parallax.trig}
+# - {TCOMM175: Gaia DR3 Standard error of parallax}
+# - {TUCD175: stat.error;pos.parallax.trig}
+# - {TCOMM176: Equivalent width of LiI 6708 line region}
+# - {TCOMM177: Lower uncertainty limit of ew_li}
+# - {TCOMM178: Upper uncertainty limit of ew_li}
+# - {TCOMM179: Absolute Lithium abundance}
+# - {TCOMM180: Upper limit of a_li}
+# - {TCOMM181: Lower uncertainty of a_li}
+# - {TCOMM182: Upper uncertainty of a_li}
+# - {TCOMM183: Teff-correlated uncertainty of a_li}
+# - {TCOMM184: Quality bitmask flag of a_li}
+# - {DATE-HDU: '2024-07-10T06:26:40'}
+# - {STILVERS: 4.1-2}
+# - {STILCLAS: uk.ac.starlink.votable.FitsPlusTableWriter}
+# - {TUCD176: spect.line.eqWidth}
+# - {TUCD177: stat.error;spect.line.eqWidth}
+# - {TUCD178: stat.error;spect.line.eqWidth}
+# - {TUCD179: phys.abund}
+# - {TUCD180: stat.error;phys.abund}
+# - {TUCD181: stat.error;phys.abund}
+# - {TUCD182: stat.error;phys.abund}
+# - {TUCD183: stat.error;phys.abund}
+# - {TUCD184: 'meta.code.qual,stat.fit'}
+# schema: astropy-2.0
+sobject_id tmass_id gaiadr3_source_id survey_name field_id setup mjd ra dec flag_sp flag_sp_fit opt_loop flag_red snr_px_ccd1 snr_px_ccd2 snr_px_ccd3 snr_px_ccd4 chi2_sp px_used_perc model_name closest_model comp_time fit_global_rv rv_comp_1 e_rv_comp_1 rv_comp_2 e_rv_comp_2 rv_gaia_dr3 e_rv_gaia_dr3 v_bary_eff teff e_teff logg e_logg fe_h e_fe_h flag_fe_h vmic e_vmic vsini e_vsini nn_li_fe nn_e_li_fe nn_flag_li_fe c_fe e_c_fe flag_c_fe n_fe e_n_fe flag_n_fe o_fe e_o_fe flag_o_fe na_fe e_na_fe flag_na_fe mg_fe e_mg_fe flag_mg_fe al_fe e_al_fe flag_al_fe si_fe e_si_fe flag_si_fe k_fe e_k_fe flag_k_fe ca_fe e_ca_fe flag_ca_fe sc_fe e_sc_fe flag_sc_fe ti_fe e_ti_fe flag_ti_fe v_fe e_v_fe flag_v_fe cr_fe e_cr_fe flag_cr_fe mn_fe e_mn_fe flag_mn_fe co_fe e_co_fe flag_co_fe ni_fe e_ni_fe flag_ni_fe cu_fe e_cu_fe flag_cu_fe zn_fe e_zn_fe flag_zn_fe rb_fe e_rb_fe flag_rb_fe sr_fe e_sr_fe flag_sr_fe y_fe e_y_fe flag_y_fe zr_fe e_zr_fe flag_zr_fe mo_fe e_mo_fe flag_mo_fe ru_fe e_ru_fe flag_ru_fe ba_fe e_ba_fe flag_ba_fe la_fe e_la_fe flag_la_fe ce_fe e_ce_fe flag_ce_fe nd_fe e_nd_fe flag_nd_fe sm_fe e_sm_fe flag_sm_fe eu_fe e_eu_fe flag_eu_fe mass age bc_ks a_ks lbol r_med r_lo r_hi sb2_rv_16 sb2_rv_50 sb2_rv_84 ew_h_beta ew_h_alpha res_h_beta res_h_alpha ew_k_is sigma_k_is rv_k_is ew_dib5780 sigma_dib5780 rv_dib5780 ew_dib5797 sigma_dib5797 rv_dib5797 ew_dib6613 sigma_dib6613 rv_dib6613 ebv phot_g_mean_mag bp_rp j_m j_msigcom h_m h_msigcom ks_m ks_msigcom W2mag e_W2mag ruwe parallax parallax_error ew_li e_ew_li_low e_ew_li_upp a_li a_li_upp_lim e_a_li_low e_a_li_upp e_a_li_teff flag_a_li
+180101001601066 05172408-5633108 4763604543604790272 tess_hermes 7216 allstar 58119.438 79.35033416748047 -56.55297088623047 0 0 2 0 159.32114 191.23276 221.77663 177.27507 0.93177325 94 6500_4.00_-0.25 6500_4.00_0.00 144.85576 True 65.876465 0.26411024 "" "" 27.55717 11.802547 -3.8401243686676025 6522.611 66.63685 4.122851 0.09758432 -0.053388886 0.057247285 0 1.6210756 0.28641596 14.292288 1.4795336 0.4085118 0.22141652 1 -0.44391757 0.089903995 32 "" "" 34 0.078572795 0.02722462 0 0.15133366 0.018867163 0 -0.024036784 0.018791592 0 0.003379196 0.025064759 0 0.018872865 0.009868249 0 -0.008105539 0.03468297 0 -0.068161234 0.03291093 0 0.0214753 0.020436583 0 -0.014650274 0.017971968 0 0.05930598 0.04368585 0 0.010823085 0.013568612 0 -0.03688389 0.013444074 0 -0.0053550005 0.06423735 0 -0.07198987 0.010862127 0 -0.0097875595 0.077243865 0 -0.11874871 0.021256605 0 "" "" 2 "" "" 2 0.05250673 0.039943628 0 "" "" 2 "" "" 2 "" "" 2 0.06805264 0.058988184 0 "" "" 2 "" "" 2 0.0025155544 0.09117863 0 "" "" 2 "" "" 2 1.2421515 3.1045482 1.0881042 0.0 4.1850863 233.27756 232.13109 234.40912 "" "" "" 0.060174927 0.1767813 0.98720837 1.4120135 0.004695584 0.13234773 -151.42262 "" "" "" 0.007844887 0.5010593 28.323124 "" "" "" 0.035 9.895718 0.5696068 9.15 0.03 8.977 0.022 8.947 0.023 8.924 0.02 1.6508794 4.2896438168803535 0.021230519 2.225716 0.9497536 1.0198779 1.404673 "" 0.24325365 0.16512446 0.04535962 0
