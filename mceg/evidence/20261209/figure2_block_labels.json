@@ -1,0 +1,29 @@
+{
+  "recorded_at_utc": "2026-12-09T09:53:26.483564+00:00",
+  "scope": "Figure 2 presentation only: add left-aligned target labels above each block at manuscript composition time.",
+  "labels": {
+    "upper": "TIC 382044802 (SLB6)",
+    "lower": "TIC 272090787 (SLB5)"
+  },
+  "implementation": "Two makebox lines in doc_SLB6/sample701.tex; the saved scientific figure assets and analysis code are unchanged.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "manuscript_commit": "3669b6922f7e33006365b24153ea8bea319f43af",
+  "baseline_manuscript_commit": "c66abda",
+  "previous_analysis_record": "mceg/evidence/20261209/figure2_pointwise_medians.json",
+  "files_sha256": {
+    "sample701.tex": "96189ba71cc16997406c768ef29d7b84089d243138f6825dce228c96f2e976d8",
+    "sample701.pdf": "cccd7f658f79800a49508db470b689ad8011afd7cf05f7811124f88beb94af4d",
+    "figures/tic382044802_joint_fit_orbit_inset.pdf": "ccf5ba022a9d29994db05e15bd3eded2ee5444ff527675a8b3c266ca24503f35",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.pdf": "151ca33d0fc2acef1ea0210af90bfc479f3fbef0362b4d583eb31b69a0ea0aff"
+  },
+  "validation": {
+    "source_change": "Exactly two label lines added to the pulled manuscript; caption and scientific text preserved.",
+    "pdf_pages": 9,
+    "figure2_page": 4,
+    "visual_check": "Both identifiers are readable above their matching block, left-aligned outside the plots.",
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "existing_float_warnings": 3
+  },
+  "assessment": "No new numerical result or physical-support assessment."
+}
