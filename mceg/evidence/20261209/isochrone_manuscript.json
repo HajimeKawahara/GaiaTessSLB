@@ -1,0 +1,165 @@
+{
+  "recorded_at_utc": "2026-12-09T03:39:20.584815+00:00",
+  "request": "Adopt the new isochrone ages in manuscript Figure 5 and the accompanying text, cite jaxstar, then pull and push.",
+  "baseline_manuscript_commit": "e37f6241257d2b8551395b3b99a7e76d06e7f8fb",
+  "analysis_commit": "112e87cd6312f9eb87cd23f72d193eb0a4545a0f",
+  "scope": "Manuscript adoption of the existing SLB6 common-error-floor and SLB5 FEROS linear-age-prior fits. No new sampling, no changes to the adopted joint binary posteriors or cooling ages.",
+  "supersedes": "mceg/evidence/20261209/age_comparison.json (image-read SLB6 age and SLB5 band only)",
+  "adopted": {
+    "SLB6": {
+      "cooling_age_Gyr": {
+        "p16": 0.5673783089160662,
+        "median": 1.0860997675204325,
+        "p84": 1.7075447076888262
+      },
+      "isochrone_age_Gyr": {
+        "p025": 1.655818317038188,
+        "p16": 2.070008231792753,
+        "median": 2.4518877585392875,
+        "p84": 2.8361025888133784,
+        "p975": 3.291858665008102
+      },
+      "isochrone_status": "Median and 16--84% posterior interval, conditional on the stellar models and a uniform linear-age prior."
+    },
+    "SLB5": {
+      "cooling_age_Gyr": {
+        "p16": 0.780703812950352,
+        "median": 0.9788821911100536,
+        "p84": 1.2259861223720316
+      },
+      "isochrone_age_Gyr": {
+        "p025": 0.29570526155289945,
+        "p16": 1.0255762086287386,
+        "median": 3.0699341837771543,
+        "p84": 6.041340942657997,
+        "p975": 9.55589435886921
+      },
+      "isochrone_status": "Median and 16--84% posterior interval, conditional on the stellar models and a uniform linear-age prior."
+    }
+  },
+  "isochrone_upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "112e87cd6312f9eb87cd23f72d193eb0a4545a0f",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "product_directory": "results/followup/isochrone_20261209",
+    "evidence_record": "mceg/evidence/20261209/isochrone_age.json",
+    "jaxstar_repository": "https://github.com/kemasuda/jaxstar",
+    "jaxstar_commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+    "stellar_models": "MIST v1.2; v/vcrit=0.4; solar-scaled",
+    "age_prior": "Uniform in linear age, 0.1--13.803842646 Gyr; native mass/EEP Jacobian with flat_age_marginal=False.",
+    "spectroscopic_error_floors": {
+      "teff_K": 100,
+      "feh_dex": 0.1
+    }
+  },
+  "slb5_prior_sensitivity": {
+    "upstream_summary": "results/followup/isochrone_20261209/slb5_logage_v2/age_summary.json",
+    "sha256": "a354948ed476a779894ea62e5b28379cfb1afed7e56463dbfd4651199984c79b",
+    "age_Gyr": {
+      "p025": 0.10695474450850033,
+      "p16": 0.1829249592272945,
+      "median": 0.7235580703729996,
+      "p84": 2.7251707763128077,
+      "p975": 6.606987834437254
+    },
+    "note": "Uniform log-age prior with the same bounds. Discussed in text; not plotted as the adopted point."
+  },
+  "figure": {
+    "number": 5,
+    "page": 8,
+    "x": "WD cooling age (Gyr)",
+    "y": "Isochrone age (Gyr)",
+    "intervals": "Marginal 16--84% posterior intervals; points are medians, not a joint contour.",
+    "symbols": {
+      "SLB6": "orange open circle",
+      "SLB5": "blue open square"
+    },
+    "equal_axis_limits_Gyr": [
+      0,
+      7
+    ],
+    "equality_line": true,
+    "renderer": "plot_age_comparison.py"
+  },
+  "text_changes": [
+    "Replace provisional image-read ages and unavailable SLB5 age with the actual jaxstar/MIST posterior summaries.",
+    "Describe GALAH DR4 and corrected FEROS spectroscopy, adopted uncertainty floors, reddening, joint-parallax marginal, age prior and NUTS setup.",
+    "Report the SLB5 log-age-prior sensitivity and distinguish cooling ages from single-star evolutionary ages affected by progenitor evolution and past mass transfer.",
+    "Retain the existing red fitadd formatting; update the age subsection title and Figure 5 caption."
+  ],
+  "citations": {
+    "jaxstar_software": {
+      "key": "Masuda2023jaxstar",
+      "doi": "10.5281/zenodo.8272017",
+      "title": "kemasuda/jaxstar: v0.1.0",
+      "author": "Kento Masuda",
+      "year": 2023,
+      "metadata_source": "https://api.datacite.org/dois/10.5281/zenodo.8272017"
+    },
+    "jaxstar_version_used": {
+      "commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+      "note": "The archived software is cited for attribution; a manuscript footnote separately identifies the actual development commit used."
+    },
+    "jaxstar_method": {
+      "key": "Masuda2022Isochrones",
+      "doi": "10.3847/1538-4357/ac8d58",
+      "recommended_by": "https://github.com/kemasuda/jaxstar/blob/bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a/README.md"
+    },
+    "galah": {
+      "key": "Buder2025GALAH",
+      "doi": "10.1017/pasa.2025.26",
+      "metadata_source": "https://researchportalplus.anu.edu.au/en/publications/the-galah-survey-data-release-4/"
+    },
+    "feros": {
+      "key": "Yamaguchi2026PASP",
+      "doi": "10.1088/1538-3873/ae3d65"
+    },
+    "feros_corrected_ids": {
+      "key": "Yamaguchi2026Corrigendum",
+      "doi": "10.1088/1538-3873/ae862b",
+      "metadata_source": "https://api.crossref.org/works/10.1088/1538-3873/ae862b"
+    },
+    "stellar_models": [
+      "Dotter2016MIST",
+      "Choi2016MIST"
+    ]
+  },
+  "checks": {
+    "adopted_age_quantiles_match_saved_analysis_summaries": true,
+    "cooling_ages_and_table1_unchanged": true,
+    "figure_PDF_PNG_and_receipt_byte_identical_on_rerender": true,
+    "both_error_bars_fully_inside_equal_axes": true,
+    "SLB5_prior_dependence_explicit_in_text_and_caption": true,
+    "software_DOI_and_used_commit_distinguished": true,
+    "unrelated_manuscript_text_and_other_figure_assets_unchanged": true,
+    "all_active_figure_assets_referenced": true,
+    "latexmk_build_passed": true,
+    "unresolved_references_or_overfull_boxes": false,
+    "page_count": 9,
+    "figure5_and_age_text_visually_reviewed": true,
+    "root_preexisting_staged_index_preserved": true
+  },
+  "layout_note": "The same three AASTeX deferred-float warnings remain; all five figures and Table 1 resolve to their existing pages. No forced page breaks were added.",
+  "artifacts_sha256": {
+    "sample701.tex": "a3ce218f60e079d4e656a03e887924147252e252f56774bdc095a2dc09981edf",
+    "sample701.bib": "0c744d1399334c3e76586fb0239e5b8d09a5444e39dc252dd4496061b6d89aaf",
+    "sample701.pdf": "f83fd571fdbd3aa42eff6b0cb578ccc5eaaf9867fdecf25a66db2e8f7d6c406e",
+    "plot_age_comparison.py": "8f96634e7a7fe742663689fbc80079a253f05e4c06ad15268ca31f698f257a7a",
+    "figures/age_comparison.pdf": "cd2c28e9e2ba035c01a105c2e1d65c269f44f0e12ebed8d28848cc15100ede9a",
+    "old_figures/age_comparison.png": "5688c8bf866ae80d57e2cab5826c644502c1c22b1a21c743631f74d1dac9f4e7",
+    "old_figures/age_comparison_data.json": "7ac7d2980107e455b59c05e2a5d0a07a6e8d597d5a07b6c4ecffb8a6dab75d78",
+    "old_figures/age_comparison_provenance.json": "34c9810c3d3d9d774f76778170280a074e02247c3abf4687abd7a2cb924aae2e",
+    "old_figures/slb6_isochrone_age_summary.json": "2e42c217f013279678410b378c81f6332ab83e4ab7e4d07a20b157cad45f8606",
+    "old_figures/slb5_isochrone_age_summary.json": "657516c69a3b9ea15e1a2fe6bf83c8ad590cdb29e12f2930da6a9ece371ce63d"
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T03:40:28.877825+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "de52008f19695458dfcd57f829512c3f988f2771",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}

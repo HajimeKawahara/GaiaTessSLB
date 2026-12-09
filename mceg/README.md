@@ -16,7 +16,7 @@ subsequent adoption is identified here without rewriting earlier evidence.
 | SLB6 NS+MS | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Table 1 |
 | SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 2 (lower); Table 1; Figure 4 mass |
 | Compact mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 and SLB5 DA posteriors |
-| WD cooling ages | [Mass--temperature propagation](evidence/20261209/wd_cooling_age.json), [provisional isochrone-age comparison and layout](evidence/20261209/age_comparison.json) | Figure 5; Table 1; SLB5 and SLB6 cooling ages |
+| WD cooling ages | [Mass--temperature propagation](evidence/20261209/wd_cooling_age.json), [provisional comparison and layout](evidence/20261209/age_comparison.json), [fitted isochrone ages adopted in the manuscript](evidence/20261209/isochrone_manuscript.json) | Figure 5; Table 1; SLB5 and SLB6 cooling ages |
 
 SLB6 WD adopts `slb6_secondary_DA_v4_20261208` (2000 draws per chain);
 the NS fit adopts `nuts_gpu_ns` (3250). SLB5 adopts `full_DA` (2750).
@@ -53,8 +53,10 @@ cooling ages. Existing figures and other table values are preserved.
 The [isochrone reproduction and SLB5 feasibility study](evidence/20261209/isochrone_age.md)
 uses pinned `kemasuda/jaxstar` with GALAH DR4 for SLB6 and corrected published
 FEROS parameters for SLB5. It reproduces the supplied SLB6 age approximately;
-SLB5's broad age is strongly prior-dependent. These exploratory results have
-not replaced the provisional manuscript age comparison or the joint fits.
+SLB5's broad age is strongly prior-dependent. The common-floor linear-age
+results are now adopted in Figure 5 and the age discussion; see the
+[manuscript adoption record](evidence/20261209/isochrone_manuscript.json).
+The adopted joint binary fits and cooling ages are unchanged.
 
 ## Record scope
 

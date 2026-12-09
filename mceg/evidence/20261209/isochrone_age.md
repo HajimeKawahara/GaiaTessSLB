@@ -3,9 +3,10 @@
 SLB6 is consistent with the collaborator's supplied diagram using
 [kemasuda/jaxstar](https://github.com/kemasuda/jaxstar) and MIST v1.2.
 SLB5 also has usable published FEROS parameters, but its inferred age is broad
-and strongly dependent on the age prior. These are exploratory stellar ages;
-they do not replace the manuscript's provisional Figure 5 values or the adopted
-joint WD+MS fits.
+and strongly dependent on the age prior. These ages were exploratory when this
+study was recorded. The [manuscript adoption record](isochrone_manuscript.json)
+now documents their use in Figure 5 and the age discussion; the adopted joint
+WD+MS fits and cooling ages are unchanged.
 
 The machine-readable [record](isochrone_age.json) links input hashes, results,
 diagnostics and validation scope. Products are in
