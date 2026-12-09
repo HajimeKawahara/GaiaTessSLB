@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-09T12:18:34.214298+00:00",
+  "scope": "Editorial naming convention only: define SLB5/SLB6 at the supplied [XXX] marker and use those short names in later prose, captions and the table header.",
+  "rationale": "The user specifies TIC 272090787 was discovered earlier and is called SLB5; TIC 382044802 is called SLB6.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "baseline_manuscript_commit": "dd235048d57a964d35db6fbe5323f619eadc2610",
+  "manuscript_commit": "bdfa09315e10e8138daf97ee7d043dbbe19efdd5",
+  "definition": "Because TIC~272090787 was discovered first, we hereafter refer to it as SLB5 and to TIC~382044802 as SLB6.",
+  "replacements_after_definition": {
+    "SLB5": 8,
+    "SLB6": 13
+  },
+  "abstract_identifier_corrected": "2720907 -> 272090787",
+  "figure_labels_preserved": true,
+  "reference_keys_and_asset_paths_preserved": true,
+  "validation": {
+    "pdf_pages": 9,
+    "no_placeholder": true,
+    "figures_byte_identical": true,
+    "table_values_identical": true,
+    "figure_labels_identical": true,
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "remaining_float_warnings": 2
+  },
+  "preserved": "The preceding discovery/priority discussion, all in-figure target labels, all figure assets, parameter values, reference keys and asset paths.",
+  "files_sha256": {
+    "sample701.tex": "09e087af90b604ba5d6d8b738c2ef498f443a52cac3ffa6dc57232950f54eb37",
+    "sample701.pdf": "e24f7de116810a85addcc1e1e9c6cb4aa76cf9da953a8de89afb9b508350a345"
+  },
+  "assessment": "No new scientific inference or physical-support assessment."
+}
