@@ -1,0 +1,19 @@
+{
+  "batch": "compact_remaining_20261210",
+  "targets": 10568,
+  "classes": {
+    "WD hypothesis": 7138,
+    "NS-mass hypothesis": 3368,
+    "BH-mass hypothesis": 62
+  },
+  "scope": "All previously unassessed sources in the frozen logg >= 3.5 parent; no additional ranking or target-count cut.",
+  "parent_selection": "results/compact_extension_20261207/selection.json",
+  "parent_ranking_sha256": "33c025aae2f0851ad1e3559a45b405381a406a8d57d1adf04d3bd0701f24e24b",
+  "prior_assessed_count": 3979,
+  "prior_ledger_sha256": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+  "targets_sha256": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+  "orbit_sample_directory": "data/compact_orbit_samples_20261207",
+  "missing_orbit_samples": 0,
+  "search_policy": "Existing single-pulse search for P >= 10 days, plus repeated-positive search for P < 50 days; all usable supplied and TESScut sectors, without a predicted-window cut.",
+  "classification_policy": "Mass labels are hypotheses. Triggers require subsequent light-curve/image vetting. Archive failures are unresolved, not nondetections."
+}

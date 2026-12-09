@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-12-09T23:04:30.428766+00:00",
+  "pid": 3813798,
+  "command": [
+    "/home/kawahara/GaiaTessSLB/.venv/bin/python",
+    "-u",
+    "-m",
+    "scripts.search.complete_parent",
+    "run",
+    "--workers",
+    "10",
+    "--passes",
+    "3"
+  ],
+  "workers": 10,
+  "max_passes": 3,
+  "limit": null,
+  "log": "results/compact_remaining_20261210/full_run.log",
+  "progress": "results/compact_remaining_20261210/progress.json",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "base_commit": "2590cd41b932ad7e4d72b39cb0b304ebb284e60e",
+  "initial_validation": {
+    "targets": 4,
+    "target_sector_pairs": 52,
+    "unresolved": 0
+  },
+  "scope": "Run all pending targets in the frozen 10568-source list. Source SHA-256 values in run_manifest.json identify the executed working tree."
+}

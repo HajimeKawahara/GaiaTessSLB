@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-09T23:05:30.096625+00:00",
+  "status": "in_progress",
+  "batch": "compact_remaining_20261210",
+  "scope": "Complete the remaining frozen dwarf/subgiant compact-companion parent sample with the existing search and subsequent candidate vetting.",
+  "total_targets": 10568,
+  "mass_hypotheses": {
+    "WD hypothesis": 7138,
+    "NS-mass hypothesis": 3368,
+    "BH-mass hypothesis": 62
+  },
+  "primary_gravity_cut": "logg >= 3.5",
+  "earlier_assessed_sources": 3979,
+  "earlier_completed_compact_pilot_targets": 150,
+  "code_change": "Allow GAIA_TESS_BATCH to select a separate compact-search output directory; the pilot remains the default. The scientific detector, mass selection and injection assumptions are unchanged.",
+  "initial_validation": {
+    "targets": 4,
+    "searched_target_sector_pairs": 52,
+    "unresolved": 0,
+    "prior_ledger_unchanged": true
+  },
+  "execution": {
+    "workers": 10,
+    "max_passes": 3,
+    "checkpoint": "Each target-sector plus each target; atomic JSON updates.",
+    "progress_file": "results/compact_remaining_20261210/progress.json",
+    "log_file": "results/compact_remaining_20261210/full_run.log",
+    "launched_process_id": 3813798
+  },
+  "source_sha256": {
+    "scripts/search/complete_parent.py": "e4db5d1712856e6e4adbb6b9d0a11e8150602054cde16f076021cb5bc03b6c8e",
+    "scripts/search/search_compact.py": "0e5b4f05586a6c888dd2920f69fa50da00c93f3ca7aa9e7ac4dda1a52377a248",
+    "results/compact_remaining_20261210/selection.json": "086590deb769d477d305b91b4cb3ee25c40eb2d93bad61af8aaab623a4b4cf83",
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "results/compact_remaining_20261210/prior_assessed_status.csv": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+    "results/compact_remaining_20261210/run_manifest.json": "4cf54c08513b0ca5024cfd1aa34df6d657261a54b46fea812ee2644cd115fbc6",
+    "results/compact_remaining_20261210/full_run_launch.json": "9f18f14b88a21d3a5060274ec7ee2bf79bb5bcfb6928857d1901c245feefa20a"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "No new confirmed candidates or completion claim. Periodic and single-pulse triggers require scientific light-curve and image vetting.",
+  "limitations": [
+    "The frozen parent excludes logg < 3.5 and missing surface-gravity estimates. This completes the existing parent, not every Gaia binary.",
+    "Archive or processing errors remain unresolved until explicitly retried/reviewed; missing usable observations are not nondetections.",
+    "The original finite period-grid, cadence and photometric-systematics limitations remain. This is not a completeness or occurrence-rate measurement.",
+    "The launch snapshot is intentionally distinct from the live progress file. Full search and vetting remain in progress."
+  ]
+}

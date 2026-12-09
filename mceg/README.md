@@ -115,3 +115,15 @@ scientific inputs and products. Use it for historical read-only
 checks; run new calculations through the current isolated-output entry points.
 New evidence must name its inputs, implementation, result and validation scope.
 Changing paths or hashes alone does not renew scientific support.
+
+## Remaining survey parent (in progress, 2026-12-10)
+
+The [parent-search record](evidence/20261210/parent_search.json) starts the
+remaining **10,568** sources in the frozen `logg >= 3.5` parent (7138 WD,
+3368 NS-mass and 62 BH-mass hypotheses). Four targets and 52 target-sector pairs
+passed the initial execution check before the complete list was launched.
+The record pins the target list, original assessment ledger, source files and
+launch settings. Live progress is in
+`results/compact_remaining_20261210/progress.json`; search and subsequent
+candidate vetting are tracked separately. This launch is not a completion or
+new-candidate claim. [Commands](../scripts/search/README.md) resume the run.

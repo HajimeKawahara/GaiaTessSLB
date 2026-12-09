@@ -12,3 +12,31 @@ Use the [source mapping](../../mceg/history/pre_reorganization_20261208/path_map
 to locate former root scripts. Full survey reproduction requires omitted
 large caches or archive retrieval. It is separate from the six primary
 SLB5/SLB6 reproduction tasks in the root README.
+
+## Remaining parent sample (2026-12-10)
+
+`complete_parent` freezes and searches all **10,568** previously unassessed
+sources in the existing `logg >= 3.5` parent: **7138 WD, 3368 NS-mass, 62 BH-mass
+hypotheses**. It preserves the completed 150-source pilot and earlier assessment
+ledger. The scientific search remains in `search_compact`; `GAIA_TESS_BATCH`
+selects the output directory and defaults to the historical pilot.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m scripts.search.complete_parent prepare
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m scripts.search.complete_parent run --workers 10 --passes 3
+.venv/bin/python -m scripts.search.complete_parent status
+```
+
+The active batch is `results/compact_remaining_20261210/`. `selection.json`
+pins the target list and prior ledger; `run_manifest.json` pins the executed
+sources. `full_run_launch.json`, `full_run.log`, and `progress.json` describe
+the background launch and current status. A process lock prevents duplicate
+runs. Repeating `run` resumes unresolved targets and reuses completed sectors.
+A nonzero exit means some of the full target list remains unresolved, including
+when `--limit` deliberately processes only a validation subset.
+
+**Search completion and candidate vetting are separate.** Score >= 6 triggers
+remain unconfirmed until light-curve/image review. Large raw downloads and
+per-sector caches remain local; the fixed inputs and evidence index are tracked.
+The [launch evidence](../../mceg/evidence/20261210/parent_search.json) records the
+initial successful check of four targets and 52 target-sector pairs.

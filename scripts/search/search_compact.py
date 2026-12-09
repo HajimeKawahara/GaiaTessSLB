@@ -21,7 +21,9 @@ from scripts.search.fetch_tess import inspect
 from scripts.search.download_lcs import download
 from scripts.common.pulse_search import prepare_spoc, search, fit_pulse, robust_sigma, write_csv, DURATIONS, BIN, PROCESSED
 
-BATCH = 'compact_pilot_20261207'
+BATCH = os.environ.get('GAIA_TESS_BATCH', 'compact_pilot_20261207')
+if not BATCH.replace('_', '').isalnum():
+    raise ValueError('Invalid batch name')
 OUT = ROOT/'results'/BATCH
 os.environ['GAIA_TESS_BATCH'] = BATCH
 from scripts.search.ffi_remaining import extract_cutout
