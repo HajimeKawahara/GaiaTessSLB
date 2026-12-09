@@ -1,0 +1,107 @@
+{
+  "recorded_at_utc": "2026-12-09T09:30:14.130071+00:00",
+  "record_type": "Figure-display adoption and reproducibility documentation",
+  "scope": "Both blocks of manuscript Figure 2 use pointwise posterior model-prediction medians. No new sampling, likelihood change, parameter update, or physical-adequacy assessment.",
+  "baseline_analysis_commit": "a40a6c6d23aa46b98984d47cc4523c5f8fc7797a",
+  "baseline_manuscript_commit": "7329ef39db43f805914e75e22f12190e6f88fbb5",
+  "mceg_contract_schema_version": "0.6",
+  "mceg_reader_commit": "6ec17655c20e3afa36dd0ef3a1685647a491d475",
+  "mceg_concept_source": "https://github.com/HajimeKawahara/mceg/blob/6ec17655c20e3afa36dd0ef3a1685647a491d475/README.md",
+  "publication_plan": "GaiaTessSLB code and retained reproducibility products will be made public at manuscript submission. No repository-visibility change performed.",
+  "draw_selection": "512 draws per target, 128 without replacement from each of four chains; original figure seeds and draw selections retained. Exact flattened indices are in each figure receipt.",
+  "display_conventions": {
+    "photometry": "At each grid time, summarize the total exposure-averaged model and individual lensing/transit components separately. Residuals use medians evaluated at actual observing times and exposure durations. Earlier conditional-mean baseline subtraction and SLB5 QLP display scale remain fixed.",
+    "astrometry": "Use the existing 50th percentile of transit-averaged predictions in the fixed display frame, including sampled conditional linear nuisance uncertainty. All 77 SLB6 and 74 SLB5 transits remain.",
+    "rv": "Grid and observation-time predictions are summarized separately. Residuals use observation-time medians.",
+    "sky": "Coordinatewise medians at fixed times, including both inclination signs drawn with their posterior probabilities. AL residuals are displayed along each scan about the separately summarized median sky positions. Projection and marginal medians do not commute; these summaries need not describe a single Keplerian orbit."
+  },
+  "validation": {
+    "slb6": {
+      "primary_curve_change_max_ppm": 29.524380496160916,
+      "primary_residual_change_max_ppm": 33.29753745712348,
+      "secondary_curve_change_max_ppm": 26.855869181494455,
+      "secondary_residual_change_max_ppm": 30.21076767155526,
+      "all_transits_retained": 77,
+      "AL_median_change_max_mas": 0.004312169248012955,
+      "RV_curve_change_max_kms": 0.1069217940583016,
+      "medians_match_quantiles": true,
+      "data_errors_baselines_unchanged": true,
+      "residuals_match_observation_medians": true,
+      "display_bins_recomputed": true,
+      "inset_residual_sigma_and_ac_geometry": true,
+      "cached_reproduction_arrays_and_png_identical": true
+    },
+    "slb5": {
+      "primary_curve_change_max_ppm": 251.57014762178926,
+      "primary_residual_change_max_ppm": 287.86041047137525,
+      "secondary_curve_change_max_ppm": 369.5398114002147,
+      "secondary_residual_change_max_ppm": 386.1862081220611,
+      "all_transits_retained": 74,
+      "AL_median_change_max_mas": 0.011162780793478468,
+      "RV_curve_change_max_kms": 0.16904167902146128,
+      "medians_match_quantiles": true,
+      "data_errors_baselines_unchanged": true,
+      "residuals_match_observation_medians": true,
+      "display_bins_recomputed": true,
+      "inset_residual_sigma_and_ac_geometry": true,
+      "cached_reproduction_arrays_and_png_identical": true
+    }
+  },
+  "rendering": "Both saved-result tasks regenerated identical NPZ/CSV inputs and PNG pixels. PDF timestamps may differ. Existing titles, labels, dimensions, uncertainty bands and observed data retained.",
+  "manuscript": {
+    "changes": "Figure 2 caption with blue deletions/red additions; new code-availability/MCEG paragraph; superseded MCEG acknowledgement clause marked with fitdel.",
+    "pages": 9,
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "existing_float_warnings": 3,
+    "files_sha256": {
+      "sample701.tex": "d68943280df03d2475da5d081a9b933b48b8c3e4789f0d3bf38baffce4871c31",
+      "sample701.pdf": "c3b78e232d8893a3b7a45d0605d2f7555db827c22ed826992d6c936203cbde01",
+      "figures/tic382044802_joint_fit_orbit_inset.pdf": "ccf5ba022a9d29994db05e15bd3eded2ee5444ff527675a8b3c266ca24503f35",
+      "figures/tic272090787_joint_fit_pulsedip_epochs.pdf": "151ca33d0fc2acef1ea0210af90bfc479f3fbef0362b4d583eb31b69a0ea0aff"
+    }
+  },
+  "implementation_sha256": {
+    "scripts/figures/pointwise_medians.py": "423ad5d9c165f83de020283fd00278a10c0bb4fa4d3bd80c92272d8541803429",
+    "scripts/figures/slb6_secondary.py": "49fea5578e99d466e6ff57f09e96f5d451f276e4ad95be8b664e336e882172ec",
+    "scripts/figures/slb5_orbit_inset.py": "0c72c45db970bed8ed4b4ab0546aed2c782effadf3016f4e119657441b9ae500",
+    "scripts/figures/reproduce.py": "bafb937e2293354080f1f38d0d11742d0b58c035ab7123cefd2013d20fe245e8"
+  },
+  "runtime": {
+    "numpy": "2.1.0",
+    "jax": "0.10.0",
+    "jaxlib": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "matplotlib": "3.10.1",
+    "scipy": "1.17.1"
+  },
+  "products_sha256": {
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs.json": "1d658e5fabc5a9d651263763390f3d323c2f6a009af431da7142ff80fa533ab6",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs.pdf": "151ca33d0fc2acef1ea0210af90bfc479f3fbef0362b4d583eb31b69a0ea0aff",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs.png": "a5d3a4902bc4456a8649c31f59491b14047c09ebe91438d35c431569d58ba0be",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs_display.npz": "fbb10b105c7a880b5c03ca6b12f4479ce74c0badbc098689c16a4d02cd36a63f",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs_sky.csv": "587d871543784a53ccfeb3c9b5b7aa4d8f62fc6353a710e21a616126e21cfe11",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs_sky_constraints.csv": "7c59be3c107baaf09958b5811c0b4ed0a74b148c1b7e9804728dddb65cb136d9",
+    "results/figure2_pointwise_medians_20261209/slb5/tic272090787_joint_fit_pulsedip_epochs_sky_display.npz": "bce8b183fa134031893a407bf582b711118db8f0af48c6056464457aee655bf8",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset.json": "8cf890a2ba90dc95739a6c3d1caa6729cfc9aeab602d71f042ea0e148566f382",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset.pdf": "ccf5ba022a9d29994db05e15bd3eded2ee5444ff527675a8b3c266ca24503f35",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset.png": "d65fcf1430d3a9985866d4a53ddc71acf1dd8406d512bea8fb6be82761de7ad8",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset_display.npz": "3b54ad6155b132ad8f6440a57850aa441468d815c761a22e0cf47186ea3e8a53",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset_sky.csv": "f1b9749df350c64cae6836e6ccb0b9f195598f2ec5d2ef949489be86fb16cf6c",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset_sky_constraints.csv": "aafcb72477b21de2ce744701f7dc2c35f5642311e432d99dc38cf9215e5428c2",
+    "results/figure2_pointwise_medians_20261209/slb6/tic382044802_joint_fit_orbit_inset_sky_display.npz": "6122fc741269ae2e4b056d4fcfc217468cd368708eac01fe69fd8c7f65c2c490",
+    "results/figure2_pointwise_medians_20261209/validation.json": "29d055c1970272a5afc2e85cfa3b73f2ec75d8760fb9e9b2beb0f25fed270820"
+  },
+  "commands": [
+    "JAX_PLATFORMS=cpu python -m scripts.figures.pointwise_medians slb6 --outdir results/median_check/slb6",
+    "JAX_PLATFORMS=cpu python -m scripts.figures.pointwise_medians slb5 --outdir results/median_check/slb5",
+    "bash run_results.sh figure2 --outdir results/figure2_check",
+    "bash run_results.sh figure3 --outdir results/figure3_check"
+  ],
+  "limitations": [
+    "Finite, chain-balanced 512-draw display summary; full posterior and parameter summaries unchanged.",
+    "Photometric bands retain the intrinsic-model convention; no correlated-noise realization is removed from observations.",
+    "A median of total predictions need not equal the sum of component medians.",
+    "Historical contracts retain their recorded scopes and unresolved physical-support judgments."
+  ]
+}

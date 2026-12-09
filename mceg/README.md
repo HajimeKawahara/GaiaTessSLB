@@ -5,6 +5,13 @@ commands are in the [repository README](../README.md). Dated records describe
 the data, model assumptions, decisions and checks at their recorded time;
 subsequent adoption is identified here without rewriting earlier evidence.
 
+Model Contracts and Evidence Graphs ([MCEG](https://github.com/HajimeKawahara/mceg))
+links model claims, assumptions and applicability limits to evidence and scoped
+assessments, so people and AI assistants can trace and resume an investigation.
+Our current contracts use **schema version 0.6**; the reader implementation is
+pinned in [requirements.txt](requirements.txt). Numerical checks and physical
+validation have distinct scopes; a recorded decision does not establish support.
+
 ## Current primary analyses
 
 | Analysis | Adopted evidence | Manuscript use |
@@ -13,7 +20,7 @@ subsequent adoption is identified here without rewriting earlier evidence.
 | SLB5 pixels | [Retained PRF index](evidence/20261208/tic272090787/pixel_index.json) | Contamination discussion; 10 primary + 7 secondary events |
 | SLB6 WD+MS with secondary | [DA primary/secondary fit](evidence/20261208/tic382044802/secondary_fit.json), [Figure 2 update](evidence/20261208/tic382044802/secondary_figure2.json), [numerical adoption](evidence/20261208/tic382044802/secondary_manuscript_numbers.json) | Figure 2 (upper); Table 1; Figure 4 |
 | SLB6 primary-only reference | [Primary-only epoch fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [original sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Historical results and the separate SAP prediction check |
-| SLB6 NS+MS | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Table 1 |
+| SLB6 NS+MS (historical) | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Removed from the current manuscript fit section and table |
 | SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 2 (lower); Table 1; Figure 4 mass |
 | WD mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 and SLB5 DA posteriors |
 | Primary-star isochrone ages and cooling-model comparison | [Kento Masuda adoption and BaSTI propagation](evidence/20261209/kemasuda_isochrone_adoption.json), [SLB6](../isochrone/tic382044802/README.md), [SLB5](../isochrone/tic272090787/README.md) | Figure 5; age discussion |
@@ -33,14 +40,24 @@ The [numerically equivalent Kepler derivative](evidence/20261208/tic382044802/se
 and [legacy source compatibility checks](evidence/20261208/tic382044802/secondary_legacy_compatibility.json)
 record the execution and reproduction support for this fit.
 
-The NS receipt's statement that it had not entered the manuscript describes
-its recording time. The later manuscript record includes it in Table 1.
+The historical NS receipts retain their original manuscript-adoption statements;
+the current manuscript no longer includes that model in the fit section or table.
 The joint-fit panels are combined in Figure 2 (SLB6 above SLB5); the SAP
 check is Figure 3, the period–mass comparison is Figure 4, and the age
 comparison is Figure 5. The period–mass reproduction task keeps the name
 `figure4`. SLB5's `old_BB`, atmosphere transports and
 prior/noise sensitivity comparisons remain supplementary; failed importance diagnostics are retained
 as limitations. The two pixel selections are independent of the fit selections.
+
+The [Figure 2 median-display record](evidence/20261209/figure2_pointwise_medians.json)
+adopts pointwise medians from 512 posterior draws (128 per chain) in both blocks,
+including the sky coordinates and residuals at actual observation times.
+The earlier representative-draw figures remain historical products. Baselines,
+display scales, data selections and posterior samples are unchanged. Marginal
+medians of sky coordinates and AL predictions need not project onto each other;
+the inset displays the AL residuals anchored to the median sky positions. The
+caption identifies these as summaries, rather than a single Keplerian orbit.
+This is a display update, not a new fit or physical-adequacy assessment.
 
 The manuscript now adopts Kento Masuda's isochrone results from the merged
 `isochrone-results` branch at `854fb0d`: SLB6 is 2.40 [1.99, 2.78] Gyr and

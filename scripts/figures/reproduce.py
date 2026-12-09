@@ -25,18 +25,12 @@ def reproduce(task, out):
         copy_inputs(source, out, [p.name for p in sorted(source.glob('primary_*.json'))])
         figure.OUT = pixels.OUT = out
         figure.main()
-    elif task == 'figure2':
-        from scripts.figures import slb6_secondary as figure
-        copy_inputs(figure.OUT, out, [figure.STEM + suffix for suffix in
+    elif task in ('figure2', 'figure3'):
+        from scripts.figures import pointwise_medians as figure
+        target = 'slb6' if task == 'figure2' else 'slb5'
+        copy_inputs(figure.OUT / target, out, [figure.STEMS[target] + suffix for suffix in
                     ('.json', '_display.npz', '_sky_display.npz', '_sky.csv', '_sky_constraints.csv')])
-        figure.OUT = out
-        figure.plot()
-    elif task == 'figure3':
-        from scripts.figures import slb5_orbit_inset as figure
-        copy_inputs(figure.OUT, out, [figure.STEM + suffix for suffix in
-                    ('.json', '_sky_display.npz', '_sky.csv', '_sky_constraints.csv')])
-        figure.OUT = out
-        figure.plot()
+        figure.plot(target, out)
     elif task == 'figure4':
         from scripts.figures.period_mass import generate
         generate(out)

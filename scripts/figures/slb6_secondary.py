@@ -202,7 +202,7 @@ def plot():
         ax.scatter(pts[:,0],pts[:,1],s=3,color=gray,alpha=.13,rasterized=True)
         ax.fill_between(grid,bands[0],bands[4],color=cyan,alpha=.15)
         ax.fill_between(grid,bands[1],bands[3],color=cyan,alpha=.35)
-        pieces=d[kind+'_components'];ax.plot(grid,pieces.sum(axis=0),color=teal,lw=1.7,label='Combined model')
+        pieces=d[kind+'_components'];ax.plot(grid,d.get(kind+'_curve',pieces.sum(axis=0)),color=teal,lw=1.7,label='Combined model')
         if kind=='primary':
             ax.plot(grid,pieces[0],color='#d97706',lw=.8,label='Pulse (lensing)')
             ax.plot(grid,pieces[1],color='#be185d',lw=.8,label='Dip (WD transit)')

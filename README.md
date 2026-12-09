@@ -12,16 +12,15 @@ in [MCEG](mceg/README.md).
 | --- | --- | --- |
 | SLB6 pixels | Individual PRF centroids, 35 events and 2345 injections | Figure 1 |
 | SLB5 pixels | 10 primary and 7 secondary PRF events, 1139 injections | Contamination discussion and saved diagnostics |
-| SLB6 WD+MS | 40 primary + 36 secondary PDCSAP events, epoch RV + epoch AL, DA WD | Figure 2; Table 1; Figure 5 |
-| SLB6 NS+MS | Primary-only TESS + epoch RV + epoch AL, dark pointlike companion | Table 1 |
-| SLB5 WD+MS | `full_DA`: 11 primary + 6 secondary windows, epoch RV + epoch AL | Figure 3; Table 1 |
-| Compact mass–period comparison | Adopted SLB6 WD and SLB5 DA posteriors, frozen comparison sample | Figure 5 |
+| SLB6 WD+MS | 40 primary + 36 secondary PDCSAP events, epoch RV + epoch AL, DA WD | Figure 2 (upper); Table 1; Figure 4 |
+| SLB5 WD+MS | `full_DA`: 11 primary + 6 secondary windows, epoch RV + epoch AL | Figure 2 (lower); Table 1; Figure 4 |
+| WD mass–period comparison | Adopted SLB6 WD and SLB5 DA posteriors, frozen comparison sample | Figure 4 |
 
 The pixel and fitting selections serve different purposes and have different
-event counts. Figure 2, Table 1 and the SLB6 point in Figure 5 use the
+event counts. Figure 2, Table 1 and the SLB6 point in Figure 4 use the
 secondary-inclusive DA posterior. The SLB6 mass remains conditional on the WD
-model. The original primary-only posterior remains available for the separate
-SAP prediction check. The earlier SLB5 catalogue-summary fit is a historical comparison.
+model. The original primary-only WD and NS posteriors and the earlier SLB5
+catalogue-summary fit remain historical comparisons.
 
 ## Reproduce the saved figures and table
 
@@ -33,7 +32,8 @@ python3.12 -m venv .venv-figures
 SLB_PYTHON=.venv-figures/bin/python bash run_results.sh all
 ```
 
-This generates Figures 1–3 and 5, Table 1 (CSV/JSON/TeX), and the SLB5 pixel figures
+This generates Figure 1, both blocks of Figure 2, Figure 4, the joint-parameter
+table products (including the historical NS column), and the SLB5 pixel figures
 under `results/reproduced/`, using the CPU and saved inputs. It does not start
 sampling or download data. Each task records its generated-file hashes.
 Choose a new output directory for another run:
@@ -43,10 +43,25 @@ SLB_PYTHON=.venv-figures/bin/python bash run_results.sh figure4 --outdir results
 ```
 
 Tasks are `figure1`, `figure2`, `figure3`, `figure4`, `table1`, `pixels-slb5`,
-and `all`. The historical task name `figure4` produces the period–mass plot,
-now Figure 5 in the manuscript. Existing output directories are rejected.
-Figures 2 and 3 retain the correlated-noise realization and include the adopted sky-orbit insets.
+and `all`. The tasks `figure2` and `figure3` produce the upper and lower blocks
+of the combined Figure 2; `figure4` produces the period–mass plot. Existing
+output directories are rejected. Figure 2 retains the correlated-noise
+realization and includes the adopted sky-orbit insets.
 The generators do not require a sibling manuscript checkout or edit its text.
+
+Figure 2 uses pointwise model-prediction medians from 512 saved posterior draws
+(128 per chain) for the curves, AL marks, sky coordinates, and residuals.
+To recompute its display arrays from the frozen posteriors, rather than render
+the saved arrays, use new output directories:
+
+```bash
+JAX_PLATFORMS=cpu .venv-figures/bin/python -m scripts.figures.pointwise_medians slb6 --outdir results/median_check/slb6
+JAX_PLATFORMS=cpu .venv-figures/bin/python -m scripts.figures.pointwise_medians slb5 --outdir results/median_check/slb5
+```
+
+The code and retained reproducibility products are planned for public release
+at manuscript submission. [MCEG](mceg/README.md) records the model assumptions,
+evidence, analysis decisions, and their limitations using schema version 0.6.
 
 ## Refit or recompute pixels
 

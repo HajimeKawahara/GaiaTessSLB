@@ -16,6 +16,7 @@ SLB6 = ROOT / 'results/compact_pilot_20261207/tic382044802'
 SLB5 = ROOT / 'results/full_sample/candidate_272090787'
 REFERENCE = ROOT / 'data/reference/doc_slb6_20261208'
 SECONDARY = ROOT / 'results/runs/slb6_secondary_DA_v4_20261208'
+MEDIANS = ROOT / 'results/figure2_pointwise_medians_20261209'
 
 
 def sha(path):
@@ -86,8 +87,8 @@ def main():
         np.testing.assert_allclose(sky[key], original[key], atol=1e-10, rtol=0)
     checks['figure1_saved_events_and_sky'] = True
     for task, folder, stem in [
-        ('figure2', SECONDARY / 'figure2', 'tic382044802_joint_fit_orbit_inset'),
-        ('figure3', ROOT / 'results/doc_slb6_slb5_orbit_inset_20261208', 'tic272090787_joint_fit_pulsedip_epochs')]:
+        ('figure2', MEDIANS / 'slb6', 'tic382044802_joint_fit_orbit_inset'),
+        ('figure3', MEDIANS / 'slb5', 'tic272090787_joint_fit_pulsedip_epochs')]:
         for suffix in ('_sky.csv', '_sky_constraints.csv'):
             a=np.loadtxt(products / task / (stem+suffix), delimiter=',', skiprows=1)
             b=np.loadtxt(folder / (stem+suffix), delimiter=',', skiprows=1)
@@ -149,8 +150,8 @@ def main():
     image_matches = {}
     for task, baseline_path, name in [
         ('figure1', SLB6/'prf_centroids_per_event', 'centroid_offsets_with_field.png'),
-        ('figure2', SECONDARY/'figure2', 'tic382044802_joint_fit_orbit_inset.png'),
-        ('figure3', ROOT/'results/doc_slb6_slb5_orbit_inset_20261208', 'tic272090787_joint_fit_pulsedip_epochs.png'),
+        ('figure2', MEDIANS/'slb6', 'tic382044802_joint_fit_orbit_inset.png'),
+        ('figure3', MEDIANS/'slb5', 'tic272090787_joint_fit_pulsedip_epochs.png'),
         ('figure4', ROOT/'results/doc_slb6_slb5_20261208/period_mass', 'period_mass_updated.png'),
         ('pixels-slb5', SLB5/'prf_centroids', 'centroid_offsets_zoom.png')]:
         image_matches[task] = sha(products/task/name) == sha(baseline_path/name)
