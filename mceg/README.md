@@ -58,6 +58,10 @@ results are now adopted in Figure 5 and the age discussion; see the
 [manuscript adoption record](evidence/20261209/isochrone_manuscript.json).
 The adopted joint binary fits and cooling ages are unchanged.
 
+Figure 5 now places isochrone age on the horizontal axis and WD cooling age on
+the vertical axis. The [IK Peg reference record](evidence/20261209/age_comparison_ikpeg.json)
+documents the separately plotted literature age range and its citations.
+
 ## Record scope
 
 The fit records are evidence indexes, not new formal MCEG

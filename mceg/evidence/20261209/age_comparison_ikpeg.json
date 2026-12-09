@@ -1,0 +1,120 @@
+{
+  "recorded_at_utc": "2026-12-09T04:11:15.642729+00:00",
+  "request": "Swap the axes of Figure 5 and add IK Peg as a literature comparison if supported by reliable references; pull and push after completion.",
+  "baseline_manuscript_commit": "de52008f19695458dfcd57f829512c3f988f2771",
+  "baseline_analysis_commit": "b07b67efc3e8271788135c750201b81df413927e",
+  "scope": "Figure orientation, a separately identified IK Peg literature reference, caption and bibliography. SLB5/6 age posteriors, all other figures, Table 1 and manuscript body text are unchanged.",
+  "previous_adoption_record": "mceg/evidence/20261209/isochrone_manuscript.json",
+  "figure": {
+    "number": 5,
+    "page": 8,
+    "x": "Isochrone age (Gyr)",
+    "y": "WD cooling age (Gyr)",
+    "SLB_intervals": "Horizontal isochrone-age and vertical cooling-age bars use marginal posterior 16th--84th percentiles.",
+    "equal_axis_limits_Gyr": [
+      0,
+      7
+    ],
+    "equality_line": true,
+    "renderer": "plot_age_comparison.py"
+  },
+  "literature_reference": {
+    "label": "IK Peg",
+    "stellar_age_range_Gyr": [
+      0.05,
+      0.6
+    ],
+    "approximate_cooling_age_Gyr": 0.1,
+    "interpretation": "A published stellar-evolution-model range at an approximate WD cooling age, without a reported central age, age probability distribution, or cooling-age uncertainty. Display a horizontal segment without a central point or vertical error bar.",
+    "stellar_age_source": {
+      "citation_key": "Wonnacott1994IKPeg",
+      "reference": "Wonnacott, Kellett, Smalley & Lloyd (1994), MNRAS 267, 1045--1052",
+      "doi": "10.1093/mnras/267.4.1045",
+      "location": "Section 2.4, page 1048 (PDF page 4)",
+      "original_units": "50--600 Myr",
+      "method": "Teff and log g interpolated in the stellar-evolution models of Schaller et al. (1992). This is not a MIST/jaxstar fit.",
+      "source_url": "https://articles.adsabs.harvard.edu/pdf/1994MNRAS.267.1045W",
+      "source_pdf_sha256": "a9c5fe5d6e97dbfeb61a050ad8acaaa802a240ebdd2e9cbe28ffa8f49cfbfb73"
+    },
+    "cooling_age_source": {
+      "citation_key": "Hallakoun2026ApJ",
+      "reference": "Hallakoun et al. (2026), ApJL 997, L48",
+      "doi": "10.3847/2041-8213/ae38ba",
+      "location": "Appendix A.2, page 10",
+      "original_units": "approximately 10^8 yr",
+      "source_url": "https://arxiv.org/pdf/2601.08903v2",
+      "source_pdf_sha256": "a86f87981b39478717081724cd90371df791d801c9aeec0b43f2a1f4afd6f12a"
+    }
+  },
+  "reference_decision": "Wonnacott et al. (1994), page 1048, directly gives the 50--600 Myr evolutionary-model age range, without a central estimate or posterior probability. Hallakoun et al. (2026), Appendix A.2, directly gives an approximate WD cooling age of 10^8 yr without an uncertainty. Plot a capped gray horizontal segment from x=0.05 to 0.60 Gyr at y=0.1 Gyr, with no invented central value or vertical uncertainty. The reference uses a different stellar-model family from the SLB MIST fits.",
+  "adopted_SLB_values": {
+    "SLB6": {
+      "cooling_age_Gyr": {
+        "p16": 0.5673783089160662,
+        "median": 1.0860997675204325,
+        "p84": 1.7075447076888262
+      },
+      "isochrone_age_Gyr": {
+        "p025": 1.655818317038188,
+        "p16": 2.070008231792753,
+        "median": 2.4518877585392875,
+        "p84": 2.8361025888133784,
+        "p975": 3.291858665008102
+      },
+      "isochrone_status": "Median and 16--84% posterior interval, conditional on the stellar models and a uniform linear-age prior."
+    },
+    "SLB5": {
+      "cooling_age_Gyr": {
+        "p16": 0.780703812950352,
+        "median": 0.9788821911100536,
+        "p84": 1.2259861223720316
+      },
+      "isochrone_age_Gyr": {
+        "p025": 0.29570526155289945,
+        "p16": 1.0255762086287386,
+        "median": 3.0699341837771543,
+        "p84": 6.041340942657997,
+        "p975": 9.55589435886921
+      },
+      "isochrone_status": "Median and 16--84% posterior interval, conditional on the stellar models and a uniform linear-age prior."
+    }
+  },
+  "checks": {
+    "SLB_coordinates_and_both_error_bar_directions_checked_from_Matplotlib_artists": true,
+    "IK_Peg_range_and_cooling_age_checked_against_literature": true,
+    "original_Wonnacott_page_visually_reviewed": true,
+    "no_IK_Peg_central_age_or_posterior_interval_invented": true,
+    "caption_distinguishes_posterior_intervals_from_literature_range": true,
+    "SLB_age_values_unchanged": true,
+    "figure_PDF_PNG_and_receipt_byte_identical_on_rerender": true,
+    "manuscript_outside_figure5_caption_unchanged": true,
+    "other_figure_assets_unchanged": true,
+    "all_active_figure_assets_referenced": true,
+    "latexmk_build_passed": true,
+    "unresolved_references_or_overfull_boxes": false,
+    "page_count": 9,
+    "figure5_and_final_PDF_page_visually_reviewed": true,
+    "root_preexisting_staged_index_preserved": true
+  },
+  "layout_note": "No page-break or float settings changed. The existing three deferred-float warnings remain; all five figures and Table 1 are present. The IK Peg explanation is kept in the caption to avoid duplicating it in the text and displacing later material.",
+  "artifacts_sha256": {
+    "sample701.tex": "6069428b75de8e72e9c6367a75d4e47c7fbe6cb4aa82d03bdce639952acbb3b4",
+    "sample701.bib": "717ebb76f3c34a763e6f869c4adf044f82086fea8755c897ecb31183179ea09e",
+    "sample701.pdf": "fd5a3d1afa6120f1e3078b986795983d0160fa85d4bbe76c8eb67258b676e6bc",
+    "plot_age_comparison.py": "a4033cf8140583d996c6105f83b784c7dfd45b177db8621d2d716b82dff978c9",
+    "figures/age_comparison.pdf": "60e6f9639d332a3bf6450a622c01284858c9ff42a2f8bae84208a2573e31ca42",
+    "old_figures/age_comparison.png": "0b05adfb38f676c6527946bcb8432a57a08c8e4b1ac226c1baf4d8f5ba0fae44",
+    "old_figures/age_comparison_data.json": "3d0f4aa3bbb40040cce9bce36122f2b7af641e4eaded9658da571080ac0dfa9b",
+    "old_figures/age_comparison_provenance.json": "61e30b9ea2d992573673218e093d5710e36a86b6bfa2ed40c65a5f88275cb8bf"
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T04:12:43.029114+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "43fdc929744093afe798e96d84bcc7e4db0e9947",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}
