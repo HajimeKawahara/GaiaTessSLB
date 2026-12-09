@@ -1,0 +1,242 @@
+{
+  "recorded_at_utc": "2026-12-09T01:36:12.912998+00:00",
+  "request": "Move unused manuscript files from figures/ to old_figures/ and add the derived SLB5/6 WD cooling ages to Table 1.",
+  "baseline_manuscript_commit": "1f964d87d7c56b54b0d3044abbf40a76feaf404e",
+  "scope": "File relocation and minimal renderer path changes, plus one WD cooling-age row and note in Table 1. No new inference or changes to existing table values. Historical provenance retains its original paths.",
+  "retained_figures": [
+    "figures/isochrone_image.png",
+    "figures/period_mass_updated.pdf",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.pdf",
+    "figures/tic382044802_centroid_offsets.pdf",
+    "figures/tic382044802_joint_fit_orbit_inset.pdf",
+    "figures/tic382044802_phasecurve_prediction.pdf",
+    "figures/wd_cooling_age.pdf"
+  ],
+  "moves": [
+    {
+      "source": "figures/period_mass_plotted_systems.csv",
+      "destination": "old_figures/period_mass_plotted_systems.csv",
+      "sha256": "82fe1c77ed47e17d92ce0b3f27622c943a3d7ebf8ac8c4f68a64bd7b6769f293"
+    },
+    {
+      "source": "figures/period_mass_provenance.json",
+      "destination": "old_figures/period_mass_provenance.json",
+      "sha256": "861393a66ed0f8184f01c6f065c49dc1b21655b9b36f0242a4b73421292942e3"
+    },
+    {
+      "source": "figures/period_mass_slb_comparison.csv",
+      "destination": "old_figures/period_mass_slb_comparison.csv",
+      "sha256": "dcf36b226d6ea1dbd0248a58dc41d257ae85e667b28bd2b4797be2256c86dc55"
+    },
+    {
+      "source": "figures/period_mass_updated.png",
+      "destination": "old_figures/period_mass_updated.png",
+      "sha256": "fdf444f7176476834adb911bb5740743c3a85bae6071aa574da5b263875ccd4f"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs.json",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs.json",
+      "sha256": "3dc2ffb580be2476b847ba05175e330bc3405689c2fbf96dffc388ab3b5eaf68"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs.png",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs.png",
+      "sha256": "63040f1ca19bd171a58290ed745870bf0ceab4fae148817968337a94bbeea437"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs_display.npz",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs_display.npz",
+      "sha256": "3872eae015dc9123e733e692417fd25c21fa9da657d0e543fefc58de49698a84"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs_sky.csv",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs_sky.csv",
+      "sha256": "bf5bbb03b7402a69de0050a964ea336fffb871e75a88fd0d9a843b99f345ddf5"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs_sky_constraints.csv",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs_sky_constraints.csv",
+      "sha256": "0073723cd6fbc0070efd3a80addf81a1323a26c7012701c1d48a03f7708c0347"
+    },
+    {
+      "source": "figures/tic272090787_joint_fit_pulsedip_epochs_sky_display.npz",
+      "destination": "old_figures/tic272090787_joint_fit_pulsedip_epochs_sky_display.npz",
+      "sha256": "b81957413c68821cc0c6fc0f8264a5e4b57d55db4bc1b80d059c28c90bb68935"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_orbit_inset.json",
+      "destination": "old_figures/tic382044802_joint_fit_orbit_inset.json",
+      "sha256": "eba1ff6bddfd92fc8707e410271361f9faaac737668eb78fbbf26b5044a75344"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_orbit_inset.png",
+      "destination": "old_figures/tic382044802_joint_fit_orbit_inset.png",
+      "sha256": "fa1548900facf2d0f834719f7162f27d7e39421192cf097f531271717ac6bd6b"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_pulsedip.json",
+      "destination": "old_figures/tic382044802_joint_fit_pulsedip.json",
+      "sha256": "32d940eef783fc90e01869bf27f6e0c9535bac4b3d6afbf07410df7753797619"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_pulsedip.pdf",
+      "destination": "old_figures/tic382044802_joint_fit_pulsedip.pdf",
+      "sha256": "cb85cbb0e7a7e051d166322aa69fb70f77b2e8ef3905f9dbdc530e2e450a9669"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_pulsedip.png",
+      "destination": "old_figures/tic382044802_joint_fit_pulsedip.png",
+      "sha256": "106ec308ffd62551084edc454f926ccbf572364362cfdfba7e9ea309d46726ab"
+    },
+    {
+      "source": "figures/tic382044802_joint_fit_pulsedip_components.csv",
+      "destination": "old_figures/tic382044802_joint_fit_pulsedip_components.csv",
+      "sha256": "f9d48232068fe095aafc95969ec1fab2a63ab8736fcc3e2c0b1f1f9682b90504"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_data.json",
+      "destination": "old_figures/tic382044802_phasecurve_data.json",
+      "sha256": "62e7710b1b1005b46bcb58a45972eda6336a817aa2ef05538136df4053a0ed0d"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_fold.csv",
+      "destination": "old_figures/tic382044802_phasecurve_fold.csv",
+      "sha256": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_intrinsic_curve.csv",
+      "destination": "old_figures/tic382044802_phasecurve_intrinsic_curve.csv",
+      "sha256": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_intrinsic_fold.csv",
+      "destination": "old_figures/tic382044802_phasecurve_intrinsic_fold.csv",
+      "sha256": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_prediction.png",
+      "destination": "old_figures/tic382044802_phasecurve_prediction.png",
+      "sha256": "dabe5fc4cecfbc6bcd1387d8b8419b676552376653a42fdced4ea408b4082672"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_provenance.json",
+      "destination": "old_figures/tic382044802_phasecurve_provenance.json",
+      "sha256": "07b8bfad74c4e5682d72fca9fc161f6629fd2b083a39b0d6791003ddf74a61be"
+    },
+    {
+      "source": "figures/tic382044802_phasecurve_validation.json",
+      "destination": "old_figures/tic382044802_phasecurve_validation.json",
+      "sha256": "c0ba2d5056dc6b2f742c480b896c87d5532cf697f5964f3a93607df60e8de5f0"
+    },
+    {
+      "source": "figures/tic382044802_sky_constraints.csv",
+      "destination": "old_figures/tic382044802_sky_constraints.csv",
+      "sha256": "990fd8e609c29863d22bb52765155c4848dfd57ab410af83f91466275617d0fd"
+    },
+    {
+      "source": "figures/tic382044802_sky_orbit.csv",
+      "destination": "old_figures/tic382044802_sky_orbit.csv",
+      "sha256": "d9d5eb7232184c2e344dc75f22fe1f3c5b4e6b0bff1447b5c0b54754005b298f"
+    },
+    {
+      "source": "figures/wd_cooling_age.png",
+      "destination": "old_figures/wd_cooling_age.png",
+      "sha256": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c"
+    },
+    {
+      "source": "figures/wd_cooling_age_provenance.json",
+      "destination": "old_figures/wd_cooling_age_provenance.json",
+      "sha256": "049909ebe92f33d31654dbcc9acc3083a06585135dc6cd0f682fcc4d8f9799ae"
+    },
+    {
+      "source": "figures/wd_cooling_age_samples.npz",
+      "destination": "old_figures/wd_cooling_age_samples.npz",
+      "sha256": "1e3b56c1a10704dca21c73b062535154f194f633fd3716fac5d3b53f23e5cda0"
+    },
+    {
+      "source": "figures/wd_cooling_age_summary.json",
+      "destination": "old_figures/wd_cooling_age_summary.json",
+      "sha256": "1788304638e9b3d7d9552e37391554e80c01f12d0600c17b76978b20047efc89"
+    },
+    {
+      "source": "figures/wd_cooling_age_validation.json",
+      "destination": "old_figures/wd_cooling_age_validation.json",
+      "sha256": "4c0cb05d3dc28854f922e2d88101059513c60deffd92dbb99135142501ebdf90"
+    },
+    {
+      "source": "figures/wd_cooling_curves.csv",
+      "destination": "old_figures/wd_cooling_curves.csv",
+      "sha256": "8ec7d2b8afcfec88e4950884f8daa6857e12faeba63a65e01abb0852ef5e524f"
+    }
+  ],
+  "checks": {
+    "all_31_moved_files_byte_identical": true,
+    "original_eight_archived_images_preserved": true,
+    "seven_active_images_byte_identical": true,
+    "latex_build_passed_and_references_resolved": true,
+    "fresh_build_uses_exactly_seven_active_images": true,
+    "phasecurve_and_cooling_pdf_png_reproduction_byte_identical": true,
+    "default_rendering_keeps_only_active_images_in_figures": true,
+    "regenerated_receipts_use_existing_archived_inputs": true,
+    "all_three_modified_scripts_parse": true,
+    "manuscript_unchanged_by_relocation_before_table_addition": true,
+    "recompiled_pdf_text_identical_before_table_addition": true,
+    "only_cooling_age_row_and_note_added_to_manuscript": true,
+    "table1_visually_reviewed_on_page5": true,
+    "root_index_preserved": true
+  },
+  "build_warnings": [
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 207."
+  ],
+  "modified_scripts_sha256": {
+    "plot_phasecurve_results.py": "30ee9518e0cb9802b4496a10ed33e41dff7fd14d6745dbb87b08273615667200",
+    "plot_wd_cooling_age.py": "6be4b074ee90e6969e56700a802d68712e508cd297aa2215ddf8988640a5edb7",
+    "plot_pixel_results.py": "2fee3784ff12af9b5300ba2f5acd597bf5dd5c08588e8a70dd9d0100c36cd986"
+  },
+  "table_addition": {
+    "row": {
+      "parameter": "cooling_age_Gyr",
+      "label_tex": "$t_{\\rm cool}$ (Gyr)",
+      "slb6_wd_tex": "$1.09^{+0.62}_{-0.52}$",
+      "slb6_ns_tex": "$\\ldots$",
+      "slb5_wd_tex": "$0.98^{+0.25}_{-0.20}$",
+      "slb6_wd": {
+        "median": 1.0860997675204325,
+        "minus": 0.5187214586043662,
+        "plus": 0.6214449401683937
+      },
+      "slb6_ns": null,
+      "slb5_wd": {
+        "median": 0.9788821911100536,
+        "minus": 0.19817837815970163,
+        "plus": 0.24710393126197805
+      }
+    },
+    "latex_row": "\\fitadd{$t_{\\rm cool}$ (Gyr)} & \\fitadd{$1.09^{+0.62}_{-0.52}$} & \\fitadd{$\\ldots$} & \\fitadd{$0.98^{+0.25}_{-0.20}$} \\\\\n",
+    "note": "\\fitadd{WD cooling ages $t_{\\rm cool}$ use the same tracks and exclude progenitor lifetimes.} ",
+    "source": "results/followup/wd_cooling_age_20261209/cooling_age_summary.json",
+    "table_generator": "scripts/figures/table1.py",
+    "checks": {
+      "all_previous_table_rows_and_catalogue_cells_unchanged": true,
+      "CSV_and_JSON_match_generated_table": true,
+      "NS_cooling_age_not_applicable": true,
+      "table_ages_match_cooling_summary_exactly": true,
+      "figure5_and_table1_use_same_ages": true
+    }
+  },
+  "manuscript_sha256": {
+    "sample701.tex": "b63f0304885d950c1f628c6c5631c0f8b7e8caa1966596cb0ba17cada8a0b382",
+    "sample701.pdf": "269736ecf1eb5b9c184b68950f6fd12b7aed7fda60cfe2fdf9536b3c6e2bfdfa",
+    "tables/joint_system_parameters.json": "86ef73816e02d01cec1943293e4cddf490affdbbc955185833877c9af145ecd1",
+    "tables/joint_system_parameters.csv": "449a8064f6e3adcc0bee3ee99879dc167da4d8e7fe0cfebca5cacc11173e092b"
+  },
+  "status": "published",
+  "publication": {
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "48809d934b3b7147e1309b32dcecbf7b7e1738b2",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}
