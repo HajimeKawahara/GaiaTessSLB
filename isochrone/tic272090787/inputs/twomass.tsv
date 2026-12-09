@@ -1,0 +1,42 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T04:36:52 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T04:36:52	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F246%2Fout&2MASS=07425931-7711196&-out=2MASS%2CRAJ2000%2CDEJ2000%2CKmag%2Ce_Kmag%2CQflg%2CCflg%2CBflg&-out.max=3	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_2246
+#Name: II/246
+#Title: 2MASS All-Sky Catalog of Point Sources (Cutri+ 2003)
+#INFO	ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	creator=Cutri R.M.	    First author or institution
+#INFO	cites=bibcode:2003yCat.2246....0C	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2003	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/246	    Dataset landing page
+#INFO	publication_date=2025-03-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_246_out:
+#Name: II/246/out
+#Title: 2MASS Point Source Catalogue, output (on a total of 470,992,970 sources)
+#Column	2MASS	(a17)	(designation) Source designation (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	(ra) Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	(dec) Declination (J2000) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Kmag	(F6.3)	?(k_m) K selected default magnitude (2)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F6.3)	?(k_msigcom) K total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Qflg	(A3)	(ph_qual) JHK Photometric quality flag (5)	[ucd=meta.code.qual;phot]
+#Column	Cflg	(A3)	(cc_flg) Artifact contamination, confusion (8)	[ucd=meta.code]
+#Column	Bflg	(A3)	(bl_flg) JHK components fit to source (7)	[ucd=meta.code]
+2MASS	RAJ2000	DEJ2000	Kmag	e_Kmag	Qflg	Cflg	Bflg
+ 	deg	deg	mag	mag	 	 	
+-----------------	----------	----------	------	------	---	---	---
+07425931-7711196 	115.747127	-77.188797	 8.999	 0.019	AAA	000	111
+

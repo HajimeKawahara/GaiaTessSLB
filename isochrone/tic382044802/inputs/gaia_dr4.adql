@@ -1,0 +1,39 @@
+SELECT c.dr3_source_id, c.source_id, c.angular_distance, c.probable_match,
+       g.ap_origin, g.astrometry_origin, g.parallax, g.parallax_error, g.tentative_parallax_bias,
+       x.teff_gspphot, x.teff_gspphot_lower, x.teff_gspphot_upper,
+       x.feh_gspphot, x.feh_gspphot_lower, x.feh_gspphot_upper,
+       x.logg_gspphot, x.logg_gspphot_lower, x.logg_gspphot_upper,
+       x.mh_gspphot, x.mh_gspphot_lower, x.mh_gspphot_upper,
+       x.radius_gspphot, x.radius_gspphot_lower, x.radius_gspphot_upper,
+       x.mass_gspphot, x.mass_gspphot_lower, x.mass_gspphot_upper,
+       x.age_gspphot, x.age_gspphot_lower, x.age_gspphot_upper,
+       x.distance_gspphot, x.distance_gspphot_lower, x.distance_gspphot_upper,
+       x.aks_gspphot, x.aks_gspphot_lower, x.aks_gspphot_upper,
+       x.radius_flame, x.radius_flame_lower, x.radius_flame_upper,
+       x.mass_flame, x.mass_flame_lower, x.mass_flame_upper,
+       x.lum_flame, x.lum_flame_lower, x.lum_flame_upper,
+       x.age_flame, x.age_flame_lower, x.age_flame_upper,
+       x.flags_flame,
+       r.teff_gspspec_calib, r.teff_gspspec_lower_calib, r.teff_gspspec_upper_calib,
+       r.logg_gspspec_calib, r.logg_gspspec_lower_calib, r.logg_gspspec_upper_calib,
+       r.mh_gspspec_calib, r.mh_gspspec_lower_calib, r.mh_gspspec_upper_calib,
+       r.teff_gspspec, r.flags_gspspec, r.flags_flame_spec,
+       r.radius_flame_spec, r.radius_flame_spec_lower, r.radius_flame_spec_upper,
+       r.mass_flame_spec, r.mass_flame_spec_lower, r.mass_flame_spec_upper,
+       r.lum_flame_spec, r.lum_flame_spec_lower, r.lum_flame_spec_upper,
+       r.age_flame_spec, r.age_flame_spec_lower, r.age_flame_spec_upper,
+       o.solution_type, o.period, o.period_error, o.inclination, o.inclination_error, o.eccentricity, o.eccentricity_error, o.semi_amplitude_primary, o.semi_amplitude_primary_error,
+       b.combination_method, b.m1_ref,
+       b.m1, b.m1_lower, b.m1_upper,
+       b.m2, b.m2_lower, b.m2_upper,
+       b.fluxratio, b.fluxratio_lower, b.fluxratio_upper
+FROM gaiadr4.dr3_neighbourhood c
+JOIN gaiadr4.gaia_source g ON c.source_id=g.source_id
+JOIN gaiadr4.ap_xp x ON g.source_id=x.source_id
+JOIN gaiadr4.ap_rvs r ON g.source_id=r.source_id
+JOIN gaiadr4.nss_two_body_orbit o ON g.source_id=o.source_id
+JOIN gaiadr4.nss_masses b ON g.source_id=b.source_id
+WHERE c.source_id=4763604543604790272 AND g.source_id=4763604543604790272
+  AND x.source_id=4763604543604790272 AND r.source_id=4763604543604790272
+  AND o.source_id=4763604543604790272 AND b.source_id=4763604543604790272
+  AND c.dr3_source_id=4763604543604790272 AND c.probable_match='true'
