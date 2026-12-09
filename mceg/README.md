@@ -59,7 +59,8 @@ results are now adopted in Figure 5 and the age discussion; see the
 The adopted joint binary fits and cooling ages are unchanged.
 
 Figure 5 now places isochrone age on the horizontal axis and WD cooling age on
-the vertical axis. The [IK Peg reference record](evidence/20261209/age_comparison_ikpeg.json)
+the vertical axis, [both on logarithmic scales](evidence/20261209/age_comparison_log_axes.json).
+The [IK Peg reference record](evidence/20261209/age_comparison_ikpeg.json)
 documents the separately plotted literature age range and its citations.
 
 ## Record scope

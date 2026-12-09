@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-09T04:31:25.736719+00:00",
+  "request": "Use logarithmic scales on both axes of Figure 5, then pull and push.",
+  "baseline_manuscript_commit": "43fdc929744093afe798e96d84bcc7e4db0e9947",
+  "scope": "Display-only change. The ages, intervals, IK Peg literature reference and linear-age inference prior are unchanged.",
+  "previous_record": "mceg/evidence/20261209/age_comparison_ikpeg.json",
+  "figure": {
+    "number": 5,
+    "page": 8,
+    "x": "Isochrone age (Gyr)",
+    "y": "WD cooling age (Gyr)",
+    "xscale": "log",
+    "yscale": "log",
+    "equal_limits_Gyr": [
+      0.03,
+      10.0
+    ],
+    "equality_line": "y=x across the positive plotting domain"
+  },
+  "caption_change": "State that both axes are logarithmic.",
+  "checks": {
+    "numerical_values_and_source_inputs_unchanged": true,
+    "all_error_bars_and_IK_Peg_range_within_positive_limits": true,
+    "log_figure_and_final_PDF_page_visually_reviewed": true,
+    "body_text_other_figures_and_table1_unchanged": true,
+    "latexmk_build_passed": true,
+    "unresolved_references_or_overfull_boxes": false,
+    "page_count": 9,
+    "root_preexisting_staged_index_preserved": true
+  },
+  "layout_note": "The same three existing AASTeX deferred-float warnings remain; no page-break or float settings changed.",
+  "artifacts_sha256": {
+    "sample701.tex": "988f8271572961c01fe6fa66ce2e3d844b9ab5f7d5798e76ed33c42de43ac254",
+    "sample701.pdf": "69aa7e2f319d8427b0af78759902fa51669b1c6dc723cef24a089da5d5da2533",
+    "plot_age_comparison.py": "b16dcf7394032d9794a377eead760b0cb6b5945fb67f0919cb5b18fd7a271a3f",
+    "figures/age_comparison.pdf": "533b350ee2c0b5e9ca4d2bedb96c291ebf0db2d1d46ce83865b429e8b6617399",
+    "old_figures/age_comparison.png": "513587e8cee894cbad788fe13645a3c04cf8efd78535e3668aca4ee803400e31",
+    "old_figures/age_comparison_provenance.json": "00c2194901926b31ec2bc195daf20e844539dd000871b41dd10ad9185664de2b"
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T04:32:35.240590+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "79001a3d8a466b91fa869b546e5b1da806986f7b",
+    "direct_push_after_pull": true,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}
