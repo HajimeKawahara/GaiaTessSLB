@@ -1,0 +1,20 @@
+{
+  "prepared_utc": "2026-12-09T23:13:58.425346+00:00",
+  "command": [
+    "/usr/bin/flock",
+    "/home/kawahara/GaiaTessSLB/results/compact_remaining_20261210/run.lock",
+    "/home/kawahara/GaiaTessSLB/.venv/bin/python",
+    "-u",
+    "-c",
+    "import hashlib,json,pathlib,runpy,sys\nfrom datetime import datetime,timezone\nroot=pathlib.Path.cwd()\nout=root/'results/compact_remaining_20261210'\nreceipt=json.loads((out/'postprocess_launch.json').read_text())\nfor name,digest in receipt['source_sha256'].items():\n    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, 'Diagnostic source changed: '+name\nfrom scripts.search.complete_parent import state\nfrom scripts.search.expand_compact import read,dump\nreport=state(read(out/'targets.csv'))[-1]\nfor module,args in [('scripts.search.review_compact_periodic',[]),('scripts.search.review_batch',['full'])]:\n    sys.argv=[module]+args\n    runpy.run_module(module,run_name='__main__')\nsummary=dict(updated_utc=datetime.now(timezone.utc).isoformat(),search_status=report,\n    periodic_triggers=len(read(out/'periodic_review.csv')),single_triggers=len(read(out/'review_roundfull.csv')),\n    periodic_reviews=len(read(out/'periodic_vetting.csv')),single_reviews=len(read(out/'vetting_decisions.csv')),\n    diagnostic_generation_complete=True,vetting_complete=False,\n    note='Diagnostic figures cover available searched sectors. Unresolved targets remain unresolved; figures alone are not candidate vetting.')\ndump(out/'diagnostics_status.json',summary)\nprint('DIAGNOSTICS STATUS',json.dumps(summary),flush=True)\n"
+  ],
+  "source_sha256": {
+    "scripts/search/complete_parent.py": "e4db5d1712856e6e4adbb6b9d0a11e8150602054cde16f076021cb5bc03b6c8e",
+    "scripts/search/review_compact_periodic.py": "e35f037a59f22e2ab6e4e7a0429d8efcf80eeb9953366b0fd3b1933e5ce6aa1a",
+    "scripts/search/review_batch.py": "f73154c51978530bd3d6e0a62742b50d66af44db9b2ceacc419dcb264bb8fc5d",
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7"
+  },
+  "log": "results/compact_remaining_20261210/postprocess.log",
+  "behavior": "Wait for the full search lock, then generate all diagnostic figures and a status summary. Hold the lock to avoid a concurrent resume while plotting. No automated scientific acceptance or rejection.",
+  "pid": 3819514
+}

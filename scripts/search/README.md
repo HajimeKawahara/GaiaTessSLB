@@ -40,3 +40,8 @@ remain unconfirmed until light-curve/image review. Large raw downloads and
 per-sector caches remain local; the fixed inputs and evidence index are tracked.
 The [launch evidence](../../mceg/evidence/20261210/parent_search.json) records the
 initial successful check of four targets and 52 target-sector pairs.
+
+The queued `postprocess_launch.json` command waits on the same run lock, then
+runs `review_compact_periodic` and `review_batch full`. Its log is
+`postprocess.log`; its final count/coverage record is `diagnostics_status.json`.
+Diagnostic generation does not complete manual candidate vetting.

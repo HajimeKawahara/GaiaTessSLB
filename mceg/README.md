@@ -127,3 +127,8 @@ launch settings. Live progress is in
 `results/compact_remaining_20261210/progress.json`; search and subsequent
 candidate vetting are tracked separately. This launch is not a completion or
 new-candidate claim. [Commands](../scripts/search/README.md) resume the run.
+
+The [initial review](evidence/20261210/parent_search_review_001.json) records the
+first 12 visually inspected periodic triggers: ten rejected detected signals
+and two pending individual-sector checks, with no confirmed new candidates.
+Full-batch diagnostic generation is queued behind the ongoing search.

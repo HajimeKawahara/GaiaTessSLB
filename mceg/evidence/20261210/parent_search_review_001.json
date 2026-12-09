@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-12-09T23:14:39.629143+00:00",
+  "batch": "compact_remaining_20261210",
+  "status": "in_progress",
+  "progress_snapshot": {
+    "batch": "compact_remaining_20261210",
+    "updated_utc": "2026-12-09T23:14:39.617607+00:00",
+    "targets": 10568,
+    "search_resolved": 225,
+    "targets_with_photometry": 225,
+    "targets_without_photometry": 0,
+    "pending_targets": 10343,
+    "attempted_unresolved": 0,
+    "searched_target_sectors": 1367,
+    "requested_target_sectors": 1440,
+    "single_triggers": 178,
+    "periodic_triggers": 25,
+    "search_complete": false,
+    "vetting_complete": false,
+    "note": "Counts include resolved targets only. Sector checkpoints for in-progress targets remain available; triggers are not confirmed candidates."
+  },
+  "periodic_initial_visual_review": {
+    "triggers": 12,
+    "rejected_detected_signals": 10,
+    "pending": 2,
+    "confirmed_candidates": 0,
+    "pending_tic_ids": [
+      "110974110",
+      "186248693"
+    ],
+    "reviewer": "Codex visual inspection of diagnostic figures",
+    "scope": "These decisions concern the detected positive signal at the Gaia orbital period, not the nature of every system component."
+  },
+  "single_event_diagnostics": {
+    "initial_trigger_count": 100,
+    "visual_review_complete": false
+  },
+  "display_adjustment": "The auxiliary robust-limits figure uses the 1st and 99th flux percentiles with a 15% margin and 80 median phase bins. This changes display limits only; no points or fitted parameters were changed.",
+  "postprocessing": "A separate process waits on run.lock, then runs the existing review_compact_periodic and review_batch full commands. It records diagnostics_status.json and does not mark scientific vetting complete.",
+  "artifact_sha256": {
+    "results/compact_remaining_20261210/periodic_vetting.csv": "865ecfa4c7de1bb5b3cf61e9eb36322b67304f843c3e8244a49762759e4b7374",
+    "results/compact_remaining_20261210/periodic_sheet_round1.csv": "1bfb81f1af7f0a08558863063d3628c5301c2ac3181d74f763df7196dff5de0d",
+    "results/compact_remaining_20261210/postprocess_launch.json": "531c27b60e5798c657f7ea39a82e672f52d174942f4e4e746b1f4f9ddf014bb1",
+    "results/compact_remaining_20261210/plots/initial_periodic_robust_limits.png": "4530d8cbec76c62ef826bb38a1bca5e3992879968daec15e09568e4db17be47c",
+    "results/compact_remaining_20261210/plots/periodic_sheet_round1_001.png": "e0e7688016098b7e88c9abd61be7c1e55f8c38d4cf298915e1be061c357f23d4",
+    "results/compact_remaining_20261210/plots/periodic_sheet_round1_002.png": "20eb8ceebfb8758ba447a75126d7a380934341e94be6112b7b6a71234165e6f5",
+    "results/compact_remaining_20261210/plots/periodic_sheet_round1_003.png": "7a1b2bfec6ba4dd36195ca97e66ff4118675fb0cdad9e9888ca9d3240285ac9d"
+  },
+  "conclusion": "The full parent search remains running. No new confirmed candidate, completed search, or survey completeness claim."
+}
