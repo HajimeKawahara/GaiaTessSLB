@@ -1,0 +1,259 @@
+{
+  "recorded_at_utc": "2026-12-09T05:57:38.942524+00:00",
+  "request": "Merge and pull Kento Masuda isochrone-results; replace the manuscript isochrone analysis and update MCEG. Subsequent steering adds BaSTI and tests full-posterior uncertainty despite the mass-grid boundary.",
+  "baseline_manuscript_commit": "c31619597d7528224140932b2857d9191de45f3d",
+  "collaborator_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+  "merge_commit": "51aaef90431cd614d7a9eb5dbefcb05f388b500d",
+  "scope": "Adopt collaborator stellar-age posteriors; retain the existing joint binary fits and correlated Montreal cooling ages. Add a conditional BaSTI post-processing comparison with audited extrapolation. No new NUTS sampling or binary refit.",
+  "supersedes": {
+    "local_trial_age_adoption": "https://github.com/HajimeKawahara/GaiaTessSLB/blob/767640cabc8b48df91450b006542c5d36d872551/mceg/evidence/20261209/isochrone_manuscript.json",
+    "replacement_scope": "Only the prior locally fitted isochrone ages, their method text and age-prior sensitivity claim. Historical evidence remains unchanged."
+  },
+  "adopted": {
+    "SLB6": {
+      "isochrone_age_Gyr": {
+        "p16": 1.989874029981833,
+        "median": 2.404950373811186,
+        "p84": 2.783066499991578
+      },
+      "observations": {
+        "errors": [
+          100.0,
+          0.1,
+          0.023,
+          0.0055900463
+        ],
+        "keys": [
+          "teff",
+          "feh",
+          "kmag",
+          "parallax"
+        ],
+        "values": [
+          6523,
+          -0.053,
+          8.947,
+          4.318120792133883
+        ]
+      },
+      "reported_diagnostics": {
+        "chains": 4,
+        "draws_per_chain": 5000,
+        "divergences": 0,
+        "parameters": [
+          "age",
+          "distance",
+          "eep",
+          "feh_init",
+          "star_mass",
+          "radius",
+          "rho",
+          "logl",
+          "logg",
+          "teff",
+          "feh"
+        ],
+        "max_rhat": 1.0010332458358486,
+        "min_bulk_ess": 1084.3050874445707,
+        "min_tail_ess": 1034.3841195723037
+      },
+      "retained_Montreal_cooling_age_Gyr": {
+        "p16": 0.5673783089160662,
+        "median": 1.0860997675204325,
+        "p84": 1.7075447076888262
+      },
+      "BaSTI_cooling_age_Gyr": {
+        "p16": 0.6426592281975964,
+        "median": 1.263171994742971,
+        "p84": 2.019870550142975
+      }
+    },
+    "SLB5": {
+      "isochrone_age_Gyr": {
+        "p16": 1.0129527428231508,
+        "median": 3.6681859029530166,
+        "p84": 8.191997599545939
+      },
+      "observations": {
+        "errors": [
+          100.0,
+          0.5,
+          0.019,
+          0.0060505015
+        ],
+        "keys": [
+          "teff",
+          "feh",
+          "kmag",
+          "parallax"
+        ],
+        "values": [
+          5588,
+          0.5,
+          8.995000000000001,
+          8.142800720311257
+        ]
+      },
+      "reported_diagnostics": {
+        "chains": 4,
+        "draws_per_chain": 5000,
+        "divergences": 0,
+        "parameters": [
+          "age",
+          "distance",
+          "eep",
+          "feh_init",
+          "star_mass",
+          "radius",
+          "rho",
+          "logl",
+          "logg",
+          "teff",
+          "feh"
+        ],
+        "max_rhat": 1.0068779080235295,
+        "min_bulk_ess": 937.2013882680332,
+        "min_tail_ess": 1243.506975877985
+      },
+      "retained_Montreal_cooling_age_Gyr": {
+        "p16": 0.780703812950352,
+        "median": 0.9788821911100536,
+        "p84": 1.2259861223720316
+      },
+      "BaSTI_cooling_age_Gyr": {
+        "p16": 0.7867615773217606,
+        "median": 0.9876262583055885,
+        "p84": 1.2359660019572087
+      }
+    }
+  },
+  "isochrone_model": {
+    "jaxstar_commit": "9ca0e3bc438b8b196591706e35d85312b93b5bd4",
+    "MIST": "v1.2, v/vcrit=0.4, solar-scaled",
+    "uniform_linear_age_Gyr": [
+      0.01,
+      13.8
+    ],
+    "initial_feh_bounds_dex": [
+      -1.0,
+      0.5
+    ],
+    "chains": 4,
+    "warmup_per_chain": 5000,
+    "draws_per_chain": 5000,
+    "SLB6_source": "GALAH DR4",
+    "SLB5_source": "Gaia DR4 RVS; weak photospheric metallicity likelihood",
+    "parallax": "Gaia DR4 binary solutions minus tentative_parallax_bias; formal errors, fixed zero points",
+    "extinction_AKs_mag": {
+      "SLB6": 0.0,
+      "SLB5": 0.004
+    }
+  },
+  "saved_chain_validation": "NetCDF and reported summary hashes match run.json; recomputed age percentiles match intervals.csv to 1e-12 Gyr; four chains of 5000 and zero divergences verified from NetCDF. Input-grid hash verified. No independent re-sampling.",
+  "mode_validation_limit": "SLB6 mode_check.json flags unvisited 16--18 Myr regions. The collaborator README reports an independent integration yielding about 0.004% probability below 100 Myr, but its linked experiments/ replication files are absent from the pushed tree. That claim and the linked SLB5 metallicity-sensitivity experiment were not independently verified or used as numerical evidence in the manuscript. Saved-chain posterior summaries are adopted conditionally.",
+  "cooling_model_comparison": {
+    "same_nominal_inputs": {
+      "272090787": {
+        "our_grid_at_collaborator_nominal_Gyr": 0.978276522521452,
+        "collaborator_table_Gyr": 0.97827652,
+        "relative_difference": 2.5774431477998405e-09
+      },
+      "382044802": {
+        "our_grid_at_collaborator_nominal_Gyr": 1.0998559433922126,
+        "collaborator_table_Gyr": 1.0998559,
+        "relative_difference": 3.945263427063139e-08
+      }
+    },
+    "basti_result": "results/followup/basti_cooling_age_20261209/basti_comparison.json",
+    "in_grid_cross_implementation_checks": {
+      "SLB5": {
+        "independent_in_grid_checks": 32,
+        "maximum_relative_difference": 0.0,
+        "all_full_posterior_ages_finite_positive": true
+      },
+      "SLB6": {
+        "independent_in_grid_checks": 32,
+        "maximum_relative_difference": 0.0,
+        "all_full_posterior_ages_finite_positive": true
+      }
+    },
+    "BaSTI_grid_mass_domain_msun": [
+      0.54,
+      1.1
+    ],
+    "outside_grid_fractions": {
+      "SLB5": 0.021363636363636362,
+      "SLB6": 0.17875
+    },
+    "max_quantile_changes_Gyr": {
+      "SLB5": 0.0002324974954484027,
+      "SLB6": 0.0033102366451360776
+    },
+    "interpretation": "The full correlated posterior is mapped with local log-age extrapolation; samples are not discarded or clipped. Linear-in-log-mass and quadratic-in-mass extrapolations are sensitivity diagnostics, not a calibrated theoretical-error estimate. One SLB6 sample also lies above the extracted temperature range and uses its boundary slope."
+  },
+  "collaborator_supplement": "All supplied cooling comparisons and proposed stellar priors are merged under isochrone/. Progenitor lifetime subtraction is not applied to the plotted Figure 5 axes. The suggested primary-star priors are not silently substituted into the already fitted binary posterior.",
+  "reproduce": [
+    "python scripts/figures/export_kemasuda_isochrones.py --outdir results/kemasuda_age_export_check",
+    "python scripts/followup/basti_cooling_age.py --outdir results/basti_age_check",
+    "In doc_SLB6: python plot_age_comparison.py",
+    "In doc_SLB6: latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build sample701.tex"
+  ],
+  "checks": {
+    "new_isochrone_ages_match_saved_chains": true,
+    "jaxstar_citation_and_used_revision_updated": true,
+    "Table1_and_joint_fits_unchanged": true,
+    "outside_age_subsection_text_and_other_figures_unchanged": true,
+    "figure5_and_age_text_visually_reviewed": true,
+    "both_log_axes_IK_Peg_reference_and_y_equals_x_retained": true,
+    "page_count": 10,
+    "figure_pages": {
+      "1": 2,
+      "2": 4,
+      "3": 6,
+      "4": 7,
+      "5": 8
+    },
+    "float_stuck_warnings": 3,
+    "latex_build_passed": true,
+    "unresolved_references_or_overfull_boxes": false,
+    "root_preexisting_staged_and_unstaged_changes_preserved_during_merge_pull": true
+  },
+  "manuscript_artifacts_sha256": {
+    "README.txt": "5f9f5860ed847f628f27a8cf7d0cac13b48da1c8fc771792f36748e267d389db",
+    "sample701.tex": "45c0bf61d8d768e9874bb80fa4bfe35c81a72f3994a8ea90ec08a91d8240747b",
+    "sample701.bib": "a0c01103497ca5f44a14ab61bb5f89490cbe3243674d8a0b71201eb942203121",
+    "sample701.pdf": "d8f8d4dd117a99d45c0551f8aaa95dd58b95c6ee7bd9ed686d1bcaa4bdb862c2",
+    "plot_age_comparison.py": "6767fe211ad1baec4857052defb7dac61b2905797522eb9acb95d9d6a856c1ec",
+    "figures/age_comparison.pdf": "66b9337b1b0ecf1c8ff421f2e88b3d0786b7ba673bb109155d0519be6a979459",
+    "old_figures/age_comparison.png": "41add5cf00ee6a2e920fc5235605adec5e18df83455df32c60c48616a2bce65a",
+    "old_figures/age_comparison_data.json": "d942f8659b34f2d21678078026d5459ea3c03a0416dd2b257a9af1565d0b11d0",
+    "old_figures/age_comparison_provenance.json": "f12bcbeff4987e79645a0af73f308010cebf20eeb0fad403afaed5ccc9350e6a",
+    "old_figures/slb5_isochrone_age_summary.json": "b1e8f11a8ed6f5a9da7f5fc2dd6ec1e0ca963787856e74b6c1592c18b06bdacd",
+    "old_figures/slb6_isochrone_age_summary.json": "5652637a6ff6446710bebf91b8778c844f46b9dbe542c369c47930ca6dda3a03",
+    "old_figures/basti_cooling_comparison.json": "e2663d513d7cd19a3207affd445d2daa9c6cf02cdd5f4d5d1480079f030808d1"
+  },
+  "source_sha256": {
+    "scripts/figures/export_kemasuda_isochrones.py": "2fe63fb1694cb950e8cb69c6d9a53b40751f56c4d6e3b08b738d21e106ba0883",
+    "scripts/followup/basti_cooling_age.py": "b3748d6fc6299a64b8ee5530b396e74215388188e99ca5bc858ae9fb64149f6a"
+  },
+  "citations": {
+    "Salaris2022WD": {
+      "doi": "10.1093/mnras/stab3359",
+      "source": "https://openaccess.inaf.it/bitstream/20.500.12386/31569/3/stab3359.pdf"
+    },
+    "Cassisi2007Conduction": {
+      "doi": "10.1086/516819",
+      "source": "https://www.ioffe.ru/astro/Stars/Paper/cascat.pdf"
+    }
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T05:59:39.582606+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "480ca462eb60e880afd4370c04179b6075dea24b",
+    "direct_push_after_pull": true,
+    "analysis_target_branch": "main",
+    "collaborator_merge_pushed_and_pulled_to_shared_checkout": true
+  }
+}

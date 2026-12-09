@@ -1,0 +1,104 @@
+{
+  "model": "BaSTI-IAC CO-core, H atmosphere; C07 conductive opacities; Z02 distribution series",
+  "citation_key": "Salaris2022WD",
+  "doi": "10.1093/mnras/stab3359",
+  "collaborator_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+  "mass_domain_msun": [
+    0.54,
+    1.1
+  ],
+  "targets": {
+    "SLB5": {
+      "tic": "272090787",
+      "draws": 11000,
+      "cooling_age_Gyr": {
+        "p16": 0.7867615773217606,
+        "median": 0.9876262583055885,
+        "p84": 1.2359660019572087
+      },
+      "nominal_cooling_age_Gyr": 0.9872442250109085,
+      "grid_only_Gyr": {
+        "p16": 0.7841911207289711,
+        "median": 0.9820919827336873,
+        "p84": 1.2231706484045244
+      },
+      "outside_mass_count": 235,
+      "outside_temperature_count": 0,
+      "outside_grid_count": 235,
+      "outside_grid_fraction": 0.021363636363636362,
+      "mass_range_msun": [
+        0.43767284452556804,
+        0.7988902434507014
+      ],
+      "alternative_extrapolations_Gyr": {
+        "logmass": {
+          "p16": 0.7867615773217606,
+          "median": 0.9876262583055885,
+          "p84": 1.2357335044617603
+        },
+        "quadratic": {
+          "p16": 0.7867615773217606,
+          "median": 0.9877039013127782,
+          "p84": 1.2359660019572087
+        }
+      },
+      "max_quantile_change_Gyr": 0.0002324974954484027,
+      "mass_temperature_correlation": 0.7834624526436123
+    },
+    "SLB6": {
+      "tic": "382044802",
+      "draws": 8000,
+      "cooling_age_Gyr": {
+        "p16": 0.6426592281975964,
+        "median": 1.263171994742971,
+        "p84": 2.019870550142975
+      },
+      "nominal_cooling_age_Gyr": 1.2957050555827088,
+      "grid_only_Gyr": {
+        "p16": 0.784528317342404,
+        "median": 1.3887403407567707,
+        "p84": 2.100346804923628
+      },
+      "outside_mass_count": 1430,
+      "outside_temperature_count": 1,
+      "outside_grid_count": 1430,
+      "outside_grid_fraction": 0.17875,
+      "mass_range_msun": [
+        0.801115691971255,
+        1.2411305172665859
+      ],
+      "alternative_extrapolations_Gyr": {
+        "logmass": {
+          "p16": 0.6409622202665187,
+          "median": 1.2622433748296074,
+          "p84": 2.0181578130930853
+        },
+        "quadratic": {
+          "p16": 0.6459694648427324,
+          "median": 1.2647868481179878,
+          "p84": 2.0225992520152642
+        }
+      },
+      "max_quantile_change_Gyr": 0.0033102366451360776,
+      "mass_temperature_correlation": 0.7884612812509049
+    }
+  },
+  "method": "Interpolate log age in log temperature and linearly in mass. Outside the supplied grid, continue the nearest two-point slope in each coordinate. Preserve the joint mass-temperature samples.",
+  "sensitivity": "Only mass extrapolation changes in the logmass and quadratic variants; interpolation inside the grid is identical.",
+  "scope": "Post-processing of the adopted Montreal-radius WD fits, not a BaSTI refit. Intervals include measured parameter uncertainty conditional on extrapolation; model and extrapolation systematics are not calibrated.",
+  "validation": {
+    "nominal_ages_match_collaborator_table": true,
+    "sample_hashes_match": true,
+    "no_samples_dropped_or_clipped": true,
+    "correlated_mass_temperature_samples": true
+  },
+  "inputs_sha256": {
+    "isochrone/wd_cooling/inputs/cooling_tracks.csv": "7bff910a6af070ce7cd9329eaa327c3d5936f2653d184a2120138a912a460ce2",
+    "isochrone/wd_cooling/inputs/companions.csv": "0c73ab3a50960645f76c58f322dbadaf329f54edfc90991749c5f86b6649d8fc",
+    "isochrone/wd_cooling/cooling_ages.csv": "234f998a1c659d8387b208ee4fbb9130132e939952415360cf6661cd431bef56",
+    "isochrone/wd_cooling/prepare_models.py": "fe14b57cbd93d790a2ae50dfd92de60da0ef30b550c0c20dd1f86c3a98e43295",
+    "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+    "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee"
+  },
+  "source_sha256": "b3748d6fc6299a64b8ee5530b396e74215388188e99ca5bc858ae9fb64149f6a"
+}
