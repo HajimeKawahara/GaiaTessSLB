@@ -1,0 +1,144 @@
+{
+  "recorded_at_utc": "2026-12-09T12:49:11.610524+00:00",
+  "scope": "Add a concise same-band justification for the two brightest known SLBs immediately before the discovery-priority paragraph.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "baseline_manuscript_commit": "ed6129537fbfce8507ee868dfe36d4d639468e30",
+  "paragraph": "TIC~272090787 and TIC~382044802 have \\gaia\\ magnitudes of $G=10.54$ and $9.91$, respectively (Table~\\ref{tab:tic382044802-joint-fit}), whereas the five previously confirmed \\textit{Kepler} SLBs have $G\\gtrsim13$ \\citep{GaiaDR4Source,Yamaguchi2024TESS}. They are thus the two optically brightest known SLBs, with $G$-band fluxes approximately 20 and 40 times the median of the \\textit{Kepler} sample.",
+  "validation": {
+    "pdf_pages": 9,
+    "added_paragraph_only": true,
+    "figures_byte_identical": true,
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "cross_references_stable": true,
+    "remaining_float_warnings": 3
+  },
+  "manuscript_commit": "6d47d6e356f010801d000a2da02cec811c2bcbc5",
+  "files_sha256": {
+    "sample701.tex": "2f6261ca4d12f764607e6685dcec9cf73a9d7f9d37d30f1691f4ced7e431a5ee",
+    "sample701.pdf": "4897439b7e2dbb871d7dc7dbc38276d56ad23c8937858fb801fd8a43dc32976e"
+  },
+  "literature_basis": {
+    "known_sample": {
+      "citation_key": "Yamaguchi2024TESS",
+      "doi": "10.1088/1538-3873/ad9955",
+      "url": "https://arxiv.org/html/2410.13939",
+      "statement": "Five confirmed self-lensing binaries discovered by Kepler; no new confirmed TESS system in that search."
+    },
+    "photometry": {
+      "citation_key": "GaiaDR4Source",
+      "catalogue": "gaiadr4.gaia_source",
+      "band": "Gaia G",
+      "query_provenance": {
+        "retrieved_at_utc": "2026-12-09T12:44:36.608504+00:00",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+        "query": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag FROM gaiadr4.gaia_source WHERE source_id IN (2052729252051464192,2100012851946579584,2075331706432389504,2133138010555585024,2105324936217850624,5213080743808714112,4763604543604790272,2105324940517591808)",
+        "response_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_bp_mean_mag%2Cphot_rp_mean_mag+FROM+gaiadr4.gaia_source+WHERE+source_id+IN+%282052729252051464192%2C2100012851946579584%2C2075331706432389504%2C2133138010555585024%2C2105324936217850624%2C5213080743808714112%2C4763604543604790272%2C2105324940517591808%29"
+      }
+    },
+    "crossmatch_source": "results/doc_slb6_slb5_20261208/period_mass/slb_comparison.csv"
+  },
+  "gaia_photometry": [
+    {
+      "source_id": "5213080743808714112",
+      "ra_deg": 115.74719130977998,
+      "dec_deg": -77.18863482450334,
+      "phot_g_mean_mag": 10.5404625
+    },
+    {
+      "source_id": "2100012851946579584",
+      "ra_deg": 286.5547320246697,
+      "dec_deg": 38.954508052388626,
+      "phot_g_mean_mag": 13.293407
+    },
+    {
+      "source_id": "2075331706432389504",
+      "ra_deg": 298.9760090981294,
+      "dec_deg": 41.50989717788319,
+      "phot_g_mean_mag": 13.908894
+    },
+    {
+      "source_id": "2105324936217850624",
+      "ra_deg": 282.53326531627954,
+      "dec_deg": 44.07347530739241,
+      "phot_g_mean_mag": 15.496888
+    },
+    {
+      "source_id": "2052729252051464192",
+      "ra_deg": 291.5249408007029,
+      "dec_deg": 38.45591562796941,
+      "phot_g_mean_mag": 14.663102
+    },
+    {
+      "source_id": "4763604543604790272",
+      "ra_deg": 79.3505225924834,
+      "dec_deg": -56.552819374259236,
+      "phot_g_mean_mag": 9.90714
+    },
+    {
+      "source_id": "2133138010555585024",
+      "ra_deg": 289.37384017562044,
+      "dec_deg": 50.93430434281397,
+      "phot_g_mean_mag": 12.979202
+    },
+    {
+      "source_id": "2105324940517591808",
+      "ra_deg": 282.5333458496985,
+      "dec_deg": 44.073544336653164,
+      "phot_g_mean_mag": 15.279037
+    }
+  ],
+  "comparison_systems": {
+    "KOI3278": {
+      "gaia_source_ids": [
+        "2052729252051464192"
+      ],
+      "combined_g_mag": 14.663102000000002
+    },
+    "KIC3835482": {
+      "gaia_source_ids": [
+        "2100012851946579584"
+      ],
+      "combined_g_mag": 13.293407000000002
+    },
+    "KIC6233093": {
+      "gaia_source_ids": [
+        "2075331706432389504"
+      ],
+      "combined_g_mag": 13.908894
+    },
+    "KIC12254688": {
+      "gaia_source_ids": [
+        "2133138010555585024"
+      ],
+      "combined_g_mag": 12.979202
+    },
+    "KIC8145411": {
+      "gaia_source_ids": [
+        "2105324936217850624",
+        "2105324940517591808"
+      ],
+      "combined_g_mag": 14.629932725983771
+    }
+  },
+  "kepler_median_g_mag": 13.908894,
+  "kepler_brightest_g_mag": 12.979202,
+  "flux_relative_to_kepler_median": {
+    "SLB5": 22.252181827522094,
+    "SLB6": 39.875082995381405
+  },
+  "target_source_ids": {
+    "SLB5": "5213080743808714112",
+    "SLB6": "4763604543604790272"
+  },
+  "calculation": "Flux ratio = 10**(0.4 * (median Kepler system G - target G)); combine resolved component fluxes before taking the median.",
+  "multiplicity_note": "KIC8145411 has two Gaia sources separated by about 0.3 arcsec. Their combined G is used; it remains fainter than the Kepler sample median and does not affect the stated comparison.",
+  "manuscript_rounding": {
+    "SLB5_g_mag": 10.54,
+    "SLB6_g_mag": 9.91,
+    "kepler_bright_end": "G >= approximately 13",
+    "SLB5_flux_ratio": 20,
+    "SLB6_flux_ratio": 40
+  },
+  "assessment": "Catalogue brightness comparison only; no fit, posterior, figure asset, or physical-support assessment is changed."
+}
