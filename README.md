@@ -61,9 +61,12 @@ CO-core, thick-H cooling tracks without rerunning the fits:
 
 The output contains posterior cooling ages, median-mass curves, input hashes,
 and validation results. Existing output directories are rejected. The standalone
-`plot_wd_cooling_age.py` in `doc_SLB6` renders these products beside the supplied
-stellar isochrone image in Figure 5. Cooling ages exclude the WD progenitor
-lifetime and remain conditional on the adopted cooling models.
+`plot_age_comparison.py` in `doc_SLB6` compares the WD cooling ages with the
+available isochrone ages in Figure 5. Provisional image-derived isochrone values
+are stored in `old_figures/age_comparison_data.json`; SLB5 currently has only a
+cooling-age band. `plot_wd_cooling_age.py` renders the archived temperature--age
+panel. Cooling ages exclude the WD progenitor lifetime and remain conditional
+on the adopted cooling models.
 
 ## Refit or recompute pixels
 
