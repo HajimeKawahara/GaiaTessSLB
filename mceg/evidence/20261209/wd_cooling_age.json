@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-09T01:16:46.860242+00:00",
-  "status": "analysis_complete",
+  "status": "published",
   "request": "Derive SLB5/6 WD cooling ages from the joint fitted mass and temperature, plot age versus temperature beside the supplied stellar isochrone, add manuscript interpretation, and stack the existing SLB6 and SLB5 fit PDFs as one figure. Pull and directly push the manuscript.",
   "baseline": {
     "paper": "65396cf8db511a348c62fee3e9af3f2741fede03",
@@ -139,5 +139,65 @@
     "root_index_preserved": true,
     "all_joint_draws_used": true,
     "no_fit_rerun": true
+  },
+  "publication": {
+    "recorded_at_utc": "2026-12-09T01:20:51.130777+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "1f964d87d7c56b54b0d3044abbf40a76feaf404e",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  },
+  "manuscript_validation": {
+    "record": "figures/wd_cooling_age_validation.json",
+    "sha256": "4c0cb05d3dc28854f922e2d88101059513c60deffd92dbb99135142501ebdf90",
+    "checks": {
+      "cooling_calculation_validated": true,
+      "all_joint_mass_temperature_pairs_preserved": true,
+      "manuscript_ages_match_saved_quantiles": true,
+      "analysis_inputs_hash_verified": true,
+      "figure_pdf_png_and_receipt_reproduction_byte_identical": true,
+      "original_fit_figures_and_user_isochrone_image_byte_identical": true,
+      "existing_fit_figures_stacked_in_requested_order": true,
+      "cooling_plot_beside_isochrone": true,
+      "other_manuscript_text_figures_and_tables_unchanged": true,
+      "only_two_MIST_bibliography_entries_added": true,
+      "latexmk_build_passed_and_references_resolved": true,
+      "combined_fit_figure_and_cooling_figure_visually_reviewed": true,
+      "root_staged_changes_preserved": true
+    },
+    "figures": {
+      "tic382044802-pixels": {
+        "number": 1,
+        "page": 2
+      },
+      "tic382044802-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "tic272090787-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "slb6-phasecurve": {
+        "number": 3,
+        "page": 6
+      },
+      "slb6-period-mass": {
+        "number": 4,
+        "page": 8
+      },
+      "wd-cooling-age": {
+        "number": 5,
+        "page": 10
+      }
+    },
+    "compiled_pages": 11,
+    "build_warnings": [
+      "LaTeX Warning: A float is stuck (cannot be placed) on input line 206."
+    ],
+    "layout_note": "AASTeX reports a deferred float warning at the subsection barrier. The combined Figure 2 is fully placed on page 4 and visually checked; Figure 5 is fully placed on page 10."
   }
 }
