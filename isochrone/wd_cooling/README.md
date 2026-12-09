@@ -11,12 +11,12 @@ WD の温度と質量には指定値を用いた。主星の等時線年齢は�
 
 ## 冷却年齢の比較
 
-各図は左が TIC 272090787、右が TIC 382044802。横軸は WD の冷却年齢、縦軸は WD の有効温度で、全パネルの表示範囲をそろえた。
+2天体の比較図は左が TIC 272090787、右が TIC 382044802。天体別の図は左が補正前、右が補正後。縦軸はいずれも WD の有効温度。補正前は前駆星寿命をゼロと仮定し、冷却曲線を系年齢の軸に描く。補正後は同じ3本の冷却曲線と、主星の等時線年齢から前駆星寿命を引いた点を比較する。
 
-| 図 | 観測点の横座標 | PNG | PDF |
-|---|---|---|---|
-| 補正なし | 主星の等時線年齢 | [PNG](WD_cooling_uncorrected.png) | [PDF](WD_cooling_uncorrected.pdf) |
-| 補正あり | 主星の等時線年齢 − WD 前駆星の寿命 | [PNG](WD_cooling_corrected.png) | [PDF](WD_cooling_corrected.pdf) |
+| 図 | 横軸 | 観測点の横座標 | PNG | PDF |
+|---|---|---|---|---|
+| 補正前 | System age (Gyr) | 主星の等時線年齢 | [PNG](WD_cooling_uncorrected.png) | [PDF](WD_cooling_uncorrected.pdf) |
+| 補正後 | WD cooling age (Gyr) | 主星の等時線年齢 − WD 前駆星の寿命 | [PNG](WD_cooling_corrected.png) | [PDF](WD_cooling_corrected.pdf) |
 
 | 天体 | 等時線年齢（Gyr） | 前駆星の初期質量（M☉） | 前駆星寿命（Gyr） | 補正後の点（Gyr） | 観測中心質量・温度でのトラック冷却年齢（Gyr） | 図 |
 |---|---:|---:|---:|---:|---:|---|

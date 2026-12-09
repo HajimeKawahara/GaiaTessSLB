@@ -18,6 +18,7 @@ MODELS = {
     "BaSTI_DA_C07": ("BaSTI · H atmosphere", "#514098", (0, (2, 2))),
 }
 BAND = "#96c8c7"
+ZERO_LIFETIME_TITLE = "Assuming zero progenitor lifetime"
 
 
 def cooling_age(tracks, mass, teff):
@@ -103,7 +104,7 @@ def plot(star, age, model_groups):
     y = np.linspace(*yrange, 650)
     xlim = (.18, 10.8) if not massive else (.18, 5.4)
     centers, edges = track_curves(model_groups, star.wd_mass_msun, star.wd_mass_sigma_msun, y*1000)
-    panels = [("Isochrone age as cooling age", age["iso_q50"], age["iso_q16"], age["iso_q84"]),
+    panels = [(ZERO_LIFETIME_TITLE, age["iso_q50"], age["iso_q16"], age["iso_q84"]),
               ("Subtracting the progenitor lifetime", age["corrected_nominal"],
                age["corrected_q16"], age["corrected_q84"])]
     for ax,(title, point, q16, q84) in zip(axes,panels):
@@ -126,7 +127,8 @@ def plot(star, age, model_groups):
         ax.text(.97,.95, f"{point:.2f} Gyr",ha="right",va="top",
                 transform=ax.transAxes,fontsize=10,color="#17212b")
     axes[0].set_ylabel(r"WD $T_{\rm eff}$  ($10^3$ K)",fontsize=12)
-    fig.text(.53,.127,"WD cooling age (Gyr)",fontsize=12,ha="center")
+    axes[0].set_xlabel("System age (Gyr)", fontsize=12)
+    axes[1].set_xlabel("WD cooling age (Gyr)", fontsize=12)
     handles=[Line2D([],[],color=color,linestyle=pattern,lw=2,label=label)
              for label,color,pattern in MODELS.values()]
     handles.append(Patch(facecolor=BAND, alpha=.55, edgecolor="none",label=r"Thick H: $M_{\rm WD}\pm1\sigma$"))
@@ -145,9 +147,9 @@ def plot_by_correction(stars, ages, model_groups):
     ordered = stars.set_index("tic").loc[[272090787, 382044802]].reset_index()
     age_by_tic = {age["tic"]: age for age in ages}
     scenarios = [
-        ("uncorrected", "Without progenitor lifetime correction",
+        ("uncorrected", ZERO_LIFETIME_TITLE, "System age (Gyr)",
          "iso_q50", "iso_q16", "iso_q84"),
-        ("corrected", "With progenitor lifetime correction",
+        ("corrected", "With progenitor lifetime correction", "WD cooling age (Gyr)",
          "corrected_nominal", "corrected_q16", "corrected_q84"),
     ]
     temp = np.linspace(4., 19., 650)
@@ -155,7 +157,7 @@ def plot_by_correction(stars, ages, model_groups):
     legend = [Line2D([], [], color=color, ls=pattern, lw=1.9, label=label)
               for label, color, pattern in MODELS.values()]
     legend.append(Patch(facecolor=BAND, alpha=.5, lw=0, label=r"Thick H: WD mass $\pm1\sigma$"))
-    for slug, title, point_key, low_key, high_key in scenarios:
+    for slug, title, xlabel, point_key, low_key, high_key in scenarios:
         fig, axes = plt.subplots(1, 2, figsize=(10.8, 5.55), sharex=True, sharey=True)
         fig.subplots_adjust(left=.082, right=.979, top=.716, bottom=.194, wspace=.13)
         fig.text(.082, .955, title, fontsize=19, weight="bold", va="top")
@@ -189,7 +191,7 @@ def plot_by_correction(stars, ages, model_groups):
             if low < xlim[0]:
                 note += f"  Arrow: TIC {star.tic}, lower bound {low:.2f} Gyr (off scale)."
         axes[0].set_ylabel(r"WD $T_{\rm eff}$  ($10^3$ K)", fontsize=12)
-        fig.text(.53, .102, "WD cooling age (Gyr)", fontsize=12, ha="center")
+        fig.text(.53, .102, xlabel, fontsize=12, ha="center")
         fig.text(.082, .04, note, fontsize=9, color="#465260")
         for ext in ("png", "pdf"):
             fig.savefig(ROOT / f"WD_cooling_{slug}.{ext}", dpi=190, facecolor="white")
