@@ -138,3 +138,9 @@ updates the first two pending periodics to rejected detected signals.
 TIC 439002789 remains a weak follow-up target with a few-hundred-ppm excess,
 but its width/amplitude exceed current lensing predictions and it is not a
 confirmed candidate. Most triggers remain unreviewed while the search runs.
+
+The [third interim review](evidence/20261210/parent_search_review_003.json)
+checks 20 additional periodic targets and eight single events without promoting
+a new lensing candidate. Repeated weak excesses in TIC 405942445 and
+TIC 84861495 occur about 2.50 and 2.92 d before the current Gaia foreground
+conjunction predictions. TIC 439002789 remains a weak, unconfirmed follow-up.
