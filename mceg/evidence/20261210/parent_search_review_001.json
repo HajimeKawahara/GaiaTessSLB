@@ -38,13 +38,14 @@
   "display_adjustment": "The auxiliary robust-limits figure uses the 1st and 99th flux percentiles with a 15% margin and 80 median phase bins. This changes display limits only; no points or fitted parameters were changed.",
   "postprocessing": "A separate process waits on run.lock, then runs the existing review_compact_periodic and review_batch full commands. It records diagnostics_status.json and does not mark scientific vetting complete.",
   "artifact_sha256": {
-    "results/compact_remaining_20261210/periodic_vetting.csv": "865ecfa4c7de1bb5b3cf61e9eb36322b67304f843c3e8244a49762759e4b7374",
     "results/compact_remaining_20261210/periodic_sheet_round1.csv": "1bfb81f1af7f0a08558863063d3628c5301c2ac3181d74f763df7196dff5de0d",
     "results/compact_remaining_20261210/postprocess_launch.json": "531c27b60e5798c657f7ea39a82e672f52d174942f4e4e746b1f4f9ddf014bb1",
     "results/compact_remaining_20261210/plots/initial_periodic_robust_limits.png": "4530d8cbec76c62ef826bb38a1bca5e3992879968daec15e09568e4db17be47c",
     "results/compact_remaining_20261210/plots/periodic_sheet_round1_001.png": "e0e7688016098b7e88c9abd61be7c1e55f8c38d4cf298915e1be061c357f23d4",
     "results/compact_remaining_20261210/plots/periodic_sheet_round1_002.png": "20eb8ceebfb8758ba447a75126d7a380934341e94be6112b7b6a71234165e6f5",
-    "results/compact_remaining_20261210/plots/periodic_sheet_round1_003.png": "7a1b2bfec6ba4dd36195ca97e66ff4118675fb0cdad9e9888ca9d3240285ac9d"
+    "results/compact_remaining_20261210/plots/periodic_sheet_round1_003.png": "7a1b2bfec6ba4dd36195ca97e66ff4118675fb0cdad9e9888ca9d3240285ac9d",
+    "results/compact_remaining_20261210/periodic_vetting_round1.csv": "865ecfa4c7de1bb5b3cf61e9eb36322b67304f843c3e8244a49762759e4b7374"
   },
-  "conclusion": "The full parent search remains running. No new confirmed candidate, completed search, or survey completeness claim."
+  "conclusion": "The full parent search remains running. No new confirmed candidate, completed search, or survey completeness claim.",
+  "artifact_location_note": "The initial review ledger was preserved byte-for-byte as periodic_vetting_round1.csv before later reviews updated the live ledger."
 }

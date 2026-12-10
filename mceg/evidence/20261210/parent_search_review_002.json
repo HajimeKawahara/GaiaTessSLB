@@ -1,0 +1,103 @@
+{
+  "recorded_utc": "2026-12-10T00:04:45.857814+00:00",
+  "batch": "compact_remaining_20261210",
+  "status": "in_progress",
+  "progress_snapshot": {
+    "batch": "compact_remaining_20261210",
+    "updated_utc": "2026-12-10T00:04:45.843817+00:00",
+    "targets": 10568,
+    "search_resolved": 1343,
+    "targets_with_photometry": 1328,
+    "targets_without_photometry": 15,
+    "pending_targets": 9225,
+    "attempted_unresolved": 2,
+    "searched_target_sectors": 8217,
+    "requested_target_sectors": 8696,
+    "single_triggers": 1447,
+    "periodic_triggers": 168,
+    "search_complete": false,
+    "vetting_complete": false,
+    "note": "Counts include resolved targets only. Sector checkpoints for in-progress targets remain available; triggers are not confirmed candidates."
+  },
+  "review_scope": {
+    "periodic_available_at_snapshot": 136,
+    "periodic_reviewed_total": 26,
+    "periodic_decisions": {
+      "rejected": 24,
+      "pending": 2
+    },
+    "single_reviewed": 12,
+    "single_decisions": {
+      "rejected": 10,
+      "pixel review required": 2
+    },
+    "confirmed_new_candidates": 0,
+    "all_triggers_reviewed": false
+  },
+  "priority_selection": "Periodics were prioritized by sampled Gaia timing overlap or amplitudes relatively close to the expected pulse. The 12 single events are the highest-score triggers with conditional timing overlap > 0.02, width/predicted width between 0.4 and 2.5, and amplitude/predicted amplitude < 8. These are review priorities, not additional survey exclusions.",
+  "updated_previous_pending": "TIC 110974110 and TIC 186248693 are rejected as interpretations of the detected signal: individual raw-flux cycles show broad variability and inconsistent positive excesses. This does not classify every component of either system.",
+  "weak_followup": {
+    "tic_id": "439002789",
+    "gaia_source_id": "4183129753529742208",
+    "gaia_period_days": 12.685929471573525,
+    "selected_photometric_period_days": 12.675185193873524,
+    "sectors": [
+      54,
+      92
+    ],
+    "local_amplitudes_ppm": [
+      242,
+      294,
+      376
+    ],
+    "strict_cycle_weighted_mean_ppm": 310.86070341457634,
+    "formal_white_noise_error_ppm": 52.29125477555536,
+    "additional_incomplete_baseline_cycle": "The event is fully sampled; the left baseline is 0.54 d rather than the required 0.6 d. Relaxing the coverage rule gives 164 +/- 93 ppm; this is diagnostic only.",
+    "model_median_amplitude_ppm": 72.75098439598146,
+    "model_amplitude_95_percent_interval_ppm": [
+      40.86026972011067,
+      138.92439130575616
+    ],
+    "selected_duration_days": 0.5595338500595797,
+    "model_median_duration_days": 0.27976692502978984,
+    "status": "pending, weak follow-up target; not promoted to a self-lensing candidate"
+  },
+  "local_fit_method": "Existing scripts.common.pulse_search.fit_pulse on the stored raw prepared flux, with the selected periodic epoch and duration fixed; a local quadratic baseline and existing coverage rules are applied. Formal uncertainties omit correlated noise and search selection.",
+  "phase_check_method": "At the already selected period and width, test zero offset plus 401 uniformly spaced offsets on [-P/2,P/2). Compare only offsets farther than twice the width and with at least three covered cycles. Trials overlap and omit the original period/width search; the recorded fraction is not a false-alarm probability.",
+  "limitations": [
+    "Most triggers remain unreviewed.",
+    "TIC 439002789 requires correlated-noise, ephemeris, stellar-variability and source-localization checks; its width and amplitude are larger than the current lensing predictions.",
+    "The other pending periodic target and two pending single events have unresolved photometric problems and are not candidate claims."
+  ],
+  "source_sha256": {
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/search/review_compact_periodic.py": "e35f037a59f22e2ab6e4e7a0429d8efcf80eeb9953366b0fd3b1933e5ce6aa1a",
+    "scripts/search/review_batch.py": "f73154c51978530bd3d6e0a62742b50d66af44db9b2ceacc419dcb264bb8fc5d"
+  },
+  "artifact_sha256": {
+    "results/compact_remaining_20261210/periodic_vetting_round1.csv": "865ecfa4c7de1bb5b3cf61e9eb36322b67304f843c3e8244a49762759e4b7374",
+    "results/compact_remaining_20261210/periodic_vetting_round2.csv": "4333503744fda276c423ec25fdb4285ce07dcbf6a932eafbe3954af9b4adc5a5",
+    "results/compact_remaining_20261210/vetting_decisions_round2.csv": "eb8490db1de01e508ebb702b7081097f153224aa431e23a5139b37e3edf35788",
+    "results/compact_remaining_20261210/periodic_review_snapshot002.csv": "e750a9008b7d6e2992d6f6e125e0885cd4bf8df038fa8e84ef8219abd8a196b0",
+    "results/compact_remaining_20261210/review_roundpriority002.csv": "f03d4902139bf1da454025f835a0ff133cdba39381a371782ada1fb085aee404",
+    "results/compact_remaining_20261210/interim_local_cycles002.csv": "b95eef81e4d4e57629dc5d37e5e074f8cdf374b97d9342fbf1f73cb003170b7d",
+    "results/compact_remaining_20261210/tic439002789_fixed_period_phase_check.csv": "5b20ab8ffefad0f2ceb3f5399aa9f5db0b1d537b2b12af073082b2485d80c8d9",
+    "results/compact_remaining_20261210/tic439002789_fixed_period_phase_check.json": "e18c7dc66fd644f55df30bf479d45b7273347d53f888fece6324a2747b88e351",
+    "results/compact_remaining_20261210/tic439002789_incomplete_cycle.json": "6db9a6b97994e2fd950101df232c298392b2452645997c55583e8c8ce1c8c124",
+    "results/compact_remaining_20261210/plots/interim_priority002_01.png": "5a32685aa13b35ec7f0362f0aff20206d62c5f842f6a6c48d40ad8f4ee706676",
+    "results/compact_remaining_20261210/plots/interim_priority002_02.png": "fc8547a78178fca6f35619b0212d4d2b082701a31579276b91d5ae5b0e66c5cf",
+    "results/compact_remaining_20261210/plots/interim_priority002_03.png": "8f1c15306ddc6e8560f1ed882644cd354209cd51806895cb5edf14562b895297",
+    "results/compact_remaining_20261210/plots/interim_priority002_04.png": "fff505b9e1b9f5b7caf7e9d7e9ced6c79626a4f863256899ebe6de75ed0f5e1c",
+    "results/compact_remaining_20261210/plots/interim_local_cycles002_tic110974110.png": "59b23fdf204bc7f0e21a9a9e1e60dd172c43a5736b8935efef0d4d38b89d072c",
+    "results/compact_remaining_20261210/plots/interim_local_cycles002_tic186248693.png": "44fe4df1fae6591929b0d7d783f0cee5478d48ba6738d3f6ee09d2fed44a4c0d",
+    "results/compact_remaining_20261210/plots/interim_local_cycles002_tic302331525.png": "e4a6eb8ed3bc609473bf4a92f5c06758c02e9d39e5dfd868de0a7c6f75c8a64e",
+    "results/compact_remaining_20261210/plots/interim_local_cycles002_tic439002789.png": "6f7f1d76997f26c301f27acc618ef3ab8751c489336840befee08ac97d0d858e",
+    "results/compact_remaining_20261210/plots/review_pending_roundpriority002_001.png": "6a8dee27f2d25faba8937ef2e5095a233b5a051afb503d9ad24443216faa74bc",
+    "results/compact_remaining_20261210/plots/review_pending_roundpriority002_002.png": "1109a7fe18c4945d40e62422444d498f67ccd13cfdee2470ff3c26aa3486b8a8",
+    "results/compact_remaining_20261210/plots/review_pending_roundpriority002_003.png": "77c076ccaa03a8802e7e78c00d2a3aa677c8cd0dd9655606d3ccbec060c7379d"
+  },
+  "input_sha256": {
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "data/compact_orbit_samples_20261207/4183129753529742208_SB1_NS_BH.npz": "ea890cedef6e5fe33ac08d00bd78002d55cc1092b7c1373287ca6d558d1e3bdd"
+  }
+}

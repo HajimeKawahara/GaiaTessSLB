@@ -132,3 +132,9 @@ The [initial review](evidence/20261210/parent_search_review_001.json) records th
 first 12 visually inspected periodic triggers: ten rejected detected signals
 and two pending individual-sector checks, with no confirmed new candidates.
 Full-batch diagnostic generation is queued behind the ongoing search.
+
+The [second interim review](evidence/20261210/parent_search_review_002.json)
+updates the first two pending periodics to rejected detected signals.
+TIC 439002789 remains a weak follow-up target with a few-hundred-ppm excess,
+but its width/amplitude exceed current lensing predictions and it is not a
+confirmed candidate. Most triggers remain unreviewed while the search runs.
