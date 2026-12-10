@@ -1,7 +1,6 @@
 # Gaia–TESS self-lensing binaries
 
-Code and retained inputs for reproducing the SLB6/SLB5 analyses in
-[doc_SLB6](https://github.com/HajimeKawahara/doc_SLB6).
+Code and retained inputs for reproducing the SLB6/SLB5 analyses.
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong
 in [MCEG](mceg/README.md).
