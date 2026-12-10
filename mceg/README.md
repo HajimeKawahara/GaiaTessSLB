@@ -144,3 +144,12 @@ checks 20 additional periodic targets and eight single events without promoting
 a new lensing candidate. Repeated weak excesses in TIC 405942445 and
 TIC 84861495 occur about 2.50 and 2.92 d before the current Gaia foreground
 conjunction predictions. TIC 439002789 remains a weak, unconfirmed follow-up.
+
+The [fourth interim review](evidence/20261210/parent_search_review_004.json)
+checks 20 additional periodic targets and 36 single events without promoting
+a new lensing candidate. TIC 20227700 has a weak approximately 98 +/- 23 ppm
+repeated excess (formal white-noise error), but baseline curvature and pulse
+morphology remain unresolved. It is pending alongside TIC 155470087 and
+TIC 374853169; the latter has only two usable Gaia timing draws. Two additional
+single events need native photometry and pixel checks. The search and most
+trigger vetting remain in progress.

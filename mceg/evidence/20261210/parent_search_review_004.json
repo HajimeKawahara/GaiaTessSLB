@@ -1,0 +1,428 @@
+{
+  "recorded_utc": "2026-12-10T04:57:39.633963+00:00",
+  "batch": "compact_remaining_20261210",
+  "status": "in_progress",
+  "progress_snapshot": {
+    "batch": "compact_remaining_20261210",
+    "updated_utc": "2026-12-10T04:56:41.533408+00:00",
+    "targets": 10568,
+    "search_resolved": 8008,
+    "targets_with_photometry": 7906,
+    "targets_without_photometry": 102,
+    "pending_targets": 2560,
+    "attempted_unresolved": 13,
+    "searched_target_sectors": 48819,
+    "requested_target_sectors": 51492,
+    "single_triggers": 8747,
+    "periodic_triggers": 1429,
+    "search_complete": false,
+    "vetting_complete": false,
+    "note": "Counts include resolved targets only. Sector checkpoints for in-progress targets remain available; triggers are not confirmed candidates."
+  },
+  "new_diagnostic_pool": {
+    "periodic_triggers": 1006,
+    "single_triggers": 5678,
+    "definition": "New relative to the round-002 snapshots plus round-003 metric pools. Snapshot construction occurred while the search continued; this is not a complete final trigger list."
+  },
+  "visual_review": {
+    "periodic_targets": 20,
+    "periodic_decisions": {
+      "rejected": 17,
+      "pending": 3
+    },
+    "single_events": 36,
+    "single_decisions": {
+      "rejected": 34,
+      "pixel review required": 2
+    },
+    "new_promoted_candidates": 0,
+    "all_triggers_reviewed": false,
+    "prior_tic439002789_status": "Unchanged: weak follow-up target, not a confirmed candidate."
+  },
+  "cumulative_review": {
+    "periodic_targets": 66,
+    "single_events": 56
+  },
+  "periodic_metrics_method": "Use stored prepared flux before harmonic removal and scripts.common.pulse_search.fit_pulse at the selected BLS period, epoch and duration with the existing strict coverage rule. Store per-cycle amplitudes and formal errors, inverse-variance mean/error, sign counts and constant-amplitude chi-square. These conditional white-noise statistics omit correlated variability and search trials; they are not false-alarm probabilities.",
+  "periodic_priority": "Inspect 20 targets selected for conditional timing agreement or modest repeated amplitudes; selected_periodic_metrics.csv fixes the exact list. Eight new triggers have at least three local fits, formal mean SNR >= 4, >= 80% positive fits, constant-amplitude chi-square/dof < 3, and mean amplitude < 5 times the prediction. Only TIC 20227700 among these eight has nonzero timing overlap. These are review priorities, not survey exclusion criteria.",
+  "single_priority": "Inspect all 36 new triggers with conditional timing overlap > 0.01, width/predicted width between 0.4 and 2.2, and amplitude/predicted amplitude < 8. Prioritize fewer other sources with a trigger within 0.25 d in the same sector. Coincidences motivate review but do not identify the physical source.",
+  "additional_checks": [
+    {
+      "tic_id": "20227700",
+      "source_id": "3399438031779344000",
+      "selected_center_btjd": 2503.3331525485773,
+      "selected_period_days": 45.13379007058887,
+      "usable_draws": 200,
+      "predicted_minus_observed_days": [
+        -3.9864902813453,
+        -2.324330320934605,
+        -0.5706003404739022,
+        3.3817479699703106,
+        5.532832205930379
+      ],
+      "conditional_timing_overlap": 0.11,
+      "absolute_timing_offset_days": [
+        0.017908343445014907,
+        0.13787942689168634,
+        1.839508915786837,
+        5.532832205930379,
+        6.712238637851897
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        29.753080282955143,
+        80.70590461267123,
+        242.3426599348962
+      ],
+      "expected_duration_days": [
+        0.09924556381307681,
+        0.242304456602437,
+        0.6949186742085147
+      ]
+    },
+    {
+      "tic_id": "65957236",
+      "source_id": "472837214524216832",
+      "selected_center_btjd": 1822.9469810031296,
+      "selected_period_days": 10.461779677780799,
+      "usable_draws": 2,
+      "predicted_minus_observed_days": [
+        1.9029608219339251,
+        1.903342239442518,
+        1.9043028465011957,
+        1.9052634535598736,
+        1.9056448710684664
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        1.9028901890619636,
+        1.9029608219339251,
+        1.9043028465011957,
+        1.9056448710684664,
+        1.9057155039404279
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        69.12035452218008,
+        81.22261213330938,
+        93.32486974443867
+      ],
+      "expected_duration_days": [
+        0.2543544136896871,
+        0.2739424725754178,
+        0.29353053146114855
+      ]
+    },
+    {
+      "tic_id": "374853169",
+      "source_id": "5246555959449699072",
+      "selected_center_btjd": 1602.169239015933,
+      "selected_period_days": 10.927587825445926,
+      "usable_draws": 2,
+      "predicted_minus_observed_days": [
+        -3.2285853479934703,
+        -3.2259493763683893,
+        -3.2193106330163346,
+        -3.21267188966428,
+        -3.210035918039199
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        3.2095477751456656,
+        3.210035918039199,
+        3.2193106330163346,
+        3.2285853479934703,
+        3.2290734908870036
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        148.82981693013872,
+        184.91731957236527,
+        221.00482221459183
+      ],
+      "expected_duration_days": [
+        0.1674891943346911,
+        0.19541858329511197,
+        0.22334797225553282
+      ]
+    },
+    {
+      "tic_id": "155470087",
+      "source_id": "178139339176152448",
+      "selected_center_btjd": 1839.7656659462307,
+      "selected_period_days": 29.183409440358435,
+      "usable_draws": 30,
+      "predicted_minus_observed_days": [
+        -13.725937137991712,
+        10.655625346470776,
+        12.002778984899008,
+        13.452132900370732,
+        14.289351157370554
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        10.174595440166966,
+        10.322430297222647,
+        12.32234276763097,
+        14.350883928888635,
+        14.35587394238564
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        396.6578756678683,
+        808.5276919191982,
+        1268.2751953368174
+      ],
+      "expected_duration_days": [
+        0.07775386790485336,
+        0.19929259398799784,
+        0.27841534126979595
+      ]
+    },
+    {
+      "tic_id": "251190573",
+      "source_id": "3116563411127583488",
+      "selected_center_btjd": 1481.614652888459,
+      "selected_period_days": 26.0308560276889,
+      "usable_draws": 3,
+      "predicted_minus_observed_days": [
+        -1.4670326296135385,
+        1.8581083709867654,
+        10.232537557683827,
+        11.620243730628253,
+        12.17124471106207
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        2.082799481576558,
+        2.4902863853819213,
+        10.232537557683827,
+        12.17124471106207,
+        12.273281929660925
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        204.5608906026885,
+        368.7451216469264,
+        443.11199249660064
+      ],
+      "expected_duration_days": [
+        0.07609005556912327,
+        0.17723205765134686,
+        0.18318601224268105
+      ]
+    },
+    {
+      "tic_id": "280938109",
+      "source_id": "5237142731185113856",
+      "selected_center_btjd": 1575.374287990877,
+      "selected_period_days": 9.245643140314785,
+      "usable_draws": 6,
+      "predicted_minus_observed_days": [
+        1.6002490072029047,
+        1.6123285880644744,
+        1.6494641461994206,
+        1.699516716159269,
+        1.714330692831851
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        1.5980120477840956,
+        1.6002490072029047,
+        1.6494641461994206,
+        1.714330692831851,
+        1.717074021845292
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        57.151805828881635,
+        90.267262832146,
+        127.03730415316677
+      ],
+      "expected_duration_days": [
+        0.11507909886677681,
+        0.2183393488188219,
+        0.27930272611770246
+      ]
+    },
+    {
+      "tic_id": "334514675",
+      "source_id": "648916270769326720",
+      "selected_center_btjd": 1494.4565891192906,
+      "selected_period_days": 7.865797868131007,
+      "usable_draws": 155,
+      "predicted_minus_observed_days": [
+        -1.6891826757513286,
+        -1.6504472796917344,
+        -1.6120570526099982,
+        -1.565410792204193,
+        -1.5089488925536443
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        1.487573366034212,
+        1.5089488925536443,
+        1.6120570526099982,
+        1.6891826757513286,
+        1.7111006700497455
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        45.53872569504497,
+        77.66877978041998,
+        134.87004628998804
+      ],
+      "expected_duration_days": [
+        0.06672521426723477,
+        0.2039696024159018,
+        0.2903191547631253
+      ]
+    },
+    {
+      "tic_id": "281859121",
+      "source_id": "2035702004526649856",
+      "selected_center_btjd": 1686.4580058597523,
+      "selected_period_days": 13.463809145664682,
+      "usable_draws": 17,
+      "predicted_minus_observed_days": [
+        -1.926738435053494,
+        -1.8823498246126928,
+        -1.7529226197191292,
+        -1.6948816979586354,
+        -1.6602869457261022
+      ],
+      "conditional_timing_overlap": 0.0,
+      "absolute_timing_offset_days": [
+        1.6499128587354335,
+        1.6602869457261022,
+        1.7529226197191292,
+        1.926738435053494,
+        1.940378895236563
+      ],
+      "timing_note": "Wrapped offsets; signed percentiles can cross the half-period boundary. Small usable-draw counts do not establish a robust timing exclusion.",
+      "expected_amplitude_ppm": [
+        88.17809160601729,
+        169.28222694990544,
+        278.29196753658374
+      ],
+      "expected_duration_days": [
+        0.09771359183188556,
+        0.16709265870924134,
+        0.25314028771689107
+      ]
+    }
+  ],
+  "interpretation": "No new self-lensing candidate is promoted. TIC 20227700 has a weak approximately 98 +/- 23 ppm repeated excess (formal white-noise error) but broad baseline curvature and uncertain morphology. It remains pending, as do TIC 155470087 and TIC 374853169 for independent photometry or orbit checks. Two single events remain pending native/pixel review. Sparse usable Gaia draws, especially two for TIC 374853169, do not establish a calibrated timing exclusion.",
+  "unresolved": "The saved interim_unresolved004.json lists 12 attempted targets awaiting retry: invalid TESScut responses, a MAST timeout, or fewer than 50 usable samples. They are not nondetections. The running three-pass search handles retries; no cache deletion or detector change was made.",
+  "scope_limit": "Decisions concern selected detected signals associated with the Gaia orbit, not all components or all possible self-lensing events. Most triggers remain unreviewed. No updated completeness or occurrence-rate inference is made. doc_SLB6 and running search sources are unchanged.",
+  "source_sha256": {
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/search/review_compact_periodic.py": "e35f037a59f22e2ab6e4e7a0429d8efcf80eeb9953366b0fd3b1933e5ce6aa1a",
+    "scripts/search/review_batch.py": "f73154c51978530bd3d6e0a62742b50d66af44db9b2ceacc419dcb264bb8fc5d",
+    "results/compact_remaining_20261210/interim004/recheck_selected.py": "65e3aeda39cba4e35ff1bc4fe01cb400ad9797618b4bbc3cd0d228708a09fa09"
+  },
+  "input_sha256": {
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "data/compact_orbit_samples_20261207/3399438031779344000_Orbital_NS_BH.npz": "eeb252be6fabc4d264c0cca66a84d2853c1f00bf02ea0deada15441588f5dd1b",
+    "data/compact_orbit_samples_20261207/472837214524216832_AstroSpectroSB1_NS_BH.npz": "6bff86a2b26ed629a51a6a732d8bb2f48effe48dc1b1b456b752e8d559162a8e",
+    "data/compact_orbit_samples_20261207/5246555959449699072_AstroSpectroSB1_NS_BH.npz": "304de0ebd46255f86c751b460c6932f4dda9e52109939a0edeb25255a1269ebd",
+    "data/compact_orbit_samples_20261207/178139339176152448_SB1_NS_BH.npz": "d5e99706ea3d07363fdcff576795802de2792bb2ec52322a24ecf33e87162211",
+    "data/compact_orbit_samples_20261207/3116563411127583488_Orbital_NS_BH.npz": "c6d2fe9a684e89370ae0270e88c9239097c1eaa27a31a61441a28056d6949e7e",
+    "data/compact_orbit_samples_20261207/5237142731185113856_SB1_NS_BH.npz": "58b7d279ba60e83811265d1c522822f4fb97bf9bbc4d2ed3a369303230691626",
+    "data/compact_orbit_samples_20261207/648916270769326720_SB1_NS_BH.npz": "53c45758b7f8ac8e1d60dc34f903c6c0b6b24c00de55c341d4933d8d604a66d8",
+    "data/compact_orbit_samples_20261207/2035702004526649856_AstroSpectroSB1_NS_BH.npz": "fe45145015e716f02db8eae8a498991aa8167e44aea1c4497538f685e2cfb797"
+  },
+  "artifact_sha256": {
+    "results/compact_remaining_20261210/interim_periodic_metrics004.csv": "e8e01d7dc6167122e5f8d3bbeb4a56f867100aa64c239542752c563e5f2b64f5",
+    "results/compact_remaining_20261210/interim_single_metrics004.csv": "1197ac457aa2f548ba13a585e8c6f3861de2c13e342097985585088f7e07ddbb",
+    "results/compact_remaining_20261210/interim_unresolved004.json": "0e242a60504657c33f6c2c02c330a20ae41da32208a3c14b15598820347fb104",
+    "results/compact_remaining_20261210/periodic_vetting_round4.csv": "5ba384d59dfd42a3d719153f15def2571fc98c83631a7c4b2124eb462fc87e18",
+    "results/compact_remaining_20261210/vetting_decisions_round4.csv": "a4fea6ca85758c5ebff2b6c46f22161bfbedd08f77c72bb3757529cf08674642",
+    "results/compact_remaining_20261210/interim004/input_manifest.csv": "10b9d00ea46e770209b25df2c96f224b36170de7a6e70d94686632fceb5869df",
+    "results/compact_remaining_20261210/interim004/local_cycles_tic155470087.json": "da60322a92190d6be9a7deab9ffed939563a2bb4ee96185b0995e04b24a2f5ae",
+    "results/compact_remaining_20261210/interim004/local_cycles_tic20227700.json": "dd8139279bab010ad5a12e274924ac281568c1e96bfba72ae441c0b75cf26e5b",
+    "results/compact_remaining_20261210/interim004/periodic_review.csv": "ecc06059799f5bac873abfb155ecb4b33550eb424f14cafa248b75706dc18ede",
+    "results/compact_remaining_20261210/interim004/periodic_vetting.csv": "c5e863d01f6a417997bb72c5e03bdf13f29375f4b2bd553412f75b6fa4ee092a",
+    "results/compact_remaining_20261210/interim004/plots/local_cycles_tic155470087.png": "cc8ae0326855d7d58dccf5b54a6392d9cb134345e2e4c1583b7ca1705d65e81d",
+    "results/compact_remaining_20261210/interim004/plots/local_cycles_tic20227700.png": "3b73ae2d19c3ee491cfb441771afa937122700f77f4d7478d229a30dc79f91a9",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic113936622_5588278057316994432.png": "18d26f46bf03004f34ba61c9f0c0eb500f706e06a4891121800a277f3d9dc802",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic155470087_178139339176152448.png": "237d617940946fb9c12cff18cf74e070483c071941723a30481334cf9b5ff3d9",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic20227700_3399438031779344000.png": "9f0982cd260a39a92e3f479985c19df27ddc090e7140c6d5ecd39ff5ae874206",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic202890980_2054567772934763008.png": "4b797d15cedd121932c99ee6d2d6959c6d2287b1ca2ce2ee451a37d32b5eb479",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic208442626_5831563589277747968.png": "81a8574ef9bd25b15292f86f721ca3523c756a3b06dc3cdcb4048f2d2d24f326",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic210267423_1842334025579473536.png": "95e18e193c915d236fd794cb35603b9a77ef5da38282f02e5a682fb9a29afe93",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic224974998_5965849319543534336.png": "49752188e71b11a439b4859d0bea09d288f01e691e587666c548d4b7f99df96b",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic251190573_3116563411127583488.png": "10b1bcf6b932660be63cd44790dcded7cc6cec284703ce6cea0d3ce27097b1b9",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic266927448_4683760276938429184.png": "1c02cc0e580a2fb13d046e90d73e6920574e43b19f91fd7a37ff74349db6d104",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic280938109_5237142731185113856.png": "849eab9fe1daaa37543c97f595c53613b7f0a7b40a767965aac25673633fcfe3",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic281859121_2035702004526649856.png": "a310db9ba6e9cdce4487ddd29249163813d02373a7d3adb3b04868832fec17a3",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic334514675_648916270769326720.png": "ef72ea0a11e6af9e77b7c6d47a231cafa8709dc5b23e79d0c406e6fcff1375eb",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic365233633_6707206368942791296.png": "dd6c224366ded2d3c1c862c1f13c2d9feb2d88f0bbf75fdc4f8e0b52b58c247f",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic373187239_3286175346136872320.png": "0d650f97ed2a552ec5d27245439f001745ad3bed11caa4f5545121e27785d73f",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic374853169_5246555959449699072.png": "75f2cc8d1964329c54f8f1352542bc8c49cfa4581a6d86d767f89d69989e9b50",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic445655282_5308470971042659584.png": "d222b2f3272d04c5a2d83d53f900f48c86c15679bc18a269aa64fe3630f3b335",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic453291201_5205492326872575104.png": "fcd1ec18f9668552422ad3ed391906b3d5b428db57ab4a165dd6bef919758c21",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic57447953_3378797308010319744.png": "1b40585652046b6b88d3f9a0a107851f2fb6d9aa6cec905ce6e13647f21e32bc",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic65957236_472837214524216832.png": "89230094a7fae68a810dd00fac82c44e9dd4924fd9a6662cef7de6226730c0bd",
+    "results/compact_remaining_20261210/interim004/plots/periodic_tic80186748_2932932118751395456.png": "7320875d5e13e39082d2a4345544f9f548f0cebcbb3f1fabfeb66e3266ee8089",
+    "results/compact_remaining_20261210/interim004/plots/priority004_01.png": "c0abf7f5aaa7c4210e5558712a48d1dbcc470fa110a3a0e579a3fcb89a233ff4",
+    "results/compact_remaining_20261210/interim004/plots/priority004_02.png": "aaf20f3938b55fc8c17b279e6c42293d91a5dc7fe1071a8640bda41299a42fa3",
+    "results/compact_remaining_20261210/interim004/plots/priority004_03.png": "492b6becf02b10ea777944a3a7da67331636c1448ab28f7dc3e9556c97be46ea",
+    "results/compact_remaining_20261210/interim004/plots/priority004_04.png": "6a3727854d6d953648ebfce4b234e20b238bad49e4f99aa2b245a2725e14b5c0",
+    "results/compact_remaining_20261210/interim004/plots/priority004_05.png": "1e0062fd215725e9327104831da03f59c2b647ca2ee2bc4e5b216b3380874c98",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_001.png": "9b73be68f543fce2d4a5ea17d37d2285d1f7d6acf1a96795f485d48cbc8115ec",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_002.png": "418379a5c9a01471acfe5607fb74a19e1afbda2d0b0544fd646f242d455f57c9",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_003.png": "f65fb61b5a086550e959408f83846f1c2e6ac093320068d91ef4abd141f4ac22",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_004.png": "c17bc1bce3c368f9983edec473e0a3064f84e72291c29df29e32cbf8262eafa7",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_005.png": "bf34d89647906889e946d05331f20f93915cc87b0ddb335dac0a64ff0a36b713",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_006.png": "0ba51df03fc543252da4b8abffa3b12cad461350d7d471b45cd4f787dde5fe5c",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_007.png": "1db221f03fdd3034fbf251e62fa172e33285dcebd1176a0fe36b4ae649c8ad1a",
+    "results/compact_remaining_20261210/interim004/plots/review_pending_roundsingle004_008.png": "ac0b4407b46a1b7ffd6bbc53aef871edceebe4c9b41affdc009152f88ae30264",
+    "results/compact_remaining_20261210/interim004/recheck_selected.py": "65e3aeda39cba4e35ff1bc4fe01cb400ad9797618b4bbc3cd0d228708a09fa09",
+    "results/compact_remaining_20261210/interim004/review_roundsingle004.csv": "9d38f1cfb873880c24068f554365466ba1599cac48d817ce5e4d1804e0f8ed83",
+    "results/compact_remaining_20261210/interim004/selected_periodic_metrics.csv": "e172f1dc865b6a48c92faa5b24c8f19feeb977c81d0d7c2a3ccc9fa8ab74d26e",
+    "results/compact_remaining_20261210/interim004/targets/178139339176152448.json": "3fa6179e29b4754cd4e46d54af21af6e23d4a0f8290e641a961ca98d341282e6",
+    "results/compact_remaining_20261210/interim004/targets/178139339176152448_cycle_amplitudes.csv": "868938c5a739a7d874b1002c6ae5ed53631713b1a432a801d7dcfac20c817c7b",
+    "results/compact_remaining_20261210/interim004/targets/1842334025579473536.json": "86168aee0ca39abfc2989b1add91307ec6929ae8d2498a7f9f180b9a761b090e",
+    "results/compact_remaining_20261210/interim004/targets/1842334025579473536_cycle_amplitudes.csv": "4789146da6f2821463bc39127bfd3e170b3ad8e92e558b825a5134b0956667b6",
+    "results/compact_remaining_20261210/interim004/targets/2035702004526649856.json": "f6bada0403a81eeb41eae0195d50f14b7d5e461f87eee859b32f93757f81bee7",
+    "results/compact_remaining_20261210/interim004/targets/2035702004526649856_cycle_amplitudes.csv": "add3c3233aebd98c25fe5d810a0b076a9a767d676550b294fd0b068641f78b2d",
+    "results/compact_remaining_20261210/interim004/targets/2054567772934763008.json": "1b9bbc94733ba1ec92e5e5230f447b112e2eda7da2cb217fb5adfa6df6897c97",
+    "results/compact_remaining_20261210/interim004/targets/2054567772934763008_cycle_amplitudes.csv": "1e38fd801234c3d6d3c623f77aa5382f26957d7d6df2162d0d507bae26e255d2",
+    "results/compact_remaining_20261210/interim004/targets/2932932118751395456.json": "077b5a2160a9fadb2cb9d3eeb54244459f9c61747f43a530875a9ed012a78a2c",
+    "results/compact_remaining_20261210/interim004/targets/2932932118751395456_cycle_amplitudes.csv": "c37fb58887d5e440334e9b0d467e42cf7d8acd35a626623d69d9da687404b3a3",
+    "results/compact_remaining_20261210/interim004/targets/3116563411127583488.json": "e04105bf2ad65955d2a7cf629cc1ad4faa401d19be97b2fea751ea881e5760f8",
+    "results/compact_remaining_20261210/interim004/targets/3116563411127583488_cycle_amplitudes.csv": "b2f24b3f6e4c6465c900d4c67066fe7ae6aed6fa65375de63102db46d7056f19",
+    "results/compact_remaining_20261210/interim004/targets/3286175346136872320.json": "e76ec228e14baf63ffd81591ad3184aeeca4353f223a4467c18c7b418409d3e6",
+    "results/compact_remaining_20261210/interim004/targets/3286175346136872320_cycle_amplitudes.csv": "56003f3703933b99dc99bd19f9b0019d38755937cf15a06e72211fe48b7f6f2c",
+    "results/compact_remaining_20261210/interim004/targets/3378797308010319744.json": "6e4f2cdad1aa72c6c34c4142b43100350e3379729f7ead6c1ae7941a30879dd9",
+    "results/compact_remaining_20261210/interim004/targets/3378797308010319744_cycle_amplitudes.csv": "70a8191f050918e974aa7241fc6aceb2bd4625ffb4a829eb06c6bbbb06224b85",
+    "results/compact_remaining_20261210/interim004/targets/3399438031779344000.json": "f5c9cbe9702a577ac4f4cb8d5a95215ffb87f0bd0af62d667003f7dd16311708",
+    "results/compact_remaining_20261210/interim004/targets/3399438031779344000_cycle_amplitudes.csv": "c8ce64a22e1309e3aa65d67a562e419d9adec886ad1659dc741c27ce3ac24b5c",
+    "results/compact_remaining_20261210/interim004/targets/4683760276938429184.json": "9592fa943a74fe729a0696ac0736d8f3924b72d5073105a922a44b2f6f1e4912",
+    "results/compact_remaining_20261210/interim004/targets/4683760276938429184_cycle_amplitudes.csv": "a519b25c18e4488c2e14eea43e3a794fa618078944fbfe9a4e0a14fe4393d169",
+    "results/compact_remaining_20261210/interim004/targets/472837214524216832.json": "a69c5451b7df92afaef1f1928579c983cf559c4fbb67e7c180b2125b39216647",
+    "results/compact_remaining_20261210/interim004/targets/472837214524216832_cycle_amplitudes.csv": "ea8b035eed308fd3606dc360923fef96561da58a4d1cfc9aef664e7209ff9aed",
+    "results/compact_remaining_20261210/interim004/targets/5205492326872575104.json": "fe906f941b857d692695463d22c316fc1087302565235390f95e76bc526fc292",
+    "results/compact_remaining_20261210/interim004/targets/5205492326872575104_cycle_amplitudes.csv": "592ccdcd9e1367424c2ca42e5e003cf03110de9fe938de0a880516bb64505450",
+    "results/compact_remaining_20261210/interim004/targets/5237142731185113856.json": "dcd3fa5a7f9ea2ae281cd6b469966953ecee78a953c48a3ef791bbc99b194c5b",
+    "results/compact_remaining_20261210/interim004/targets/5237142731185113856_cycle_amplitudes.csv": "8408eefd5aabf97712d9c8ffadfe1b615351e38130f8a0a393ce64c41e7fe49d",
+    "results/compact_remaining_20261210/interim004/targets/5246555959449699072.json": "0db8807faf9bb95d70444dd665fc45ba3d5d5f58ee51cc6f28d54c50984d56b6",
+    "results/compact_remaining_20261210/interim004/targets/5246555959449699072_cycle_amplitudes.csv": "34dc52adcad07f00a3a0d6af6ad63e0ba673326c254a4b9493231aae260e9aae",
+    "results/compact_remaining_20261210/interim004/targets/5308470971042659584.json": "bf946b8d89454eac63cc82ec05ca134c695077d252f767523e14666389b9d52b",
+    "results/compact_remaining_20261210/interim004/targets/5308470971042659584_cycle_amplitudes.csv": "476322d72f86cd0f890914a61f9e2054f1f22b07e4591b855f28a91cdcd61767",
+    "results/compact_remaining_20261210/interim004/targets/5588278057316994432.json": "fa78daa7cd12ba1e01a27ccf6e90045bcf88f460fc7140348d0e9c358cb01f17",
+    "results/compact_remaining_20261210/interim004/targets/5588278057316994432_cycle_amplitudes.csv": "067afae47cfcadc933e68ef2c7b4c6626d45ac9aa1764f790030a9c15cf33503",
+    "results/compact_remaining_20261210/interim004/targets/5831563589277747968.json": "1d83f0f396a93543961b25d11eca47d33b3870783318810168a2fa393cd3aac1",
+    "results/compact_remaining_20261210/interim004/targets/5831563589277747968_cycle_amplitudes.csv": "a35c2d66eb7e62115be9616a28f0da9beacac39a8a96db6d6cdc47fb310ae9ae",
+    "results/compact_remaining_20261210/interim004/targets/5965849319543534336.json": "374c89b9e00683f143c1c6db1edeb9142553075b6b2ed66e677c1fcc414e8ab9",
+    "results/compact_remaining_20261210/interim004/targets/5965849319543534336_cycle_amplitudes.csv": "a646bd2c9ab66db59c12be99fd06dc84b911b328137d43b80cd302a678f4d3b0",
+    "results/compact_remaining_20261210/interim004/targets/648916270769326720.json": "6075c272022dcf63fdf1f886575f5f9b6a6054b52c550c879d0a6161856ec679",
+    "results/compact_remaining_20261210/interim004/targets/648916270769326720_cycle_amplitudes.csv": "be52e4074ee2db7eab77eb29dddc2ce8a34c20bd3db4a2914b49bd11938b539c",
+    "results/compact_remaining_20261210/interim004/targets/6707206368942791296.json": "5bf3d742a943e58f552d9f3a2e7d4d4a84b50c88adf213808cbe1d56015ad0c9",
+    "results/compact_remaining_20261210/interim004/targets/6707206368942791296_cycle_amplitudes.csv": "5c809f77744f537764d44bb26dfc56821b266d56d9aa3f195f2821cdc50db46e",
+    "results/compact_remaining_20261210/interim004/targets.csv": "032d6cf9c728f342d632af604c947704665b21cbfb7cbfe932a12b8fcf11d320",
+    "results/compact_remaining_20261210/interim004/timing_checks.json": "9c41e403685abe61525de8dcafd69a67fbcb871c7f1f00adc4fc4da92c8a7774",
+    "results/compact_remaining_20261210/interim004/vetting_decisions.csv": "7d451e6eda3330a75ddf6c3539e664f8b7e53ff9ac80c783e214b9d0d2fb6a56"
+  }
+}
