@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-12-10T06:04:49.033891+00:00",
+  "baseline_commit": "9e6719b41f5c38ac145c1a23e0bde107020c453b",
+  "scope": "Add posterior noise/calibration parameters and definitions to Table 1; preserve all pre-existing table cells and all manuscript text outside the table. No refitting.",
+  "checks": {
+    "outside_table_unchanged": true,
+    "existing_table_cells_preserved": 42,
+    "slb5_left_slb6_right": true,
+    "new_rows": 10,
+    "new_numeric_cells": 16,
+    "unused_slb6_qlp_cells": 4,
+    "posterior_hashes_match_adopted_manuscript": true,
+    "sample_quantiles_match_saved_analysis": true,
+    "unit_conversion_before_quantiles": true,
+    "linear_nuisance_coefficients_omitted": true,
+    "table_fits_one_pdf_page": true,
+    "no_undefined_citations_or_references": true,
+    "no_overfull_boxes": true,
+    "no_float_too_large_warning": true,
+    "float_warnings_match_baseline": true,
+    "slb5_source_matches_frozen_after_import_relocation": true
+  },
+  "table_pdf_page": 5,
+  "pdf_pages": 12,
+  "manuscript_sha256": "9b63a73245f40dcab2bddd47b48591837a8f446095efad91330d082bc962dc73",
+  "summary_sha256": "388435aca4819989b67563c5480a5360d3c5c3b0500e867c98ee35999fb5000d",
+  "compiled_pdf_sha256": "c44c2a8ca825b60bd3769a7b64607002a40407b950199e1f347c626f385d6a15"
+}

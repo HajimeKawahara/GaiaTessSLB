@@ -1,0 +1,269 @@
+{
+  "target": "SLB6 / TIC 382044802",
+  "method": "Frozen-posterior held-out-phase prediction check; no refit of orbital parameters.",
+  "prediction": {
+    "draws": 256,
+    "available_draws": 8000,
+    "ck04_supported_draws": 7984,
+    "beam_intrinsic_ppm": {
+      "p16": 410.34227337247864,
+      "median": 422.1314058742811,
+      "p84": 432.00092898937834
+    },
+    "ellip_intrinsic_ppm": {
+      "p16": 44.41270344069343,
+      "median": 47.77751650730971,
+      "p84": 51.92422510649432
+    },
+    "alpha_ellip": 1.3,
+    "alpha_sensitivity": [
+      1.2,
+      1.6
+    ],
+    "atmosphere": {
+      "metallicity": -0.0445,
+      "logg": 4.1398,
+      "Av": 0.03970846
+    },
+    "theory_band": "Conditional 16--84% frozen posterior, fixed atmosphere and alpha; sensitivity cases are separate.",
+    "dilution": "SAP: sector CROWDSAP once; PDCSAP control: no additional CROWDSAP correction. Fiducial residual third_light is a separate sensitivity case."
+  },
+  "reference_amplitudes": {
+    "beam_ppm": 421.50153178148156,
+    "ellip_ppm": 48.13151055995644
+  },
+  "selection": "Exclude all 40 primary and 36 secondary fitted +/-1-day windows before binning; retain uniform primary and secondary conjunction guards.",
+  "diagnostics_coefficient_order": [
+    "beaming",
+    "ellipsoidal (-cos2)",
+    "cos1",
+    "sin2"
+  ],
+  "limitations": [
+    "SAP and PDCSAP share the same observations; this is a held-out-phase check, not an independent mission.",
+    "Main figure projects both data and fixed predictions using the same operator; no fitted orbital component is removed or restored.",
+    "Ellipsoidal curve uses the leading circular equilibrium-tide harmonic; eccentricity is retained in beaming.",
+    "Theory bands condition on CK04 logg/metallicity/extinction and alpha=1.3; sensitivity folds use blackbody, alpha=1.2/1.6 and residual third light separately.",
+    "CROWDSAP is applied once to SAP predictions; its uncertainty is not calibrated here.",
+    "No CBV retrieval or pixel-level extraction is included. Available background and centroid regressors are sensitivity cases.",
+    "Sector bootstrap assumes independent sectors; stellar variability and shared systematic errors remain uncalibrated.",
+    "Free-amplitude diagnostics are separate and never used to tune the fixed prediction or its display."
+  ],
+  "count_level_injection_checks": [
+    {
+      "injected_beam_ppm": 420.0,
+      "injected_ellip_ppm": 0.0,
+      "recovered_coefficients_ppm": [
+        420.01467896091935,
+        0.021678434669720303,
+        0.07058739510696332,
+        -0.014286321469497931
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07058739510696332
+    },
+    {
+      "injected_beam_ppm": 0.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        0.00010471256417776686,
+        50.000042303828124,
+        0.00016749918235259287,
+        0.0023352767676336067
+      ],
+      "max_absolute_coefficient_error_ppm": 0.0023352767676336067
+    },
+    {
+      "injected_beam_ppm": 420.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        420.01478367348363,
+        50.02172073849787,
+        0.07075489428932569,
+        -0.011951044701876246
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07075489428932569
+    },
+    {
+      "injected_beam_ppm": -420.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        -420.01457424835513,
+        49.97836386915842,
+        -0.07041989592460363,
+        0.016621598237164026
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07041989592460363
+    }
+  ],
+  "photometry": {
+    "sectors": 40,
+    "points": 100536,
+    "exposure_days": 696.0331679867038,
+    "fiducial_native_overlap": 0
+  },
+  "diagnostics": {
+    "sap_constant": {
+      "coefficients_ppm": [
+        424.61342655976466,
+        4.06596218011636,
+        5.660171610634482,
+        -2.1483119830153594
+      ],
+      "sector_bootstrap_std_ppm": [
+        65.16480060643592,
+        48.58301106951466,
+        61.52412998333919,
+        40.17516500068715
+      ]
+    },
+    "sap_linear": {
+      "coefficients_ppm": [
+        425.9512254458413,
+        32.08120272562015,
+        -9.86513144580616,
+        11.363245625294867
+      ],
+      "sector_bootstrap_std_ppm": [
+        43.35015910723099,
+        43.68796912778836,
+        56.599777688749256,
+        31.95577399871643
+      ]
+    },
+    "sap_quadratic": {
+      "coefficients_ppm": [
+        476.66814498407683,
+        14.84976438607912,
+        74.82236137752497,
+        53.32933227306363
+      ],
+      "sector_bootstrap_std_ppm": [
+        76.77972854235063,
+        51.08928816183646,
+        66.73596956664522,
+        36.90126924681094
+      ]
+    },
+    "sap_linear_auxiliary": {
+      "coefficients_ppm": [
+        466.6770735382579,
+        14.794380173684065,
+        98.68415651205405,
+        -16.364464128326134
+      ],
+      "sector_bootstrap_std_ppm": [
+        40.016849439671006,
+        30.518609338931896,
+        42.72419328269405,
+        26.3373864743533
+      ]
+    },
+    "sap_quadratic_auxiliary": {
+      "coefficients_ppm": [
+        506.9741174821191,
+        41.21537133530682,
+        184.5411802505179,
+        -0.7214808843722516
+      ],
+      "sector_bootstrap_std_ppm": [
+        63.97927012889049,
+        40.55476415294046,
+        65.71271527214431,
+        28.392673457752522
+      ]
+    },
+    "pdc_linear": {
+      "coefficients_ppm": [
+        17.63757140239228,
+        11.71866315087897,
+        2.7254953220932077,
+        17.37450419279838
+      ],
+      "sector_bootstrap_std_ppm": [
+        6.610345181713137,
+        11.332692696022898,
+        6.225706274679298,
+        6.995049841548599
+      ]
+    }
+  },
+  "validation": {
+    "passed": true,
+    "numerical_tests_run": 10,
+    "numerical_test_failures": 0,
+    "numerical_test_errors": 0,
+    "checks": {
+      "numerical_tests": true,
+      "pinned_inputs_verified": true,
+      "input_manifest_matches": true,
+      "source_hashes_match": true,
+      "zero_fiducial_overlap": true,
+      "count_level_injections": true,
+      "sap_constant_statistics_reproduced": true,
+      "sap_linear_statistics_reproduced": true,
+      "sap_quadratic_statistics_reproduced": true,
+      "sap_linear_auxiliary_statistics_reproduced": true,
+      "sap_quadratic_auxiliary_statistics_reproduced": true,
+      "pdc_linear_statistics_reproduced": true,
+      "expected_products_present": true
+    },
+    "scope": "Numerics, data exclusion, frozen-input/source integrity, linear correction and count-level injections. No calibrated astrophysical significance or model-adequacy assessment."
+  },
+  "fold_sha256": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+  "upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "d61f5fcc05d0c55862999e451f05b21509157710",
+    "branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/slb6_phasecheck",
+    "code_sha256": {
+      "test_phasecheck.py": "a1e759a72e69623fcd9556b7e0e371e3f0816b7df21b713c69fdc8795924f705",
+      "validate.py": "88fc03178e480b23f098b0e0df217e3198365b03394ecf6501a5e5f9b19f695a",
+      "inputs.py": "0797d4fcffe3f97329cc9c1503612ac80862485ffa41e090075a58b92ee94597",
+      "__init__.py": "636e15f4f2d5a7fcebed3d68d87b53c2c059a6286537deed669387286bfb5344",
+      "prepare_secondary.py": "7425d90f6c75195a49cf9c48a312dce253178b9918b496a7fe91038eb7f9b0e3",
+      "run.py": "7668bbbc55321bc1c6f827bf2c63cc8305db24aad6ff9db641ac008bb39cdfda",
+      "core.py": "72a33d40a1b63578e4df9fc64d4afd097cc72411518a413276216ee96248dfa8"
+    },
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "input_manifest": "results/compact_pilot_20261207/tic382044802/phasecheck_secondary_inputs_20261209/input_sources.json",
+    "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+    "posterior_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+    "evidence_record": "mceg/evidence/20261209/tic382044802/phasecurve_secondary_update.json",
+    "evidence_record_sha256": "77a286588dd6098add3a1b8379944158c501e9d49cc9574333c7979e4c963c58",
+    "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_secondary_20261209",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "validation_sha256": "5aa327d90921b37bbf45eeb9c5f663b758cef9bc856f66fa86df624609df30e6",
+    "original_fold_sha256": "7cc7ac526ff2a9243c6ae5fb7fba35b68bdf7921b4a4d7855bba6d7375282afe",
+    "fold_transport": "Only CRLF line endings normalized to LF; all CSV values unchanged.",
+    "scope": "Completed secondary-inclusive posterior; excludes all primary and secondary fitted windows. No new orbital fit. Right diagnostic panels omitted; their recalculated values are described in Section 3.1."
+  },
+  "intrinsic": {
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "source_sha256": "446751fa64e4264842ed13b4aa6450e3f45bb286c6f05da1594577255e847ecb",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "draws": 256,
+    "curve": "Intrinsic total, beaming and ellipsoidal means on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+    "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+    "checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "components_sum_to_total": true,
+      "no_refitting": true
+    },
+    "source_products_sha256": {
+      "intrinsic_curve.csv": "14307cdbba9482b1934a66446ae95aac0ad950a0ddd6043884fd60dded1b1d41",
+      "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+    },
+    "products_sha256": {
+      "tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa",
+      "tic382044802_phasecurve_intrinsic_fold.csv": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc"
+    },
+    "analysis_commit": "0841c34d836125ccbcebe57025fcbd4973c39ece",
+    "branch": "codex/slb6-phasecurve-secondary-20261209",
+    "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_components_20261209",
+    "implementation": "scripts/followup/slb6_phasecheck/export_intrinsic.py",
+    "fold_transport": "CRLF normalized to LF; all values unchanged.",
+    "evidence_record": "mceg/evidence/20261209/tic382044802/phasecurve_components_display.json",
+    "evidence_record_sha256": "5c57dfb12345afccc09624336016478e96e34b9225043cce89b1bae22a52a9f8"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Manuscript census update from saved survey ledgers; no new detection-efficiency or physical-adequacy assessment.",
+  "analysis_repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+  "analysis_commit": "63026e4bc6f92911f1fb383d26e8a491a3444ba7",
+  "source_sha256": {
+    "results/compact_remaining_20261210/prior_assessed_status.csv": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "results/compact_remaining_20261210/selection.json": "086590deb769d477d305b91b4cb3ee25c40eb2d93bad61af8aaab623a4b4cf83",
+    "results/compact_remaining_20261210/status007/target_vetting_status.csv": "9eb048134a36cd86aa8dd73edbc77cf7560b151c633433022d13491849087e8f",
+    "results/compact_remaining_20261210/status007/summary.json": "49e30ffad23646816801d9d4f4fbb1dc4887a49283f1879ee16083ba27900110",
+    "results/compact_extension_20261207/ranked_ms_sources.csv": "33c025aae2f0851ad1e3559a45b405381a406a8d57d1adf04d3bd0701f24e24b",
+    "results/compact_extension_20261207/selection.json": "f7498014dc12ec07eea78537440cd90ae31bc63f0029fad85bf45fd26b0becf9",
+    "mceg/evidence/20261210/parent_search_vetting_007.json": "beb76e3950614c1b71bcdeb2486724aa08223eb4cde671d3070962f416ea5f6b",
+    "mceg/evidence/20261210/parent_search_bundle_008.json": "8dc6f05ec2a8179e506f9190fc6efb3c481853cded4b14720d66b466ba83324e",
+    "results/full_sample/summary.json": "977a0447cdba8d5585f6f34e64e0a01c195e0a406bac233362cfc703903f4774",
+    "mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json": "67561bb717fa3ae4626dc1a5bb13f17c862b2152aec5956d58e8e02e253baa0d"
+  },
+  "initial_search": {
+    "sources": 3979,
+    "sources_with_analyzed_photometry": 3912,
+    "sources_without_usable_photometry": 67,
+    "analyzed_target_sector_pairs": 24932
+  },
+  "extension_search": {
+    "sources": 10568,
+    "sources_with_analyzed_photometry": 10432,
+    "sources_without_usable_photometry": 136,
+    "analyzed_target_sector_pairs": 65416
+  },
+  "combined_search": {
+    "sources": 14547,
+    "sources_with_analyzed_photometry": 14344,
+    "sources_without_usable_photometry": 203,
+    "analyzed_target_sector_pairs": 90348
+  },
+  "extension_vetting": {
+    "single_triggers": 11600,
+    "periodic_triggers": 1711,
+    "all_triggers_automatically_screened": true,
+    "all_triggers_manually_reviewed": false,
+    "manual_single_events": 170,
+    "manual_periodic_targets": 109,
+    "retained_new_candidates": 0,
+    "remaining_selected_followups": 0,
+    "selected_followup_complete": true,
+    "full_data_search_complete": false,
+    "unresolved_target_sector_pairs": 16
+  },
+  "expanded_parent": {
+    "sources": 10770,
+    "previously_assessed_sources": 202,
+    "minimum_catalogue_logg_cgs": 3.5
+  },
+  "verification": {
+    "source_hash_comparisons_passed": 8,
+    "initial_extension_overlap": 0,
+    "target_and_status_ids_identical": true,
+    "unassessed_parent_equals_extension": true,
+    "numerical_census_recomputed_from_csv": true,
+    "mceg_result_matches_summary": true,
+    "selection_source_overlap": 0,
+    "selection_counts_sum_to_combined_search": true,
+    "historical_3297_reproduced": true,
+    "slb5_in_selection1_slb6_in_selection2": true
+  },
+  "limitations": [
+    "203 sources have no usable photometry; 16 partly analyzed extension targets each have one unprocessed sector.",
+    "Candidate triage is complete under the recorded priorities; most below-priority triggers were screened rather than individually reviewed.",
+    "Zero additional robust candidates does not establish physical absence, survey completeness, or an occurrence-rate constraint.",
+    "The earlier aggregate ledger remains a dated 3979-source snapshot; totals here add the disjoint status007 extension."
+  ],
+  "selection_counts": {
+    "Selection 1": {
+      "sources": 11017,
+      "sources_with_analyzed_photometry": 10853,
+      "sources_without_usable_photometry": 164,
+      "analyzed_target_sector_pairs": 69911
+    },
+    "Selection 2": {
+      "sources": 3530,
+      "sources_with_analyzed_photometry": 3491,
+      "sources_without_usable_photometry": 39,
+      "analyzed_target_sector_pairs": 20437
+    }
+  },
+  "selection_counting_rule": {
+    "Selection 1": "Historical WD-search batches (pilot_completion, remaining231, full_sample, mass_boundary474) plus targets with stored mode WD.",
+    "Selection 2": "Targets searched with stored mode NS_BH.",
+    "deduplication": "Count each source once in its actual search channel; alternative admissible mass hypotheses are not counted again.",
+    "execution_stages": "The initial_search and extension_search fields describe chronological batches containing both selections, not Selection 1 and Selection 2.",
+    "source_id_hash_encoding": "UTF-8, numerically sorted source IDs, one per line including a final newline."
+  },
+  "selection_source_ids_sha256": {
+    "Selection 1": "91f9618e1df51b588838ba953cc161b9e5289cd910aa27762dfcd9e170b93824",
+    "Selection 2": "2689cc549972e65a8390497f4de964312932f8583e479dbc0cf6e1ee8e1199a1"
+  },
+  "historical_3297_count": {
+    "sources": 3355,
+    "sources_with_analyzed_photometry": 3297,
+    "scope": "Earlier search stage; not the current merged ledger.",
+    "subset_of_current_selection": "Selection 1; predates the 474-source uncertainty-tail addition and faint-WD extension."
+  }
+}

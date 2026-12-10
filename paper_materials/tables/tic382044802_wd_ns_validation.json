@@ -1,0 +1,36 @@
+{
+  "all_passed": true,
+  "checks": {
+    "source_hashes_match_analysis_commit_products": true,
+    "nine_table_rows": true,
+    "both_model_headers_present": true,
+    "table1_rows_match_record": true,
+    "wd_quantiles_match_saved_posterior": true,
+    "ns_quantiles_match_saved_posterior": true,
+    "all_original_wd_display_values_preserved": true,
+    "ns_radius_is_not_reported_as_measured_zero": true,
+    "shared_compact_object_notation": true,
+    "user_text_before_system_parameters_preserved": true,
+    "existing_figure_assets_unchanged": true,
+    "user_bibliography_unchanged": true,
+    "no_tex_errors_or_undefined_references": true,
+    "no_overfull_boxes": true,
+    "table_and_all_three_figures_present": true,
+    "pdf_has_both_model_columns": true,
+    "pdf_contains_ns_mass_and_radius": true,
+    "no_new_latex_warnings": true
+  },
+  "page_count": 6,
+  "placements": {
+    "Table 1.": 4,
+    "Figure 1.": 2,
+    "Figure 2.": 4,
+    "Figure 3.": 5
+  },
+  "visual_inspection": "Table 1 and Figure 2 on page 4, and Figure 3 on page 5 inspected: no clipping, overlap or missing content.",
+  "build_warnings": [
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 1.",
+    "Class aastex701 Warning: Deferred float stuck during \\clearpage processing."
+  ],
+  "warning_scope": "The two float-placement warnings also occur when compiling the unmodified user commit 748874c; all three figures render correctly. The user float layout was preserved."
+}

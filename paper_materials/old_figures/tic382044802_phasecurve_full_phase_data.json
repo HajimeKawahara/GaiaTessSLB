@@ -1,0 +1,60 @@
+{
+  "target": "SLB6 / TIC 382044802",
+  "period_days": 21.70529533220768,
+  "primary_epoch_btjd": 1345.3040023124881,
+  "data_selection": "Same 40 sectors and common QUALITY=0/finite-data selection as the current Figure 3; no primary, secondary, fiducial-window, phase, or flux cuts.",
+  "detrending": "Per-sector inverse-variance weighted linear baseline, now evaluated from all retained orbital phases. No orbital fit.",
+  "folding": "Inverse-variance means within each sector and phase bin, then equal-sector means. Phase zero is a bin centre for both even bin counts.",
+  "errorbars": "Standard error of sector residual means; same convention as the current Figure 3.",
+  "model": "Existing intrinsic beaming/ellipsoidal curves and band are phase-wrapped from the manuscript product. Residual predictions use the same 256 frozen posterior draws at the actual observation times and exposure lengths. No dilution correction or pulse/eclipse component is included in the prediction.",
+  "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+  "scope": "Adopt the title-free N=220 full-phase SAP display for manuscript Figure 3. Primary and secondary events remain in the data and residuals. No posterior or amplitude refit.",
+  "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+  "photometry": {
+    "sectors": 40,
+    "binned_points": 122346,
+    "native_points": 402502,
+    "full_quality_native": 406754,
+    "previously_masked_native_restored_before_binning": 72879
+  },
+  "display": {
+    "phase_bins": 220,
+    "phase_range": [
+      -0.5,
+      0.5
+    ],
+    "primary_at_zero_bin_centre": true,
+    "title": null,
+    "main_y_limits": [
+      -700.0,
+      700.0
+    ],
+    "residual_y_limits": [
+      -500.0,
+      500.0
+    ],
+    "bin_width_days": 0.09866043332821672,
+    "bin_width_hours": 2.3678503998772014,
+    "minimum_sectors_per_bin": 31,
+    "maximum_sectors_per_bin": 39,
+    "minimum_points_per_bin": 482,
+    "central_bin_data_ppm": 268.3798759616935,
+    "central_bin_error_ppm": 88.85853242779216
+  },
+  "checks": {
+    "all_phase_bins_populated": true,
+    "primary_at_zero_bin_centre": true,
+    "no_orbital_refit": true,
+    "all_retained_data_assigned_once": true,
+    "residuals_use_matched_weights": true,
+    "same_plot_limits_for_both_bin_counts": true
+  },
+  "inputs_sha256": {
+    "tic382044802_phasecurve_full_phase_fold.csv": "1ba441b89ce6ec906e39eaef494126adc2d647594ee16b0db5390fbe2fc339f9",
+    "tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa"
+  },
+  "preparation_source_sha256": {
+    "make_preview.py": "aba2cd1996113e1fb3454ca85d6598be52c5d64eb84f2efc57148d681aec1d56",
+    "render_n220_notitle.py": "3ceed868e2591dc134c8eacdef0a56359397c0a57e0c6888424512feda45bb34"
+  }
+}

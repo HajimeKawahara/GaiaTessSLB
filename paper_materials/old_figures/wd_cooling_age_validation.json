@@ -1,0 +1,76 @@
+{
+  "recorded_at_utc": "2026-12-09T01:19:41.377766+00:00",
+  "document_base_commit": "65396cf8db511a348c62fee3e9af3f2741fede03",
+  "upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/wd_cooling_age.py",
+    "product_directory": "results/followup/wd_cooling_age_20261209",
+    "evidence_record": "mceg/evidence/20261209/wd_cooling_age.json",
+    "evidence_sha256": "e6012761a89aaa31d60d2feada7f5602edc721e28c2778bad00d736615d92cc7"
+  },
+  "checks": {
+    "cooling_calculation_validated": true,
+    "all_joint_mass_temperature_pairs_preserved": true,
+    "manuscript_ages_match_saved_quantiles": true,
+    "analysis_inputs_hash_verified": true,
+    "figure_pdf_png_and_receipt_reproduction_byte_identical": true,
+    "original_fit_figures_and_user_isochrone_image_byte_identical": true,
+    "existing_fit_figures_stacked_in_requested_order": true,
+    "cooling_plot_beside_isochrone": true,
+    "other_manuscript_text_figures_and_tables_unchanged": true,
+    "only_two_MIST_bibliography_entries_added": true,
+    "latexmk_build_passed_and_references_resolved": true,
+    "combined_fit_figure_and_cooling_figure_visually_reviewed": true,
+    "root_staged_changes_preserved": true
+  },
+  "figures": {
+    "tic382044802-pixels": {
+      "number": 1,
+      "page": 2
+    },
+    "tic382044802-joint-fit": {
+      "number": 2,
+      "page": 4
+    },
+    "tic272090787-joint-fit": {
+      "number": 2,
+      "page": 4
+    },
+    "slb6-phasecurve": {
+      "number": 3,
+      "page": 6
+    },
+    "slb6-period-mass": {
+      "number": 4,
+      "page": 8
+    },
+    "wd-cooling-age": {
+      "number": 5,
+      "page": 10
+    }
+  },
+  "compiled_pages": 11,
+  "build_warnings": [
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 206."
+  ],
+  "layout_note": "AASTeX reports a deferred float warning at the subsection barrier. The combined Figure 2 is fully placed on page 4 and visually checked; Figure 5 is fully placed on page 10.",
+  "unchanged_figures_sha256": {
+    "figures/isochrone_image.png": "6ae78f56d70886ab428fd4ae0db071c1ad3f5650cef6be4ade12c7bcac390557",
+    "figures/tic382044802_joint_fit_orbit_inset.pdf": "8654a972bdda6ba18526ce0a7684570f20e4a3f0a185f460c95f0ea5724dab74",
+    "figures/tic272090787_joint_fit_pulsedip_epochs.pdf": "86ddcd7988cd73ecc41cb251d6306c0c9596c1f36ff7b518ac088f752b2b9608"
+  },
+  "sha256": {
+    "sample701.tex": "9842dd589ae947b7ee9983ae151f2f86c72d3472708defe2573013b6d79c662c",
+    "sample701.bib": "b3d1d302170a3aa0d7edcd73dcea47e5b011d4be0a6e5b58bb8da74e8dbbdbaf",
+    "sample701.pdf": "36477140a32d108a314fa7c5c5c9ac4727b50cf5ed30e839d802878e81cd53fa",
+    "plot_wd_cooling_age.py": "96ce36aba21d22922a2d5e9bccb3b14282ec0706e2bd1617da8e1b22dda237ea",
+    "figures/wd_cooling_age.pdf": "ec078912da9081a36a2684b45da0498196dc4eeb6e59a9812d347b720d0ae3a8",
+    "figures/wd_cooling_age.png": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c",
+    "figures/wd_cooling_age_samples.npz": "1e3b56c1a10704dca21c73b062535154f194f633fd3716fac5d3b53f23e5cda0",
+    "figures/wd_cooling_curves.csv": "8ec7d2b8afcfec88e4950884f8daa6857e12faeba63a65e01abb0852ef5e524f",
+    "figures/wd_cooling_age_summary.json": "1788304638e9b3d7d9552e37391554e80c01f12d0600c17b76978b20047efc89",
+    "figures/wd_cooling_age_provenance.json": "049909ebe92f33d31654dbcc9acc3083a06585135dc6cd0f682fcc4d8f9799ae"
+  }
+}

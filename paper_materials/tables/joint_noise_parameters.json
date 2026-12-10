@@ -1,0 +1,257 @@
+{
+  "table": "Table 1, noise and calibration parameters",
+  "columns": [
+    "SLB5",
+    "SLB6"
+  ],
+  "transformation": "Exponentiate each natural-log posterior draw, convert units, then compute the 16th, 50th and 84th percentiles.",
+  "input_sha256": {
+    "SLB5": {
+      "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+      "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/analysis.json": "41cad6c19e276f2455241d2b868bdf1392c738e01505ac8bd854aeef92ea646f",
+      "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/fit_definition.json": "6d2bd4a16e703e790d8e6fb0092a8c9f7ee1c735e794fca5da0b708e719eae9b"
+    },
+    "SLB6": {
+      "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+      "results/runs/slb6_secondary_DA_v4_20261208/analysis.json": "1b40ad453e3a0bb31571d9d48de04b6a8ba13a9d03ac1b33c7ba15db34703b39",
+      "results/runs/slb6_secondary_DA_v4_20261208/fit_definition.json": "a5fe024c947fe243d4d65510656313bf41a6196e935fe8b846398003d0f4c862"
+    }
+  },
+  "adopted_table_provenance_sha256": "86ef73816e02d01cec1943293e4cddf490affdbbc955185833877c9af145ecd1",
+  "source_sha256": "2c2074d8314cb2d553b00207b69ac6f7f70f405c10592334863e5c203e8a3ae8",
+  "posterior_shapes": {
+    "SLB5": [
+      4,
+      2750
+    ],
+    "SLB6": [
+      4,
+      2000
+    ]
+  },
+  "rows": [
+    {
+      "parameter": "log_rv_jitter",
+      "label_tex": "RV jitter, $\\sigma_{\\rm RV}$ (km\\,s$^{-1}$)",
+      "unit": "km/s",
+      "exp_scale": 1.0,
+      "slb5": {
+        "p16": 0.08036146387806699,
+        "median": 0.2470453158103468,
+        "p84": 0.4439827111343557,
+        "minus": 0.1666838519322798,
+        "plus": 0.19693739532400892
+      },
+      "slb6": {
+        "p16": 0.049507505765976505,
+        "median": 0.1634968598412629,
+        "p84": 0.34160321692339457,
+        "minus": 0.11398935407528638,
+        "plus": 0.17810635708213168
+      },
+      "slb5_tex": "$0.247^{+0.197}_{-0.167}$",
+      "slb6_tex": "$0.163^{+0.178}_{-0.114}$",
+      "latex": "\\fitadd{RV jitter, $\\sigma_{\\rm RV}$ (km\\,s$^{-1}$)} & \\fitadd{$0.247^{+0.197}_{-0.167}$} & \\fitadd{$0.163^{+0.178}_{-0.114}$} \\\\"
+    },
+    {
+      "parameter": "log_phot_jitter",
+      "label_tex": "Photometric jitter, $\\sigma_{\\rm phot}$ (ppm)",
+      "unit": "ppm",
+      "exp_scale": 1000000.0,
+      "slb5": {
+        "p16": 165.64721502539732,
+        "median": 183.98468865195252,
+        "p84": 201.12965891291816,
+        "minus": 18.33747362655521,
+        "plus": 17.144970260965636
+      },
+      "slb6": {
+        "p16": 46.637991139944205,
+        "median": 59.65973951184845,
+        "p84": 70.57069862022962,
+        "minus": 13.021748371904245,
+        "plus": 10.91095910838117
+      },
+      "slb5_tex": "$184^{+17}_{-18}$",
+      "slb6_tex": "$60^{+11}_{-13}$",
+      "latex": "\\fitadd{Photometric jitter, $\\sigma_{\\rm phot}$ (ppm)} & \\fitadd{$184^{+17}_{-18}$} & \\fitadd{$60^{+11}_{-13}$} \\\\"
+    },
+    {
+      "parameter": "log_red_amp",
+      "label_tex": "PDCSAP correlated amplitude, $A_{\\rm phot}$ (ppm)",
+      "unit": "ppm",
+      "exp_scale": 1000000.0,
+      "slb5": {
+        "p16": 369.01533496213233,
+        "median": 529.0849313627275,
+        "p84": 715.6516630632527,
+        "minus": 160.06959640059517,
+        "plus": 186.56673170052522
+      },
+      "slb6": {
+        "p16": 127.2607582917003,
+        "median": 173.34584563376146,
+        "p84": 225.61895052154193,
+        "minus": 46.08508734206116,
+        "plus": 52.27310488778048
+      },
+      "slb5_tex": "$529^{+187}_{-160}$",
+      "slb6_tex": "$173^{+52}_{-46}$",
+      "latex": "\\fitadd{PDCSAP correlated amplitude, $A_{\\rm phot}$ (ppm)} & \\fitadd{$529^{+187}_{-160}$} & \\fitadd{$173^{+52}_{-46}$} \\\\"
+    },
+    {
+      "parameter": "log_red_tau",
+      "label_tex": "PDCSAP correlation time, $\\tau_{\\rm phot}$ (d)",
+      "unit": "d",
+      "exp_scale": 1.0,
+      "slb5": {
+        "p16": 0.36965735816967765,
+        "median": 0.8595323744453738,
+        "p84": 1.5878447596772665,
+        "minus": 0.48987501627569613,
+        "plus": 0.7283123852318927
+      },
+      "slb6": {
+        "p16": 0.44317169337181317,
+        "median": 0.9142705037200147,
+        "p84": 1.5871082604366142,
+        "minus": 0.47109881034820156,
+        "plus": 0.6728377567165995
+      },
+      "slb5_tex": "$0.86^{+0.73}_{-0.49}$",
+      "slb6_tex": "$0.91^{+0.67}_{-0.47}$",
+      "latex": "\\fitadd{PDCSAP correlation time, $\\tau_{\\rm phot}$ (d)} & \\fitadd{$0.86^{+0.73}_{-0.49}$} & \\fitadd{$0.91^{+0.67}_{-0.47}$} \\\\"
+    },
+    {
+      "parameter": "log_astrom_white",
+      "label_tex": "AL white jitter, $\\sigma_{\\rm AL,w}$ ($\\mu$as)",
+      "unit": "microarcsec",
+      "exp_scale": 1000.0,
+      "slb5": {
+        "p16": 32.82310688183051,
+        "median": 40.612646177914435,
+        "p84": 47.40409675278479,
+        "minus": 7.789539296083923,
+        "plus": 6.791450574870353
+      },
+      "slb6": {
+        "p16": 27.301069768299627,
+        "median": 36.67873397744192,
+        "p84": 44.45657347652437,
+        "minus": 9.377664209142296,
+        "plus": 7.777839499082447
+      },
+      "slb5_tex": "$40.6^{+6.8}_{-7.8}$",
+      "slb6_tex": "$36.7^{+7.8}_{-9.4}$",
+      "latex": "\\fitadd{AL white jitter, $\\sigma_{\\rm AL,w}$ ($\\mu$as)} & \\fitadd{$40.6^{+6.8}_{-7.8}$} & \\fitadd{$36.7^{+7.8}_{-9.4}$} \\\\"
+    },
+    {
+      "parameter": "log_astrom_transit",
+      "label_tex": "AL transit jitter, $\\sigma_{\\rm AL,tr}$ ($\\mu$as)",
+      "unit": "microarcsec",
+      "exp_scale": 1000.0,
+      "slb5": {
+        "p16": 3.0374815968748696,
+        "median": 9.023720584161184,
+        "p84": 16.48999631135478,
+        "minus": 5.986238987286315,
+        "plus": 7.466275727193596
+      },
+      "slb6": {
+        "p16": 1.861598963009357,
+        "median": 6.417084841389466,
+        "p84": 12.892083524347877,
+        "minus": 4.555485878380109,
+        "plus": 6.474998682958411
+      },
+      "slb5_tex": "$9.0^{+7.5}_{-6.0}$",
+      "slb6_tex": "$6.4^{+6.5}_{-4.6}$",
+      "latex": "\\fitadd{AL transit jitter, $\\sigma_{\\rm AL,tr}$ ($\\mu$as)} & \\fitadd{$9.0^{+7.5}_{-6.0}$} & \\fitadd{$6.4^{+6.5}_{-4.6}$} \\\\"
+    },
+    {
+      "parameter": "log_qlp_red_amp",
+      "label_tex": "QLP correlated amplitude, $A_{\\rm QLP}$ (ppm)",
+      "unit": "ppm",
+      "exp_scale": 1000000.0,
+      "slb5": {
+        "p16": 114.98383155063873,
+        "median": 181.33882242812507,
+        "p84": 279.2506722525091,
+        "minus": 66.35499087748634,
+        "plus": 97.91184982438403
+      },
+      "slb6": null,
+      "slb5_tex": "$181^{+98}_{-66}$",
+      "slb6_tex": "$\\ldots$",
+      "latex": "\\fitadd{QLP correlated amplitude, $A_{\\rm QLP}$ (ppm)} & \\fitadd{$181^{+98}_{-66}$} & \\fitadd{$\\ldots$} \\\\"
+    },
+    {
+      "parameter": "log_qlp_red_tau",
+      "label_tex": "QLP correlation time, $\\tau_{\\rm QLP}$ (d)",
+      "unit": "d",
+      "exp_scale": 1.0,
+      "slb5": {
+        "p16": 0.2402109211290571,
+        "median": 0.7962915436577725,
+        "p84": 1.5689607597630872,
+        "minus": 0.5560806225287155,
+        "plus": 0.7726692161053147
+      },
+      "slb6": null,
+      "slb5_tex": "$0.80^{+0.77}_{-0.56}$",
+      "slb6_tex": "$\\ldots$",
+      "latex": "\\fitadd{QLP correlation time, $\\tau_{\\rm QLP}$ (d)} & \\fitadd{$0.80^{+0.77}_{-0.56}$} & \\fitadd{$\\ldots$} \\\\"
+    },
+    {
+      "parameter": "log_qlp_error_scale",
+      "label_tex": "QLP error scale, $s_{\\rm err,QLP}$",
+      "unit": "dimensionless",
+      "exp_scale": 1.0,
+      "slb5": {
+        "p16": 0.9020684241436105,
+        "median": 0.9291620315406655,
+        "p84": 0.9560280679793081,
+        "minus": 0.02709360739705491,
+        "plus": 0.026866036438642604
+      },
+      "slb6": null,
+      "slb5_tex": "$0.929\\pm0.027$",
+      "slb6_tex": "$\\ldots$",
+      "latex": "\\fitadd{QLP error scale, $s_{\\rm err,QLP}$} & \\fitadd{$0.929\\pm0.027$} & \\fitadd{$\\ldots$} \\\\"
+    },
+    {
+      "parameter": "log_qlp_signal_scale",
+      "label_tex": "QLP signal scale, $s_{\\rm sig,QLP}$",
+      "unit": "dimensionless",
+      "exp_scale": 1.0,
+      "slb5": {
+        "p16": 0.8981854257381087,
+        "median": 0.9651587718578598,
+        "p84": 1.0383240394635724,
+        "minus": 0.06697334611975114,
+        "plus": 0.07316526760571262
+      },
+      "slb6": null,
+      "slb5_tex": "$0.965^{+0.073}_{-0.067}$",
+      "slb6_tex": "$\\ldots$",
+      "latex": "\\fitadd{QLP signal scale, $s_{\\rm sig,QLP}$} & \\fitadd{$0.965^{+0.073}_{-0.067}$} & \\fitadd{$\\ldots$} \\\\"
+    }
+  ],
+  "definitions": {
+    "white_noise": "Additional standard deviations added in quadrature to the measurement errors; log_astrom_* use mas before conversion to microarcsec.",
+    "photometric_covariance": "A^2 exp(-abs(t-t')/tau), separately for PDCSAP and QLP; amplitudes use relative flux before conversion to ppm.",
+    "astrometric_transit": "Standard deviation of a common offset shared by CCD measurements within a Gaia field-of-view transit.",
+    "qlp_error_scale": "Multiplier of QLP photometric error estimates, applied before adding the common photometric white jitter in quadrature.",
+    "qlp_signal_scale": "Multiplier of the QLP model flux deviation from unity.",
+    "inclination": "The two signs of cos(i) are summed over with equal prior weights; the existing absolute inclination offset is retained."
+  },
+  "checks": {
+    "sample_hashes_match_adopted_table": true,
+    "log_quantiles_match_saved_analysis": true,
+    "noise_rows": 10,
+    "numeric_cells": 16,
+    "unused_qlp_cells": 4,
+    "manuscript_rows_checked": true
+  },
+  "scope": "No refitting. Linear photometric baseline and astrometric nuisance coefficients are marginalized and omitted."
+}

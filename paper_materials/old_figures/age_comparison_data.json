@@ -1,0 +1,73 @@
+{
+  "cooling_summary": "old_figures/wd_cooling_age_summary.json",
+  "cooling_summary_sha256": "1788304638e9b3d7d9552e37391554e80c01f12d0600c17b76978b20047efc89",
+  "targets": {
+    "SLB6": {
+      "label": "TIC 382044802 (SLB6)",
+      "posterior_summary": "old_figures/slb6_isochrone_age_summary.json",
+      "posterior_summary_sha256": "5652637a6ff6446710bebf91b8778c844f46b9dbe542c369c47930ca6dda3a03",
+      "upstream_case": "isochrone/tic382044802",
+      "isochrone_status": "Kento Masuda saved-chain median and 16--84% interval, conditional on the MIST models and a uniform linear-age parameter prior from 0.01 to 13.8 Gyr."
+    },
+    "SLB5": {
+      "label": "TIC 272090787 (SLB5)",
+      "posterior_summary": "old_figures/slb5_isochrone_age_summary.json",
+      "posterior_summary_sha256": "b1e8f11a8ed6f5a9da7f5fc2dd6ec1e0ca963787856e74b6c1592c18b06bdacd",
+      "upstream_case": "isochrone/tic272090787",
+      "isochrone_status": "Kento Masuda saved-chain median and 16--84% interval, conditional on the MIST models and a uniform linear-age parameter prior from 0.01 to 13.8 Gyr."
+    }
+  },
+  "isochrone_upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+    "analysis_branch": "isochrone-results (merged into main)",
+    "analyst": "Kento Masuda (kemasuda)",
+    "product_directory": "isochrone",
+    "evidence_record": "mceg/evidence/20261209/kemasuda_isochrone_adoption.json",
+    "jaxstar_repository": "https://github.com/kemasuda/jaxstar",
+    "jaxstar_commit": "9ca0e3bc438b8b196591706e35d85312b93b5bd4",
+    "stellar_models": "MIST v1.2; v/vcrit=0.4; solar-scaled",
+    "age_prior": "Uniform in linear age, 0.01--13.8 Gyr; native mass/EEP Jacobian with flat_age_marginal=False.",
+    "spectroscopy": {
+      "SLB6": "GALAH DR4: 6523 +/- 100 K, [Fe/H] = -0.053 +/- 0.10 dex.",
+      "SLB5": "Gaia DR4 RVS: 5588 +/- 100 K, weak [Fe/H] = +0.50 +/- 0.50 dex Gaussian constraint."
+    },
+    "parallax": "Gaia DR4 binary solutions minus the tentative parallax bias; fixed zero points and formal orbital-solution uncertainties.",
+    "extinction_AKs_mag": {
+      "SLB6": 0.0,
+      "SLB5": 0.004
+    }
+  },
+  "literature_reference": {
+    "label": "IK Peg",
+    "stellar_age_range_Gyr": [
+      0.05,
+      0.6
+    ],
+    "approximate_cooling_age_Gyr": 0.1,
+    "interpretation": "A published stellar-evolution-model range at an approximate WD cooling age, without a reported central age, age probability distribution, or cooling-age uncertainty. Display a horizontal segment without a central point or vertical error bar.",
+    "stellar_age_source": {
+      "citation_key": "Wonnacott1994IKPeg",
+      "reference": "Wonnacott, Kellett, Smalley & Lloyd (1994), MNRAS 267, 1045--1052",
+      "doi": "10.1093/mnras/267.4.1045",
+      "location": "Section 2.4, page 1048 (PDF page 4)",
+      "original_units": "50--600 Myr",
+      "method": "Teff and log g interpolated in the stellar-evolution models of Schaller et al. (1992). This is not a MIST/jaxstar fit.",
+      "source_url": "https://articles.adsabs.harvard.edu/pdf/1994MNRAS.267.1045W",
+      "source_pdf_sha256": "a9c5fe5d6e97dbfeb61a050ad8acaaa802a240ebdd2e9cbe28ffa8f49cfbfb73"
+    },
+    "cooling_age_source": {
+      "citation_key": "Hallakoun2026ApJ",
+      "reference": "Hallakoun et al. (2026), ApJL 997, L48",
+      "doi": "10.3847/2041-8213/ae38ba",
+      "location": "Appendix A.2, page 10",
+      "original_units": "approximately 10^8 yr",
+      "source_url": "https://arxiv.org/pdf/2601.08903v2",
+      "source_pdf_sha256": "a86f87981b39478717081724cd90371df791d801c9aeec0b43f2a1f4afd6f12a"
+    }
+  },
+  "basti_comparison": {
+    "path": "old_figures/basti_cooling_comparison.json",
+    "sha256": "e2663d513d7cd19a3207affd445d2daa9c6cf02cdd5f4d5d1480079f030808d1"
+  }
+}

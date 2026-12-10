@@ -1,0 +1,215 @@
+{
+  "displayed": {
+    "SLB6": {
+      "cooling_age_Gyr": {
+        "p16": 0.5673783089160662,
+        "median": 1.0860997675204325,
+        "p84": 1.7075447076888262
+      },
+      "isochrone_age_Gyr": {
+        "p16": 1.989874029981833,
+        "median": 2.404950373811186,
+        "p84": 2.783066499991578
+      },
+      "isochrone_status": "Kento Masuda saved-chain median and 16--84% interval, conditional on the MIST models and a uniform linear-age parameter prior from 0.01 to 13.8 Gyr."
+    },
+    "SLB5": {
+      "cooling_age_Gyr": {
+        "p16": 0.780703812950352,
+        "median": 0.9788821911100536,
+        "p84": 1.2259861223720316
+      },
+      "isochrone_age_Gyr": {
+        "p16": 1.0129527428231508,
+        "median": 3.6681859029530166,
+        "p84": 8.191997599545939
+      },
+      "isochrone_status": "Kento Masuda saved-chain median and 16--84% interval, conditional on the MIST models and a uniform linear-age parameter prior from 0.01 to 13.8 Gyr."
+    }
+  },
+  "cooling_upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/wd_cooling_age.py",
+    "product_directory": "results/followup/wd_cooling_age_20261209",
+    "evidence_record": "mceg/evidence/20261209/wd_cooling_age.json",
+    "evidence_sha256": "e6012761a89aaa31d60d2feada7f5602edc721e28c2778bad00d736615d92cc7"
+  },
+  "isochrone_upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+    "analysis_branch": "isochrone-results (merged into main)",
+    "analyst": "Kento Masuda (kemasuda)",
+    "product_directory": "isochrone",
+    "evidence_record": "mceg/evidence/20261209/kemasuda_isochrone_adoption.json",
+    "jaxstar_repository": "https://github.com/kemasuda/jaxstar",
+    "jaxstar_commit": "9ca0e3bc438b8b196591706e35d85312b93b5bd4",
+    "stellar_models": "MIST v1.2; v/vcrit=0.4; solar-scaled",
+    "age_prior": "Uniform in linear age, 0.01--13.8 Gyr; native mass/EEP Jacobian with flat_age_marginal=False.",
+    "spectroscopy": {
+      "SLB6": "GALAH DR4: 6523 +/- 100 K, [Fe/H] = -0.053 +/- 0.10 dex.",
+      "SLB5": "Gaia DR4 RVS: 5588 +/- 100 K, weak [Fe/H] = +0.50 +/- 0.50 dex Gaussian constraint."
+    },
+    "parallax": "Gaia DR4 binary solutions minus the tentative parallax bias; fixed zero points and formal orbital-solution uncertainties.",
+    "extinction_AKs_mag": {
+      "SLB6": 0.0,
+      "SLB5": 0.004
+    }
+  },
+  "basti_comparison": {
+    "model": "BaSTI-IAC CO-core, H atmosphere; C07 conductive opacities; Z02 distribution series",
+    "citation_key": "Salaris2022WD",
+    "doi": "10.1093/mnras/stab3359",
+    "collaborator_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+    "mass_domain_msun": [
+      0.54,
+      1.1
+    ],
+    "targets": {
+      "SLB5": {
+        "tic": "272090787",
+        "draws": 11000,
+        "cooling_age_Gyr": {
+          "p16": 0.7867615773217606,
+          "median": 0.9876262583055885,
+          "p84": 1.2359660019572087
+        },
+        "nominal_cooling_age_Gyr": 0.9872442250109085,
+        "grid_only_Gyr": {
+          "p16": 0.7841911207289711,
+          "median": 0.9820919827336873,
+          "p84": 1.2231706484045244
+        },
+        "outside_mass_count": 235,
+        "outside_temperature_count": 0,
+        "outside_grid_count": 235,
+        "outside_grid_fraction": 0.021363636363636362,
+        "mass_range_msun": [
+          0.43767284452556804,
+          0.7988902434507014
+        ],
+        "alternative_extrapolations_Gyr": {
+          "logmass": {
+            "p16": 0.7867615773217606,
+            "median": 0.9876262583055885,
+            "p84": 1.2357335044617603
+          },
+          "quadratic": {
+            "p16": 0.7867615773217606,
+            "median": 0.9877039013127782,
+            "p84": 1.2359660019572087
+          }
+        },
+        "max_quantile_change_Gyr": 0.0002324974954484027,
+        "mass_temperature_correlation": 0.7834624526436123
+      },
+      "SLB6": {
+        "tic": "382044802",
+        "draws": 8000,
+        "cooling_age_Gyr": {
+          "p16": 0.6426592281975964,
+          "median": 1.263171994742971,
+          "p84": 2.019870550142975
+        },
+        "nominal_cooling_age_Gyr": 1.2957050555827088,
+        "grid_only_Gyr": {
+          "p16": 0.784528317342404,
+          "median": 1.3887403407567707,
+          "p84": 2.100346804923628
+        },
+        "outside_mass_count": 1430,
+        "outside_temperature_count": 1,
+        "outside_grid_count": 1430,
+        "outside_grid_fraction": 0.17875,
+        "mass_range_msun": [
+          0.801115691971255,
+          1.2411305172665859
+        ],
+        "alternative_extrapolations_Gyr": {
+          "logmass": {
+            "p16": 0.6409622202665187,
+            "median": 1.2622433748296074,
+            "p84": 2.0181578130930853
+          },
+          "quadratic": {
+            "p16": 0.6459694648427324,
+            "median": 1.2647868481179878,
+            "p84": 2.0225992520152642
+          }
+        },
+        "max_quantile_change_Gyr": 0.0033102366451360776,
+        "mass_temperature_correlation": 0.7884612812509049
+      }
+    },
+    "method": "Interpolate log age in log temperature and linearly in mass. Outside the supplied grid, continue the nearest two-point slope in each coordinate. Preserve the joint mass-temperature samples.",
+    "sensitivity": "Only mass extrapolation changes in the logmass and quadratic variants; interpolation inside the grid is identical.",
+    "scope": "Post-processing of the adopted Montreal-radius WD fits, not a BaSTI refit. Intervals include measured parameter uncertainty conditional on extrapolation; model and extrapolation systematics are not calibrated.",
+    "validation": {
+      "nominal_ages_match_collaborator_table": true,
+      "sample_hashes_match": true,
+      "no_samples_dropped_or_clipped": true,
+      "correlated_mass_temperature_samples": true
+    },
+    "inputs_sha256": {
+      "isochrone/wd_cooling/inputs/cooling_tracks.csv": "7bff910a6af070ce7cd9329eaa327c3d5936f2653d184a2120138a912a460ce2",
+      "isochrone/wd_cooling/inputs/companions.csv": "0c73ab3a50960645f76c58f322dbadaf329f54edfc90991749c5f86b6649d8fc",
+      "isochrone/wd_cooling/cooling_ages.csv": "234f998a1c659d8387b208ee4fbb9130132e939952415360cf6661cd431bef56",
+      "isochrone/wd_cooling/prepare_models.py": "fe14b57cbd93d790a2ae50dfd92de60da0ef30b550c0c20dd1f86c3a98e43295",
+      "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+      "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee"
+    },
+    "source_sha256": "b3748d6fc6299a64b8ee5530b396e74215388188e99ca5bc858ae9fb64149f6a"
+  },
+  "literature_reference": {
+    "label": "IK Peg",
+    "stellar_age_range_Gyr": [
+      0.05,
+      0.6
+    ],
+    "approximate_cooling_age_Gyr": 0.1,
+    "interpretation": "A published stellar-evolution-model range at an approximate WD cooling age, without a reported central age, age probability distribution, or cooling-age uncertainty. Display a horizontal segment without a central point or vertical error bar.",
+    "stellar_age_source": {
+      "citation_key": "Wonnacott1994IKPeg",
+      "reference": "Wonnacott, Kellett, Smalley & Lloyd (1994), MNRAS 267, 1045--1052",
+      "doi": "10.1093/mnras/267.4.1045",
+      "location": "Section 2.4, page 1048 (PDF page 4)",
+      "original_units": "50--600 Myr",
+      "method": "Teff and log g interpolated in the stellar-evolution models of Schaller et al. (1992). This is not a MIST/jaxstar fit.",
+      "source_url": "https://articles.adsabs.harvard.edu/pdf/1994MNRAS.267.1045W",
+      "source_pdf_sha256": "a9c5fe5d6e97dbfeb61a050ad8acaaa802a240ebdd2e9cbe28ffa8f49cfbfb73"
+    },
+    "cooling_age_source": {
+      "citation_key": "Hallakoun2026ApJ",
+      "reference": "Hallakoun et al. (2026), ApJL 997, L48",
+      "doi": "10.3847/2041-8213/ae38ba",
+      "location": "Appendix A.2, page 10",
+      "original_units": "approximately 10^8 yr",
+      "source_url": "https://arxiv.org/pdf/2601.08903v2",
+      "source_pdf_sha256": "a86f87981b39478717081724cd90371df791d801c9aeec0b43f2a1f4afd6f12a"
+    }
+  },
+  "axes": {
+    "x": "isochrone_age_Gyr",
+    "y": "cooling_age_Gyr",
+    "xscale": "log",
+    "yscale": "log",
+    "limits_Gyr": [
+      0.03,
+      10
+    ]
+  },
+  "interpretation": "SLB5 and SLB6 show posterior medians and marginal 16--84% intervals: horizontal bars are isochrone ages and vertical bars are WD cooling ages. Isochrone ages use the saved jaxstar/MIST v1.2 posteriors supplied by Kento Masuda, GALAH DR4 for SLB6, Gaia DR4 RVS with a weak metallicity constraint for SLB5, corrected Gaia DR4 binary parallaxes, and a uniform linear-age parameter prior from 0.01 to 13.8 Gyr. SLB5 is weakly age-constrained. BaSTI crosses and dashed vertical bars propagate the same correlated mass-temperature posterior through the alternative grid, including local extrapolation. These intervals condition on that extrapolation and the original Montreal-radius binary fits; theoretical systematics are not calibrated. IK Peg is a separate literature range at an approximate cooling age; no central age or statistical uncertainty is assigned. The SLB bars are not joint credible contours; correlations between the two age estimates are not propagated.",
+  "inputs_sha256": {
+    "old_figures/age_comparison_data.json": "d942f8659b34f2d21678078026d5459ea3c03a0416dd2b257a9af1565d0b11d0",
+    "old_figures/wd_cooling_age_summary.json": "1788304638e9b3d7d9552e37391554e80c01f12d0600c17b76978b20047efc89",
+    "old_figures/basti_cooling_comparison.json": "e2663d513d7cd19a3207affd445d2daa9c6cf02cdd5f4d5d1480079f030808d1",
+    "old_figures/slb6_isochrone_age_summary.json": "5652637a6ff6446710bebf91b8778c844f46b9dbe542c369c47930ca6dda3a03",
+    "old_figures/slb5_isochrone_age_summary.json": "b1e8f11a8ed6f5a9da7f5fc2dd6ec1e0ca963787856e74b6c1592c18b06bdacd"
+  },
+  "renderer_sha256": "6767fe211ad1baec4857052defb7dac61b2905797522eb9acb95d9d6a856c1ec",
+  "outputs_sha256": {
+    "age_comparison.pdf": "66b9337b1b0ecf1c8ff421f2e88b3d0786b7ba673bb109155d0519be6a979459",
+    "age_comparison.png": "41add5cf00ee6a2e920fc5235605adec5e18df83455df32c60c48616a2bce65a"
+  }
+}

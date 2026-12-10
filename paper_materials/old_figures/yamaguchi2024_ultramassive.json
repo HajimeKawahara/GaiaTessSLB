@@ -1,0 +1,64 @@
+{
+  "reference": "Yamaguchi2024Ultramassive",
+  "doi": "10.1093/mnras/stad4005",
+  "source": "https://arxiv.org/html/2309.15905v2",
+  "source_tables": {
+    "period_and_eccentricity": "Table 4 (follow-up RV fits)",
+    "minimum_wd_mass": "Table 5 (sin i = 1; quoted 1-sigma errors)",
+    "stellar_mass": "Table 3 (SED fits)",
+    "J1314+3818_masses": "Table 6 (joint astrometry + RV); retain the existing Table 4 period"
+  },
+  "interpretation": "Four masses are inclination-dependent lower limits, not measurements of the actual WD mass. Their quoted errors describe uncertainty in the lower limits. J1314+3818 already occurs in the frozen comparison and must not be duplicated.",
+  "systems": [
+    {
+      "name": "J2117+0332",
+      "period_days": 17.9239,
+      "period_sigma_days": 0.0001,
+      "eccentricity": 0.0007,
+      "mwd_msun": 1.244,
+      "mwd_sigma_msun": 0.027,
+      "mms_msun": 1.11,
+      "mass_constraint": "lower_limit"
+    },
+    {
+      "name": "J1111+5515",
+      "period_days": 32.1494,
+      "period_sigma_days": 0.0022,
+      "eccentricity": 0.0217,
+      "mwd_msun": 1.367,
+      "mwd_sigma_msun": 0.029,
+      "mms_msun": 1.15,
+      "mass_constraint": "lower_limit"
+    },
+    {
+      "name": "J1314+3818",
+      "period_days": 45.5150,
+      "period_sigma_days": 0.0047,
+      "eccentricity": 0.0503,
+      "mwd_msun": 1.324,
+      "mwd_sigma_msun": 0.037,
+      "mms_msun": 0.712,
+      "mass_constraint": "measurement"
+    },
+    {
+      "name": "J2034-5037",
+      "period_days": 46.1147,
+      "period_sigma_days": 0.0006,
+      "eccentricity": 0.0079,
+      "mwd_msun": 1.418,
+      "mwd_sigma_msun": 0.033,
+      "mms_msun": 0.96,
+      "mass_constraint": "lower_limit"
+    },
+    {
+      "name": "J0107-2827",
+      "period_days": 49.0063,
+      "period_sigma_days": 0.0008,
+      "eccentricity": 0.0901,
+      "mwd_msun": 1.271,
+      "mwd_sigma_msun": 0.031,
+      "mms_msun": 0.97,
+      "mass_constraint": "lower_limit"
+    }
+  ]
+}

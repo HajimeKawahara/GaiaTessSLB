@@ -1,0 +1,94 @@
+{
+  "upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "d61f5fcc05d0c55862999e451f05b21509157710",
+    "branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/slb6_phasecheck",
+    "code_sha256": {
+      "test_phasecheck.py": "a1e759a72e69623fcd9556b7e0e371e3f0816b7df21b713c69fdc8795924f705",
+      "validate.py": "88fc03178e480b23f098b0e0df217e3198365b03394ecf6501a5e5f9b19f695a",
+      "inputs.py": "0797d4fcffe3f97329cc9c1503612ac80862485ffa41e090075a58b92ee94597",
+      "__init__.py": "636e15f4f2d5a7fcebed3d68d87b53c2c059a6286537deed669387286bfb5344",
+      "prepare_secondary.py": "7425d90f6c75195a49cf9c48a312dce253178b9918b496a7fe91038eb7f9b0e3",
+      "run.py": "7668bbbc55321bc1c6f827bf2c63cc8305db24aad6ff9db641ac008bb39cdfda",
+      "core.py": "72a33d40a1b63578e4df9fc64d4afd097cc72411518a413276216ee96248dfa8"
+    },
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "input_manifest": "results/compact_pilot_20261207/tic382044802/phasecheck_secondary_inputs_20261209/input_sources.json",
+    "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+    "posterior_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+    "evidence_record": "mceg/evidence/20261209/tic382044802/phasecurve_secondary_update.json",
+    "evidence_record_sha256": "77a286588dd6098add3a1b8379944158c501e9d49cc9574333c7979e4c963c58",
+    "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_secondary_20261209",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "validation_sha256": "5aa327d90921b37bbf45eeb9c5f663b758cef9bc856f66fa86df624609df30e6",
+    "original_fold_sha256": "7cc7ac526ff2a9243c6ae5fb7fba35b68bdf7921b4a4d7855bba6d7375282afe",
+    "fold_transport": "Only CRLF line endings normalized to LF; all CSV values unchanged.",
+    "scope": "Completed secondary-inclusive posterior; excludes all primary and secondary fitted windows. No new orbital fit. Right diagnostic panels omitted; their recalculated values are described in Section 3.1."
+  },
+  "display_selection": {
+    "minimum_sectors_per_bin": 20,
+    "displayed_bins": 36,
+    "omitted_nonempty_bins": 2,
+    "diagnostics_use_all_selected_data": true
+  },
+  "scope": "Qualitative comparison of detrended SAP data with the intrinsic total, beaming and ellipsoidal predictions, followed by residuals to the total. No crowding adjustment or projected model is displayed; no inference update.",
+  "panel_order": [
+    "data and intrinsic total/beaming/ellipsoidal predictions",
+    "data minus intrinsic total"
+  ],
+  "font_scale": 1.5,
+  "intrinsic": {
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "source_sha256": "446751fa64e4264842ed13b4aa6450e3f45bb286c6f05da1594577255e847ecb",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "draws": 256,
+    "curve": "Intrinsic total, beaming and ellipsoidal means on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+    "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+    "checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "components_sum_to_total": true,
+      "no_refitting": true
+    },
+    "source_products_sha256": {
+      "intrinsic_curve.csv": "14307cdbba9482b1934a66446ae95aac0ad950a0ddd6043884fd60dded1b1d41",
+      "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+    },
+    "products_sha256": {
+      "tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa",
+      "tic382044802_phasecurve_intrinsic_fold.csv": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc"
+    },
+    "analysis_commit": "0841c34d836125ccbcebe57025fcbd4973c39ece",
+    "branch": "codex/slb6-phasecurve-secondary-20261209",
+    "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_components_20261209",
+    "implementation": "scripts/followup/slb6_phasecheck/export_intrinsic.py",
+    "fold_transport": "CRLF normalized to LF; all values unchanged.",
+    "evidence_record": "mceg/evidence/20261209/tic382044802/phasecurve_components_display.json",
+    "evidence_record_sha256": "5c57dfb12345afccc09624336016478e96e34b9225043cce89b1bae22a52a9f8"
+  },
+  "inputs_sha256": {
+    "figures/tic382044802_phasecurve_data.json": "62e7710b1b1005b46bcb58a45972eda6336a817aa2ef05538136df4053a0ed0d",
+    "figures/tic382044802_phasecurve_fold.csv": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+    "figures/tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa",
+    "figures/tic382044802_phasecurve_intrinsic_fold.csv": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc"
+  },
+  "renderer_sha256": "aa71b55d5ecb0a1dc848b9a050d4c737037be0724ef59642c76d0e6b3fbc5fdd",
+  "versions": {
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1"
+  },
+  "checks": {
+    "fold_hash_matches": true,
+    "upstream_validation_passed": true,
+    "zero_fiducial_overlap": true,
+    "no_orbital_amplitude_used_to_adjust_overlay": true,
+    "components_sum_to_total": true,
+    "no_projected_curve": true,
+    "same_intrinsic_residual_sem_in_both_panels": true
+  },
+  "outputs_sha256": {
+    "tic382044802_phasecurve_prediction.pdf": "f2a05200b29c78e4daccc2f67ccb016bd9b37541a73dd9b2bde4935417766401",
+    "tic382044802_phasecurve_prediction.png": "dabe5fc4cecfbc6bcd1387d8b8419b676552376653a42fdced4ea408b4082672"
+  }
+}

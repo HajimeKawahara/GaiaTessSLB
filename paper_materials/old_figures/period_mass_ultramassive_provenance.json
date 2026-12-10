@@ -1,0 +1,97 @@
+{
+  "figure_label": "fig:slb6-period-mass",
+  "reference": {
+    "reference": "Yamaguchi2024Ultramassive",
+    "doi": "10.1093/mnras/stad4005",
+    "source": "https://arxiv.org/html/2309.15905v2",
+    "source_tables": {
+      "period_and_eccentricity": "Table 4 (follow-up RV fits)",
+      "minimum_wd_mass": "Table 5 (sin i = 1; quoted 1-sigma errors)",
+      "stellar_mass": "Table 3 (SED fits)",
+      "J1314+3818_masses": "Table 6 (joint astrometry + RV); retain the existing Table 4 period"
+    },
+    "interpretation": "Four masses are inclination-dependent lower limits, not measurements of the actual WD mass. Their quoted errors describe uncertainty in the lower limits. J1314+3818 already occurs in the frozen comparison and must not be duplicated.",
+    "systems": [
+      {
+        "name": "J2117+0332",
+        "period_days": 17.9239,
+        "period_sigma_days": 0.0001,
+        "eccentricity": 0.0007,
+        "mwd_msun": 1.244,
+        "mwd_sigma_msun": 0.027,
+        "mms_msun": 1.11,
+        "mass_constraint": "lower_limit"
+      },
+      {
+        "name": "J1111+5515",
+        "period_days": 32.1494,
+        "period_sigma_days": 0.0022,
+        "eccentricity": 0.0217,
+        "mwd_msun": 1.367,
+        "mwd_sigma_msun": 0.029,
+        "mms_msun": 1.15,
+        "mass_constraint": "lower_limit"
+      },
+      {
+        "name": "J1314+3818",
+        "period_days": 45.515,
+        "period_sigma_days": 0.0047,
+        "eccentricity": 0.0503,
+        "mwd_msun": 1.324,
+        "mwd_sigma_msun": 0.037,
+        "mms_msun": 0.712,
+        "mass_constraint": "measurement"
+      },
+      {
+        "name": "J2034-5037",
+        "period_days": 46.1147,
+        "period_sigma_days": 0.0006,
+        "eccentricity": 0.0079,
+        "mwd_msun": 1.418,
+        "mwd_sigma_msun": 0.033,
+        "mms_msun": 0.96,
+        "mass_constraint": "lower_limit"
+      },
+      {
+        "name": "J0107-2827",
+        "period_days": 49.0063,
+        "period_sigma_days": 0.0008,
+        "eccentricity": 0.0901,
+        "mwd_msun": 1.271,
+        "mwd_sigma_msun": 0.031,
+        "mms_msun": 0.97,
+        "mass_constraint": "lower_limit"
+      }
+    ]
+  },
+  "input_sha256": {
+    "old_figures/period_mass_plotted_systems.csv": "82fe1c77ed47e17d92ce0b3f27622c943a3d7ebf8ac8c4f68a64bd7b6769f293",
+    "old_figures/yamaguchi2024_ultramassive.json": "0c86a0e5e740abe4fb59886b690aa3e6e499a74e7b87f96c561eefd53b8fec56"
+  },
+  "renderer_sha256": "f2b7a0d31f2149a426be7793ab63435906403849532dfc5045d89434a6c1ade2",
+  "checks": {
+    "baseline_3456_rows_unchanged": true,
+    "unique_systems": 3460,
+    "yamaguchi_systems": 5,
+    "measured_masses": 1,
+    "rightward_lower_limit_arrows": 4,
+    "existing_j1314_not_duplicated": true,
+    "all_arrow_tips_inside_axes": true
+  },
+  "axis_limits": {
+    "mwd_msun": [
+      0.06,
+      1.62
+    ],
+    "period_days": [
+      0.04,
+      4000.0
+    ]
+  },
+  "arrow_note": "Arrow lengths are graphical only; bars describe uncertainty in the measured mass or minimum mass.",
+  "outputs_sha256": {
+    "figures/period_mass_updated.pdf": "81ecf82ab2377123d9a0b4a6486f67dd60ab002bd36f16b870ec8ac946454bd9",
+    "period_mass_with_ultramassive.png": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a",
+    "period_mass_with_ultramassive.csv": "2004b2894b10a89e7bf1222aa8dccdee1fe84b1b82e1f9ddac1652bc0bd3d42e"
+  }
+}

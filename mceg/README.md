@@ -16,6 +16,7 @@ validation have distinct scopes; a recorded decision does not establish support.
 
 | Analysis | Adopted evidence | Manuscript use |
 | --- | --- | --- |
+| Manuscript support-file locations | [Relocation record](evidence/20261210/paper_materials_relocation.json), [materials and commands](../paper_materials/README.md) | Figure and table reproduction; submission dependencies unchanged |
 | Survey sample and selection counts | [Selection-accounting record](evidence/20261210/manuscript_search_selections.json) | Abstract; Section 2; Summary |
 | SLB6 pixels | [Follow-up review](evidence/20261207/tic382044802/review.json), [bundle](evidence/20261207/tic382044802/pixel_bundle_review.json), [centroid-tail interpretation](evidence/20261208/tic382044802/centroid_tail_review.json) | Figure 1; 35 events / 2345 injections |
 | SLB5 pixels | [Retained PRF index](evidence/20261208/tic272090787/pixel_index.json) | Contamination discussion; 10 primary + 7 secondary events |

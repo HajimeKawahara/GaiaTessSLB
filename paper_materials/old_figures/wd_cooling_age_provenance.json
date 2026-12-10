@@ -1,0 +1,22 @@
+{
+  "upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/wd_cooling_age.py",
+    "product_directory": "results/followup/wd_cooling_age_20261209",
+    "evidence_record": "mceg/evidence/20261209/wd_cooling_age.json",
+    "evidence_sha256": "e6012761a89aaa31d60d2feada7f5602edc721e28c2778bad00d736615d92cc7"
+  },
+  "display": "Median-mass cooling curves; 1500 joint draws per system; marginal posterior medians and 16--84% error bars.",
+  "input_sha256": {
+    "figures/wd_cooling_age_summary.json": "1788304638e9b3d7d9552e37391554e80c01f12d0600c17b76978b20047efc89",
+    "figures/wd_cooling_age_samples.npz": "1e3b56c1a10704dca21c73b062535154f194f633fd3716fac5d3b53f23e5cda0",
+    "figures/wd_cooling_curves.csv": "8ec7d2b8afcfec88e4950884f8daa6857e12faeba63a65e01abb0852ef5e524f"
+  },
+  "renderer_sha256": "96ce36aba21d22922a2d5e9bccb3b14282ec0706e2bd1617da8e1b22dda237ea",
+  "outputs_sha256": {
+    "wd_cooling_age.pdf": "ec078912da9081a36a2684b45da0498196dc4eeb6e59a9812d347b720d0ae3a8",
+    "wd_cooling_age.png": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c"
+  }
+}

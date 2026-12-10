@@ -1,0 +1,57 @@
+{
+  "scope": "Adopt the title-free N=220 full-phase SAP display for manuscript Figure 3. Primary and secondary events remain in the data and residuals. No posterior or amplitude refit.",
+  "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+  "display": {
+    "phase_bins": 220,
+    "phase_range": [
+      -0.5,
+      0.5
+    ],
+    "primary_at_zero_bin_centre": true,
+    "title": null,
+    "main_y_limits": [
+      -700.0,
+      700.0
+    ],
+    "residual_y_limits": [
+      -500.0,
+      500.0
+    ],
+    "bin_width_days": 0.09866043332821672,
+    "bin_width_hours": 2.3678503998772014,
+    "minimum_sectors_per_bin": 31,
+    "maximum_sectors_per_bin": 39,
+    "minimum_points_per_bin": 482,
+    "central_bin_data_ppm": 268.3798759616935,
+    "central_bin_error_ppm": 88.85853242779216
+  },
+  "photometry": {
+    "sectors": 40,
+    "binned_points": 122346,
+    "native_points": 402502,
+    "full_quality_native": 406754,
+    "previously_masked_native_restored_before_binning": 72879
+  },
+  "inputs_sha256": {
+    "old_figures/tic382044802_phasecurve_full_phase_data.json": "4bd698d031ddb90354cba3263defe2aae0f55619c28c444bcad6ffd6d0735b4b",
+    "old_figures/tic382044802_phasecurve_full_phase_fold.csv": "1ba441b89ce6ec906e39eaef494126adc2d647594ee16b0db5390fbe2fc339f9",
+    "old_figures/tic382044802_phasecurve_intrinsic_curve.csv": "9c7a047b38e09b7b4f8777958b3697642e45ae90dd7766380ff7632206daf0fa"
+  },
+  "renderer_sha256": "e8a9d6d3e0778f83924a683c76c1c5c65d4ba6b992242e7e1b4e33c2ca2b9fed",
+  "versions": {
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1"
+  },
+  "checks": {
+    "input_hashes_match": true,
+    "all_220_bins_displayed": true,
+    "primary_at_zero_bin_centre": true,
+    "no_title": true,
+    "components_sum_to_total": true,
+    "matched_residual_weights": true
+  },
+  "outputs_sha256": {
+    "tic382044802_phasecurve_prediction.pdf": "2118c000c003a2f40aab7298a5d738cf250c386f79c71343f768c4fc32305567",
+    "tic382044802_phasecurve_prediction.png": "ca1430a8c390fe6d555333650447e7c46cda856798a3358c8da3b53f2fde34d1"
+  }
+}

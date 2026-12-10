@@ -1,0 +1,195 @@
+{
+  "target": "SLB6",
+  "tic": "382044802",
+  "source_commit": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+  "model_kwargs": {
+    "age_err": null,
+    "age_obs": null,
+    "dist_scale": 1.35,
+    "eepmax": 600.0,
+    "eepmin": 202.0,
+    "flat_age_marginal": false,
+    "fmax": 0.5,
+    "fmin": -1.0,
+    "linear_age": true,
+    "logamax": 10.139879086401237,
+    "logamin": 7.0,
+    "massmax": 2.5,
+    "massmin": 0.5,
+    "nodata": false,
+    "output_keys": [
+      "rho",
+      "logl",
+      "kmag_abs"
+    ],
+    "prot": null,
+    "prot_err": 0.05,
+    "rho_err": null,
+    "rho_obs": null
+  },
+  "observations": {
+    "errors": [
+      100.0,
+      0.1,
+      0.023,
+      0.0055900463
+    ],
+    "keys": [
+      "teff",
+      "feh",
+      "kmag",
+      "parallax"
+    ],
+    "values": [
+      6523,
+      -0.053,
+      8.947,
+      4.318120792133883
+    ]
+  },
+  "sampling": {
+    "chain_method_requested": "parallel",
+    "chain_method_used": "parallel",
+    "dense_mass": true,
+    "extra_fields": [
+      "potential_energy",
+      "accept_prob",
+      "num_steps",
+      "adapt_state.step_size"
+    ],
+    "max_tree_depth": 10,
+    "num_chains": 4,
+    "num_samples": 5000,
+    "num_warmup": 5000,
+    "target_accept_prob": 0.98
+  },
+  "software": {
+    "arviz": "1.3.0",
+    "jax": "0.11.2",
+    "jaxlib": "0.11.2",
+    "jaxstar": "0.1.1.post1.dev108",
+    "numpy": "2.5.3",
+    "numpyro": "0.22.0",
+    "numpyro-inferutils": "0.2.1",
+    "pymultinest": null
+  },
+  "implementation_sha256": {
+    "grid/core.py": "d3df6873086c222a8dc53147be4c5c3c56488835ce515910af76e114de433b7a",
+    "mistfit/_data.py": "0d7c4d72614ec32df301bd9e3cd3781879c746b9f8e608ab21cfd6c2745141ed",
+    "mistfit/_track_interpolation.py": "45de9df4a73d4aa81f409dd2603ddb5c833f97b20d9e5cf64a2b86a574f7f201",
+    "mistfit/gyrochrone_likelihood.py": "4090307daad67b67960f5c5b94101a15653362cbebb7f5a8da661925289dac6c",
+    "mistfit/inference.py": "7e6356d30f11e78d56605f4536054ddb158581bf804651b67e360177ced41a09",
+    "mistfit/mistgrid/tracks.py": "b88706e0d9bd870afb68d4f5f18684315b60f119dbf973197971b208935b7a90",
+    "mistfit/model.py": "3ba97bc9f2199863152c7332a4aa4a9bde2081cc8f2dd9fe310c1e696021cc0d"
+  },
+  "posterior": {
+    "age": {
+      "p16": 1.989874029981833,
+      "median": 2.404950373811186,
+      "p84": 2.783066499991578
+    }
+  },
+  "reported_diagnostics": {
+    "chains": 4,
+    "draws_per_chain": 5000,
+    "divergences": 0,
+    "parameters": [
+      "age",
+      "distance",
+      "eep",
+      "feh_init",
+      "star_mass",
+      "radius",
+      "rho",
+      "logl",
+      "logg",
+      "teff",
+      "feh"
+    ],
+    "max_rhat": 1.0010332458358486,
+    "min_bulk_ess": 1084.3050874445707,
+    "min_tail_ess": 1034.3841195723037
+  },
+  "reported_mode_check": {
+    "flag": true,
+    "feh_step_dex": 0.1,
+    "delta_logp": 5.0,
+    "regions": [
+      {
+        "cells": 1,
+        "draws": 0,
+        "flag": true,
+        "peak_age_Gyr": 0.015848931924611172,
+        "peak_eep": 204.0,
+        "peak_feh_init": 0.2
+      },
+      {
+        "cells": 2,
+        "draws": 0,
+        "flag": true,
+        "peak_age_Gyr": 0.01778279410038923,
+        "peak_eep": 207.0,
+        "peak_feh_init": 0.2
+      },
+      {
+        "cells": 1,
+        "draws": 9,
+        "flag": false,
+        "peak_age_Gyr": 1.1220184543019653,
+        "peak_eep": 336.0,
+        "peak_feh_init": 0.2
+      },
+      {
+        "cells": 3,
+        "draws": 60,
+        "flag": false,
+        "peak_age_Gyr": 1.2589254117941662,
+        "peak_eep": 340.0,
+        "peak_feh_init": 0.1
+      },
+      {
+        "cells": 3,
+        "draws": 150,
+        "flag": false,
+        "peak_age_Gyr": 1.4125375446227613,
+        "peak_eep": 343.0,
+        "peak_feh_init": 0.1
+      },
+      {
+        "cells": 55,
+        "draws": 17990,
+        "flag": false,
+        "peak_age_Gyr": 2.5118864315095926,
+        "peak_eep": 365.0,
+        "peak_feh_init": 0.0
+      },
+      {
+        "cells": 4,
+        "draws": 90,
+        "flag": false,
+        "peak_age_Gyr": 3.5481338923357604,
+        "peak_eep": 391.0,
+        "peak_feh_init": -0.053
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "isochrone/tic382044802/posterior/posterior.nc": "22e6ec9eef34523c14077085c80be38e4ba5721ffc6622e3826fdeace60228ba",
+    "isochrone/tic382044802/posterior/run.json": "5c49f150bd51dad83d1ae0759b5cd1b7e45839790addac13dc395848c4a084dd",
+    "isochrone/tic382044802/posterior/summary.csv": "e1eaf679ba53ba2086010316140cdeea32854f5e57fe57252fa653a86356a316",
+    "isochrone/tic382044802/posterior/intervals.csv": "02d5f23c4c324102934b25cb49ed709af2728d2228a9c0e7e2a04c41a889a034",
+    "isochrone/tic382044802/posterior/diagnostics.json": "27b112308161931863d04a743d7a7c55fb97a2cfa351c458298045b1c82bf5fb",
+    "isochrone/tic382044802/posterior/mode_check.json": "6870e9a4127f218ad12a42f49587c84ef44b7198d49e0775802cecd20a1c769c",
+    "isochrone/tic382044802/requirements.txt": "1489d8f4efc96440183d0dab999c27dd36ba029d98f38eec22e776c0978fbfbf",
+    "isochrone/tic382044802/inputs/mistgrid_iso.npz": "2bceddb5fec02ff5a77a1cc1bbdfae014b61b001f3ff6ae032148f43d0f9297c"
+  },
+  "exporter_sha256": "2fe63fb1694cb950e8cb69c6d9a53b40751f56c4d6e3b08b738d21e106ba0883",
+  "validation": {
+    "chain_and_summary_hashes_match": true,
+    "grid_hash_matches": true,
+    "age_quantiles_match": true,
+    "four_chains_5000_draws": true,
+    "zero_divergences": true
+  },
+  "scope": "Saved-chain export only; no new sampling or independent global-mode validation."
+}

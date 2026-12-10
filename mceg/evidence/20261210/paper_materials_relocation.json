@@ -1,0 +1,127 @@
+{
+  "record_type": "manuscript_support_file_relocation",
+  "date": "2026-12-10",
+  "scope": "Repository layout and saved-product reproduction only; no refitting, new scientific inference, or manuscript text/figure/table edits.",
+  "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+  "manuscript_before_commit": "d50383c7651b38dbc6477a0b596ba7b5f46de343",
+  "manuscript_cleanup_commit": "1d78dc0c1f7a487dd90652aef24265ab2d00bf5f",
+  "analysis_base_commit": "a7de96653e8fb6596279919e8772b0c182555a1b",
+  "material_root": "paper_materials",
+  "manifest": {
+    "path": "paper_materials/migration.json",
+    "sha256": "5f8d501881242ef1589f5b40eec7ff58f58f7124d1ea90c2f17f61862e189dec"
+  },
+  "counts": {
+    "current_manuscript_support_files_relocated": 19,
+    "previous_readme_preserved": 1,
+    "archived_files_recovered": 56,
+    "files_with_source_bytes_preserved": 71,
+    "scripts_with_path_or_markup_compatibility_adjustments": 5
+  },
+  "submission_dependencies": "Table 1 is inline in sample701.tex. The six included figure PDFs, bibliography, AASTeX files and ORCID icon remain in doc_SLB6.",
+  "validation": {
+    "age_comparison": {
+      "pixels_identical": true,
+      "old_shape": [
+        990,
+        1056,
+        4
+      ],
+      "new_shape": [
+        990,
+        1056,
+        4
+      ]
+    },
+    "phasecurve": {
+      "pixels_identical": true,
+      "old_shape": [
+        1260,
+        1639,
+        4
+      ],
+      "new_shape": [
+        1260,
+        1639,
+        4
+      ]
+    },
+    "period_mass": {
+      "pixels_identical": true,
+      "old_shape": [
+        1562,
+        2332,
+        4
+      ],
+      "new_shape": [
+        1562,
+        2332,
+        4
+      ]
+    },
+    "wd_cooling_age": {
+      "pixels_identical": true,
+      "old_shape": [
+        1091,
+        1496,
+        4
+      ],
+      "new_shape": [
+        1091,
+        1496,
+        4
+      ]
+    },
+    "noise_csv_bytes_identical": true,
+    "manuscript": {
+      "compiled_pages": 12,
+      "pdf_text_identical": true,
+      "pdf_text_sha256": "0da61930383c595487dbc2616c07b938a013fc4c63aebb9df8ab2319641ef1f9",
+      "bibliography_identical": true,
+      "retained_file_sha256": {
+        ".gitignore": "6cf68f361ed9af9c89f8304b81604d87347c3d38348e90f1e5bef55ea8fa99a5",
+        "aasjournalv7.bst": "ac5d72dbf3ecb36cd6c651fb514935ccd32f1365bb91085bbfb4de941ebc99a8",
+        "aastex701.cls": "c1bb436807f8bb37eb5203056db5a5a60e1c9ae6a3feb6501d7c414b9b08b062",
+        "figures/age_comparison.pdf": "66b9337b1b0ecf1c8ff421f2e88b3d0786b7ba673bb109155d0519be6a979459",
+        "figures/period_mass_updated.pdf": "81ecf82ab2377123d9a0b4a6486f67dd60ab002bd36f16b870ec8ac946454bd9",
+        "figures/tic272090787_joint_fit_pulsedip_epochs.pdf": "151ca33d0fc2acef1ea0210af90bfc479f3fbef0362b4d583eb31b69a0ea0aff",
+        "figures/tic382044802_centroid_offsets.pdf": "1a190e9ebf08138e00b508b6b0d5b5769ddbe7a8d419671e0f76530776d0d4ac",
+        "figures/tic382044802_joint_fit_orbit_inset.pdf": "ccf5ba022a9d29994db05e15bd3eded2ee5444ff527675a8b3c266ca24503f35",
+        "figures/tic382044802_phasecurve_prediction.pdf": "2118c000c003a2f40aab7298a5d738cf250c386f79c71343f768c4fc32305567",
+        "orcid-ID.png": "66b7982dca35f151c5836ba97dde7635d66e0c41126cffae5e808a226c8e1dbb",
+        "sample701.bib": "54e4b2491a21fcc25abc79ac7ebdb4702a6ec1ecb6f3d0e794311b28f862e89b",
+        "sample701.pdf": "27aa38a540207e17aaced270ab2851593d1a0c7c211eec73fad0cd93d7fd8850",
+        "sample701.tex": "aaccb921c61d945e1b362ea751bf35b3661007c7cc6f0feb5ffab33c18bead37"
+      },
+      "existing_float_warnings": [
+        0,
+        0
+      ]
+    }
+  },
+  "commands": [
+    "python paper_materials/plot_age_comparison.py --outdir OUTPUT/age_comparison",
+    "python paper_materials/plot_phasecurve_results.py --outdir OUTPUT/phasecurve",
+    "python paper_materials/plot_period_mass.py --outdir OUTPUT/period_mass",
+    "python paper_materials/plot_wd_cooling_age.py --outdir OUTPUT/wd_cooling_age",
+    "python paper_materials/tabulate_noise_parameters.py --analysis-root ANALYSIS_ROOT --manuscript MANUSCRIPT_ROOT/sample701.tex --check-manuscript --outdir OUTPUT/noise",
+    "latexmk -pdf -interaction=nonstopmode -halt-on-error -recorder -outdir=BUILD_DIR sample701.tex"
+  ],
+  "environment": {
+    "python": "3.12.2",
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1",
+    "astropy": "7.0.1",
+    "Pillow": "11.1.0"
+  },
+  "limitations": [
+    "plot_pixel_results.py is retained as a historical diagnostic and was not executed; it requires a separate report directory with two legacy assessment JSON files, as documented in paper_materials/README.md.",
+    "Historical receipts retain their original paths and hashes. This relocation does not revise their scientific validation scope."
+  ],
+  "existing_analysis_work_preserved": {
+    "original_head": "2590cd41b932ad7e4d72b39cb0b304ebb284e60e",
+    "index_unchanged": true,
+    "preexisting_working_files_checked": 634,
+    "publication_uses_isolated_worktree": true
+  }
+}

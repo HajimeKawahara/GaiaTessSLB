@@ -6,6 +6,11 @@ SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong
 in [MCEG](mceg/README.md).
 
+Manuscript-specific renderers, saved figure inputs, numerical table exports,
+and provenance records are in [paper_materials](paper_materials/README.md).
+That directory supplies the adopted Figures 3--5 and Table 1 noise rows;
+the Overleaf checkout keeps the submission sources and included figure PDFs.
+
 ## Primary analyses
 
 | Analysis | Adopted calculation | Manuscript product |
@@ -87,6 +92,7 @@ separate from saved-result figure reproduction.
 - `scripts/search/`: survey selection, search and candidate review.
 - `scripts/followup/`: supplemental SED, radio, secondary and beaming checks.
 - `scripts/common/`: archive clients and shared pulse-search utilities.
+- `paper_materials/`: manuscript renderers, saved inputs and table/provenance records.
 - `joint_slb/`, `slc6/`, `slb5_epochs/`: retained model implementations.
 - `mceg/`: current evidence index, contracts and historical records.
 - `data/`, `results/`: retained inputs, posterior samples and scientific products.
