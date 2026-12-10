@@ -1,0 +1,39 @@
+{
+  "label": "TIC 382044802 (SLB6): GALAH, 0.1 dex floor",
+  "jaxstar_commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+  "observations": {
+    "teff": [
+      6522.61083984375,
+      100.0
+    ],
+    "feh": [
+      -0.05338888615369797,
+      0.1
+    ],
+    "kmag": [
+      8.934399549812078,
+      0.023000000044703484
+    ],
+    "parallax": [
+      4.3284951948018495,
+      0.020425789008136613
+    ]
+  },
+  "input_notes": {
+    "teff": "GALAH DR4 allstar; catalog error 66.64 K raised to 100 K to match the approximate observed error bar in the supplied image. No age constraint is used.",
+    "feh": "GALAH photospheric [Fe/H] and catalog uncertainty; jaxstar predicts surface [Fe/H] including MIST diffusion. Adopt a 0.1 dex error floor as a systematic sensitivity case, also used for SLB5.",
+    "kmag": "2MASS Ks minus 0.36 E(B-V), with GALAH E(B-V)=0.035 (SFD total column); extinction fixed for this reconstruction and checked separately.",
+    "parallax": "Gaussian approximation to the adopted primary+secondary epoch-fit marginal parallax. No repeated Gaia zeropoint correction.",
+    "unknowns": "Exact collaborator input file, prior settings and posterior are not supplied."
+  },
+  "raw_extinction": {
+    "ebv": 0.03500000014901161,
+    "ak_per_ebv": 0.36,
+    "ak": 0.01260000005364418
+  },
+  "reference_age_Gyr": [
+    2.05,
+    2.43,
+    2.82
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-12-08T04:34:58.078634+00:00",
+  "target": "SLB6 / TIC 382044802",
+  "source_evidence": "mceg/evidence/20261208/tic382044802/phasecurve_prediction_check.json",
+  "source_evidence_sha256": "e6315c1c3a3a46af388fcae0a1402ab6920c075adef552e74ab7103cde89170a",
+  "scope": "Manuscript adoption and rendering of the existing fixed-posterior SAP phase check; no new fit or formal physical-adequacy assessment.",
+  "manuscript": {
+    "repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "base_commit": "f868ee73df6dd0708738dd1d6bf6283a42b838de",
+    "commit": "af048e0c5fa7144535159038637bfe0963a3990f",
+    "branch": "main",
+    "push_verified": true,
+    "local_checkout_matches_remote": true,
+    "text": "sample701.tex",
+    "section": "3.1 Orbital-phase photometric variations",
+    "figure": "5 / figures/tic382044802_phasecurve_prediction.pdf",
+    "compiled_document": "sample701.pdf",
+    "figure_reproduction_command": "python plot_phasecurve_results.py",
+    "file_sha256": {
+      "sample701.tex": "0ca8a4d432d08c33c777aceb3c590c3c0a83c4fdfb39b69f13eb61cc232ec3a7",
+      "sample701.bib": "e3123b6785c1a877d248d23075ecb7b16517037be9dfa7f4139fb1904083d585",
+      "sample701.pdf": "665bf95183ac573fb9a1fd0c6f08e4e0f578f3e2b4fa7f78a2d2cdcf5d6f0e75",
+      "README.txt": "bcc8fc6301857fb638051be9c9a0ed86492af6905b800acd488d4de967ec0285",
+      "plot_phasecurve_results.py": "9c46228ab20b740d7da6d21878cd8db096796a04c2b9bcd2e1f577b21d30e715",
+      "figures/tic382044802_phasecurve_data.json": "6ab128fec736eabafee0a4e949b98ef875d3714744ffa56630e13e0e8aa14a18",
+      "figures/tic382044802_phasecurve_fold.csv": "eebf8bf5335c73ba27f97b8cf116dd353b78c2ee823eddf893b41363b24b4d41",
+      "figures/tic382044802_phasecurve_prediction.pdf": "471fa3bda0746e9a0e22dc48c2cf38c5be2367524ef1551ff09469221064b582",
+      "figures/tic382044802_phasecurve_prediction.png": "5f24ad03d84a944040ab563b6b700c3547bba44268578d63a3c3fe80af0a801a",
+      "figures/tic382044802_phasecurve_provenance.json": "b6997ddcd3e61d48d9d9c66e23edc7b4eb159b97ea17d7e79fac6742d24381ac",
+      "figures/tic382044802_phasecurve_validation.json": "c2a47e76adde407bff52505fdbb02889e419a108383813caa475dad170b836fd"
+    }
+  },
+  "scientific_statements": {
+    "predicted_intrinsic_semiamplitudes_ppm": {
+      "beaming": 421,
+      "ellipsoidal": 48,
+      "assumed_alpha_ellip": 1.3
+    },
+    "sap_linear_diagnostics_ppm": {
+      "beaming": [
+        432,
+        43
+      ],
+      "ellipsoidal": [
+        31,
+        39
+      ]
+    },
+    "error_definition": "Sector-bootstrap standard deviations, conditional on independent sectors.",
+    "interpretation": "Beaming amplitude agrees with the frozen prediction; ellipsoidal variability is not detected. Structured residuals and 424--512 ppm correction sensitivity prevent a calibrated significance statement.",
+    "independence": "Excluded primary-fit exposures; SAP and PDCSAP remain products of the same observations.",
+    "joint_posterior_and_table_1": "Unchanged; photometric beaming precision is weaker than the Gaia RV constraint."
+  },
+  "checks": {
+    "latexmk_pdf_build_passed": true,
+    "no_undefined_references_or_citations": true,
+    "no_overfull_boxes": true,
+    "existing_manuscript_text_preserved": true,
+    "existing_table_and_figure_files_unchanged": true,
+    "numerical_values_match_validated_analysis": true,
+    "phase_curve_figure_is_figure_5": true,
+    "new_subsection_is_3_1": true,
+    "figure_pdf_png_reproduction_byte_identical": true,
+    "figure_and_manuscript_page_visually_reviewed": true,
+    "csv_line_ending_normalization_preserves_all_fields": true
+  },
+  "build_warnings": [
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 305.",
+    "Class aastex701 Warning: Deferred float stuck during \\clearpage processing."
+  ],
+  "build_warning_review": "AASTeX deferred-float warnings also occur in the base manuscript. The new Figure 5 is rendered completely on page 8; no clipping or unresolved reference remains.",
+  "analysis_implementation_status": "Source and original analysis evidence remain local additions in GaiaTessSLB; exact hashes and standalone figure inputs/rendering are retained in the pushed manuscript bundle."
+}

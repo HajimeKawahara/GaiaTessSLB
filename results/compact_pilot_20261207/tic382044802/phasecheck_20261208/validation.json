@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "numerical_tests_run": 10,
+  "numerical_test_failures": 0,
+  "numerical_test_errors": 0,
+  "checks": {
+    "numerical_tests": true,
+    "pinned_inputs_verified": true,
+    "input_manifest_matches": true,
+    "source_hashes_match": true,
+    "zero_fiducial_overlap": true,
+    "count_level_injections": true,
+    "sap_constant_statistics_reproduced": true,
+    "sap_linear_statistics_reproduced": true,
+    "sap_quadratic_statistics_reproduced": true,
+    "sap_linear_auxiliary_statistics_reproduced": true,
+    "sap_quadratic_auxiliary_statistics_reproduced": true,
+    "pdc_linear_statistics_reproduced": true,
+    "expected_products_present": true
+  },
+  "scope": "Numerics, data exclusion, frozen-input/source integrity, linear correction and count-level injections. No calibrated astrophysical significance or model-adequacy assessment.",
+  "products_sha256": {
+    "diagnostic_amplitudes.png": "ce59ae77f98f148b1b6df92f47aeec7c2b5e3317f15c30ca7a72c7aba95e7acc",
+    "diagnostic_sufficient_statistics.npz": "8cbf35862776e75a311aaf2e9a23ec1783e07919be1ffca88102ec68a36ac24f",
+    "fixed_prediction_overlay.pdf": "417ffa38e28e16274a35b508c1c2168ed7fe0217f5984a23a8afa57576f991e0",
+    "fixed_prediction_overlay.png": "8ce03163841391d7d596e1a68feda80350bd896707c0ff1a30bce0863d764e6c",
+    "mask_audit.csv": "9210557bb8317848f47065c5210df245d071614341fb3c5246046389345fb231",
+    "pdc_linear_fold.csv": "5b44345c071d5e172a9704767124d2ab8fda51d9e1aa468617d275dc14e66abe",
+    "sap_constant_fold.csv": "2c84f6685a4fb1e69d275feeb4da69f7eb66a15ae8c26239ad89c35ae86189ed",
+    "sap_linear_auxiliary_fold.csv": "10da372f37e8a14de4a8e772d02cb68642af281892d31432dd2bf843890a0ff4",
+    "sap_linear_fold.csv": "7e288fce5cd01a7ba370cd1c57120220b11bdd483fc6569c21022f231384c538",
+    "sap_quadratic_auxiliary_fold.csv": "747690622c1b7881ea6cd8d69c4cb8174caf2c2c0e341b4593422a227bb156f4",
+    "sap_quadratic_fold.csv": "e0ae549d9a1740ff291c47d495e5baa78d8ba5dd8099a701740fda489130c21b",
+    "season_checks.pdf": "cc30a2627f36ed3c13aac8e10330dbd20c9f996a1f7f99cd1ec7dc44fd544245",
+    "season_checks.png": "a670dd488e2d553f3a2851276d9186609cf6c8a380969e08e0a26b892cb24f2a",
+    "summary.json": "177e4d36b3635ae55e49f157098e604b18894b33dc912649798b5b2434e2084a"
+  }
+}

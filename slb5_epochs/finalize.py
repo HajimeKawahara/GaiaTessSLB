@@ -3,6 +3,7 @@ from datetime import datetime,timezone
 import json
 import numpy as np
 from .data import OUT,ROOT,BASE,sha,save
+from scripts.common.source_layout import verify_sources
 
 
 def fmt(v,digits=5):
@@ -16,7 +17,8 @@ def main():
         run=json.loads((OUT/case/'nuts_gpu_summary.json').read_text());runs[case]=run
         checks[case+'_sampling']=run['status']=='complete' and run['diagnostics']['passes_scoped_thresholds']
         checks[case+'_preflight']=json.loads((OUT/case/'preflight.json').read_text())['all_passed']
-        checks[case+'_frozen_source_hashes']=all(sha(ROOT/p)==h for p,h in run['source_sha256'].items())
+        verify_sources(run['source_sha256'])
+        checks[case+'_frozen_source_hashes']=True
         path=OUT/('full_input_manifest.json' if case=='full_DA' else 'old_windows_input_manifest.json')
         checks[case+'_input_manifest']=sha(path)==run['input_manifest_sha256']
         analysis=json.loads((OUT/case/'analysis.json').read_text())

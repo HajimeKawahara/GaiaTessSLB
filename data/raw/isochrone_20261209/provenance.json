@@ -1,0 +1,34 @@
+{
+  "retrieved_at_utc": "2026-12-09T03:01:25.863227+00:00",
+  "jaxstar_repository": "https://github.com/kemasuda/jaxstar",
+  "jaxstar_commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+  "files_sha256": {
+    "slb6_galah_dr4_query.json": "988d00bf5f0fb4fd6e212d38c78f6d2bcea43ea02e951be74e6d31dfd99b6b1f",
+    "gaia_dr4_spectroscopy_query.json": "e727c71d792bb2389550b7ec50738185c88dec2710681d5fedb0ecfe1290053f",
+    "gaia_dr3_spectroscopy.csv": "01af8819cc49f535ab6ead01372fbd7636e49c31f960647023da9f71c001fd81",
+    "slb5_galah_dr4_query.json": "96b66e247a3249c28daf6d6ac1156400cb0c18e9606b2403f4348cceb1ef0768",
+    "slb5_extinction_prior.json": "496d181fa40014f53b870b05d2e67ef6bd85ef0d13111e0adca9cd0eec37f96f",
+    "gaia_dr4_spectroscopy.csv": "c2bf6b02273919728e7a8edbcb05cf48f710ca643e8a700961015cffea2f7421",
+    "gaia_dr3_astrometry_query.json": "a3484718b85770a42b7089b5525e5d9dc9b5d438d9aa95c69be3dc19585b4d6a",
+    "slb5_twomass.tsv": "195434850e82478ef4aa90e0993f085f8fdd32ea5f28b292d5996ed9e069fc36",
+    "paspae862bsupp2.csv": "60b99e8589543eb704225a619354a576cf0dc2d3475e4321ae28ec8bb1bc03a9",
+    "slb5_galah_dr4.tsv": "41ed07c72be2f5b7bc6c00d1557c6899584a8eefbc2af32e428fc9d045764771",
+    "gaia_dr3_spectroscopy_query.json": "266b26e2583db6d5ed41822c88ba3b8a475847dc492c259f0c56607a3b9d57fb",
+    "paspae862bsupp4.csv": "bd762a5f0baad32c86405d71cb853df04145352f400c0212e3779b156b10d4b0",
+    "yamaguchi_download.json": "df0b12a6bc78d5b7d01f10a3dc20ce2512a862e364a77ff662c454bd71fcd7a1",
+    "slb6_galah_dr4.tsv": "6968ee76f25922864f907e649b2080e444c01a04e1a14d961615b115b1b2b70d",
+    "paspae862bsupp3.csv": "9705fff9ef1229c32242a796192ee6ddb6d2ccd828e5fae923919a8d45a54f7b",
+    "gaia_dr3_astrometry.csv": "d8b13b53480d2b9bce7e4b2bffcc50a2c845038deb492257b50b46d127c23923",
+    "galah_download.json": "fac97d2aa5a5946c7b3cfe7a57e9b797280a7698da134ed5a32487d2aa28ca35",
+    "slb6_dr4_orbit_parallax.csv": "8ac4e571844386d84280511ec516b75ca3775c8c6af256f78cba2590a0f08556",
+    "slb56_galah_dr4.ecsv": "ca894d7cb0810a7c3ac2418ed83a706f184b060aa33c8a4f38d977b1fae8d90a",
+    "mist_download.json": "f6461974b5a43673add3a73ea80366ee719485de6202f685ac206f78d678ba6c"
+  },
+  "limitations": "The full GALAH table and MIST grid are local caches. The exact collaborator inputs and age posterior are unavailable. No adopted WD joint fit was changed.",
+  "local_grid": {
+    "path": "data/raw/isochrone_20261209/mistgrid_iso.npz",
+    "sha256": "b546d58ebdc960e1f6e68672447e430341437c07518c4ce6745901a6cb0c4ec5",
+    "tracked": false,
+    "build": "jaxstar.mistfit.mistgrid.create_grid.create_mistgrid; MIST v1.2 vvcrit0.4 UBVRIplus"
+  }
+}

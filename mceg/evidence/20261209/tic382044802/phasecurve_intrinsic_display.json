@@ -1,0 +1,93 @@
+{
+  "recorded_at_utc": "2026-12-08T23:08:41.595353+00:00",
+  "status": "published",
+  "request": "Add the intrinsic curve to Figure 4; order panels as data/models, residuals to the intrinsic model, residuals to the projected model; enlarge in-figure text by 1.5 and preserve the one-column layout. Pull and push the manuscript directly.",
+  "manuscript_baseline": "c1b4abfbfeba6fc1a9adbe121ba2911709226ed3",
+  "posterior": "results/runs/slb6_secondary_DA_v4_20261208",
+  "posterior_sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+  "implementation": "scripts/followup/slb6_phasecheck/export_intrinsic.py",
+  "product_directory": "results/compact_pilot_20261207/tic382044802/phasecheck_intrinsic_20261209",
+  "calculation": {
+    "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+    "source_sha256": "523855378ef11e472238be3f106fa5d55d9c3fb019bdf071e60ae16b42603dd0",
+    "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+    "draws": 256,
+    "curve": "Intrinsic beaming plus ellipsoidal mean on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+    "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+    "checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "no_refitting": true
+    },
+    "products_sha256": {
+      "intrinsic_curve.csv": "c34c6f6a7301849a5cbb425244f95bd162230fee4e773d63b6157ba06e849ce4",
+      "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+    }
+  },
+  "scope": "Only a new display/comparison of the existing posterior. Existing SAP data, projected prediction, selection, posterior, and amplitude diagnostics are unchanged. Both residual panels use the same detrended data, with matching time sampling and bin averaging for each prediction. The intrinsic comparison alone is not a calibrated detection or improved-fit claim.",
+  "display": {
+    "font_scale": 1.5,
+    "caption_font_unchanged": true,
+    "panel_order": [
+      "data and both predictions",
+      "data minus intrinsic",
+      "data minus projected"
+    ],
+    "shared_residual_limits": true,
+    "minimum_sectors_per_bin": 20
+  },
+  "manuscript_changes": "Figure 4 caption and plot only; all body text and numerical results remain as in the pulled Overleaf version.",
+  "publication": {
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_commit": "6a54d8a6b3893690c74c5fae8146e17500c4ec25",
+    "manuscript_branch": "main",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_commit": "75770e72888d237d073adc78b5baa09b5eb79704",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  },
+  "manuscript_validation": {
+    "recorded_at_utc": "2026-12-08T23:11:03.775690+00:00",
+    "document_base_commit": "c1b4abfbfeba6fc1a9adbe121ba2911709226ed3",
+    "checks": {
+      "only_figure4_caption_text_changed": true,
+      "one_column_placement_and_caption_font_preserved": true,
+      "all_other_figures_and_tables_unchanged": true,
+      "existing_posterior_diagnostics_data_and_projected_model_unchanged": true,
+      "panel_order_main_intrinsic_residual_projected_residual": true,
+      "same_data_in_both_residual_panels": true,
+      "residual_models_use_actual_sampling_and_bin_weights": true,
+      "shared_residual_limits": true,
+      "in_figure_font_scale_1_5": true,
+      "display_selection_unchanged": true,
+      "labels_inside_figure": true,
+      "figure_pdf_png_reproduction_byte_identical": true,
+      "latexmk_build_passed_without_warnings": true,
+      "figure4_visually_reviewed_in_one_column_pdf": true
+    },
+    "intrinsic_export_checks": {
+      "pinned_inputs_and_model_verified": true,
+      "existing_data_prediction_and_sector_counts_reproduced": true,
+      "no_refitting": true
+    },
+    "display_selection": {
+      "minimum_sectors_per_bin": 20,
+      "displayed_bins": 36
+    },
+    "compiled_pages": 11,
+    "figure4_page": 7,
+    "scope": "Intrinsic curve added for comparison, with separate residual panels against the same detrended SAP data. No inference update.",
+    "sha256": {
+      "sample701.tex": "6443a17419de4f18f574c7b0dbe8e9d11fe9a5853953ec5cfe5bef41e974e1f4",
+      "sample701.pdf": "97f08f7e0f4a9455f514473db0b0d3a08d77d406cd2257a2ebc55b7c023a39a2",
+      "plot_phasecurve_results.py": "3cea9deb6c071ed0bd0bc5ce9a22b13b1c61397284a47358209a2a2b24da2bbb",
+      "figures/tic382044802_phasecurve_data.json": "e84f813fb061ec7c473e461da402632b3ddc63a6a7a9e1dd222ec6b46fb1ba4f",
+      "figures/tic382044802_phasecurve_fold.csv": "81e9deadd40040f48419eb955d992d873abff21b3e04078dcf13e8f92c5540fc",
+      "figures/tic382044802_phasecurve_intrinsic_curve.csv": "1c13fa83556a3e62699ad1754ec5f48eabc6777427522c092565b780809572be",
+      "figures/tic382044802_phasecurve_intrinsic_fold.csv": "d1edc110cdc63d33c0320b0e18f959def0409f2c1cf8c30c7b3fa98736bbaffc",
+      "figures/tic382044802_phasecurve_prediction.pdf": "7aa714bc3bb94c8dd759ab204fcc1cc821781fe6f96cb44c832ab969019046a9",
+      "figures/tic382044802_phasecurve_prediction.png": "602c8dc05e328bc622291fb98f6ed6d8e7852aeb10936082d23e22c31931931d",
+      "figures/tic382044802_phasecurve_provenance.json": "3b27cde776fd9e1443ebde629ae10207d73181f860b570edef15feb83c361ffe"
+    }
+  }
+}

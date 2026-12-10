@@ -1,0 +1,203 @@
+{
+  "recorded_at_utc": "2026-12-09T01:16:46.860242+00:00",
+  "status": "published",
+  "request": "Derive SLB5/6 WD cooling ages from the joint fitted mass and temperature, plot age versus temperature beside the supplied stellar isochrone, add manuscript interpretation, and stack the existing SLB6 and SLB5 fit PDFs as one figure. Pull and directly push the manuscript.",
+  "baseline": {
+    "paper": "65396cf8db511a348c62fee3e9af3f2741fede03",
+    "analysis": "436abd28b2248f6ecf42ecb499adffb7b100dce0"
+  },
+  "implementation": "scripts/followup/wd_cooling_age.py",
+  "implementation_sha256": "d3100d63c68f0972b9f9b0faec3d5ba07f03defea97b36f1c671535591de08a9",
+  "product_directory": "results/followup/wd_cooling_age_20261209",
+  "calculation": {
+    "targets": {
+      "SLB5": {
+        "draws": 11000,
+        "mass_msun": {
+          "p16": 0.5906161931267316,
+          "median": 0.6370898488488479,
+          "p84": 0.6841236777271179
+        },
+        "temperature_K": {
+          "p16": 7790.642182974908,
+          "median": 8734.650394724893,
+          "p84": 9802.362932546797
+        },
+        "cooling_age_yr": {
+          "p16": 780703812.950352,
+          "median": 978882191.1100537,
+          "p84": 1225986122.3720317
+        },
+        "cooling_age_Gyr": {
+          "p16": 0.780703812950352,
+          "median": 0.9788821911100536,
+          "p84": 1.2259861223720316
+        },
+        "mass_temperature_correlation": 0.7834624526436123,
+        "linear_age_interpolation_max_quantile_change": 0.0012016470325801887
+      },
+      "SLB6": {
+        "draws": 8000,
+        "mass_msun": {
+          "p16": 0.9738417028525449,
+          "median": 1.0401551169407257,
+          "p84": 1.1041604403180167
+        },
+        "temperature_K": {
+          "p16": 10432.923196198795,
+          "median": 12694.944663371636,
+          "p84": 16593.740266917543
+        },
+        "cooling_age_yr": {
+          "p16": 567378308.9160662,
+          "median": 1086099767.5204325,
+          "p84": 1707544707.688826
+        },
+        "cooling_age_Gyr": {
+          "p16": 0.5673783089160662,
+          "median": 1.0860997675204325,
+          "p84": 1.7075447076888262
+        },
+        "mass_temperature_correlation": 0.7884612812509049,
+        "linear_age_interpolation_max_quantile_change": 0.004128701843648885
+      }
+    },
+    "model": {
+      "reference": "Bedard et al. (2020), ApJ 901, 93",
+      "doi": "10.3847/1538-4357/abafbe",
+      "url": "https://www.astro.umontreal.ca/~bergeron/CoolingModels/",
+      "core": "Homogeneous equal-mass carbon/oxygen",
+      "q_H": 0.0001,
+      "q_He": 0.01,
+      "interpolation": "Linear log(age) versus log(Teff) on native tracks, then linear log(age) in WD mass; no extrapolation.",
+      "age_definition": "Time since the initial hot WD model, excluding the progenitor lifetime.",
+      "uncertainties": "Joint mass-temperature draws preserve their correlation. Intervals are conditional on the adopted CO-core thick-H cooling and DA atmosphere models; cooling-model systematics and binary thermal history are not propagated."
+    },
+    "validation": {
+      "passed": true,
+      "native_node_max_relative_error": 1.7763568394002505e-15,
+      "extrapolation_rejected": true,
+      "age_unit": "yr",
+      "reference_age_yr": 706900000.0,
+      "interpolated_reference_age_yr": 706857789.4336375,
+      "reference_url": "https://www.astro.umontreal.ca/~bergeron/CoolingModels/Tables/Table_Mass_0.65",
+      "all_posterior_draws_in_domain": true,
+      "correlated_mass_temperature_samples": true,
+      "monotonic_display_curves": true
+    },
+    "source_sha256": "d3100d63c68f0972b9f9b0faec3d5ba07f03defea97b36f1c671535591de08a9",
+    "inputs_sha256": {
+      "data/raw/wd_model/seq_040_thick.txt": "fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124",
+      "data/raw/wd_model/seq_045_thick.txt": "d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0",
+      "data/raw/wd_model/seq_050_thick.txt": "21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9",
+      "data/raw/wd_model/seq_055_thick.txt": "53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905",
+      "data/raw/wd_model/seq_060_thick.txt": "fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6",
+      "data/raw/wd_model/seq_065_thick.txt": "18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b",
+      "data/raw/wd_model/seq_070_thick.txt": "d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9",
+      "data/raw/wd_model/seq_075_thick.txt": "262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8",
+      "data/raw/wd_model/seq_080_thick.txt": "8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c",
+      "data/raw/wd_model/seq_085_thick.txt": "726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187",
+      "data/raw/wd_model/seq_090_thick.txt": "72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4",
+      "data/raw/wd_model/seq_095_thick.txt": "9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc",
+      "data/raw/wd_model/seq_100_thick.txt": "698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871",
+      "data/raw/wd_model/seq_105_thick.txt": "0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc",
+      "data/raw/wd_model/seq_110_thick.txt": "d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f",
+      "data/raw/wd_model/seq_115_thick.txt": "a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747",
+      "data/raw/wd_model/seq_120_thick.txt": "344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c",
+      "data/raw/slc6_wd_extension/seq_125_thick.txt": "45435b4430c2ca10f658157a7b8114cd4a13af5a068ccac5cf8422c3f41ec569",
+      "data/raw/slc6_wd_extension/seq_130_thick.txt": "eb742c69f306a56783492680551bafb377d506e4200d2386898710f154e479d6",
+      "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+      "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee"
+    },
+    "products_sha256": {
+      "cooling_age_samples.npz": "1e3b56c1a10704dca21c73b062535154f194f633fd3716fac5d3b53f23e5cda0",
+      "cooling_curves.csv": "8ec7d2b8afcfec88e4950884f8daa6857e12faeba63a65e01abb0852ef5e524f"
+    }
+  },
+  "manuscript_scope": "Add the cooling-age comparison and MIST references; combine the two fit figures and their captions. Preserve existing fit PDFs, the supplied isochrone image, and other text, figures, tables and posteriors.",
+  "supplied_isochrone": {
+    "path": "figures/isochrone_image.png",
+    "sha256": "6ae78f56d70886ab428fd4ae0db071c1ad3f5650cef6be4ade12c7bcac390557",
+    "model": "MIST v1.2, initial [Fe/H]=+0.002",
+    "displayed_ages_Gyr": [
+      2.05,
+      2.43,
+      2.82
+    ],
+    "scope": "The plotted ages are not assumed to be formal posterior quantiles. Only the supplied image is available."
+  },
+  "figure_numbers": {
+    "pixels": 1,
+    "joint_fits": 2,
+    "SAP": 3,
+    "compact_mass_period": 4,
+    "cooling_comparison": 5
+  },
+  "limitations": "Cooling ages exclude progenitor lifetimes and assume the adopted CO-core thick-H cooling and DA atmosphere models. Model systematics and binary thermal history are not propagated. No NUTS rerun or formal physical-adequacy reassessment.",
+  "checks": {
+    "isolated_worktree_reproduction_byte_identical": true,
+    "root_index_preserved": true,
+    "all_joint_draws_used": true,
+    "no_fit_rerun": true
+  },
+  "publication": {
+    "recorded_at_utc": "2026-12-09T01:20:51.130777+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "1f964d87d7c56b54b0d3044abbf40a76feaf404e",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  },
+  "manuscript_validation": {
+    "record": "figures/wd_cooling_age_validation.json",
+    "sha256": "4c0cb05d3dc28854f922e2d88101059513c60deffd92dbb99135142501ebdf90",
+    "checks": {
+      "cooling_calculation_validated": true,
+      "all_joint_mass_temperature_pairs_preserved": true,
+      "manuscript_ages_match_saved_quantiles": true,
+      "analysis_inputs_hash_verified": true,
+      "figure_pdf_png_and_receipt_reproduction_byte_identical": true,
+      "original_fit_figures_and_user_isochrone_image_byte_identical": true,
+      "existing_fit_figures_stacked_in_requested_order": true,
+      "cooling_plot_beside_isochrone": true,
+      "other_manuscript_text_figures_and_tables_unchanged": true,
+      "only_two_MIST_bibliography_entries_added": true,
+      "latexmk_build_passed_and_references_resolved": true,
+      "combined_fit_figure_and_cooling_figure_visually_reviewed": true,
+      "root_staged_changes_preserved": true
+    },
+    "figures": {
+      "tic382044802-pixels": {
+        "number": 1,
+        "page": 2
+      },
+      "tic382044802-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "tic272090787-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "slb6-phasecurve": {
+        "number": 3,
+        "page": 6
+      },
+      "slb6-period-mass": {
+        "number": 4,
+        "page": 8
+      },
+      "wd-cooling-age": {
+        "number": 5,
+        "page": 10
+      }
+    },
+    "compiled_pages": 11,
+    "build_warnings": [
+      "LaTeX Warning: A float is stuck (cannot be placed) on input line 206."
+    ],
+    "layout_note": "AASTeX reports a deferred float warning at the subsection barrier. The combined Figure 2 is fully placed on page 4 and visually checked; Figure 5 is fully placed on page 10."
+  }
+}

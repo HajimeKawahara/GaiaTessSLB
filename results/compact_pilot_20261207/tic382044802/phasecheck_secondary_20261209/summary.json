@@ -1,0 +1,5771 @@
+{
+  "target": "SLB6 / TIC 382044802",
+  "method": "Frozen-posterior held-out-phase prediction check; no refit of orbital parameters.",
+  "prediction": {
+    "draws": 256,
+    "available_draws": 8000,
+    "ck04_supported_draws": 7984,
+    "beam_intrinsic_ppm": {
+      "p16": 410.34227337247864,
+      "median": 422.1314058742811,
+      "p84": 432.00092898937834
+    },
+    "ellip_intrinsic_ppm": {
+      "p16": 44.41270344069343,
+      "median": 47.77751650730971,
+      "p84": 51.92422510649432
+    },
+    "alpha_ellip": 1.3,
+    "alpha_sensitivity": [
+      1.2,
+      1.6
+    ],
+    "atmosphere": {
+      "metallicity": -0.0445,
+      "logg": 4.1398,
+      "Av": 0.03970846
+    },
+    "theory_band": "Conditional 16--84% frozen posterior, fixed atmosphere and alpha; sensitivity cases are separate.",
+    "dilution": "SAP: sector CROWDSAP once; PDCSAP control: no additional CROWDSAP correction. Fiducial residual third_light is a separate sensitivity case."
+  },
+  "reference_amplitudes": {
+    "beam_ppm": 421.50153178148156,
+    "ellip_ppm": 48.13151055995644
+  },
+  "photometry": {
+    "sectors": 40,
+    "points": 100536,
+    "exposure_days": 696.0331679867038,
+    "fiducial_native_overlap": 0,
+    "selection_audit": [
+      {
+        "sector": 1,
+        "common_quality_native": 18278,
+        "fiducial_window_native_excluded": 2844,
+        "all_event_mask_native_excluded": 2850,
+        "held_out_native": 15428,
+        "binned_points": 3016,
+        "retained_native": 14956,
+        "exposure_days": 20.772522211023237,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99446172,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22028.294921875,
+          "pdc": 23472.3984375
+        }
+      },
+      {
+        "sector": 2,
+        "common_quality_native": 18300,
+        "fiducial_window_native_excluded": 2789,
+        "all_event_mask_native_excluded": 3580,
+        "held_out_native": 14720,
+        "binned_points": 2879,
+        "retained_native": 14301,
+        "exposure_days": 19.86278607337247,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99526298,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22209.078125,
+          "pdc": 23507.3671875
+        }
+      },
+      {
+        "sector": 3,
+        "common_quality_native": 12939,
+        "fiducial_window_native_excluded": 2857,
+        "all_event_mask_native_excluded": 2863,
+        "held_out_native": 10076,
+        "binned_points": 1967,
+        "retained_native": 9804,
+        "exposure_days": 13.616813583646453,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99312156,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22026.37890625,
+          "pdc": 23383.46484375
+        }
+      },
+      {
+        "sector": 4,
+        "common_quality_native": 14687,
+        "fiducial_window_native_excluded": 1441,
+        "all_event_mask_native_excluded": 2122,
+        "held_out_native": 12565,
+        "binned_points": 2475,
+        "retained_native": 12330,
+        "exposure_days": 17.125087317686166,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99397761,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21861.37890625,
+          "pdc": 23116.3984375
+        }
+      },
+      {
+        "sector": 5,
+        "common_quality_native": 17000,
+        "fiducial_window_native_excluded": 2870,
+        "all_event_mask_native_excluded": 2876,
+        "held_out_native": 14124,
+        "binned_points": 2798,
+        "retained_native": 13938,
+        "exposure_days": 19.358281002249377,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99439788,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21503.0234375,
+          "pdc": 23165.12890625
+        }
+      },
+      {
+        "sector": 6,
+        "common_quality_native": 14507,
+        "fiducial_window_native_excluded": 2841,
+        "all_event_mask_native_excluded": 2847,
+        "held_out_native": 11660,
+        "binned_points": 2299,
+        "retained_native": 11445,
+        "exposure_days": 15.895684852939295,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99340856,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22128.951171875,
+          "pdc": 23302.3828125
+        }
+      },
+      {
+        "sector": 7,
+        "common_quality_native": 16168,
+        "fiducial_window_native_excluded": 2867,
+        "all_event_mask_native_excluded": 2873,
+        "held_out_native": 13295,
+        "binned_points": 2657,
+        "retained_native": 13262,
+        "exposure_days": 18.419187428637812,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99550617,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21798.197265625,
+          "pdc": 23219.953125
+        }
+      },
+      {
+        "sector": 8,
+        "common_quality_native": 12921,
+        "fiducial_window_native_excluded": 2791,
+        "all_event_mask_native_excluded": 2797,
+        "held_out_native": 10124,
+        "binned_points": 2024,
+        "retained_native": 10110,
+        "exposure_days": 14.041440838297808,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99348921,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21956.75,
+          "pdc": 23329.060546875
+        }
+      },
+      {
+        "sector": 9,
+        "common_quality_native": 15252,
+        "fiducial_window_native_excluded": 2874,
+        "all_event_mask_native_excluded": 2879,
+        "held_out_native": 12373,
+        "binned_points": 2471,
+        "retained_native": 12339,
+        "exposure_days": 17.137249298909104,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99440384,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22406.31640625,
+          "pdc": 23740.1953125
+        }
+      },
+      {
+        "sector": 10,
+        "common_quality_native": 13806,
+        "fiducial_window_native_excluded": 2699,
+        "all_event_mask_native_excluded": 2699,
+        "held_out_native": 11107,
+        "binned_points": 2211,
+        "retained_native": 11047,
+        "exposure_days": 15.342897275810753,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99582398,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22317.294921875,
+          "pdc": 23646.103515625
+        }
+      },
+      {
+        "sector": 11,
+        "common_quality_native": 11701,
+        "fiducial_window_native_excluded": 2672,
+        "all_event_mask_native_excluded": 2677,
+        "held_out_native": 9024,
+        "binned_points": 1797,
+        "retained_native": 8961,
+        "exposure_days": 12.445784772852614,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99361831,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22410.619140625,
+          "pdc": 23526.59375
+        }
+      },
+      {
+        "sector": 12,
+        "common_quality_native": 14016,
+        "fiducial_window_native_excluded": 2526,
+        "all_event_mask_native_excluded": 2532,
+        "held_out_native": 11484,
+        "binned_points": 2263,
+        "retained_native": 11245,
+        "exposure_days": 15.618110064336218,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99566352,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22241.01953125,
+          "pdc": 23815.349609375
+        }
+      },
+      {
+        "sector": 13,
+        "common_quality_native": 16050,
+        "fiducial_window_native_excluded": 2574,
+        "all_event_mask_native_excluded": 3537,
+        "held_out_native": 12513,
+        "binned_points": 2452,
+        "retained_native": 12177,
+        "exposure_days": 16.912666569050536,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99571502,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22275.546875,
+          "pdc": 23593.1875
+        }
+      },
+      {
+        "sector": 27,
+        "common_quality_native": 3350,
+        "fiducial_window_native_excluded": 578,
+        "all_event_mask_native_excluded": 588,
+        "held_out_native": 2762,
+        "binned_points": 2762,
+        "retained_native": 2762,
+        "exposure_days": 19.180555555555557,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99476033,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22061.58203125,
+          "pdc": 23639.609375
+        }
+      },
+      {
+        "sector": 28,
+        "common_quality_native": 2630,
+        "fiducial_window_native_excluded": 289,
+        "all_event_mask_native_excluded": 392,
+        "held_out_native": 2238,
+        "binned_points": 2238,
+        "retained_native": 2238,
+        "exposure_days": 15.54166666666667,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99328309,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22198.07421875,
+          "pdc": 23403.25
+        }
+      },
+      {
+        "sector": 29,
+        "common_quality_native": 2960,
+        "fiducial_window_native_excluded": 574,
+        "all_event_mask_native_excluded": 575,
+        "held_out_native": 2385,
+        "binned_points": 2385,
+        "retained_native": 2385,
+        "exposure_days": 16.562500000000007,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99396986,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22043.103515625,
+          "pdc": 23326.48828125
+        }
+      },
+      {
+        "sector": 30,
+        "common_quality_native": 3309,
+        "fiducial_window_native_excluded": 529,
+        "all_event_mask_native_excluded": 578,
+        "held_out_native": 2731,
+        "binned_points": 2731,
+        "retained_native": 2731,
+        "exposure_days": 18.965277777777782,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99429959,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22042.630859375,
+          "pdc": 23267.38671875
+        }
+      },
+      {
+        "sector": 31,
+        "common_quality_native": 3310,
+        "fiducial_window_native_excluded": 489,
+        "all_event_mask_native_excluded": 612,
+        "held_out_native": 2698,
+        "binned_points": 2698,
+        "retained_native": 2698,
+        "exposure_days": 18.736111111111114,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99308795,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21514.142578125,
+          "pdc": 22887.3984375
+        }
+      },
+      {
+        "sector": 32,
+        "common_quality_native": 3490,
+        "fiducial_window_native_excluded": 578,
+        "all_event_mask_native_excluded": 579,
+        "held_out_native": 2911,
+        "binned_points": 2911,
+        "retained_native": 2911,
+        "exposure_days": 20.215277777777786,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99299192,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21699.140625,
+          "pdc": 23163.82421875
+        }
+      },
+      {
+        "sector": 33,
+        "common_quality_native": 3485,
+        "fiducial_window_native_excluded": 761,
+        "all_event_mask_native_excluded": 762,
+        "held_out_native": 2723,
+        "binned_points": 2723,
+        "retained_native": 2723,
+        "exposure_days": 18.90972222222223,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.9922564,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22382.01953125,
+          "pdc": 23454.62109375
+        }
+      },
+      {
+        "sector": 34,
+        "common_quality_native": 3349,
+        "fiducial_window_native_excluded": 574,
+        "all_event_mask_native_excluded": 575,
+        "held_out_native": 2774,
+        "binned_points": 2774,
+        "retained_native": 2774,
+        "exposure_days": 19.263888888888893,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99300992,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21891.73046875,
+          "pdc": 23217.998046875
+        }
+      },
+      {
+        "sector": 35,
+        "common_quality_native": 2697,
+        "fiducial_window_native_excluded": 560,
+        "all_event_mask_native_excluded": 561,
+        "held_out_native": 2136,
+        "binned_points": 2136,
+        "retained_native": 2136,
+        "exposure_days": 14.833333333333337,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99373615,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22275.181640625,
+          "pdc": 23535.734375
+        }
+      },
+      {
+        "sector": 36,
+        "common_quality_native": 2951,
+        "fiducial_window_native_excluded": 574,
+        "all_event_mask_native_excluded": 575,
+        "held_out_native": 2376,
+        "binned_points": 2376,
+        "retained_native": 2376,
+        "exposure_days": 16.500000000000007,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99437797,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22365.986328125,
+          "pdc": 23585.60546875
+        }
+      },
+      {
+        "sector": 37,
+        "common_quality_native": 2768,
+        "fiducial_window_native_excluded": 289,
+        "all_event_mask_native_excluded": 315,
+        "held_out_native": 2453,
+        "binned_points": 2453,
+        "retained_native": 2453,
+        "exposure_days": 17.03472222222223,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99295175,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22500.859375,
+          "pdc": 23534.9765625
+        }
+      },
+      {
+        "sector": 38,
+        "common_quality_native": 3438,
+        "fiducial_window_native_excluded": 574,
+        "all_event_mask_native_excluded": 575,
+        "held_out_native": 2863,
+        "binned_points": 2863,
+        "retained_native": 2863,
+        "exposure_days": 19.88194444444445,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99351883,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22332.39453125,
+          "pdc": 23477.1796875
+        }
+      },
+      {
+        "sector": 39,
+        "common_quality_native": 3864,
+        "fiducial_window_native_excluded": 787,
+        "all_event_mask_native_excluded": 789,
+        "held_out_native": 3075,
+        "binned_points": 3075,
+        "retained_native": 3075,
+        "exposure_days": 21.35416666666667,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99284208,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22577.853515625,
+          "pdc": 23678.087890625
+        }
+      },
+      {
+        "sector": 61,
+        "common_quality_native": 9136,
+        "fiducial_window_native_excluded": 1730,
+        "all_event_mask_native_excluded": 1732,
+        "held_out_native": 7404,
+        "binned_points": 2484,
+        "retained_native": 7384,
+        "exposure_days": 17.092376489778424,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99339485,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21568.880859375,
+          "pdc": 23021.84765625
+        }
+      },
+      {
+        "sector": 63,
+        "common_quality_native": 10553,
+        "fiducial_window_native_excluded": 1728,
+        "all_event_mask_native_excluded": 1984,
+        "held_out_native": 8569,
+        "binned_points": 2887,
+        "retained_native": 8513,
+        "exposure_days": 19.705801296301175,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99327809,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22401.123046875,
+          "pdc": 23686.2578125
+        }
+      },
+      {
+        "sector": 64,
+        "common_quality_native": 11275,
+        "fiducial_window_native_excluded": 1662,
+        "all_event_mask_native_excluded": 1663,
+        "held_out_native": 9612,
+        "binned_points": 3214,
+        "retained_native": 9582,
+        "exposure_days": 22.18040948269317,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99373639,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22343.779296875,
+          "pdc": 23669.755859375
+        }
+      },
+      {
+        "sector": 65,
+        "common_quality_native": 7525,
+        "fiducial_window_native_excluded": 865,
+        "all_event_mask_native_excluded": 993,
+        "held_out_native": 6532,
+        "binned_points": 2183,
+        "retained_native": 6518,
+        "exposure_days": 15.087955597075776,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99340504,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22192.974609375,
+          "pdc": 23449.0390625
+        }
+      },
+      {
+        "sector": 66,
+        "common_quality_native": 6922,
+        "fiducial_window_native_excluded": 1728,
+        "all_event_mask_native_excluded": 1730,
+        "held_out_native": 5192,
+        "binned_points": 1734,
+        "retained_native": 5158,
+        "exposure_days": 11.939881214851258,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99319345,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22367.984375,
+          "pdc": 23635.171875
+        }
+      },
+      {
+        "sector": 67,
+        "common_quality_native": 7400,
+        "fiducial_window_native_excluded": 615,
+        "all_event_mask_native_excluded": 617,
+        "held_out_native": 6783,
+        "binned_points": 2262,
+        "retained_native": 6783,
+        "exposure_days": 15.701549654899043,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99335259,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22282.896484375,
+          "pdc": 23468.953125
+        }
+      },
+      {
+        "sector": 69,
+        "common_quality_native": 8768,
+        "fiducial_window_native_excluded": 1617,
+        "all_event_mask_native_excluded": 1619,
+        "held_out_native": 7149,
+        "binned_points": 2392,
+        "retained_native": 7149,
+        "exposure_days": 16.548812600995056,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99292243,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22159.158203125,
+          "pdc": 23440.80859375
+        }
+      },
+      {
+        "sector": 87,
+        "common_quality_native": 14634,
+        "fiducial_window_native_excluded": 2306,
+        "all_event_mask_native_excluded": 2310,
+        "held_out_native": 12324,
+        "binned_points": 2463,
+        "retained_native": 12291,
+        "exposure_days": 17.0706350581902,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99544781,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22023.9609375,
+          "pdc": 23302.486328125
+        }
+      },
+      {
+        "sector": 88,
+        "common_quality_native": 17673,
+        "fiducial_window_native_excluded": 2726,
+        "all_event_mask_native_excluded": 2916,
+        "held_out_native": 14757,
+        "binned_points": 2934,
+        "retained_native": 14614,
+        "exposure_days": 20.296918588978524,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99418926,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21927.96875,
+          "pdc": 23201.201171875
+        }
+      },
+      {
+        "sector": 90,
+        "common_quality_native": 16034,
+        "fiducial_window_native_excluded": 2727,
+        "all_event_mask_native_excluded": 2728,
+        "held_out_native": 13306,
+        "binned_points": 2664,
+        "retained_native": 13304,
+        "exposure_days": 18.477549649763418,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99585974,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22314.224609375,
+          "pdc": 23583.20703125
+        }
+      },
+      {
+        "sector": 93,
+        "common_quality_native": 14800,
+        "fiducial_window_native_excluded": 1441,
+        "all_event_mask_native_excluded": 2157,
+        "held_out_native": 12643,
+        "binned_points": 2524,
+        "retained_native": 12592,
+        "exposure_days": 17.489010770711154,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99550956,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22125.34765625,
+          "pdc": 23561.9921875
+        }
+      },
+      {
+        "sector": 94,
+        "common_quality_native": 14739,
+        "fiducial_window_native_excluded": 2614,
+        "all_event_mask_native_excluded": 2615,
+        "held_out_native": 12124,
+        "binned_points": 2413,
+        "retained_native": 12012,
+        "exposure_days": 16.683529731396128,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99593705,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 22124.53125,
+          "pdc": 23614.4140625
+        }
+      },
+      {
+        "sector": 95,
+        "common_quality_native": 14947,
+        "fiducial_window_native_excluded": 2416,
+        "all_event_mask_native_excluded": 2418,
+        "held_out_native": 12529,
+        "binned_points": 2485,
+        "retained_native": 12365,
+        "exposure_days": 17.173864262403868,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.9939521,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21856.0703125,
+          "pdc": 23280.6953125
+        }
+      },
+      {
+        "sector": 96,
+        "common_quality_native": 15122,
+        "fiducial_window_native_excluded": 2789,
+        "all_event_mask_native_excluded": 2789,
+        "held_out_native": 12333,
+        "binned_points": 2463,
+        "retained_native": 12281,
+        "exposure_days": 17.057195633188037,
+        "fiducial_window_overlap": 0,
+        "crowdsap": 0.99451971,
+        "pdc_method": "msMAP",
+        "normalization": {
+          "sap": 21706.8359375,
+          "pdc": 23178.056640625
+        }
+      }
+    ]
+  },
+  "selection": "Common quality-zero finite SAP/PDCSAP/background/centroid cadences; all frozen fiducial +/-1 d windows excluded before binning, plus every primary +/-1 d and secondary +/-0.4 d; exposure overlap guarded; no flux clipping.",
+  "diagnostics_coefficient_order": [
+    "beaming",
+    "ellipsoidal (-cos2)",
+    "cos1",
+    "sin2"
+  ],
+  "diagnostics": {
+    "sap_constant": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        424.61342655976466,
+        4.06596218011636,
+        5.660171610634482,
+        -2.1483119830153594
+      ],
+      "white_errors_ppm": [
+        1.4920937028640957,
+        1.8435931710130786,
+        1.829518875354979,
+        1.4738759815841183
+      ],
+      "sector_cluster_errors_ppm": [
+        66.0102529958274,
+        48.35152841251127,
+        61.12743594150212,
+        40.40685853477142
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          4357.353500573141,
+          -1907.0800610230106,
+          855.9331887909732,
+          279.68155345989237
+        ],
+        [
+          -1907.0800610230106,
+          2337.8702998258846,
+          451.1904069767104,
+          -171.01859175183844
+        ],
+        [
+          855.9331887909733,
+          451.19040697671034,
+          3736.5634247824455,
+          -96.8896022252186
+        ],
+        [
+          279.6815534598922,
+          -171.01859175183833,
+          -96.88960222521852,
+          1632.71421664903
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        65.16480060643592,
+        48.58301106951466,
+        61.52412998333919,
+        40.17516500068715
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 361.23662129928266,
+          "median": 425.44867462716934,
+          "p84": 490.023634735717
+        },
+        {
+          "p16": -42.06908521335865,
+          "median": 3.2590273061319683,
+          "p84": 50.958312632297805
+        },
+        {
+          "p16": -56.337998462214074,
+          "median": 2.838906509549413,
+          "p84": 65.57813106429427
+        },
+        {
+          "p16": -43.33610214753179,
+          "median": -0.7497343581749427,
+          "p84": 37.612364906316884
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": 80465.0283996622,
+      "sectors_with_smaller_fixed_residual": 29,
+      "naive_transfer_median": [
+        [
+          0.9476996424317007,
+          0.0019437903661520604,
+          -0.003077359735777134,
+          0.0003054817748732201
+        ],
+        [
+          -0.003844014114313511,
+          0.8992742363987725,
+          -0.0022009140232936444,
+          0.0031977541498397722
+        ],
+        [
+          -0.006283206877788555,
+          -0.002764233762486375,
+          0.948675612715167,
+          0.0029169369412341186
+        ],
+        [
+          3.185994675536042e-05,
+          -0.0014159098237091442,
+          -3.197407368891015e-05,
+          0.9988998520136283
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            222.74907521642731,
+            51.4625714433279,
+            -17.297744345748004,
+            -38.858202438186254
+          ],
+          "white_errors_ppm": [
+            2.676577229789733,
+            3.328781016039539,
+            3.3242788539167445,
+            2.6602891753618465
+          ],
+          "sector_cluster_errors_ppm": [
+            120.6312736362936,
+            118.23277229928415,
+            123.49076830251643,
+            66.29794598775739
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              14551.904179114345,
+              -8919.904138868556,
+              6171.7750251810685,
+              1488.6190747790233
+            ],
+            [
+              -8919.904138868553,
+              13978.988445574372,
+              3222.7269387299107,
+              -1963.2340543741782
+            ],
+            [
+              6171.775025181069,
+              3222.726938729911,
+              15249.969855945797,
+              -1475.5840183045166
+            ],
+            [
+              1488.6190747790233,
+              -1963.2340543741777,
+              -1475.5840183045166,
+              4395.417642195595
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            119.78351951221913,
+            114.5103436500456,
+            121.36951276296291,
+            65.09842526611214
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 106.68286973907894,
+              "median": 228.61795000272846,
+              "p84": 344.54657557583795
+            },
+            {
+              "p16": -63.88610187874713,
+              "median": 43.318614974977095,
+              "p84": 164.19484545510772
+            },
+            {
+              "p16": -143.36434918063276,
+              "median": -21.203927195980466,
+              "p84": 96.63572211664275
+            },
+            {
+              "p16": -100.77960131057363,
+              "median": -36.050539409522074,
+              "p84": 26.991263142652464
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            506.673953779171,
+            64.73871380102906,
+            31.496340782205777,
+            -25.119948695221982
+          ],
+          "white_errors_ppm": [
+            2.5546037679335365,
+            3.181963086932454,
+            3.1575124735256908,
+            2.525576817589973
+          ],
+          "sector_cluster_errors_ppm": [
+            89.15585668941495,
+            48.526695958987894,
+            78.08301419942566,
+            49.019964407790596
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              7948.766782023496,
+              -3221.808275832524,
+              1641.6709067414738,
+              -1094.814099194505
+            ],
+            [
+              -3221.808275832524,
+              2354.840220696052,
+              -1010.0664492737102,
+              858.3914179928661
+            ],
+            [
+              1641.6709067414733,
+              -1010.06644927371,
+              6096.95710646771,
+              1264.1704855774276
+            ],
+            [
+              -1094.8140991945054,
+              858.391417992866,
+              1264.1704855774276,
+              2402.956910541057
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            86.32061105977343,
+            47.64550323511199,
+            75.66333575930231,
+            49.28543216907535
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 420.9969983663906,
+              "median": 504.5560342648418,
+              "p84": 592.7166413911584
+            },
+            {
+              "p16": 18.576062219166637,
+              "median": 65.07521685238348,
+              "p84": 114.99972346219636
+            },
+            {
+              "p16": -43.51404647089455,
+              "median": 33.121669428776954,
+              "p84": 104.49498630525696
+            },
+            {
+              "p16": -73.93427286261081,
+              "median": -24.113349467129055,
+              "p84": 25.23041703392464
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            529.8361830890914,
+            -143.29057052811464,
+            -117.92988190954432,
+            68.47068498620791
+          ],
+          "white_errors_ppm": [
+            3.7019951910981317,
+            4.393185141073144,
+            4.391089854410013,
+            3.6212017336962967
+          ],
+          "sector_cluster_errors_ppm": [
+            191.05152274876303,
+            132.26837334150636,
+            170.7621800858544,
+            144.32264482101843
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              36500.68434462112,
+              -21883.766907122015,
+              -6961.794921341524,
+              9835.10816359724
+            ],
+            [
+              -21883.76690712202,
+              17494.92258640811,
+              1428.0384017606477,
+              -3117.514123326068
+            ],
+            [
+              -6961.794921341523,
+              1428.0384017606455,
+              29159.722147673765,
+              -5924.431937552375
+            ],
+            [
+              9835.108163597242,
+              -3117.5141233260656,
+              -5924.431937552375,
+              20829.025808133836
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            180.06183211108,
+            124.02887419910432,
+            158.2976828248353,
+            140.17917821857304
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 357.05939689715933,
+              "median": 523.93333767321,
+              "p84": 719.7639934837492
+            },
+            {
+              "p16": -269.61598481669927,
+              "median": -150.86405124175235,
+              "p84": -24.442974191910828
+            },
+            {
+              "p16": -267.1389201663209,
+              "median": -116.58403545058867,
+              "p84": 52.51458507142159
+            },
+            {
+              "p16": -61.43076179667824,
+              "median": 82.8388885277497,
+              "p84": 208.48395285093858
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            512.7103926288426,
+            -43.73859352780614,
+            130.8003023203969,
+            70.28995566827652
+          ],
+          "white_errors_ppm": [
+            3.502474686278744,
+            4.353848323266482,
+            4.268370912350389,
+            3.4657476664306794
+          ],
+          "sector_cluster_errors_ppm": [
+            168.29981941220794,
+            57.89119987893374,
+            153.94814651195958,
+            124.85093924206049
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              28324.829214181806,
+              -387.2159599727895,
+              11715.140736528412,
+              -3619.140145962057
+            ],
+            [
+              -387.2159599727895,
+              3351.3910234226582,
+              387.4589479641677,
+              1942.3817678932926
+            ],
+            [
+              11715.140736528409,
+              387.45894796416684,
+              23700.031814467773,
+              -1526.162934264986
+            ],
+            [
+              -3619.140145962058,
+              1942.3817678932926,
+              -1526.1629342649867,
+              15587.75702962468
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            153.72129247903874,
+            58.95501467041553,
+            146.6604596534921,
+            115.59462547364569
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 360.70911833386714,
+              "median": 512.7103926288426,
+              "p84": 677.4321656178349
+            },
+            {
+              "p16": -93.69570906782404,
+              "median": -33.80933836379808,
+              "p84": 24.57527467118605
+            },
+            {
+              "p16": -15.30002303592643,
+              "median": 128.5563672208105,
+              "p84": 281.24838278123974
+            },
+            {
+              "p16": -42.30252016975681,
+              "median": 77.5626524238075,
+              "p84": 191.95867595589957
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            517.2977495102663,
+            -17.865816536343065,
+            19.54709172424218,
+            20.40875224172196
+          ],
+          "white_errors_ppm": [
+            1.7982589321665394,
+            2.2145907171831425,
+            2.1963779423222896,
+            1.7751720645981568
+          ],
+          "sector_cluster_errors_ppm": [
+            73.40171904064714,
+            47.60395787365281,
+            70.3458379828363,
+            50.5037661589202
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              5387.812358122101,
+              -2179.248729891315,
+              598.4034161524365,
+              -71.19459222635209
+            ],
+            [
+              -2179.2487298913156,
+              2266.1368052365115,
+              255.70207542345088,
+              -32.01007416150586
+            ],
+            [
+              598.4034161524364,
+              255.70207542345116,
+              4948.536921507455,
+              -67.03621693519884
+            ],
+            [
+              -71.19459222635204,
+              -32.01007416150579,
+              -67.03621693519874,
+              2550.6303962348934
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            72.91336969276257,
+            47.44408994733948,
+            67.94007698662922,
+            49.82146982543457
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 442.35413379496185,
+              "median": 511.07484923078425,
+              "p84": 587.3469111914047
+            },
+            {
+              "p16": -62.05957205043874,
+              "median": -15.684071903423913,
+              "p84": 30.723423329962724
+            },
+            {
+              "p16": -48.56025312363087,
+              "median": 17.23414442051245,
+              "p84": 88.47574813178167
+            },
+            {
+              "p16": -28.147353485166086,
+              "median": 22.94940654633906,
+              "p84": 70.6870994423581
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            379.95779332663153,
+            -30.113339966648432,
+            -6.5284750400708385,
+            10.760038920329876
+          ],
+          "white_errors_ppm": [
+            1.8400672673518672,
+            2.2647112199319626,
+            2.247436111628443,
+            1.8166777916223926
+          ],
+          "sector_cluster_errors_ppm": [
+            88.69160578183147,
+            66.64393846419476,
+            84.25991185293105,
+            56.23147308442522
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              7866.200936159802,
+              -3612.9022501366458,
+              1510.9042217729339,
+              890.4685583251465
+            ],
+            [
+              -3612.9022501366458,
+              4441.414534019378,
+              1069.8010514177618,
+              -390.4339682987396
+            ],
+            [
+              1510.9042217729343,
+              1069.801051417761,
+              7099.732745463712,
+              -660.87509543153
+            ],
+            [
+              890.4685583251462,
+              -390.4339682987394,
+              -660.87509543153,
+              3161.9785652444375
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            86.42475184427697,
+            67.19375352988534,
+            80.90559988389728,
+            55.80523441828901
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 296.4971035330813,
+              "median": 379.7825852199052,
+              "p84": 468.4424735884156
+            },
+            {
+              "p16": -97.19006830068719,
+              "median": -32.34940692497692,
+              "p84": 37.96613629668638
+            },
+            {
+              "p16": -85.79993220512837,
+              "median": -6.304823320283779,
+              "p84": 74.23891916122984
+            },
+            {
+              "p16": -42.06926910552588,
+              "median": 11.680072838134482,
+              "p84": 65.77225053152331
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            403.0912589347701,
+            38.39916821431764,
+            32.28443332730468,
+            -13.467834745037726
+          ],
+          "white_errors_ppm": [
+            1.6333225677087166,
+            2.0323906828730167,
+            2.0126287860254584,
+            1.6155542115790675
+          ],
+          "sector_cluster_errors_ppm": [
+            70.61205880135118,
+            49.31019244676888,
+            64.14168678877665,
+            41.20248607852953
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              4986.062848165477,
+              -1812.2870892601488,
+              1732.1453435423277,
+              81.70660137995219
+            ],
+            [
+              -1812.287089260148,
+              2431.495079137383,
+              260.39212524825086,
+              -70.37131151324934
+            ],
+            [
+              1732.1453435423282,
+              260.3921252482513,
+              4114.155984109525,
+              86.45647307423044
+            ],
+            [
+              81.70660137995195,
+              -70.37131151324921,
+              86.45647307423054,
+              1697.64485905142
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            70.15003989232012,
+            48.05984530789252,
+            62.73946747752235,
+            40.558672525925346
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 333.0302952689053,
+              "median": 403.0503903549354,
+              "p84": 470.07121760568344
+            },
+            {
+              "p16": -7.40487157131046,
+              "median": 39.734223992495586,
+              "p84": 89.13982044452572
+            },
+            {
+              "p16": -30.82768338873366,
+              "median": 31.786927831810246,
+              "p84": 95.5771746817707
+            },
+            {
+              "p16": -54.05990340339747,
+              "median": -13.208016687827843,
+              "p84": 26.703689928149707
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            403.91513108498526,
+            15.14563764207766,
+            -21.46687400780263,
+            -17.491828462945517
+          ],
+          "white_errors_ppm": [
+            1.649570611698955,
+            2.0351126855185777,
+            2.0260221882469733,
+            1.6295666563464608
+          ],
+          "sector_cluster_errors_ppm": [
+            72.67004206104485,
+            58.289223099761045,
+            66.30235213579347,
+            41.63854465307927
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              5280.935013154028,
+              -2769.9792384286943,
+              652.4458022226269,
+              549.7773687437389
+            ],
+            [
+              -2769.979238428694,
+              3397.6335295737163,
+              773.4340257587619,
+              -374.83259341027383
+            ],
+            [
+              652.4458022226271,
+              773.4340257587617,
+              4396.001898738757,
+              -123.79578806414656
+            ],
+            [
+              549.7773687437386,
+              -374.8325934102737,
+              -123.79578806414655,
+              1733.7684008264766
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            72.25835168420461,
+            57.297605417068155,
+            64.2608657460771,
+            40.67895691216671
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 332.77739592011307,
+              "median": 401.54063572008397,
+              "p84": 472.01688454169204
+            },
+            {
+              "p16": -38.94604047304156,
+              "median": 19.142394039078013,
+              "p84": 76.11803696471186
+            },
+            {
+              "p16": -86.61737907620913,
+              "median": -21.091160798644566,
+              "p84": 41.422606770770635
+            },
+            {
+              "p16": -56.760289064061745,
+              "median": -15.679236773861303,
+              "p84": 22.8804209019413
+            }
+          ]
+        }
+      }
+    },
+    "sap_linear": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        425.9512254458413,
+        32.08120272562015,
+        -9.86513144580616,
+        11.363245625294867
+      ],
+      "white_errors_ppm": [
+        1.7123638824938534,
+        1.8666797194816809,
+        1.9850545109377045,
+        1.5214627054675758
+      ],
+      "sector_cluster_errors_ppm": [
+        44.2421038752479,
+        44.1563195242854,
+        56.492170245731266,
+        31.856164253090505
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          1957.3637553082249,
+          -632.5562640378486,
+          455.46585642743185,
+          -38.07751660508792
+        ],
+        [
+          -632.5562640378487,
+          1949.7805539307878,
+          -105.84952958327813,
+          299.74159151569205
+        ],
+        [
+          455.4658564274317,
+          -105.84952958327798,
+          3191.365299072685,
+          610.0195979747605
+        ],
+        [
+          -38.077516605087865,
+          299.74159151569205,
+          610.0195979747606,
+          1014.8152009198812
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        43.35015910723099,
+        43.68796912778836,
+        56.599777688749256,
+        31.95577399871643
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 384.7391356181573,
+          "median": 426.5928266712931,
+          "p84": 470.1235408768819
+        },
+        {
+          "p16": -12.586709867096568,
+          "median": 30.198361557765523,
+          "p84": 76.42037183431368
+        },
+        {
+          "p16": -66.75218589381647,
+          "median": -9.441945295094747,
+          "p84": 46.87862833501872
+        },
+        {
+          "p16": -21.30770047753593,
+          "median": 12.180795575107968,
+          "p84": 42.494940557045425
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": 62380.66088113154,
+      "sectors_with_smaller_fixed_residual": 34,
+      "naive_transfer_median": [
+        [
+          0.754710699821028,
+          -0.009213207451668141,
+          0.004577715742911485,
+          0.003937626307138247
+        ],
+        [
+          -0.021749601756496095,
+          0.8766098679687568,
+          0.0056033295194569555,
+          0.0066067455035336165
+        ],
+        [
+          0.003337619903370592,
+          0.010850547845207371,
+          0.806361877521074,
+          0.03147666781407103
+        ],
+        [
+          -0.00153799060922318,
+          0.003987260708425815,
+          0.013195744869932014,
+          0.9511601672841131
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            335.4730625569712,
+            84.0267963923762,
+            -113.84266904011373,
+            10.68905674504025
+          ],
+          "white_errors_ppm": [
+            3.0951011325508473,
+            3.4192968945893742,
+            3.7091047665003996,
+            2.7849510727229876
+          ],
+          "sector_cluster_errors_ppm": [
+            92.55494042616334,
+            117.40683470520753,
+            124.40919980960359,
+            59.98497743678574
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              8566.416997290644,
+              -5751.185561349361,
+              5525.877854301405,
+              -454.01926414978493
+            ],
+            [
+              -5751.185561349362,
+              13784.364835495924,
+              69.83338203408067,
+              2099.799722887368
+            ],
+            [
+              5525.877854301406,
+              69.83338203408182,
+              15477.64899726587,
+              586.7584062822422
+            ],
+            [
+              -454.0192641497852,
+              2099.799722887368,
+              586.7584062822414,
+              3598.1975180916943
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            92.76275114826326,
+            113.74242259553763,
+            122.5617695167764,
+            59.53507888628387
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 247.68843210444984,
+              "median": 339.819546897166,
+              "p84": 428.16953844287156
+            },
+            {
+              "p16": -33.03196655224298,
+              "median": 68.11862170584317,
+              "p84": 192.64947424676998
+            },
+            {
+              "p16": -238.83485277037548,
+              "median": -111.52464739107265,
+              "p84": 5.610806141547113
+            },
+            {
+              "p16": -47.719925878483664,
+              "median": 11.658856239923058,
+              "p84": 69.43340193521335
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            501.7921250532368,
+            66.2254748170097,
+            27.437166091749056,
+            -3.8267792152616646
+          ],
+          "white_errors_ppm": [
+            2.918298745934696,
+            3.200559069582254,
+            3.3662917865173116,
+            2.602287969273118
+          ],
+          "sector_cluster_errors_ppm": [
+            48.34463886763978,
+            49.87208996661228,
+            79.06883511195072,
+            37.48547600933122
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              2337.204107242507,
+              -1610.8132888905564,
+              -402.5816117314492,
+              -497.14940725058955
+            ],
+            [
+              -1610.8132888905566,
+              2487.2253576378694,
+              -750.1558222241691,
+              607.7043986951672
+            ],
+            [
+              -402.5816117314491,
+              -750.1558222241692,
+              6251.880685960851,
+              -231.19969025066163
+            ],
+            [
+              -497.14940725058955,
+              607.7043986951672,
+              -231.19969025066158,
+              1405.1609116461466
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            46.47998725046976,
+            48.55893555045268,
+            77.95508954569988,
+            37.159829058196195
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 455.2458540774241,
+              "median": 501.7457262461338,
+              "p84": 548.343812069378
+            },
+            {
+              "p16": 18.787763100248775,
+              "median": 67.01128040005933,
+              "p84": 117.44674353905398
+            },
+            {
+              "p16": -47.66368899090682,
+              "median": 24.89985429225146,
+              "p84": 104.75953916206926
+            },
+            {
+              "p16": -41.26540582084016,
+              "median": -3.73099779995749,
+              "p84": 32.34033095689964
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            377.1233825102282,
+            -53.12259634315459,
+            41.65172246832238,
+            61.03612595033782
+          ],
+          "white_errors_ppm": [
+            4.303669799477623,
+            4.4664905321865085,
+            4.833630833452897,
+            3.789415583032751
+          ],
+          "sector_cluster_errors_ppm": [
+            56.38276022983138,
+            107.82773137931217,
+            185.69634955718388,
+            94.48040819790297
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              3179.0156511346554,
+              -2928.137306994684,
+              2743.262692164571,
+              1446.920024897967
+            ],
+            [
+              -2928.137306994684,
+              11626.819654409102,
+              -381.12424659648076,
+              719.0082752608068
+            ],
+            [
+              2743.26269216457,
+              -381.1242465964817,
+              34483.13423886382,
+              12030.534572543722
+            ],
+            [
+              1446.9200248979666,
+              719.0082752608076,
+              12030.534572543722,
+              8926.547533242372
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            56.471566717943766,
+            101.79429871497443,
+            176.96751612633904,
+            96.75288208274482
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 328.2730335011741,
+              "median": 379.6440547069886,
+              "p84": 439.46658912877285
+            },
+            {
+              "p16": -152.5188464556742,
+              "median": -53.89009696998663,
+              "p84": 43.69264252167254
+            },
+            {
+              "p16": -104.2534050347539,
+              "median": 52.07911520870594,
+              "p84": 239.57741149003752
+            },
+            {
+              "p16": -26.3889723705108,
+              "median": 63.57556763969868,
+              "p84": 155.21591089456288
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            468.5241493412703,
+            -38.91208436993359,
+            31.197674204576664,
+            25.467475464543043
+          ],
+          "white_errors_ppm": [
+            4.023183562829304,
+            4.378864735976376,
+            4.618892922215625,
+            3.558919905030146
+          ],
+          "sector_cluster_errors_ppm": [
+            159.81054671310437,
+            63.60937990221826,
+            64.07237105604068,
+            93.04581880554649
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              25539.41084074131,
+              3231.4431759051345,
+              -5055.361678130648,
+              -4019.3271396169785
+            ],
+            [
+              3231.443175905135,
+              4046.1532115447285,
+              -2735.984156042899,
+              2153.2922329197013
+            ],
+            [
+              -5055.361678130648,
+              -2735.984156042899,
+              4105.26873274296,
+              2572.0025388020144
+            ],
+            [
+              -4019.3271396169785,
+              2153.292232919701,
+              2572.0025388020154,
+              8657.524397194587
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            150.34142988858534,
+            61.84747210485497,
+            61.46169132203671,
+            87.06217853311918
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 324.58093060324774,
+              "median": 476.2192363584839,
+              "p84": 633.1758100512374
+            },
+            {
+              "p16": -89.62909271654443,
+              "median": -30.15591110391955,
+              "p84": 36.44049250000394
+            },
+            {
+              "p16": -28.231366641756008,
+              "median": 33.215449709302966,
+              "p84": 92.22165644924468
+            },
+            {
+              "p16": -56.40435947346082,
+              "median": 31.00197115155524,
+              "p84": 120.53882870026587
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            466.1484675554515,
+            12.886683834877948,
+            31.496647443650353,
+            21.849215714994493
+          ],
+          "white_errors_ppm": [
+            2.0607623801534114,
+            2.230025544744245,
+            2.361547874263561,
+            1.8287342207751536
+          ],
+          "sector_cluster_errors_ppm": [
+            48.92505650613079,
+            39.82035529337057,
+            60.89538789985933,
+            38.8957044035019
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              2393.6611541280904,
+              -275.73727809754064,
+              -275.5969714385605,
+              -274.37659748773325
+            ],
+            [
+              -275.73727809754075,
+              1585.6606956902656,
+              -342.8631611799218,
+              244.91408104782752
+            ],
+            [
+              -275.5969714385605,
+              -342.8631611799218,
+              3708.248267474334,
+              868.1834054996082
+            ],
+            [
+              -274.37659748773336,
+              244.9140810478276,
+              868.1834054996084,
+              1512.8758210445972
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            47.56054527242934,
+            39.64894500239942,
+            59.83039682589184,
+            38.40727591959937
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 419.10227811593074,
+              "median": 467.3498045679064,
+              "p84": 514.105755011916
+            },
+            {
+              "p16": -24.861463845841165,
+              "median": 13.774223178837019,
+              "p84": 54.06951745798702
+            },
+            {
+              "p16": -27.851924202962874,
+              "median": 32.68630889725381,
+              "p84": 90.52175713646713
+            },
+            {
+              "p16": -15.059408121326985,
+              "median": 22.49532520297759,
+              "p84": 59.94742813368348
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            384.2223110111675,
+            11.17211273278657,
+            -28.68571989120099,
+            22.534002089807124
+          ],
+          "white_errors_ppm": [
+            2.118953943905104,
+            2.303096339961797,
+            2.468274532801292,
+            1.8821465830873862
+          ],
+          "sector_cluster_errors_ppm": [
+            60.93718505260845,
+            61.85993633628887,
+            74.91940646948352,
+            43.20465241001405
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              3713.340522135846,
+              -1104.284462894861,
+              955.9879857836204,
+              -78.06323262293962
+            ],
+            [
+              -1104.2844628948608,
+              3826.651723529712,
+              -249.88697580047895,
+              606.8025969688516
+            ],
+            [
+              955.9879857836197,
+              -249.88697580047906,
+              5612.917465739688,
+              1307.6525176334112
+            ],
+            [
+              -78.06323262293952,
+              606.8025969688514,
+              1307.652517633411,
+              1866.6419898701329
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            58.86470940515118,
+            61.71663668602034,
+            74.0801826601211,
+            43.01023559521123
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 328.03078212972173,
+              "median": 386.67338824086454,
+              "p84": 445.48224135929894
+            },
+            {
+              "p16": -50.118894242753925,
+              "median": 7.7039505569692235,
+              "p84": 71.93490152352956
+            },
+            {
+              "p16": -100.31754528794735,
+              "median": -25.85396938650426,
+              "p84": 44.133117328510586
+            },
+            {
+              "p16": -20.031802142647557,
+              "median": 22.433527949068363,
+              "p84": 65.81942922041826
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            434.44577703833664,
+            49.02436168687308,
+            -21.666153545173344,
+            -0.5002573647900128
+          ],
+          "white_errors_ppm": [
+            1.874331763738023,
+            2.058553374226042,
+            2.1805849561508808,
+            1.6663701937931463
+          ],
+          "sector_cluster_errors_ppm": [
+            52.14005859353999,
+            48.83928171561204,
+            58.08231478505386,
+            32.946150381254014
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              2718.5857101377837,
+              -912.9979417988591,
+              650.4984615080227,
+              -112.81751162245206
+            ],
+            [
+              -912.9979417988591,
+              2385.2754384969166,
+              -147.25857318160254,
+              466.05059468507295
+            ],
+            [
+              650.4984615080224,
+              -147.25857318160263,
+              3373.5552907900865,
+              403.1280469782683
+            ],
+            [
+              -112.8175116224521,
+              466.05059468507295,
+              403.1280469782687,
+              1085.448824944204
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            51.21409366215872,
+            47.58731082711281,
+            56.785517426617986,
+            33.03148412545011
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 382.64149912238935,
+              "median": 435.8248475711749,
+              "p84": 485.7129096842007
+            },
+            {
+              "p16": 3.1121823728652194,
+              "median": 47.10752380644075,
+              "p84": 98.3353782879411
+            },
+            {
+              "p16": -77.89446134541434,
+              "median": -16.968854788586277,
+              "p84": 36.55479376515851
+            },
+            {
+              "p16": -32.63595196360296,
+              "median": 0.4580130151455598,
+              "p84": 32.095970646565966
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            416.158680986861,
+            47.87750948169877,
+            -18.617829220330403,
+            8.80193616868903
+          ],
+          "white_errors_ppm": [
+            1.8924535336877655,
+            2.0636634505556724,
+            2.201296025807082,
+            1.6851832415801713
+          ],
+          "sector_cluster_errors_ppm": [
+            42.83877882887748,
+            52.21681125773518,
+            67.7246900258419,
+            33.52381119703381
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              1835.1609715494812,
+              -1040.4695146821,
+              877.17248038476,
+              101.03224198494536
+            ],
+            [
+              -1040.4695146820995,
+              2726.59537792594,
+              9.371873157971205,
+              329.4841407636208
+            ],
+            [
+              877.1724803847595,
+              9.371873157971358,
+              4586.633639096369,
+              751.1469658304663
+            ],
+            [
+              101.03224198494544,
+              329.48414076362076,
+              751.1469658304661,
+              1123.8459171743693
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            42.56066473114387,
+            51.478616008196674,
+            65.58699553508997,
+            33.60940338222138
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 374.4323121569753,
+              "median": 416.412968225888,
+              "p84": 457.5483412864121
+            },
+            {
+              "p16": -2.6047291953517666,
+              "median": 49.37212798354874,
+              "p84": 101.1235305741096
+            },
+            {
+              "p16": -83.76837889321935,
+              "median": -16.080562485678975,
+              "p84": 47.748795672168534
+            },
+            {
+              "p16": -24.971264631923567,
+              "median": 9.245168741472,
+              "p84": 42.541675011625244
+            }
+          ]
+        }
+      }
+    },
+    "sap_quadratic": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        476.66814498407683,
+        14.84976438607912,
+        74.82236137752497,
+        53.32933227306363
+      ],
+      "white_errors_ppm": [
+        2.571748515197868,
+        2.078736833439988,
+        2.668461673327328,
+        1.7056888341036738
+      ],
+      "sector_cluster_errors_ppm": [
+        78.77042990800517,
+        51.721326339083184,
+        67.04812184954115,
+        36.84806613980387
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          6204.780627891955,
+          -2295.5626139732367,
+          476.43243784818736,
+          -259.0804424321696
+        ],
+        [
+          -2295.5626139732362,
+          2675.09559827394,
+          56.49613776783893,
+          85.60782879780504
+        ],
+        [
+          476.4324378481878,
+          56.49613776783834,
+          4495.4506435509165,
+          369.9412516776391
+        ],
+        [
+          -259.08044243216943,
+          85.60782879780494,
+          369.94125167763906,
+          1357.7799782433606
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        76.77972854235063,
+        51.08928816183646,
+        66.73596956664522,
+        36.90126924681094
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 399.95937525361524,
+          "median": 480.85282122610977,
+          "p84": 554.4563570167952
+        },
+        {
+          "p16": -36.92741634169815,
+          "median": 15.383056617269743,
+          "p84": 65.04144572835104
+        },
+        {
+          "p16": 5.6950658882884255,
+          "median": 76.01349380844903,
+          "p84": 139.73844068074135
+        },
+        {
+          "p16": 16.519689970346093,
+          "median": 51.9634364607582,
+          "p84": 88.54338907069001
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": 33091.32520520458,
+      "sectors_with_smaller_fixed_residual": 29,
+      "naive_transfer_median": [
+        [
+          0.3488115964743075,
+          -0.0175173506574464,
+          -0.033390357737853184,
+          -0.08249179471808168
+        ],
+        [
+          -0.01504844455231739,
+          0.8019818045072573,
+          0.0014396478154046512,
+          0.011104625728203503
+        ],
+        [
+          -0.02991999252631508,
+          -0.01265271498613876,
+          0.4556587043099718,
+          0.011176971151529515
+        ],
+        [
+          -0.051208610325940485,
+          -0.0018869288781762762,
+          0.030386223436351112,
+          0.8455590946770886
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            308.8660358724246,
+            12.39805618168985,
+            -62.41895943164282,
+            77.2762219678493
+          ],
+          "white_errors_ppm": [
+            4.691969837074834,
+            3.712425547801602,
+            4.850896384253114,
+            3.178125360744276
+          ],
+          "sector_cluster_errors_ppm": [
+            218.82425967828144,
+            140.1836385548683,
+            138.19498936526037,
+            70.49179509422484
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              47884.05662374795,
+              -26389.353732433465,
+              341.083252774496,
+              -216.35213811244887
+            ],
+            [
+              -26389.353732433465,
+              19651.45251848196,
+              7573.450928468062,
+              1590.7681624509833
+            ],
+            [
+              341.0832527744954,
+              7573.450928468062,
+              19097.855085664425,
+              2868.130673049798
+            ],
+            [
+              -216.3521381124483,
+              1590.7681624509842,
+              2868.130673049798,
+              4969.093175606181
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            217.2576855070258,
+            133.303733512318,
+            141.34016571246707,
+            72.46021172610943
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 101.10760468932236,
+              "median": 311.6319055664743,
+              "p84": 529.7861196699097
+            },
+            {
+              "p16": -124.71739612974241,
+              "median": 5.558284526329267,
+              "p84": 138.9491798593902
+            },
+            {
+              "p16": -204.42678459400116,
+              "median": -66.71702833620839,
+              "p84": 64.61210297823907
+            },
+            {
+              "p16": 7.415714230360602,
+              "median": 65.1221241450947,
+              "p84": 142.36734482106752
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            524.4994600689552,
+            71.1266711292055,
+            114.7696705469297,
+            -9.223429569178272
+          ],
+          "white_errors_ppm": [
+            4.1501439265190285,
+            3.6047330645738573,
+            4.60004484651192,
+            2.8812758585513136
+          ],
+          "sector_cluster_errors_ppm": [
+            85.83166870461261,
+            58.29703759973461,
+            121.1568678585434,
+            41.3521196215266
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              7367.075352618376,
+              -1214.531333784602,
+              655.1943379489152,
+              -1904.784054132919
+            ],
+            [
+              -1214.5313337846014,
+              3398.5445929048706,
+              -1590.9912214876442,
+              498.6167013090519
+            ],
+            [
+              655.1943379489152,
+              -1590.9912214876442,
+              14678.986629292545,
+              -1944.307136812975
+            ],
+            [
+              -1904.78405413292,
+              498.6167013090521,
+              -1944.3071368129752,
+              1709.9977971930448
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            86.49062527159394,
+            56.51683290234163,
+            117.3467159670077,
+            40.66910407153977
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 429.8944235866897,
+              "median": 525.8181676283066,
+              "p84": 603.3839533607828
+            },
+            {
+              "p16": 12.908068950219864,
+              "median": 69.88603379745277,
+              "p84": 127.54810328530199
+            },
+            {
+              "p16": -2.0600483847697815,
+              "median": 111.65354954850056,
+              "p84": 235.89788893835157
+            },
+            {
+              "p16": -48.823306611955374,
+              "median": -9.230030093564615,
+              "p84": 31.32469535661344
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            562.9227903675142,
+            -103.0498157203475,
+            264.1677093600172,
+            130.76031242713242
+          ],
+          "white_errors_ppm": [
+            6.6131945341959595,
+            4.951704138544305,
+            6.633016762447658,
+            4.338183954101499
+          ],
+          "sector_cluster_errors_ppm": [
+            136.31659887170133,
+            138.3339685919709,
+            145.0276216731117,
+            111.04442224793198
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              18582.215127948322,
+              -4902.5248409716405,
+              6982.002759017742,
+              3562.3179023675334
+            ],
+            [
+              -4902.52484097164,
+              19136.28686640439,
+              -12495.666554512194,
+              -1570.9123659929894
+            ],
+            [
+              6982.002759017742,
+              -12495.666554512192,
+              21033.01104815922,
+              7047.375613812335
+            ],
+            [
+              3562.3179023675334,
+              -1570.9123659929899,
+              7047.375613812336,
+              12330.86371237701
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            142.08385630558934,
+            134.07791010256196,
+            151.9489636777841,
+            108.22298573865852
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 446.2254156579863,
+              "median": 565.7026075277872,
+              "p84": 711.055166224408
+            },
+            {
+              "p16": -229.53181117082352,
+              "median": -102.16722066598929,
+              "p84": 38.751131278194066
+            },
+            {
+              "p16": 148.12436462695408,
+              "median": 281.61973471862916,
+              "p84": 430.2176838372984
+            },
+            {
+              "p16": 34.07737341391913,
+              "median": 130.76031242713242,
+              "p84": 247.67909175734832
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            662.3612109213955,
+            44.94634677791299,
+            68.84570071477623,
+            83.46977837024872
+          ],
+          "white_errors_ppm": [
+            6.720314226668116,
+            5.0409167904648395,
+            6.1690702846427925,
+            3.8106468335003516
+          ],
+          "sector_cluster_errors_ppm": [
+            145.78732063651307,
+            75.53073568122514,
+            138.63057283320137,
+            106.00498917868259
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              21253.942858373473,
+              -4702.425537422537,
+              -2321.3344650546633,
+              -483.3201021609162
+            ],
+            [
+              -4702.425537422538,
+              5704.892032547096,
+              -1741.4172794854624,
+              2751.3513512303434
+            ],
+            [
+              -2321.3344650546637,
+              -1741.4172794854628,
+              19218.43572406155,
+              7471.390183125352
+            ],
+            [
+              -483.32010216091584,
+              2751.351351230343,
+              7471.390183125352,
+              11237.057730772614
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            147.4155968823693,
+            71.80277373482042,
+            126.79758209749762,
+            98.99353542605336
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 511.50484429991633,
+              "median": 667.8900722286231,
+              "p84": 793.4191677933135
+            },
+            {
+              "p16": -27.15440533045694,
+              "median": 44.94634677791299,
+              "p84": 117.94238805175362
+            },
+            {
+              "p16": -69.75193767807173,
+              "median": 72.92379029068805,
+              "p84": 200.01831973681718
+            },
+            {
+              "p16": -15.802943601342562,
+              "median": 83.3122602711035,
+              "p84": 182.0660692544493
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            551.6883464964853,
+            18.63468715265231,
+            137.76351837936903,
+            45.76985883757726
+          ],
+          "white_errors_ppm": [
+            3.0827935359905836,
+            2.5173720801061754,
+            3.1987526774759756,
+            2.0236220665223943
+          ],
+          "sector_cluster_errors_ppm": [
+            61.990118817894974,
+            50.16890867528125,
+            77.05946988837245,
+            43.17273253886385
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              3842.7748310567363,
+              -529.3382795887779,
+              314.09466802571615,
+              -482.9890775900682
+            ],
+            [
+              -529.338279588778,
+              2516.9193976687106,
+              -1401.9270374679604,
+              -17.43181668867148
+            ],
+            [
+              314.0946680257159,
+              -1401.9270374679602,
+              5938.16189947698,
+              330.23886295239
+            ],
+            [
+              -482.9890775900682,
+              -17.431816688671454,
+              330.23886295239,
+              1863.8848348722734
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            60.912191171372285,
+            50.033927037793354,
+            75.92497576844487,
+            42.41612711500675
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 489.7555297284882,
+              "median": 551.6520304310596,
+              "p84": 612.4684177664726
+            },
+            {
+              "p16": -29.98784258988878,
+              "median": 20.336181044663768,
+              "p84": 70.19756990392612
+            },
+            {
+              "p16": 62.81336591621264,
+              "median": 140.15927202448324,
+              "p84": 216.01510896010026
+            },
+            {
+              "p16": 4.973062978610188,
+              "median": 44.66286960195316,
+              "p84": 88.98679808214088
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            450.8845921619977,
+            -10.84443410569363,
+            49.64518604964795,
+            85.76354211902033
+          ],
+          "white_errors_ppm": [
+            3.29877286044762,
+            2.553281845264476,
+            3.287440804775131,
+            2.117398229768804
+          ],
+          "sector_cluster_errors_ppm": [
+            119.97902325912823,
+            73.60158921450676,
+            81.22564086321582,
+            52.862189134908355
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              14394.966022214432,
+              -5955.443883230077,
+              1412.552315976919,
+              194.85565801827548
+            ],
+            [
+              -5955.443883230078,
+              5417.193934900998,
+              186.70688231825937,
+              197.5260988016547
+            ],
+            [
+              1412.5523159769193,
+              186.7068823182585,
+              6597.604733640114,
+              1612.2561289935397
+            ],
+            [
+              194.855658018276,
+              197.52609880165448,
+              1612.25612899354,
+              2794.411040134823
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            119.14069494816731,
+            74.91294274575763,
+            81.23369120582677,
+            52.12569081023145
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 336.6631284266919,
+              "median": 456.90455101692726,
+              "p84": 578.1705879586981
+            },
+            {
+              "p16": -84.73907249277204,
+              "median": -11.793096158665369,
+              "p84": 62.015547816261936
+            },
+            {
+              "p16": -29.09594285997194,
+              "median": 49.504279600140194,
+              "p84": 128.12267128762383
+            },
+            {
+              "p16": 34.011399187218686,
+              "median": 84.1391334122682,
+              "p84": 135.41130772209448
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            468.3750004043381,
+            41.198478831457386,
+            39.33864821679431,
+            38.132151460432766
+          ],
+          "white_errors_ppm": [
+            2.8049682883897806,
+            2.290710143569106,
+            2.9303157423575947,
+            1.855465796746959
+          ],
+          "sector_cluster_errors_ppm": [
+            92.26956615942458,
+            56.28572361703199,
+            74.0727192295415,
+            37.952098923189936
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              8513.672839248431,
+              -3351.8567286671164,
+              253.28380270703164,
+              -342.5630282433739
+            ],
+            [
+              -3351.8567286671164,
+              3168.0826830929127,
+              658.2951057797563,
+              265.4699388799786
+            ],
+            [
+              253.2838027070315,
+              658.295105779756,
+              5486.767734058487,
+              172.4965150824981
+            ],
+            [
+              -342.56302824337394,
+              265.46993887997854,
+              172.4965150824981,
+              1440.3618126755946
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            89.50349289485956,
+            54.25425274688818,
+            73.93560767060487,
+            38.375632369616085
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 375.07489083672044,
+              "median": 469.93505129980974,
+              "p84": 556.2781219655031
+            },
+            {
+              "p16": -11.995596626745266,
+              "median": 42.89479086029739,
+              "p84": 95.58547877679538
+            },
+            {
+              "p16": -32.66621513134656,
+              "median": 37.931197336719734,
+              "p84": 115.37939315840897
+            },
+            {
+              "p16": -0.03137201975647423,
+              "median": 37.41990604672746,
+              "p84": 75.05832774202186
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            444.7482997251274,
+            7.568783208606405,
+            77.48216616948935,
+            50.591596934902
+          ],
+          "white_errors_ppm": [
+            2.790061273443046,
+            2.2839273363232984,
+            2.9607648861550913,
+            1.9144264628613101
+          ],
+          "sector_cluster_errors_ppm": [
+            87.33706592983746,
+            60.33620261541597,
+            78.06741926456905,
+            38.722084218776374
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              7627.763085232777,
+              -3083.366254822099,
+              712.483104813368,
+              -486.13043671183607
+            ],
+            [
+              -3083.3662548220987,
+              3640.457346048529,
+              381.2274524563884,
+              60.473578083538996
+            ],
+            [
+              712.4831048133677,
+              381.22745245638873,
+              6094.521950630007,
+              268.8274310862386
+            ],
+            [
+              -486.1304367118359,
+              60.47357808353896,
+              268.8274310862387,
+              1499.39980624601
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            85.0914115915894,
+            58.97329551666369,
+            78.28395028018258,
+            38.7864619465873
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 357.4415236878947,
+              "median": 446.80421261700127,
+              "p84": 528.48428776739
+            },
+            {
+              "p16": -49.69196079742794,
+              "median": 12.500601853681722,
+              "p84": 68.60786090841863
+            },
+            {
+              "p16": -1.0313363606176793,
+              "median": 78.44924500233196,
+              "p84": 155.967123968239
+            },
+            {
+              "p16": 13.034845696404567,
+              "median": 49.28399751341102,
+              "p84": 87.93243565305278
+            }
+          ]
+        }
+      }
+    },
+    "sap_linear_auxiliary": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        466.6770735382579,
+        14.794380173684065,
+        98.68415651205405,
+        -16.364464128326134
+      ],
+      "white_errors_ppm": [
+        2.442492607488616,
+        2.2955133558020178,
+        2.8686601731423553,
+        1.8855758853125582
+      ],
+      "sector_cluster_errors_ppm": [
+        39.73944207841852,
+        30.830175650235084,
+        42.26385392982793,
+        26.216984481571632
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          1579.2232567039803,
+          103.77755466587278,
+          760.0824011909228,
+          10.758632691613965
+        ],
+        [
+          103.77755466587274,
+          950.4997306243482,
+          46.57439454062485,
+          38.062525773546874
+        ],
+        [
+          760.0824011909232,
+          46.57439454062488,
+          1786.2333490018318,
+          156.4551974965554
+        ],
+        [
+          10.758632691613983,
+          38.06252577354688,
+          156.4551974965554,
+          687.3302753069678
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        40.016849439671006,
+        30.518609338931896,
+        42.72419328269405,
+        26.3373864743533
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 428.1841745415926,
+          "median": 467.8023041436869,
+          "p84": 506.69349013775496
+        },
+        {
+          "p16": -14.11459092784329,
+          "median": 16.63473551919111,
+          "p84": 46.160795097296365
+        },
+        {
+          "p16": 56.70183488137827,
+          "median": 99.14406549757959,
+          "p84": 140.08481547046642
+        },
+        {
+          "p16": -43.275465130895185,
+          "median": -16.567212946004176,
+          "p84": 8.71762257472114
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": 37097.88567108076,
+      "sectors_with_smaller_fixed_residual": 31,
+      "naive_transfer_median": [
+        [
+          0.20112120619617727,
+          -0.02080020595418711,
+          0.01911759855660953,
+          -0.020469813140170857
+        ],
+        [
+          0.0037312351460747598,
+          0.571473680859673,
+          0.01471024710905677,
+          -0.03604478884349088
+        ],
+        [
+          -0.023465277401359966,
+          -0.012283017846425003,
+          0.3159776729144287,
+          0.002608428596080418
+        ],
+        [
+          -0.017723177948897204,
+          -0.013417615874976353,
+          -0.03008662691455189,
+          0.5960407258893312
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            407.4378708052212,
+            -35.82657805153392,
+            11.73645766886509,
+            -66.68036116617435
+          ],
+          "white_errors_ppm": [
+            4.0967542953084894,
+            4.391643380170925,
+            5.305240109786748,
+            3.5011919970299523
+          ],
+          "sector_cluster_errors_ppm": [
+            56.015649618718044,
+            29.716473761519683,
+            37.91553767527329,
+            47.31652158748578
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              3137.7530022069873,
+              -873.8230573422585,
+              427.9796164374354,
+              -684.1311113068797
+            ],
+            [
+              -873.8230573422587,
+              883.0688128190877,
+              -266.7304925865007,
+              405.185204939969
+            ],
+            [
+              427.9796164374354,
+              -266.7304925865007,
+              1437.5879972050682,
+              -371.99573049925056
+            ],
+            [
+              -684.1311113068799,
+              405.18520493996897,
+              -371.99573049925044,
+              2238.853215139008
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            55.63064446671892,
+            29.762507993905007,
+            43.35697281795554,
+            46.65859285327709
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 352.6372442443618,
+              "median": 409.30942461673646,
+              "p84": 462.6911159449803
+            },
+            {
+              "p16": -59.59713936962087,
+              "median": -32.96725740821897,
+              "p84": -1.8447011328211242
+            },
+            {
+              "p16": -31.481899790676316,
+              "median": 10.130873884065602,
+              "p84": 48.280615233623564
+            },
+            {
+              "p16": -111.92625025505247,
+              "median": -67.51276658069116,
+              "p84": -19.57967086989059
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            537.4064239649152,
+            40.41424783163717,
+            151.06221922765607,
+            10.545618644292299
+          ],
+          "white_errors_ppm": [
+            4.934021147689963,
+            3.752457130936831,
+            5.154167937244518,
+            3.052823138339899
+          ],
+          "sector_cluster_errors_ppm": [
+            90.5646553933357,
+            46.70608738455157,
+            55.618825122530296,
+            40.310810943453724
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              8201.95680651365,
+              -584.0774206742485,
+              3007.588068164114,
+              -802.2337863564679
+            ],
+            [
+              -584.077420674248,
+              2181.4585987733676,
+              -638.3702536192284,
+              -455.2338619628637
+            ],
+            [
+              3007.5880681641133,
+              -638.3702536192285,
+              3093.4537080106074,
+              -49.680915483902396
+            ],
+            [
+              -802.2337863564682,
+              -455.2338619628636,
+              -49.68091548390236,
+              1624.9614789188684
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            96.38097171072918,
+            46.298266629461025,
+            59.04605637330385,
+            42.12862329527907
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 438.92716481532244,
+              "median": 535.7083085837389,
+              "p84": 624.1982117918144
+            },
+            {
+              "p16": -4.49108465282021,
+              "median": 39.3122614215613,
+              "p84": 85.91941556228566
+            },
+            {
+              "p16": 96.2128433842866,
+              "median": 147.80376556389422,
+              "p84": 207.1944556347058
+            },
+            {
+              "p16": -35.349015910448664,
+              "median": 4.672302016323848,
+              "p84": 46.98681983943826
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            426.04266985368446,
+            97.457461158212,
+            -11.067822048712507,
+            -46.065387691189414
+          ],
+          "white_errors_ppm": [
+            6.276021864809078,
+            5.826540372515329,
+            7.64662621601964,
+            4.957729717460952
+          ],
+          "sector_cluster_errors_ppm": [
+            103.6038815793252,
+            103.30358925222586,
+            184.65555164763907,
+            76.4940572045463
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              10733.76427830284,
+              4292.42372320934,
+              -2581.839816745771,
+              2783.1846055987044
+            ],
+            [
+              4292.423723209341,
+              10671.631552392593,
+              2149.8623482373096,
+              2703.655996242624
+            ],
+            [
+              -2581.8398167457694,
+              2149.862348237306,
+              34097.6727542939,
+              -6457.552209933612
+            ],
+            [
+              2783.184605598704,
+              2703.655996242624,
+              -6457.552209933611,
+              5851.3407876124
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            121.95289812394125,
+            110.36419885954392,
+            190.98872339720154,
+            92.75145106950747
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 329.57597463120055,
+              "median": 424.9687539582737,
+              "p84": 526.2554420279337
+            },
+            {
+              "p16": 5.645306347364619,
+              "median": 105.26647860841597,
+              "p84": 219.40563985337718
+            },
+            {
+              "p16": -209.38566088583633,
+              "median": -15.347985599350949,
+              "p84": 161.1084734088583
+            },
+            {
+              "p16": -120.3134493490035,
+              "median": -41.034738398711994,
+              "p84": 44.66252325860467
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            512.0178162625492,
+            -14.27085530473795,
+            241.595681107355,
+            73.43487979915382
+          ],
+          "white_errors_ppm": [
+            5.5540439049911825,
+            5.765636276438274,
+            6.546324717815553,
+            4.6964772106160355
+          ],
+          "sector_cluster_errors_ppm": [
+            70.95925203821675,
+            92.66499943171378,
+            50.6428860788901,
+            44.28735250912435
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              5035.215449823168,
+              1015.820886030449,
+              -868.6157963147626,
+              -1781.742401175111
+            ],
+            [
+              1015.820886030449,
+              8586.802119679514,
+              -2512.670619907329,
+              -1461.7133890112339
+            ],
+            [
+              -868.6157963147629,
+              -2512.67061990733,
+              2564.7019103994407,
+              -459.3049979204854
+            ],
+            [
+              -1781.7424011751116,
+              -1461.7133890112339,
+              -459.3049979204856,
+              1961.3695922674424
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            80.42230074838942,
+            94.64103854680647,
+            58.32123803473082,
+            50.06181474022947
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 443.7708527693419,
+              "median": 524.0548855805985,
+              "p84": 595.0813963635471
+            },
+            {
+              "p16": -90.01730491912261,
+              "median": -1.434262035415623,
+              "p84": 98.12123784231564
+            },
+            {
+              "p16": 189.3801769718265,
+              "median": 240.45602339992533,
+              "p84": 293.6974950814875
+            },
+            {
+              "p16": 41.42177022408723,
+              "median": 84.73013014002649,
+              "p84": 132.65822513717478
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            491.6571196023755,
+            36.54599396017823,
+            129.31568295221712,
+            6.073379337966646
+          ],
+          "white_errors_ppm": [
+            3.098534647781743,
+            2.6958756971795594,
+            3.4682687419594425,
+            2.2416772325591405
+          ],
+          "sector_cluster_errors_ppm": [
+            51.79884057882768,
+            39.902401612291584,
+            54.411925691914945,
+            30.89506294442672
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              2683.119885310805,
+              305.04332062329325,
+              1097.805441851174,
+              0.4291321288675846
+            ],
+            [
+              305.0433206232935,
+              1592.20165442861,
+              -33.795960256971526,
+              -79.00520694367907
+            ],
+            [
+              1097.8054418511726,
+              -33.79596025697164,
+              2960.6576575024733,
+              270.3950936787075
+            ],
+            [
+              0.429132128867544,
+              -79.00520694367914,
+              270.3950936787074,
+              954.504914340089
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            52.31284703714866,
+            39.72734151243174,
+            55.2861573729312,
+            31.42744442845516
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 439.3252146086752,
+              "median": 490.63282972863243,
+              "p84": 541.5729341396714
+            },
+            {
+              "p16": -2.0130273327858625,
+              "median": 37.411260956625796,
+              "p84": 78.72216534022051
+            },
+            {
+              "p16": 72.98110504865782,
+              "median": 131.07873771546514,
+              "p84": 182.03506232324096
+            },
+            {
+              "p16": -25.619994393672393,
+              "median": 5.417284413353682,
+              "p84": 37.72798509500143
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            438.52563597996186,
+            -8.001543995935243,
+            74.02444520151846,
+            -32.96287894375172
+          ],
+          "white_errors_ppm": [
+            2.8270650923628393,
+            2.928121876713926,
+            3.458350845496532,
+            2.399787743191035
+          ],
+          "sector_cluster_errors_ppm": [
+            39.85825089085902,
+            41.442240484493524,
+            54.80080133882612,
+            33.33578496745179
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              1588.680164078664,
+              183.5454129075914,
+              754.1191754554462,
+              12.457556830134092
+            ],
+            [
+              183.5454129075915,
+              1717.4592963745943,
+              227.24154676661536,
+              286.13037090008834
+            ],
+            [
+              754.1191754554461,
+              227.24154676661558,
+              3003.127827377487,
+              281.7122201570706
+            ],
+            [
+              12.457556830134164,
+              286.1303709000883,
+              281.71222015707065,
+              1111.2745593961845
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            40.17460616809381,
+            41.4900417832922,
+            55.3295085500343,
+            34.331104925372856
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 400.305998859122,
+              "median": 439.1703625096891,
+              "p84": 479.5507889129063
+            },
+            {
+              "p16": -45.27647750480411,
+              "median": -6.500716992648508,
+              "p84": 37.558936327814024
+            },
+            {
+              "p16": 18.66838606724558,
+              "median": 75.07101704628634,
+              "p84": 125.94477788242357
+            },
+            {
+              "p16": -66.97896633237784,
+              "median": -33.14409010900805,
+              "p84": 0.9693286701489131
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            486.22804861422526,
+            -0.778138464206279,
+            123.24175897550913,
+            -7.569077847812185
+          ],
+          "white_errors_ppm": [
+            2.7020564246595793,
+            2.5321633517470836,
+            3.166630258882441,
+            2.0519693890934496
+          ],
+          "sector_cluster_errors_ppm": [
+            43.371246646113406,
+            31.079199003566348,
+            35.56618555318867,
+            27.64857140585866
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              1881.0650356380036,
+              32.744709422673814,
+              759.9356009112084,
+              -102.85583493125911
+            ],
+            [
+              32.74470942267379,
+              965.9166107032795,
+              -192.05849295665774,
+              -18.481614355700504
+            ],
+            [
+              759.9356009112083,
+              -192.05849295665766,
+              1264.9535548038464,
+              194.239426120297
+            ],
+            [
+              -102.8558349312591,
+              -18.481614355700447,
+              194.23942612029703,
+              764.4435007848651
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            44.1238460755616,
+            30.463111819182448,
+            35.64321040627353,
+            27.823486543856323
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 442.6501294547304,
+              "median": 485.9558504691379,
+              "p84": 528.580532759419
+            },
+            {
+              "p16": -30.256447744928717,
+              "median": -0.8116355557694583,
+              "p84": 30.00801816577765
+            },
+            {
+              "p16": 86.85495319565781,
+              "median": 121.59212519073114,
+              "p84": 157.7196449382514
+            },
+            {
+              "p16": -35.7272314044577,
+              "median": -8.79291341001462,
+              "p84": 20.27671381509548
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            450.41508651960294,
+            29.007033852632517,
+            67.24989423982326,
+            -30.568599272835947
+          ],
+          "white_errors_ppm": [
+            2.7318543209656942,
+            2.5195981935572136,
+            3.2287155351883525,
+            2.0754496997283853
+          ],
+          "sector_cluster_errors_ppm": [
+            46.99416587755786,
+            31.42983462695267,
+            49.494374042216386,
+            29.32262598990964
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              2208.4516265274237,
+              18.383985365886275,
+              1154.9136400860045,
+              50.02643130521178
+            ],
+            [
+              18.38398536588616,
+              987.834504677593,
+              247.54439985648204,
+              39.25497781332267
+            ],
+            [
+              1154.913640086005,
+              247.54439985648193,
+              2449.693061830823,
+              3.2781347254732243
+            ],
+            [
+              50.026431305211744,
+              39.25497781332258,
+              3.2781347254732265,
+              859.8163949441242
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            46.82255257893527,
+            31.27605030559187,
+            49.64145574484411,
+            29.433925668871208
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 403.616940276256,
+              "median": 449.22382020923067,
+              "p84": 495.7822815255245
+            },
+            {
+              "p16": -0.8177345153338181,
+              "median": 29.59192959091459,
+              "p84": 60.49091210159243
+            },
+            {
+              "p16": 17.781021835938454,
+              "median": 68.81458490214214,
+              "p84": 115.93955799865786
+            },
+            {
+              "p16": -60.60224763102411,
+              "median": -32.4566601016012,
+              "p84": -2.0664749223648804
+            }
+          ]
+        }
+      }
+    },
+    "sap_quadratic_auxiliary": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        506.9741174821191,
+        41.21537133530682,
+        184.5411802505179,
+        -0.7214808843722516
+      ],
+      "white_errors_ppm": [
+        4.382316860196381,
+        2.6303364171824506,
+        4.3789131597220745,
+        2.1980941086491987
+      ],
+      "sector_cluster_errors_ppm": [
+        64.65420933852693,
+        41.32651384272269,
+        66.37679206714046,
+        27.738700739411183
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          4180.166785190063,
+          72.08127556920677,
+          1789.0210378868865,
+          14.399196468268507
+        ],
+        [
+          72.0812755692067,
+          1707.8807463927499,
+          1032.7572356498015,
+          -74.93683647238718
+        ],
+        [
+          1789.0210378868856,
+          1032.7572356498013,
+          4405.8785251244,
+          -128.52451619757954
+        ],
+        [
+          14.399196468268542,
+          -74.93683647238718,
+          -128.5245161975795,
+          769.4355187106105
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        63.97927012889049,
+        40.55476415294046,
+        65.71271527214431,
+        28.392673457752522
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 442.8297583051473,
+          "median": 506.27792233782213,
+          "p84": 566.3812538718768
+        },
+        {
+          "p16": 2.9389712585437957,
+          "median": 43.209350208324224,
+          "p84": 82.34459020951815
+        },
+        {
+          "p16": 120.9090086654286,
+          "median": 185.38501370113477,
+          "p84": 249.310759458971
+        },
+        {
+          "p16": -28.864280979461725,
+          "median": -1.612027321958462,
+          "p84": 26.92668111990471
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": 13166.227400278824,
+      "sectors_with_smaller_fixed_residual": 34,
+      "naive_transfer_median": [
+        [
+          0.07190852900831447,
+          -0.007784419913436676,
+          0.00961481264102491,
+          -0.039643923134989184
+        ],
+        [
+          -0.012979871483476207,
+          0.46210631161798943,
+          -0.019422110459407504,
+          -0.006324971935078594
+        ],
+        [
+          0.004401169142308689,
+          -0.019178006396902755,
+          0.16566013412207078,
+          0.06382105346883407
+        ],
+        [
+          -0.013325017349549724,
+          0.0003930401873620819,
+          0.012807519901775644,
+          0.502979181869555
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            421.6090100889678,
+            -22.123774931316106,
+            -10.851524666138754,
+            -74.24906634832413
+          ],
+          "white_errors_ppm": [
+            7.783555182129978,
+            4.7376828493423595,
+            7.801737698912295,
+            4.050964433918123
+          ],
+          "sector_cluster_errors_ppm": [
+            92.32867512653553,
+            31.528137597544685,
+            60.876719887466635,
+            41.82954434497307
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              8524.584250621341,
+              -2046.8941080586649,
+              3580.9638421328923,
+              -863.9853905391525
+            ],
+            [
+              -2046.8941080586646,
+              994.0234603697108,
+              -494.5246612088716,
+              159.90499885861146
+            ],
+            [
+              3580.9638421328914,
+              -494.5246612088715,
+              3705.9750242570753,
+              -512.064394812012
+            ],
+            [
+              -863.9853905391525,
+              159.90499885861135,
+              -512.064394812012,
+              1749.7107801080685
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            94.53452961443745,
+            31.863215744705563,
+            66.69929004370633,
+            43.10641893285494
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 327.50311966635644,
+              "median": 420.46423239779944,
+              "p84": 511.91717947139017
+            },
+            {
+              "p16": -49.05804841697479,
+              "median": -19.54927723083859,
+              "p84": 12.526100642268583
+            },
+            {
+              "p16": -76.39042362987239,
+              "median": -12.364596598592524,
+              "p84": 50.222247097101985
+            },
+            {
+              "p16": -110.30367596224791,
+              "median": -70.5441174189335,
+              "p84": -27.253207038321754
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            528.1533133625115,
+            83.23416650737285,
+            238.13853274767737,
+            -27.173761266741423
+          ],
+          "white_errors_ppm": [
+            8.163005812259218,
+            4.35363981835916,
+            8.723066565023881,
+            3.778255189867736
+          ],
+          "sector_cluster_errors_ppm": [
+            160.17353641004178,
+            61.704530992049,
+            139.2636982072616,
+            48.33397034810931
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              25655.56176609898,
+              407.6080240615292,
+              2920.819519825061,
+              -1442.1773272633338
+            ],
+            [
+              407.60802406152976,
+              3807.4491449487355,
+              1798.2384331215746,
+              -362.2400083019836
+            ],
+            [
+              2920.8195198250633,
+              1798.238433121575,
+              19394.37763836324,
+              -3937.7829651608517
+            ],
+            [
+              -1442.1773272633345,
+              -362.2400083019836,
+              -3937.7829651608504,
+              2336.1726896119103
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            166.83691105596458,
+            62.44810728988206,
+            138.92646123400905,
+            52.22815421756454
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 342.6511973598633,
+              "median": 520.2098070670454,
+              "p84": 668.6799508020677
+            },
+            {
+              "p16": 20.384423962828706,
+              "median": 77.39903715941594,
+              "p84": 141.73231096276746
+            },
+            {
+              "p16": 93.83095127351528,
+              "median": 235.57316159746847,
+              "p84": 370.19717069609135
+            },
+            {
+              "p16": -80.04673926741418,
+              "median": -28.796494450065605,
+              "p84": 21.900272691730837
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            578.4104524139401,
+            104.2037472859509,
+            241.16499504834198,
+            39.59467453786641
+          ],
+          "white_errors_ppm": [
+            11.447254585220994,
+            7.215369462787172,
+            11.454908554985627,
+            6.2521747600138395
+          ],
+          "sector_cluster_errors_ppm": [
+            144.18712797149806,
+            173.7643216940631,
+            207.2428904857441,
+            107.37249581206325
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              20789.92787266916,
+              19216.846177869138,
+              17350.732806625365,
+              -3331.9086820200696
+            ],
+            [
+              19216.846177869153,
+              30194.039493797853,
+              8396.847958868295,
+              6151.075231903439
+            ],
+            [
+              17350.732806625365,
+              8396.847958868293,
+              42949.61565688613,
+              -13616.556388112127
+            ],
+            [
+              -3331.908682020068,
+              6151.075231903443,
+              -13616.556388112125,
+              11528.852856911539
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            163.79718401671585,
+            164.02175220137153,
+            224.3697786854586,
+            110.5257717070144
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 466.86806040854515,
+              "median": 582.2811417168032,
+              "p84": 798.8046243006249
+            },
+            {
+              "p16": -43.89347832951736,
+              "median": 121.17779838444191,
+              "p84": 296.8541380982214
+            },
+            {
+              "p16": -19.568949774077527,
+              "median": 226.6316875371084,
+              "p84": 415.29693441986177
+            },
+            {
+              "p16": -65.75678092582599,
+              "median": 39.594674537866425,
+              "p84": 148.4531890636303
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            606.3723400200486,
+            64.72626267973811,
+            409.22621578976685,
+            150.81945145657477
+          ],
+          "white_errors_ppm": [
+            10.541220582752533,
+            7.015810636461785,
+            9.715440113809056,
+            5.352327969155001
+          ],
+          "sector_cluster_errors_ppm": [
+            88.52650012841694,
+            125.31813826776752,
+            65.4044542119873,
+            65.68186442155842
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              7836.9412249866045,
+              3863.071614529453,
+              2277.5956877123303,
+              1503.9035450354033
+            ],
+            [
+              3863.071614529452,
+              15704.635778899297,
+              5210.104303157551,
+              168.75355579868554
+            ],
+            [
+              2277.5956877123303,
+              5210.104303157551,
+              4277.742630767943,
+              783.5170984291273
+            ],
+            [
+              1503.903545035403,
+              168.75355579868582,
+              783.5170984291267,
+              4314.107313891982
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            107.75550293469796,
+            125.56177297597748,
+            81.14030977392738,
+            69.90730084596794
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 520.0860828843341,
+              "median": 610.764215650668,
+              "p84": 709.4172414066596
+            },
+            {
+              "p16": -44.23445618798246,
+              "median": 70.38496788043021,
+              "p84": 194.35808064448594
+            },
+            {
+              "p16": 347.2690741883164,
+              "median": 416.12831446941544,
+              "p84": 484.3373453474231
+            },
+            {
+              "p16": 95.29412175518316,
+              "median": 158.79806380673574,
+              "p84": 235.05163243253457
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            533.9098476306131,
+            71.69435483470872,
+            266.81209475715343,
+            25.2879491950645
+          ],
+          "white_errors_ppm": [
+            5.388008245378109,
+            3.179545820244377,
+            5.301446962657246,
+            2.6364421614105145
+          ],
+          "sector_cluster_errors_ppm": [
+            78.00031620931698,
+            58.61310030598464,
+            78.56098974074557,
+            33.90257291493238
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              6084.049328753437,
+              752.7377920610265,
+              2006.3572009026939,
+              -27.598596908752263
+            ],
+            [
+              752.7377920610263,
+              3435.4955274794165,
+              1633.115954143871,
+              -260.68651364631654
+            ],
+            [
+              2006.357200902694,
+              1633.1159541438722,
+              6171.829109045531,
+              -738.694949775427
+            ],
+            [
+              -27.598596908752356,
+              -260.68651364631654,
+              -738.6949497754272,
+              1149.3844502523066
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            81.57802856997189,
+            58.10574649449405,
+            80.77468920074541,
+            35.1324455110954
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 449.1707031458625,
+              "median": 534.119508588069,
+              "p84": 609.3719208141795
+            },
+            {
+              "p16": 15.013147959458127,
+              "median": 72.44241957982409,
+              "p84": 130.76422214993147
+            },
+            {
+              "p16": 181.39852884829352,
+              "median": 264.79023350671025,
+              "p84": 341.31054070304384
+            },
+            {
+              "p16": -8.958591924189644,
+              "median": 25.234081991062556,
+              "p84": 58.70522659861999
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            504.41714902593924,
+            19.994642218088856,
+            168.87510884149825,
+            6.539282343745207
+          ],
+          "white_errors_ppm": [
+            5.402224383311287,
+            3.358077015480152,
+            5.189646285909479,
+            2.8018923119595605
+          ],
+          "sector_cluster_errors_ppm": [
+            61.98428232040814,
+            54.496360281327064,
+            78.0265709370425,
+            38.03877252299072
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              3842.0512547760613,
+              435.64036599770884,
+              2475.0758199008806,
+              255.26983925451665
+            ],
+            [
+              435.6403659977089,
+              2969.853283912202,
+              2034.515341882159,
+              212.90685149357654
+            ],
+            [
+              2475.075819900881,
+              2034.515341882159,
+              6088.145772193325,
+              705.8731063275869
+            ],
+            [
+              255.2698392545168,
+              212.90685149357654,
+              705.8731063275868,
+              1446.9482150558338
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            64.03810418795382,
+            54.62393127608665,
+            78.69955136134385,
+            39.801988074838796
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 445.0112568297733,
+              "median": 502.7485327430506,
+              "p84": 568.5222765094569
+            },
+            {
+              "p16": -29.312052446625128,
+              "median": 24.321717036207332,
+              "p84": 78.70830000694852
+            },
+            {
+              "p16": 89.86193410823337,
+              "median": 171.1258262066262,
+              "p84": 246.2442488851074
+            },
+            {
+              "p16": -30.659838893664944,
+              "median": 6.886337712191497,
+              "p84": 48.08060447461284
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            493.63669937894826,
+            28.068577660243665,
+            168.72057847441724,
+            -5.851715409997574
+          ],
+          "white_errors_ppm": [
+            4.804005683432013,
+            2.874353687065972,
+            4.850980479475445,
+            2.365484625988684
+          ],
+          "sector_cluster_errors_ppm": [
+            74.39192681958758,
+            37.47859163233535,
+            64.00182907314186,
+            28.877736213319636
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              5534.158775930875,
+              -296.04141503777197,
+              1872.1123347406487,
+              116.41306848950805
+            ],
+            [
+              -296.04141503777186,
+              1404.6448307433577,
+              669.3891290757633,
+              -123.87578404444592
+            ],
+            [
+              1872.1123347406474,
+              669.3891290757635,
+              4096.234124707667,
+              146.26127901667408
+            ],
+            [
+              116.4130684895082,
+              -123.87578404444591,
+              146.261279016674,
+              833.9236488060724
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            75.72875089941779,
+            37.12290198765357,
+            64.37811960097187,
+            30.313734968854085
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 409.97612110428486,
+              "median": 489.58429992475,
+              "p84": 561.8706856450722
+            },
+            {
+              "p16": -8.759550563645478,
+              "median": 25.472562188980817,
+              "p84": 65.19197452075268
+            },
+            {
+              "p16": 104.63340508207229,
+              "median": 167.1696074304602,
+              "p84": 230.89299944986087
+            },
+            {
+              "p16": -36.25971684946923,
+              "median": -6.648701865061152,
+              "p84": 24.871280390177958
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            502.6030416356444,
+            46.92082377357388,
+            144.99561718624062,
+            -24.580113472451934
+          ],
+          "white_errors_ppm": [
+            4.845743071234693,
+            2.8519725945750474,
+            5.007274627807353,
+            2.4586527032727465
+          ],
+          "sector_cluster_errors_ppm": [
+            79.45113137454139,
+            43.46147594497937,
+            83.62975631640458,
+            31.013980750380124
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              6312.482276694635,
+              44.113531798168346,
+              2998.667818940544,
+              -249.91881560285273
+            ],
+            [
+              44.11353179816839,
+              1888.89989131602,
+              1293.0145801652543,
+              -52.64022709864514
+            ],
+            [
+              2998.667818940544,
+              1293.0145801652545,
+              6993.936141541212,
+              -857.977771871198
+            ],
+            [
+              -249.91881560285273,
+              -52.64022709864522,
+              -857.9777718711981,
+              961.867001984949
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            80.8041242373161,
+            42.93021740159816,
+            84.88120021972554,
+            32.33379618353142
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 413.9452263464914,
+              "median": 498.62450941505324,
+              "p84": 576.4825179525898
+            },
+            {
+              "p16": 3.7653326148203696,
+              "median": 46.69415718346195,
+              "p84": 89.91936341558946
+            },
+            {
+              "p16": 58.17568253353324,
+              "median": 143.48502880239528,
+              "p84": 226.40009205584798
+            },
+            {
+              "p16": -57.70892429727281,
+              "median": -26.24277111589614,
+              "p84": 6.65657983859996
+            }
+          ]
+        }
+      }
+    },
+    "pdc_linear": {
+      "sectors": 40,
+      "coefficients_ppm": [
+        17.63757140239228,
+        11.71866315087897,
+        2.7254953220932077,
+        17.37450419279838
+      ],
+      "white_errors_ppm": [
+        1.7125147039567146,
+        1.8668317653232023,
+        1.9852125585333082,
+        1.5215891127696015
+      ],
+      "sector_cluster_errors_ppm": [
+        6.74732099381431,
+        11.643379566205947,
+        6.268845396722783,
+        6.979202978727378
+      ],
+      "sector_cluster_covariance_ppm2": [
+        [
+          45.52634059356733,
+          -16.722621794613215,
+          -18.83569239736149,
+          12.37790050815442
+        ],
+        [
+          -16.722621794613204,
+          135.56828772274218,
+          17.223574853994158,
+          5.155363672465941
+        ],
+        [
+          -18.835692397361488,
+          17.22357485399416,
+          39.29842260801243,
+          -3.6621378068156276
+        ],
+        [
+          12.37790050815442,
+          5.155363672465939,
+          -3.6621378068156267,
+          48.70927421827711
+        ]
+      ],
+      "sector_bootstrap_std_ppm": [
+        6.610345181713137,
+        11.332692696022898,
+        6.225706274679298,
+        6.995049841548599
+      ],
+      "sector_bootstrap_quantiles_ppm": [
+        {
+          "p16": 11.319863550395493,
+          "median": 17.971957293741724,
+          "p84": 24.292785858690948
+        },
+        {
+          "p16": 0.540632435011892,
+          "median": 10.825401676851829,
+          "p84": 22.739040476913434
+        },
+        {
+          "p16": -3.5971810039574894,
+          "median": 2.494300307770573,
+          "p84": 8.759632579950356
+        },
+        {
+          "p16": 10.140244086044275,
+          "median": 17.075878534516335,
+          "p84": 24.026173099878257
+        }
+      ],
+      "fixed_reference_amplitudes_ppm": [
+        421.50153178148156,
+        48.13151055995644
+      ],
+      "delta_white_chi2": -56087.7229984189,
+      "sectors_with_smaller_fixed_residual": 0,
+      "naive_transfer_median": [
+        [
+          0.7547106985844134,
+          -0.009213206966119585,
+          0.004577716345303167,
+          0.003937626292672328
+        ],
+        [
+          -0.02174960137286195,
+          0.8766098680474783,
+          0.005603329389417008,
+          0.006606745639557156
+        ],
+        [
+          0.0033376206949934104,
+          0.010850547395541473,
+          0.8063618770537271,
+          0.0314766679182067
+        ],
+        [
+          -0.0015379907969671788,
+          0.003987260354458085,
+          0.013195745111801736,
+          0.9511601671999137
+        ]
+      ],
+      "metric_scope": "White chi-square improvement is descriptive only; not a calibrated likelihood-ratio significance.",
+      "seasons": {
+        "S1-13": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            7.74508147955986,
+            5.842149581546216,
+            -4.1765872426818405,
+            0.719752421703352
+          ],
+          "white_errors_ppm": [
+            3.095414008290877,
+            3.419579390871669,
+            3.709396167936569,
+            2.785181936804798
+          ],
+          "sector_cluster_errors_ppm": [
+            7.639866823408859,
+            13.977783566355827,
+            12.46989398419757,
+            11.617540976775247
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              58.367565079423365,
+              -15.415853909717628,
+              -8.371691106504622,
+              5.5105131258582185
+            ],
+            [
+              -15.415853909717635,
+              195.37843342788702,
+              -7.210798618795057,
+              49.61102081224874
+            ],
+            [
+              -8.371691106504619,
+              -7.210798618795065,
+              155.49825597712675,
+              -53.440978073752966
+            ],
+            [
+              5.510513125858213,
+              49.61102081224876,
+              -53.44097807375295,
+              134.96725834705197
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            7.603397321111267,
+            13.666998023095372,
+            12.136172207850795,
+            11.223278592359277
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 0.9477839392356295,
+              "median": 8.089132346125165,
+              "p84": 15.810708743482909
+            },
+            {
+              "p16": -7.686854586160903,
+              "median": 5.575060771849989,
+              "p84": 19.505290081271234
+            },
+            {
+              "p16": -16.936580689517225,
+              "median": -4.768078099345156,
+              "p84": 7.51935538703762
+            },
+            {
+              "p16": -10.72417622266948,
+              "median": 1.1943200653399435,
+              "p84": 11.496238017704869
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 13,
+          "coefficients_ppm": [
+            12.48288609058895,
+            18.94470405078645,
+            18.239220338186446,
+            18.672713565424537
+          ],
+          "white_errors_ppm": [
+            2.9184540410146673,
+            3.2007268361819508,
+            3.3664551179987976,
+            2.602419052429026
+          ],
+          "sector_cluster_errors_ppm": [
+            16.70987886062376,
+            22.865543128127,
+            11.404523549439261,
+            10.957639551191589
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              279.22005153672086,
+              -245.42918719774045,
+              -133.95641654332218,
+              50.42083162703656
+            ],
+            [
+              -245.42918719774045,
+              522.833062544236,
+              223.03602302117028,
+              54.52213629961454
+            ],
+            [
+              -133.95641654332215,
+              223.03602302117028,
+              130.0631573897147,
+              14.599039599132942
+            ],
+            [
+              50.420831627036556,
+              54.52213629961452,
+              14.599039599132935,
+              120.06986453383819
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            15.666065237826041,
+            21.54003295686261,
+            11.017703422628156,
+            10.686572329580109
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": -3.548795188408226,
+              "median": 13.913276652824493,
+              "p84": 29.289722452190027
+            },
+            {
+              "p16": -2.745995304119601,
+              "median": 17.3910297747725,
+              "p84": 40.77235775702262
+            },
+            {
+              "p16": 8.430929643696539,
+              "median": 18.527626434079217,
+              "p84": 30.111095073019403
+            },
+            {
+              "p16": 7.454698834583629,
+              "median": 18.216312660385313,
+              "p84": 29.034408338153494
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            45.3349212156765,
+            62.633332432457976,
+            -13.213032933793695,
+            45.028977401861155
+          ],
+          "white_errors_ppm": [
+            4.3041749560905656,
+            4.467000328647914,
+            4.834200858521222,
+            3.789874933734084
+          ],
+          "sector_cluster_errors_ppm": [
+            17.117159792173624,
+            37.68040277069948,
+            13.148768904827874,
+            19.868441218265637
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              292.99715935080536,
+              41.7970304713476,
+              -51.81940321374734,
+              282.5754329576865
+            ],
+            [
+              41.797030471347675,
+              1419.812752962137,
+              -10.051777985076248,
+              -146.6774889814299
+            ],
+            [
+              -51.81940321374736,
+              -10.05177798507623,
+              172.8901237125684,
+              -60.0072736038027
+            ],
+            [
+              282.5754329576865,
+              -146.6774889814299,
+              -60.00727360380271,
+              394.7549564436769
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            17.811360876428292,
+            35.018594326724276,
+            13.526276565644292,
+            19.353838308629825
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 27.1870780814939,
+              "median": 43.09242670896147,
+              "p84": 62.387509348366514
+            },
+            {
+              "p16": 26.813953014415524,
+              "median": 62.63333243245798,
+              "p84": 98.30481487552792
+            },
+            {
+              "p16": -24.564880058464112,
+              "median": -13.213032933793697,
+              "p84": 0.21888139985968247
+            },
+            {
+              "p16": 25.04604395791803,
+              "median": 43.77480430045775,
+              "p84": 63.373366756914834
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 7,
+          "coefficients_ppm": [
+            30.64971303337381,
+            -36.82588031316275,
+            2.2563425817068476,
+            25.006806299766136
+          ],
+          "white_errors_ppm": [
+            4.0236140722196145,
+            4.379356815120999,
+            4.619425674223179,
+            3.5593161531631834
+          ],
+          "sector_cluster_errors_ppm": [
+            7.91619335807308,
+            14.544311742375553,
+            14.668728906053211,
+            20.10883813559038
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              62.66611728240036,
+              68.30639154379118,
+              7.7824836574879015,
+              -118.25771513270526
+            ],
+            [
+              68.30639154379118,
+              211.53700405940342,
+              22.25302950685561,
+              -169.69264422037452
+            ],
+            [
+              7.782483657487897,
+              22.253029506855597,
+              215.171607719281,
+              27.920247428999716
+            ],
+            [
+              -118.25771513270529,
+              -169.6926442203745,
+              27.920247428999716,
+              404.36537116337394
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            7.722845552483292,
+            13.306832584285843,
+            13.792255064360333,
+            18.48325365651699
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 24.57078742547509,
+              "median": 31.513013434797493,
+              "p84": 39.33095681750087
+            },
+            {
+              "p16": -49.45783884569466,
+              "median": -36.877660265003115,
+              "p84": -23.095489885533222
+            },
+            {
+              "p16": -12.76164538580722,
+              "median": 1.1016261351494343,
+              "p84": 13.792445205297645
+            },
+            {
+              "p16": 6.129560963464463,
+              "median": 25.872415227043643,
+              "p84": 42.80258862459272
+            }
+          ]
+        }
+      },
+      "leave_one_season_out": {
+        "S1-13": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            23.075014046960984,
+            14.334024159062585,
+            7.28896017503534,
+            25.668864738884327
+          ],
+          "white_errors_ppm": [
+            2.0609303030564394,
+            2.2302079857264667,
+            2.361739600298303,
+            1.8288844880417576
+          ],
+          "sector_cluster_errors_ppm": [
+            9.108918895373353,
+            15.82500663386591,
+            7.629785226028451,
+            8.410936792454681
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              82.9724034424897,
+              -38.47037318791359,
+              -38.55388719668153,
+              19.248264095457404
+            ],
+            [
+              -38.47037318791361,
+              250.43083496190005,
+              38.9811802406022,
+              1.564067886189697
+            ],
+            [
+              -38.553887196681536,
+              38.98118024060219,
+              58.21362259532203,
+              -1.3690403111659335
+            ],
+            [
+              19.24826409545741,
+              1.5640678861896928,
+              -1.3690403111659322,
+              70.74385772666784
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            9.006697877908755,
+            15.74970264489364,
+            7.5318490629931585,
+            8.456694695338328
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 14.327207920980195,
+              "median": 24.122599890782773,
+              "p84": 32.57961599907786
+            },
+            {
+              "p16": -1.4574775314434496,
+              "median": 13.070663028640073,
+              "p84": 30.17008737330468
+            },
+            {
+              "p16": -0.5744904792780705,
+              "median": 7.035682234298543,
+              "p84": 14.75204395316582
+            },
+            {
+              "p16": 16.92430692374676,
+              "median": 25.38904380716363,
+              "p84": 34.053173826662324
+            }
+          ]
+        },
+        "S27-39": {
+          "sectors": 27,
+          "coefficients_ppm": [
+            20.296787936891757,
+            8.693320191252509,
+            -5.453321745878306,
+            17.49177424558399
+          ],
+          "white_errors_ppm": [
+            2.119181086019786,
+            2.3033213990181793,
+            2.468515879487143,
+            1.88233782646854
+          ],
+          "sector_cluster_errors_ppm": [
+            6.0805637272149395,
+            14.150104235174657,
+            7.658905718002039,
+            9.329481875666971
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              36.97325524072203,
+              23.35881590595229,
+              -10.989360345961284,
+              15.04733925624733
+            ],
+            [
+              23.35881590595229,
+              200.2254498663078,
+              -17.055013630231,
+              3.472784574567266
+            ],
+            [
+              -10.98936034596129,
+              -17.055013630231002,
+              58.65883679724433,
+              -13.187471361712909
+            ],
+            [
+              15.047339256247312,
+              3.4727845745672665,
+              -13.18747136171291,
+              87.0392320683985
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            6.086873598999942,
+            13.930783137612929,
+            7.576331597464879,
+            9.462628509955536
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 14.634273083702261,
+              "median": 20.430305494108286,
+              "p84": 26.39923941102764
+            },
+            {
+              "p16": -4.981804502871617,
+              "median": 8.267458027645581,
+              "p84": 22.646247814619073
+            },
+            {
+              "p16": -13.216334374088401,
+              "median": -5.735149297898292,
+              "p84": 1.9162010414119819
+            },
+            {
+              "p16": 8.068191455140061,
+              "median": 17.786995927227665,
+              "p84": 26.53371306049172
+            }
+          ]
+        },
+        "S61-69": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            14.67801218856639,
+            1.4566946711259137,
+            5.204452667311162,
+            12.735075213802933
+          ],
+          "white_errors_ppm": [
+            1.8744863753417789,
+            2.0587093997477424,
+            2.180743530122404,
+            1.6664956577905952
+          ],
+          "sector_cluster_errors_ppm": [
+            7.785308511869095,
+            11.057812906262047,
+            6.780020133748085,
+            7.439545502654676
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              60.61102862498138,
+              -40.25788184227396,
+              -23.01641009002532,
+              6.584424607281918
+            ],
+            [
+              -40.257881842273946,
+              122.27522626989548,
+              35.29975863658856,
+              3.5729681363894383
+            ],
+            [
+              -23.01641009002532,
+              35.29975863658855,
+              45.9686730140294,
+              -0.962501701825825
+            ],
+            [
+              6.5844246072819175,
+              3.5729681363894397,
+              -0.9625017018258258,
+              55.346837286069416
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            7.809851504401165,
+            11.02352073253132,
+            6.824748433628574,
+            7.390598898990551
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 6.808439465696296,
+              "median": 15.140076969454974,
+              "p84": 22.367954627850846
+            },
+            {
+              "p16": -9.279799321937194,
+              "median": 1.5582030472449748,
+              "p84": 12.925691733462667
+            },
+            {
+              "p16": -1.2383853387830641,
+              "median": 5.409210448956891,
+              "p84": 12.13338677759548
+            },
+            {
+              "p16": 5.201087707829979,
+              "median": 12.97260603264261,
+              "p84": 19.92607130739535
+            }
+          ]
+        },
+        "S87-96": {
+          "sectors": 33,
+          "coefficients_ppm": [
+            14.576828668946513,
+            22.553272322925835,
+            3.2594978328987523,
+            15.55774783571604
+          ],
+          "white_errors_ppm": [
+            1.8926125959464186,
+            2.063817339007523,
+            2.2014539512125326,
+            1.6853131029003028
+          ],
+          "sector_cluster_errors_ppm": [
+            7.755797440828166,
+            13.236953944289969,
+            7.147508195772675,
+            7.419233520883243
+          ],
+          "sector_cluster_covariance_ppm2": [
+            [
+              60.15239394315673,
+              -22.705241045502248,
+              -27.158195278625215,
+              23.995603006482913
+            ],
+            [
+              -22.70524104550224,
+              175.21694972325378,
+              25.707181474402162,
+              16.720212702533132
+            ],
+            [
+              -27.158195278625218,
+              25.707181474402145,
+              51.08687340863756,
+              -7.295887017518462
+            ],
+            [
+              23.99560300648291,
+              16.72021270253313,
+              -7.295887017518461,
+              55.04502603739756
+            ]
+          ],
+          "sector_bootstrap_std_ppm": [
+            7.837594860850714,
+            13.187811429693154,
+            7.264387164268067,
+            7.33106967440744
+          ],
+          "sector_bootstrap_quantiles_ppm": [
+            {
+              "p16": 6.706605549252746,
+              "median": 14.853346690157224,
+              "p84": 22.161152639322225
+            },
+            {
+              "p16": 9.552037764947425,
+              "median": 22.45550524569329,
+              "p84": 35.693960014921345
+            },
+            {
+              "p16": -3.576250959049737,
+              "median": 3.257529977134314,
+              "p84": 10.738173276199818
+            },
+            {
+              "p16": 8.192868768832462,
+              "median": 15.673421668067114,
+              "p84": 22.605954674098466
+            }
+          ]
+        }
+      }
+    }
+  },
+  "count_level_injection_checks": [
+    {
+      "injected_beam_ppm": 420.0,
+      "injected_ellip_ppm": 0.0,
+      "recovered_coefficients_ppm": [
+        420.01467896091935,
+        0.021678434669720303,
+        0.07058739510696332,
+        -0.014286321469497931
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07058739510696332
+    },
+    {
+      "injected_beam_ppm": 0.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        0.00010471256417776686,
+        50.000042303828124,
+        0.00016749918235259287,
+        0.0023352767676336067
+      ],
+      "max_absolute_coefficient_error_ppm": 0.0023352767676336067
+    },
+    {
+      "injected_beam_ppm": 420.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        420.01478367348363,
+        50.02172073849787,
+        0.07075489428932569,
+        -0.011951044701876246
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07075489428932569
+    },
+    {
+      "injected_beam_ppm": -420.0,
+      "injected_ellip_ppm": 50.0,
+      "recovered_coefficients_ppm": [
+        -420.01457424835513,
+        49.97836386915842,
+        -0.07041989592460363,
+        0.016621598237164026
+      ],
+      "max_absolute_coefficient_error_ppm": 0.07041989592460363
+    }
+  ],
+  "injection_scope": "Added SAP counts using frozen original normalization before masking/binning/projection. Does not validate pixel extraction, PDC, or astrophysical systematic assumptions.",
+  "limitations": [
+    "SAP and PDCSAP share the same observations; this is a held-out-phase check, not an independent mission.",
+    "Main figure projects both data and fixed predictions using the same operator; no fitted orbital component is removed or restored.",
+    "Ellipsoidal curve uses the leading circular equilibrium-tide harmonic; eccentricity is retained in beaming.",
+    "Theory bands condition on CK04 logg/metallicity/extinction and alpha=1.3; sensitivity folds use blackbody, alpha=1.2/1.6 and residual third light separately.",
+    "CROWDSAP is applied once to SAP predictions; its uncertainty is not calibrated here.",
+    "No CBV retrieval or pixel-level extraction is included. Available background and centroid regressors are sensitivity cases.",
+    "Sector bootstrap assumes independent sectors; stellar variability and shared systematic errors remain uncalibrated.",
+    "Free-amplitude diagnostics are separate and never used to tune the fixed prediction or its display."
+  ],
+  "versions": {
+    "numpy": "2.1.0",
+    "scipy": "1.17.1",
+    "astropy": "7.0.1",
+    "matplotlib": "3.10.1"
+  },
+  "code_sha256": {
+    "test_phasecheck.py": "a1e759a72e69623fcd9556b7e0e371e3f0816b7df21b713c69fdc8795924f705",
+    "validate.py": "88fc03178e480b23f098b0e0df217e3198365b03394ecf6501a5e5f9b19f695a",
+    "inputs.py": "0797d4fcffe3f97329cc9c1503612ac80862485ffa41e090075a58b92ee94597",
+    "__init__.py": "636e15f4f2d5a7fcebed3d68d87b53c2c059a6286537deed669387286bfb5344",
+    "prepare_secondary.py": "7425d90f6c75195a49cf9c48a312dce253178b9918b496a7fe91038eb7f9b0e3",
+    "run.py": "7668bbbc55321bc1c6f827bf2c63cc8305db24aad6ff9db641ac008bb39cdfda",
+    "core.py": "72a33d40a1b63578e4df9fc64d4afd097cc72411518a413276216ee96248dfa8"
+  },
+  "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+  "input_manifest": {
+    "created_utc": "2026-12-08T04:02:40.232397+00:00",
+    "copy_method": "Physical copies, distinct inodes, hashes verified before and after copying",
+    "target": "SLB6 / TIC 382044802",
+    "files": [
+      {
+        "source": "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz",
+        "snapshot": "posterior.npz",
+        "sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+        "bytes": 2789915
+      },
+      {
+        "source": "results/compact_pilot_20261207/tic382044802/phasecheck_secondary_inputs_20261209/derived.npz",
+        "snapshot": "derived.npz",
+        "sha256": "df6d89c35e35f914bfdce3d8987b2eaf20a034787ebc366f10820567bec31573",
+        "bytes": 279380
+      },
+      {
+        "source": "results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json",
+        "snapshot": "fit_definition.json",
+        "sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6",
+        "bytes": 36434
+      },
+      {
+        "source": "results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json",
+        "snapshot": "fiducial_manifest.json",
+        "sha256": "f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6",
+        "bytes": 36434
+      },
+      {
+        "source": "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_summary.json",
+        "snapshot": "sampling_summary.json",
+        "sha256": "2f3a73219652204627be6dd3c6b9e5af9d91bbfa4423273cdabd108840b5029e",
+        "bytes": 8124
+      },
+      {
+        "source": "data/raw/wd_model/tess_response.xml",
+        "snapshot": "tess_response.xml",
+        "sha256": "be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038",
+        "bytes": 54876
+      },
+      {
+        "source": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+        "snapshot": "sed_summary.json",
+        "sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+        "bytes": 16526
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_6000.fits",
+        "snapshot": "atmosphere/ckm05_6000.fits",
+        "sha256": "bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_6250.fits",
+        "snapshot": "atmosphere/ckm05_6250.fits",
+        "sha256": "b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_6500.fits",
+        "snapshot": "atmosphere/ckm05_6500.fits",
+        "sha256": "245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_6750.fits",
+        "snapshot": "atmosphere/ckm05_6750.fits",
+        "sha256": "64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_7000.fits",
+        "snapshot": "atmosphere/ckm05_7000.fits",
+        "sha256": "28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckm05_7250.fits",
+        "snapshot": "atmosphere/ckm05_7250.fits",
+        "sha256": "d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_6000.fits",
+        "snapshot": "atmosphere/ckp00_6000.fits",
+        "sha256": "d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_6250.fits",
+        "snapshot": "atmosphere/ckp00_6250.fits",
+        "sha256": "9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_6500.fits",
+        "snapshot": "atmosphere/ckp00_6500.fits",
+        "sha256": "40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_6750.fits",
+        "snapshot": "atmosphere/ckp00_6750.fits",
+        "sha256": "6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_7000.fits",
+        "snapshot": "atmosphere/ckp00_7000.fits",
+        "sha256": "b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/candidate_382044802_sed/ckp00_7250.fits",
+        "snapshot": "atmosphere/ckp00_7250.fits",
+        "sha256": "0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552",
+        "bytes": 69120
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits",
+        "snapshot": "lightcurves/s0001.fits",
+        "sha256": "24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd",
+        "bytes": 2039040
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018234235059-s0002-0000000382044802-0121-s_lc.fits",
+        "snapshot": "lightcurves/s0002.fits",
+        "sha256": "01cac3543fc77e2662c4fb23b41d083646fa0008b1f5632a21306ced0b3c2158",
+        "bytes": 2004480
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits",
+        "snapshot": "lightcurves/s0003.fits",
+        "sha256": "dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c",
+        "bytes": 1998720
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits",
+        "snapshot": "lightcurves/s0004.fits",
+        "sha256": "52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e",
+        "bytes": 1897920
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits",
+        "snapshot": "lightcurves/s0005.fits",
+        "sha256": "3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2",
+        "bytes": 1923840
+      },
+      {
+        "source": "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits",
+        "snapshot": "lightcurves/s0006.fits",
+        "sha256": "47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d",
+        "bytes": 1598400
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits",
+        "snapshot": "lightcurves/s0007.fits",
+        "sha256": "af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221",
+        "bytes": 1791360
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+        "snapshot": "lightcurves/s0008.fits",
+        "sha256": "607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa",
+        "bytes": 1805760
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits",
+        "snapshot": "lightcurves/s0009.fits",
+        "sha256": "c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f",
+        "bytes": 1848960
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019085135100-s0010-0000000382044802-0140-s_lc.fits",
+        "snapshot": "lightcurves/s0010.fits",
+        "sha256": "afdd08b643679bcc3103e330817f654fd878afeec5e4838e0bd845c58cd69e69",
+        "bytes": 1920960
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits",
+        "snapshot": "lightcurves/s0011.fits",
+        "sha256": "29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e",
+        "bytes": 1984320
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+        "snapshot": "lightcurves/s0012.fits",
+        "sha256": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5",
+        "bytes": 2041920
+      },
+      {
+        "source": "data/raw/lightcurves/tess2019169103026-s0013-0000000382044802-0146-s_lc.fits",
+        "snapshot": "lightcurves/s0013.fits",
+        "sha256": "b7919f72b3b0d6206eb35e8ebb75ff0654e7a9c8d5c839d8096781cd35d597a0",
+        "bytes": 2079360
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0027.fits",
+        "sha256": "626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369",
+        "bytes": 380160
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0028.fits",
+        "sha256": "15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1",
+        "bytes": 394560
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0029.fits",
+        "sha256": "f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146",
+        "bytes": 406080
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0030.fits",
+        "sha256": "488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7",
+        "bytes": 423360
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0031.fits",
+        "sha256": "5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c",
+        "bytes": 397440
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0032.fits",
+        "sha256": "bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90",
+        "bytes": 406080
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0033.fits",
+        "sha256": "74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70",
+        "bytes": 403200
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0034.fits",
+        "sha256": "b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee",
+        "bytes": 394560
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0035.fits",
+        "sha256": "dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23",
+        "bytes": 388800
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0036.fits",
+        "sha256": "67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af",
+        "bytes": 391680
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0037_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0037.fits",
+        "sha256": "ea10ea2b08b8b525ba362aa7ac9702289179b91e766093d13b433a0b6d4cd7b1",
+        "bytes": 394560
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0038.fits",
+        "sha256": "7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72",
+        "bytes": 414720
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0039.fits",
+        "sha256": "725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c",
+        "bytes": 432000
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0061.fits",
+        "sha256": "3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613",
+        "bytes": 1128960
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0063.fits",
+        "sha256": "857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8",
+        "bytes": 1177920
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0064.fits",
+        "sha256": "1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751",
+        "bytes": 1192320
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0065_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0065.fits",
+        "sha256": "6aaa7e15160c699056088106b93a9d0c4ccc9d4fe2320fb068f06e284d854f3d",
+        "bytes": 1232640
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0066.fits",
+        "sha256": "953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92",
+        "bytes": 1272960
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0067.fits",
+        "sha256": "52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955",
+        "bytes": 1229760
+      },
+      {
+        "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits",
+        "snapshot": "lightcurves/s0069.fits",
+        "sha256": "41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da",
+        "bytes": 1143360
+      },
+      {
+        "source": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+        "snapshot": "lightcurves/s0087.fits",
+        "sha256": "34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418",
+        "bytes": 1967040
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits",
+        "snapshot": "lightcurves/s0088.fits",
+        "sha256": "fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b",
+        "bytes": 2030400
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits",
+        "snapshot": "lightcurves/s0090.fits",
+        "sha256": "50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b",
+        "bytes": 2041920
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025154050500-s0093-0000000382044802-0290-s_lc.fits",
+        "snapshot": "lightcurves/s0093.fits",
+        "sha256": "d63f771dd3aefaa44687af79c459740c1d63c86f501cc3b3cdd9c7052a2c14e9",
+        "bytes": 1915200
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits",
+        "snapshot": "lightcurves/s0094.fits",
+        "sha256": "4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681",
+        "bytes": 1892160
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+        "snapshot": "lightcurves/s0095.fits",
+        "sha256": "b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe",
+        "bytes": 1846080
+      },
+      {
+        "source": "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits",
+        "snapshot": "lightcurves/s0096.fits",
+        "sha256": "1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a",
+        "bytes": 1877760
+      },
+      {
+        "source": "joint_slb/model.py",
+        "snapshot": "reference/joint_slb/model.py",
+        "sha256": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+        "bytes": 5262
+      }
+    ],
+    "sectors": [
+      {
+        "sector": 1,
+        "path": "lightcurves/s0001.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits",
+        "sha256": "24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd"
+      },
+      {
+        "sector": 2,
+        "path": "lightcurves/s0002.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018234235059-s0002-0000000382044802-0121-s_lc.fits",
+        "sha256": "01cac3543fc77e2662c4fb23b41d083646fa0008b1f5632a21306ced0b3c2158"
+      },
+      {
+        "sector": 3,
+        "path": "lightcurves/s0003.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits",
+        "sha256": "dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c"
+      },
+      {
+        "sector": 4,
+        "path": "lightcurves/s0004.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits",
+        "sha256": "52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e"
+      },
+      {
+        "sector": 5,
+        "path": "lightcurves/s0005.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits",
+        "sha256": "3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2"
+      },
+      {
+        "sector": 6,
+        "path": "lightcurves/s0006.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits",
+        "sha256": "47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d"
+      },
+      {
+        "sector": 7,
+        "path": "lightcurves/s0007.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits",
+        "sha256": "af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221"
+      },
+      {
+        "sector": 8,
+        "path": "lightcurves/s0008.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+        "sha256": "607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa"
+      },
+      {
+        "sector": 9,
+        "path": "lightcurves/s0009.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits",
+        "sha256": "c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f"
+      },
+      {
+        "sector": 10,
+        "path": "lightcurves/s0010.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019085135100-s0010-0000000382044802-0140-s_lc.fits",
+        "sha256": "afdd08b643679bcc3103e330817f654fd878afeec5e4838e0bd845c58cd69e69"
+      },
+      {
+        "sector": 11,
+        "path": "lightcurves/s0011.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits",
+        "sha256": "29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e"
+      },
+      {
+        "sector": 12,
+        "path": "lightcurves/s0012.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+        "sha256": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5"
+      },
+      {
+        "sector": 13,
+        "path": "lightcurves/s0013.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2019169103026-s0013-0000000382044802-0146-s_lc.fits",
+        "sha256": "b7919f72b3b0d6206eb35e8ebb75ff0654e7a9c8d5c839d8096781cd35d597a0"
+      },
+      {
+        "sector": 27,
+        "path": "lightcurves/s0027.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits",
+        "sha256": "626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369"
+      },
+      {
+        "sector": 28,
+        "path": "lightcurves/s0028.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits",
+        "sha256": "15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1"
+      },
+      {
+        "sector": 29,
+        "path": "lightcurves/s0029.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits",
+        "sha256": "f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146"
+      },
+      {
+        "sector": 30,
+        "path": "lightcurves/s0030.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits",
+        "sha256": "488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7"
+      },
+      {
+        "sector": 31,
+        "path": "lightcurves/s0031.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits",
+        "sha256": "5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c"
+      },
+      {
+        "sector": 32,
+        "path": "lightcurves/s0032.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits",
+        "sha256": "bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90"
+      },
+      {
+        "sector": 33,
+        "path": "lightcurves/s0033.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits",
+        "sha256": "74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70"
+      },
+      {
+        "sector": 34,
+        "path": "lightcurves/s0034.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits",
+        "sha256": "b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee"
+      },
+      {
+        "sector": 35,
+        "path": "lightcurves/s0035.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+        "sha256": "dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23"
+      },
+      {
+        "sector": 36,
+        "path": "lightcurves/s0036.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits",
+        "sha256": "67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af"
+      },
+      {
+        "sector": 37,
+        "path": "lightcurves/s0037.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0037_tess_v1_lc.fits",
+        "sha256": "ea10ea2b08b8b525ba362aa7ac9702289179b91e766093d13b433a0b6d4cd7b1"
+      },
+      {
+        "sector": 38,
+        "path": "lightcurves/s0038.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits",
+        "sha256": "7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72"
+      },
+      {
+        "sector": 39,
+        "path": "lightcurves/s0039.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+        "sha256": "725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c"
+      },
+      {
+        "sector": 61,
+        "path": "lightcurves/s0061.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits",
+        "sha256": "3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613"
+      },
+      {
+        "sector": 63,
+        "path": "lightcurves/s0063.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+        "sha256": "857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8"
+      },
+      {
+        "sector": 64,
+        "path": "lightcurves/s0064.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits",
+        "sha256": "1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751"
+      },
+      {
+        "sector": 65,
+        "path": "lightcurves/s0065.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0065_tess_v1_lc.fits",
+        "sha256": "6aaa7e15160c699056088106b93a9d0c4ccc9d4fe2320fb068f06e284d854f3d"
+      },
+      {
+        "sector": 66,
+        "path": "lightcurves/s0066.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits",
+        "sha256": "953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92"
+      },
+      {
+        "sector": 67,
+        "path": "lightcurves/s0067.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits",
+        "sha256": "52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955"
+      },
+      {
+        "sector": 69,
+        "path": "lightcurves/s0069.fits",
+        "provenance": "TESS-SPOC",
+        "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits",
+        "sha256": "41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da"
+      },
+      {
+        "sector": 87,
+        "path": "lightcurves/s0087.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+        "sha256": "34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418"
+      },
+      {
+        "sector": 88,
+        "path": "lightcurves/s0088.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits",
+        "sha256": "fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b"
+      },
+      {
+        "sector": 90,
+        "path": "lightcurves/s0090.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits",
+        "sha256": "50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b"
+      },
+      {
+        "sector": 93,
+        "path": "lightcurves/s0093.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025154050500-s0093-0000000382044802-0290-s_lc.fits",
+        "sha256": "d63f771dd3aefaa44687af79c459740c1d63c86f501cc3b3cdd9c7052a2c14e9"
+      },
+      {
+        "sector": 94,
+        "path": "lightcurves/s0094.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits",
+        "sha256": "4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681"
+      },
+      {
+        "sector": 95,
+        "path": "lightcurves/s0095.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+        "sha256": "b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe"
+      },
+      {
+        "sector": 96,
+        "path": "lightcurves/s0096.fits",
+        "provenance": "SPOC",
+        "original_path": "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits",
+        "sha256": "1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a"
+      }
+    ],
+    "origin": "Secondary-inclusive SLB6 DA posterior; original SAP sectors and spectral assumptions retained.",
+    "posterior_model": "results/runs/slb6_secondary_DA_v4_20261208",
+    "selection": "Exclude all 40 primary and 36 secondary fitted +/-1-day windows before binning; retain uniform primary and secondary conjunction guards.",
+    "wd_spectrum": "DA flux ratio from the joint fit; the negligible WD beaming coefficient retains the blackbody approximation.",
+    "preparation_source_sha256": {
+      "scripts/followup/slb6_phasecheck/prepare_secondary.py": "7425d90f6c75195a49cf9c48a312dce253178b9918b496a7fe91038eb7f9b0e3",
+      "scripts/fitting/analyze_slb6_secondary.py": "7e871667a7283d35b5d400ed450a3503f360aba3c0e17e0363cbc031e0f239de",
+      "slb5_epochs/analyze.py": "af85a35454348c3ee0afafc39558a1990575ef66b971cce0429af4311396e490"
+    },
+    "sampling_source_sha256": {
+      "joint_slb/__init__.py": "35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e",
+      "joint_slb/analyze_nuts.py": "6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c",
+      "joint_slb/check_w3.py": "4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8",
+      "joint_slb/compare_zenodo.py": "1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d",
+      "joint_slb/data.py": "0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2",
+      "joint_slb/fit.py": "376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f",
+      "joint_slb/jax_fit.py": "d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef",
+      "joint_slb/jax_model.py": "956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909",
+      "joint_slb/model.py": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+      "joint_slb/plot_pulsedip.py": "1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431",
+      "joint_slb/test_jax_likelihood.py": "ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00",
+      "joint_slb/test_jax_model.py": "b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa",
+      "joint_slb/test_likelihood.py": "567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322",
+      "joint_slb/test_model.py": "b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed",
+      "joint_slb/wd.py": "a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b",
+      "scripts/common/source_layout.json": "d5b1a80f4bbc683eb72cd8de6691635be3dae967718373addfb06dce7e73e26d",
+      "scripts/common/source_layout.py": "6c75588e6a2c1999aecce03184a758514d9d1741debdc8b3256e035d3b3c5d5e",
+      "scripts/fitting/run_slb6_secondary.py": "edbf463567ea1df4dd021b7ff33bd7577ce292023f3e4f3323da21b791bf7fe9",
+      "slb5_epochs/__init__.py": "456fdc0030f053eeea27beebb552b4033f00d8b256cd9c916815ddf557e53f06",
+      "slb5_epochs/atmosphere.py": "f11de5cb9a685ad5d7ce04ab5e8cfc69931281c2b97924186abec2bd9a50acd6",
+      "slb5_epochs/data.py": "bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede",
+      "slb5_epochs/likelihood.py": "b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432",
+      "slb5_epochs/model.py": "e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1",
+      "slb5_epochs/run.py": "d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1",
+      "slc6/__init__.py": "5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762",
+      "slc6/data.py": "e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377",
+      "slc6/kepler.py": "b4149da1d3545a25a0876d85a86ef9cdc172aa59fbd6aca485f88d2f4658a521",
+      "slc6/likelihood.py": "c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13",
+      "slc6/model.py": "9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8",
+      "slc6/parallel_ou.py": "24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e",
+      "slc6/run.py": "22856c7cdb8e9272a4a55fd32bde08f0a0ce04b2a2972225513d19e839f7e688",
+      "slc6/secondary.py": "c194ec8ed698f268c7b5a05ef7dbc8064b351720e6ac15aeaf14db8863c293d4",
+      "slc6/secondary_checks.py": "bd198e3640f681622f26a5f8466b8d184d1a14098165cc8ad534e54e14ce1692",
+      "slc6/validate.py": "49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a"
+    }
+  }
+}

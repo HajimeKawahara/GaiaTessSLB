@@ -1,0 +1,650 @@
+{
+  "created_utc": "2026-12-08T04:02:40.232397+00:00",
+  "copy_method": "Physical copies, distinct inodes, hashes verified before and after copying",
+  "target": "SLB6 / TIC 382044802",
+  "files": [
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_samples.npz",
+      "snapshot": "posterior.npz",
+      "sha256": "e8408a1aff04327606e9b75ac43b71abfad376c226f0ccc8fb47b155f8815885",
+      "bytes": 5240997
+    },
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_analysis/derived_samples.npz",
+      "snapshot": "derived.npz",
+      "sha256": "b5711ef0264360ca5f8c54d7cf7c88b115fb59ed1cccb833a1ab6b0fe1f8f60b",
+      "bytes": 2476515
+    },
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/fit_definition.json",
+      "snapshot": "fit_definition.json",
+      "sha256": "f3407d0044a3cf2b1d5ee64a2573b33c453ae460bfff0001381283116d3cc620",
+      "bytes": 6366
+    },
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/input_manifest.json",
+      "snapshot": "fiducial_manifest.json",
+      "sha256": "f46964eee6b10e5f4a266c41d8f78780ffafbf5d4b4a10f11d6b296ee5a54934",
+      "bytes": 20305
+    },
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_summary.json",
+      "snapshot": "sampling_summary.json",
+      "sha256": "479f692085e65b92f71efea10e2fa0d27a5e5dfe2f8ae2b29bef64e41249f718",
+      "bytes": 4840
+    },
+    {
+      "source": "data/raw/wd_model/tess_response.xml",
+      "snapshot": "tess_response.xml",
+      "sha256": "be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038",
+      "bytes": 54876
+    },
+    {
+      "source": "results/compact_pilot_20261207/tic382044802/sed/summary.json",
+      "snapshot": "sed_summary.json",
+      "sha256": "704c64c137d9b969065dc77e34c67e2d3877cb78ac081fffe15bfb042f45e712",
+      "bytes": 16526
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_6000.fits",
+      "snapshot": "atmosphere/ckm05_6000.fits",
+      "sha256": "bdcc1110e9036f976221e169bda5a51dbd5f95070ef597df7aab9b0fcdce2e3b",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_6250.fits",
+      "snapshot": "atmosphere/ckm05_6250.fits",
+      "sha256": "b717534b0f41bc8942cb77abb14e02e85b669523c33b5370e6e65b3b59bd109b",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_6500.fits",
+      "snapshot": "atmosphere/ckm05_6500.fits",
+      "sha256": "245ec0ea508e1b2aa5181003cec439be83198683b0025c082465050b49d984dc",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_6750.fits",
+      "snapshot": "atmosphere/ckm05_6750.fits",
+      "sha256": "64e0885d0db33c74beef341e10f5d6c1f58a9593f843f2f8df9d3a9ecae8ebf9",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_7000.fits",
+      "snapshot": "atmosphere/ckm05_7000.fits",
+      "sha256": "28970e51766c0b8ab3fe632f91544a4f8191b7f2cddd7bbed2053d4f98d7219c",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckm05_7250.fits",
+      "snapshot": "atmosphere/ckm05_7250.fits",
+      "sha256": "d97e608354e7dde79a778df7ddbe70136052e9ecf83dd3477977b19a4d91d815",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_6000.fits",
+      "snapshot": "atmosphere/ckp00_6000.fits",
+      "sha256": "d8465b2ee70276f64ab32e8797dea8734f0d0c91b1f9cd8d643d66c5bd652a19",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_6250.fits",
+      "snapshot": "atmosphere/ckp00_6250.fits",
+      "sha256": "9240b010a43fc05a30b15fce70b9e44dc70061ea6e290ecf4fa985508f45e571",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_6500.fits",
+      "snapshot": "atmosphere/ckp00_6500.fits",
+      "sha256": "40898a828d1752938684f7907c741ecd641562e7196ef7a26b42309c988d44bb",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_6750.fits",
+      "snapshot": "atmosphere/ckp00_6750.fits",
+      "sha256": "6319b393d140ce059eeb8d9ecc3be008dfea664fee2bfb5e63a11e21e0c995a6",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_7000.fits",
+      "snapshot": "atmosphere/ckp00_7000.fits",
+      "sha256": "b0e753298a4d1fb957dd96f529554c997fd498e95f7449c670dfc089e336562d",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/candidate_382044802_sed/ckp00_7250.fits",
+      "snapshot": "atmosphere/ckp00_7250.fits",
+      "sha256": "0f5767ecca56595876fa52533bc9c0a58f1667295f044ec3dc1308974cf17552",
+      "bytes": 69120
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits",
+      "snapshot": "lightcurves/s0001.fits",
+      "sha256": "24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd",
+      "bytes": 2039040
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018234235059-s0002-0000000382044802-0121-s_lc.fits",
+      "snapshot": "lightcurves/s0002.fits",
+      "sha256": "01cac3543fc77e2662c4fb23b41d083646fa0008b1f5632a21306ced0b3c2158",
+      "bytes": 2004480
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits",
+      "snapshot": "lightcurves/s0003.fits",
+      "sha256": "dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c",
+      "bytes": 1998720
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits",
+      "snapshot": "lightcurves/s0004.fits",
+      "sha256": "52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e",
+      "bytes": 1897920
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits",
+      "snapshot": "lightcurves/s0005.fits",
+      "sha256": "3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2",
+      "bytes": 1923840
+    },
+    {
+      "source": "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits",
+      "snapshot": "lightcurves/s0006.fits",
+      "sha256": "47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d",
+      "bytes": 1598400
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits",
+      "snapshot": "lightcurves/s0007.fits",
+      "sha256": "af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221",
+      "bytes": 1791360
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+      "snapshot": "lightcurves/s0008.fits",
+      "sha256": "607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa",
+      "bytes": 1805760
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits",
+      "snapshot": "lightcurves/s0009.fits",
+      "sha256": "c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f",
+      "bytes": 1848960
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019085135100-s0010-0000000382044802-0140-s_lc.fits",
+      "snapshot": "lightcurves/s0010.fits",
+      "sha256": "afdd08b643679bcc3103e330817f654fd878afeec5e4838e0bd845c58cd69e69",
+      "bytes": 1920960
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits",
+      "snapshot": "lightcurves/s0011.fits",
+      "sha256": "29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e",
+      "bytes": 1984320
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+      "snapshot": "lightcurves/s0012.fits",
+      "sha256": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5",
+      "bytes": 2041920
+    },
+    {
+      "source": "data/raw/lightcurves/tess2019169103026-s0013-0000000382044802-0146-s_lc.fits",
+      "snapshot": "lightcurves/s0013.fits",
+      "sha256": "b7919f72b3b0d6206eb35e8ebb75ff0654e7a9c8d5c839d8096781cd35d597a0",
+      "bytes": 2079360
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0027.fits",
+      "sha256": "626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369",
+      "bytes": 380160
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0028.fits",
+      "sha256": "15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1",
+      "bytes": 394560
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0029.fits",
+      "sha256": "f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146",
+      "bytes": 406080
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0030.fits",
+      "sha256": "488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7",
+      "bytes": 423360
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0031.fits",
+      "sha256": "5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c",
+      "bytes": 397440
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0032.fits",
+      "sha256": "bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90",
+      "bytes": 406080
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0033.fits",
+      "sha256": "74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70",
+      "bytes": 403200
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0034.fits",
+      "sha256": "b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee",
+      "bytes": 394560
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0035.fits",
+      "sha256": "dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23",
+      "bytes": 388800
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0036.fits",
+      "sha256": "67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af",
+      "bytes": 391680
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0037_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0037.fits",
+      "sha256": "ea10ea2b08b8b525ba362aa7ac9702289179b91e766093d13b433a0b6d4cd7b1",
+      "bytes": 394560
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0038.fits",
+      "sha256": "7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72",
+      "bytes": 414720
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0039.fits",
+      "sha256": "725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c",
+      "bytes": 432000
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0061.fits",
+      "sha256": "3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613",
+      "bytes": 1128960
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0063.fits",
+      "sha256": "857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8",
+      "bytes": 1177920
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0064.fits",
+      "sha256": "1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751",
+      "bytes": 1192320
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0065_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0065.fits",
+      "sha256": "6aaa7e15160c699056088106b93a9d0c4ccc9d4fe2320fb068f06e284d854f3d",
+      "bytes": 1232640
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0066.fits",
+      "sha256": "953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92",
+      "bytes": 1272960
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0067.fits",
+      "sha256": "52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955",
+      "bytes": 1229760
+    },
+    {
+      "source": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits",
+      "snapshot": "lightcurves/s0069.fits",
+      "sha256": "41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da",
+      "bytes": 1143360
+    },
+    {
+      "source": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+      "snapshot": "lightcurves/s0087.fits",
+      "sha256": "34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418",
+      "bytes": 1967040
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits",
+      "snapshot": "lightcurves/s0088.fits",
+      "sha256": "fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b",
+      "bytes": 2030400
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits",
+      "snapshot": "lightcurves/s0090.fits",
+      "sha256": "50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b",
+      "bytes": 2041920
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025154050500-s0093-0000000382044802-0290-s_lc.fits",
+      "snapshot": "lightcurves/s0093.fits",
+      "sha256": "d63f771dd3aefaa44687af79c459740c1d63c86f501cc3b3cdd9c7052a2c14e9",
+      "bytes": 1915200
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits",
+      "snapshot": "lightcurves/s0094.fits",
+      "sha256": "4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681",
+      "bytes": 1892160
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+      "snapshot": "lightcurves/s0095.fits",
+      "sha256": "b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe",
+      "bytes": 1846080
+    },
+    {
+      "source": "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits",
+      "snapshot": "lightcurves/s0096.fits",
+      "sha256": "1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a",
+      "bytes": 1877760
+    },
+    {
+      "source": "joint_slb/model.py",
+      "snapshot": "reference/joint_slb/model.py",
+      "sha256": "b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb",
+      "bytes": 5262
+    }
+  ],
+  "sectors": [
+    {
+      "sector": 1,
+      "path": "lightcurves/s0001.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits",
+      "sha256": "24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd"
+    },
+    {
+      "sector": 2,
+      "path": "lightcurves/s0002.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018234235059-s0002-0000000382044802-0121-s_lc.fits",
+      "sha256": "01cac3543fc77e2662c4fb23b41d083646fa0008b1f5632a21306ced0b3c2158"
+    },
+    {
+      "sector": 3,
+      "path": "lightcurves/s0003.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits",
+      "sha256": "dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c"
+    },
+    {
+      "sector": 4,
+      "path": "lightcurves/s0004.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits",
+      "sha256": "52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e"
+    },
+    {
+      "sector": 5,
+      "path": "lightcurves/s0005.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits",
+      "sha256": "3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2"
+    },
+    {
+      "sector": 6,
+      "path": "lightcurves/s0006.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits",
+      "sha256": "47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d"
+    },
+    {
+      "sector": 7,
+      "path": "lightcurves/s0007.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits",
+      "sha256": "af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221"
+    },
+    {
+      "sector": 8,
+      "path": "lightcurves/s0008.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits",
+      "sha256": "607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa"
+    },
+    {
+      "sector": 9,
+      "path": "lightcurves/s0009.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits",
+      "sha256": "c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f"
+    },
+    {
+      "sector": 10,
+      "path": "lightcurves/s0010.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019085135100-s0010-0000000382044802-0140-s_lc.fits",
+      "sha256": "afdd08b643679bcc3103e330817f654fd878afeec5e4838e0bd845c58cd69e69"
+    },
+    {
+      "sector": 11,
+      "path": "lightcurves/s0011.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits",
+      "sha256": "29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e"
+    },
+    {
+      "sector": 12,
+      "path": "lightcurves/s0012.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits",
+      "sha256": "dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5"
+    },
+    {
+      "sector": 13,
+      "path": "lightcurves/s0013.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2019169103026-s0013-0000000382044802-0146-s_lc.fits",
+      "sha256": "b7919f72b3b0d6206eb35e8ebb75ff0654e7a9c8d5c839d8096781cd35d597a0"
+    },
+    {
+      "sector": 27,
+      "path": "lightcurves/s0027.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits",
+      "sha256": "626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369"
+    },
+    {
+      "sector": 28,
+      "path": "lightcurves/s0028.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits",
+      "sha256": "15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1"
+    },
+    {
+      "sector": 29,
+      "path": "lightcurves/s0029.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits",
+      "sha256": "f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146"
+    },
+    {
+      "sector": 30,
+      "path": "lightcurves/s0030.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits",
+      "sha256": "488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7"
+    },
+    {
+      "sector": 31,
+      "path": "lightcurves/s0031.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits",
+      "sha256": "5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c"
+    },
+    {
+      "sector": 32,
+      "path": "lightcurves/s0032.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits",
+      "sha256": "bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90"
+    },
+    {
+      "sector": 33,
+      "path": "lightcurves/s0033.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits",
+      "sha256": "74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70"
+    },
+    {
+      "sector": 34,
+      "path": "lightcurves/s0034.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits",
+      "sha256": "b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee"
+    },
+    {
+      "sector": 35,
+      "path": "lightcurves/s0035.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits",
+      "sha256": "dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23"
+    },
+    {
+      "sector": 36,
+      "path": "lightcurves/s0036.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits",
+      "sha256": "67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af"
+    },
+    {
+      "sector": 37,
+      "path": "lightcurves/s0037.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0037_tess_v1_lc.fits",
+      "sha256": "ea10ea2b08b8b525ba362aa7ac9702289179b91e766093d13b433a0b6d4cd7b1"
+    },
+    {
+      "sector": 38,
+      "path": "lightcurves/s0038.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits",
+      "sha256": "7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72"
+    },
+    {
+      "sector": 39,
+      "path": "lightcurves/s0039.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits",
+      "sha256": "725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c"
+    },
+    {
+      "sector": 61,
+      "path": "lightcurves/s0061.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits",
+      "sha256": "3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613"
+    },
+    {
+      "sector": 63,
+      "path": "lightcurves/s0063.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits",
+      "sha256": "857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8"
+    },
+    {
+      "sector": 64,
+      "path": "lightcurves/s0064.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits",
+      "sha256": "1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751"
+    },
+    {
+      "sector": 65,
+      "path": "lightcurves/s0065.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0065_tess_v1_lc.fits",
+      "sha256": "6aaa7e15160c699056088106b93a9d0c4ccc9d4fe2320fb068f06e284d854f3d"
+    },
+    {
+      "sector": 66,
+      "path": "lightcurves/s0066.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits",
+      "sha256": "953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92"
+    },
+    {
+      "sector": 67,
+      "path": "lightcurves/s0067.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits",
+      "sha256": "52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955"
+    },
+    {
+      "sector": 69,
+      "path": "lightcurves/s0069.fits",
+      "provenance": "TESS-SPOC",
+      "original_path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits",
+      "sha256": "41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da"
+    },
+    {
+      "sector": 87,
+      "path": "lightcurves/s0087.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits",
+      "sha256": "34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418"
+    },
+    {
+      "sector": 88,
+      "path": "lightcurves/s0088.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits",
+      "sha256": "fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b"
+    },
+    {
+      "sector": 90,
+      "path": "lightcurves/s0090.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits",
+      "sha256": "50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b"
+    },
+    {
+      "sector": 93,
+      "path": "lightcurves/s0093.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025154050500-s0093-0000000382044802-0290-s_lc.fits",
+      "sha256": "d63f771dd3aefaa44687af79c459740c1d63c86f501cc3b3cdd9c7052a2c14e9"
+    },
+    {
+      "sector": 94,
+      "path": "lightcurves/s0094.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits",
+      "sha256": "4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681"
+    },
+    {
+      "sector": 95,
+      "path": "lightcurves/s0095.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits",
+      "sha256": "b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe"
+    },
+    {
+      "sector": 96,
+      "path": "lightcurves/s0096.fits",
+      "provenance": "SPOC",
+      "original_path": "data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits",
+      "sha256": "1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a"
+    }
+  ],
+  "origin": "Verified physical snapshot prepared from this repository before the phase-curve check. Paths are relative to repository root."
+}

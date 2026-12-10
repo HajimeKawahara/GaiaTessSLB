@@ -20,12 +20,13 @@ validation have distinct scopes; a recorded decision does not establish support.
 | Survey sample and selection counts | [Selection-accounting record](evidence/20261210/manuscript_search_selections.json) | Abstract; Section 2; Summary |
 | SLB6 pixels | [Follow-up review](evidence/20261207/tic382044802/review.json), [bundle](evidence/20261207/tic382044802/pixel_bundle_review.json), [centroid-tail interpretation](evidence/20261208/tic382044802/centroid_tail_review.json) | Figure 1; 35 events / 2345 injections |
 | SLB5 pixels | [Retained PRF index](evidence/20261208/tic272090787/pixel_index.json) | Contamination discussion; 10 primary + 7 secondary events |
-| SLB6 WD+MS with secondary | [DA primary/secondary fit](evidence/20261208/tic382044802/secondary_fit.json), [Figure 2 update](evidence/20261208/tic382044802/secondary_figure2.json), [numerical adoption](evidence/20261208/tic382044802/secondary_manuscript_numbers.json) | Figure 2 (upper); Table 1; Figure 4 |
-| SLB6 primary-only reference | [Primary-only epoch fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [original sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Historical results and the separate SAP prediction check |
+| SLB6 WD+MS with secondary | [DA primary/secondary fit](evidence/20261208/tic382044802/secondary_fit.json), [Figure 2 update](evidence/20261208/tic382044802/secondary_figure2.json), [numerical adoption](evidence/20261208/tic382044802/secondary_manuscript_numbers.json) | Figure 2 (lower); Table 1; Figure 5 |
+| SLB6 primary-only reference | [Primary-only epoch fit](evidence/20261207/tic382044802/joint_primary_epochs.json), [original sky-inset display](evidence/20261208/tic382044802/figure_update.json) | Historical results and the original SAP prediction check |
 | SLB6 NS+MS (historical) | [Independent NS-limit fit](evidence/20261208/tic382044802/ns_joint_primary_epochs.json) | Removed from the current manuscript fit section and table |
-| SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 2 (lower); Table 1; Figure 4 mass |
-| WD mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json) | Figure 4; SLB6 and SLB5 DA posteriors |
-| Primary-star isochrone ages and cooling-model comparison | [Kento Masuda adoption and BaSTI propagation](evidence/20261209/kemasuda_isochrone_adoption.json), [SLB6](../isochrone/tic382044802/README.md), [SLB5](../isochrone/tic272090787/README.md) | Figure 5; age discussion |
+| SLB5 WD+MS | [DA epoch refit](evidence/20261208/tic272090787/epoch_refit.json), [manuscript update](evidence/20261208/tic272090787/manuscript_update.json), [sky inset](evidence/20261208/tic272090787/sky_orbit_inset.json) | Figure 2 (upper); Table 1; Figure 5 mass |
+| WD mass–period plot | [Updated SLB5 point](evidence/20261208/tic272090787/manuscript_update.json), [three literature additions and J1314 mass correction](evidence/20261208/figure4_literature_update.json), [WD mass label](evidence/20261209/figure4_wd_mass_label.json), [current five-system Yamaguchi comparison](../paper_materials/old_figures/period_mass_ultramassive_provenance.json) | Figure 5; SLB6 and SLB5 DA posteriors |
+| WD cooling ages | [Mass--temperature propagation](evidence/20261209/wd_cooling_age.json), [provisional comparison and layout](evidence/20261209/age_comparison.json), [collaborator ages and BaSTI comparison](evidence/20261209/kemasuda_isochrone_adoption.json) | Figure 4; Table 1; SLB5 and SLB6 cooling ages |
+| Primary-star isochrone ages and cooling-model comparison | [Kento Masuda adoption and BaSTI propagation](evidence/20261209/kemasuda_isochrone_adoption.json), [SLB6](../isochrone/tic382044802/README.md), [SLB5](../isochrone/tic272090787/README.md) | Figure 4; age discussion |
 
 SLB6 WD adopts `slb6_secondary_DA_v4_20261208` (2000 draws per chain);
 the NS fit adopts `nuts_gpu_ns` (3250). SLB5 adopts `full_DA` (2750).
@@ -34,9 +35,14 @@ orbital/parallax term. Both WD fits include primary and secondary photometry;
 the NS fit includes primary photometry only. SED data are outside these joint
 likelihoods. The SLB6 DA posterior uses 40 primary and 36 secondary PDCSAP
 windows and the original Gaia epoch data. It is adopted in Figure 2, Table 1,
-the text's WD numerical results, and Figure 4. The original primary-only WD
-posterior and its SAP check remain historical references; the current Figure 3
-uses the secondary-inclusive WD posterior.
+the text's WD numerical results, and Figure 5. The supplemental [SAP prediction
+check](evidence/20261209/tic382044802/phasecurve_secondary_update.json) uses
+the same posterior and 100,536 points after excluding all 76 fit windows.
+Current Figure 3 uses the [full-phase display](../paper_materials/old_figures/tic382044802_phasecurve_full_phase_provenance.json):
+122,346 points including primary and secondary events, intrinsic beaming and
+ellipsoidal predictions, and one residual panel. Its renderer is
+`paper_materials/plot_phasecurve_results.py`; the masked comparison and amplitude
+diagnostics remain supplemental products.
 The [numerically equivalent Kepler derivative](evidence/20261208/tic382044802/secondary_fit_acceleration.json),
 [sampler configuration review](evidence/20261208/tic382044802/secondary_sampler_review.json),
 and [legacy source compatibility checks](evidence/20261208/tic382044802/secondary_legacy_compatibility.json)
@@ -44,10 +50,12 @@ record the execution and reproduction support for this fit.
 
 The historical NS receipts retain their original manuscript-adoption statements;
 the current manuscript no longer includes that model in the fit section or table.
-The joint-fit panels are combined in Figure 2 (SLB6 above SLB5); the SAP
-check is Figure 3, the period–mass comparison is Figure 4, and the age
-comparison is Figure 5. The period–mass reproduction task keeps the name
-`figure4`. SLB5's `old_BB`, atmosphere transports and
+Figure 2 places SLB5 above SLB6; Table 1 lists SLB5 then SLB6, including
+cooling ages and noise terms. The full-phase SAP display is Figure 3, the age
+comparison is Figure 4, and the period–mass comparison is Figure 5. Reproduction
+tasks `figure2` and `figure3` retain the SLB6 and SLB5 fit renderers, respectively;
+`figure4` produces the earlier period–mass plot. Current Figures 3–5 are rendered
+from [paper_materials](../paper_materials/README.md). SLB5's `old_BB`, atmosphere transports and
 prior/noise sensitivity comparisons remain supplementary; failed importance diagnostics are retained
 as limitations. The two pixel selections are independent of the fit selections.
 
@@ -61,16 +69,38 @@ the inset displays the AL residuals anchored to the median sky positions. The
 caption identifies these as summaries, rather than a single Keplerian orbit.
 This is a display update, not a new fit or physical-adequacy assessment.
 
+The supplemental [SLB6 phase-curve prediction check](evidence/20261208/tic382044802/phasecurve_prediction_check.json)
+compares frozen beaming and ellipsoidal predictions with SAP outside the
+fiducial windows. Its linear-baseline diagnostic gives 432 +/- 43 ppm for
+beaming (prediction 421 ppm) and 31 +/- 39 ppm for ellipsoidal modulation
+(prediction 48 ppm at assumed alpha=1.3). These are sector-bootstrap errors;
+structured residuals and correction sensitivity remain. This is evidence
+about previously unused phases. Its later [manuscript adoption](evidence/20261208/tic382044802/phasecurve_manuscript_update.json)
+added Section 3.1 and the then-numbered Figure 5 in `doc_SLB6` at commit
+`af048e0`, without changing the joint posterior or Table 1. These dated records
+predate the current full-phase Figure 3.
+
+The [manuscript archive and cooling-age table record](evidence/20261209/manuscript_figure_archive_and_cooling_table.json)
+documents the earlier move to `doc_SLB6/old_figures/` and addition of derived
+WD cooling ages to Table 1. The [later relocation](evidence/20261210/paper_materials_relocation.json)
+retains helper files in `paper_materials/`; all six included figure PDFs now
+reside at the manuscript repository root. Historical paths and hashes are preserved.
+
 The manuscript now adopts Kento Masuda's isochrone results from the merged
 `isochrone-results` branch at `854fb0d`: SLB6 is 2.40 [1.99, 2.78] Gyr and
 SLB5 is 3.67 [1.01, 8.19] Gyr. These replace the earlier local GALAH/FEROS
 trial ages. The [adoption record](evidence/20261209/kemasuda_isochrone_adoption.json)
 identifies the saved chains, inputs, jaxstar revision, validation and limitations.
-Figure 5 retains the correlated-posterior Montreal cooling ages and adds BaSTI
+Figure 4 retains the correlated-posterior Montreal cooling ages and adds BaSTI
 intervals using the same WD samples with explicit boundary extrapolation.
 The collaborator's progenitor-lifetime comparison and suggested stellar priors
 remain separately available under `isochrone/`; the adopted joint binary fits
 have not been rerun with those priors.
+
+Figure 4 places isochrone age on the horizontal axis and WD cooling age on
+the vertical axis, [both on logarithmic scales](evidence/20261209/age_comparison_log_axes.json).
+The [IK Peg reference record](evidence/20261209/age_comparison_ikpeg.json)
+documents the separately plotted literature age range and its citations.
 
 ## Record scope
 
@@ -94,6 +124,14 @@ PRF-model errors.
 source relocation, newly retained SLB5 files and current reproduction checks.
 This is a repository/reproduction change, with no new posterior sampling or
 formal physical-assessment renewal.
+
+The later [top-level cleanup](evidence/20261208/top_level_cleanup.json) moves
+the remaining root Python files, launchers, environment lists and pixel guide
+into their corresponding directories. The original source bytes remain in a
+separate snapshot; verification checks both those bytes and the pinned current
+files. Actual-data likelihood values and gradients for all three adopted models
+are unchanged at the checked saved-chain points. Figure/table reproduction and
+the beaming validation pass; no new sampling or physical assessment is implied.
 
 ## Historical records and contract checks
 

@@ -11,7 +11,7 @@ Use Python 3.12 and a compatible NVIDIA CUDA 12 GPU runtime:
 
 ```bash
 python3.12 -m venv .venv-nuts
-.venv-nuts/bin/python -m pip install -r requirements-cuda12.txt
+.venv-nuts/bin/python -m pip install -r requirements/cuda12.txt
 export JAX_PLATFORMS=cuda
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 export OPENBLAS_NUM_THREADS=1
@@ -36,6 +36,10 @@ SLB6 NS and SLB5 stop after two consecutive passing diagnostic checkpoints.
 SLB6 WD's fixed-length runner requires checking the subsequent posterior
 analysis; reaching the requested draw count alone does not establish convergence.
 Saved-state resume additionally verifies the original source/input hashes.
+The [layout mapping](../common/source_layout.json) permits only the documented
+file moves and import/provenance edits: both the original snapshot and the
+current file must match their recorded hashes. New runs record current paths.
+The existing saved-state potential and gradient checks remain in place.
 
 ```bash
 .venv-nuts/bin/python -m scripts.fitting.run slb5-wd \
@@ -57,7 +61,7 @@ its CLI operates on prefixes in the original SLB6 result directory. Use the
 The same command accepts either SLB6 run directory and selects its analyzer
 from `run_request.json`. It writes diagnostic summaries and fit plots within
 that run. Assess convergence and model assumptions before adopting new results.
-These plots describe the new run; `run_results.sh` reproduces the manuscript's
+These plots describe the new run; `scripts/figures/run_results.sh` reproduces the manuscript's
 explicitly adopted saved results.
 
 Both older SLB6 cases use primary photometry, epoch RV and epoch AL, excluding
@@ -114,5 +118,5 @@ JAX_PLATFORMS=cpu .venv-nuts/bin/python -m scripts.fitting.summarize_slb6_manusc
 ```
 
 Saved-product reproduction uses the retained `manuscript_numbers.json`; no
-new sampling is required. The historical primary-only posterior remains
-available for the independent SAP prediction check.
+new sampling is required. The updated [SAP prediction check](../followup/slb6_phasecheck/README.md)
+uses this same posterior with all fitted primary and secondary windows excluded.

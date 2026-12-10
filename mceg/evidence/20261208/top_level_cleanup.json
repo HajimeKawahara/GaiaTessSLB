@@ -1,0 +1,182 @@
+{
+  "recorded_utc": "2026-12-08T06:34:47.206589+00:00",
+  "scope": "Repository organization, source-integrity compatibility and numerical/saved-product validation. No new sampling or physical-adequacy assessment.",
+  "base_commit": "9ec6381cc55ee776324a97f99bc07ac6f401b182",
+  "top_level_visible_files_after": [
+    "README.md"
+  ],
+  "moved_files": {
+    "slb6_ns.py": "slc6/ns.py",
+    "slc6_parallel_ou.py": "slc6/parallel_ou.py",
+    "run_slb6_ns.py": "scripts/fitting/run_slb6_ns.py",
+    "extend_slc6.py": "scripts/fitting/extend_slc6.py",
+    "run_nuts.sh": "scripts/fitting/run_nuts.sh",
+    "run_slc6_nuts.sh": "scripts/fitting/run_slc6_nuts.sh",
+    "run_results.sh": "scripts/figures/run_results.sh",
+    "README_pixels.md": "scripts/pixels/README.md",
+    "requirements.txt": "requirements/base.txt",
+    "requirements-cuda12.txt": "requirements/cuda12.txt",
+    "requirements-figures.txt": "requirements/figures.txt",
+    "requirements-pixels.txt": "requirements/pixels.txt",
+    "requirements-original.txt": "requirements/original.txt",
+    "nuts_transfer_files.txt": "mceg/history/top_level_cleanup_20261208/nuts_transfer_files.txt"
+  },
+  "local_runtime_files": "Original log and root __pycache__ retained under results/local_state/top_level_cleanup_20261208/",
+  "preserved_staged_changes": "Only the previously authorized zenodo removals and .gitignore are staged; this cleanup does not alter that selection.",
+  "source_integrity": {
+    "snapshot": "mceg/history/top_level_cleanup_20261208",
+    "snapshot_sha256": "8428babba65651486499102f916ca88a06e74fca46b944ba525bace0f0a84ded",
+    "active_mapping": "scripts/common/source_layout.json",
+    "mapping_sha256": "d5b1a80f4bbc683eb72cd8de6691635be3dae967718373addfb06dce7e73e26d",
+    "mapped_files_verified": 31,
+    "guard_tests": {
+      "passed": true,
+      "count": 5,
+      "covers": [
+        "historical/current closures",
+        "changed current source rejection",
+        "unrecognized recorded hash rejection",
+        "corrupt snapshot rejection",
+        "incomplete closure rejection"
+      ]
+    },
+    "new_run_provenance": "Actual current paths and hashes, including the verifier and mapping. Original sampling receipts remain unchanged."
+  },
+  "validation": {
+    "numerical_comparison": {
+      "all_bitwise_equal": true,
+      "max_absolute_differences": {
+        "slb6_wd_z": 0.0,
+        "slb6_wd_value": 0.0,
+        "slb6_wd_gradient": 0.0,
+        "slb6_ns_z": 0.0,
+        "slb6_ns_value": 0.0,
+        "slb6_ns_gradient": 0.0,
+        "slb5_wd_z": 0.0,
+        "slb5_wd_value": 0.0,
+        "slb5_wd_gradient": 0.0
+      },
+      "scope": "One final-chain point per adopted model, actual-data potential and all gradient coordinates; no HMC sampling."
+    },
+    "numerical_definition_comparison": {
+      "slc6/ns.py": {
+        "unchanged_numerical_definitions": [
+          "to_physical",
+          "to_unconstrained",
+          "derived",
+          "positions",
+          "primary_curve",
+          "photocentre_al",
+          "Likelihood",
+          "primary_properties"
+        ],
+        "excluded_provenance_helpers": [
+          "checked_data",
+          "source_hashes"
+        ]
+      },
+      "slc6/parallel_ou.py": {
+        "unchanged_numerical_definitions": [
+          "parallel_ou",
+          "main"
+        ],
+        "excluded_provenance_helpers": []
+      },
+      "slb5_epochs/likelihood.py": {
+        "unchanged_numerical_definitions": [
+          "Transform",
+          "Likelihood"
+        ],
+        "excluded_provenance_helpers": []
+      },
+      "slc6/model.py": {
+        "byte_identical": true
+      },
+      "slc6/likelihood.py": {
+        "byte_identical": true
+      },
+      "slb5_epochs/model.py": {
+        "byte_identical": true
+      },
+      "joint_slb/jax_model.py": {
+        "byte_identical": true
+      },
+      "joint_slb/jax_fit.py": {
+        "byte_identical": true
+      }
+    },
+    "sampling_source_verification": {
+      "slb6_wd": {
+        "recorded_sources_verified": 13,
+        "current_sources": 14
+      },
+      "slb6_ns": {
+        "recorded_sources_verified": 14,
+        "current_sources": 16
+      },
+      "slb5_wd": {
+        "recorded_sources_verified": 28,
+        "current_sources": 30
+      },
+      "parallel_ou": {
+        "recorded_sources_verified": 11
+      },
+      "initial_metric": {
+        "recorded_sources_verified": 8
+      }
+    },
+    "cli_checks": {
+      "-m scripts.fitting.run --help": true,
+      "-m scripts.fitting.run_slb6_ns --help": true,
+      "-m scripts.fitting.extend_slc6 --help": true,
+      "-m slc6.parallel_ou --help": true,
+      "figure launcher from another working directory": true
+    }
+  },
+  "saved_products": {
+    "directory": "results/reproduced_top_level_cleanup_20261208_checked",
+    "validation": "mceg/evidence/20261208/top_level_cleanup/reproduction.json",
+    "all_passed": true,
+    "tasks": [
+      "figure1",
+      "figure2",
+      "figure3",
+      "figure4",
+      "table1",
+      "pixels-slb5"
+    ]
+  },
+  "beaming_validation": {
+    "path": "results/compact_pilot_20261207/tic382044802/phasecheck_20261208/validation.json",
+    "sha256": "5a11471e3bcb1f346966c19d883b3d0876d4c9465f7679e9535cb4af65b3bb65",
+    "all_passed": true,
+    "tests": 10,
+    "original_receipt_byte_identical": true
+  },
+  "historical_layout_restore": "python -m scripts.history /tmp/gaiatessslb-history-top-cleanup-20261208 completed successfully",
+  "runtime": {
+    "numpy": "2.1.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.1",
+    "astropy": "7.0.1",
+    "jax": "0.10.0",
+    "jaxoplanet": "0.2.0",
+    "TESS_PRF": "0.1.3"
+  },
+  "limitations": [
+    "Actual-data numerical comparison uses one final saved-chain point per adopted model, including every gradient coordinate; it is not a new HMC run.",
+    "Core WD model/likelihood sources are byte-identical, and the NS and OU numerical function definitions and SLB5 likelihood definitions have identical syntax trees.",
+    "Pixel image PNG bytes differ from the older archived renderer environment, as previously recorded; saved event, field and sky inputs pass validation. Figures 2--4 are byte-identical to their retained PNGs.",
+    "The initial figure attempt in .venv-nuts lacked the PRF package; the full successful run used the existing /tmp/gaiatessslb-reorg-env with the recorded CPU figure packages. No environment was upgraded.",
+    "No GPU sampling, PRF refit, original scientific-output overwrite, Git commit or push was performed."
+  ],
+  "artifacts_sha256": {
+    "mceg/evidence/20261208/top_level_cleanup/cli_checks.json": "8c59b3dea832c2859e1b29b920653098959705d8e0b8da2b218844545901bdcf",
+    "mceg/evidence/20261208/top_level_cleanup/likelihood_after.npz": "25f01d571c0f172d123eb17687447fa4dc321c5ba60412c2cdc892640d1ba7b5",
+    "mceg/evidence/20261208/top_level_cleanup/likelihood_before.npz": "25f01d571c0f172d123eb17687447fa4dc321c5ba60412c2cdc892640d1ba7b5",
+    "mceg/evidence/20261208/top_level_cleanup/numerical_comparison.json": "f9cc8680521800f2fca9aef891f94efbf49a9002384d344fa9578d2dc03e195a",
+    "mceg/evidence/20261208/top_level_cleanup/numerical_definition_comparison.json": "85dc08fa14007b0873ecd6d19b7cba474535e2e1c2298da3c724ba7307c44d89",
+    "mceg/evidence/20261208/top_level_cleanup/reproduction.json": "7f4c7ba364980a292a9bf3569d1bc7d9a656e53c97ca0612c35debf116040dc7",
+    "mceg/evidence/20261208/top_level_cleanup/sampling_source_verification.json": "e73cd92be3fd74ef21cf82d8f1006b96150fc5b862f015f51ad35d61e54993e8"
+  }
+}

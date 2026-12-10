@@ -24,6 +24,7 @@ from slc6.data import ROOT, OUT, load_data, sha
 from slc6.likelihood import KEYS, Likelihood
 from slc6.model import derived, positions, primary_curve, radial_velocity, photocentre_al
 from slc6.run import source_hashes, save_json
+from scripts.common.source_layout import verify_sources
 
 
 def primary_components(time, p, exposure=1/144, oversample=15):
@@ -80,11 +81,7 @@ def main():
     report = json.loads((dest/"analysis.json").read_text())
     if run["status"] != "complete" or not report["diagnostics"]["passes_scoped_sampling_thresholds"]:
         raise RuntimeError("A completed posterior passing the scoped diagnostics is required")
-    if not set(source_hashes()).issubset(run["source_sha256"]):
-        raise RuntimeError("The sampled source manifest is incomplete")
-    for name, digest in run["source_sha256"].items():
-        if sha(ROOT/name) != digest:
-            raise RuntimeError("Sampled source has changed: "+name)
+    verify_sources(run["source_sha256"], current=source_hashes())
     if sha(str(prefix)+"_samples.npz") != report["samples_sha256"]:
         raise RuntimeError("Posterior samples have changed")
     data = load_data(write=False)

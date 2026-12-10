@@ -1,0 +1,311 @@
+{
+  "format_version": 1,
+  "run": {
+    "devices": [
+      "cpu:0",
+      "cpu:1",
+      "cpu:2",
+      "cpu:3"
+    ],
+    "finished_at": "2026-12-09T02:56:37.058309+00:00",
+    "format_version": 1,
+    "initialization": {
+      "default_if_omitted": "numpyro.infer.init_to_uniform",
+      "init_params": null,
+      "strategy": {
+        "args": [],
+        "callable": {
+          "callable": "numpyro.infer.initialization.init_to_value",
+          "note": "Callable implementation/closure is not serialized."
+        },
+        "kwargs": {
+          "values": {
+            "age": 2.5118864315095926,
+            "distance": 0.23102717110577228,
+            "eep": 365.0,
+            "feh_init": 0.0
+          }
+        }
+      }
+    },
+    "jax_enable_x64": true,
+    "latent_names": [
+      "age",
+      "distance",
+      "eep",
+      "feh_init"
+    ],
+    "model": {
+      "arguments": {
+        "age_err": null,
+        "age_obs": null,
+        "dist_scale": 1.35,
+        "eepmax": 600.0,
+        "eepmin": 202.0,
+        "flat_age_marginal": false,
+        "fmax": 0.5,
+        "fmin": -1.0,
+        "linear_age": true,
+        "logamax": 10.14,
+        "logamin": 8.0,
+        "massmax": 2.5,
+        "massmin": 0.1,
+        "nodata": false,
+        "output_keys": [
+          "kmag_abs"
+        ],
+        "prot": null,
+        "prot_err": 0.05,
+        "rho_err": null,
+        "rho_obs": null
+      },
+      "callable": {
+        "callable": "jaxstar.mistfit.inference.model_isochrone",
+        "note": "Callable implementation/closure is not serialized."
+      },
+      "observations": {
+        "errors": [
+          100.0,
+          0.057247284799814224,
+          0.023000000044703484,
+          0.020425789008136613
+        ],
+        "keys": [
+          "teff",
+          "feh",
+          "kmag",
+          "parallax"
+        ],
+        "values": [
+          6522.61083984375,
+          -0.05338888615369797,
+          8.934399549812078,
+          4.3284951948018495
+        ]
+      },
+      "physical_model": {
+        "grid_schema": {
+          "axes": [
+            "age",
+            "feh",
+            "eep"
+          ],
+          "axis_kinds": [
+            "regular",
+            "regular",
+            "regular"
+          ],
+          "fields": {
+            "bmag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "bpmag2": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "bpmag3": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "dmdeep": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "eepmax": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "eepmin": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "feh_photosphere": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "gmag2": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "gmag3": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "hmag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "imag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "jmag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "kmag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "logage": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "logg": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "logl": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "logt": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "mass": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "mmax": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "mmin": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "radius": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "rmag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "rpmag2": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "rpmag3": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "star_mass": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "teff": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "umag": [
+              "age",
+              "feh",
+              "eep"
+            ],
+            "vmag": [
+              "age",
+              "feh",
+              "eep"
+            ]
+          }
+        },
+        "grid_sha256": "49005cc1b196de1b8e2199891d23edfd00dbbf293d6a52e2b6d8e89ee44b36b6",
+        "kind": "isochrone",
+        "legacy_interpolation": false,
+        "metadata": {},
+        "sources": [
+          {
+            "path": "/tmp/slb56-isochrone-20261209/mistgrid_iso.npz",
+            "sha256": "b546d58ebdc960e1f6e68672447e430341437c07518c4ce6745901a6cb0c4ec5"
+          }
+        ]
+      }
+    },
+    "random": {
+      "implementation": "threefry2x32",
+      "key_data": [
+        0,
+        20261209
+      ]
+    },
+    "sampler": "nuts",
+    "sampling": {
+      "chain_method_requested": "parallel",
+      "chain_method_used": "parallel",
+      "dense_mass": true,
+      "extra_fields": [
+        "energy",
+        "potential_energy",
+        "accept_prob",
+        "num_steps"
+      ],
+      "max_tree_depth": 10,
+      "num_chains": 4,
+      "num_samples": 3000,
+      "num_warmup": 2000,
+      "target_accept_prob": 0.95
+    },
+    "software": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxstar": "0.0.post1.dev1",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "numpyro-inferutils": "0.2.1",
+      "pymultinest": null
+    },
+    "source_sha256": {
+      "grid/core.py": "d3df6873086c222a8dc53147be4c5c3c56488835ce515910af76e114de433b7a",
+      "mistfit/_data.py": "0d7c4d72614ec32df301bd9e3cd3781879c746b9f8e608ab21cfd6c2745141ed",
+      "mistfit/_track_interpolation.py": "45de9df4a73d4aa81f409dd2603ddb5c833f97b20d9e5cf64a2b86a574f7f201",
+      "mistfit/gyrochrone_likelihood.py": "4090307daad67b67960f5c5b94101a15653362cbebb7f5a8da661925289dac6c",
+      "mistfit/inference.py": "7e6356d30f11e78d56605f4536054ddb158581bf804651b67e360177ced41a09",
+      "mistfit/mistgrid/tracks.py": "b88706e0d9bd870afb68d4f5f18684315b60f119dbf973197971b208935b7a90",
+      "mistfit/model.py": "3ba97bc9f2199863152c7332a4aa4a9bde2081cc8f2dd9fe310c1e696021cc0d"
+    },
+    "started_at": "2026-12-09T02:56:26.164036+00:00"
+  },
+  "summary": {
+    "hdi_prob": 0.68
+  },
+  "copy_native": true,
+  "native_files": [],
+  "files": {
+    "posterior.nc": {
+      "sha256": "ad7b9e5cf5d3ceaf783ff68fbce2aa2f8b4f3ca7848147319fb07780e7212179"
+    },
+    "summary.csv": {
+      "sha256": "18f740b5656e3e39fabd6a9f86c900b1f9586e610c5b7aa4f457afb8012aa5d8"
+    }
+  }
+}

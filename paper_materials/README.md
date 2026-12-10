@@ -2,8 +2,9 @@
 
 Supporting code and saved products for [doc_SLB6](https://github.com/HajimeKawahara/doc_SLB6).
 The manuscript checkout keeps the TeX source, bibliography, AASTeX files,
-ORCID icon, six included figure PDFs, and compiled manuscript PDF.
-Table 1 is written directly in `sample701.tex`; it does not input `tables/`.
+ORCID icon, six included figure PDFs, and compiled manuscript PDF at its root.
+Figure 2 places SLB5 above SLB6. Table 1 is written directly in `sample701.tex`,
+with SLB5 then SLB6, cooling ages and noise terms; it does not input `tables/`.
 
 - `plot_*.py`: saved-result renderers moved from the manuscript repository.
 - `tabulate_noise_parameters.py`: Table 1 noise and calibration summaries.
@@ -25,15 +26,19 @@ Run from the GaiaTessSLB root with NumPy, Matplotlib and Astropy installed:
 
 ```bash
 python paper_materials/plot_phasecurve_results.py
-python paper_materials/plot_period_mass.py
 python paper_materials/plot_age_comparison.py
+python paper_materials/plot_period_mass.py
 python paper_materials/plot_wd_cooling_age.py
 python paper_materials/tabulate_noise_parameters.py --check-manuscript \
   --manuscript ../doc_SLB6/sample701.tex
 ```
 
-The first three commands reproduce the adopted Figures 3, 4 and 5.
-The fourth renders the archived temperature--cooling-age panel.
+The first three commands reproduce Figures 3 (full-phase SAP display),
+4 (cooling and isochrone ages) and 5 (WD mass–period comparison), respectively.
+Figure 3 uses 122,346 SAP points including the primary/secondary events; the
+100,536-point masked phase check remains a supplemental validation product.
+Figure 5 includes all five Yamaguchi et al. (2024) ultramassive-WD systems.
+The fourth command renders the archived temperature–cooling-age panel.
 Outputs go to ignored `generated/` (noise summaries to `generated/tables/`);
 `--outdir PATH` selects another output directory. Regeneration does not update
 the manuscript figures automatically. The noise script reads the retained

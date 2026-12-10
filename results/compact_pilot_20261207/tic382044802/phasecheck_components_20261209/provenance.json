@@ -1,0 +1,18 @@
+{
+  "input_manifest_sha256": "011f3fc707d9c53d5906ed62bd994302551e5492073a2cdc4126e0fb52b2c857",
+  "source_sha256": "446751fa64e4264842ed13b4aa6450e3f45bb286c6f05da1594577255e847ecb",
+  "summary_sha256": "8e8f42085d2df60094834829ad3cbd31450dbae618676d4e1711479178430765",
+  "draws": 256,
+  "curve": "Intrinsic total, beaming and ellipsoidal means on a dense phase grid; no CROWDSAP, trend removal or residual third-light factor.",
+  "residual": "The same detrended SAP data minus the intrinsic model, evaluated at the actual times and exposure lengths, using the same phase-bin weights and equal-sector averaging. Errors are SEMs of the sector residual means.",
+  "checks": {
+    "pinned_inputs_and_model_verified": true,
+    "existing_data_prediction_and_sector_counts_reproduced": true,
+    "components_sum_to_total": true,
+    "no_refitting": true
+  },
+  "products_sha256": {
+    "intrinsic_curve.csv": "14307cdbba9482b1934a66446ae95aac0ad950a0ddd6043884fd60dded1b1d41",
+    "intrinsic_fold.csv": "5e091f6639ace949fe948e174f55a588c035729267ec5fd431cf3506264c1eac"
+  }
+}

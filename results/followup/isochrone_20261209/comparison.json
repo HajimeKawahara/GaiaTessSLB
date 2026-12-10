@@ -1,0 +1,241 @@
+{
+  "cases": {
+    "slb6_catalogue": {
+      "age_Gyr": {
+        "p025": 1.8353347191122864,
+        "p16": 2.1405677623959702,
+        "median": 2.471601858384727,
+        "p84": 2.8017160212243835,
+        "p975": 3.1343843271383713
+      },
+      "mass_Msun": {
+        "p025": 1.2744569377674355,
+        "p16": 1.2950103934167159,
+        "median": 1.318131112851371,
+        "p84": 1.3427318878485741,
+        "p975": 1.370523088882099
+      },
+      "sampling": {
+        "seed": 20261209,
+        "chains": 4,
+        "warmup": 2000,
+        "samples": 3000,
+        "divergences": 0,
+        "max_rhat": 1.0041712735224178,
+        "min_ess_bulk": 920.3013019217545,
+        "min_ess_tail": 831.67570364183,
+        "tree_depth_limit_hits": 0,
+        "bfmi": [
+          0.9387943888063104,
+          1.0851995402866763,
+          1.0256330988984126,
+          1.0097227365931134
+        ]
+      },
+      "mode_flag": false,
+      "checks_pass": true,
+      "median_prediction_residual_sigma": {
+        "teff": 0.012354762037248293,
+        "feh": 0.20353692701756015,
+        "kmag": 0.024833424199796703,
+        "parallax": -0.0003210194168968388
+      }
+    },
+    "slb6_joint": {
+      "age_Gyr": {
+        "p025": 1.841352278825472,
+        "p16": 2.158313929850301,
+        "median": 2.4718627834956113,
+        "p84": 2.803273815690943,
+        "p975": 3.1410567769914466
+      },
+      "mass_Msun": {
+        "p025": 1.2732440459075172,
+        "p16": 1.294339519886371,
+        "median": 1.3164200309010794,
+        "p84": 1.3404985091645818,
+        "p975": 1.3698418957024068
+      },
+      "sampling": {
+        "seed": 20261209,
+        "chains": 4,
+        "warmup": 2000,
+        "samples": 3000,
+        "divergences": 0,
+        "max_rhat": 1.0035299320258828,
+        "min_ess_bulk": 1311.6435528611644,
+        "min_ess_tail": 923.2442241719214,
+        "tree_depth_limit_hits": 0,
+        "bfmi": [
+          0.9632293847468174,
+          1.0661720093772837,
+          0.9703082861726439,
+          1.0005450426254512
+        ]
+      },
+      "mode_flag": false,
+      "checks_pass": true,
+      "median_prediction_residual_sigma": {
+        "teff": -0.009443768196379097,
+        "feh": 0.20960545431454894,
+        "kmag": 0.027467815824657432,
+        "parallax": -0.0004892111285150065
+      }
+    },
+    "slb6_floors": {
+      "age_Gyr": {
+        "p025": 1.655818317038188,
+        "p16": 2.070008231792753,
+        "median": 2.4518877585392875,
+        "p84": 2.8361025888133784,
+        "p975": 3.291858665008102
+      },
+      "mass_Msun": {
+        "p025": 1.2547144714918967,
+        "p16": 1.2874365654361142,
+        "median": 1.3196499676919995,
+        "p84": 1.3553561518112223,
+        "p975": 1.3970964364105032
+      },
+      "sampling": {
+        "seed": 20261209,
+        "chains": 4,
+        "warmup": 2000,
+        "samples": 3000,
+        "divergences": 0,
+        "max_rhat": 1.0089643964433868,
+        "min_ess_bulk": 541.6590071914261,
+        "min_ess_tail": 629.660514441662,
+        "tree_depth_limit_hits": 0,
+        "bfmi": [
+          0.884907684371532,
+          1.0526362484263403,
+          0.8349293640564049,
+          0.9763031807502744
+        ]
+      },
+      "mode_flag": false,
+      "checks_pass": true,
+      "median_prediction_residual_sigma": {
+        "teff": -0.018509159583099972,
+        "feh": 0.20076438952748119,
+        "kmag": 0.037878710363541866,
+        "parallax": -0.03247471160777851
+      }
+    },
+    "slb5_feros": {
+      "age_Gyr": {
+        "p025": 0.29570526155289945,
+        "p16": 1.0255762086287386,
+        "median": 3.0699341837771543,
+        "p84": 6.041340942657997,
+        "p975": 9.55589435886921
+      },
+      "mass_Msun": {
+        "p025": 0.8875369532146037,
+        "p16": 0.9294380323822534,
+        "median": 0.9699009548266375,
+        "p84": 1.000701555611392,
+        "p975": 1.0203221498980177
+      },
+      "sampling": {
+        "seed": 20261209,
+        "chains": 4,
+        "warmup": 2000,
+        "samples": 3000,
+        "divergences": 0,
+        "max_rhat": 1.0026082999134132,
+        "min_ess_bulk": 935.804357937199,
+        "min_ess_tail": 1076.984921558094,
+        "tree_depth_limit_hits": 0,
+        "bfmi": [
+          0.7846110171793453,
+          0.9339105223218962,
+          0.8087400520924759,
+          0.9180495784166851
+        ]
+      },
+      "mode_flag": false,
+      "checks_pass": true,
+      "median_prediction_residual_sigma": {
+        "teff": -0.4236462654994284,
+        "feh": -0.2733668390779104,
+        "kmag": -0.05283159544145769,
+        "parallax": -0.015075867293861813
+      }
+    },
+    "slb5_logage_v2": {
+      "age_Gyr": {
+        "p025": 0.10695474450850033,
+        "p16": 0.1829249592272945,
+        "median": 0.7235580703729996,
+        "p84": 2.7251707763128077,
+        "p975": 6.606987834437254
+      },
+      "mass_Msun": {
+        "p025": 0.9217758115947963,
+        "p16": 0.972473658700155,
+        "median": 1.0023794597484577,
+        "p84": 1.019690721329238,
+        "p975": 1.03294367204342
+      },
+      "sampling": {
+        "seed": 20261210,
+        "chains": 4,
+        "warmup": 3000,
+        "samples": 6000,
+        "divergences": 0,
+        "max_rhat": 1.0042781072603322,
+        "min_ess_bulk": 929.5270405493388,
+        "min_ess_tail": 769.6460485925285,
+        "max_tree_depth": 12,
+        "tree_depth_limit_hits": 0,
+        "bfmi": [
+          0.8205628923301861,
+          0.8780073741912107,
+          0.8405851018807643,
+          0.7856207069832808
+        ]
+      },
+      "mode_flag": false,
+      "checks_pass": true,
+      "median_prediction_residual_sigma": {
+        "teff": -0.016395929478912875,
+        "feh": 0.03966019509785118,
+        "kmag": -0.005773834738741961,
+        "parallax": -0.003590572196207164
+      }
+    }
+  },
+  "sensitivity": {
+    "slb5_logage_prior_from_linear_draws": {
+      "p16": 0.23148135640974019,
+      "median": 0.8772823885287142,
+      "p84": 3.036743795139287,
+      "weight_ess": 3792.292543660219,
+      "note": "Weight ESS is not a chain-autocorrelation-adjusted MCMC ESS."
+    },
+    "slb6_floors_zero_extinction": {
+      "p16": 2.056935747610078,
+      "median": 2.4456562542161473,
+      "p84": 2.8296752415419637,
+      "weight_ess": 8836.163501799852,
+      "note": "Weight ESS is not a chain-autocorrelation-adjusted MCMC ESS."
+    },
+    "slb5_feros_zero_extinction": {
+      "p16": 1.0049022473824962,
+      "median": 3.0115329150984147,
+      "p84": 5.974852717239761,
+      "weight_ess": 11145.931441755769,
+      "note": "Weight ESS is not a chain-autocorrelation-adjusted MCMC ESS."
+    }
+  },
+  "supplied_diagram_Gyr": [
+    2.05,
+    2.43,
+    2.82
+  ],
+  "scope": "Independent single-star MIST fits. Supplied diagram interval is not assumed to be a known posterior quantile. SLB5 age is strongly prior-dependent.",
+  "all_primary_checks_pass": true,
+  "all_checks_pass": true
+}

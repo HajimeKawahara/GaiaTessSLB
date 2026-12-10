@@ -1,0 +1,347 @@
+{
+  "configuration": {
+    "label": "TIC 382044802 (SLB6): GALAH, 0.1 dex floor",
+    "jaxstar_commit": "bd5fcff8192d2094bf71d59b3c33de2f99fe8a6a",
+    "observations": {
+      "teff": [
+        6522.61083984375,
+        100.0
+      ],
+      "feh": [
+        -0.05338888615369797,
+        0.1
+      ],
+      "kmag": [
+        8.934399549812078,
+        0.023000000044703484
+      ],
+      "parallax": [
+        4.3284951948018495,
+        0.020425789008136613
+      ]
+    },
+    "input_notes": {
+      "teff": "GALAH DR4 allstar; catalog error 66.64 K raised to 100 K to match the approximate observed error bar in the supplied image. No age constraint is used.",
+      "feh": "GALAH photospheric [Fe/H] and catalog uncertainty; jaxstar predicts surface [Fe/H] including MIST diffusion. Adopt a 0.1 dex error floor as a systematic sensitivity case, also used for SLB5.",
+      "kmag": "2MASS Ks minus 0.36 E(B-V), with GALAH E(B-V)=0.035 (SFD total column); extinction fixed for this reconstruction and checked separately.",
+      "parallax": "Gaussian approximation to the adopted primary+secondary epoch-fit marginal parallax. No repeated Gaia zeropoint correction.",
+      "unknowns": "Exact collaborator input file, prior settings and posterior are not supplied."
+    },
+    "raw_extinction": {
+      "ebv": 0.03500000014901161,
+      "ak_per_ebv": 0.36,
+      "ak": 0.01260000005364418
+    },
+    "reference_age_Gyr": [
+      2.05,
+      2.43,
+      2.82
+    ]
+  },
+  "model_kwargs": {
+    "linear_age": true,
+    "flat_age_marginal": false,
+    "logamin": 8.0,
+    "logamax": 10.14,
+    "fmin": -1.0,
+    "fmax": 0.5,
+    "eepmin": 202.0,
+    "eepmax": 600.0,
+    "massmin": 0.1,
+    "massmax": 2.5,
+    "dist_scale": 1.35
+  },
+  "sampling": {
+    "seed": 20261209,
+    "chains": 4,
+    "warmup": 2000,
+    "samples": 3000,
+    "divergences": 0,
+    "max_rhat": 1.0089643964433868,
+    "min_ess_bulk": 541.6590071914261,
+    "min_ess_tail": 629.660514441662,
+    "tree_depth_limit_hits": 0,
+    "bfmi": [
+      0.884907684371532,
+      1.0526362484263403,
+      0.8349293640564049,
+      0.9763031807502744
+    ]
+  },
+  "posterior": {
+    "age": {
+      "p025": 1.655818317038188,
+      "p16": 2.070008231792753,
+      "median": 2.4518877585392875,
+      "p84": 2.8361025888133784,
+      "p975": 3.291858665008102
+    },
+    "feh_init": {
+      "p025": -0.13027816850290747,
+      "p16": -0.06695127623701734,
+      "median": -0.0032912807883582473,
+      "p84": 0.06804561847950287,
+      "p975": 0.14795286489643544
+    },
+    "eep": {
+      "p025": 346.7994335470305,
+      "p16": 352.7689543296054,
+      "median": 364.8348850249123,
+      "p84": 375.96554568591927,
+      "p975": 387.2415628182099
+    },
+    "distance": {
+      "p025": 0.22898334329264824,
+      "p16": 0.22998065493722752,
+      "median": 0.2310625803635674,
+      "p84": 0.23212203390140113,
+      "p975": 0.23321758116585495
+    },
+    "mass": {
+      "p025": 1.2547144714918967,
+      "p16": 1.2874365654361142,
+      "median": 1.3196499676919995,
+      "p84": 1.3553561518112223,
+      "p975": 1.3970964364105032
+    },
+    "radius": {
+      "p025": 1.5635941655768726,
+      "p16": 1.5851842002580476,
+      "median": 1.60861913731894,
+      "p84": 1.633042994803409,
+      "p975": 1.6574844916594649
+    },
+    "teff": {
+      "p025": 6307.682875340393,
+      "p16": 6417.713060887075,
+      "median": 6520.75992388544,
+      "p84": 6623.7659759727885,
+      "p975": 6724.126422143648
+    },
+    "feh": {
+      "p025": -0.24627003682825757,
+      "p16": -0.14182267478276273,
+      "median": -0.03331244720094985,
+      "p84": 0.06276079406686251,
+      "p975": 0.16488035308870858
+    },
+    "kmag_abs": {
+      "p025": 2.066988616368169,
+      "p16": 2.090831790370876,
+      "median": 2.116185827435624,
+      "p84": 2.141664876531661,
+      "p975": 2.1664402745327966
+    }
+  },
+  "mode_check": {
+    "flag": false,
+    "regions": [
+      {
+        "id": 1,
+        "n_cells": 1,
+        "peak_index": [
+          20,
+          133
+        ],
+        "peak_delta_logp": 4.780722445925019,
+        "samples": 5,
+        "samples_by_chain": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "nearby_samples": 18,
+        "nearby_samples_by_chain": [
+          8,
+          0,
+          2,
+          8
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": 0.2,
+        "flag_peak_feh": null
+      },
+      {
+        "id": 2,
+        "n_cells": 2,
+        "peak_index": [
+          21,
+          137
+        ],
+        "peak_delta_logp": 4.078987963901707,
+        "samples": 15,
+        "samples_by_chain": [
+          6,
+          2,
+          3,
+          4
+        ],
+        "nearby_samples": 40,
+        "nearby_samples_by_chain": [
+          10,
+          12,
+          6,
+          12
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": 0.1,
+        "flag_peak_feh": null
+      },
+      {
+        "id": 3,
+        "n_cells": 2,
+        "peak_index": [
+          22,
+          140
+        ],
+        "peak_delta_logp": 2.97592046957789,
+        "samples": 45,
+        "samples_by_chain": [
+          16,
+          6,
+          8,
+          15
+        ],
+        "nearby_samples": 112,
+        "nearby_samples_by_chain": [
+          37,
+          24,
+          17,
+          34
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": 0.1,
+        "flag_peak_feh": null
+      },
+      {
+        "id": 4,
+        "n_cells": 45,
+        "peak_index": [
+          27,
+          162
+        ],
+        "peak_delta_logp": 0.3700553630634751,
+        "samples": 9855,
+        "samples_by_chain": [
+          2447,
+          2532,
+          2393,
+          2483
+        ],
+        "nearby_samples": 10989,
+        "nearby_samples_by_chain": [
+          2733,
+          2805,
+          2664,
+          2787
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": 0.0,
+        "flag_peak_feh": null
+      },
+      {
+        "id": 5,
+        "n_cells": 8,
+        "peak_index": [
+          29,
+          178
+        ],
+        "peak_delta_logp": 2.0080727821644615,
+        "samples": 636,
+        "samples_by_chain": [
+          161,
+          126,
+          193,
+          156
+        ],
+        "nearby_samples": 1077,
+        "nearby_samples_by_chain": [
+          279,
+          243,
+          310,
+          245
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": 0.0,
+        "flag_peak_feh": null
+      },
+      {
+        "id": 6,
+        "n_cells": 4,
+        "peak_index": [
+          30,
+          190
+        ],
+        "peak_delta_logp": 4.1782271173360215,
+        "samples": 71,
+        "samples_by_chain": [
+          30,
+          12,
+          14,
+          15
+        ],
+        "nearby_samples": 126,
+        "nearby_samples_by_chain": [
+          43,
+          27,
+          26,
+          30
+        ],
+        "n_unvisited_cells": 0,
+        "unvisited_fraction": 0.0,
+        "flag": false,
+        "flag_reasons": [],
+        "flag_peak_index": null,
+        "flag_peak_delta_logp": null,
+        "boundary_sensitive": false,
+        "peak_feh": -0.1,
+        "flag_peak_feh": null
+      }
+    ],
+    "scope": "Native log-age/EEP scan maximized over FeH at fixed distance; not a proof of global convergence."
+  },
+  "hashes": {
+    "input": "bb0db3fb111a51b64ed7af41ce0c8728462cb0e7b15e39353d9fde539f9eb402",
+    "grid": "b546d58ebdc960e1f6e68672447e430341437c07518c4ce6745901a6cb0c4ec5",
+    "script": "bd90b65923cef29716423085178e9f07e0d97dfd711e46e1b6f0fbc5f40af0dd"
+  },
+  "versions": {
+    "jaxstar": "0.0.post1.dev1",
+    "jax": "0.10.0",
+    "numpyro": "0.21.0",
+    "numpy": "2.1.0",
+    "arviz": "0.21.0"
+  },
+  "limitations": "Conditional single-star MIST age; stellar model systematics and prior binary mass transfer are not marginalized."
+}

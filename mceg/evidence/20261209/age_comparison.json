@@ -1,0 +1,130 @@
+{
+  "recorded_at_utc": "2026-12-09T02:24:21.355546+00:00",
+  "baseline_manuscript_commit": "48809d934b3b7147e1309b32dcecbf7b7e1738b2",
+  "request": "Replace Figure 5 with isochrone age versus WD cooling age, including SLB6 error bars, an SLB5 cooling-age band, and y=x; archive the old Figure 5, reduce excessive whitespace, then pull and push.",
+  "scientific_scope": "Display-only comparison. Existing WD cooling posteriors, Table 1, and all other numerical results are unchanged. Isochrone values for SLB6 are provisional readings from the supplied diagram; there is no inferred isochrone age for SLB5.",
+  "isochrone_input": {
+    "SLB6": {
+      "label": "TIC 382044802 (SLB6)",
+      "isochrone_age_Gyr": {
+        "central": 2.43,
+        "lower": 2.05,
+        "upper": 2.82
+      },
+      "isochrone_status": "Provisional values read from the supplied MIST v1.2 diagram; the displayed range is not yet a formal posterior interval.",
+      "source_diagram": "old_figures/isochrone_image.png",
+      "source_diagram_sha256": "6ae78f56d70886ab428fd4ae0db071c1ad3f5650cef6be4ade12c7bcac390557"
+    },
+    "SLB5": {
+      "label": "TIC 272090787 (SLB5)",
+      "isochrone_age_Gyr": null,
+      "isochrone_status": "Not yet available; show only the WD cooling-age interval as a vertical band."
+    }
+  },
+  "cooling_upstream": {
+    "repository": "https://github.com/HajimeKawahara/GaiaTessSLB",
+    "analysis_commit": "b05ed7fbd3623a7b6df02a47e3464fa0d3e93370",
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209",
+    "implementation": "scripts/followup/wd_cooling_age.py",
+    "product_directory": "results/followup/wd_cooling_age_20261209",
+    "evidence_record": "mceg/evidence/20261209/wd_cooling_age.json",
+    "evidence_sha256": "e6012761a89aaa31d60d2feada7f5602edc721e28c2778bad00d736615d92cc7"
+  },
+  "renderer": "plot_age_comparison.py",
+  "renderer_sha256": "2fa78d743fea914bd22584b6e54b87e05c7bc8e582561cc37e9cd11310106ddb",
+  "archived_files": [
+    {
+      "source": "figures/isochrone_image.png",
+      "destination": "old_figures/isochrone_image.png",
+      "sha256": "6ae78f56d70886ab428fd4ae0db071c1ad3f5650cef6be4ade12c7bcac390557"
+    },
+    {
+      "source": "figures/wd_cooling_age.pdf",
+      "destination": "old_figures/wd_cooling_age.pdf",
+      "sha256": "ec078912da9081a36a2684b45da0498196dc4eeb6e59a9812d347b720d0ae3a8"
+    }
+  ],
+  "archived_figure_source": "old_figures/figure5_isochrone_cooling.tex",
+  "checks": {
+    "isochrone_values_visually_read_from_supplied_diagram": true,
+    "provisional_status_explicit": true,
+    "WD_cooling_age_intervals_unchanged": true,
+    "SLB5_has_only_vertical_band_and_no_isochrone_point": true,
+    "both_axes_use_Gyr_and_equal_scales": true,
+    "equality_line_present": true,
+    "renderer_PDF_PNG_and_receipt_reproduction_byte_identical": true,
+    "original_figure5_images_and_caption_archived": true,
+    "table1_and_other_figures_byte_identical": true,
+    "unrelated_manuscript_text_unchanged": true,
+    "all_six_active_images_used": true,
+    "latex_build_passed_and_references_resolved": true,
+    "figure5_and_final_layout_visually_reviewed": true,
+    "root_index_preserved": true
+  },
+  "layout": {
+    "original_pages": 11,
+    "final_pages": 9,
+    "changes": [
+      "Remove automatic section barriers from placeins.",
+      "Allow Figure 3 at the top or bottom instead of float pages only.",
+      "Use AASTeX nofloatfix to avoid forcing all queued floats onto separate pages.",
+      "Use one column for the new Figure 5."
+    ],
+    "table1_includes_following_body_text": true,
+    "figures_and_table": {
+      "fig:tic382044802-pixels": {
+        "number": 1,
+        "page": 2
+      },
+      "fig:tic382044802-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "fig:tic272090787-joint-fit": {
+        "number": 2,
+        "page": 4
+      },
+      "fig:slb6-phasecurve": {
+        "number": 3,
+        "page": 6
+      },
+      "fig:slb6-period-mass": {
+        "number": 4,
+        "page": 7
+      },
+      "fig:wd-cooling-age": {
+        "number": 5,
+        "page": 8
+      },
+      "tab:tic382044802-joint-fit": {
+        "number": 1,
+        "page": 5
+      }
+    },
+    "warnings": [
+      "LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]",
+      "LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]",
+      "LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]"
+    ],
+    "warning_scope": "AASTeX still reports three deferred-float notices. All five figures and Table 1 are present and visually checked without clipping; the earlier forced-clearpage warning is absent."
+  },
+  "artifacts_sha256": {
+    "sample701.tex": "ea47e75b26d584cc4283041746cfbed3cdcb698826ae32ff69ed553014c3be05",
+    "plot_age_comparison.py": "2fa78d743fea914bd22584b6e54b87e05c7bc8e582561cc37e9cd11310106ddb",
+    "old_figures/age_comparison_data.json": "1a0ada51bf956661482da608e7e0acb0ee0ab38dab80cb78df93388d1c9f213f",
+    "figures/age_comparison.pdf": "0d7ae80d05e0156762915cc0ab6c061088c1d500c9c2e80244166b3f1e909cab",
+    "old_figures/age_comparison.png": "e6cd0628555a3bad175e1ee9175e50a79900eae757666f99eb75aebd59a51c76",
+    "old_figures/age_comparison_provenance.json": "1e86b86d5c2761838d8a6f18a43172ffebe3cb355b321236120e558ea3158b18",
+    "sample701.pdf": "afccde9c637d016bb9fab25a964094cf931090f7a329328b30eaa428a4512b05"
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T02:25:50.472710+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "6ab10bcec1bebed4f97696b32dbf3a9d8d2ab769",
+    "direct_push_after_pull": true,
+    "pull_request_created": false,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}

@@ -1,4 +1,4 @@
-"""Reproduce the adopted manuscript assets from saved results, without refitting."""
+"""Reproduce retained fit, pixel, and parameter diagnostics without refitting."""
 import argparse
 import hashlib
 import json

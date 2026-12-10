@@ -1,0 +1,5 @@
+{
+  "query": "SELECT source_id,ra,dec,parallax,parallax_error,nu_eff_used_in_astrometry,pseudocolour,ecl_lat,astrometric_params_solved,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag FROM gaiadr3.gaia_source WHERE source_id IN (4763604543604790272,5213080743808714112)",
+  "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cnu_eff_used_in_astrometry%2Cpseudocolour%2Cecl_lat%2Castrometric_params_solved%2Cphot_g_mean_mag%2Cphot_bp_mean_mag%2Cphot_rp_mean_mag+FROM+gaiadr3.gaia_source+WHERE+source_id+IN+%284763604543604790272%2C5213080743808714112%29",
+  "status": 200
+}

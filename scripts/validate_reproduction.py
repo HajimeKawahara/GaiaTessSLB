@@ -98,19 +98,42 @@ def main():
     expected=read(REFERENCE / 'tables/joint_system_parameters.json')
     from scripts.figures.table1 import secondary_summary
     secondary=secondary_summary()
-    assert len(actual['rows'])==len(expected['rows'])==16
-    for a,b in zip(actual['rows'],expected['rows']):
+    previous_rows=[row for row in actual['rows'] if row['parameter']!='cooling_age_Gyr']
+    assert len(actual['rows'])==17 and len(previous_rows)==len(expected['rows'])==16
+    for a,b in zip(previous_rows,expected['rows']):
         assert a['parameter']==b['parameter']
         assert all(a[k]==b[k] for k in ['label_tex','slb6_ns','slb6_ns_tex','slb5_wd','slb5_wd_tex'])
         assert a['slb6_wd']==secondary[a['parameter']]
     assert actual['catalogue_rows'] == expected['catalogue_rows']
     cells=list(csv.DictReader((products / 'table1/joint_system_parameters.csv').open()))
     oldcells=list(csv.DictReader((REFERENCE / 'tables/joint_system_parameters.csv').open()))
-    assert len(cells)==len(oldcells)==20
+    assert len(cells)==21 and len(oldcells)==20
     assert cells[:4]==oldcells[:4]
     for cell,row in zip(cells[4:],actual['rows']):
         assert all(value==row[key] for key,value in cell.items())
     checks['table1_secondary_inclusive_wd_other_columns_preserved'] = True
+    cooling_path=ROOT / 'results/followup/wd_cooling_age_20261209/cooling_age_summary.json'
+    cooling=read(cooling_path)
+    assert cooling['validation']['passed']
+    assert actual['input_sha256'][str(cooling_path.relative_to(ROOT))]==sha(cooling_path)
+    for name,digest in cooling['inputs_sha256'].items():
+        assert sha(ROOT/name)==digest, name
+    cooling_rows=[row for row in actual['rows'] if row['parameter']=='cooling_age_Gyr']
+    assert len(cooling_rows)==1
+    row=cooling_rows[0]
+    assert row['label_tex']==r'$t_{\rm cool}$ (Gyr)'
+    assert row['slb6_ns'] is None and row['slb6_ns_tex']==r'$\ldots$'
+    for target,column,posterior in [
+        ('SLB6','slb6_wd',SECONDARY/'nuts_gpu_samples.npz'),
+        ('SLB5','slb5_wd',SLB5/'epoch_refit_20261208/full_DA/nuts_gpu_samples.npz')]:
+        name=str(posterior.relative_to(ROOT))
+        assert actual['input_sha256'][name]==cooling['inputs_sha256'][name]==sha(posterior)
+        age=cooling['targets'][target]['cooling_age_Gyr']
+        value=row[column]
+        np.testing.assert_allclose(
+            [value['median']-value['minus'],value['median'],value['median']+value['plus']],
+            [age['p16'],age['median'],age['p84']],atol=1e-12,rtol=0)
+    checks['table1_cooling_ages_and_input_hashes'] = True
     points=list(csv.DictReader((products / 'figure4/plotted_systems.csv').open()))
     baseline=list(csv.DictReader((SLB6 / 'period_mass_comparison/plotted_systems.csv').open()))
     updates=read(ROOT / 'data/reference/figure4_literature_updates_20261208.json')

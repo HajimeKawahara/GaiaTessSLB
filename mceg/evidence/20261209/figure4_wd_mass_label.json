@@ -1,0 +1,44 @@
+{
+  "recorded_at_utc": "2026-12-09T05:23:08.706474+00:00",
+  "request": "Restore White dwarf mass in Figure 4 and its caption and related text; pull and push.",
+  "baseline_manuscript_commit": "113019d910455171ca4cbc300d8aaeba2449f837",
+  "scope": "Display and terminology only. The highlighted SLB5 and SLB6 points retain the adopted primary/secondary WD+MS posteriors; no refitting or scientific input changes.",
+  "changes": [
+    "Restore the horizontal-axis label White dwarf mass; keep the existing axis ranges, markers, labels and reference curves.",
+    "Use white dwarf mass in the Figure 4 caption and nearby discussion, identify both highlighted fits as WD+MS, and remove the redundant SLB6 designation caveat from the caption.",
+    "Align the manuscript README and generated provenance, including the current Figure 4 number."
+  ],
+  "result_directory": "results/followup/figure4_wd_mass_label_20261209",
+  "reproduce": "bash scripts/figures/run_results.sh figure4 --outdir results/figure4_check",
+  "provenance": "results/followup/figure4_wd_mass_label_20261209/provenance.json",
+  "checks": {
+    "all_3456_plotted_rows_byte_identical_to_previous_manuscript_csv": true,
+    "slb_comparison_csv_byte_identical": true,
+    "posterior_summaries_and_scientific_input_hashes_unchanged": true,
+    "figure_and_manuscript_page_visually_reviewed": true,
+    "latexmk_build_passed": true,
+    "unresolved_references_or_overfull_boxes": false,
+    "root_preexisting_staged_index_preserved": true,
+    "figure4_page": 7,
+    "page_count": 9,
+    "float_stuck_warnings": 3
+  },
+  "layout_note": "The same three existing AASTeX deferred-float warnings remain; all five figures are present. No float or page-break settings changed.",
+  "manuscript_artifacts_sha256": {
+    "sample701.tex": "f4b1631e8489ced244c683dd40437e0cf874e0141ed56b9b8e5f167f99797d1a",
+    "sample701.pdf": "cdebc12af94fc05ed95a64c69f29a84f870d95c7acbc76f87951278843ab7b7c",
+    "README.txt": "6018901bded4a7858e0592460dd0b6ee70ec801a696e3130643195304b6f9f84",
+    "figures/period_mass_updated.pdf": "0b3a0220ff72d608584c9f71f88ec02493f158debc7aaf823b0ef8ac61a16a25",
+    "old_figures/period_mass_updated.png": "5eaa31f68521c79ac2ffc36622b2e433814b1b26e5ba86f416e4d055ea41f484",
+    "old_figures/period_mass_provenance.json": "a6a52c63e4568612523c29eb67cddca1ca119dcb46eaecfcfc4668c8b64ae5fc"
+  },
+  "status": "published",
+  "publication": {
+    "recorded_at_utc": "2026-12-09T05:23:56.480631+00:00",
+    "manuscript_repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "manuscript_branch": "main",
+    "manuscript_commit": "c31619597d7528224140932b2857d9191de45f3d",
+    "direct_push_after_pull": true,
+    "analysis_branch": "codex/slb6-phasecurve-secondary-20261209"
+  }
+}

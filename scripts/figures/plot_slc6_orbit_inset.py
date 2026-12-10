@@ -12,6 +12,7 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 import numpy as np
+from scripts.common.source_layout import verify_sources
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -96,9 +97,7 @@ def main():
             continue
         if sha(ROOT/name) != digest:
             raise RuntimeError("Original fit artifact changed: "+name)
-    for name, digest in run["source_sha256"].items():
-        if sha(ROOT/name) != digest:
-            raise RuntimeError("Sampled implementation changed: "+name)
+    verify_sources(run["source_sha256"])
     if not analysis["diagnostics"]["passes_scoped_sampling_thresholds"]:
         raise RuntimeError("Final sampling diagnostics did not pass")
     data = load_data(write=False)
