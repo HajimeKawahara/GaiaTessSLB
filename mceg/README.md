@@ -163,3 +163,13 @@ in SAP but is sensitive to pulse width and smooth-baseline choice. The object
 is consistent with an eccentric luminous eclipsing binary; no physical binary
 or heartbeat model has been fitted. Earlier frozen interim records retain the
 original pending decision.
+
+The [pending-target follow-up](evidence/20261210/pending_followup_005.json)
+rechecks four periodic targets and four single events. TIC 157854713,
+TIC 155470087 and TIC 374853169 fail the current Gaia conjunction timing
+check even after removing the companion-mass cut; three single events fail
+image/photometry checks. TIC 439002789 is downgraded because its repeated
+excess depends on correction, width and baseline choice, with dipolar image
+residuals. It and the background-affected single event TIC 364539931 remain
+low-priority unresolved cases, not promoted candidates. The full search and
+most trigger vetting remain in progress.

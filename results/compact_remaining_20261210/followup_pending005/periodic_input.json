@@ -1,0 +1,590 @@
+[
+  {
+    "review": {
+      "period_days": "12.675185193873524",
+      "center_btjd": "2771.6954299699946",
+      "duration_days": "0.5595338500595797",
+      "amplitude_ppm": "458.63972357958914",
+      "formal_depth_snr": "16.36355018168677",
+      "cycles_with_in_pulse_samples": "4",
+      "period_grid_points": "41",
+      "period_grid_capped": "False",
+      "cadence_days": "0.020833333333333332",
+      "period_search_half_width_days": "0.016529658000000003",
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+      "orbit_overlap_fraction": "0.052490234375",
+      "source_id": "4183129753529742208",
+      "tic_id": "439002789",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "gaia_period_days": "12.685929471573525",
+      "conditional_orbit_overlap": "0.524390243902439",
+      "cycles_with_local_baseline": "4",
+      "plot": "plots/periodic_tic439002789_4183129753529742208.png",
+      "vetting": "pending",
+      "vetting_category": "pending",
+      "reason": "Three fully bracketed cycles show 242, 294 and 376 ppm local excesses; a fourth fully sampled event has a slightly short left baseline and a relaxed-fit 164 +/- 93 ppm excess. The selected width is 0.560 d versus the model median 0.280 d, and the strict-cycle mean 311 ppm exceeds the model median 73 ppm. Correlated variability, selection effects and source localization remain untested; this is a weak follow-up target, not a candidate claim.",
+      "manual_lightcurve_review": "True",
+      "vetting_scope": "Detected positive signal associated with this Gaia orbit; not a classification of all system components."
+    },
+    "parent": {
+      "source_id": "4183129753529742208",
+      "orbit_key": "4183129753529742208_SB1_NS_BH",
+      "catalogue": "main",
+      "solution_type": "SB1",
+      "ra": "293.00463048668354",
+      "dec": "-14.11771252373537",
+      "g_mag": "9.885686",
+      "period_days": "12.685929471573525",
+      "period_error_days": "0.005509886",
+      "eccentricity": "0.3163748520727447",
+      "inclination_deg": "",
+      "inclination_error_deg": "",
+      "primary_mass_msun": "2.5065987",
+      "primary_radius_rsun": "3.2733512",
+      "primary_logg": "3.8457842",
+      "dark_companion_mass_msun": "1.5400716796306981",
+      "nominal_mass_interpretation": "edge-on minimum mass",
+      "rv_mass_function_msun": "0.22306279676355742",
+      "rv_companion_mass_msun": "1.5400716796306981",
+      "expected_dark_k_kms": "",
+      "rv_to_dark_k_ratio": "",
+      "conditional_sampled_companion_mass_msun": "1.5559762136863042",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "mode": "NS_BH",
+      "transit_positive_fraction": "0.10009765625",
+      "physical_draw_fraction": "1.0",
+      "pulse_ppm": "72.75098439598146",
+      "duration_days": "0.27976692502978984",
+      "rough_snr": "0.8844239328521606",
+      "rough_repeated_snr": "1.755837588801096",
+      "preliminary_score": "0.0048218380419967925",
+      "nss_flags": "0",
+      "stellar_flags": "0010",
+      "previously_assessed": "False"
+    },
+    "sectors": [
+      {
+        "sector": 54,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000439002789-s0054_tess_v1_lc.fits"
+      },
+      {
+        "sector": 92,
+        "provenance": "QLP",
+        "path": "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0092-0000000439002789_tess_v01_llc.fits"
+      }
+    ],
+    "local_fits": [
+      {
+        "sector": 54,
+        "cycle": 0,
+        "center_btjd": 2771.6954299699946,
+        "duration_days": 0.5595338500595797,
+        "amplitude_ppm": 242.11828469283546,
+        "error_ppm": 99.61690506726953,
+        "local_snr": 2.430493946076093,
+        "noise_ppm": 353.3218939458332,
+        "inside_bins": 27
+      },
+      {
+        "sector": 92,
+        "cycle": 82,
+        "center_btjd": 3811.0606158676237,
+        "duration_days": 0.5595338500595797,
+        "amplitude_ppm": 294.21303663177116,
+        "error_ppm": 88.87848984130476,
+        "local_snr": 3.310283929858591,
+        "noise_ppm": 310.269906660112,
+        "inside_bins": 27
+      },
+      {
+        "sector": 92,
+        "cycle": 83,
+        "center_btjd": 3823.735801061497,
+        "duration_days": 0.5595338500595797,
+        "amplitude_ppm": 376.1630576727814,
+        "error_ppm": 85.01744523286831,
+        "local_snr": 4.424539653508128,
+        "noise_ppm": 293.89771137310964,
+        "inside_bins": 27
+      }
+    ]
+  },
+  {
+    "review": {
+      "period_days": "31.842158215349166",
+      "center_btjd": "1706.835562907553",
+      "duration_days": "0.5866465626851249",
+      "amplitude_ppm": "696.7885284874218",
+      "formal_depth_snr": "12.83149849294628",
+      "cycles_with_in_pulse_samples": "7",
+      "period_grid_points": "15",
+      "period_grid_capped": "False",
+      "cadence_days": "0.020833333333333332",
+      "period_search_half_width_days": "0.0157279359",
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+      "orbit_overlap_fraction": "0.0",
+      "source_id": "2097774147492552064",
+      "tic_id": "157854713",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "gaia_period_days": "31.838528691679937",
+      "conditional_orbit_overlap": "0.0",
+      "cycles_with_local_baseline": "7",
+      "plot": "plots/periodic_tic157854713_2097774147492552064.png",
+      "vetting": "pending",
+      "vetting_category": "pending",
+      "reason": "The weak folded excess sits on substantial variability and has no usable Gaia timing-overlap draw. Individual-cycle morphology and ephemeris sensitivity remain to be checked; no candidate claim.",
+      "manual_lightcurve_review": "True",
+      "vetting_scope": "Detected positive signal associated with this Gaia orbit; not a classification of all system components."
+    },
+    "parent": {
+      "source_id": "2097774147492552064",
+      "orbit_key": "2097774147492552064_AstroSpectroSB1_NS_BH",
+      "catalogue": "main",
+      "solution_type": "AstroSpectroSB1",
+      "ra": "280.45935553468667",
+      "dec": "38.66018155756521",
+      "g_mag": "10.722412",
+      "period_days": "31.838528691679937",
+      "period_error_days": "0.0052426453",
+      "eccentricity": "0.5872108462319545",
+      "inclination_deg": "82.26468556245553",
+      "inclination_error_deg": "8.389018",
+      "primary_mass_msun": "1.7346143",
+      "primary_radius_rsun": "2.5482953",
+      "primary_logg": "4.3614726",
+      "dark_companion_mass_msun": "1.1258931661238525",
+      "nominal_mass_interpretation": "dark-photocentre hypothesis",
+      "rv_mass_function_msun": "0.07413166920848445",
+      "rv_companion_mass_msun": "0.7849793835373345",
+      "expected_dark_k_kms": "45.94773245888027",
+      "rv_to_dark_k_ratio": "0.7587475911580847",
+      "conditional_sampled_companion_mass_msun": "1.3093159204338591",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "mode": "NS_BH",
+      "transit_positive_fraction": "0.032470703125",
+      "physical_draw_fraction": "1.0",
+      "pulse_ppm": "272.4590941997696",
+      "duration_days": "0.5866465626851249",
+      "rough_snr": "3.2626298180632767",
+      "rough_repeated_snr": "4.088615852111707",
+      "preliminary_score": "0.008481337299181008",
+      "nss_flags": "0",
+      "stellar_flags": "0010",
+      "previously_assessed": "False"
+    },
+    "sectors": [
+      {
+        "sector": 14,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0014_tess_v1_lc.fits"
+      },
+      {
+        "sector": 26,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0026_tess_v1_lc.fits"
+      },
+      {
+        "sector": 53,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0053_tess_v1_lc.fits"
+      },
+      {
+        "sector": 54,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0054_tess_v1_lc.fits"
+      },
+      {
+        "sector": 74,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0074_tess_v1_lc.fits"
+      },
+      {
+        "sector": 80,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0080_tess_v1_lc.fits"
+      },
+      {
+        "sector": 81,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000157854713-s0081_tess_v1_lc.fits"
+      }
+    ],
+    "local_fits": [
+      {
+        "sector": 14,
+        "cycle": 0,
+        "center_btjd": 1706.835562907553,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": 2013.138865314618,
+        "error_ppm": 321.3433607116213,
+        "local_snr": 6.264759479879969,
+        "noise_ppm": 1150.64464337317,
+        "inside_bins": 28
+      },
+      {
+        "sector": 26,
+        "cycle": 10,
+        "center_btjd": 2025.2571450610446,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": 808.6759797625996,
+        "error_ppm": 257.90964853641447,
+        "local_snr": 3.1355010731536166,
+        "noise_ppm": 923.1778336450438,
+        "inside_bins": 28
+      },
+      {
+        "sector": 54,
+        "cycle": 34,
+        "center_btjd": 2789.4689422294246,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": 656.6203756079921,
+        "error_ppm": 327.4347974769998,
+        "local_snr": 2.005346959661841,
+        "noise_ppm": 1167.6645554155616,
+        "inside_bins": 28
+      },
+      {
+        "sector": 74,
+        "cycle": 51,
+        "center_btjd": 3330.7856318903605,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": -428.67542052744864,
+        "error_ppm": 253.89478886009547,
+        "local_snr": -1.6883978692593928,
+        "noise_ppm": 909.5016442148682,
+        "inside_bins": 28
+      },
+      {
+        "sector": 80,
+        "cycle": 56,
+        "center_btjd": 3489.996422967106,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": 1899.1461821599883,
+        "error_ppm": 485.50735838917586,
+        "local_snr": 3.9116733234713603,
+        "noise_ppm": 1708.84515734271,
+        "inside_bins": 28
+      },
+      {
+        "sector": 81,
+        "cycle": 57,
+        "center_btjd": 3521.8385811824555,
+        "duration_days": 0.5866465626851249,
+        "amplitude_ppm": 834.7306430711094,
+        "error_ppm": 619.5463591729366,
+        "local_snr": 1.3473255563722997,
+        "noise_ppm": 2208.33139563104,
+        "inside_bins": 29
+      }
+    ]
+  },
+  {
+    "review": {
+      "period_days": "29.183409440358435",
+      "center_btjd": "1839.7656659462307",
+      "duration_days": "0.3985851879759956",
+      "amplitude_ppm": "1183.3226317444971",
+      "formal_depth_snr": "14.54817867526307",
+      "cycles_with_in_pulse_samples": "3",
+      "period_grid_points": "209",
+      "period_grid_capped": "False",
+      "cadence_days": "0.020833333333333332",
+      "period_search_half_width_days": "0.081146334",
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+      "orbit_overlap_fraction": "0.0",
+      "source_id": "178139339176152448",
+      "tic_id": "155470087",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "gaia_period_days": "29.14068021134394",
+      "conditional_orbit_overlap": "0.0",
+      "cycles_with_local_baseline": "3",
+      "plot": "interim004/plots/periodic_tic155470087_178139339176152448.png",
+      "vetting": "pending",
+      "vetting_category": "pending",
+      "reason": "Three strict local fits give 877 +/- 126 ppm formally, but the TARS series contains many negative excursions and uncertain pulse morphology. All 30 usable Gaia draws miss the fitted phase; wrapped phase offsets are saved separately. Retain for independent photometry and orbit-model checks; not a promoted candidate.",
+      "manual_lightcurve_review": "True",
+      "vetting_scope": "Detected positive signal associated with this Gaia orbit; not a classification of all system components."
+    },
+    "parent": {
+      "source_id": "178139339176152448",
+      "orbit_key": "178139339176152448_SB1_NS_BH",
+      "catalogue": "main",
+      "solution_type": "SB1",
+      "ra": "68.24158111846758",
+      "dec": "37.26659305782089",
+      "g_mag": "12.832487",
+      "period_days": "29.14068021134394",
+      "period_error_days": "0.027048778",
+      "eccentricity": "0.18395925501269267",
+      "inclination_deg": "",
+      "inclination_error_deg": "",
+      "primary_mass_msun": "1.1545308",
+      "primary_radius_rsun": "1.3168536",
+      "primary_logg": "4.2407",
+      "dark_companion_mass_msun": "1.1429197842680652",
+      "nominal_mass_interpretation": "edge-on minimum mass",
+      "rv_mass_function_msun": "0.2828491602734587",
+      "rv_companion_mass_msun": "1.1429197842680652",
+      "expected_dark_k_kms": "",
+      "rv_to_dark_k_ratio": "",
+      "conditional_sampled_companion_mass_msun": "1.3008987437151904",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "mode": "NS_BH",
+      "transit_positive_fraction": "0.007836990595611285",
+      "physical_draw_fraction": "0.9345703125",
+      "pulse_ppm": "808.5276919191982",
+      "duration_days": "0.19929259398799784",
+      "rough_snr": "2.135520310862462",
+      "rough_repeated_snr": "2.7972988449861123",
+      "preliminary_score": "0.0009581799603449056",
+      "nss_flags": "0",
+      "stellar_flags": "2010",
+      "previously_assessed": "False"
+    },
+    "sectors": [
+      {
+        "sector": 19,
+        "provenance": "TARS",
+        "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0019-0000000155470087_tess_v01_lc.fits"
+      },
+      {
+        "sector": 59,
+        "provenance": "TARS",
+        "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0059-0000000155470087_tess_v01_lc.fits"
+      },
+      {
+        "sector": 86,
+        "provenance": "TARS",
+        "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0086-0000000155470087_tess_v01_lc.fits"
+      }
+    ],
+    "local_fits": [
+      {
+        "sector": 19,
+        "cycle": 0,
+        "center_btjd": 1839.7656659462307,
+        "duration_days": 0.3985851879759956,
+        "amplitude_ppm": 1191.4678210037803,
+        "error_ppm": 242.33908390043993,
+        "local_snr": 4.916531835588149,
+        "noise_ppm": 772.508754522094,
+        "inside_bins": 19
+      },
+      {
+        "sector": 59,
+        "cycle": 37,
+        "center_btjd": 2919.5518152394925,
+        "duration_days": 0.3985851879759956,
+        "amplitude_ppm": 671.2122273109744,
+        "error_ppm": 182.011508013089,
+        "local_snr": 3.687746091652103,
+        "noise_ppm": 592.9723891423333,
+        "inside_bins": 19
+      },
+      {
+        "sector": 86,
+        "cycle": 62,
+        "center_btjd": 3649.1370512484536,
+        "duration_days": 0.3985851879759956,
+        "amplitude_ppm": 931.5927138951067,
+        "error_ppm": 253.49947854454857,
+        "local_snr": 3.6749295077204422,
+        "noise_ppm": 809.9599011963066,
+        "inside_bins": 19
+      }
+    ]
+  },
+  {
+    "review": {
+      "period_days": "10.927587825445926",
+      "center_btjd": "1602.169239015933",
+      "duration_days": "0.39083716659022394",
+      "amplitude_ppm": "232.41132951934046",
+      "formal_depth_snr": "20.572336579419943",
+      "cycles_with_in_pulse_samples": "12",
+      "period_grid_points": "3",
+      "period_grid_capped": "False",
+      "cadence_days": "0.020833333333333332",
+      "period_search_half_width_days": "0.000198921378",
+      "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+      "orbit_overlap_fraction": "0.0",
+      "source_id": "5246555959449699072",
+      "tic_id": "374853169",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "gaia_period_days": "10.927388904067925",
+      "conditional_orbit_overlap": "0.0",
+      "cycles_with_local_baseline": "12",
+      "plot": "interim004/plots/periodic_tic374853169_5246555959449699072.png",
+      "vetting": "pending",
+      "vetting_category": "pending",
+      "reason": "Nine positive local fits give 131 +/- 18 ppm formally, with a broad folded hump and variable individual amplitudes. Only two usable Gaia draws exist, both far from the observed phase; this is too sparse to establish a robust timing exclusion. Retain for orbit resampling and correlated-variability checks; not a promoted candidate.",
+      "manual_lightcurve_review": "True",
+      "vetting_scope": "Detected positive signal associated with this Gaia orbit; not a classification of all system components."
+    },
+    "parent": {
+      "source_id": "5246555959449699072",
+      "orbit_key": "5246555959449699072_AstroSpectroSB1_NS_BH",
+      "catalogue": "main",
+      "solution_type": "AstroSpectroSB1",
+      "ra": "150.97416844039478",
+      "dec": "-64.74660873997216",
+      "g_mag": "8.8528",
+      "period_days": "10.927388904067925",
+      "period_error_days": "6.6307126e-05",
+      "eccentricity": "0.17285439985667117",
+      "inclination_deg": "80.08682083257827",
+      "inclination_error_deg": "3.695817",
+      "primary_mass_msun": "1.9215721",
+      "primary_radius_rsun": "2.3845565",
+      "primary_logg": "3.9456",
+      "dark_companion_mass_msun": "0.885465154659764",
+      "nominal_mass_interpretation": "dark-photocentre hypothesis",
+      "rv_mass_function_msun": "0.14324665976975398",
+      "rv_companion_mass_msun": "1.1134444662433913",
+      "expected_dark_k_kms": "42.69915006477775",
+      "rv_to_dark_k_ratio": "1.193666578522729",
+      "conditional_sampled_companion_mass_msun": "1.2612480503339507",
+      "lens_hypothesis": "NS-mass hypothesis",
+      "mode": "NS_BH",
+      "transit_positive_fraction": "0.00048828125",
+      "physical_draw_fraction": "1.0",
+      "pulse_ppm": "184.91731957236527",
+      "duration_days": "0.19541858329511197",
+      "rough_snr": "3.023160100861884",
+      "rough_repeated_snr": "6.466777959572276",
+      "preliminary_score": "0.0003190553068421156",
+      "nss_flags": "0",
+      "stellar_flags": "0110",
+      "previously_assessed": "False"
+    },
+    "sectors": [
+      {
+        "sector": 11,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000374853169-s0011_tess_v1_lc.fits"
+      },
+      {
+        "sector": 36,
+        "provenance": "SPOC",
+        "path": "data/raw/lightcurves/tess2021065132309-s0036-0000000374853169-0207-s_lc.fits"
+      },
+      {
+        "sector": 38,
+        "provenance": "SPOC",
+        "path": "data/raw/lightcurves/tess2021118034608-s0038-0000000374853169-0209-s_lc.fits"
+      },
+      {
+        "sector": 64,
+        "provenance": "TESS-SPOC",
+        "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000374853169-s0064_tess_v1_lc.fits"
+      },
+      {
+        "sector": 90,
+        "provenance": "TARS",
+        "path": "data/raw/lightcurves/hlsp_tars_tess_ffi_s0090-0000000374853169_tess_v01_lc.fits"
+      }
+    ],
+    "local_fits": [
+      {
+        "sector": 36,
+        "cycle": 63,
+        "center_btjd": 2290.6072720190264,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 114.67611553802527,
+        "error_ppm": 51.00667561614518,
+        "local_snr": 2.248257000731229,
+        "noise_ppm": 165.02760647844835,
+        "inside_bins": 18
+      },
+      {
+        "sector": 36,
+        "cycle": 64,
+        "center_btjd": 2301.5348598444725,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 121.21825084012112,
+        "error_ppm": 54.997173079147565,
+        "local_snr": 2.2040814837095977,
+        "noise_ppm": 178.02139640279805,
+        "inside_bins": 19
+      },
+      {
+        "sector": 38,
+        "cycle": 68,
+        "center_btjd": 2345.245211146256,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 33.17313709985921,
+        "error_ppm": 55.06584700574626,
+        "local_snr": 0.6024267109956106,
+        "noise_ppm": 174.52572917135035,
+        "inside_bins": 19
+      },
+      {
+        "sector": 38,
+        "cycle": 69,
+        "center_btjd": 2356.172798971702,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 242.2904392780167,
+        "error_ppm": 41.8400004358776,
+        "local_snr": 5.790880419548318,
+        "noise_ppm": 135.19366411563985,
+        "inside_bins": 19
+      },
+      {
+        "sector": 64,
+        "cycle": 132,
+        "center_btjd": 3044.6108319747955,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 107.42087914421496,
+        "error_ppm": 44.713682411559574,
+        "local_snr": 2.4024162929699577,
+        "noise_ppm": 144.71987090938052,
+        "inside_bins": 19
+      },
+      {
+        "sector": 64,
+        "cycle": 133,
+        "center_btjd": 3055.538419800241,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 17.869959131515987,
+        "error_ppm": 59.906796600030304,
+        "local_snr": 0.2982960222497851,
+        "noise_ppm": 187.9166377086965,
+        "inside_bins": 19
+      },
+      {
+        "sector": 64,
+        "cycle": 134,
+        "center_btjd": 3066.466007625687,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 116.17395327552812,
+        "error_ppm": 56.38435587887348,
+        "local_snr": 2.0603933744511758,
+        "noise_ppm": 182.5295479408859,
+        "inside_bins": 19
+      },
+      {
+        "sector": 90,
+        "cycle": 197,
+        "center_btjd": 3754.9040406287804,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 268.1409224023915,
+        "error_ppm": 78.17051128821308,
+        "local_snr": 3.430205559405405,
+        "noise_ppm": 252.92868717392315,
+        "inside_bins": 19
+      },
+      {
+        "sector": 90,
+        "cycle": 198,
+        "center_btjd": 3765.831628454226,
+        "duration_days": 0.39083716659022394,
+        "amplitude_ppm": 148.17448078503725,
+        "error_ppm": 79.57445355379616,
+        "local_snr": 1.8620860611359922,
+        "noise_ppm": 257.4607735216705,
+        "inside_bins": 18
+      }
+    ]
+  }
+]
