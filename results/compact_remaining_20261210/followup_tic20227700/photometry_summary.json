@@ -1,0 +1,241 @@
+{
+  "tic_id": "20227700",
+  "source_id": "3399438031779344000",
+  "selected_ephemeris": {
+    "period_days": 45.13379007058887,
+    "center_btjd": 2503.3331525485773,
+    "duration_days": 0.484608913204874,
+    "amplitude_ppm": 848.1690264813468,
+    "formal_depth_snr": 47.97707838298812,
+    "cycles_with_in_pulse_samples": 3,
+    "period_grid_points": 103,
+    "period_grid_capped": false,
+    "cadence_days": 0.020833333333333332,
+    "period_search_half_width_days": 0.086680635,
+    "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+    "orbit_overlap_fraction": 0.002686202686202686,
+    "source_id": "3399438031779344000",
+    "tic_id": "20227700"
+  },
+  "sectors": [
+    {
+      "sector": 43,
+      "start_btjd": 2474.1769812682933,
+      "stop_btjd": 2498.512655348221,
+      "quality_zero_points": 3248,
+      "cadence_days": 0.006945116590941325,
+      "crowdsap": 0.99085057,
+      "flfrcsap": 0.91438365
+    },
+    {
+      "sector": 44,
+      "start_btjd": 2500.2003102429467,
+      "stop_btjd": 2524.4383415356524,
+      "quality_zero_points": 3222,
+      "cadence_days": 0.006944998779090383,
+      "crowdsap": 0.98020005,
+      "flfrcsap": 0.93623126
+    },
+    {
+      "sector": 45,
+      "start_btjd": 2526.264831938515,
+      "stop_btjd": 2550.627054733568,
+      "quality_zero_points": 3173,
+      "cadence_days": 0.006944757074052177,
+      "crowdsap": 0.98461568,
+      "flfrcsap": 0.93567991
+    },
+    {
+      "sector": 71,
+      "start_btjd": 3235.5684118442823,
+      "stop_btjd": 3259.477596642441,
+      "quality_zero_points": 8935,
+      "cadence_days": 0.002314987020326953,
+      "crowdsap": 0.98259097,
+      "flfrcsap": 0.93549418
+    },
+    {
+      "sector": 72,
+      "start_btjd": 3262.1721908183627,
+      "stop_btjd": 3285.587433060808,
+      "quality_zero_points": 8787,
+      "cadence_days": 0.002314900372766715,
+      "crowdsap": 0.98698014,
+      "flfrcsap": 0.92968088
+    },
+    {
+      "sector": 1751,
+      "start_btjd": 4055.7610027704613,
+      "stop_btjd": 4062.9851425370443,
+      "quality_zero_points": 1823,
+      "cadence_days": 0.0023146712546804338,
+      "crowdsap": 0.98826027,
+      "flfrcsap": 0.93554455
+    }
+  ],
+  "coverage": [
+    {
+      "sector": 44,
+      "cycle": 0,
+      "center_btjd": 2503.3331525485773,
+      "strict_local_fit_available": true,
+      "in_pulse_points": 69
+    },
+    {
+      "sector": 45,
+      "cycle": 1,
+      "center_btjd": 2548.4669426191663,
+      "strict_local_fit_available": true,
+      "in_pulse_points": 69
+    },
+    {
+      "sector": 72,
+      "cycle": 17,
+      "center_btjd": 3270.6075837485882,
+      "strict_local_fit_available": true,
+      "in_pulse_points": 209
+    }
+  ],
+  "reference_totals": [
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": 98.280350121632,
+      "error_ppm": 23.311330457923738,
+      "conditional_snr": 4.215990601610025,
+      "events": 3
+    },
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "hac_6h_error_ppm",
+      "amplitude_ppm": 91.22841666007062,
+      "error_ppm": 20.7194371816738,
+      "conditional_snr": 4.40303546183009,
+      "events": 3
+    },
+    {
+      "sampling": "30min",
+      "column": "sap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": 113.47355943267483,
+      "error_ppm": 25.872133190824396,
+      "conditional_snr": 4.385937510283012,
+      "events": 3
+    },
+    {
+      "sampling": "30min",
+      "column": "sap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "hac_6h_error_ppm",
+      "amplitude_ppm": 98.62765598174548,
+      "error_ppm": 22.121873674784364,
+      "conditional_snr": 4.458377144344979,
+      "events": 3
+    },
+    {
+      "sampling": "native",
+      "column": "pdcsap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": 93.5834302962511,
+      "error_ppm": 23.5146392240802,
+      "conditional_snr": 3.979794433776251,
+      "events": 3
+    },
+    {
+      "sampling": "native",
+      "column": "pdcsap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "hac_6h_error_ppm",
+      "amplitude_ppm": 90.68117000354144,
+      "error_ppm": 19.842462814609704,
+      "conditional_snr": 4.570056189636614,
+      "events": 3
+    },
+    {
+      "sampling": "native",
+      "column": "sap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": 109.42621628542089,
+      "error_ppm": 23.940354217360397,
+      "conditional_snr": 4.570785181034215,
+      "events": 3
+    },
+    {
+      "sampling": "native",
+      "column": "sap",
+      "baseline_order": 2,
+      "half_window_days": 1.5,
+      "duration_days": 0.484608913204874,
+      "error_model": "hac_6h_error_ppm",
+      "amplitude_ppm": 103.17078345111042,
+      "error_ppm": 20.79795336335048,
+      "conditional_snr": 4.960621925083976,
+      "events": 3
+    }
+  ],
+  "eclipses": [
+    {
+      "sector": 44,
+      "depth_weighted_center_btjd": 2500.541927785419,
+      "minimum_flux_ppt": -47.732851102411104,
+      "duration_below_minus_10ppt_days": 0.3194747145253132,
+      "offset_from_selected_brightening_days": -2.791224763158425,
+      "note": "Descriptive threshold/centroid, not a fitted eclipse ephemeris."
+    },
+    {
+      "sector": 44,
+      "depth_weighted_center_btjd": 2508.9957843609222,
+      "minimum_flux_ppt": -41.65151670877254,
+      "duration_below_minus_10ppt_days": 0.34030515787435434,
+      "offset_from_selected_brightening_days": 5.662631812344898,
+      "note": "Descriptive threshold/centroid, not a fitted eclipse ephemeris."
+    },
+    {
+      "sector": 45,
+      "depth_weighted_center_btjd": 2545.680319702533,
+      "minimum_flux_ppt": -46.90136278920254,
+      "duration_below_minus_10ppt_days": 0.31945534972464884,
+      "offset_from_selected_brightening_days": -2.7866229166333483,
+      "note": "Descriptive threshold/centroid, not a fitted eclipse ephemeris."
+    },
+    {
+      "sector": 72,
+      "depth_weighted_center_btjd": 3267.8632669622857,
+      "minimum_flux_ppt": -46.961097248804485,
+      "duration_below_minus_10ppt_days": 0.3217748202982875,
+      "offset_from_selected_brightening_days": -2.7443167863024485,
+      "note": "Descriptive threshold/centroid, not a fitted eclipse ephemeris."
+    },
+    {
+      "sector": 72,
+      "depth_weighted_center_btjd": 3276.317425419538,
+      "minimum_flux_ppt": -40.14901893690714,
+      "duration_below_minus_10ppt_days": 0.33103092189048766,
+      "offset_from_selected_brightening_days": 5.7098416709496576,
+      "note": "Descriptive threshold/centroid, not a fitted eclipse ephemeris."
+    }
+  ],
+  "method": "Fixed selected ephemeris; QUALITY=0; separate median normalization of SAP and PDCSAP. The 30-min baseline grid uses polynomial orders 1..4, half-windows 1, 1.5, 2 d, and selected or half-selected width. Native-cadence fits use only the original quadratic/1.5 d window and selected width. Outside-template residuals alone can be clipped; all in-template points are retained. Six-hour irregular-time Bartlett covariance is conditional on this fit and is not a global false-alarm calibration.",
+  "validation": "The default generalized amplitude matches the existing fit_pulse implementation to 1e-5 ppm in both products and samplings."
+}

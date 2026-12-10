@@ -1,0 +1,139 @@
+{
+  "recorded_utc": "2026-12-10T05:15:05.781666+00:00",
+  "tic_id": "20227700",
+  "gaia_source_id": "3399438031779344000",
+  "decision": "Reject the selected positive trigger as self-lensing associated with the selected Gaia orbit.",
+  "classification": "Photometry strongly supports an eccentric eclipsing binary with two luminous components, possibly blended; physical component parameters are not fitted here.",
+  "identity": {
+    "other_name": "HD 246520",
+    "simbad_spectral_type": "F0 (catalogue quality E)",
+    "simbad_url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=HD+246520"
+  },
+  "orbital_checks": {
+    "photometric_period_days": 45.136529005691045,
+    "primary_epoch_btjd": 2500.542664115931,
+    "secondary_epoch_btjd": 2508.9961083418534,
+    "eclipse_separation_days": 8.45344422592234,
+    "eclipse_phase_separation": 0.18728609425985074,
+    "eclipse_centroid_residual_minutes": [
+      -1.0603159375023097,
+      -0.4665325408859644,
+      1.6222765114798676,
+      -0.5619605661195237,
+      0.46653254874399863
+    ],
+    "selected_brightening_after_primary_days": 2.7904884326462707,
+    "selected_brightening_before_secondary_days": 5.662955793276069,
+    "nominal_gaia_periastron_btjd": 2503.2642180198172,
+    "nominal_periastron_minus_selected_brightening_days": -0.06893452876010997,
+    "gaia_periastron_minus_brightening_days_quantiles": [
+      -2.4177563960702533,
+      -1.2644241712643205,
+      -0.0687120795636158,
+      1.1301350873497795,
+      2.3117720292932766
+    ],
+    "note": "Descriptive shared period from eclipse depth-weighted centroids, not a physical eclipse fit or formal uncertainty. Gaia periastron uses the catalogue period/t_periastron covariance without conditioning on eclipses or compact-companion mass. The foreground branch is ambiguous in astrometry alone. No heartbeat model has been fitted."
+  },
+  "eclipse_depths_percent": {
+    "deeper": [
+      4.77328511024111,
+      4.690136278920254,
+      4.696109724880449
+    ],
+    "shallower": [
+      4.165151670877254,
+      4.014901893690714
+    ],
+    "note": "Observed native PDCSAP minima relative to sector medians, not eclipse-model depths."
+  },
+  "photometric_checks": [
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": "2",
+      "half_window_days": "1.5",
+      "duration_days": "0.484608913204874",
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": "98.280350121632",
+      "error_ppm": "23.311330457923738",
+      "conditional_snr": "4.215990601610025",
+      "events": "3"
+    },
+    {
+      "sampling": "30min",
+      "column": "sap",
+      "baseline_order": "2",
+      "half_window_days": "1.5",
+      "duration_days": "0.484608913204874",
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": "113.47355943267483",
+      "error_ppm": "25.872133190824396",
+      "conditional_snr": "4.385937510283012",
+      "events": "3"
+    },
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": "2",
+      "half_window_days": "1.5",
+      "duration_days": "0.242304456602437",
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": "45.08454184634069",
+      "error_ppm": "30.662546119625784",
+      "conditional_snr": "1.4703456676575208",
+      "events": "3"
+    },
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": "4",
+      "half_window_days": "1.5",
+      "duration_days": "0.242304456602437",
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": "8.649744557710505",
+      "error_ppm": "31.93166146543989",
+      "conditional_snr": "0.2708830095506384",
+      "events": "3"
+    },
+    {
+      "sampling": "30min",
+      "column": "pdcsap",
+      "baseline_order": "4",
+      "half_window_days": "1.5",
+      "duration_days": "0.484608913204874",
+      "error_model": "formal_error_ppm",
+      "amplitude_ppm": "72.9205235930674",
+      "error_ppm": "26.147666360592087",
+      "conditional_snr": "2.7887966209851927",
+      "events": "3"
+    }
+  ],
+  "pixel_checks": {
+    "brightening_aperture_amplitudes_ppm": [
+      45.74569615564641,
+      109.95261681017969,
+      157.3463831615661
+    ],
+    "brightening_centroid_recovered": false,
+    "eclipse_to_observed_light_centroid_offsets_pixels": [
+      0.05567223333464511,
+      0.09341637914527846,
+      0.019155242795894045,
+      0.02494992166861001
+    ],
+    "note": "Four strong eclipse decrement maps agree with the observed target light profile within 0.02--0.094 pixel. WCS-coordinate offsets are 0.12--0.38 pixel and are saved separately. This is not precision PRF astrometry and cannot exclude unresolved blends. No brightening pixel exceeds the existing 3-sigma centroid-selection threshold; weak-event localization is inconclusive."
+  },
+  "reasoning": "The five observed eclipses define two conjunction phases at a shared period of approximately 45.13653 d, consistent with Gaia. The selected approximately 100 ppm excess is between them, 2.79 d after the deeper eclipse and 5.66 d before the shallower eclipse at the reference epoch. It therefore does not occur at either conjunction of this binary. Its nominal phase is near Gaia periastron, which has about 1.2 d uncertainty here. SAP and independent aperture extraction retain weak positive residuals, but a lens-width template and more flexible smooth baselines reduce support. Ordinary orbital variability near periastron is a plausible explanation; a heartbeat/irradiation model has not been fitted.",
+  "limitations": [
+    "All quoted amplitude errors in photometric_checks are conditional white-noise errors, with no search-trial calibration.",
+    "Six-hour Bartlett/HAC residual-covariance diagnostics are separately saved; they do not account for all baseline uncertainty, longer correlations, or signal selection.",
+    "SAP, PDCSAP and cutout apertures share TESS photons and are extraction comparisons, not independent observing campaigns.",
+    "The NS-mass search label was a dark-photocentre hypothesis; two luminous components invalidate a direct dark-companion mass interpretation.",
+    "The rejection concerns this selected signal and Gaia orbit; it is not an exclusion of every possible unresolved component or lensing event."
+  ],
+  "literature_context": {
+    "heartbeat_review": "https://doi.org/10.1093/mnras/stx2135",
+    "use": "General context for eccentric-binary variability near periastron; not evidence that this object has been classified or fitted as a heartbeat star."
+  }
+}

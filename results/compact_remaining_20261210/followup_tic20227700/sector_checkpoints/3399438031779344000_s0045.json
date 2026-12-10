@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "3399438031779344000",
+    "tic_id": "20227700",
+    "sector": 45,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 2526.27177685857,
+    "stop_btjd": 2550.623582439083,
+    "joint_geometry_window_fraction": 0.018315018315018316,
+    "uri": "mast:HLSP/tess-spoc/s0045/target/0000/0000/2022/7700/hlsp_tess-spoc_tess_phot_0000000020227700-s0045_tess_v1_lc.fits",
+    "obsid": 110779752,
+    "t_exptime": 600,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000020227700-s0045_tess_v1_lc.fits",
+    "sha256": "9af41b7303e42bdb5e317d959b9591c84a3fb9bf07dd1482319e29bae5074458",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.98461568,
+    "flfrcsap": 0.93567991,
+    "quality_zero_fraction": 0.8772463367431573,
+    "cadence_days": 0.006944444444444444,
+    "label": "tic20227700_s0045_gaia3399438031779344000_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 1060,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 133.23316160130437,
+    "orbital_harmonic_coefficients": [
+      -0.00206821409433144,
+      0.017657095504204114,
+      -0.007686512669877554,
+      0.0032830252978039197,
+      0.001742206376225958,
+      -0.0015924028899513595
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.1932969645798084
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.2669716846365426
+      },
+      {
+        "duration_days": 0.242304456602437,
+        "score_scale": 1.2841335300443468
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.3118925042952252
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.3622566869424755
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.0962973624625807
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 3.4895254952013217
+      }
+    ]
+  },
+  "events": [
+    {
+      "center_btjd": 2545.6884435253705,
+      "duration_days": 0.242304456602437,
+      "amplitude_ppm": -46052.68541749755,
+      "error_ppm": 52.661642451593764,
+      "local_snr": -874.5015019200906,
+      "noise_ppm": 141.07362142618462,
+      "inside_bins": 11,
+      "score": -681.0051147016543,
+      "score_scale": 1.2841335300443468,
+      "sign": -1,
+      "source_id": "3399438031779344000",
+      "tic_id": "20227700",
+      "sector": 45,
+      "label": "tic20227700_s0045_gaia3399438031779344000_compact",
+      "orbit_overlap_fraction": 0.0008547008547008547,
+      "sap_amplitude_ppm": -45312.51351771802,
+      "sap_local_snr": -818.7247213581232
+    },
+    {
+      "center_btjd": 2545.271776858701,
+      "duration_days": 0.5,
+      "amplitude_ppm": 12793.136289399883,
+      "error_ppm": 2116.2973150655225,
+      "local_snr": 6.045056239654019,
+      "noise_ppm": 7302.339341468903,
+      "inside_bins": 24,
+      "score": 4.437530971656948,
+      "score_scale": 1.3622566869424755,
+      "sign": 1,
+      "source_id": "3399438031779344000",
+      "tic_id": "20227700",
+      "sector": 45,
+      "label": "tic20227700_s0045_gaia3399438031779344000_compact",
+      "orbit_overlap_fraction": 0.001343101343101343,
+      "sap_amplitude_ppm": 12671.650227701855,
+      "sap_local_snr": 6.194921598207236
+    },
+    {
+      "center_btjd": 2546.0842768587067,
+      "duration_days": 0.5,
+      "amplitude_ppm": 12383.505698189036,
+      "error_ppm": 2086.9995981967404,
+      "local_snr": 5.933640671943076,
+      "noise_ppm": 7221.955458196466,
+      "inside_bins": 24,
+      "score": 4.3557434724441455,
+      "score_scale": 1.3622566869424755,
+      "sign": 1,
+      "source_id": "3399438031779344000",
+      "tic_id": "20227700",
+      "sector": 45,
+      "label": "tic20227700_s0045_gaia3399438031779344000_compact",
+      "orbit_overlap_fraction": 0.003540903540903541,
+      "sap_amplitude_ppm": -7.109526827879266,
+      "sap_local_snr": -0.09944134799964922
+    }
+  ]
+}

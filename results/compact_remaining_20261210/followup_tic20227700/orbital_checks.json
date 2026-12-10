@@ -1,0 +1,26 @@
+{
+  "photometric_period_days": 45.136529005691045,
+  "primary_epoch_btjd": 2500.542664115931,
+  "secondary_epoch_btjd": 2508.9961083418534,
+  "eclipse_separation_days": 8.45344422592234,
+  "eclipse_phase_separation": 0.18728609425985074,
+  "eclipse_centroid_residual_minutes": [
+    -1.0603159375023097,
+    -0.4665325408859644,
+    1.6222765114798676,
+    -0.5619605661195237,
+    0.46653254874399863
+  ],
+  "selected_brightening_after_primary_days": 2.7904884326462707,
+  "selected_brightening_before_secondary_days": 5.662955793276069,
+  "nominal_gaia_periastron_btjd": 2503.2642180198172,
+  "nominal_periastron_minus_selected_brightening_days": -0.06893452876010997,
+  "gaia_periastron_minus_brightening_days_quantiles": [
+    -2.4177563960702533,
+    -1.2644241712643205,
+    -0.0687120795636158,
+    1.1301350873497795,
+    2.3117720292932766
+  ],
+  "note": "Descriptive shared period from eclipse depth-weighted centroids, not a physical eclipse fit or formal uncertainty. Gaia periastron uses the catalogue period/t_periastron covariance without conditioning on eclipses or compact-companion mass. The foreground branch is ambiguous in astrometry alone. No heartbeat model has been fitted."
+}

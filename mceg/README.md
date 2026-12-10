@@ -153,3 +153,13 @@ morphology remain unresolved. It is pending alongside TIC 155470087 and
 TIC 374853169; the latter has only two usable Gaia timing draws. Two additional
 single events need native photometry and pixel checks. The search and most
 trigger vetting remain in progress.
+
+The [TIC 20227700 follow-up](evidence/20261210/tic20227700_followup.json)
+changes its pending decision to a rejected selected lensing signal. Two deep
+eclipses repeat at approximately 45.13653 d and their decrement maps match the
+observed target light profile. The weak excess occurs between the two conjunctions,
+near the nominal Gaia periastron. Its approximately 100 ppm amplitude persists
+in SAP but is sensitive to pulse width and smooth-baseline choice. The object
+is consistent with an eccentric luminous eclipsing binary; no physical binary
+or heartbeat model has been fitted. Earlier frozen interim records retain the
+original pending decision.
