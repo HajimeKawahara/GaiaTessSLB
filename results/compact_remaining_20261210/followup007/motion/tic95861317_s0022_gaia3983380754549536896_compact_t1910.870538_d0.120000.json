@@ -1,0 +1,34 @@
+{
+  "event_id": "tic95861317_s0022_gaia3983380754549536896_compact_t1910.870538_d0.120000",
+  "tic_id": "95861317",
+  "target_pixel": [
+    4.796971133563863,
+    4.629482279622476
+  ],
+  "bins": [
+    {
+      "offset_days": -0.041639498342268176,
+      "cadences": 3,
+      "x": 6.21117676276816,
+      "y": 4.105611970458399,
+      "x_formal_error": 0.07845696001558627,
+      "y_formal_error": 0.09090846580981429,
+      "positive_flux": 7.819810362226946,
+      "chi2_per_dof": 1.67532783897591
+    },
+    {
+      "offset_days": 0.03127208206137766,
+      "cadences": 4,
+      "x": 2.6066451223411735,
+      "y": 4.378294564272464,
+      "x_formal_error": 0.08820608269280096,
+      "y_formal_error": 0.08504239431417579,
+      "positive_flux": 6.6590481135805195,
+      "chi2_per_dof": 1.719851041816812
+    }
+  ],
+  "method": "Per-pixel quadratic baseline outside 0.8 event durations; time-binned mean difference images; translated empirical target profile and spatial plane.",
+  "temporal_bins": 2,
+  "span_in_durations": 0.6,
+  "limitations": "Descriptive positions. Profile approximation and correlated image noise are not calibrated; no object identity is inferred."
+}

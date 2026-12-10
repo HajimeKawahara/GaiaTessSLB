@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "5357064196672813440",
+    "tic_id": "447362994",
+    "sector": 64,
+    "provenance": "QLP",
+    "start_btjd": 3041.1627970439063,
+    "stop_btjd": 3067.9297176629007,
+    "joint_geometry_window_fraction": 0.11358085002442599,
+    "uri": "mast:HLSP/qlp/s0064/0000/0004/4736/2994/hlsp_qlp_tess_ffi_s0064-0000000447362994_tess_v01_llc.fits",
+    "obsid": 174702173,
+    "t_exptime": 200,
+    "path": "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0064-0000000447362994_tess_v01_llc.fits",
+    "sha256": "528888974467d45353a2c3a84c8e0edbdf0587adf6777ce8d5240378577524a4",
+    "crowdsap": null,
+    "flfrcsap": null,
+    "quality_zero_fraction": 0.9705882352941176,
+    "cadence_days": 0.0023147758970480936,
+    "flux_column": "SYS_RM_FLUX",
+    "quality_note": "QLP QUALITY = 0; SYS_RM_FLUX preferred, otherwise SAP_FLUX",
+    "label": "tic447362994_s0064_gaia5357064196672813440_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 1237,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 2170.3786228584427,
+    "orbital_harmonic_coefficients": [
+      5.936343336912326e-05,
+      0.0047603743143003596,
+      1.5486551752426815e-05,
+      0.001801221886279461,
+      -1.732066467900343e-05,
+      0.0023544252594695026
+    ],
+    "single_event_search_performed": false,
+    "duration_scales": []
+  },
+  "events": []
+}

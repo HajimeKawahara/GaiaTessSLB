@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "1964762996072290816",
+    "tic_id": "167474385",
+    "sector": 15,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 1711.4102222428403,
+    "stop_btjd": 1737.3894775593053,
+    "joint_geometry_window_fraction": 0.0009825595676737902,
+    "uri": "mast:HLSP/tess-spoc/s0015/target/0000/0001/6747/4385/hlsp_tess-spoc_tess_phot_0000000167474385-s0015_tess_v1_lc.fits",
+    "obsid": 41804590,
+    "t_exptime": 1800,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000167474385-s0015_tess_v1_lc.fits",
+    "sha256": "6fc9dd44f969114249bea307be82bcb46a5bfd7d873ace7f0e3f9c79461b5a4b",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.80176967,
+    "flfrcsap": 0.74400258,
+    "quality_zero_fraction": 0.6637309847878302,
+    "cadence_days": 0.020833333333333332,
+    "label": "tic167474385_s0015_gaia1964762996072290816_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 829,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 1018.2971092323938,
+    "orbital_harmonic_coefficients": [
+      -6.10820036759315e-05,
+      -0.0004071238369883609,
+      9.524883207991267e-05,
+      -0.00019159879103287694,
+      6.224285643278816e-06,
+      0.0003786374568399369
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.3379502887206776
+      },
+      {
+        "duration_days": 0.1340930980991879,
+        "score_scale": 1.4480877636503287
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.5496131314557227
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.647820495313184
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.823983067476198
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.9195146594488817
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 3.676908415062456
+      }
+    ]
+  },
+  "events": [
+    {
+      "center_btjd": 1715.4727222428291,
+      "duration_days": 0.12,
+      "amplitude_ppm": -41871.98709305186,
+      "error_ppm": 619.6654808920275,
+      "local_snr": -67.57192127722823,
+      "noise_ppm": 1220.8435962799317,
+      "inside_bins": 5,
+      "score": -50.504059714983285,
+      "score_scale": 1.3379502887206776,
+      "sign": -1,
+      "source_id": "1964762996072290816",
+      "tic_id": "167474385",
+      "sector": 15,
+      "label": "tic167474385_s0015_gaia1964762996072290816_compact",
+      "orbit_overlap_fraction": 0.00024563989191844754,
+      "sap_amplitude_ppm": -35699.06889065913,
+      "sap_local_snr": -43.43321403851974
+    },
+    {
+      "center_btjd": 1726.4102222427894,
+      "duration_days": 0.12,
+      "amplitude_ppm": -2286.683707414606,
+      "error_ppm": 478.1173684271561,
+      "local_snr": -4.782682785478008,
+      "noise_ppm": 942.6825337420887,
+      "inside_bins": 5,
+      "score": -3.574634144330667,
+      "score_scale": 1.3379502887206776,
+      "sign": -1,
+      "source_id": "1964762996072290816",
+      "tic_id": "167474385",
+      "sector": 15,
+      "label": "tic167474385_s0015_gaia1964762996072290816_compact",
+      "orbit_overlap_fraction": 0.0,
+      "sap_amplitude_ppm": -326.4981513091821,
+      "sap_local_snr": -0.46529971478598015
+    },
+    {
+      "center_btjd": 1715.1602222428303,
+      "duration_days": 0.5,
+      "amplitude_ppm": 1668.2378576573453,
+      "error_ppm": 271.3085412463721,
+      "local_snr": 6.148858602068255,
+      "noise_ppm": 900.4429111667798,
+      "inside_bins": 24,
+      "score": 3.3711160545894128,
+      "score_scale": 1.823983067476198,
+      "sign": 1,
+      "source_id": "1964762996072290816",
+      "tic_id": "167474385",
+      "sector": 15,
+      "label": "tic167474385_s0015_gaia1964762996072290816_compact",
+      "orbit_overlap_fraction": 0.00024563989191844754,
+      "sap_amplitude_ppm": -687.0495929996338,
+      "sap_local_snr": -1.8004276588149046
+    }
+  ]
+}

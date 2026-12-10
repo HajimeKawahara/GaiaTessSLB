@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "1635988025557178496",
+    "tic_id": "198278974",
+    "sector": 54,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 2769.9163546670743,
+    "stop_btjd": 2796.120903877241,
+    "joint_geometry_window_fraction": 0.0004893564962074871,
+    "uri": "mast:HLSP/tess-spoc/s0054/target/0000/0001/9827/8974/hlsp_tess-spoc_tess_phot_0000000198278974-s0054_tess_v1_lc.fits",
+    "obsid": 128815185,
+    "t_exptime": 600,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000198278974-s0054_tess_v1_lc.fits",
+    "sha256": "b9ae7c7e7a7a3f289ab411a604c936014359837b1f44649e18872df26f168489",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.99527514,
+    "flfrcsap": 0.91152096,
+    "quality_zero_fraction": 0.7974583002382843,
+    "cadence_days": 0.006944444444444444,
+    "label": "tic198278974_s0054_gaia1635988025557178496_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 1008,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 286.26191811758804,
+    "orbital_harmonic_coefficients": [
+      7.278873048745068e-06,
+      0.0006245450815857125,
+      -0.00014918962998912167,
+      -0.0001254902768527187,
+      6.31024949767721e-05,
+      0.00010192992205999325
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.080067599585345
+      },
+      {
+        "duration_days": 0.19412029651321333,
+        "score_scale": 1.1469542995796456
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.1596451628564444
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.3764468330922628
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.7050474281370276
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.935904645854656
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 3.931816912941391
+      }
+    ]
+  },
+  "events": [
+    {
+      "center_btjd": 2773.395521333759,
+      "duration_days": 0.19412029651321333,
+      "amplitude_ppm": -480.1014903913587,
+      "error_ppm": 103.96839473946544,
+      "local_snr": -4.61776380788071,
+      "noise_ppm": 258.74343014125884,
+      "inside_bins": 9,
+      "score": -4.026109679847839,
+      "score_scale": 1.1469542995796456,
+      "sign": -1,
+      "source_id": "1635988025557178496",
+      "tic_id": "198278974",
+      "sector": 54,
+      "label": "tic198278974_s0054_gaia1635988025557178496_compact",
+      "orbit_overlap_fraction": 0.0,
+      "sap_amplitude_ppm": -675.04526431188,
+      "sap_local_snr": -5.103941917248409
+    },
+    {
+      "center_btjd": 2785.458021333847,
+      "duration_days": 0.12,
+      "amplitude_ppm": -476.2124447369743,
+      "error_ppm": 116.03225611473151,
+      "local_snr": -4.10413845841367,
+      "noise_ppm": 234.05953240056962,
+      "inside_bins": 6,
+      "score": -3.79989035870469,
+      "score_scale": 1.080067599585345,
+      "sign": -1,
+      "source_id": "1635988025557178496",
+      "tic_id": "198278974",
+      "sector": 54,
+      "label": "tic198278974_s0054_gaia1635988025557178496_compact",
+      "orbit_overlap_fraction": 0.00012233912405187178,
+      "sap_amplitude_ppm": -421.11440273449244,
+      "sap_local_snr": -3.2124380134835873
+    },
+    {
+      "center_btjd": 2772.6871880004205,
+      "duration_days": 0.32,
+      "amplitude_ppm": 414.89356308380053,
+      "error_ppm": 94.60105487892707,
+      "local_snr": 4.385718146745744,
+      "noise_ppm": 286.37830529565906,
+      "inside_bins": 15,
+      "score": 3.186260479740427,
+      "score_scale": 1.3764468330922628,
+      "sign": 1,
+      "source_id": "1635988025557178496",
+      "tic_id": "198278974",
+      "sector": 54,
+      "label": "tic198278974_s0054_gaia1635988025557178496_compact",
+      "orbit_overlap_fraction": 0.0,
+      "sap_amplitude_ppm": 459.1497717023832,
+      "sap_local_snr": 3.6159592824937223
+    }
+  ]
+}

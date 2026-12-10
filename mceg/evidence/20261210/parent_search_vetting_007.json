@@ -1,0 +1,235 @@
+{
+  "recorded_utc": "2026-12-10T08:23:45.751722+00:00",
+  "record_type": "Candidate-triage and selected-vetting evidence index. Not a formal MCEG physical-adequacy assessment or a completeness-calibrated null survey.",
+  "base_commit": "247e0585a90066c5bb468568ea5abafa9c10705c",
+  "batch": "compact_remaining_20261210",
+  "result": {
+    "recorded_utc": "2026-12-10T08:18:32.156945+00:00",
+    "batch": "compact_remaining_20261210",
+    "conclusion": "No new robust SLB candidate is retained after the recorded automatic triage and selected follow-up.",
+    "search_targets": 10568,
+    "targets_with_any_analyzed_photometry": 10432,
+    "analyzed_target_sector_pairs": 65416,
+    "single_triggers": 11600,
+    "periodic_triggers": 1711,
+    "all_triggers_automatically_screened": true,
+    "all_triggers_manually_reviewed": false,
+    "manual_single_events": 170,
+    "manual_periodic_targets": 109,
+    "original_single_priority_events": 66,
+    "periodic_followup_priority_targets": 59,
+    "extended_single_sensitivity_events": 188,
+    "extended_single_conditional_snr_ge4": 108,
+    "retained_new_candidates": 0,
+    "remaining_selected_followups": 0,
+    "selected_followup_complete": true,
+    "full_data_search_complete": false,
+    "full_parent_physical_exclusion": false,
+    "unresolved_target_sector_pairs": 16,
+    "targets_without_usable_photometry": 136,
+    "disposition_counts": {
+      "below_recorded_followup_priority": 12957,
+      "reviewed_not_retained": 279,
+      "below_baseline_sensitivity_threshold": 75
+    },
+    "interpretation": "Non-retention means insufficient support for a detected Gaia-associated SLB signal. It does not assert that every automatic trigger was individually disproved or that an SLB cannot be present below the detection limit.",
+    "limitations": [
+      "Priority thresholds are heuristic, not calibrated completeness or hard physical-veto boundaries.",
+      "The 188-event extended sensitivity list is a frozen exploratory follow-up set, not an exhaustive new search with relaxed thresholds.",
+      "No injection/recovery-calibrated efficiency or occurrence-rate limit is inferred; the earlier positive-control limitation remains.",
+      "Finite Gaussian Gaia covariance sampling and the dark-companion/point-lens approximations do not prove physical absence.",
+      "Formal/HAC errors and fixed-period phase controls omit the full search trials and do not establish discovery FAP.",
+      "There are 16 unresolved sectors across partly analyzed targets; 136 sources have no usable queried photometry.",
+      "TIC 427604606 S85 image retrieval failed; its non-retention uses SAP/correction sensitivity and sampled Gaia incompatibility, not a pixel-based veto.",
+      "Weak residuals in TIC 439002789 and TIC 364539931 remain physically unclassified; neither meets robust candidate-retention criteria."
+    ],
+    "binary_processes_paused": false,
+    "push_performed": false
+  },
+  "distinction": "The operational candidate-follow-up queue is closed with zero retained new robust candidates. Global physical absence, completeness, occurrence rates, and unobserved sectors remain unestablished. Heuristic screening is not individual rejection of every trigger.",
+  "counts": {
+    "new_single_manual_reviews": 114,
+    "new_periodic_manual_reviews": 43,
+    "total_single_manual_reviews": 170,
+    "total_periodic_manual_reviews": 109,
+    "image_event_attempts": 57,
+    "image_event_results": 56,
+    "image_event_errors": [
+      {
+        "event_id": "tic427604606_s0085_gaia532984653791902336_compact_t3629.527838_d0.500000",
+        "error": "BadZipFile('File is not a zip file')"
+      }
+    ],
+    "strict_independent_aperture_results": 52,
+    "weak_periodic_targets_with_baseline_and_SAP_checks": 6,
+    "refined_single_orbit_targets": 167,
+    "refined_single_orbit_events": 189,
+    "gaia_draws_per_refined_target": 65536
+  },
+  "screening": {
+    "single_primary": "Original trigger score >= 6; conditional original-hypothesis timing overlap > 0.01; duration / nominal predicted duration in (0.4, 2.2); amplitude / nominal predicted amplitude < 8. All 66 selected events now have manual dispositions.",
+    "periodic_primary": "Original repeat-priority rule: at least three strictly covered cycles, weighted local formal SNR >= 4, at least 80% positive local fits, constant-amplitude chi-square/dof < 3, and mean amplitude < 5 times nominal prediction.",
+    "periodic_extension": "Also inspect any-mass sampled conjunction contact > 0 with the same repeat coherence but no amplitude-ratio cut; or one/two strictly covered cycles and local formal SNR >= 6. Union of primary and extension is 59 targets, all reviewed; 109 periodic targets reviewed cumulatively.",
+    "single_extension": "Frozen exploratory list of 188 events in single_sensitivity_input.csv checks relaxed timing/mass/amplitude/width compatibility; it does not define a newly exhaustive relaxed search. At selected duration, fit quadratic and quartic local baselines in corrected and SAP flux. All 108 with quartic conditional SNR >= 4 using max(formal, six-hour HAC error) were inspected. Full input membership and all outcomes are retained.",
+    "scope": "Priority rules and the exploratory extension are heuristic. Below-priority triggers are marked screened, not physically rejected. Future selection changes require a new search/vetting assessment."
+  },
+  "methods": {
+    "photometry": "Strict bracketing and cadence coverage as in fit_pulse. Local fits before harmonic removal, selected and nominal predicted durations, quadratic/quartic baselines, formal and six-hour Bartlett HAC errors. Formal/HAC results remain conditional on chosen ephemerides.",
+    "timing": "Full saved Gaia Gaussian covariance and original stellar uncertainty model. Refined point-lens runs remove companion-mass restrictions and occultation to conservatively test timing/amplitude support. Finite zero-compatible counts do not prove physical exclusion.",
+    "pixels": "Independent 9x9 TESScut images, quality=0, per-cadence outer-pixel background, target aperture, quadratic per-pixel baseline plus pulse template. Review median/difference/early/late images, aperture curve and background. No centroid offset alone is used as a calibrated veto.",
+    "motion": "Two or four time bins across each short event; translated empirical stellar profile plus spatial plane. Positions are descriptive and image/model-correlated errors are not calibrated.",
+    "phase_controls": "401 trial offsets at the selected period and width for six weak periodic signals, with strict local coverage. Controls omit period/duration/search trials and are not global false-alarm probabilities."
+  },
+  "notable_cases": {
+    "tic167474385": "Original strict quadratic mean 707.8 +/- 142.6 ppm; quartic selected-width SAP 222 +/- 147 ppm; all nine independent image epochs combine to 77.9 +/- 176.1 ppm. No robust repeat remains.",
+    "tic439002789": "Selected-width quartic SAP 105 +/- 55 ppm, predicted-width quartic SAP 53 +/- 61 ppm, plus prior dipolar independent-image evidence. Downgraded from pending to not retained as a robust detection; a weaker residual remains physically unclassified.",
+    "tic364539931": "Independent aperture 875 +/- 326 ppm versus original approximately 2700 ppm, diffuse spatial residual and large background ramp. Downgraded from pending to not retained as a robust detection, without claiming physical absence.",
+    "tic224974998": "Apparently repeated broad humps show alternating-sign core residuals in both image sectors; the sampled timing/amplitude/duration combination does not support the selected broad lensing interpretation.",
+    "tic415641248": "The weakest motion example was checked over +/-1.2 durations in eight bins: the fitted row rises from about 1.6 to 7.1 before the source leaves the aperture, while the target row stays at 4.32. Faint moving-contamination interpretation; no calibrated object identification.",
+    "tic427604606": "S85 image retrieval returned invalid ZIP. Quartic corrected 921 +/- 166 ppm versus SAP 290 +/- 158 ppm with conservative error; no joint-compatible refined orbit draw. Non-retention uses these checks, not the unavailable image."
+  },
+  "moving_residuals": [
+    {
+      "tic_id": "137806784",
+      "event_id": "tic137806784_s0028_gaia6626699887038462848_compact_t2064.641027_d0.200000",
+      "first_xy": [
+        2.22112102945922,
+        2.8415771153446956
+      ],
+      "last_xy": [
+        7.727616520222835,
+        3.711786670085325
+      ],
+      "separation_pixels": 5.574832487076352,
+      "time_span_hours": 4.333431356334283,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    },
+    {
+      "tic_id": "408386986",
+      "event_id": "tic408386986_s0071_gaia171707363656019072_compact_t3241.484118_d0.200000",
+      "first_xy": [
+        5.071773271951461,
+        3.031407383123263
+      ],
+      "last_xy": [
+        6.299972451512791,
+        6.282715112273075
+      ],
+      "separation_pixels": 3.4755539377636526,
+      "time_span_hours": 4.278061822071043,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    },
+    {
+      "tic_id": "415641248",
+      "event_id": "tic415641248_s0072_gaia871691139169940608_compact_t3263.938920_d0.320000",
+      "first_xy": [
+        4.706298717946946,
+        2.833484416092287
+      ],
+      "last_xy": [
+        4.1251441437209895,
+        6.693002322415065
+      ],
+      "separation_pixels": 3.903026916172871,
+      "time_span_hours": 6.889499247517961,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    },
+    {
+      "tic_id": "439460126",
+      "event_id": "tic439460126_s0108_gaia2354899820726851072_compact_t4300.214345_d0.120000",
+      "first_xy": [
+        3.2398602122999973,
+        4.347237134315695
+      ],
+      "last_xy": [
+        7.696197448047613,
+        4.245174913592574
+      ],
+      "separation_pixels": 4.457505833491375,
+      "time_span_hours": 2.583405418726488,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    },
+    {
+      "tic_id": "87480384",
+      "event_id": "tic87480384_s0049_gaia3976239976282903936_compact_t2649.231154_d0.120000",
+      "first_xy": [
+        7.074682932976442,
+        7.02109439171956
+      ],
+      "last_xy": [
+        2.522252985950822,
+        5.18632817189902
+      ],
+      "separation_pixels": 4.90825687021067,
+      "time_span_hours": 2.666643015571026,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    },
+    {
+      "tic_id": "95861317",
+      "event_id": "tic95861317_s0022_gaia3983380754549536896_compact_t1910.870538_d0.120000",
+      "first_xy": [
+        6.21117676276816,
+        4.105611970458399
+      ],
+      "last_xy": [
+        2.6066451223411735,
+        4.378294564272464
+      ],
+      "separation_pixels": 3.614831136278488,
+      "time_span_hours": 1.7498779296875002,
+      "interpretation": "Positive image residual moves relative to the target; contamination compatible with a moving source. No object identification or calibrated astrometric significance."
+    }
+  ],
+  "validation": [
+    "All 13311 automatic triggers were matched to the frozen full parent outputs, including the 25 single and 3 periodic triggers on partially searched targets.",
+    "All 66 original single-priority events, 59 periodic primary/extended-priority targets, and 108 passing extended single sensitivity events have saved manual dispositions.",
+    "Old status006 snapshots remain immutable. Only the current ledgers and current evidence index are updated; other prior decisions are preserved.",
+    "57 selected image events equal 56 unique successful records plus the explicitly retained invalid-ZIP error. Four independent-aperture fits fail strict coverage and are not treated as nondetections.",
+    "All extended single light-curve sheets, selected periodic sheets, and the relevant single-event image diagnostics were visually inspected. The six temporal image fits show displaced evolving residuals; empirical-profile positions are descriptive.",
+    "Counts recomputed from all 10568 target records: 10432 with some analyzed photometry, 65416 analyzed target-sector pairs, 136 without usable photometry, and 16 partially analyzed targets with one failed sector each.",
+    "Existing detector, selection, joint-fit and manuscript source files remain unchanged. No binary process was paused, and no commit or push was performed."
+  ],
+  "diagnostic_count_correction": "The historical diagnostics_status.json single_triggers=11544 is the count of not-yet-manually-reviewed events when plots were generated; adding the then-reviewed 56 gives the true total 11600. progress.json counts resolved targets only. Neither field should be interpreted as scientific completion.",
+  "reproduction": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.search.screen_parent --workers 8",
+    "python -m scripts.followup.check_parent_survivors photometry; python -m scripts.followup.check_parent_survivors timing; python -m scripts.followup.check_parent_survivors singles",
+    "python -m scripts.followup.check_parent_survivors pixels; for extended and short_events use the same module with OUT set to that saved subdirectory (frozen event/position CSV/JSON inputs).",
+    "python -m scripts.followup.check_parent_phase_controls; python -m scripts.followup.check_parent_event_orbits; python -m scripts.followup.check_parent_image_motion",
+    "The saved review007/assemble_*_decisions.py scripts reproduce the explicitly recorded manual adjudications; they are not automated scientific classifiers. review007/build_census.py recomputes the inventories. Run from the repository root with PYTHONPATH=.; raw and prepared inputs are required."
+  ],
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "astropy": "8.0.3",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "storage": "Local analysis is complete for this selected-follow-up scope. No commit/push. Raw FITS/ZIP, full per-target checkpoints and bulk diagnostic pages remain local. The artifact manifest identifies the compact results, code and figures to retain if a later commit is authorized.",
+  "source_sha256": {
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/followup/check_20227700.py": "3ecb5b97944baa965dd1bf55815229887aa0112da15a8b8f4803e4e064a275ca",
+    "scripts/followup/check_parent_event_orbits.py": "56f37d7f28ab24bcc1daeaeabd2a11508624133b702e24a6a7ef213ce3604f6b",
+    "scripts/followup/check_parent_image_motion.py": "57aae2936960d43cf52d31dc0c9def6712cee5732b1014a89edc615eb3e35173",
+    "scripts/followup/check_parent_phase_controls.py": "6279cb21806cc26dcacd8a1019434d5d024a36ae16982dd5de593605b18ddc55",
+    "scripts/followup/check_parent_survivors.py": "5780375d45f4d0182d93226e6de7072d782f8a96d3385e8ad09b1345a3121df9",
+    "scripts/pixels/pixel_vet.py": "7bb811a22b21d23b93f2c54544c2339424b07d96805cdc39b6278a4ddcbf14bf",
+    "scripts/search/expand_compact.py": "050bdee4bd570728aae344b06e4948da2d9ef0428e2d355a41c9d618a1df1b9b",
+    "scripts/search/review_batch.py": "f73154c51978530bd3d6e0a62742b50d66af44db9b2ceacc419dcb264bb8fc5d",
+    "scripts/search/screen_parent.py": "873bd894a4e2ad915810633f659441ef1e68eac5d5d4f445dcd0f2629107f8b8"
+  },
+  "input_sha256": {
+    "mceg/evidence/20261210/parent_search_status_006.json": "783ae5411b758ec33b5684349cb1313abfbb33eebde656da1a0ee1185b0ed8dc",
+    "mceg/evidence/20261210/pending_followup_005.json": "ca64181b71f659f98eb9a4725f00a3293655dfd65e3922844ca1df85e5172f28",
+    "results/compact_remaining_20261210/run_results.json": "7639cff1563215adb017b99e3fe3fcb6da06a2695134c917519bbb124f645478",
+    "results/compact_remaining_20261210/selection.json": "086590deb769d477d305b91b4cb3ee25c40eb2d93bad61af8aaab623a4b4cf83",
+    "results/compact_remaining_20261210/status006/periodic_vetting.csv": "f1c2b73aaa72c89e1a71b605e0a21c51c632f47ab22114a756cf5d697c2016f0",
+    "results/compact_remaining_20261210/status006/vetting_decisions.csv": "74db39c61d5f211b854691ef44ba403d627ee2c44f8198cd22ebc4eab7cf869e",
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3"
+  },
+  "artifact_manifest": "results/compact_remaining_20261210/status007/artifact_manifest.json",
+  "artifact_manifest_sha256": "af79da669442b9499614ccad842e4c21ef06886e572b0d1d2ebb36bd3d7a877b",
+  "validation_receipt": "results/compact_remaining_20261210/status007/validation.json",
+  "validation_receipt_sha256": "fbd38e77a81737d998131db5957bb9d56b86fa1af104de1ec2b8b192b7792a3c"
+}

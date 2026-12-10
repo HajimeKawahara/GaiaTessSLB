@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "5700658006921699072",
+    "tic_id": "11302807",
+    "sector": 110,
+    "provenance": "TESScut aperture",
+    "path": "data/raw/tesscut/tess-s0110-3-4_122.848310_-21.985628_7x7_astrocut.fits",
+    "uri": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=122.84830965015514&dec=-21.985628218122773&x=7&y=7&units=px&sector=110",
+    "sha256": "167dfa04f176350d9c2d8b47966c39a955274b9737027dfd931538830603fa42",
+    "quality_zero_fraction": 0.8596491228070176,
+    "aperture_pixels": 8,
+    "background_pixels": 29,
+    "flux_column": "custom aperture + 3 outer-pixel PCs",
+    "quality_note": "TESScut QUALITY = 0; simple independent photometry, no official PDC",
+    "label": "tic11302807_s0110_gaia5700658006921699072_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 1178,
+    "expected_duration_resolved": true,
+    "start_btjd": 4345.5074979531755,
+    "stop_btjd": 4370.655127173694,
+    "point_to_point_ppm": 3312.4490055815586,
+    "orbital_harmonic_coefficients": [
+      -0.00035081516191652113,
+      0.0053730363611966285,
+      -0.0030737992273696954,
+      0.002730666084316012,
+      0.001577922935190243,
+      0.0014576480948404313
+    ],
+    "single_event_search_performed": false,
+    "duration_scales": []
+  },
+  "events": []
+}

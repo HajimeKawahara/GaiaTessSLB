@@ -1,0 +1,117 @@
+{
+  "recorded_utc": "2026-12-10T07:17:05.823115+00:00",
+  "record_type": "Search execution and candidate-vetting status snapshot; not a completed-survey claim or a new formal MCEG physical-adequacy assessment.",
+  "batch": "compact_remaining_20261210",
+  "base_commit": "247e0585a90066c5bb468568ea5abafa9c10705c",
+  "status": "Automatic search passes ended with 16 unresolved targets; scientific vetting remains incomplete.",
+  "progress_snapshot": {
+    "batch": "compact_remaining_20261210",
+    "updated_utc": "2026-12-10T07:09:53.128560+00:00",
+    "targets": 10568,
+    "search_resolved": 10552,
+    "targets_with_photometry": 10416,
+    "targets_without_photometry": 136,
+    "pending_targets": 16,
+    "attempted_unresolved": 16,
+    "searched_target_sectors": 65340,
+    "requested_target_sectors": 68896,
+    "single_triggers": 11575,
+    "periodic_triggers": 1708,
+    "search_complete": false,
+    "vetting_complete": false,
+    "note": "Counts include resolved targets only. Sector checkpoints for in-progress targets remain available; triggers are not confirmed candidates."
+  },
+  "completion_definition": "search_resolved counts targets whose available/requested sectors have been processed or explicitly classified as unusable. It includes 136 targets without usable photometry and does not mean that candidate vetting is complete.",
+  "execution": {
+    "command": "python -m scripts.search.complete_parent run --workers 10 --passes 3",
+    "terminal_status_utc": "2026-12-10T07:09:51.126663+00:00",
+    "all_targets_attempted": true,
+    "search_process_running_at_snapshot": false,
+    "diagnostic_process_running_at_snapshot": true,
+    "diagnostic_generation_complete": false,
+    "process_observation": [
+      "3819514       1 Ss   flock",
+      "4085598 3819514 R    python"
+    ]
+  },
+  "resolved_without_photometry": {
+    "no_requested_sectors": 98,
+    "all_requested_sectors_outside_science_region": 38,
+    "interpretation": "No usable photometry in the queried coverage; these are not photometric nondetections."
+  },
+  "unresolved": {
+    "targets": 16,
+    "failed_target_sector_pairs": 16,
+    "error_counts": {
+      "TESScut response is not a ZIP archive": 11,
+      "Fewer than 50 usable photometric samples": 5
+    },
+    "partial_searched_target_sectors": 76,
+    "partial_single_triggers": 25,
+    "partial_periodic_triggers": 3,
+    "interpretation": "These targets retain usable data from other sectors. Their 76 searched target-sector pairs, 25 single triggers and 3 periodic triggers are excluded from progress.json totals, which count resolved targets only. Failures are unresolved, not nondetections."
+  },
+  "candidate_vetting": {
+    "periodic_targets_reviewed": 66,
+    "periodic_decisions": {
+      "rejected": 65,
+      "pending": 1
+    },
+    "single_events_reviewed": 56,
+    "single_decisions": {
+      "rejected": 55,
+      "pixel review required": 1
+    },
+    "new_promoted_candidates_in_reviewed_subset": 0,
+    "all_triggers_reviewed": false,
+    "low_priority_unresolved": [
+      {
+        "tic_id": "439002789",
+        "kind": "periodic",
+        "reason": "Correction/width/baseline sensitivity and dipolar image residuals; Gaia timing alone remains compatible."
+      },
+      {
+        "tic_id": "364539931",
+        "kind": "single event",
+        "reason": "Background ramp and weak diffuse difference image; source attribution remains unresolved."
+      }
+    ],
+    "tic20227700": "Selected positive signal rejected after eclipse/photometry checks; consistent with an eccentric luminous eclipsing binary, without a physical binary fit.",
+    "no_new_vetting_in_this_update": true,
+    "scope": "No new promising candidate has emerged from the reviewed subset. Many automatic triggers have not been vetted; absence of candidates across the full parent sample has not been established."
+  },
+  "outstanding_work": [
+    "Resolve or explicitly audit the 16 failed target-sector data cases.",
+    "Finish diagnostic generation and review the remaining automated signals.",
+    "Resolve the two low-priority pending signals where data permit; retain uncertainty otherwise."
+  ],
+  "validation": [
+    "All 10568 unique results match the frozen parent IDs and their target checkpoints.",
+    "Progress totals independently recomputed from run_results.json and matched to the terminal search status.",
+    "The unresolved list and its 11 invalid-cutout / 5 insufficient-sample errors match the target records.",
+    "Current decision ledgers copied unchanged; 66 periodic targets and 56 single events remain the complete manually reviewed subset recorded here.",
+    "Search and diagnostic source hashes match the launch receipts."
+  ],
+  "storage": "The compact per-target inventory, progress, unresolved results and decision ledgers are frozen in status006. Large raw FITS/ZIP files, full execution log, full run_results.json and generated diagnostic images remain local.",
+  "scope_limit": "No detector, selection, fit, manuscript or previous evidence record is changed. The 99.85 percent figure is execution resolution, not scientific survey completeness or detection efficiency. No occurrence-rate inference is made.",
+  "input_sha256": {
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "results/compact_remaining_20261210/selection.json": "086590deb769d477d305b91b4cb3ee25c40eb2d93bad61af8aaab623a4b4cf83",
+    "results/compact_remaining_20261210/run_manifest.json": "4cf54c08513b0ca5024cfd1aa34df6d657261a54b46fea812ee2644cd115fbc6",
+    "results/compact_remaining_20261210/full_run_launch.json": "9f18f14b88a21d3a5060274ec7ee2bf79bb5bcfb6928857d1901c245feefa20a",
+    "results/compact_remaining_20261210/postprocess_launch.json": "531c27b60e5798c657f7ea39a82e672f52d174942f4e4e746b1f4f9ddf014bb1",
+    "mceg/evidence/20261210/pending_followup_005.json": "ca64181b71f659f98eb9a4725f00a3293655dfd65e3922844ca1df85e5172f28",
+    "mceg/evidence/20261210/tic20227700_followup.json": "eacf8f207135187dc531d278b6aa9ff1a9425461331a42f74bee935084b34126"
+  },
+  "local_input_sha256": {
+    "results/compact_remaining_20261210/run_results.json": "7639cff1563215adb017b99e3fe3fcb6da06a2695134c917519bbb124f645478",
+    "results/compact_remaining_20261210/full_run.log": "6845a2e53ce9bae7d83ebe3ebecb6c946e43c7e7d824cc7464ec150808ce718c"
+  },
+  "artifact_sha256": {
+    "results/compact_remaining_20261210/status006/periodic_vetting.csv": "f1c2b73aaa72c89e1a71b605e0a21c51c632f47ab22114a756cf5d697c2016f0",
+    "results/compact_remaining_20261210/status006/progress.json": "28b4fbb883aef4a6d71e0824c4c539d7084f1b5ae3bb679aa9912cf613845381",
+    "results/compact_remaining_20261210/status006/target_status.csv": "0f8f9716d41fd6705d382b11cc88bb7b3330fb7463c698a430bd525e7471fa03",
+    "results/compact_remaining_20261210/status006/unresolved_targets.json": "4084f8758fbfb73dfa92abf8cd0833e83fe3717b2d4c98ddca7a934ddd1e1129",
+    "results/compact_remaining_20261210/status006/vetting_decisions.csv": "74db39c61d5f211b854691ef44ba403d627ee2c44f8198cd22ebc4eab7cf869e"
+  }
+}

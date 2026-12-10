@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-10T08:18:32.156945+00:00",
+  "batch": "compact_remaining_20261210",
+  "conclusion": "No new robust SLB candidate is retained after the recorded automatic triage and selected follow-up.",
+  "search_targets": 10568,
+  "targets_with_any_analyzed_photometry": 10432,
+  "analyzed_target_sector_pairs": 65416,
+  "single_triggers": 11600,
+  "periodic_triggers": 1711,
+  "all_triggers_automatically_screened": true,
+  "all_triggers_manually_reviewed": false,
+  "manual_single_events": 170,
+  "manual_periodic_targets": 109,
+  "original_single_priority_events": 66,
+  "periodic_followup_priority_targets": 59,
+  "extended_single_sensitivity_events": 188,
+  "extended_single_conditional_snr_ge4": 108,
+  "retained_new_candidates": 0,
+  "remaining_selected_followups": 0,
+  "selected_followup_complete": true,
+  "full_data_search_complete": false,
+  "full_parent_physical_exclusion": false,
+  "unresolved_target_sector_pairs": 16,
+  "targets_without_usable_photometry": 136,
+  "disposition_counts": {
+    "below_recorded_followup_priority": 12957,
+    "reviewed_not_retained": 279,
+    "below_baseline_sensitivity_threshold": 75
+  },
+  "interpretation": "Non-retention means insufficient support for a detected Gaia-associated SLB signal. It does not assert that every automatic trigger was individually disproved or that an SLB cannot be present below the detection limit.",
+  "limitations": [
+    "Priority thresholds are heuristic, not calibrated completeness or hard physical-veto boundaries.",
+    "The 188-event extended sensitivity list is a frozen exploratory follow-up set, not an exhaustive new search with relaxed thresholds.",
+    "No injection/recovery-calibrated efficiency or occurrence-rate limit is inferred; the earlier positive-control limitation remains.",
+    "Finite Gaussian Gaia covariance sampling and the dark-companion/point-lens approximations do not prove physical absence.",
+    "Formal/HAC errors and fixed-period phase controls omit the full search trials and do not establish discovery FAP.",
+    "There are 16 unresolved sectors across partly analyzed targets; 136 sources have no usable queried photometry.",
+    "TIC 427604606 S85 image retrieval failed; its non-retention uses SAP/correction sensitivity and sampled Gaia incompatibility, not a pixel-based veto.",
+    "Weak residuals in TIC 439002789 and TIC 364539931 remain physically unclassified; neither meets robust candidate-retention criteria."
+  ],
+  "binary_processes_paused": false,
+  "push_performed": false
+}

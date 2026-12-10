@@ -1,0 +1,106 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "1635988025557178496",
+    "tic_id": "198278974",
+    "sector": 16,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 1738.687102872365,
+    "stop_btjd": 1761.7600279402523,
+    "joint_geometry_window_fraction": 0.0004893564962074871,
+    "uri": "mast:HLSP/tess-spoc/s0016/target/0000/0001/9827/8974/hlsp_tess-spoc_tess_phot_0000000198278974-s0016_tess_v1_lc.fits",
+    "obsid": 40640089,
+    "t_exptime": 1800,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000198278974-s0016_tess_v1_lc.fits",
+    "sha256": "46ad91950e2270fa7b0a0a07bafd1799456892ac9f3389d1a84c7bf202e81eed",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.9909842,
+    "flfrcsap": 0.90615523,
+    "quality_zero_fraction": 0.8065878378378378,
+    "cadence_days": 0.020833333333333332,
+    "label": "tic198278974_s0016_gaia1635988025557178496_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 954,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 297.65233614536925,
+    "orbital_harmonic_coefficients": [
+      -4.4083045170670126e-05,
+      -0.0007660663047298134,
+      0.00024322430355624001,
+      1.8854940381750787e-05,
+      -0.0002986116944156791,
+      -6.585372810735003e-05
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.3458753369966523
+      },
+      {
+        "duration_days": 0.19412029651321333,
+        "score_scale": 1.4710949116465781
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.484732092913252
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.519041549280475
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.715725229740353
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.907424658318761
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 6.866957154010112
+      }
+    ]
+  },
+  "events": [
+    {
+      "center_btjd": 1753.2287695389823,
+      "duration_days": 0.5,
+      "amplitude_ppm": 495.54181947946654,
+      "error_ppm": 86.3449199934848,
+      "local_snr": 5.739096399844461,
+      "noise_ppm": 298.71937073408503,
+      "inside_bins": 24,
+      "score": 3.3449973809110327,
+      "score_scale": 1.715725229740353,
+      "sign": 1,
+      "source_id": "1635988025557178496",
+      "tic_id": "198278974",
+      "sector": 16,
+      "label": "tic198278974_s0016_gaia1635988025557178496_compact",
+      "orbit_overlap_fraction": 0.00012233912405187178,
+      "sap_amplitude_ppm": 482.4781677346923,
+      "sap_local_snr": 4.9655059340896495
+    },
+    {
+      "center_btjd": 1759.7287695389587,
+      "duration_days": 0.32,
+      "amplitude_ppm": 451.4155938516083,
+      "error_ppm": 96.3698041002866,
+      "local_snr": 4.684201634174182,
+      "noise_ppm": 291.98202612583844,
+      "inside_bins": 16,
+      "score": 3.08365603060229,
+      "score_scale": 1.519041549280475,
+      "sign": 1,
+      "source_id": "1635988025557178496",
+      "tic_id": "198278974",
+      "sector": 16,
+      "label": "tic198278974_s0016_gaia1635988025557178496_compact",
+      "orbit_overlap_fraction": 0.0,
+      "sap_amplitude_ppm": 338.83026214054587,
+      "sap_local_snr": 3.1717624193054754
+    }
+  ]
+}

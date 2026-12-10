@@ -1,0 +1,140 @@
+{
+  "source_id": "205773433638331776",
+  "periodic": {
+    "period_days": 9.114062533213472,
+    "center_btjd": 1824.806037714974,
+    "duration_days": 0.2573597879190579,
+    "amplitude_ppm": 859.5119446387152,
+    "formal_depth_snr": 26.042960862326503,
+    "cycles_with_in_pulse_samples": 9,
+    "period_grid_points": 7,
+    "period_grid_capped": false,
+    "cadence_days": 0.020833333333333332,
+    "period_search_half_width_days": 0.0008777461799999999,
+    "score_note": "Formal box-model SNR; correlated variability and period trials are not calibrated.",
+    "orbit_overlap_fraction": 0.0087890625,
+    "source_id": "205773433638331776",
+    "tic_id": "260690868",
+    "hypothesis": "NS-mass hypothesis",
+    "expected_amplitude_ppm": 70.13540770141921,
+    "expected_duration_days": 0.2573597879190579,
+    "gaia_period_days": 9.114647697333472,
+    "target_search_complete": true,
+    "original_draws": 38,
+    "original_overlap": 0.9473684210526315,
+    "original_contact_fraction": 0.9210526315789473,
+    "original_nearest_offset_days": 0.00524277089677927,
+    "original_amplitude_ppm_q005_q50_q995": [
+      37.951118601109634,
+      70.13540770141921,
+      120.00023833159142
+    ],
+    "original_duration_days_q005_q50_q995": [
+      0.08305728856601423,
+      0.2573597879190579,
+      0.44364722115358113
+    ],
+    "any_mass_draws": 443,
+    "any_mass_overlap": 0.7584650112866818,
+    "any_mass_contact_fraction": 0.7652370203160271,
+    "any_mass_nearest_offset_days": 0.00524277089677927,
+    "any_mass_amplitude_ppm_q005_q50_q995": [
+      28.57877819038218,
+      56.41087367709752,
+      127.55828634550821
+    ],
+    "any_mass_duration_days_q005_q50_q995": [
+      0.03736879454808782,
+      0.29083186298693503,
+      0.47487778790998436
+    ],
+    "local_fits": 7,
+    "local_unique_cycles": 7,
+    "positive_local_fits": 7,
+    "local_mean_ppm": 921.5259948632694,
+    "local_error_ppm": 172.36477316935304,
+    "local_formal_snr": 5.346370826931355,
+    "constant_amplitude_chi2_per_dof": 1.7391161316544113,
+    "repeat_priority": false
+  },
+  "singles": [],
+  "local_cycle_fits": [
+    {
+      "sector": 86,
+      "cycle": 200,
+      "center_btjd": 3647.6185443576687,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 1167.472584289801,
+      "error_ppm": 517.1959834546656,
+      "local_snr": 2.257311776652912,
+      "noise_ppm": 1443.3808649732423,
+      "inside_bins": 12
+    },
+    {
+      "sector": 73,
+      "cycle": 161,
+      "center_btjd": 3292.170105562343,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 603.223080622088,
+      "error_ppm": 999.7693759647096,
+      "local_snr": 0.6033622304544172,
+      "noise_ppm": 2726.977928245538,
+      "inside_bins": 12
+    },
+    {
+      "sector": 73,
+      "cycle": 163,
+      "center_btjd": 3310.39823062877,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 2444.3793330639633,
+      "error_ppm": 937.225224011137,
+      "local_snr": 2.6081023754381123,
+      "noise_ppm": 2623.830796044169,
+      "inside_bins": 13
+    },
+    {
+      "sector": 19,
+      "cycle": 0,
+      "center_btjd": 1824.806037714974,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 479.624750265309,
+      "error_ppm": 443.1083443870247,
+      "local_snr": 1.0824096552024975,
+      "noise_ppm": 1239.962625848705,
+      "inside_bins": 13
+    },
+    {
+      "sector": 19,
+      "cycle": 1,
+      "center_btjd": 1833.9201002481875,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 610.4371761010702,
+      "error_ppm": 296.10810871064325,
+      "local_snr": 2.0615348183443003,
+      "noise_ppm": 825.2613557668425,
+      "inside_bins": 12
+    },
+    {
+      "sector": 59,
+      "cycle": 120,
+      "center_btjd": 2918.493541700591,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 2024.9741320309909,
+      "error_ppm": 485.7604711482995,
+      "local_snr": 4.1686680005973145,
+      "noise_ppm": 1355.8031788326387,
+      "inside_bins": 12
+    },
+    {
+      "sector": 59,
+      "cycle": 121,
+      "center_btjd": 2927.6076042338045,
+      "duration_days": 0.2573597879190579,
+      "amplitude_ppm": 749.447377121093,
+      "error_ppm": 376.73764834269673,
+      "local_snr": 1.9893084230312006,
+      "noise_ppm": 1054.4423555240976,
+      "inside_bins": 13
+    }
+  ]
+}

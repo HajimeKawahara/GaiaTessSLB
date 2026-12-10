@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "205773433638331776",
+    "tic_id": "260690868",
+    "sector": 86,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 3636.2774384986656,
+    "stop_btjd": 3662.819328105555,
+    "joint_geometry_window_fraction": 0.00927734375,
+    "uri": "mast:HLSP/tess-spoc/s0086/target/0000/0002/6069/0868/hlsp_tess-spoc_tess_phot_0000000260690868-s0086_tess_v1_lc.fits",
+    "obsid": 454850751,
+    "t_exptime": 200,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000260690868-s0086_tess_v1_lc.fits",
+    "sha256": "a787878d27441ced22f4d27026ee452f4a0e3d24e9854f96c8ec940f2598e0bb",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.97216493,
+    "flfrcsap": 0.92489213,
+    "quality_zero_fraction": 0.5663385312309435,
+    "cadence_days": 0.0023148148148148,
+    "label": "tic260690868_s0086_gaia205773433638331776_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 735,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 283.7517756681299,
+    "orbital_harmonic_coefficients": [
+      -1.7406524753732887e-05,
+      -0.00010608102492712752,
+      0.00013044907340819284,
+      -0.00027983408835674344,
+      0.00010418835419681412,
+      7.188362638427583e-05
+    ],
+    "single_event_search_performed": false,
+    "duration_scales": []
+  },
+  "events": []
+}

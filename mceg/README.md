@@ -116,7 +116,29 @@ checks; run new calculations through the current isolated-output entry points.
 New evidence must name its inputs, implementation, result and validation scope.
 Changing paths or hashes alone does not renew scientific support.
 
-## Remaining survey parent (in progress, 2026-12-10)
+## Remaining survey parent (candidate triage, 2026-12-10)
+
+The [current vetting record](evidence/20261210/parent_search_vetting_007.json)
+closes the selected follow-up queue with **zero new robust SLB candidates
+retained**. All **11,600** single triggers and **1,711** periodic triggers from
+the frozen **10,568**-source parent received uniform automated triage; **170**
+single events and **109** periodic targets have manual dispositions. The
+recorded priority lists are fully covered, including the exploratory baseline
+sensitivity checks. Independent image tests distinguish background gradients,
+stellar image-motion residuals, and moving contaminants from target pulses.
+TIC 439002789 and TIC 364539931 are no longer retained as robust detections;
+the physical origin of their weak residuals remains unestablished.
+
+This is a candidate-retention result under the recorded search and triage
+conditions, **not a completeness-calibrated proof of SLB absence**. Most
+below-priority triggers were screened rather than individually disproved.
+**10,432** sources have some analyzed photometry (**65,416** target-sector
+pairs); **136** have none, and **16** partly analyzed targets each retain one
+failed sector. Those missing data are not nondetections. The
+[earlier execution snapshot](evidence/20261210/parent_search_status_006.json)
+and its frozen ledgers preserve the previous incomplete-vetting status.
+The current inventories are in `results/compact_remaining_20261210/status007/`.
+The entries below describe earlier stages of the same search.
 
 The [parent-search record](evidence/20261210/parent_search.json) starts the
 remaining **10,568** sources in the frozen `logg >= 3.5` parent (7138 WD,

@@ -1,0 +1,67 @@
+{
+  "complete": true,
+  "sector": {
+    "source_id": "1635988025557178496",
+    "tic_id": "198278974",
+    "sector": 15,
+    "provenance": "TESS-SPOC",
+    "start_btjd": 1711.4164144317415,
+    "stop_btjd": 1735.5100250829025,
+    "joint_geometry_window_fraction": 0.0004893564962074871,
+    "uri": "mast:HLSP/tess-spoc/s0015/target/0000/0001/9827/8974/hlsp_tess-spoc_tess_phot_0000000198278974-s0015_tess_v1_lc.fits",
+    "obsid": 41790883,
+    "t_exptime": 1800,
+    "path": "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000198278974-s0015_tess_v1_lc.fits",
+    "sha256": "0b819345bbbb5abfe71e948000c9027a8fa5877cb8a44733948310d37628aaf0",
+    "flux_column": "PDCSAP_FLUX",
+    "crowdsap": 0.99315971,
+    "flfrcsap": 0.89929557,
+    "quality_zero_fraction": 0.7862289831865492,
+    "cadence_days": 0.020833333333333332,
+    "label": "tic198278974_s0015_gaia1635988025557178496_compact",
+    "search_bin_days": 0.020833333333333332,
+    "usable_30min_bins": 981,
+    "expected_duration_resolved": true,
+    "point_to_point_ppm": 280.1581421913287,
+    "orbital_harmonic_coefficients": [
+      -1.745620023077208e-05,
+      -0.00017009571426514686,
+      5.554722805412232e-05,
+      -2.607416630390788e-06,
+      8.375138687392197e-05,
+      -0.00012093076436393317
+    ],
+    "single_event_search_performed": true,
+    "duration_scales": [
+      {
+        "duration_days": 0.12,
+        "score_scale": 1.1688648027452087
+      },
+      {
+        "duration_days": 0.19412029651321333,
+        "score_scale": 1.2337539875317647
+      },
+      {
+        "duration_days": 0.2,
+        "score_scale": 1.2448514488522748
+      },
+      {
+        "duration_days": 0.32,
+        "score_scale": 1.392538899072996
+      },
+      {
+        "duration_days": 0.5,
+        "score_scale": 1.5228343335605732
+      },
+      {
+        "duration_days": 0.8,
+        "score_scale": 2.4378379490597943
+      },
+      {
+        "duration_days": 1.2,
+        "score_scale": 6.296711966725172
+      }
+    ]
+  },
+  "events": []
+}
