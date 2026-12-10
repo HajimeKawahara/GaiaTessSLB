@@ -1,5 +1,7 @@
 # Gaia–TESS self-lensing binaries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073659.svg)](https://doi.org/10.5281/zenodo.25073659)
+
 Code and retained inputs for reproducing the SLB6/SLB5 analyses.
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong
