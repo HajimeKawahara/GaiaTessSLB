@@ -1,0 +1,258 @@
+{
+  "recorded_utc": "2026-12-10T13:47:29.529699+00:00",
+  "scope": "Fresh tracked-files-only checkout: saved paper figures and Table 1 noise-row reproduction; no refitting or input changes.",
+  "checkout": "/tmp/gaia-publish-clean-20261210",
+  "commit": "2d54ccd47360bd542ba754c14af3b445d36b1ac9",
+  "environment_overrides": {
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "/tmp/gaia-publish-paper-check/mpl",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "versions": {
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1",
+    "astropy": "7.0.1"
+  },
+  "manuscript": {
+    "path": "/home/kawahara/doc_SLB6/sample701.tex",
+    "sha256": "86c507a00517e756870cd29b19ac85222ab20a1af5789e2c07086f94af9e291d"
+  },
+  "runs": [
+    {
+      "task": "phasecurve",
+      "command": [
+        "/tmp/gaiatessslb-reorg-env/bin/python",
+        "paper_materials/plot_phasecurve_results.py",
+        "--outdir",
+        "/tmp/gaia-publish-paper-check/phasecurve"
+      ],
+      "cwd": "/tmp/gaia-publish-clean-20261210",
+      "exit_code": 0,
+      "seconds": 3.088,
+      "renderer_sha256": "77bd704587c7c8334a6404f73874508d329e0619505090237c54865b43ddee4a",
+      "stdout_log": "/tmp/gaia-publish-paper-check/phasecurve.stdout.log",
+      "stderr_log": "/tmp/gaia-publish-paper-check/phasecurve.stderr.log",
+      "outputs_sha256": {
+        "phasecurve/tic382044802_phasecurve_full_phase_provenance.json": "30e079e7d85ff6cc5771496850a2aebe766dfefd5e772a5208bf5d29c654af2c",
+        "phasecurve/tic382044802_phasecurve_prediction.pdf": "2118c000c003a2f40aab7298a5d738cf250c386f79c71343f768c4fc32305567",
+        "phasecurve/tic382044802_phasecurve_prediction.png": "ca1430a8c390fe6d555333650447e7c46cda856798a3358c8da3b53f2fde34d1"
+      }
+    },
+    {
+      "task": "age",
+      "command": [
+        "/tmp/gaiatessslb-reorg-env/bin/python",
+        "paper_materials/plot_age_comparison.py",
+        "--outdir",
+        "/tmp/gaia-publish-paper-check/age"
+      ],
+      "cwd": "/tmp/gaia-publish-clean-20261210",
+      "exit_code": 0,
+      "seconds": 2.965,
+      "renderer_sha256": "b4a506a1918d036fc5f5dad3fffbda9bd028ddb6172b054b7edbbc95ef2cc178",
+      "stdout_log": "/tmp/gaia-publish-paper-check/age.stdout.log",
+      "stderr_log": "/tmp/gaia-publish-paper-check/age.stderr.log",
+      "outputs_sha256": {
+        "age/age_comparison.pdf": "66b9337b1b0ecf1c8ff421f2e88b3d0786b7ba673bb109155d0519be6a979459",
+        "age/age_comparison.png": "41add5cf00ee6a2e920fc5235605adec5e18df83455df32c60c48616a2bce65a",
+        "age/age_comparison_provenance.json": "23ead58b769f78b7ce635741b86f31bd051cd5dc6f1b7dfb038a9d65e7afa966"
+      }
+    },
+    {
+      "task": "period",
+      "command": [
+        "/tmp/gaiatessslb-reorg-env/bin/python",
+        "paper_materials/plot_period_mass.py",
+        "--outdir",
+        "/tmp/gaia-publish-paper-check/period"
+      ],
+      "cwd": "/tmp/gaia-publish-clean-20261210",
+      "exit_code": 0,
+      "seconds": 4.074,
+      "renderer_sha256": "e06ba1b6d7f98ea885ca317f989982d87e19b29011613834cc62f4396eb656dc",
+      "stdout_log": "/tmp/gaia-publish-paper-check/period.stdout.log",
+      "stderr_log": "/tmp/gaia-publish-paper-check/period.stderr.log",
+      "outputs_sha256": {
+        "period/period_mass_ultramassive_provenance.json": "4d4635e2e5b3192cd01bf35d17605d2b87de9f6a33dad5c605eecbba27cafa6a",
+        "period/period_mass_updated.pdf": "43b15f9ecabf8eb55c132bf5c0c747295e4040eee1b28cdea62142fba487e4dd",
+        "period/period_mass_with_ultramassive.csv": "2004b2894b10a89e7bf1222aa8dccdee1fe84b1b82e1f9ddac1652bc0bd3d42e",
+        "period/period_mass_with_ultramassive.png": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a"
+      }
+    },
+    {
+      "task": "cooling",
+      "command": [
+        "/tmp/gaiatessslb-reorg-env/bin/python",
+        "paper_materials/plot_wd_cooling_age.py",
+        "--outdir",
+        "/tmp/gaia-publish-paper-check/cooling"
+      ],
+      "cwd": "/tmp/gaia-publish-clean-20261210",
+      "exit_code": 0,
+      "seconds": 3.151,
+      "renderer_sha256": "db7736fd5908ef1cc18dd421821aea8bbbf8b7b6c98512d26b02387e3b70bbeb",
+      "stdout_log": "/tmp/gaia-publish-paper-check/cooling.stdout.log",
+      "stderr_log": "/tmp/gaia-publish-paper-check/cooling.stderr.log",
+      "outputs_sha256": {
+        "cooling/wd_cooling_age.pdf": "ec078912da9081a36a2684b45da0498196dc4eeb6e59a9812d347b720d0ae3a8",
+        "cooling/wd_cooling_age.png": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c",
+        "cooling/wd_cooling_age_provenance.json": "a3ec750789c37adb3eadf5f71bf5dff492a4df5b94112ebd4ee28ba7f835a563"
+      }
+    },
+    {
+      "task": "noise",
+      "command": [
+        "/tmp/gaiatessslb-reorg-env/bin/python",
+        "paper_materials/tabulate_noise_parameters.py",
+        "--outdir",
+        "/tmp/gaia-publish-paper-check/noise",
+        "--check-manuscript",
+        "--manuscript",
+        "/home/kawahara/doc_SLB6/sample701.tex"
+      ],
+      "cwd": "/tmp/gaia-publish-clean-20261210",
+      "exit_code": 0,
+      "seconds": 0.214,
+      "renderer_sha256": "3f12a83d4274b8b89da177a365811ac953b331d1c7540884c60a554d95ef6fa6",
+      "stdout_log": "/tmp/gaia-publish-paper-check/noise.stdout.log",
+      "stderr_log": "/tmp/gaia-publish-paper-check/noise.stderr.log",
+      "outputs_sha256": {
+        "noise/joint_noise_parameters.csv": "9a24bd2c80d8d8ff5e6f648d8fe3ee4f05a237a640da4abc449f882cf8be0242",
+        "noise/joint_noise_parameters.json": "37a0a1b6ee4c0b4fe0e0b9524365ca914306a1ace158e2c59826c43e6040b7bf"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "task": "phasecurve",
+      "generated": "/tmp/gaia-publish-paper-check/phasecurve/tic382044802_phasecurve_prediction.png",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/old_figures/tic382044802_phasecurve_prediction.png",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "ca1430a8c390fe6d555333650447e7c46cda856798a3358c8da3b53f2fde34d1",
+      "retained_sha256": "ca1430a8c390fe6d555333650447e7c46cda856798a3358c8da3b53f2fde34d1",
+      "bytes_identical": true,
+      "generated_shape": [
+        1260,
+        1639,
+        4
+      ],
+      "retained_shape": [
+        1260,
+        1639,
+        4
+      ],
+      "pixels_identical": true,
+      "differing_channels": 0,
+      "max_channel_difference": 0
+    },
+    {
+      "task": "age",
+      "generated": "/tmp/gaia-publish-paper-check/age/age_comparison.png",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/old_figures/age_comparison.png",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "41add5cf00ee6a2e920fc5235605adec5e18df83455df32c60c48616a2bce65a",
+      "retained_sha256": "41add5cf00ee6a2e920fc5235605adec5e18df83455df32c60c48616a2bce65a",
+      "bytes_identical": true,
+      "generated_shape": [
+        990,
+        1056,
+        4
+      ],
+      "retained_shape": [
+        990,
+        1056,
+        4
+      ],
+      "pixels_identical": true,
+      "differing_channels": 0,
+      "max_channel_difference": 0
+    },
+    {
+      "task": "period",
+      "generated": "/tmp/gaia-publish-paper-check/period/period_mass_with_ultramassive.png",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/old_figures/period_mass_with_ultramassive.png",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a",
+      "retained_sha256": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a",
+      "bytes_identical": true,
+      "generated_shape": [
+        1562,
+        2332,
+        4
+      ],
+      "retained_shape": [
+        1562,
+        2332,
+        4
+      ],
+      "pixels_identical": true,
+      "differing_channels": 0,
+      "max_channel_difference": 0
+    },
+    {
+      "task": "cooling",
+      "generated": "/tmp/gaia-publish-paper-check/cooling/wd_cooling_age.png",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/old_figures/wd_cooling_age.png",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c",
+      "retained_sha256": "716a3b1e691d17d678f1f868b38720a3a1f4633e1369d9b5aca411ff42ba539c",
+      "bytes_identical": true,
+      "generated_shape": [
+        1091,
+        1496,
+        4
+      ],
+      "retained_shape": [
+        1091,
+        1496,
+        4
+      ],
+      "pixels_identical": true,
+      "differing_channels": 0,
+      "max_channel_difference": 0
+    },
+    {
+      "task": "period",
+      "generated": "/tmp/gaia-publish-paper-check/period/period_mass_with_ultramassive.csv",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/old_figures/period_mass_with_ultramassive.csv",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "2004b2894b10a89e7bf1222aa8dccdee1fe84b1b82e1f9ddac1652bc0bd3d42e",
+      "retained_sha256": "2004b2894b10a89e7bf1222aa8dccdee1fe84b1b82e1f9ddac1652bc0bd3d42e",
+      "bytes_identical": true
+    },
+    {
+      "task": "noise",
+      "generated": "/tmp/gaia-publish-paper-check/noise/joint_noise_parameters.csv",
+      "retained": "/tmp/gaia-publish-clean-20261210/paper_materials/tables/joint_noise_parameters.csv",
+      "generated_exists": true,
+      "retained_exists": true,
+      "generated_sha256": "9a24bd2c80d8d8ff5e6f648d8fe3ee4f05a237a640da4abc449f882cf8be0242",
+      "retained_sha256": "9a24bd2c80d8d8ff5e6f648d8fe3ee4f05a237a640da4abc449f882cf8be0242",
+      "bytes_identical": true
+    }
+  ],
+  "noise_checks": {
+    "sample_hashes_match_adopted_table": true,
+    "log_quantiles_match_saved_analysis": true,
+    "noise_rows": 10,
+    "numeric_cells": 16,
+    "unused_qlp_cells": 4,
+    "manuscript_rows_checked": true
+  },
+  "working_tree": {
+    "before": "",
+    "after": "",
+    "clean_before": true,
+    "clean_after": true
+  },
+  "all_commands_passed": true,
+  "all_comparisons_passed": true,
+  "all_passed": true
+}

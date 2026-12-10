@@ -133,6 +133,12 @@ files. Actual-data likelihood values and gradients for all three adopted models
 are unchanged at the checked saved-chain points. Figure/table reproduction and
 the beaming validation pass; no new sampling or physical assessment is implied.
 
+The [publication consolidation](evidence/20261210/publication_cleanup.json) retains the
+remaining analysis code and selected inputs, reconciles the current manuscript
+guidance, and records successful figure/table reproduction from a checkout
+containing only tracked files. The completed survey records and adopted
+posteriors are preserved.
+
 ## Historical records and contract checks
 
 The [pre-reorganization index](history/pre_reorganization_20261208/README.md)

@@ -168,3 +168,7 @@ equivalence checks for all three adopted models.
 [Historical search notes](mceg/history/pre_reorganization_20261208/README_search.md)
 and the original source-layout snapshot remain in MCEG. Its index explains
 how to evaluate older contracts against their recorded source layout.
+
+The [publication consolidation check](mceg/evidence/20261210/publication_cleanup.json)
+records the integrated inputs, numerical tests, and figure/table reproduction
+from a checkout containing only tracked files.

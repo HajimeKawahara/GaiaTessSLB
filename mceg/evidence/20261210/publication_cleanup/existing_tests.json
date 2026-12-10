@@ -1,0 +1,134 @@
+{
+  "command": "env -u LD_LIBRARY_PATH PYTHONDONTWRITEBYTECODE=1 JAX_PLATFORMS=cpu XLA_PYTHON_CLIENT_PREALLOCATE=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg /tmp/gaiatessslb-reorg-env/bin/python -m pytest scripts/common/test_source_layout.py joint_slb -q -p no:cacheprovider",
+  "python": "3.12.2",
+  "jax": "0.10.0",
+  "device": "CPU",
+  "tests": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 71.067,
+  "cases": [
+    {
+      "name": "test_changed_current_source_is_rejected",
+      "module": "scripts.common.test_source_layout.SourceLayoutTests"
+    },
+    {
+      "name": "test_corrupt_snapshot_is_rejected",
+      "module": "scripts.common.test_source_layout.SourceLayoutTests"
+    },
+    {
+      "name": "test_incomplete_closure_is_rejected",
+      "module": "scripts.common.test_source_layout.SourceLayoutTests"
+    },
+    {
+      "name": "test_recorded_and_current_closures",
+      "module": "scripts.common.test_source_layout.SourceLayoutTests"
+    },
+    {
+      "name": "test_unrecognized_historical_hash_is_rejected",
+      "module": "scripts.common.test_source_layout.SourceLayoutTests"
+    },
+    {
+      "name": "test_components_against_reference",
+      "module": "joint_slb.test_jax_likelihood.JaxLikelihoodValidation"
+    },
+    {
+      "name": "test_jit_potential_gradients_and_finite_differences",
+      "module": "joint_slb.test_jax_likelihood.JaxLikelihoodValidation"
+    },
+    {
+      "name": "test_marginalization_matches_dense",
+      "module": "joint_slb.test_jax_likelihood.JaxLikelihoodValidation"
+    },
+    {
+      "name": "test_masked_ou_matches_dense",
+      "module": "joint_slb.test_jax_likelihood.JaxLikelihoodValidation"
+    },
+    {
+      "name": "test_prior_and_coordinate_jacobian",
+      "module": "joint_slb.test_jax_likelihood.JaxLikelihoodValidation"
+    },
+    {
+      "name": "test_00_first_call_jitted_then_separate_gradient",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_contact_and_central_gradients",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_eccentricity_origin_gradient_against_finite_difference",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_lightcurve_parity_primary_secondary",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_orbit_rv_parity_including_circular",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_wd_interpolation_and_knots",
+      "module": "joint_slb.test_jax_model.JaxForwardValidation"
+    },
+    {
+      "name": "test_baseline_marginalization_against_dense_covariance",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_derived_rv_mass_not_an_additional_constraint",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_gaia_default_is_marginal_covariance",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_gaia_node_ambiguity_full_vector",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_joint_gaia_solution_rejected_before_combination",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_ou_innovations_against_dense_cholesky",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_real_input_accounting_and_finite_likelihood",
+      "module": "joint_slb.test_likelihood.LikelihoodValidation"
+    },
+    {
+      "name": "test_limb_darkening_small_occulter",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_radial_and_exposure_quadrature_convergence",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_retarded_conjunction_and_rv_sign",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_rv_is_primary_velocity_away",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_temperature_couples_radius_pulse_and_secondary",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_uniform_disk_analytic_overlap",
+      "module": "joint_slb.test_model.ModelValidation"
+    },
+    {
+      "name": "test_zero_and_small_radius_limits",
+      "module": "joint_slb.test_model.ModelValidation"
+    }
+  ],
+  "scope": "Source-layout guards and joint_slb numerical tests; final consolidation changes after this run were documentation, retained inputs, and the table reproduction validator."
+}
