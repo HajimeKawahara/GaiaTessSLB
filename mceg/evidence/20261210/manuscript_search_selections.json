@@ -1,0 +1,132 @@
+{
+  "recorded_utc": "2026-12-10T10:20:42.573763+00:00",
+  "record_type": "Manuscript survey-census and selection-accounting adoption record; not a new search or physical-adequacy assessment.",
+  "base_analysis_commit": "63026e4bc6f92911f1fb383d26e8a491a3444ba7",
+  "manuscript": {
+    "repository": "https://github.com/HajimeKawahara/doc_SLB6",
+    "commit": "1b696ecb25b70e60c2eb18417f4443e8aa8a6c4a",
+    "commit_url": "https://github.com/HajimeKawahara/doc_SLB6/commit/1b696ecb25b70e60c2eb18417f4443e8aa8a6c4a",
+    "files_sha256": {
+      "sample701.tex": "9b2da7ba9ce956d6203d460637ab5537675d49cf2a2d23a236292329e1740da3",
+      "search_sample_provenance.json": "c15823eddeacb68271695a563350fdd8b886f5461cfd4085f5c19592a599b68b"
+    },
+    "adoption": "Section 2 states the two search-channel counts and their combined total. The abstract and summary use the combined searched-source count."
+  },
+  "selection_counts": {
+    "Selection 1": {
+      "sources": 11017,
+      "sources_with_analyzed_photometry": 10853,
+      "sources_without_usable_photometry": 164,
+      "analyzed_target_sector_pairs": 69911
+    },
+    "Selection 2": {
+      "sources": 3530,
+      "sources_with_analyzed_photometry": 3491,
+      "sources_without_usable_photometry": 39,
+      "analyzed_target_sector_pairs": 20437
+    }
+  },
+  "combined_search": {
+    "sources": 14547,
+    "sources_with_analyzed_photometry": 14344,
+    "sources_without_usable_photometry": 203,
+    "analyzed_target_sector_pairs": 90348
+  },
+  "selection_counting_rule": {
+    "Selection 1": "Historical WD-search batches (pilot_completion, remaining231, full_sample, mass_boundary474) plus targets with stored mode WD.",
+    "Selection 2": "Targets searched with stored mode NS_BH.",
+    "deduplication": "Count each source once in its actual search channel; alternative admissible mass hypotheses are not counted again.",
+    "execution_stages": "The initial_search and extension_search fields describe chronological batches containing both selections, not Selection 1 and Selection 2.",
+    "source_id_hash_encoding": "UTF-8, numerically sorted source IDs, one per line including a final newline."
+  },
+  "selection_source_ids_sha256": {
+    "Selection 1": "91f9618e1df51b588838ba953cc161b9e5289cd910aa27762dfcd9e170b93824",
+    "Selection 2": "2689cc549972e65a8390497f4de964312932f8583e479dbc0cf6e1ee8e1199a1"
+  },
+  "historical_3297_count": {
+    "sources": 3355,
+    "sources_with_analyzed_photometry": 3297,
+    "scope": "Earlier search stage; not the current merged ledger.",
+    "subset_of_current_selection": "Selection 1; predates the 474-source uncertainty-tail addition and faint-WD extension."
+  },
+  "execution_batches": {
+    "initial_search": {
+      "sources": 3979,
+      "sources_with_analyzed_photometry": 3912,
+      "sources_without_usable_photometry": 67,
+      "analyzed_target_sector_pairs": 24932
+    },
+    "extension_search": {
+      "sources": 10568,
+      "sources_with_analyzed_photometry": 10432,
+      "sources_without_usable_photometry": 136,
+      "analyzed_target_sector_pairs": 65416
+    }
+  },
+  "identified_systems": {
+    "SLB5": {
+      "tic_id": "272090787",
+      "gaia_source_id": "5213080743808714112",
+      "selection": "Selection 1"
+    },
+    "SLB6": {
+      "tic_id": "382044802",
+      "gaia_source_id": "4763604543604790272",
+      "selection": "Selection 2"
+    }
+  },
+  "interpretation": [
+    "Selection 1 and Selection 2 denote the WD and massive-companion search channels. Sources are assigned once by the channel actually used for their search, including historical WD batches.",
+    "The 14344 analyzed sources are the combined unique total: 10853 from Selection 1 plus 3491 from Selection 2.",
+    "3297 is an earlier searched subset of the WD channel, before the uncertainty-tail and faint-WD additions.",
+    "The 3979-source initial batch and 10568-source final batch each contain both selections; chronological search stages are not selection labels."
+  ],
+  "scientific_scope": {
+    "new_search_run": false,
+    "posterior_refit": false,
+    "formal_assessment_renewed": false,
+    "additional_robust_candidates_retained_in_final_batch": 0,
+    "selected_followup_complete": true,
+    "full_data_search_complete": false,
+    "limitations": [
+      "203 sources have no usable photometry; 16 partly analyzed extension targets each have one unprocessed sector.",
+      "Candidate triage is complete under the recorded priorities; most below-priority triggers were screened rather than individually reviewed.",
+      "Zero additional robust candidates does not establish physical absence, survey completeness, or an occurrence-rate constraint.",
+      "The earlier aggregate ledger remains a dated 3979-source snapshot; totals here add the disjoint status007 extension."
+    ]
+  },
+  "input_sha256": {
+    "results/compact_remaining_20261210/prior_assessed_status.csv": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "results/compact_remaining_20261210/selection.json": "086590deb769d477d305b91b4cb3ee25c40eb2d93bad61af8aaab623a4b4cf83",
+    "results/compact_remaining_20261210/status007/target_vetting_status.csv": "9eb048134a36cd86aa8dd73edbc77cf7560b151c633433022d13491849087e8f",
+    "results/compact_remaining_20261210/status007/summary.json": "49e30ffad23646816801d9d4f4fbb1dc4887a49283f1879ee16083ba27900110",
+    "results/compact_extension_20261207/ranked_ms_sources.csv": "33c025aae2f0851ad1e3559a45b405381a406a8d57d1adf04d3bd0701f24e24b",
+    "results/compact_extension_20261207/selection.json": "f7498014dc12ec07eea78537440cd90ae31bc63f0029fad85bf45fd26b0becf9",
+    "mceg/evidence/20261210/parent_search_vetting_007.json": "beb76e3950614c1b71bcdeb2486724aa08223eb4cde671d3070962f416ea5f6b",
+    "mceg/evidence/20261210/parent_search_bundle_008.json": "8dc6f05ec2a8179e506f9190fc6efb3c481853cded4b14720d66b466ba83324e",
+    "results/full_sample/summary.json": "977a0447cdba8d5585f6f34e64e0a01c195e0a406bac233362cfc703903f4774",
+    "mceg/evidence/20261207/tic382044802/manuscript_placeholder_review.json": "67561bb717fa3ae4626dc1a5bb13f17c862b2152aec5956d58e8e02e253baa0d"
+  },
+  "source_sha256": {
+    "mceg/evidence/20261210/check_manuscript_search_selections.py": "8f5de70367da0ecc36658d59f047b2463326c1dc4ea4c930d090c994517a14f1"
+  },
+  "reproduction": [
+    "python mceg/evidence/20261210/check_manuscript_search_selections.py",
+    "python mceg/evidence/20261210/check_manuscript_search_selections.py --manuscript-repo /path/to/doc_SLB6"
+  ],
+  "reproduction_scope": "The checker reads committed CSV/JSON inputs using the Python standard library. The optional manuscript check reads the pinned commit through git show; no downloads, search execution, or writes are performed.",
+  "preservation": "Earlier evidence and decision ledgers retain their dated counts and scientific limits. Only a new adoption record and the current evidence index are added.",
+  "validation": {
+    "checked_utc": "2026-12-10T10:22:15.890409+00:00",
+    "command": "python mceg/evidence/20261210/check_manuscript_search_selections.py --manuscript-repo /home/kawahara/doc_SLB6",
+    "passed": true,
+    "input_hashes_verified": 11,
+    "source_hashes_verified": 1,
+    "selection_counts_recomputed_from_csv": true,
+    "selection_overlap": 0,
+    "historical_3297_reproduced": true,
+    "final_batch_scope_preserved": true,
+    "manuscript_commit_and_provenance_verified": true
+  }
+}

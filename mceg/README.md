@@ -16,6 +16,7 @@ validation have distinct scopes; a recorded decision does not establish support.
 
 | Analysis | Adopted evidence | Manuscript use |
 | --- | --- | --- |
+| Survey sample and selection counts | [Selection-accounting record](evidence/20261210/manuscript_search_selections.json) | Abstract; Section 2; Summary |
 | SLB6 pixels | [Follow-up review](evidence/20261207/tic382044802/review.json), [bundle](evidence/20261207/tic382044802/pixel_bundle_review.json), [centroid-tail interpretation](evidence/20261208/tic382044802/centroid_tail_review.json) | Figure 1; 35 events / 2345 injections |
 | SLB5 pixels | [Retained PRF index](evidence/20261208/tic272090787/pixel_index.json) | Contamination discussion; 10 primary + 7 secondary events |
 | SLB6 WD+MS with secondary | [DA primary/secondary fit](evidence/20261208/tic382044802/secondary_fit.json), [Figure 2 update](evidence/20261208/tic382044802/secondary_figure2.json), [numerical adoption](evidence/20261208/tic382044802/secondary_manuscript_numbers.json) | Figure 2 (upper); Table 1; Figure 4 |
@@ -115,6 +116,45 @@ scientific inputs and products. Use it for historical read-only
 checks; run new calculations through the current isolated-output entry points.
 New evidence must name its inputs, implementation, result and validation scope.
 Changing paths or hashes alone does not renew scientific support.
+
+## Current survey census and selection counts (2026-12-10)
+
+The [selection-accounting record](evidence/20261210/manuscript_search_selections.json)
+links the saved survey ledgers to manuscript commit
+[`1b696ec`](https://github.com/HajimeKawahara/doc_SLB6/commit/1b696ecb25b70e60c2eb18417f4443e8aa8a6c4a).
+Each source is counted once in the channel used for its search:
+
+| Search channel | Assessed sources | Sources with analyzed photometry | Sources without usable photometry |
+| --- | ---: | ---: | ---: |
+| Selection 1: WD search | 11,017 | 10,853 | 164 |
+| Selection 2: massive-companion search | 3,530 | 3,491 | 39 |
+| Combined unique total | 14,547 | 14,344 | 203 |
+
+Selection 1 comprises the historical WD-search batches and targets searched
+with stored mode `WD`; Selection 2 uses stored mode `NS_BH`. Alternative
+admissible hypotheses for the same source are not counted again. These are
+search assignments, not confirmed companion classifications. SLB5 entered
+through Selection 1 and SLB6 through Selection 2.
+
+The earlier **3,297** count refers to searched photometry in the initial
+3,355-source WD-search stage, before the uncertainty-tail and faint-WD
+additions. The later **3,979**-source and **10,568**-source execution batches
+each contain both selections. The current **14,344** is the combined searched
+total across Selection 1 and Selection 2.
+
+The final batch's candidate triage retains zero additional robust candidates
+under the recorded priorities. The 203 sources without usable photometry and
+16 unprocessed sectors on partly analyzed targets remain missing data. This
+census update adds no detection-completeness, occurrence-rate, or physical
+absence claim; the dated evidence and decision ledgers remain unchanged.
+
+Recompute the counts and verify input hashes using the Python standard library:
+
+```bash
+python mceg/evidence/20261210/check_manuscript_search_selections.py
+# Also verify the pinned manuscript commit in an available doc_SLB6 checkout:
+python mceg/evidence/20261210/check_manuscript_search_selections.py --manuscript-repo /path/to/doc_SLB6
+```
 
 ## Remaining survey parent (candidate triage, 2026-12-10)
 
