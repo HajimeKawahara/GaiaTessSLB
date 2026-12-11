@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073659.svg)](https://doi.org/10.5281/zenodo.25073659)
 
+<img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
+
 Code and retained inputs for reproducing the SLB6/SLB5 analyses.
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong
