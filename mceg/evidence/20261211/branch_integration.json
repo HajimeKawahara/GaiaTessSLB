@@ -1,0 +1,71 @@
+{
+  "recorded_at_utc": "2026-12-11T03:24:53.043188+00:00",
+  "request": "Check and merge isochrone-results into main; review the other unmerged branch and merge it if appropriate.",
+  "scope": "Repository history and historical artifact retention only. Current scientific inputs, analysis code, adopted results and manuscript files are unchanged; no refit or renewed physical-adequacy assessment.",
+  "reviewed_main": "64250d7291d61f99fde55b13d90e2967bb0a29d5",
+  "isochrone_results": {
+    "head": "854fb0db363fcdf49f8e6a529bf93bb61c3981ad",
+    "status": "already_merged",
+    "existing_merge_commit": "51aaef90431cd614d7a9eb5dbefcb05f388b500d",
+    "head_is_ancestor_of_reviewed_main": true
+  },
+  "integrated_branch": {
+    "name": "codex/slb6-phasecurve-secondary-20261209",
+    "head": "767640cabc8b48df91450b006542c5d36d872551",
+    "merge_base": "287fb32cac06f6590b6ff13ae7b8cc44575e786a",
+    "previously_unmerged_commits": 15,
+    "changed_paths_since_merge_base": 141,
+    "paths_already_identical_in_main": 129,
+    "latest_main_versions_preserved": [
+      "README.md",
+      "mceg/README.md",
+      "scripts/figures/period_mass.py",
+      "scripts/figures/table1.py",
+      "scripts/fitting/README.md",
+      "scripts/followup/slb6_phasecheck/README.md"
+    ],
+    "decision": "Merge the remaining history and retain the six historical figure products already cited in MCEG. Preserve current main descriptions, figure numbering and collaborator isochrone adoption."
+  },
+  "retained_historical_artifacts": [
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/period_mass_updated.pdf",
+      "bytes": 341594,
+      "sha256": "0b3a0220ff72d608584c9f71f88ec02493f158debc7aaf823b0ef8ac61a16a25"
+    },
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/period_mass_updated.png",
+      "bytes": 571089,
+      "sha256": "5eaa31f68521c79ac2ffc36622b2e433814b1b26e5ba86f416e4d055ea41f484"
+    },
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/plotted_systems.csv",
+      "bytes": 803898,
+      "sha256": "82fe1c77ed47e17d92ce0b3f27622c943a3d7ebf8ac8c4f68a64bd7b6769f293"
+    },
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/provenance.json",
+      "bytes": 8430,
+      "sha256": "a6a52c63e4568612523c29eb67cddca1ca119dcb46eaecfcfc4668c8b64ae5fc"
+    },
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/reproduction.json",
+      "bytes": 605,
+      "sha256": "3c99b203e4cbd1bc1e307fd5165e89e5f971fa2affbe80ba8390e243e95c1257"
+    },
+    {
+      "path": "results/followup/figure4_wd_mass_label_20261209/slb_comparison.csv",
+      "bytes": 2223,
+      "sha256": "dcf36b226d6ea1dbd0248a58dc41d257ae85e667b28bd2b4797be2256c86dc55"
+    }
+  ],
+  "historical_evidence": "mceg/evidence/20261209/figure4_wd_mass_label.json",
+  "validation": {
+    "unresolved_conflicts": 0,
+    "scientific_code_and_existing_tracked_files_byte_identical_to_reviewed_main": true,
+    "only_six_historical_artifacts_added_before_this_record": true,
+    "retained_artifacts_byte_identical_to_branch": true,
+    "pdf_and_png_match_recorded_manuscript_hashes": true,
+    "historical_comparison_rows": 3456,
+    "diff_check_passed": true
+  }
+}
