@@ -280,3 +280,31 @@ excess depends on correction, width and baseline choice, with dipolar image
 residuals. It and the background-affected single event TIC 364539931 remain
 low-priority unresolved cases, not promoted candidates. The full search and
 most trigger vetting remain in progress.
+
+## Gaia DR4 – TESS pulse search catalog (2026-12-13)
+
+The [v0.1.0 snapshot](evidence/20261213/pulse_catalog.json) records
+SLB5 and SLB6, four examples of stellar variability and 123 photometric
+false positives on 118 targets. The [display arrays](../catalogs/pulse_catalog/)
+and [build instructions](../docs/README.md) reproduce the site and its
+457 figures without the survey caches. The [verification record](evidence/20261213/pulse_catalog_site_v0.1.0.json)
+includes the build, CSV hashes and independent reproduction checks.
+
+Selection 1 includes the faint white dwarf extension, following the
+[manuscript census](evidence/20261210/manuscript_search_selections.json).
+Selection 2 covers neutron star and black hole hypotheses. Selection 3
+adds matched spectroscopic and astrometric orbits. The three channels
+contribute 115, 6 and 3 catalog targets, respectively. Review IDs retain
+their original batch prefixes.
+
+The Selection 3 heartbeat-like signal on TIC 70983169 has a fixed-orbit
+comparison. TIC 143150847 is a morphology-based heartbeat candidate.
+The two further comparisons show eclipses or recurrent dips. This small
+set does not measure the prevalence of variable stars. Only the two SLBs
+have Gaia epoch panels in the snapshot. The additional PRF localizations
+are diagnostics and preserve the earlier classifications.
+
+In Sector 105 the 31 listed targets share one interval. A fixed-window
+test also found a positive contrast in 324 of 340 other TESScut targets
+and 21 of 22 SPOC SAP series. The median SPOC contrast decreases from
+1,644 ppm in SAP to 99 ppm in PDCSAP. Its physical cause remains open.

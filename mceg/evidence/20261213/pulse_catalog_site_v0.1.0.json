@@ -1,0 +1,115 @@
+{
+  "record_type": "sphinx_pulse_catalog_build",
+  "release": "0.1.0",
+  "catalog_date": "2026-12-13",
+  "recorded_utc": "2026-12-12T23:52:45.120294+00:00",
+  "distribution": "Source and compact arrays for offline reproduction",
+  "snapshot": "mceg/evidence/20261213/pulse_catalog.json",
+  "snapshot_sha256": "9b1ec164b6bae809192429d114843da97cd38bee65d65e82edea6aef898a41b7",
+  "commands": [
+    "python docs/charts.py",
+    "python -m sphinx -W -E -b html docs docs/_build/html",
+    "python docs/verify.py"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "sphinx": "8.2.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "selection_basis": "The search modes follow the manuscript census. Selection 1 includes the faint white dwarf extension. Selection 2 covers NS/BH searches. Selection 3 uses matched orbits. Review IDs retain the original batch prefix.",
+  "selection_record": "mceg/evidence/20261210/manuscript_search_selections.json",
+  "selection_counts": {
+    "sources": [
+      11017,
+      3530,
+      2122
+    ],
+    "usable": [
+      10853,
+      3491,
+      2089
+    ],
+    "single_triggers_reviewed": [
+      3195,
+      115,
+      137
+    ],
+    "fp_events_listed": [
+      119,
+      3,
+      1
+    ]
+  },
+  "listed_targets": [
+    115,
+    6,
+    3
+  ],
+  "illustration": {
+    "source_sha256": "9365f5e88b98266cba8b6db0ac7bab7ec9259a67f50233ecfc0d729a9de2d3da",
+    "source_size_bytes": 2651083,
+    "source_included": false,
+    "crop_xywh_pixels": [
+      24,
+      1080,
+      3936,
+      1656
+    ],
+    "dimensions_pixels": [
+      984,
+      414
+    ],
+    "path": "docs/_static/gaia-tess.webp",
+    "size_bytes": 28312,
+    "encoding": "Chromium Canvas WebP, quality 0.88. CSS adjusts the displayed colors."
+  },
+  "source_code_sha256": {
+    "docs/.gitignore": "8bdd23b1d33759e6002ce087a582459dc06be78cb7fe531ac52181276086f162",
+    "docs/README.md": "6f9aa6297720449a892f60ef0f9c0b47e97962e89b6fa39cd2cf4d54a7d096be",
+    "docs/_static/filter.js": "f6c4b198e205ad59d0db57a1140ed6d3aa22fdcf84c5e97625ef88b0d91ef6f9",
+    "docs/_static/gaia-tess.webp": "8dcb6c232dbac17980976328d8a28a3be012658f5ba518ea52c697f9fe63eae1",
+    "docs/_static/pulse.css": "66f3b4886d2f4f953fef8ba942d8e9b57f45c4e5258d1d83020884e67b78aabd",
+    "docs/_templates/case.html": "4077d5a106e244b6e0079059d4a93acf4bafd48a5995d894216ab2ef665ece29",
+    "docs/_templates/catalog.html": "fe358560223629834d8c20b1150808074dbd1d016c35c4d4e693bb91e3cee351",
+    "docs/_templates/layout.html": "2a5513f9bb449912f495f7b6ac9174b5de450c7f9b97582bdbca6a04ef589a5e",
+    "docs/_templates/star.html": "0cc21e0247971bb3e83a086c8018aa58ad4acf09c2d19483cd4d72f81faab1a5",
+    "docs/charts.py": "452ab4b3a32dbe856d6c7e8b23c8150b2db977e316629c9a4810bebc0bfe7187",
+    "docs/conf.py": "e9e4941b714d8d4f8f078d2c1eb923f7d8addba2ba0580f3cdc8a7a72f7aa0e0",
+    "docs/fields.py": "9e219d0f43a29025e39a85326c0ca71c3bd28ce16ec707267a0403be910f373c",
+    "docs/freeze.py": "8c91c2857b5813bbf314b2a908f12f4437bb5aa55cf2e5fd7b77f3e1b863ea74",
+    "docs/index.rst": "5536ea2715904ad2ee5759c8d83a9299e09da179d345e5e311ec15dbe29e5f07",
+    "docs/localize.py": "cc254f2da5fa62bbaf2c0d82919a13eef1716c4515efe433f662fac13e4390f4",
+    "docs/methods.rst": "b1ffca270e2425a8c616ff7c97dcbebfed5d6d3ef00e87a39f210c4cbc0ee096",
+    "docs/pages.py": "de657fd53b700d19540c8921625bcbf0ae572893a5aa1b8e7b66223d903c633b",
+    "docs/requirements.txt": "38d511234466d351d3d1ff480189bac75b890e5189571bf2e8b9b36df669dbf0",
+    "docs/sector105.py": "024c6eb7e055b10c1bc4ebac5e45f2a8c6272f895ff0768b859286bb621b8587",
+    "docs/sector105.rst": "99b394beee56f15e847e7407e7fc2e4843e29a50500d3d1222cbf2e8866effe4",
+    "docs/selection.rst": "839a468be2bb0fa36fab4f0d7171001c485b5a96392392401460e86530c1555f",
+    "docs/targets.py": "6af570983f386e606a564c4e590a258cef2adcc650fcc0af8c4ffa45d776bf39",
+    "docs/verify.py": "c1998e72c2c1778d441854a157d89bec7c41fed1e7645e9faeea1cb8b3e6f2ae"
+  },
+  "archive_sha256": {
+    "results/pulse_catalog_20261213/gaia-tess-pulse-site-v0.1.0.zip": "02773e9c5216f0709175c048caff973ee12a7afa305b554594562718c43a1f5c",
+    "results/pulse_catalog_20261213/gaia-tess-pulse-source-v0.1.0.zip": "db384932514c582874c6796826038061408f7b2535fe064d2e91f3d07000eac7"
+  },
+  "csv_sha256": {
+    "docs/_build/html/_static/catalog.csv": "9c48a8c15a3c16b3322df8470c0f33be9f44294375374f06b1032681fc7bdfb2",
+    "docs/_build/html/_static/centroids.csv": "e33dab1df0b517b7a92b0a683154284c3345bc8cee6619970ca67187dfa2c169",
+    "docs/_build/html/_static/events.csv": "ccd3feca0ba74e3a3ac539e5b1a116118bfe3c73c90a50684344552166087041",
+    "docs/_build/html/_static/sector105.csv": "504dc15c0e9edb4e18e64a9a1c97edb6ae9e922c07570c0456312cf10a0ebbcb"
+  },
+  "results": {
+    "standalone_rebuild": "Every file in the HTML archive matched the standalone source rebuild byte for byte.",
+    "files_equal": 605,
+    "sphinx_warnings": 0,
+    "html_pages": 128,
+    "target_pages": 124,
+    "fp_events": 123,
+    "scientific_pngs": 457,
+    "source_hashes_checked": 1569,
+    "parent_hashes_checked": 9,
+    "data_check": "Regenerated all 125 arrays. All 457 plots and all measurements matched the pre-release build. Six FP targets moved from the second batch to the white dwarf channel. Their event IDs are unchanged.",
+    "browser_checks": "Chromium at 320, 390, 810 and 1340 px. Verified image dimensions, date, version, selection links and counts, catalog filters, sorting, CSV downloads and Sector 105 anchors."
+  }
+}

@@ -1,0 +1,18 @@
+<div class="scroll"><table><thead><tr><th>Targets</th><th>Flux</th><th>Positive at event</th><th>−24 h</th><th>−12 h</th><th>Event</th></tr></thead>
+<tbody>{% for label,kind,n,pos,a,b,c in stats %}
+<tr><td>{{label}}</td><td>{{kind|title}}</td><td>{{pos}} / {{n}}</td><td>{{num(a)}}</td><td>{{num(b)}}</td><td>{{num(c)}}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="caption">Median contrasts in ppm, rounded to the nearest ppm. Positive counts refer to the sign of the contrast, with no significance threshold.</p>
+<h2>What changes after correction?</h2>
+<a class="figure" href="_static/plots/sector105-comparison.png"><img src="_static/plots/sector105-comparison.png" alt="Median and interquartile contrast in TESScut and SPOC controls at three reference times"></a>
+<p class="caption">The points show medians and the bars cover the middle 50% of targets. Each panel uses the same stars at all three times. The two panels sample different stars.</p>
+<p><strong>324 of the 340 other TESScut stars</strong> brightened in prepared flux. Among the 22 SPOC stars, 21 had a positive SAP contrast. The median changed from 1,644 ppm in SAP to 99 ppm in PDCSAP.</p>
+<p>The signal persists before and after removal of the three outer-pixel components used in our TESScut extraction. The 22 SPOC stars show a much smaller median contrast in PDCSAP than in SAP. This comparison supports a common photometric disturbance. It cannot distinguish pointing, background, sensitivity or another instrumental cause.</p>
+<p>The sign also tends to be positive one day earlier, at lower amplitude. The comparison windows illustrate time dependence. They provide no independent false-alarm calibration. The 31 entries count target detections of a shared feature.</p>
+<h2>All 31 listed targets</h2>
+<p><a href="_static/sector105.csv" download>Download the fixed-window measurements for these stars (CSV)</a>. The fitted peaks below use each event’s own width. The comparison above uses a fixed interval.</p>
+<div class="scroll"><table><thead><tr><th>TIC</th><th>Selection</th><th>Camera</th><th>CCD</th><th>Search center (BTJD)</th><th>Peak (ppm)</th><th>Local S/N &gt; 3</th></tr></thead>
+<tbody>{% for m in members %}
+<tr><td><a class="tic" href="objects/{{m.tic_id}}.html#{{m.review_id}}">{{m.tic_id}}</a></td><td>{{m.selection}}</td><td>{{m.camera}}</td><td>{{m.ccd}}</td><td>{{num(m.center_btjd,5)}}</td><td>{{num(m.native_ppm)}}</td><td>{{m.controls_pos}} / {{m.controls_n}}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="caption">The last column uses the original same-camera fits at each event’s search time and width. The denominator is the number of comparison stars with a usable fit. These controls can overlap.</p>
