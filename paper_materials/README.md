@@ -1,6 +1,6 @@
-# SLB5/SLB6 manuscript materials
+# SLB5/SLB6 manuscript materials (arXiv:2612.16695)
 
-Supporting code and saved products for [doc_SLB6](https://github.com/HajimeKawahara/doc_SLB6).
+Supporting code and saved products for [arXiv:2612.16695](https://arxiv.org/abs/2612.16695).
 The manuscript checkout keeps the TeX source, bibliography, AASTeX files,
 ORCID icon, six included figure PDFs, and compiled manuscript PDF at its root.
 Figure 2 places SLB5 above SLB6. Table 1 is written directly in `sample701.tex`,
