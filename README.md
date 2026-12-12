@@ -1,10 +1,10 @@
-# Gaia DR4 – TESS self-lensing binaries (Kawahara et al. arXiv:2612.16695)
+# Gaia DR4 – TESS self-lensing binaries 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.16695-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.16695)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073659.svg)](https://doi.org/10.5281/zenodo.25073659)
 
 <img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
 
-Code and retained inputs for reproducing the SLB6/SLB5 analyses.
+Code and retained inputs for reproducing the WD-MS self-lensing binaries SLB6/SLB5 analyses in [Kawahara et al. arXiv:2612.16695](https://arxiv.org/abs/2612.16695).
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong
 in [MCEG](mceg/README.md).
