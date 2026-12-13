@@ -1,0 +1,3717 @@
+schema_version: '0.6'
+model:
+  id: epoch_wd
+  name: SLB5 and SLB6 epoch DA fits
+  description: Adopted TESS, RV and epoch astrometry models for the December analysis.
+  implementation:
+    repository: https://github.com/HajimeKawahara/GaiaTessSLB
+    revision: b432dfa6f7a4ecbd6b7b8de252204af3f420ea5b
+    entry_points:
+    - joint_slb/jax_model.py:radius_solar
+    - slb5_epochs/likelihood.py:Likelihood.astrometry_loglikes
+    - slb5_epochs/likelihood.py:Likelihood.components
+    - slb5_epochs/likelihood.py:Likelihood.log_prior
+    - slb5_epochs/likelihood.py:Likelihood.phot_loglikes
+    - slb5_epochs/likelihood.py:Likelihood.potential
+    - slb5_epochs/likelihood.py:Transform.physical
+    - slb5_epochs/model.py:light_curve
+    - slb5_epochs/model.py:photocentre_al
+    - slb5_epochs/model.py:radial_velocity
+    - slb5_epochs/model.py:surface_flux
+    - slc6/likelihood.py:Likelihood.log_prior
+    - slc6/likelihood.py:Likelihood.potential
+    - slc6/likelihood.py:to_physical
+    - slc6/model.py:radial_velocity
+    - slc6/model.py:radius_solar
+    - slc6/secondary.py:Likelihood.astrometry_loglikes
+    - slc6/secondary.py:Likelihood.components
+    - slc6/secondary.py:Likelihood.phot_loglikes
+    - slc6/secondary.py:light_curve
+    - slc6/secondary.py:photocentre_al
+assumptions:
+- statement: DA secondary and blackbody primary. SED and evolution comparisons are external to the likelihood.
+  evidence:
+  - slb5_epoch_da_draws
+  - slb6_epoch_da_draws
+limitations:
+- statement: Algebra and sparse saved draws cannot validate the stellar models, likelihood assumptions or convergence.
+  evidence:
+  - slb5_epoch_da_draws
+  - slb6_epoch_da_draws
+domains:
+- kind: scientific_applicability
+  status: unknown
+  description: Conditional interpretation of these two fits only.
+  conditions: []
+  evidence:
+  - slb5_epoch_da_draws
+  - slb6_epoch_da_draws
+quantities:
+- id: m1
+  revision: '1'
+  latex: M_1
+  unit: M_sun
+  description: Primary mass
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: m2
+  revision: '1'
+  latex: M_2
+  unit: M_sun
+  description: White dwarf mass
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: r1
+  revision: '1'
+  latex: R_1
+  unit: R_sun
+  description: Primary radius
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: t1
+  revision: '1'
+  latex: T_1
+  unit: K
+  description: Primary effective temperature
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: t2
+  revision: '1'
+  latex: T_2
+  unit: K
+  description: White dwarf effective temperature
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: period
+  revision: '1'
+  latex: P
+  unit: d
+  description: Orbital period
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: parallax
+  revision: '1'
+  latex: \varpi
+  unit: mas
+  description: True parallax
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: gamma
+  revision: '1'
+  latex: \gamma
+  unit: km/s
+  description: Systemic radial velocity
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: third
+  revision: '1'
+  latex: l_3
+  unit: '1'
+  description: TESS third_light relative to binary flux
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: q1
+  revision: '1'
+  latex: q_1
+  unit: '1'
+  description: First triangular limb-darkening coordinate
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: q2
+  revision: '1'
+  latex: q_2
+  unit: '1'
+  description: Second triangular limb-darkening coordinate
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: GM
+  revision: '1'
+  latex: \mathcal G
+  unit: au^3/d^2/M_sun
+  description: Gravitational constant in orbital units
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: time
+  revision: '1'
+  latex: t
+  unit: d
+  description: Barycentric reception time in BTJD
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: theta
+  revision: '1'
+  latex: \theta
+  unit: rad
+  description: Gaia scan angle
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: pf
+  revision: '1'
+  latex: f_\pi
+  unit: '1'
+  description: Parallax factor along scan
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: y_al
+  revision: '1'
+  latex: y_A
+  unit: mas
+  description: Gaia CCD AL minus proper motion origin and mean bias terms
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: y_rv
+  revision: '1'
+  latex: y_R
+  unit: km/s
+  description: Measured radial velocities
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: y_phot
+  revision: '1'
+  latex: y_T
+  unit: '1'
+  description: One plus the binned relative TESS flux deviations
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: err
+  revision: '1'
+  latex: \sigma
+  unit: '1'
+  description: TESS errors before any fitted rescaling
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: err_rv
+  revision: '1'
+  latex: \sigma_R
+  unit: km/s
+  description: Radial velocity errors
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: err_al
+  revision: '1'
+  latex: \sigma_A
+  unit: mas
+  description: Along-scan uncertainties
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: design
+  revision: '1'
+  latex: H
+  unit: mas
+  description: Prior-scaled nuisance design at the astrometric epochs
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: exposure
+  revision: '1'
+  latex: \Delta t
+  unit: d
+  description: TESS exposure duration
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: p
+  revision: '1'
+  latex: p
+  unit: mixed
+  description: Bounded parameter dictionary in fit_definition.json coordinates
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: jac
+  revision: '1'
+  latex: J
+  unit: '1'
+  description: Log absolute determinant of the unconstrained-to-bounded transform
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: r2
+  revision: '1'
+  latex: R_2
+  unit: R_sun
+  description: White dwarf radius
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: logg
+  revision: '1'
+  latex: \log g_2
+  unit: dex
+  description: Log10 white dwarf surface gravity in cgs
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: star_G
+  revision: '1'
+  latex: S_{1G}
+  unit: photon flux
+  description: Primary G surface photon flux
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: star_T
+  revision: '1'
+  latex: S_{1T}
+  unit: photon flux
+  description: Primary TESS surface photon flux
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: wd_G
+  revision: '1'
+  latex: S_{2G}
+  unit: photon flux
+  description: DA white dwarf G surface photon flux
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: wd_T
+  revision: '1'
+  latex: S_{2T}
+  unit: photon flux
+  description: DA white dwarf TESS surface photon flux
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: f_g
+  revision: '1'
+  latex: f_G
+  unit: '1'
+  description: G companion to primary flux ratio
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: f_tess
+  revision: '1'
+  latex: f_T
+  unit: '1'
+  description: TESS companion to primary flux ratio
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: beta_g
+  revision: '1'
+  latex: \beta_G
+  unit: '1'
+  description: G companion light fraction
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: dilution
+  revision: '1'
+  latex: D
+  unit: '1'
+  description: TESS total flux in primary units
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: depth
+  revision: '1'
+  latex: \delta_2
+  unit: ppm
+  description: Nominal full secondary eclipse depth before QLP scaling
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: a_au
+  revision: '1'
+  latex: a
+  unit: au
+  description: Relative semimajor axis
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: B
+  revision: '1'
+  latex: B
+  unit: '1'
+  description: Companion mass fraction
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: a1
+  revision: '1'
+  latex: a_1
+  unit: au
+  description: Primary semimajor axis
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: orbit
+  revision: '1'
+  latex: u
+  unit: '1'
+  description: Kepler position in units of semimajor axis, north, east, receding
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: x1
+  revision: '1'
+  latex: x_1
+  unit: au
+  description: Apparent primary barycentric position
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: x2
+  revision: '1'
+  latex: x_2
+  unit: au
+  description: Apparent companion barycentric position
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: proj1
+  revision: '1'
+  latex: s_1
+  unit: '1'
+  description: Primary AL projection divided by one au
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: proj2
+  revision: '1'
+  latex: s_2
+  unit: '1'
+  description: Companion AL projection divided by one au
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: al_orbit
+  revision: '1'
+  latex: o
+  unit: mas
+  description: Orbital part of the along-scan photocentre
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: al_mean
+  revision: '1'
+  latex: \mu_A
+  unit: mas
+  description: Along-scan prediction per inclination sign
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: rv_mean
+  revision: '1'
+  latex: \mu_R
+  unit: km/s
+  description: Primary radial velocity prediction
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: u1
+  revision: '1'
+  latex: u_1
+  unit: '1'
+  description: Linear limb-darkening coefficient
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: u2
+  revision: '1'
+  latex: u_2
+  unit: '1'
+  description: Quadratic limb-darkening coefficient
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: curve
+  revision: '1'
+  latex: L
+  unit: '1'
+  description: Exposure-averaged unscaled relative light curve
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: mu
+  revision: '1'
+  latex: \mu_T
+  unit: '1'
+  description: Photometric mean at the measured times
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: sigma
+  revision: '1'
+  latex: \sigma_T
+  unit: '1'
+  description: Photometric errors after instrument scaling
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: amp
+  revision: '1'
+  latex: A
+  unit: '1'
+  description: Per-instrument red noise amplitude
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: tau
+  revision: '1'
+  latex: \tau
+  unit: d
+  description: Per-instrument red noise timescale
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: lp
+  revision: '1'
+  latex: \ell_+
+  unit: '1'
+  description: Marginal Gaia log likelihood for positive cos i
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: lm
+  revision: '1'
+  latex: \ell_-
+  unit: '1'
+  description: Marginal Gaia log likelihood for negative cos i
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: phot
+  revision: '1'
+  latex: \ell_T
+  unit: '1'
+  description: Sum of marginal event log likelihoods
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: rv
+  revision: '1'
+  latex: \ell_R
+  unit: '1'
+  description: RV log likelihood
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: al
+  revision: '1'
+  latex: \ell_A
+  unit: '1'
+  description: Inclination-averaged Gaia log likelihood
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: prior
+  revision: '1'
+  latex: \ell_p
+  unit: '1'
+  description: Bounded-coordinate log prior up to a constant
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: logpost
+  revision: '1'
+  latex: \ell
+  unit: '1'
+  description: Unnormalized posterior log density in bounded coordinates
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: U
+  revision: '1'
+  latex: U
+  unit: '1'
+  description: NUTS potential in unconstrained coordinates
+  domain: Within the declared fit bounds and valid interpolation support.
+- id: z
+  revision: '1'
+  latex: z
+  unit: '1'
+  description: Unconstrained sampling vector
+  domain: Within the declared fit bounds and valid interpolation support.
+mathematical_models:
+- id: slb5_epoch_da
+  revision: '1'
+  scope: SLB5 (TIC 272090787), full_DA in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+  description: Original TIC stellar and WD thick-H cooling priors; no SED. Half-normal noise-amplitude priors include
+    log-coordinate Jacobians. Equal inclination signs marginalized exactly.
+  quantities:
+    m1:
+      quantity:
+        id: m1
+        revision: '1'
+      role: parameter
+    m2:
+      quantity:
+        id: m2
+        revision: '1'
+      role: parameter
+    r1:
+      quantity:
+        id: r1
+        revision: '1'
+      role: parameter
+    t1:
+      quantity:
+        id: t1
+        revision: '1'
+      role: parameter
+    t2:
+      quantity:
+        id: t2
+        revision: '1'
+      role: parameter
+    period:
+      quantity:
+        id: period
+        revision: '1'
+      role: parameter
+    parallax:
+      quantity:
+        id: parallax
+        revision: '1'
+      role: parameter
+    gamma:
+      quantity:
+        id: gamma
+        revision: '1'
+      role: parameter
+    third:
+      quantity:
+        id: third
+        revision: '1'
+      role: parameter
+    q1:
+      quantity:
+        id: q1
+        revision: '1'
+      role: parameter
+    q2:
+      quantity:
+        id: q2
+        revision: '1'
+      role: parameter
+    GM:
+      quantity:
+        id: GM
+        revision: '1'
+      role: input
+    time:
+      quantity:
+        id: time
+        revision: '1'
+      role: input
+    theta:
+      quantity:
+        id: theta
+        revision: '1'
+      role: input
+    pf:
+      quantity:
+        id: pf
+        revision: '1'
+      role: input
+    y_al:
+      quantity:
+        id: y_al
+        revision: '1'
+      role: input
+    y_rv:
+      quantity:
+        id: y_rv
+        revision: '1'
+      role: input
+    y_phot:
+      quantity:
+        id: y_phot
+        revision: '1'
+      role: input
+    err:
+      quantity:
+        id: err
+        revision: '1'
+      role: input
+    err_rv:
+      quantity:
+        id: err_rv
+        revision: '1'
+      role: input
+    err_al:
+      quantity:
+        id: err_al
+        revision: '1'
+      role: input
+    design:
+      quantity:
+        id: design
+        revision: '1'
+      role: input
+    exposure:
+      quantity:
+        id: exposure
+        revision: '1'
+      role: input
+    p:
+      quantity:
+        id: p
+        revision: '1'
+      role: derived
+    jac:
+      quantity:
+        id: jac
+        revision: '1'
+      role: derived
+    r2:
+      quantity:
+        id: r2
+        revision: '1'
+      role: derived
+    logg:
+      quantity:
+        id: logg
+        revision: '1'
+      role: derived
+    star_G:
+      quantity:
+        id: star_G
+        revision: '1'
+      role: derived
+    star_T:
+      quantity:
+        id: star_T
+        revision: '1'
+      role: derived
+    wd_G:
+      quantity:
+        id: wd_G
+        revision: '1'
+      role: derived
+    wd_T:
+      quantity:
+        id: wd_T
+        revision: '1'
+      role: derived
+    f_g:
+      quantity:
+        id: f_g
+        revision: '1'
+      role: derived
+    f_tess:
+      quantity:
+        id: f_tess
+        revision: '1'
+      role: derived
+    beta_g:
+      quantity:
+        id: beta_g
+        revision: '1'
+      role: derived
+    dilution:
+      quantity:
+        id: dilution
+        revision: '1'
+      role: derived
+    depth:
+      quantity:
+        id: depth
+        revision: '1'
+      role: derived
+    a_au:
+      quantity:
+        id: a_au
+        revision: '1'
+      role: derived
+    B:
+      quantity:
+        id: B
+        revision: '1'
+      role: derived
+    a1:
+      quantity:
+        id: a1
+        revision: '1'
+      role: derived
+    orbit:
+      quantity:
+        id: orbit
+        revision: '1'
+      role: derived
+    x1:
+      quantity:
+        id: x1
+        revision: '1'
+      role: derived
+    x2:
+      quantity:
+        id: x2
+        revision: '1'
+      role: derived
+    proj1:
+      quantity:
+        id: proj1
+        revision: '1'
+      role: derived
+    proj2:
+      quantity:
+        id: proj2
+        revision: '1'
+      role: derived
+    al_orbit:
+      quantity:
+        id: al_orbit
+        revision: '1'
+      role: derived
+    al_mean:
+      quantity:
+        id: al_mean
+        revision: '1'
+      role: derived
+    rv_mean:
+      quantity:
+        id: rv_mean
+        revision: '1'
+      role: derived
+    u1:
+      quantity:
+        id: u1
+        revision: '1'
+      role: derived
+    u2:
+      quantity:
+        id: u2
+        revision: '1'
+      role: derived
+    curve:
+      quantity:
+        id: curve
+        revision: '1'
+      role: derived
+    mu:
+      quantity:
+        id: mu
+        revision: '1'
+      role: derived
+    sigma:
+      quantity:
+        id: sigma
+        revision: '1'
+      role: derived
+    amp:
+      quantity:
+        id: amp
+        revision: '1'
+      role: derived
+    tau:
+      quantity:
+        id: tau
+        revision: '1'
+      role: derived
+    lp:
+      quantity:
+        id: lp
+        revision: '1'
+      role: derived
+    lm:
+      quantity:
+        id: lm
+        revision: '1'
+      role: derived
+    phot:
+      quantity:
+        id: phot
+        revision: '1'
+      role: derived
+    rv:
+      quantity:
+        id: rv
+        revision: '1'
+      role: derived
+    al:
+      quantity:
+        id: al
+        revision: '1'
+      role: derived
+    prior:
+      quantity:
+        id: prior
+        revision: '1'
+      role: derived
+    logpost:
+      quantity:
+        id: logpost
+        revision: '1'
+      role: derived
+    U:
+      quantity:
+        id: U
+        revision: '1'
+      role: derived
+    z:
+      quantity:
+        id: z
+        revision: '1'
+      role: unknown
+  relations:
+  - id: transform
+    equation:
+      id: transform
+      revision: '1'
+    role: Bounds, nominal values and local scales from specifications. The logit centre and derivative match those values.
+    kind: equation
+    quantities:
+      z: z
+      p: p
+      jac: jac
+  - id: parameters
+    equation:
+      id: parameters
+      revision: '1'
+    role: Select named fields from p. Orbital angles, h, k, cosi and log noise parameters below are also fields of p.
+    kind: equation
+    quantities:
+      p: p
+      m1: m1
+      m2: m2
+      r1: r1
+      t1: t1
+      t2: t2
+      period: period
+      parallax: parallax
+      gamma: gamma
+      third: third
+      q1: q1
+      q2: q2
+  - id: kepler_scale
+    equation:
+      id: kepler_scale
+      revision: '1'
+    role: Relative semimajor axis
+    kind: equation
+    quantities:
+      GM: GM
+      a_au: a_au
+      m1: m1
+      m2: m2
+      period: period
+  - id: mass_fraction
+    equation:
+      id: mass_fraction
+      revision: '1'
+    role: Companion mass fraction
+    kind: equation
+    quantities:
+      B: B
+      m1: m1
+      m2: m2
+  - id: primary_axis
+    equation:
+      id: primary_axis
+      revision: '1'
+    role: Primary semimajor axis
+    kind: equation
+    quantities:
+      B: B
+      a1: a1
+      a_au: a_au
+  - id: kepler
+    equation:
+      id: kepler
+      revision: '1'
+    role: h=e cos omega and k=e sin omega. Ten Newton steps. SLB6 photometry uses the same forward solve with an implicit
+      derivative.
+    kind: equation
+    quantities:
+      p: p
+      period: period
+      time: time
+      orbit: orbit
+  - id: light_time
+    equation:
+      id: light_time
+      revision: '1'
+    role: Three fixed-point updates per component starting at reception time.
+    kind: equation
+    quantities:
+      orbit: orbit
+      time: time
+      a1: a1
+      a_au: a_au
+      B: B
+      x1: x1
+      x2: x2
+  - id: radius5
+    equation:
+      id: radius5
+      revision: '1'
+    role: Thick-H cooling tracks, log radius first in log temperature then in mass. Grid to 1.20 solar masses.
+    kind: equation
+    quantities:
+      m2: m2
+      t2: t2
+      r2: r2
+  - id: gravity
+    equation:
+      id: gravity
+      revision: '1'
+    role: Solar units converted to cgs.
+    kind: equation
+    quantities:
+      m2: m2
+      r2: r2
+      logg: logg
+  - id: spectra
+    equation:
+      id: spectra
+      revision: '1'
+    role: Band-integrated primary blackbody and DA log surface photon flux interpolation within the grid.
+    kind: equation
+    quantities:
+      t1: t1
+      t2: t2
+      logg: logg
+      wd_G: wd_G
+      wd_T: wd_T
+      star_G: star_G
+      star_T: star_T
+  - id: gaia_ratio
+    equation:
+      id: gaia_ratio
+      revision: '1'
+    role: G companion to primary flux ratio
+    kind: equation
+    quantities:
+      f_g: f_g
+      r1: r1
+      r2: r2
+      star_G: star_G
+      wd_G: wd_G
+  - id: tess_ratio
+    equation:
+      id: tess_ratio
+      revision: '1'
+    role: TESS companion to primary flux ratio
+    kind: equation
+    quantities:
+      f_tess: f_tess
+      r1: r1
+      r2: r2
+      star_T: star_T
+      wd_T: wd_T
+  - id: light_fraction
+    equation:
+      id: light_fraction
+      revision: '1'
+    role: G companion light fraction
+    kind: equation
+    quantities:
+      beta_g: beta_g
+      f_g: f_g
+  - id: dilute
+    equation:
+      id: dilute
+      revision: '1'
+    role: TESS total flux in primary units
+    kind: equation
+    quantities:
+      dilution: dilution
+      f_tess: f_tess
+      third: third
+  - id: full_eclipse
+    equation:
+      id: full_eclipse
+      revision: '1'
+    role: Nominal full secondary eclipse depth before QLP scaling
+    kind: equation
+    quantities:
+      depth: depth
+      dilution: dilution
+      f_tess: f_tess
+  - id: linear_ld
+    equation:
+      id: linear_ld
+      revision: '1'
+    role: Linear limb-darkening coefficient
+    kind: equation
+    quantities:
+      q1: q1
+      q2: q2
+      u1: u1
+  - id: quadratic_ld
+    equation:
+      id: quadratic_ld
+      revision: '1'
+    role: Quadratic limb-darkening coefficient
+    kind: equation
+    quantities:
+      q1: q1
+      q2: q2
+      u2: u2
+  - id: photometry
+    equation:
+      id: photometry
+      revision: '1'
+    role: d is the quadratic limb-darkened blocked fraction at projected separation in primary radii. O is the occulted
+      fraction of a uniform WD. 15 Gauss nodes and order 40.
+    kind: equation
+    quantities:
+      time: time
+      exposure: exposure
+      x1: x1
+      x2: x2
+      r1: r1
+      r2: r2
+      m2: m2
+      u1: u1
+      u2: u2
+      f_tess: f_tess
+      dilution: dilution
+      curve: curve
+  - id: qlp
+    equation:
+      id: qlp
+      revision: '1'
+    role: QLP has four separate log parameters for signal, error, red amplitude and timescale. PDCSAP uses zero signal
+      and error log scales and its own red terms.
+    kind: equation
+    quantities:
+      curve: curve
+      p: p
+      err: err
+      mu: mu
+      sigma: sigma
+      amp: amp
+      tau: tau
+  - id: windows
+    equation:
+      id: windows
+      revision: '1'
+    role: Independent windows with OU noise and integrated quadratic baseline. X has rows mu_T times (1, dt, dt squared)
+      in days from window centre.
+    kind: distribution
+    quantities:
+      time: time
+      p: p
+      mu: mu
+      sigma: sigma
+      amp: amp
+      tau: tau
+      y_phot: y_phot
+      phot: phot
+  - id: velocity
+    equation:
+      id: velocity
+      revision: '1'
+    role: Receding positive at primary emission time, converted to km/s.
+    kind: equation
+    quantities:
+      time: time
+      orbit: orbit
+      gamma: gamma
+      a1: a1
+      rv_mean: rv_mean
+  - id: spectroscopy
+    equation:
+      id: spectroscopy
+      revision: '1'
+    role: Independent RVs with additive jitter exp(log_rv_jitter).
+    kind: distribution
+    quantities:
+      p: p
+      y_rv: y_rv
+      rv_mean: rv_mean
+      err_rv: err_rv
+      rv: rv
+  - id: projection
+    equation:
+      id: projection
+      revision: '1'
+    role: Evaluate on each AL scan for each inclination sign.
+    kind: equation
+    quantities:
+      theta: theta
+      x1: x1
+      x2: x2
+      proj1: proj1
+      proj2: proj2
+  - id: photocentre
+    equation:
+      id: photocentre
+      revision: '1'
+    role: Orbital part of the along-scan photocentre
+    kind: equation
+    quantities:
+      al_orbit: al_orbit
+      beta_g: beta_g
+      parallax: parallax
+      proj1: proj1
+      proj2: proj2
+  - id: astrometric_mean
+    equation:
+      id: astrometric_mean
+      revision: '1'
+    role: Along-scan prediction per inclination sign
+    kind: equation
+    quantities:
+      al_mean: al_mean
+      al_orbit: al_orbit
+      parallax: parallax
+      pf: pf
+  - id: epochs
+    equation:
+      id: epochs
+      revision: '1'
+    role: White and common-transit jitter. H integrates two position and two proper motion corrections, colour and parallax
+      bias (0.02 mas). No catalogue orbital term.
+    kind: distribution
+    quantities:
+      p: p
+      al_mean: al_mean
+      err_al: err_al
+      design: design
+      y_al: y_al
+      lp: lp
+      lm: lm
+  - id: inclination
+    equation:
+      id: inclination
+      revision: '1'
+    role: Inclination-averaged Gaia log likelihood
+    kind: equation
+    quantities:
+      al: al
+      lm: lm
+      lp: lp
+  - id: prior5
+    equation:
+      id: prior5
+      revision: '1'
+    role: Independent primary Gaussians from the input manifest. g(b,s)=b-0.5(exp(b)/s)^2 for log RV, photometric, red,
+      white AL and transit AL amplitudes with scales 1, .001, .002, .1 and .1. Other coordinates flat within fit bounds.
+      QLP adds a half-normal red amplitude and two Gaussian log scales.
+    kind: distribution
+    quantities:
+      p: p
+      m1: m1
+      r1: r1
+      t1: t1
+      t2: t2
+      third: third
+      prior: prior
+  - id: posterior
+    equation:
+      id: posterior
+      revision: '1'
+    role: Unnormalized posterior log density in bounded coordinates
+    kind: equation
+    quantities:
+      al: al
+      logpost: logpost
+      phot: phot
+      prior: prior
+      rv: rv
+  - id: potential
+    equation:
+      id: potential
+      revision: '1'
+    role: NUTS potential in unconstrained coordinates
+    kind: equation
+    quantities:
+      U: U
+      jac: jac
+      logpost: logpost
+- id: slb6_epoch_da
+  revision: '1'
+  scope: SLB6 (TIC 382044802), slb6_primary_secondary_DA in results/runs/slb6_secondary_DA_v4_20261208
+  description: SLB6 FLAME mass/radius priors with 15% widths and 200 K temperature width; log-uniform WD temperature;
+    extended CO thick-H radius grid; no SED. Half-normal noise-amplitude priors include log-coordinate Jacobians. Equal
+    inclination signs marginalized exactly.
+  quantities:
+    m1:
+      quantity:
+        id: m1
+        revision: '1'
+      role: parameter
+    m2:
+      quantity:
+        id: m2
+        revision: '1'
+      role: parameter
+    r1:
+      quantity:
+        id: r1
+        revision: '1'
+      role: parameter
+    t1:
+      quantity:
+        id: t1
+        revision: '1'
+      role: parameter
+    t2:
+      quantity:
+        id: t2
+        revision: '1'
+      role: parameter
+    period:
+      quantity:
+        id: period
+        revision: '1'
+      role: parameter
+    parallax:
+      quantity:
+        id: parallax
+        revision: '1'
+      role: parameter
+    gamma:
+      quantity:
+        id: gamma
+        revision: '1'
+      role: parameter
+    third:
+      quantity:
+        id: third
+        revision: '1'
+      role: parameter
+    q1:
+      quantity:
+        id: q1
+        revision: '1'
+      role: parameter
+    q2:
+      quantity:
+        id: q2
+        revision: '1'
+      role: parameter
+    GM:
+      quantity:
+        id: GM
+        revision: '1'
+      role: input
+    time:
+      quantity:
+        id: time
+        revision: '1'
+      role: input
+    theta:
+      quantity:
+        id: theta
+        revision: '1'
+      role: input
+    pf:
+      quantity:
+        id: pf
+        revision: '1'
+      role: input
+    y_al:
+      quantity:
+        id: y_al
+        revision: '1'
+      role: input
+    y_rv:
+      quantity:
+        id: y_rv
+        revision: '1'
+      role: input
+    y_phot:
+      quantity:
+        id: y_phot
+        revision: '1'
+      role: input
+    err:
+      quantity:
+        id: err
+        revision: '1'
+      role: input
+    err_rv:
+      quantity:
+        id: err_rv
+        revision: '1'
+      role: input
+    err_al:
+      quantity:
+        id: err_al
+        revision: '1'
+      role: input
+    design:
+      quantity:
+        id: design
+        revision: '1'
+      role: input
+    exposure:
+      quantity:
+        id: exposure
+        revision: '1'
+      role: input
+    p:
+      quantity:
+        id: p
+        revision: '1'
+      role: derived
+    jac:
+      quantity:
+        id: jac
+        revision: '1'
+      role: derived
+    r2:
+      quantity:
+        id: r2
+        revision: '1'
+      role: derived
+    logg:
+      quantity:
+        id: logg
+        revision: '1'
+      role: derived
+    star_G:
+      quantity:
+        id: star_G
+        revision: '1'
+      role: derived
+    star_T:
+      quantity:
+        id: star_T
+        revision: '1'
+      role: derived
+    wd_G:
+      quantity:
+        id: wd_G
+        revision: '1'
+      role: derived
+    wd_T:
+      quantity:
+        id: wd_T
+        revision: '1'
+      role: derived
+    f_g:
+      quantity:
+        id: f_g
+        revision: '1'
+      role: derived
+    f_tess:
+      quantity:
+        id: f_tess
+        revision: '1'
+      role: derived
+    beta_g:
+      quantity:
+        id: beta_g
+        revision: '1'
+      role: derived
+    dilution:
+      quantity:
+        id: dilution
+        revision: '1'
+      role: derived
+    depth:
+      quantity:
+        id: depth
+        revision: '1'
+      role: derived
+    a_au:
+      quantity:
+        id: a_au
+        revision: '1'
+      role: derived
+    B:
+      quantity:
+        id: B
+        revision: '1'
+      role: derived
+    a1:
+      quantity:
+        id: a1
+        revision: '1'
+      role: derived
+    orbit:
+      quantity:
+        id: orbit
+        revision: '1'
+      role: derived
+    x1:
+      quantity:
+        id: x1
+        revision: '1'
+      role: derived
+    x2:
+      quantity:
+        id: x2
+        revision: '1'
+      role: derived
+    proj1:
+      quantity:
+        id: proj1
+        revision: '1'
+      role: derived
+    proj2:
+      quantity:
+        id: proj2
+        revision: '1'
+      role: derived
+    al_orbit:
+      quantity:
+        id: al_orbit
+        revision: '1'
+      role: derived
+    al_mean:
+      quantity:
+        id: al_mean
+        revision: '1'
+      role: derived
+    rv_mean:
+      quantity:
+        id: rv_mean
+        revision: '1'
+      role: derived
+    u1:
+      quantity:
+        id: u1
+        revision: '1'
+      role: derived
+    u2:
+      quantity:
+        id: u2
+        revision: '1'
+      role: derived
+    curve:
+      quantity:
+        id: curve
+        revision: '1'
+      role: derived
+    mu:
+      quantity:
+        id: mu
+        revision: '1'
+      role: derived
+    sigma:
+      quantity:
+        id: sigma
+        revision: '1'
+      role: derived
+    amp:
+      quantity:
+        id: amp
+        revision: '1'
+      role: derived
+    tau:
+      quantity:
+        id: tau
+        revision: '1'
+      role: derived
+    lp:
+      quantity:
+        id: lp
+        revision: '1'
+      role: derived
+    lm:
+      quantity:
+        id: lm
+        revision: '1'
+      role: derived
+    phot:
+      quantity:
+        id: phot
+        revision: '1'
+      role: derived
+    rv:
+      quantity:
+        id: rv
+        revision: '1'
+      role: derived
+    al:
+      quantity:
+        id: al
+        revision: '1'
+      role: derived
+    prior:
+      quantity:
+        id: prior
+        revision: '1'
+      role: derived
+    logpost:
+      quantity:
+        id: logpost
+        revision: '1'
+      role: derived
+    U:
+      quantity:
+        id: U
+        revision: '1'
+      role: derived
+    z:
+      quantity:
+        id: z
+        revision: '1'
+      role: unknown
+  relations:
+  - id: transform
+    equation:
+      id: transform
+      revision: '1'
+    role: Bounds, nominal values and local scales from specifications. The logit centre and derivative match those values.
+    kind: equation
+    quantities:
+      z: z
+      p: p
+      jac: jac
+  - id: parameters
+    equation:
+      id: parameters
+      revision: '1'
+    role: Select named fields from p. Orbital angles, h, k, cosi and log noise parameters below are also fields of p.
+    kind: equation
+    quantities:
+      p: p
+      m1: m1
+      m2: m2
+      r1: r1
+      t1: t1
+      t2: t2
+      period: period
+      parallax: parallax
+      gamma: gamma
+      third: third
+      q1: q1
+      q2: q2
+  - id: kepler_scale
+    equation:
+      id: kepler_scale
+      revision: '1'
+    role: Relative semimajor axis
+    kind: equation
+    quantities:
+      GM: GM
+      a_au: a_au
+      m1: m1
+      m2: m2
+      period: period
+  - id: mass_fraction
+    equation:
+      id: mass_fraction
+      revision: '1'
+    role: Companion mass fraction
+    kind: equation
+    quantities:
+      B: B
+      m1: m1
+      m2: m2
+  - id: primary_axis
+    equation:
+      id: primary_axis
+      revision: '1'
+    role: Primary semimajor axis
+    kind: equation
+    quantities:
+      B: B
+      a1: a1
+      a_au: a_au
+  - id: kepler
+    equation:
+      id: kepler
+      revision: '1'
+    role: h=e cos omega and k=e sin omega. Ten Newton steps. SLB6 photometry uses the same forward solve with an implicit
+      derivative.
+    kind: equation
+    quantities:
+      p: p
+      period: period
+      time: time
+      orbit: orbit
+  - id: light_time
+    equation:
+      id: light_time
+      revision: '1'
+    role: Three fixed-point updates per component starting at reception time.
+    kind: equation
+    quantities:
+      orbit: orbit
+      time: time
+      a1: a1
+      a_au: a_au
+      B: B
+      x1: x1
+      x2: x2
+  - id: radius6
+    equation:
+      id: radius6
+      revision: '1'
+    role: Thick-H cooling tracks, log radius first in log temperature then in mass. Extended grid to 1.30 solar masses.
+    kind: equation
+    quantities:
+      m2: m2
+      t2: t2
+      r2: r2
+  - id: gravity
+    equation:
+      id: gravity
+      revision: '1'
+    role: Solar units converted to cgs.
+    kind: equation
+    quantities:
+      m2: m2
+      r2: r2
+      logg: logg
+  - id: spectra
+    equation:
+      id: spectra
+      revision: '1'
+    role: Band-integrated primary blackbody and DA log surface photon flux interpolation within the grid.
+    kind: equation
+    quantities:
+      t1: t1
+      t2: t2
+      logg: logg
+      wd_G: wd_G
+      wd_T: wd_T
+      star_G: star_G
+      star_T: star_T
+  - id: gaia_ratio
+    equation:
+      id: gaia_ratio
+      revision: '1'
+    role: G companion to primary flux ratio
+    kind: equation
+    quantities:
+      f_g: f_g
+      r1: r1
+      r2: r2
+      star_G: star_G
+      wd_G: wd_G
+  - id: tess_ratio
+    equation:
+      id: tess_ratio
+      revision: '1'
+    role: TESS companion to primary flux ratio
+    kind: equation
+    quantities:
+      f_tess: f_tess
+      r1: r1
+      r2: r2
+      star_T: star_T
+      wd_T: wd_T
+  - id: light_fraction
+    equation:
+      id: light_fraction
+      revision: '1'
+    role: G companion light fraction
+    kind: equation
+    quantities:
+      beta_g: beta_g
+      f_g: f_g
+  - id: dilute
+    equation:
+      id: dilute
+      revision: '1'
+    role: TESS total flux in primary units
+    kind: equation
+    quantities:
+      dilution: dilution
+      f_tess: f_tess
+      third: third
+  - id: full_eclipse
+    equation:
+      id: full_eclipse
+      revision: '1'
+    role: Nominal full secondary eclipse depth before QLP scaling
+    kind: equation
+    quantities:
+      depth: depth
+      dilution: dilution
+      f_tess: f_tess
+  - id: linear_ld
+    equation:
+      id: linear_ld
+      revision: '1'
+    role: Linear limb-darkening coefficient
+    kind: equation
+    quantities:
+      q1: q1
+      q2: q2
+      u1: u1
+  - id: quadratic_ld
+    equation:
+      id: quadratic_ld
+      revision: '1'
+    role: Quadratic limb-darkening coefficient
+    kind: equation
+    quantities:
+      q1: q1
+      q2: q2
+      u2: u2
+  - id: photometry
+    equation:
+      id: photometry
+      revision: '1'
+    role: d is the quadratic limb-darkened blocked fraction at projected separation in primary radii. O is the occulted
+      fraction of a uniform WD. 15 Gauss nodes and order 40.
+    kind: equation
+    quantities:
+      time: time
+      exposure: exposure
+      x1: x1
+      x2: x2
+      r1: r1
+      r2: r2
+      m2: m2
+      u1: u1
+      u2: u2
+      f_tess: f_tess
+      dilution: dilution
+      curve: curve
+  - id: pdcsap
+    equation:
+      id: pdcsap
+      revision: '1'
+    role: PDCSAP only. Shared red amplitude and timescale across windows.
+    kind: equation
+    quantities:
+      curve: curve
+      p: p
+      err: err
+      mu: mu
+      sigma: sigma
+      amp: amp
+      tau: tau
+  - id: windows
+    equation:
+      id: windows
+      revision: '1'
+    role: Independent windows with OU noise and integrated quadratic baseline. X has rows mu_T times (1, dt, dt squared)
+      in days from window centre.
+    kind: distribution
+    quantities:
+      time: time
+      p: p
+      mu: mu
+      sigma: sigma
+      amp: amp
+      tau: tau
+      y_phot: y_phot
+      phot: phot
+  - id: velocity
+    equation:
+      id: velocity
+      revision: '1'
+    role: Receding positive at primary emission time, converted to km/s.
+    kind: equation
+    quantities:
+      time: time
+      orbit: orbit
+      gamma: gamma
+      a1: a1
+      rv_mean: rv_mean
+  - id: spectroscopy
+    equation:
+      id: spectroscopy
+      revision: '1'
+    role: Independent RVs with additive jitter exp(log_rv_jitter).
+    kind: distribution
+    quantities:
+      p: p
+      y_rv: y_rv
+      rv_mean: rv_mean
+      err_rv: err_rv
+      rv: rv
+  - id: projection
+    equation:
+      id: projection
+      revision: '1'
+    role: Evaluate on each AL scan for each inclination sign.
+    kind: equation
+    quantities:
+      theta: theta
+      x1: x1
+      x2: x2
+      proj1: proj1
+      proj2: proj2
+  - id: photocentre
+    equation:
+      id: photocentre
+      revision: '1'
+    role: Orbital part of the along-scan photocentre
+    kind: equation
+    quantities:
+      al_orbit: al_orbit
+      beta_g: beta_g
+      parallax: parallax
+      proj1: proj1
+      proj2: proj2
+  - id: astrometric_mean
+    equation:
+      id: astrometric_mean
+      revision: '1'
+    role: Along-scan prediction per inclination sign
+    kind: equation
+    quantities:
+      al_mean: al_mean
+      al_orbit: al_orbit
+      parallax: parallax
+      pf: pf
+  - id: epochs
+    equation:
+      id: epochs
+      revision: '1'
+    role: White and common-transit jitter. H integrates two position and two proper motion corrections, colour and parallax
+      bias (0.02 mas). No catalogue orbital term.
+    kind: distribution
+    quantities:
+      p: p
+      al_mean: al_mean
+      err_al: err_al
+      design: design
+      y_al: y_al
+      lp: lp
+      lm: lm
+  - id: inclination
+    equation:
+      id: inclination
+      revision: '1'
+    role: Inclination-averaged Gaia log likelihood
+    kind: equation
+    quantities:
+      al: al
+      lm: lm
+      lp: lp
+  - id: prior6
+    equation:
+      id: prior6
+      revision: '1'
+    role: Independent primary Gaussians from the input manifest. g(b,s)=b-0.5(exp(b)/s)^2 for log RV, photometric, red,
+      white AL and transit AL amplitudes with scales 1, .001, .002, .1 and .1. Other coordinates flat within fit bounds.
+      No QLP terms.
+    kind: distribution
+    quantities:
+      p: p
+      m1: m1
+      r1: r1
+      t1: t1
+      t2: t2
+      third: third
+      prior: prior
+  - id: posterior
+    equation:
+      id: posterior
+      revision: '1'
+    role: Unnormalized posterior log density in bounded coordinates
+    kind: equation
+    quantities:
+      al: al
+      logpost: logpost
+      phot: phot
+      prior: prior
+      rv: rv
+  - id: potential
+    equation:
+      id: potential
+      revision: '1'
+    role: NUTS potential in unconstrained coordinates
+    kind: equation
+    quantities:
+      U: U
+      jac: jac
+      logpost: logpost
+bindings:
+- id: slb5_epoch_da_radius5
+  subject: slb5_epoch_da
+  equation:
+    id: radius5
+    revision: '1'
+  source: joint_slb/jax_model.py
+  symbol: radius_solar
+  arguments:
+    mass_msun:
+      symbol: m2
+    teff_K:
+      symbol: t2
+  result: r2
+  note: Inspect the scalar declaration under the JAX vectorization decorator.
+- id: slb5_epoch_da_spectra
+  subject: slb5_epoch_da
+  equation:
+    id: spectra
+    revision: '1'
+  source: slb5_epochs/model.py
+  symbol: surface_flux
+  arguments:
+    temp:
+      symbol: t2
+    logg:
+      symbol: logg
+  result: null
+  note: Called for both DA bands. The primary uses joint_slb.jax_model.surface_photon_flux.
+- id: slb5_epoch_da_photometry
+  subject: slb5_epoch_da
+  equation:
+    id: photometry
+    revision: '1'
+  source: slb5_epochs/model.py
+  symbol: light_curve
+  arguments:
+    time:
+      symbol: time
+    exposure:
+      symbol: exposure
+  result: curve
+  note: p supplies orbit and stellar parameters. Use the default summed mode with DA.
+- id: slb5_epoch_da_photocentre
+  subject: slb5_epoch_da
+  equation:
+    id: photocentre
+    revision: '1'
+  source: slb5_epochs/model.py
+  symbol: photocentre_al
+  arguments: {}
+  result: al_orbit
+  note: Calculate G light weights and apparent positions internally from p, time and theta.
+- id: slb5_epoch_da_velocity
+  subject: slb5_epoch_da
+  equation:
+    id: velocity
+    revision: '1'
+  source: slb5_epochs/model.py
+  symbol: radial_velocity
+  arguments:
+    time:
+      symbol: time
+  result: rv_mean
+  note: Orbital velocity and gamma are computed from p.
+- id: slb5_epoch_da_windows
+  subject: slb5_epoch_da
+  equation:
+    id: windows
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Likelihood.phot_loglikes
+  arguments:
+    p:
+      symbol: p
+  result: null
+  note: Per-event values are summed in components. OU whitening uses parallel_ou.
+- id: slb5_epoch_da_epochs
+  subject: slb5_epoch_da
+  equation:
+    id: epochs
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Likelihood.astrometry_loglikes
+  arguments:
+    p:
+      symbol: p
+  result: null
+  note: Return the pair lp, lm in that order using the data of the instance.
+- id: slb5_epoch_da_inclination
+  subject: slb5_epoch_da
+  equation:
+    id: inclination
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Likelihood.components
+  arguments: {}
+  result: null
+  note: The astrometry field applies logsumexp to both AL terms with equal weights.
+- id: slb5_epoch_da_prior5
+  subject: slb5_epoch_da
+  equation:
+    id: prior5
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Likelihood.log_prior
+  arguments:
+    p:
+      symbol: p
+  result: prior
+  note: Includes the log-amplitude coordinate factors.
+- id: slb5_epoch_da_transform
+  subject: slb5_epoch_da
+  equation:
+    id: transform
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Transform.physical
+  arguments:
+    z:
+      symbol: z
+  result: null
+  note: Return the bounded parameter dictionary and log Jacobian.
+- id: slb5_epoch_da_potential
+  subject: slb5_epoch_da
+  equation:
+    id: potential
+    revision: '1'
+  source: slb5_epochs/likelihood.py
+  symbol: Likelihood.potential
+  arguments: {}
+  result: U
+  note: Takes z and computes logpost and jac internally. SLB6 inherits the base method with overridden components.
+- id: slb6_epoch_da_radius6
+  subject: slb6_epoch_da
+  equation:
+    id: radius6
+    revision: '1'
+  source: slc6/model.py
+  symbol: radius_solar
+  arguments:
+    mass:
+      symbol: m2
+    temp:
+      symbol: t2
+  result: r2
+  note: Use the extended radius table for SLB6.
+- id: slb6_epoch_da_spectra
+  subject: slb6_epoch_da
+  equation:
+    id: spectra
+    revision: '1'
+  source: slb5_epochs/model.py
+  symbol: surface_flux
+  arguments:
+    temp:
+      symbol: t2
+    logg:
+      symbol: logg
+  result: null
+  note: Called for both DA bands. The primary uses joint_slb.jax_model.surface_photon_flux.
+- id: slb6_epoch_da_photometry
+  subject: slb6_epoch_da
+  equation:
+    id: photometry
+    revision: '1'
+  source: slc6/secondary.py
+  symbol: light_curve
+  arguments:
+    time:
+      symbol: time
+    exposure:
+      symbol: exposure
+  result: curve
+  note: p supplies orbit and stellar parameters. Use the default summed mode with DA.
+- id: slb6_epoch_da_photocentre
+  subject: slb6_epoch_da
+  equation:
+    id: photocentre
+    revision: '1'
+  source: slc6/secondary.py
+  symbol: photocentre_al
+  arguments: {}
+  result: al_orbit
+  note: Calculate G light weights and apparent positions internally from p, time and theta.
+- id: slb6_epoch_da_velocity
+  subject: slb6_epoch_da
+  equation:
+    id: velocity
+    revision: '1'
+  source: slc6/model.py
+  symbol: radial_velocity
+  arguments:
+    time:
+      symbol: time
+  result: rv_mean
+  note: Orbital velocity and gamma are computed from p.
+- id: slb6_epoch_da_windows
+  subject: slb6_epoch_da
+  equation:
+    id: windows
+    revision: '1'
+  source: slc6/secondary.py
+  symbol: Likelihood.phot_loglikes
+  arguments:
+    p:
+      symbol: p
+  result: null
+  note: Per-event values are summed in components. OU whitening uses parallel_ou.
+- id: slb6_epoch_da_epochs
+  subject: slb6_epoch_da
+  equation:
+    id: epochs
+    revision: '1'
+  source: slc6/secondary.py
+  symbol: Likelihood.astrometry_loglikes
+  arguments:
+    p:
+      symbol: p
+  result: null
+  note: Return the pair lp, lm in that order using the data of the instance.
+- id: slb6_epoch_da_inclination
+  subject: slb6_epoch_da
+  equation:
+    id: inclination
+    revision: '1'
+  source: slc6/secondary.py
+  symbol: Likelihood.components
+  arguments: {}
+  result: null
+  note: The astrometry field applies logsumexp to both AL terms with equal weights.
+- id: slb6_epoch_da_prior6
+  subject: slb6_epoch_da
+  equation:
+    id: prior6
+    revision: '1'
+  source: slc6/likelihood.py
+  symbol: Likelihood.log_prior
+  arguments:
+    p:
+      symbol: p
+  result: prior
+  note: Includes the log-amplitude coordinate factors.
+- id: slb6_epoch_da_transform
+  subject: slb6_epoch_da
+  equation:
+    id: transform
+    revision: '1'
+  source: slc6/likelihood.py
+  symbol: to_physical
+  arguments:
+    z:
+      symbol: z
+  result: null
+  note: Return the bounded parameter dictionary and log Jacobian.
+- id: slb6_epoch_da_potential
+  subject: slb6_epoch_da
+  equation:
+    id: potential
+    revision: '1'
+  source: slc6/likelihood.py
+  symbol: Likelihood.potential
+  arguments: {}
+  result: U
+  note: Takes z and computes logpost and jac internally. SLB6 inherits the base method with overridden components.
+subjects:
+- id: slb5_epoch_da
+  implementation:
+    repository: https://github.com/HajimeKawahara/GaiaTessSLB
+    revision: b432dfa6f7a4ecbd6b7b8de252204af3f420ea5b
+    entry_points:
+    - joint_slb/jax_model.py:radius_solar
+    - slb5_epochs/model.py:surface_flux
+    - slb5_epochs/model.py:light_curve
+    - slb5_epochs/model.py:photocentre_al
+    - slb5_epochs/model.py:radial_velocity
+    - slb5_epochs/likelihood.py:Likelihood.phot_loglikes
+    - slb5_epochs/likelihood.py:Likelihood.astrometry_loglikes
+    - slb5_epochs/likelihood.py:Likelihood.components
+    - slb5_epochs/likelihood.py:Likelihood.log_prior
+    - slb5_epochs/likelihood.py:Transform.physical
+    - slb5_epochs/likelihood.py:Likelihood.potential
+  selected_files:
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/jax_fit.py: d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef
+    joint_slb/jax_model.py: 956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    slb5_epochs/data.py: bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede
+    slb5_epochs/likelihood.py: b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432
+    slb5_epochs/model.py: e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1
+    slb5_epochs/run.py: d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1
+    slc6/data.py: e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377
+    slc6/likelihood.py: c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13
+    slc6/model.py: 9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8
+    slc6/parallel_ou.py: 24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e
+- id: slb6_epoch_da
+  implementation:
+    repository: https://github.com/HajimeKawahara/GaiaTessSLB
+    revision: b432dfa6f7a4ecbd6b7b8de252204af3f420ea5b
+    entry_points:
+    - slc6/model.py:radius_solar
+    - slb5_epochs/model.py:surface_flux
+    - slc6/secondary.py:light_curve
+    - slc6/secondary.py:photocentre_al
+    - slc6/model.py:radial_velocity
+    - slc6/secondary.py:Likelihood.phot_loglikes
+    - slc6/secondary.py:Likelihood.astrometry_loglikes
+    - slc6/secondary.py:Likelihood.components
+    - slc6/likelihood.py:Likelihood.log_prior
+    - slc6/likelihood.py:to_physical
+    - slc6/likelihood.py:Likelihood.potential
+  selected_files:
+    joint_slb/data.py: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    joint_slb/fit.py: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    joint_slb/jax_fit.py: d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef
+    joint_slb/jax_model.py: 956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909
+    joint_slb/model.py: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    joint_slb/wd.py: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    scripts/fitting/run_slb6_secondary.py: edbf463567ea1df4dd021b7ff33bd7577ce292023f3e4f3323da21b791bf7fe9
+    slb5_epochs/data.py: bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede
+    slb5_epochs/model.py: e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1
+    slc6/data.py: e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377
+    slc6/kepler.py: b4149da1d3545a25a0876d85a86ef9cdc172aa59fbd6aca485f88d2f4658a521
+    slc6/likelihood.py: c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13
+    slc6/model.py: 9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8
+    slc6/parallel_ou.py: 24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e
+    slc6/secondary.py: c194ec8ed698f268c7b5a05ef7dbc8064b351720e6ac15aeaf14db8863c293d4
+contexts:
+- id: slb5_epoch_da
+  scope: SLB5 (TIC 272090787), full_DA in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+  settings:
+    case: full_DA
+    tic: '272090787'
+    atmosphere: DA
+    primary_windows: 11
+    secondary_windows: 6
+    phot_points: 4710
+    rv_points: 40
+    al_ccds: 660
+    al_transits: 74
+    tref_btjd: 2762.4164362463903
+    coordinates: 26
+    fields: cosi, gamma, h, k, lambda0, log_astrom_transit, log_astrom_white, log_phot_jitter, log_qlp_error_scale, log_qlp_red_amp,
+      log_qlp_red_tau, log_qlp_signal_scale, log_red_amp, log_red_tau, log_rv_jitter, m1, m2, node, parallax, period,
+      q1, q2, r1, t1, t2, third_light
+    prior: Original TIC stellar and WD thick-H cooling priors; no SED. Half-normal noise-amplitude priors include log-coordinate
+      Jacobians. Equal inclination signs marginalized exactly.
+    primary_msun: 1.04
+    primary_rsun: 0.974662
+    primary_teff_K: 5787
+    oversample: 15
+    order: 40
+- id: slb6_epoch_da
+  scope: SLB6 (TIC 382044802), slb6_primary_secondary_DA in results/runs/slb6_secondary_DA_v4_20261208
+  settings:
+    case: slb6_primary_secondary_DA
+    tic: '382044802'
+    atmosphere: DA
+    primary_windows: 40
+    secondary_windows: 36
+    phot_points: 20671
+    rv_points: 31
+    al_ccds: 681
+    al_transits: 77
+    tref_btjd: 2365.458792102031
+    coordinates: 22
+    fields: cosi, gamma, h, k, lambda0, log_astrom_transit, log_astrom_white, log_phot_jitter, log_red_amp, log_red_tau,
+      log_rv_jitter, m1, m2, node, parallax, period, q1, q2, r1, t1, t2, third_light
+    prior: SLB6 FLAME mass/radius priors with 15% widths and 200 K temperature width; log-uniform WD temperature; extended
+      CO thick-H radius grid; no SED. Half-normal noise-amplitude priors include log-coordinate Jacobians. Equal inclination
+      signs marginalized exactly.
+    primary_msun: 1.362198
+    primary_rsun: 1.6083181
+    primary_teff_K: 6630.0854
+    oversample: 15
+    order: 40
+claims:
+- id: slb5_epoch_da_numerical_verification
+  revision: '1'
+  kind: numerical_verification
+  statement: The selected composed interfaces agree with the CPU evaluation on the last draw of each chain. Its potential
+    also reproduces the saved value within 1e-8.
+  scope: SLB5 (TIC 272090787), full_DA in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+  mathematical_models:
+  - id: slb5_epoch_da
+    revision: '1'
+  equations:
+  - id: radius5
+    revision: '1'
+  - id: spectra
+    revision: '1'
+  - id: photometry
+    revision: '1'
+  - id: photocentre
+    revision: '1'
+  - id: velocity
+    revision: '1'
+  - id: windows
+    revision: '1'
+  - id: epochs
+    revision: '1'
+  - id: inclination
+    revision: '1'
+  - id: prior5
+    revision: '1'
+  - id: transform
+    revision: '1'
+  - id: potential
+    revision: '1'
+- id: slb5_epoch_da_physical_validation
+  revision: '1'
+  kind: physical_validation
+  statement: The adopted assumptions adequately describe the real system.
+  scope: SLB5 (TIC 272090787), full_DA in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+  mathematical_models:
+  - id: slb5_epoch_da
+    revision: '1'
+  equations: []
+- id: slb6_epoch_da_numerical_verification
+  revision: '1'
+  kind: numerical_verification
+  statement: The selected composed interfaces agree with the CPU evaluation on the last draw of each chain. Its potential
+    also reproduces the saved value within 1e-8.
+  scope: SLB6 (TIC 382044802), slb6_primary_secondary_DA in results/runs/slb6_secondary_DA_v4_20261208
+  mathematical_models:
+  - id: slb6_epoch_da
+    revision: '1'
+  equations:
+  - id: radius6
+    revision: '1'
+  - id: spectra
+    revision: '1'
+  - id: photometry
+    revision: '1'
+  - id: photocentre
+    revision: '1'
+  - id: velocity
+    revision: '1'
+  - id: windows
+    revision: '1'
+  - id: epochs
+    revision: '1'
+  - id: inclination
+    revision: '1'
+  - id: prior6
+    revision: '1'
+  - id: transform
+    revision: '1'
+  - id: potential
+    revision: '1'
+- id: slb6_epoch_da_physical_validation
+  revision: '1'
+  kind: physical_validation
+  statement: The adopted assumptions adequately describe the real system.
+  scope: SLB6 (TIC 382044802), slb6_primary_secondary_DA in results/runs/slb6_secondary_DA_v4_20261208
+  mathematical_models:
+  - id: slb6_epoch_da
+    revision: '1'
+  equations: []
+evidence:
+- id: slb5_epoch_da_draws
+  kind: numerical_test
+  result: passed
+  scope: SLB5 (TIC 272090787), full_DA in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+  summary: Numerical comparison of the primary axis, band ratios, photocentre, full eclipse, inclination average and
+    potential at four saved draws.
+  subject: slb5_epoch_da
+  context: slb5_epoch_da
+  sources:
+  - mceg/evidence/20261213/epoch_wd/slb5_epoch_da.json
+  - mceg/evidence/20261208/tic272090787/epoch_refit.json
+  - results/full_sample/candidate_272090787/epoch_refit_20261208/full_input_manifest.json
+  artifacts:
+  - source: data/raw/full_main_assembled.csv
+    sha256: ee76b000e90601a6726fb7c48090988e3b849342547d13a98d207a16d79b2349
+  - source: data/raw/lightcurves/hlsp_qlp_tess_ffi_s0097-0000000272090787_tess_v01_llc.fits
+    sha256: b801f6a48a33f2035409500d5e21db45615672b60f22a8a29ec6aac67d00e158
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0027_tess_v1_lc.fits
+    sha256: cfb1075654ad05339a1aec666c97d6055b4c6713a6cd429644cb7ed9991a6ac8
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0030_tess_v1_lc.fits
+    sha256: 4fa56dea9332193dd9ab1fde140db98135306620af4eb3ec20e96321112eb468
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0033_tess_v1_lc.fits
+    sha256: 2c0577e809b7547c061831182c3b6c116472f77ac0ea5e0b1dbc710308109d4a
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0034_tess_v1_lc.fits
+    sha256: 63a05c5ba35baef6870345ef5df8351f705a0bee620c5c71d68ce5d3aad9cd84
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0036_tess_v1_lc.fits
+    sha256: ec843f5e02e3681e8a60d0e872265f04b2345c79509a118022d8240f169855e1
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0037_tess_v1_lc.fits
+    sha256: 2d33b6d4269021219ed39b75087631bfa025d387d6ff040a797cd9cc718ed1d2
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0039_tess_v1_lc.fits
+    sha256: 6df29c4ad5234d1bd6918efbc251848b463391159da2404d11ea52889b84b3e0
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0065_tess_v1_lc.fits
+    sha256: dc629496764526fa9416dbba6e5dff7dfbaee466917e55a09d284e23573e58de
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000272090787-s0066_tess_v1_lc.fits
+    sha256: 0738979ea7c4f1aa7ebc08a68f2b0be90fe19c38e9e72562f69d96206451f194
+  - source: data/raw/lightcurves/tess2018349182500-s0006-0000000272090787-0126-s_lc.fits
+    sha256: cd45e3251a13faa6c32bbc066495acf8fb25cb1793c648f71f5b86a11feaf8cc
+  - source: data/raw/lightcurves/tess2019112060037-s0011-0000000272090787-0143-s_lc.fits
+    sha256: 32da5b284969f7fd5259d04aae3e2c4172d35a54905b275e5d687a178aaf398a
+  - source: data/raw/lightcurves/tess2019140104343-s0012-0000000272090787-0144-s_lc.fits
+    sha256: 1ea97297751008ec9c566a7ee60b21792c72c96ef33b6292542c8071d9ffeabd
+  - source: data/raw/slb5_refit_20261208/grid_ir.tar
+    sha256: a4999ae20acb1be11a89da40d8e097c2bb4d6fefed0a240798302e74f5f5b78d
+  - source: data/raw/slb5_refit_20261208/he-grid_v3.tar
+    sha256: 1134ae1257784b465bbc84ded6bb509023c35e12b4f35cb00a3c562e276096d1
+  - source: data/raw/slb5_refit_20261208/hlsp_qlp_tess_ffi_s0087-0000000272090787_tess_v01_llc.fits
+    sha256: d972a73998bc078dedeed066897afbda5a22e105b5367a3b922bfee5e5cbfcb6
+  - source: data/raw/slb5_refit_20261208/hlsp_qlp_tess_ffi_s0088-0000000272090787_tess_v01_llc.fits
+    sha256: 0b952cbfbb4589200d9514549658d2f21146ef5466d7b970e2fa783ba377380b
+  - source: data/raw/slb5_refit_20261208/hlsp_qlp_tess_ffi_s0090-0000000272090787_tess_v01_llc.fits
+    sha256: 694762e1c2b8b361d3ef618f904ae04f22bc58bd87b1834035e4fa14f1cd3f6d
+  - source: data/raw/slb5_refit_20261208/hlsp_qlp_tess_ffi_s0093-0000000272090787_tess_v01_llc.fits
+    sha256: 12e0d3ad7c8e85fe74a1a0cc5daed72cbd7d58e2a360e936141d4c8c46129533
+  - source: data/raw/slb5_refit_20261208/hlsp_qlp_tess_ffi_s0094-0000000272090787_tess_v01_llc.fits
+    sha256: a37e9d912c2b4834a71ff6123ee92bf9cf8ad279673f3165114c9d8ecfcc70d2
+  - source: data/raw/wd_model/gaia_g_response.xml
+    sha256: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+  - source: data/raw/wd_model/seq_040_thick.txt
+    sha256: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+  - source: data/raw/wd_model/seq_045_thick.txt
+    sha256: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+  - source: data/raw/wd_model/seq_050_thick.txt
+    sha256: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+  - source: data/raw/wd_model/seq_055_thick.txt
+    sha256: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+  - source: data/raw/wd_model/seq_060_thick.txt
+    sha256: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+  - source: data/raw/wd_model/seq_065_thick.txt
+    sha256: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+  - source: data/raw/wd_model/seq_070_thick.txt
+    sha256: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+  - source: data/raw/wd_model/seq_075_thick.txt
+    sha256: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+  - source: data/raw/wd_model/seq_080_thick.txt
+    sha256: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+  - source: data/raw/wd_model/seq_085_thick.txt
+    sha256: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+  - source: data/raw/wd_model/seq_090_thick.txt
+    sha256: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+  - source: data/raw/wd_model/seq_095_thick.txt
+    sha256: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+  - source: data/raw/wd_model/seq_100_thick.txt
+    sha256: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+  - source: data/raw/wd_model/seq_105_thick.txt
+    sha256: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+  - source: data/raw/wd_model/seq_110_thick.txt
+    sha256: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+  - source: data/raw/wd_model/seq_115_thick.txt
+    sha256: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+  - source: data/raw/wd_model/seq_120_thick.txt
+    sha256: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+  - source: data/raw/wd_model/tess_response.xml
+    sha256: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+  - source: mceg/evidence/20261208/tic272090787/epoch_refit.json
+    sha256: 2451043978386f28464a0dfbf7ba19e4b28c52f4c3177970d9a51d386dfa432e
+  - source: results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry.ecsv
+    sha256: 73766fbafdeabf5ea23e7c151b21a01f325fc9dbd5ec3bb5a92f1c0b007bbf80
+  - source: results/full_sample/candidate_272090787/epoch_astrometry/epoch_astrometry_af.csv
+    sha256: 119b986164128f8dbe9e6d7d92787c19bb72faf4d46be5272719c126444faf18
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/atmosphere_band_grid.npz
+    sha256: 910129171267eb9bef7e08e4abb31ec4225fc1fad8a55f7e4f572a9a224e6a31
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/analysis.json
+    sha256: 41cad6c19e276f2455241d2b868bdf1392c738e01505ac8bd854aeef92ea646f
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/fit_definition.json
+    sha256: 6d2bd4a16e703e790d8e6fb0092a8c9f7ee1c735e794fca5da0b708e719eae9b
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz
+    sha256: dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/preflight.json
+    sha256: 2f1149309af4a75b46fde5a38aafea72238bc547974ebfd091c0f2afa33be5f4
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/full_input_manifest.json
+    sha256: 29669663217b5094235808478e721e2ed5b258ed901b5bfd53d4f1427867f042
+  - source: results/full_sample/candidate_272090787/epoch_rv/epoch_rv.csv
+    sha256: 562fd12828ac8431c894d1c56ff72d1953d80574395067f4ed6972c7611ec3ec
+  - source: results/full_sample/candidate_272090787/star_parameters.json
+    sha256: 503d30f324f3af9b676636a96956f16cd725a24c6cf41be44cf5ab3b167891f4
+  - source: mceg/evidence/20261213/epoch_wd/slb5_epoch_da.json
+    sha256: 6f2ac79c87321d1cb723f484531d8c1ceeffe220c1419c9678895456928c6584
+  - source: scripts/model_records/cases.py
+    sha256: cd0a4a3c0dba5d6f2b94d6cba2369186fe6cdfa11fdc559c4c37650377f7e28b
+  - source: scripts/model_records/sample.py
+    sha256: 34d4483b1924b5c9540e4c6c954fff898abb0e209d82130926a6db21d5e5a810
+  - source: scripts/model_records/__init__.py
+    sha256: 98137c0f977171377fb8e6d52e7bae99e4b358164c8ef50921eeaf0225e3ff11
+  - source: scripts/model_records/definitions.py
+    sha256: 3634212e99698f0308d9adadf855cb0a031bb65340e55567b0283780b8ef423f
+  - source: scripts/model_records/verification.py
+    sha256: a49e3605b240e2d8a5d24d6194a13f6a5289ae769e73df1c575d770dcba8e10e
+  - source: scripts/model_records/generate.py
+    sha256: b9af439e718745a76998550f52aa3592531362d9fc5a5b99abd4cafd42b5358e
+  reviews:
+  - actor: software
+    actor_name: scripts.model_records.verification
+    human_verification: none
+    scope: Selected interfaces at four saved draws
+    method: Check absolute residuals and the wrong-band control against recorded tolerances.
+    outcome: All specified checks passed.
+    source: mceg/evidence/20261213/epoch_wd/slb5_epoch_da.json
+  provenance:
+    role: primary
+    location: mceg/evidence/20261213/epoch_wd/slb5_epoch_da.json
+    inspection: inspected
+    note: CPU x64 replay of archived chains and a TESS-for-G negative control.
+- id: slb6_epoch_da_draws
+  kind: numerical_test
+  result: passed
+  scope: SLB6 (TIC 382044802), slb6_primary_secondary_DA in results/runs/slb6_secondary_DA_v4_20261208
+  summary: Numerical comparison of the primary axis, band ratios, photocentre, full eclipse, inclination average and
+    potential at four saved draws.
+  subject: slb6_epoch_da
+  context: slb6_epoch_da
+  sources:
+  - mceg/evidence/20261213/epoch_wd/slb6_epoch_da.json
+  - mceg/evidence/20261208/tic382044802/secondary_fit.json
+  - results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json
+  artifacts:
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0027_tess_v1_lc.fits
+    sha256: 626ddc0eb502d46e4215efa05caeee503b9a3e2174a0d105a69cde80d7ead369
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0028_tess_v1_lc.fits
+    sha256: 15d1dd81b90e8874f1aebfbb69425b6f0fabff1704b8fa0811d251c169f936a1
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0029_tess_v1_lc.fits
+    sha256: f1ff56133c4a998259f157a3bbfb5dbc9229be321cd6235389ad43a3ec5a0146
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0030_tess_v1_lc.fits
+    sha256: 488ad02c45612eee55a9a0624a01db0aa13e63bf0dbbb6e77adf4ab2de5957a7
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0031_tess_v1_lc.fits
+    sha256: 5bcf0b1a6a9b793c6a4012dcc46f9e96844a1aed1cc4d4695f4b2b8adfbdf38c
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0032_tess_v1_lc.fits
+    sha256: bde460d087441f6e862e66394eedc08a0f5924ba5e07d33967cf8163c73cde90
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0033_tess_v1_lc.fits
+    sha256: 74287118c49a4653680f6ffb696125ed4ef9b141b19b5465d63fd7044e86bc70
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0034_tess_v1_lc.fits
+    sha256: b6a4e8f131b6b5e8e8bc92949c580f8ec6f31b27b77da94d57addf2956a1f4ee
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0035_tess_v1_lc.fits
+    sha256: dfd7b040c9b556bfb9ac457f8d448c4388047da973c9693ce2f64c5134ed1e23
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0036_tess_v1_lc.fits
+    sha256: 67f5e9b8a5c1e0286ea88806d2f13f2eb148be261f80b75ce77e3dbeaaa308af
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0037_tess_v1_lc.fits
+    sha256: ea10ea2b08b8b525ba362aa7ac9702289179b91e766093d13b433a0b6d4cd7b1
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0038_tess_v1_lc.fits
+    sha256: 7617ad24eafce1723d24be3437406b8497b205edcef6806dbc03cb2360fb4a72
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0039_tess_v1_lc.fits
+    sha256: 725720d0229b32af5d89f0c3ec7346bc590eb0462982f7567fc2ccba98f6d40c
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0061_tess_v1_lc.fits
+    sha256: 3588eabdfbde85eced982a0fea255d0760062d7d0bd98e989db816677b6a7613
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0063_tess_v1_lc.fits
+    sha256: 857696778660be291508a7d840650c113c54a4dd3d8a9b142f71cbd5f74d22e8
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0064_tess_v1_lc.fits
+    sha256: 1bced7c9039d01c5d9c0be839761856436d48b38225db5f4e4f09994206ff751
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0065_tess_v1_lc.fits
+    sha256: 6aaa7e15160c699056088106b93a9d0c4ccc9d4fe2320fb068f06e284d854f3d
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0066_tess_v1_lc.fits
+    sha256: 953615c3f27d4844a8d41c03cab2b1088573a722ef772e02018c7d5cabdeaf92
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0067_tess_v1_lc.fits
+    sha256: 52fe7eae8d8faab6f55ac69b11d0ec3bf178c5146663b29f0b9fd991bbda5955
+  - source: data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000382044802-s0069_tess_v1_lc.fits
+    sha256: 41de49cf0c86759e4f68e0eda186f42dae16a2b07b5e6cb5d1d8b88e600a92da
+  - source: data/raw/lightcurves/tess2018206045859-s0001-0000000382044802-0120-s_lc.fits
+    sha256: 24d5648c78526ed04fe88c24df91fc528592de898a8e928fa3d33965dda655dd
+  - source: data/raw/lightcurves/tess2018234235059-s0002-0000000382044802-0121-s_lc.fits
+    sha256: 01cac3543fc77e2662c4fb23b41d083646fa0008b1f5632a21306ced0b3c2158
+  - source: data/raw/lightcurves/tess2018263035959-s0003-0000000382044802-0123-s_lc.fits
+    sha256: dddebb0c18b095ca7aa50966d84e36f4b818ed6540f0be6dae2f0269b31a588c
+  - source: data/raw/lightcurves/tess2018292075959-s0004-0000000382044802-0124-s_lc.fits
+    sha256: 52f5ceb3798dd179152b6f7a3a742c864542737fb2744cad738312b914ee866e
+  - source: data/raw/lightcurves/tess2018319095959-s0005-0000000382044802-0125-s_lc.fits
+    sha256: 3afd144488361eedb90ef29c01dc4480d848ea22de917586c366e29c839a9ac2
+  - source: data/raw/lightcurves/tess2018349182500-s0006-0000000382044802-0126-s_lc.fits
+    sha256: 47e53322fa0210b4e77e4622e471b1f2235c2de043224f1c9897fef0b399766d
+  - source: data/raw/lightcurves/tess2019006130736-s0007-0000000382044802-0131-s_lc.fits
+    sha256: af5ace784d8b65a1c922a8708c043458984d2490300264045e7b5726b509f221
+  - source: data/raw/lightcurves/tess2019032160000-s0008-0000000382044802-0136-s_lc.fits
+    sha256: 607d0accd3f04ddb1cc985f0833de265af8526af24bce0fb2787a7b7ded7b6fa
+  - source: data/raw/lightcurves/tess2019058134432-s0009-0000000382044802-0139-s_lc.fits
+    sha256: c9c12b6a298a6488d90b3255399214b41ea896a6bd4af8490bdeaeb08063191f
+  - source: data/raw/lightcurves/tess2019085135100-s0010-0000000382044802-0140-s_lc.fits
+    sha256: afdd08b643679bcc3103e330817f654fd878afeec5e4838e0bd845c58cd69e69
+  - source: data/raw/lightcurves/tess2019112060037-s0011-0000000382044802-0143-s_lc.fits
+    sha256: 29fd28259153223674cf940ca6c1cb2a41b1fd7f443b7fd0366c4f100d37235e
+  - source: data/raw/lightcurves/tess2019140104343-s0012-0000000382044802-0144-s_lc.fits
+    sha256: dc79036c2ba1e743587b4f709bd3e64757b862341e3cf0092b437dc24a2cead5
+  - source: data/raw/lightcurves/tess2019169103026-s0013-0000000382044802-0146-s_lc.fits
+    sha256: b7919f72b3b0d6206eb35e8ebb75ff0654e7a9c8d5c839d8096781cd35d597a0
+  - source: data/raw/lightcurves/tess2024353092137-s0087-0000000382044802-0284-s_lc.fits
+    sha256: 34cd0025cab723b31cf3ebf52920514389bb32ab07b313aa517d2678e38a7418
+  - source: data/raw/lightcurves/tess2025014115807-s0088-0000000382044802-0285-s_lc.fits
+    sha256: fa5831dd98262848554e899e230dda19842d47d3dbf2dbc516fecc055f3e641b
+  - source: data/raw/lightcurves/tess2025071122000-s0090-0000000382044802-0287-s_lc.fits
+    sha256: 50915102ce216b526b36df31af7082925a890f7340bb9cecb25cdbc353fe374b
+  - source: data/raw/lightcurves/tess2025154050500-s0093-0000000382044802-0290-s_lc.fits
+    sha256: d63f771dd3aefaa44687af79c459740c1d63c86f501cc3b3cdd9c7052a2c14e9
+  - source: data/raw/lightcurves/tess2025180145000-s0094-0000000382044802-0291-s_lc.fits
+    sha256: 4529ad7b35b1b262be4dbf27ddb1538adf69c347982d139c1511c31e98068681
+  - source: data/raw/lightcurves/tess2025206162959-s0095-0000000382044802-0292-s_lc.fits
+    sha256: b76cdfc58d9d9803ef0f47d09954176297fcfe3b8ad315bbc2c6c54c50612dbe
+  - source: data/raw/lightcurves/tess2025232030459-s0096-0000000382044802-0293-s_lc.fits
+    sha256: 1560ec369a7dd70c666c15768c9c9dfe4867c757688bdb8c5c98b7483b79092a
+  - source: data/raw/slc6_wd_extension/seq_125_thick.txt
+    sha256: 45435b4430c2ca10f658157a7b8114cd4a13af5a068ccac5cf8422c3f41ec569
+  - source: data/raw/slc6_wd_extension/seq_130_thick.txt
+    sha256: eb742c69f306a56783492680551bafb377d506e4200d2386898710f154e479d6
+  - source: data/raw/wd_model/gaia_g_response.xml
+    sha256: 5ca330f92ccd0956e69a8f0521688634fa33896657e619a77342acbf4a020371
+  - source: data/raw/wd_model/seq_040_thick.txt
+    sha256: fca42c1ed8e2803b704b9546e32ab01a18af0f418eb7e3ce127a416c88573124
+  - source: data/raw/wd_model/seq_045_thick.txt
+    sha256: d4f4df58a8d854053c36d80f9e0f877d5b81b4da33d1994c701917faab27a1f0
+  - source: data/raw/wd_model/seq_050_thick.txt
+    sha256: 21eb5de88935e9647815650e4e7c87c2b59dc903c0f904e5eeb501114c571df9
+  - source: data/raw/wd_model/seq_055_thick.txt
+    sha256: 53f0a23174bc0e793404b04e0c58f391fb76acabb8c725993d2b1194cb6f8905
+  - source: data/raw/wd_model/seq_060_thick.txt
+    sha256: fa3493278e2f7994fa469145e7cee1ae2d6ed78ce30d474dced845ab9ba8f7b6
+  - source: data/raw/wd_model/seq_065_thick.txt
+    sha256: 18bb7426abf7aadf3761a8afa10f4b98a261bd1b22e8389d77b780c72b53789b
+  - source: data/raw/wd_model/seq_070_thick.txt
+    sha256: d7bb53f0458140f7b581896ef9f2d79b9538dd9bcf42e1c492cd029b5eb08db9
+  - source: data/raw/wd_model/seq_075_thick.txt
+    sha256: 262edc0bf28ece108e0fb76bdde0fff3bca89007c39e0b036f5f9db9fe9f0bd8
+  - source: data/raw/wd_model/seq_080_thick.txt
+    sha256: 8d8512ac20abd9dca121e3b2f81061d03f5147081e4961915a3546af7828c27c
+  - source: data/raw/wd_model/seq_085_thick.txt
+    sha256: 726afac6635ce95f3b849f9e20d62f4b2c227ddabcc17465c8c771d378253187
+  - source: data/raw/wd_model/seq_090_thick.txt
+    sha256: 72a740bb8eb3a0d2c35f1f91bd0745809098f0de87dc9b8f1db1ce33b12545a4
+  - source: data/raw/wd_model/seq_095_thick.txt
+    sha256: 9398b669513cd07d1b2602cb9497ec37583fbb0bd9400214f2f6ea4980e3b4dc
+  - source: data/raw/wd_model/seq_100_thick.txt
+    sha256: 698aca8d55772c8130233a95d063c52136a937ded6af0288dd87d920c660c871
+  - source: data/raw/wd_model/seq_105_thick.txt
+    sha256: 0cc83136cb53606b909eec860acedc7a8359ef114df48031afd22b509acec1cc
+  - source: data/raw/wd_model/seq_110_thick.txt
+    sha256: d094a066d7c2dbaa43af39c4f6525b72ed15dbe793bca6877888539cb412249f
+  - source: data/raw/wd_model/seq_115_thick.txt
+    sha256: a54008fb61183c6edb0361a84bd559501c8f6261b0c09c3a43a9e00d1fd6a747
+  - source: data/raw/wd_model/seq_120_thick.txt
+    sha256: 344c4569a80e154b209af7a272bae278f9546c0f94d5dd17512316f05c3a427c
+  - source: data/raw/wd_model/tess_response.xml
+    sha256: be517b2135733f16b01aea75c01f61b50752d634f3ae33d6c09965979ad49038
+  - source: mceg/evidence/20261208/tic382044802/secondary_fit.json
+    sha256: d242fae87514d684601aaa5acebdc4478dd011eb80ad51e7d28bab879b45bb2b
+  - source: results/compact_pilot_20261207/gaia_parameters.csv
+    sha256: e801868de848a918b28d8bc420b4f717f83ad8e3de77828ad9fcf51d71aa8df1
+  - source: results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_astrometry.ecsv
+    sha256: abafc379437918149389ae259b299cb466995582b77fb6cc126e58c9ec8904bd
+  - source: results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_astrometry_af.csv
+    sha256: f998e675892ca6ca37dd01ae3f23215939685b9c0cd332c016ea9ad3005db1fc
+  - source: results/compact_pilot_20261207/tic382044802/gaia_epochs/epoch_rv_valid.csv
+    sha256: 5fc4c965574fcdb6919bd432b874f87182e271ec1768449f11809ac0a903c215
+  - source: results/full_sample/candidate_272090787/epoch_refit_20261208/atmosphere_band_grid.npz
+    sha256: 910129171267eb9bef7e08e4abb31ec4225fc1fad8a55f7e4f572a9a224e6a31
+  - source: results/runs/slb6_secondary_DA_v4_20261208/analysis.json
+    sha256: 1b40ad453e3a0bb31571d9d48de04b6a8ba13a9d03ac1b33c7ba15db34703b39
+  - source: results/runs/slb6_secondary_DA_v4_20261208/fit_definition.json
+    sha256: a5fe024c947fe243d4d65510656313bf41a6196e935fe8b846398003d0f4c862
+  - source: results/runs/slb6_secondary_DA_v4_20261208/input_manifest.json
+    sha256: f4329e4a94ea64f76e3fa749abe46e80371b5c032819d6a81625ab2f9cd08af6
+  - source: results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz
+    sha256: 139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee
+  - source: results/runs/slb6_secondary_DA_v4_20261208/preflight.json
+    sha256: f91efd486172cd194db96018171dce8594c87ded7f14f686695f99e75020662b
+  - source: mceg/evidence/20261213/epoch_wd/slb6_epoch_da.json
+    sha256: 943d3e6a9e488d0759036b8e44c570552c8d5f7bcd6ef81e57a74fda8c39135a
+  - source: scripts/model_records/cases.py
+    sha256: cd0a4a3c0dba5d6f2b94d6cba2369186fe6cdfa11fdc559c4c37650377f7e28b
+  - source: scripts/model_records/sample.py
+    sha256: 34d4483b1924b5c9540e4c6c954fff898abb0e209d82130926a6db21d5e5a810
+  - source: scripts/model_records/__init__.py
+    sha256: 98137c0f977171377fb8e6d52e7bae99e4b358164c8ef50921eeaf0225e3ff11
+  - source: scripts/model_records/definitions.py
+    sha256: 3634212e99698f0308d9adadf855cb0a031bb65340e55567b0283780b8ef423f
+  - source: scripts/model_records/verification.py
+    sha256: a49e3605b240e2d8a5d24d6194a13f6a5289ae769e73df1c575d770dcba8e10e
+  - source: scripts/model_records/generate.py
+    sha256: b9af439e718745a76998550f52aa3592531362d9fc5a5b99abd4cafd42b5358e
+  reviews:
+  - actor: software
+    actor_name: scripts.model_records.verification
+    human_verification: none
+    scope: Selected interfaces at four saved draws
+    method: Check absolute residuals and the wrong-band control against recorded tolerances.
+    outcome: All specified checks passed.
+    source: mceg/evidence/20261213/epoch_wd/slb6_epoch_da.json
+  provenance:
+    role: primary
+    location: mceg/evidence/20261213/epoch_wd/slb6_epoch_da.json
+    inspection: inspected
+    note: CPU x64 replay of archived chains and a TESS-for-G negative control.
+assessments:
+- kind: evidence_support
+  claim_revision: '1'
+  subject: slb5_epoch_da
+  context: slb5_epoch_da
+  evidence:
+  - slb5_epoch_da_draws
+  origin: reviewed
+  mathematical_model_pins:
+  - id: slb5_epoch_da
+    revision: '1'
+    sha256: 23f0a5ae6f0be46fc87aecffe3ebb094bb5ce2369cfb91d773a121747dd1d3e6
+  id: slb5_epoch_da_interfaces
+  claim: slb5_epoch_da_numerical_verification
+  method:
+    id: cpu_draws
+    revision: '1'
+    description: Review the scoped CPU residuals and the archived input and output hashes.
+  equation_pins:
+  - id: transform
+    revision: '1'
+    sha256: ad33f19c963b15c1a041168f9378f60522ce3ab4b251bad61f70ff50fa428bb3
+  - id: radius5
+    revision: '1'
+    sha256: 2af968b964d007d1ec9c83bef47a8b33e93953be3ccd54c8fbf018cb88b097e8
+  - id: spectra
+    revision: '1'
+    sha256: fc52f0a4488e0030f2fdc92d3137745963f27b23b65fe48a112da98b208eadac
+  - id: photometry
+    revision: '1'
+    sha256: 29771d56dd6ae3ff4728681ff979bc92aef35786fc75d4959a55e93024011a2e
+  - id: windows
+    revision: '1'
+    sha256: dd227125ca722ddeadc8575e882178acad79cace6b598710bd8597d470e79ef4
+  - id: velocity
+    revision: '1'
+    sha256: c3b88d2e59c175224f1f16aec3a6c41516dc4e492f4c441e7c3da57aece71223
+  - id: photocentre
+    revision: '1'
+    sha256: 93a9d3bcd102dcc3ba2142d607248ebf1a4a9bbff8122c80cbc64b86527c4586
+  - id: epochs
+    revision: '1'
+    sha256: f724241dcd1250d746faaa27ecc829215de5f24cecff8673d2cf72bd8c7955f0
+  - id: inclination
+    revision: '1'
+    sha256: efb5baf61e8d3b885b6c6efa79f9c736da8e7d994f30c641077a71caf27c5626
+  - id: prior5
+    revision: '1'
+    sha256: 0b39e2de79d398fe61ead34fb0653f253b66941ef85528620c1c3bb316991de3
+  - id: potential
+    revision: '1'
+    sha256: b4e14ee5f617f2e8905b1e2b147801a2b03a1a7572481545cf4638b4cef5c328
+  binding_pins:
+  - id: slb5_epoch_da_radius5
+    sha256: 8967ec20368d5089844b6fdcc5ba0043b7859da4a707b40fbea57d5cf4d8e796
+  - id: slb5_epoch_da_spectra
+    sha256: 8be7ac7f24f75e3e9406786a6e77b24815f79b8bd0230148dc66db10ae8f3d18
+  - id: slb5_epoch_da_photometry
+    sha256: 49761b2580d3fdcb9e1967083e0d6d9c05af276f5da2d60ae207960fd17747a0
+  - id: slb5_epoch_da_photocentre
+    sha256: da285a773940a4ff444783677ea7a8868c53f388d89cd34a4dd0f34ceb9698a0
+  - id: slb5_epoch_da_velocity
+    sha256: e216cbca4a299a607358c603b01c6b91ef13fb63dd8fbf70dbd9710740995df5
+  - id: slb5_epoch_da_windows
+    sha256: afc066d6ba1b5a072ab957ba93dcb17f9789df661f8f8cf3ad89f7024a6ef1ed
+  - id: slb5_epoch_da_epochs
+    sha256: 9999d306c573300fa79b523a40186c7a22d0ee153546bd3f5faa971e4a65ff30
+  - id: slb5_epoch_da_inclination
+    sha256: acc45ebc4dbb6b7cb48f277ae09d3c51010feae089252bc5d0fd3a1e0aadf505
+  - id: slb5_epoch_da_prior5
+    sha256: b7147ac9c2300c47edb207fcbeffd00b607e19f61eecf56bea26608fa2cfbb15
+  - id: slb5_epoch_da_transform
+    sha256: 6774d7d2ce81bcf62072544f3281b65902ef236954a3e5840e07bc0dd59330cb
+  - id: slb5_epoch_da_potential
+    sha256: 0cb066c556b51c30161ab0484bbb0b925868e30a0fa9803846f6448be6fbc3f8
+  status: supported
+  reasons:
+  - All named errors satisfy the individual tolerances. The wrong-band control exceeds the AL tolerance.
+- kind: evidence_support
+  claim_revision: '1'
+  subject: slb5_epoch_da
+  context: slb5_epoch_da
+  evidence:
+  - slb5_epoch_da_draws
+  origin: reviewed
+  mathematical_model_pins:
+  - id: slb5_epoch_da
+    revision: '1'
+    sha256: 23f0a5ae6f0be46fc87aecffe3ebb094bb5ce2369cfb91d773a121747dd1d3e6
+  id: slb5_epoch_da_adequacy
+  claim: slb5_epoch_da_physical_validation
+  method:
+    id: scope_review
+    revision: '1'
+    description: Check whether the replay independently tests astrophysical adequacy.
+  status: unknown
+  reasons:
+  - These evaluations share the provider's physics, data and likelihood code.
+- kind: evidence_support
+  claim_revision: '1'
+  subject: slb6_epoch_da
+  context: slb6_epoch_da
+  evidence:
+  - slb6_epoch_da_draws
+  origin: reviewed
+  mathematical_model_pins:
+  - id: slb6_epoch_da
+    revision: '1'
+    sha256: e52b896dda063b218c7442241314335cfc030a9c8f0daa31024ddd130a241301
+  id: slb6_epoch_da_interfaces
+  claim: slb6_epoch_da_numerical_verification
+  method:
+    id: cpu_draws
+    revision: '1'
+    description: Review the scoped CPU residuals and the archived input and output hashes.
+  equation_pins:
+  - id: transform
+    revision: '1'
+    sha256: ad33f19c963b15c1a041168f9378f60522ce3ab4b251bad61f70ff50fa428bb3
+  - id: spectra
+    revision: '1'
+    sha256: fc52f0a4488e0030f2fdc92d3137745963f27b23b65fe48a112da98b208eadac
+  - id: photometry
+    revision: '1'
+    sha256: 29771d56dd6ae3ff4728681ff979bc92aef35786fc75d4959a55e93024011a2e
+  - id: windows
+    revision: '1'
+    sha256: dd227125ca722ddeadc8575e882178acad79cace6b598710bd8597d470e79ef4
+  - id: velocity
+    revision: '1'
+    sha256: c3b88d2e59c175224f1f16aec3a6c41516dc4e492f4c441e7c3da57aece71223
+  - id: photocentre
+    revision: '1'
+    sha256: 93a9d3bcd102dcc3ba2142d607248ebf1a4a9bbff8122c80cbc64b86527c4586
+  - id: epochs
+    revision: '1'
+    sha256: f724241dcd1250d746faaa27ecc829215de5f24cecff8673d2cf72bd8c7955f0
+  - id: inclination
+    revision: '1'
+    sha256: efb5baf61e8d3b885b6c6efa79f9c736da8e7d994f30c641077a71caf27c5626
+  - id: potential
+    revision: '1'
+    sha256: b4e14ee5f617f2e8905b1e2b147801a2b03a1a7572481545cf4638b4cef5c328
+  - id: radius6
+    revision: '1'
+    sha256: 486c52c531f908f5b7ffb778751b9481d07f1cdb9a3473a0a9b208460d20b46b
+  - id: prior6
+    revision: '1'
+    sha256: 1cd98c4e8a345d994e474c5a7323fc6c092c5bf20b0531f5bb434361a2f4c141
+  binding_pins:
+  - id: slb6_epoch_da_radius6
+    sha256: 39b0f6d01cd00bb124f87625326769e42d002ba809045eb55ad79ad6c6227cd3
+  - id: slb6_epoch_da_spectra
+    sha256: 9d1343b3baa8ae198d668807d52cf8415124d5f8a339bfbce9d04486f2e2d7c1
+  - id: slb6_epoch_da_photometry
+    sha256: c88ee9b8a5f4b15bffa418496a3c5913b99fb03703b95a28a2f7bf9785eb104b
+  - id: slb6_epoch_da_photocentre
+    sha256: 3bfe3842b5d6bd31b2b7bd7d2bffea83533ef23ddf6ceacb337966852dda19d3
+  - id: slb6_epoch_da_velocity
+    sha256: 18e474e81b0f4124552d9f4f0fa65147823fea42de780c9d3c893c4460ee191c
+  - id: slb6_epoch_da_windows
+    sha256: 5c34b35d816aa9d8e4f744e3f91122830f49b5cca46e6690ccc899f99481e8b9
+  - id: slb6_epoch_da_epochs
+    sha256: 93550a480b9e2a750e4decc62482efa1a9c9affed38a59bc8f8c1d4e7d375ed5
+  - id: slb6_epoch_da_inclination
+    sha256: ca91b6ff5a26b1359fe2ab97855907793c925f2f87fcc44721ae582aeba72628
+  - id: slb6_epoch_da_prior6
+    sha256: 209ac942c72ab94f2c180202acfad92bd22224c5db5034ba6cf3393da0a5fe42
+  - id: slb6_epoch_da_transform
+    sha256: 44788cf9cbe2bc7b2dc5ac2021804e981875b31c4fcecceaf347938baf8e6b0d
+  - id: slb6_epoch_da_potential
+    sha256: ea6fe4c0602963b6a2ab046b1e6e1823b0cdc85632b9b0f657f94603e7aabcdb
+  status: supported
+  reasons:
+  - All named errors satisfy the individual tolerances. The wrong-band control exceeds the AL tolerance.
+- kind: evidence_support
+  claim_revision: '1'
+  subject: slb6_epoch_da
+  context: slb6_epoch_da
+  evidence:
+  - slb6_epoch_da_draws
+  origin: reviewed
+  mathematical_model_pins:
+  - id: slb6_epoch_da
+    revision: '1'
+    sha256: e52b896dda063b218c7442241314335cfc030a9c8f0daa31024ddd130a241301
+  id: slb6_epoch_da_adequacy
+  claim: slb6_epoch_da_physical_validation
+  method:
+    id: scope_review
+    revision: '1'
+    description: Check whether the replay independently tests astrophysical adequacy.
+  status: unknown
+  reasons:
+  - These evaluations share the provider's physics, data and likelihood code.
+equations:
+- id: transform
+  revision: '1'
+  description: Bounds, nominal values and local scales from specifications. The logit centre and derivative match those
+    values.
+  scope: DA epoch fit
+  symbols:
+    z:
+      latex: z
+      unit: '1'
+      description: Unconstrained sampling vector
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    jac:
+      latex: J
+      unit: '1'
+      description: Log absolute determinant of the unconstrained-to-bounded transform
+  latex: b=c+s z,\quad p=l+w\,\mathrm{sigmoid}(b),\quad J=\sum_i\log(w_i s_i\,\mathrm{sigmoid}(b_i)\,\mathrm{sigmoid}(-b_i))
+- id: parameters
+  revision: '1'
+  description: Select named fields from p. Orbital angles, h, k, cosi and log noise parameters below are also fields
+    of p.
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    m1:
+      latex: M_1
+      unit: M_sun
+      description: Primary mass
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    t1:
+      latex: T_1
+      unit: K
+      description: Primary effective temperature
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    period:
+      latex: P
+      unit: d
+      description: Orbital period
+    parallax:
+      latex: \varpi
+      unit: mas
+      description: True parallax
+    gamma:
+      latex: \gamma
+      unit: km/s
+      description: Systemic radial velocity
+    third:
+      latex: l_3
+      unit: '1'
+      description: TESS third_light relative to binary flux
+    q1:
+      latex: q_1
+      unit: '1'
+      description: First triangular limb-darkening coordinate
+    q2:
+      latex: q_2
+      unit: '1'
+      description: Second triangular limb-darkening coordinate
+  latex: (M_1,M_2,R_1,T_1,T_2,P,\varpi,\gamma,l_3,q_1,q_2)=p[\mathrm{fields}]
+- id: kepler_scale
+  revision: '1'
+  description: Relative semimajor axis
+  scope: DA epoch fit
+  symbols:
+    GM:
+      latex: \mathcal G
+      unit: au^3/d^2/M_sun
+      description: Gravitational constant in orbital units
+    a_au:
+      latex: a
+      unit: au
+      description: Relative semimajor axis
+    m1:
+      latex: M_1
+      unit: M_sun
+      description: Primary mass
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    period:
+      latex: P
+      unit: d
+      description: Orbital period
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('a_au'), Mul(Rational(1, 2), Pow(Integer(2), Rational(1, 3)), Pow(pi, Rational(-2, 3)),
+      Pow(Mul(Symbol('GM'), Pow(Symbol('period'), Integer(2)), Add(Symbol('m1'), Symbol('m2'))), Rational(1, 3))))
+- id: mass_fraction
+  revision: '1'
+  description: Companion mass fraction
+  scope: DA epoch fit
+  symbols:
+    B:
+      latex: B
+      unit: '1'
+      description: Companion mass fraction
+    m1:
+      latex: M_1
+      unit: M_sun
+      description: Primary mass
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('B'), Mul(Symbol('m2'), Pow(Add(Symbol('m1'), Symbol('m2')), Integer(-1))))
+- id: primary_axis
+  revision: '1'
+  description: Primary semimajor axis
+  scope: DA epoch fit
+  symbols:
+    B:
+      latex: B
+      unit: '1'
+      description: Companion mass fraction
+    a1:
+      latex: a_1
+      unit: au
+      description: Primary semimajor axis
+    a_au:
+      latex: a
+      unit: au
+      description: Relative semimajor axis
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('a1'), Mul(Symbol('B'), Symbol('a_au')))
+- id: kepler
+  revision: '1'
+  description: h=e cos omega and k=e sin omega. Ten Newton steps. SLB6 photometry uses the same forward solve with an
+    implicit derivative.
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    period:
+      latex: P
+      unit: d
+      description: Orbital period
+    time:
+      latex: t
+      unit: d
+      description: Barycentric reception time in BTJD
+    orbit:
+      latex: u
+      unit: '1'
+      description: Kepler position in units of semimajor axis, north, east, receding
+  latex: F-h\sin F+k\cos F=\lambda_0+2\pi(t-t_0)/P,\quad u=\mathcal R(\Omega,i)\,u_{\rm plane}(F,h,k)
+- id: light_time
+  revision: '1'
+  description: Three fixed-point updates per component starting at reception time.
+  scope: DA epoch fit
+  symbols:
+    orbit:
+      latex: u
+      unit: '1'
+      description: Kepler position in units of semimajor axis, north, east, receding
+    time:
+      latex: t
+      unit: d
+      description: Barycentric reception time in BTJD
+    a1:
+      latex: a_1
+      unit: au
+      description: Primary semimajor axis
+    a_au:
+      latex: a
+      unit: au
+      description: Relative semimajor axis
+    B:
+      latex: B
+      unit: '1'
+      description: Companion mass fraction
+    x1:
+      latex: x_1
+      unit: au
+      description: Apparent primary barycentric position
+    x2:
+      latex: x_2
+      unit: au
+      description: Apparent companion barycentric position
+  latex: x_1=a_1 u(t_1),\quad x_2=-a(1-B)u(t_2),\quad t_j=t-x_{j,z}(t_j)/c
+- id: radius5
+  revision: '1'
+  description: Thick-H cooling tracks, log radius first in log temperature then in mass. Grid to 1.20 solar masses.
+  scope: DA epoch fit
+  symbols:
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+  latex: R_2=\exp\mathcal I_{M,\log T}(\log R_{\rm CO,H};M_2,\log T_2)
+- id: gravity
+  revision: '1'
+  description: Solar units converted to cgs.
+  scope: DA epoch fit
+  symbols:
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+    logg:
+      latex: \log g_2
+      unit: dex
+      description: Log10 white dwarf surface gravity in cgs
+  latex: \log g_2=\log_{10}(G M_2/R_2^2)_{\rm cgs}
+- id: spectra
+  revision: '1'
+  description: Band-integrated primary blackbody and DA log surface photon flux interpolation within the grid.
+  scope: DA epoch fit
+  symbols:
+    t1:
+      latex: T_1
+      unit: K
+      description: Primary effective temperature
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    logg:
+      latex: \log g_2
+      unit: dex
+      description: Log10 white dwarf surface gravity in cgs
+    wd_G:
+      latex: S_{2G}
+      unit: photon flux
+      description: DA white dwarf G surface photon flux
+    wd_T:
+      latex: S_{2T}
+      unit: photon flux
+      description: DA white dwarf TESS surface photon flux
+    star_G:
+      latex: S_{1G}
+      unit: photon flux
+      description: Primary G surface photon flux
+    star_T:
+      latex: S_{1T}
+      unit: photon flux
+      description: Primary TESS surface photon flux
+  latex: S_{1b}=\mathcal B_b(T_1),\quad S_{2b}=\exp\mathcal I_b(T_2,\log g_2),\quad b\in\{G,T\}
+- id: gaia_ratio
+  revision: '1'
+  description: G companion to primary flux ratio
+  scope: DA epoch fit
+  symbols:
+    f_g:
+      latex: f_G
+      unit: '1'
+      description: G companion to primary flux ratio
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+    star_G:
+      latex: S_{1G}
+      unit: photon flux
+      description: Primary G surface photon flux
+    wd_G:
+      latex: S_{2G}
+      unit: photon flux
+      description: DA white dwarf G surface photon flux
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('f_g'), Mul(Pow(Symbol('r1'), Integer(-2)), Pow(Symbol('r2'), Integer(2)), Pow(Symbol('star_G'),
+      Integer(-1)), Symbol('wd_G')))
+- id: tess_ratio
+  revision: '1'
+  description: TESS companion to primary flux ratio
+  scope: DA epoch fit
+  symbols:
+    f_tess:
+      latex: f_T
+      unit: '1'
+      description: TESS companion to primary flux ratio
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+    star_T:
+      latex: S_{1T}
+      unit: photon flux
+      description: Primary TESS surface photon flux
+    wd_T:
+      latex: S_{2T}
+      unit: photon flux
+      description: DA white dwarf TESS surface photon flux
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('f_tess'), Mul(Pow(Symbol('r1'), Integer(-2)), Pow(Symbol('r2'), Integer(2)), Pow(Symbol('star_T'),
+      Integer(-1)), Symbol('wd_T')))
+- id: light_fraction
+  revision: '1'
+  description: G companion light fraction
+  scope: DA epoch fit
+  symbols:
+    beta_g:
+      latex: \beta_G
+      unit: '1'
+      description: G companion light fraction
+    f_g:
+      latex: f_G
+      unit: '1'
+      description: G companion to primary flux ratio
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('beta_g'), Mul(Symbol('f_g'), Pow(Add(Symbol('f_g'), Integer(1)), Integer(-1))))
+- id: dilute
+  revision: '1'
+  description: TESS total flux in primary units
+  scope: DA epoch fit
+  symbols:
+    dilution:
+      latex: D
+      unit: '1'
+      description: TESS total flux in primary units
+    f_tess:
+      latex: f_T
+      unit: '1'
+      description: TESS companion to primary flux ratio
+    third:
+      latex: l_3
+      unit: '1'
+      description: TESS third_light relative to binary flux
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('dilution'), Mul(Add(Symbol('f_tess'), Integer(1)), Add(Symbol('third'), Integer(1))))
+- id: full_eclipse
+  revision: '1'
+  description: Nominal full secondary eclipse depth before QLP scaling
+  scope: DA epoch fit
+  symbols:
+    depth:
+      latex: \delta_2
+      unit: ppm
+      description: Nominal full secondary eclipse depth before QLP scaling
+    dilution:
+      latex: D
+      unit: '1'
+      description: TESS total flux in primary units
+    f_tess:
+      latex: f_T
+      unit: '1'
+      description: TESS companion to primary flux ratio
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('depth'), Mul(Integer(1000000), Pow(Symbol('dilution'), Integer(-1)), Symbol('f_tess')))
+- id: linear_ld
+  revision: '1'
+  description: Linear limb-darkening coefficient
+  scope: DA epoch fit
+  symbols:
+    q1:
+      latex: q_1
+      unit: '1'
+      description: First triangular limb-darkening coordinate
+    q2:
+      latex: q_2
+      unit: '1'
+      description: Second triangular limb-darkening coordinate
+    u1:
+      latex: u_1
+      unit: '1'
+      description: Linear limb-darkening coefficient
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('u1'), Mul(Integer(2), Pow(Symbol('q1'), Rational(1, 2)), Symbol('q2')))
+- id: quadratic_ld
+  revision: '1'
+  description: Quadratic limb-darkening coefficient
+  scope: DA epoch fit
+  symbols:
+    q1:
+      latex: q_1
+      unit: '1'
+      description: First triangular limb-darkening coordinate
+    q2:
+      latex: q_2
+      unit: '1'
+      description: Second triangular limb-darkening coordinate
+    u2:
+      latex: u_2
+      unit: '1'
+      description: Quadratic limb-darkening coefficient
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('u2'), Add(Mul(Integer(-1), Integer(2), Pow(Symbol('q1'), Rational(1, 2)), Symbol('q2')),
+      Pow(Symbol('q1'), Rational(1, 2))))
+- id: photometry
+  revision: '1'
+  description: d is the quadratic limb-darkened blocked fraction at projected separation in primary radii. O is the occulted
+    fraction of a uniform WD. 15 Gauss nodes and order 40.
+  scope: DA epoch fit
+  symbols:
+    time:
+      latex: t
+      unit: d
+      description: Barycentric reception time in BTJD
+    exposure:
+      latex: \Delta t
+      unit: d
+      description: TESS exposure duration
+    x1:
+      latex: x_1
+      unit: au
+      description: Apparent primary barycentric position
+    x2:
+      latex: x_2
+      unit: au
+      description: Apparent companion barycentric position
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    u1:
+      latex: u_1
+      unit: '1'
+      description: Linear limb-darkening coefficient
+    u2:
+      latex: u_2
+      unit: '1'
+      description: Quadratic limb-darkening coefficient
+    f_tess:
+      latex: f_T
+      unit: '1'
+      description: TESS companion to primary flux ratio
+    dilution:
+      latex: D
+      unit: '1'
+      description: TESS total flux in primary units
+    curve:
+      latex: L
+      unit: '1'
+      description: Exposure-averaged unscaled relative light curve
+  latex: R_E^2=4GM_2|x_{1z}-x_{2z}|/c^2,\quad L=1+\left\langle D^{-1}\begin{cases}2d(R_E)-d(R_2)&x_{1z}>x_{2z}\\-f_T
+    O&\mathrm{otherwise}\end{cases}\right\rangle_{\Delta t}
+- id: qlp
+  revision: '1'
+  description: QLP has four separate log parameters for signal, error, red amplitude and timescale. PDCSAP uses zero
+    signal and error log scales and its own red terms.
+  scope: DA epoch fit
+  symbols:
+    curve:
+      latex: L
+      unit: '1'
+      description: Exposure-averaged unscaled relative light curve
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    err:
+      latex: \sigma
+      unit: '1'
+      description: TESS errors before any fitted rescaling
+    mu:
+      latex: \mu_T
+      unit: '1'
+      description: Photometric mean at the measured times
+    sigma:
+      latex: \sigma_T
+      unit: '1'
+      description: Photometric errors after instrument scaling
+    amp:
+      latex: A
+      unit: '1'
+      description: Per-instrument red noise amplitude
+    tau:
+      latex: \tau
+      unit: d
+      description: Per-instrument red noise timescale
+  latex: \mu_T=1+e^{b_s}(L-1),\quad \sigma_T=e^{b_e}\sigma,\quad (A,\tau)=\exp(b_A,b_\tau)
+- id: windows
+  revision: '1'
+  description: Independent windows with OU noise and integrated quadratic baseline. X has rows mu_T times (1, dt, dt
+    squared) in days from window centre.
+  scope: DA epoch fit
+  symbols:
+    time:
+      latex: t
+      unit: d
+      description: Barycentric reception time in BTJD
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    mu:
+      latex: \mu_T
+      unit: '1'
+      description: Photometric mean at the measured times
+    sigma:
+      latex: \sigma_T
+      unit: '1'
+      description: Photometric errors after instrument scaling
+    amp:
+      latex: A
+      unit: '1'
+      description: Per-instrument red noise amplitude
+    tau:
+      latex: \tau
+      unit: d
+      description: Per-instrument red noise timescale
+    y_phot:
+      latex: y_T
+      unit: '1'
+      description: One plus the binned relative TESS flux deviations
+    phot:
+      latex: \ell_T
+      unit: '1'
+      description: Sum of marginal event log likelihoods
+  latex: \ell_T=\sum_w\log\mathcal N(y_T;\mu_T,\mathrm{diag}(\sigma_T^2+j_T^2)+A^2e^{-|t_i-t_j|/\tau}+0.02^2XX^\top)_w
+- id: velocity
+  revision: '1'
+  description: Receding positive at primary emission time, converted to km/s.
+  scope: DA epoch fit
+  symbols:
+    time:
+      latex: t
+      unit: d
+      description: Barycentric reception time in BTJD
+    orbit:
+      latex: u
+      unit: '1'
+      description: Kepler position in units of semimajor axis, north, east, receding
+    gamma:
+      latex: \gamma
+      unit: km/s
+      description: Systemic radial velocity
+    a1:
+      latex: a_1
+      unit: au
+      description: Primary semimajor axis
+    rv_mean:
+      latex: \mu_R
+      unit: km/s
+      description: Primary radial velocity prediction
+  latex: \mu_R=\gamma+a_1\dot u_z(t_1)\,C_{\rm au/d}
+- id: spectroscopy
+  revision: '1'
+  description: Independent RVs with additive jitter exp(log_rv_jitter).
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    y_rv:
+      latex: y_R
+      unit: km/s
+      description: Measured radial velocities
+    rv_mean:
+      latex: \mu_R
+      unit: km/s
+      description: Primary radial velocity prediction
+    err_rv:
+      latex: \sigma_R
+      unit: km/s
+      description: Radial velocity errors
+    rv:
+      latex: \ell_R
+      unit: '1'
+      description: RV log likelihood
+  latex: \ell_R=\sum_i\log\mathcal N(y_{R,i};\mu_{R,i},\sigma_{R,i}^2+\exp(2b_R))
+- id: projection
+  revision: '1'
+  description: Evaluate on each AL scan for each inclination sign.
+  scope: DA epoch fit
+  symbols:
+    theta:
+      latex: \theta
+      unit: rad
+      description: Gaia scan angle
+    x1:
+      latex: x_1
+      unit: au
+      description: Apparent primary barycentric position
+    x2:
+      latex: x_2
+      unit: au
+      description: Apparent companion barycentric position
+    proj1:
+      latex: s_1
+      unit: '1'
+      description: Primary AL projection divided by one au
+    proj2:
+      latex: s_2
+      unit: '1'
+      description: Companion AL projection divided by one au
+  latex: s_j=(x_{j,N}\cos\theta+x_{j,E}\sin\theta)/(1\,\mathrm{au})
+- id: photocentre
+  revision: '1'
+  description: Orbital part of the along-scan photocentre
+  scope: DA epoch fit
+  symbols:
+    al_orbit:
+      latex: o
+      unit: mas
+      description: Orbital part of the along-scan photocentre
+    beta_g:
+      latex: \beta_G
+      unit: '1'
+      description: G companion light fraction
+    parallax:
+      latex: \varpi
+      unit: mas
+      description: True parallax
+    proj1:
+      latex: s_1
+      unit: '1'
+      description: Primary AL projection divided by one au
+    proj2:
+      latex: s_2
+      unit: '1'
+      description: Companion AL projection divided by one au
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('al_orbit'), Mul(Symbol('parallax'), Add(Mul(Symbol('beta_g'), Symbol('proj2')), Mul(Symbol('proj1'),
+      Add(Integer(1), Mul(Integer(-1), Symbol('beta_g')))))))
+- id: astrometric_mean
+  revision: '1'
+  description: Along-scan prediction per inclination sign
+  scope: DA epoch fit
+  symbols:
+    al_mean:
+      latex: \mu_A
+      unit: mas
+      description: Along-scan prediction per inclination sign
+    al_orbit:
+      latex: o
+      unit: mas
+      description: Orbital part of the along-scan photocentre
+    parallax:
+      latex: \varpi
+      unit: mas
+      description: True parallax
+    pf:
+      latex: f_\pi
+      unit: '1'
+      description: Parallax factor along scan
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('al_mean'), Add(Symbol('al_orbit'), Mul(Symbol('parallax'), Symbol('pf'))))
+- id: epochs
+  revision: '1'
+  description: White and common-transit jitter. H integrates two position and two proper motion corrections, colour and
+    parallax bias (0.02 mas). No catalogue orbital term.
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    al_mean:
+      latex: \mu_A
+      unit: mas
+      description: Along-scan prediction per inclination sign
+    err_al:
+      latex: \sigma_A
+      unit: mas
+      description: Along-scan uncertainties
+    design:
+      latex: H
+      unit: mas
+      description: Prior-scaled nuisance design at the astrometric epochs
+    y_al:
+      latex: y_A
+      unit: mas
+      description: Gaia CCD AL minus proper motion origin and mean bias terms
+    lp:
+      latex: \ell_+
+      unit: '1'
+      description: Marginal Gaia log likelihood for positive cos i
+    lm:
+      latex: \ell_-
+      unit: '1'
+      description: Marginal Gaia log likelihood for negative cos i
+  latex: \ell_\pm=\log\mathcal N(y_A;\mu_A(\pm|\cos i|),\mathrm{diag}(\sigma_A^2+j_w^2)+j_c^2\,{\bf 1}_{\rm same\ transit}+HH^\top)
+- id: inclination
+  revision: '1'
+  description: Inclination-averaged Gaia log likelihood
+  scope: DA epoch fit
+  symbols:
+    al:
+      latex: \ell_A
+      unit: '1'
+      description: Inclination-averaged Gaia log likelihood
+    lm:
+      latex: \ell_-
+      unit: '1'
+      description: Marginal Gaia log likelihood for negative cos i
+    lp:
+      latex: \ell_+
+      unit: '1'
+      description: Marginal Gaia log likelihood for positive cos i
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('al'), log(Add(Mul(Rational(1, 2), exp(Symbol('lm'))), Mul(Rational(1, 2), exp(Symbol('lp'))))))
+- id: prior5
+  revision: '1'
+  description: Independent primary Gaussians from the input manifest. g(b,s)=b-0.5(exp(b)/s)^2 for log RV, photometric,
+    red, white AL and transit AL amplitudes with scales 1, .001, .002, .1 and .1. Other coordinates flat within fit bounds.
+    QLP adds a half-normal red amplitude and two Gaussian log scales.
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    m1:
+      latex: M_1
+      unit: M_sun
+      description: Primary mass
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    t1:
+      latex: T_1
+      unit: K
+      description: Primary effective temperature
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    third:
+      latex: l_3
+      unit: '1'
+      description: TESS third_light relative to binary flux
+    prior:
+      latex: \ell_p
+      unit: '1'
+      description: Bounded-coordinate log prior up to a constant
+  latex: \ell_p=-\tfrac12\sum_{v=M_1,R_1,T_1}[(v-\bar v)/s_v]^2-\tfrac12(l_3/0.03)^2-\log T_2+\sum_i g(b_i,s_i)+g(b_{A,Q},0.003)-(b_e^2+b_s^2)/(2\cdot0.1^2)
+- id: posterior
+  revision: '1'
+  description: Unnormalized posterior log density in bounded coordinates
+  scope: DA epoch fit
+  symbols:
+    al:
+      latex: \ell_A
+      unit: '1'
+      description: Inclination-averaged Gaia log likelihood
+    logpost:
+      latex: \ell
+      unit: '1'
+      description: Unnormalized posterior log density in bounded coordinates
+    phot:
+      latex: \ell_T
+      unit: '1'
+      description: Sum of marginal event log likelihoods
+    prior:
+      latex: \ell_p
+      unit: '1'
+      description: Bounded-coordinate log prior up to a constant
+    rv:
+      latex: \ell_R
+      unit: '1'
+      description: RV log likelihood
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('logpost'), Add(Symbol('al'), Symbol('phot'), Symbol('prior'), Symbol('rv')))
+- id: potential
+  revision: '1'
+  description: NUTS potential in unconstrained coordinates
+  scope: DA epoch fit
+  symbols:
+    U:
+      latex: U
+      unit: '1'
+      description: NUTS potential in unconstrained coordinates
+    jac:
+      latex: J
+      unit: '1'
+      description: Log absolute determinant of the unconstrained-to-bounded transform
+    logpost:
+      latex: \ell
+      unit: '1'
+      description: Unnormalized posterior log density in bounded coordinates
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('U'), Add(Mul(Integer(-1), Symbol('jac')), Mul(Integer(-1), Symbol('logpost'))))
+- id: radius6
+  revision: '1'
+  description: Thick-H cooling tracks, log radius first in log temperature then in mass. Extended grid to 1.30 solar
+    masses.
+  scope: DA epoch fit
+  symbols:
+    m2:
+      latex: M_2
+      unit: M_sun
+      description: White dwarf mass
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    r2:
+      latex: R_2
+      unit: R_sun
+      description: White dwarf radius
+  latex: R_2=\exp\mathcal I_{M,\log T}(\log R_{\rm CO,H};M_2,\log T_2)
+- id: pdcsap
+  revision: '1'
+  description: PDCSAP only. Shared red amplitude and timescale across windows.
+  scope: DA epoch fit
+  symbols:
+    curve:
+      latex: L
+      unit: '1'
+      description: Exposure-averaged unscaled relative light curve
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    err:
+      latex: \sigma
+      unit: '1'
+      description: TESS errors before any fitted rescaling
+    mu:
+      latex: \mu_T
+      unit: '1'
+      description: Photometric mean at the measured times
+    sigma:
+      latex: \sigma_T
+      unit: '1'
+      description: Photometric errors after instrument scaling
+    amp:
+      latex: A
+      unit: '1'
+      description: Per-instrument red noise amplitude
+    tau:
+      latex: \tau
+      unit: d
+      description: Per-instrument red noise timescale
+  latex: \mu_T=L,\quad\sigma_T=\sigma,\quad(A,\tau)=\exp(b_A,b_\tau)
+- id: prior6
+  revision: '1'
+  description: Independent primary Gaussians from the input manifest. g(b,s)=b-0.5(exp(b)/s)^2 for log RV, photometric,
+    red, white AL and transit AL amplitudes with scales 1, .001, .002, .1 and .1. Other coordinates flat within fit bounds.
+    No QLP terms.
+  scope: DA epoch fit
+  symbols:
+    p:
+      latex: p
+      unit: mixed
+      description: Bounded parameter dictionary in fit_definition.json coordinates
+    m1:
+      latex: M_1
+      unit: M_sun
+      description: Primary mass
+    r1:
+      latex: R_1
+      unit: R_sun
+      description: Primary radius
+    t1:
+      latex: T_1
+      unit: K
+      description: Primary effective temperature
+    t2:
+      latex: T_2
+      unit: K
+      description: White dwarf effective temperature
+    third:
+      latex: l_3
+      unit: '1'
+      description: TESS third_light relative to binary flux
+    prior:
+      latex: \ell_p
+      unit: '1'
+      description: Bounded-coordinate log prior up to a constant
+  latex: \ell_p=-\tfrac12\sum_{v=M_1,R_1,T_1}[(v-\bar v)/s_v]^2-\tfrac12(l_3/0.03)^2-\log T_2+\sum_i g(b_i,s_i)
+follow_ups:
+- id: slb5_epoch_da_external_test
+  target_kind: assessment
+  target: slb5_epoch_da_adequacy
+  action: Confront SLB5 predictions with independent observations and assess sensitivity to the adopted atmosphere and
+    cooling tracks.
+  completion: A separate physical assessment documents the independent data, comparison and applicability limits.
+- id: slb6_epoch_da_external_test
+  target_kind: assessment
+  target: slb6_epoch_da_adequacy
+  action: Confront SLB6 predictions with independent observations and assess sensitivity to the adopted atmosphere and
+    cooling tracks.
+  completion: A separate physical assessment documents the independent data, comparison and applicability limits.

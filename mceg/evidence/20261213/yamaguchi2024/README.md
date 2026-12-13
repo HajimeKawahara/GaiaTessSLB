@@ -6,7 +6,7 @@ an orbit for 14, up from four in DR3. Twelve still lack a published NSS orbit.
 Absence of an orbit leaves the lensing geometry open.
 
 [All candidates and derived quantities](candidates.csv) · [Individual Gaia solutions](orbits.csv) ·
-[Input hashes and phase measurements](evidence.json) · [Reproduction code](compare.py)
+[Input hashes and phase measurements](evidence.json) · [Reproduction code](../../../../scripts/followup/yamaguchi2024.py)
 
 ## What changed with DR4
 
@@ -152,7 +152,7 @@ Soup 4, Matplotlib and curl. The script reuses files in its cache and fetches
 missing inputs. The second path must be new.
 
 ```bash
-python mceg/evidence/20261213/yamaguchi2024/compare.py \
+python scripts/followup/yamaguchi2024.py \
   results/followup/yamaguchi_dr4_cache results/followup/yamaguchi_dr4_check
 ```
 

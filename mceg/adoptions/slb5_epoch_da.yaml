@@ -1,0 +1,62 @@
+format: mceg-adoption-v1
+id: slb5_epoch_da
+scope: SLB5 adopted DA epoch fit in results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA
+contract: mceg/contracts/epoch_wd.yaml
+model:
+  id: slb5_epoch_da
+  revision: '1'
+assessment:
+  id: slb5_epoch_da_interfaces
+  sha256: 5cccacfe03cef3effc78959d5a740981a34cb58f31748d7ea4a993b82d05503c
+connections:
+- id: primary_orbit
+  relations:
+  - kepler_scale
+  - mass_fraction
+  - primary_axis
+  expected:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('a1'), Mul(Rational(1, 2), Pow(Integer(2), Rational(1, 3)), Pow(pi, Rational(-2, 3)),
+      Symbol('m2'), Pow(Mul(Symbol('GM'), Pow(Symbol('period'), Integer(2)), Add(Symbol('m1'), Symbol('m2'))), Rational(1,
+      3)), Pow(Add(Symbol('m1'), Symbol('m2')), Integer(-1))))
+- id: g_light_to_orbit
+  relations:
+  - gaia_ratio
+  - light_fraction
+  - photocentre
+  expected:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('al_orbit'), Mul(Symbol('parallax'), Pow(Add(Mul(Pow(Symbol('r1'), Integer(2)), Symbol('star_G')),
+      Mul(Pow(Symbol('r2'), Integer(2)), Symbol('wd_G'))), Integer(-1)), Add(Mul(Symbol('proj1'), Pow(Symbol('r1'), Integer(2)),
+      Symbol('star_G')), Mul(Symbol('proj2'), Pow(Symbol('r2'), Integer(2)), Symbol('wd_G')))))
+- id: orbital_and_annual
+  relations:
+  - gaia_ratio
+  - light_fraction
+  - photocentre
+  - astrometric_mean
+  expected:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('al_mean'), Add(Mul(Symbol('parallax'), Symbol('pf')), Mul(Symbol('parallax'), Pow(Add(Mul(Pow(Symbol('r1'),
+      Integer(2)), Symbol('star_G')), Mul(Pow(Symbol('r2'), Integer(2)), Symbol('wd_G'))), Integer(-1)), Add(Mul(Symbol('proj1'),
+      Pow(Symbol('r1'), Integer(2)), Symbol('star_G')), Mul(Symbol('proj2'), Pow(Symbol('r2'), Integer(2)), Symbol('wd_G'))))))
+- id: tess_full_depth
+  relations:
+  - tess_ratio
+  - dilute
+  - full_eclipse
+  expected:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('depth'), Mul(Integer(1000000), Pow(Symbol('r2'), Integer(2)), Symbol('wd_T'), Pow(Add(Symbol('third'),
+      Integer(1)), Integer(-1)), Pow(Add(Mul(Pow(Symbol('r1'), Integer(2)), Symbol('star_T')), Mul(Pow(Symbol('r2'),
+      Integer(2)), Symbol('wd_T'))), Integer(-1))))
+- id: inclination_to_potential
+  relations:
+  - inclination
+  - posterior
+  - potential
+  expected:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('U'), Add(Mul(Integer(-1), Symbol('jac')), Mul(Integer(-1), Symbol('phot')), Mul(Integer(-1),
+      Symbol('prior')), Mul(Integer(-1), Symbol('rv')), Mul(Integer(-1), log(Add(Mul(Rational(1, 2), exp(Symbol('lm'))),
+      Mul(Rational(1, 2), exp(Symbol('lp'))))))))

@@ -8,9 +8,25 @@ subsequent adoption is identified here without rewriting earlier evidence.
 Model Contracts and Evidence Graphs ([MCEG](https://github.com/HajimeKawahara/mceg))
 links model claims, assumptions and applicability limits to evidence and scoped
 assessments, so people and AI assistants can trace and resume an investigation.
-Our current contracts use **schema version 0.6**; the reader implementation is
-pinned in [requirements.txt](requirements.txt). Numerical checks and physical
-validation have distinct scopes; a recorded decision does not establish support.
+The current contracts use **schema version 0.6**. The [pinned reader](requirements.txt)
+checks the adopted model snapshots and SymPy connections. A numerical check
+has its own scope and does not establish physical validation.
+
+## Adopted physical and statistical models
+
+For the joint fits in Figure 2 and Table 1, start with the
+[model guide and verification commands](adoptions/README.md). The
+[epoch DA contract](contracts/epoch_wd.yaml) describes the shared orbit,
+TESS, RV and Gaia predictions, likelihoods, priors and sampling transform.
+
+| Model revision | Adopted fit | Replay of the four chains |
+| --- | --- | --- |
+| [slb5_epoch_da@1](adoptions/slb5_epoch_da.yaml) | SLB5 full DA including QLP | [SLB5 residuals](evidence/20261213/epoch_wd/slb5_epoch_da.json) |
+| [slb6_epoch_da@1](adoptions/slb6_epoch_da.yaml) | SLB6 primary and secondary DA | [SLB6 residuals](evidence/20261213/epoch_wd/slb6_epoch_da.json) |
+
+The [adoption records](adoptions/) pin each fit to its own implementation,
+observations, saved posterior, model and numerical review. For questions
+about the current fits, use these selections before the older contracts.
 
 ## Current primary analyses
 
@@ -104,11 +120,13 @@ documents the separately plotted literature age range and its citations.
 
 ## Record scope
 
-The fit records are evidence indexes, not new formal MCEG
-physical-adequacy assessments. Their adoption does not transfer support from
-the older SLB5 catalogue-summary contract. WD radii remain conditional on the
-cooling relation; SLB6's WD and dark-companion fits do not independently settle
-companion identity. Pixel injections do not calibrate unresolved blending or
+The December 8 fit records remain evidence indexes. The December 13 contract
+adds separate numerical and physical assessments for the two adopted DA fits.
+Only the selected numerical interfaces at the checked draws have support.
+Physical adequacy remains `unknown` for both systems. The older SLB5
+catalogue-summary contract retains its original scope. WD radii depend on
+the cooling relation. SLB6's WD and dark-companion fits do not independently
+settle companion identity. Pixel injections do not calibrate unresolved blending or
 PRF-model errors.
 
 - [SLB6 follow-up contract](contracts/tic382044802_followup.yaml): numerical
@@ -144,15 +162,16 @@ posteriors are preserved.
 The [pre-reorganization index](history/pre_reorganization_20261208/README.md)
 contains the former repository/model READMEs, search logs, exact source-layout
 snapshot and path mapping. Historical source hashes refer to that layout.
-Use the pinned MCEG commit, not just its package version string:
+Use the [historical MCEG pin](requirements-historical.txt) for the archived
+checks. The package version alone does not identify the implementation.
 
 ```bash
-python3.12 -m venv .venv-mceg
-.venv-mceg/bin/python -m pip install -r mceg/requirements.txt
-.venv-mceg/bin/python -m scripts.history /tmp/gaiatessslb-historical
-.venv-mceg/bin/mceg check mceg/contracts/joint_slb_jax.yaml \
+python3.12 -m venv .venv-mceg-history
+.venv-mceg-history/bin/python -m pip install -r mceg/requirements-historical.txt
+.venv-mceg-history/bin/python -m scripts.history /tmp/gaiatessslb-historical
+.venv-mceg-history/bin/mceg check mceg/contracts/joint_slb_jax.yaml \
   --assessment production_diagnostics_review --root /tmp/gaiatessslb-historical --json
-.venv-mceg/bin/mceg check mceg/contracts/tic382044802_followup.yaml \
+.venv-mceg-history/bin/mceg check mceg/contracts/tic382044802_followup.yaml \
   --decision followup_interpretation --root /tmp/gaiatessslb-historical --json
 ```
 
@@ -193,12 +212,14 @@ under the recorded priorities. The 203 sources without usable photometry and
 census update adds no detection-completeness, occurrence-rate, or physical
 absence claim; the dated evidence and decision ledgers remain unchanged.
 
-Recompute the counts and verify input hashes using the Python standard library:
+The current verifier checks the [archived verifier bytes](../scripts/search/archive/check_manuscript_search_selections_20261210.py.txt)
+against the original hash. Recompute the counts and verify the inputs with
+the Python standard library.
 
 ```bash
-python mceg/evidence/20261210/check_manuscript_search_selections.py
+python scripts/search/check_manuscript_search_selections.py
 # Also verify the pinned manuscript commit in an available doc_SLB6 checkout:
-python mceg/evidence/20261210/check_manuscript_search_selections.py --manuscript-repo /path/to/doc_SLB6
+python scripts/search/check_manuscript_search_selections.py --manuscript-repo /path/to/doc_SLB6
 ```
 
 ## Remaining survey parent (candidate triage, 2026-12-10)

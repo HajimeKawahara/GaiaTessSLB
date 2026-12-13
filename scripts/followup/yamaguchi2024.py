@@ -14,8 +14,8 @@ from bs4 import BeautifulSoup
 import numpy as np
 from scipy.optimize import least_squares
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = Path(__file__).resolve().parents[2]
+HERE = ROOT / "mceg/evidence/20261213/yamaguchi2024"
 PAPER = "https://arxiv.org/html/2410.13939v2"
 TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
 MAST = "https://mast.stsci.edu/api/v0.1/Download/file"

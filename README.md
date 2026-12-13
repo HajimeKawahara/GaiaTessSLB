@@ -82,6 +82,9 @@ JAX_PLATFORMS=cpu .venv-figures/bin/python -m scripts.figures.pointwise_medians 
 The code and retained reproducibility products are planned for public release
 at manuscript submission. [MCEG](mceg/README.md) records the model assumptions,
 evidence, analysis decisions, and their limitations using schema version 0.6.
+The [SLB5 and SLB6 model guide](mceg/adoptions/README.md) connects the
+adopted physical and statistical equations to the saved fits. It includes
+SymPy checks and a CPU replay of selected posterior draws.
 
 ## WD cooling ages
 

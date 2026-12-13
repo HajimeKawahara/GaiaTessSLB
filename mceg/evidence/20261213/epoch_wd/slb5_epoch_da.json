@@ -1,0 +1,66 @@
+{
+  "model": "slb5_epoch_da",
+  "case": "full_DA",
+  "jax": "0.10.0",
+  "platform": "cpu",
+  "x64": true,
+  "sympy": "1.14.0",
+  "samples": "results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz",
+  "sha256": "dd6b3237de6c8db0d029c7b9ed4ca83955bb472e79f9e5243d86a52fe221d230",
+  "sample_shape": [
+    4,
+    2750,
+    26
+  ],
+  "last_draw_index_zero_based": 2749,
+  "chains": 4,
+  "al_ccds_per_sign_per_chain": 660,
+  "cosi_signs": [
+    1,
+    -1
+  ],
+  "saved_preflight_checks": 12,
+  "identities": [
+    "primary_orbit",
+    "g_light_to_orbit",
+    "orbital_and_annual",
+    "tess_full_depth",
+    "inclination_to_potential"
+  ],
+  "tolerance": {
+    "axis_au": 1e-12,
+    "fraction_g": 1e-12,
+    "ratio_g": 1e-12,
+    "ratio_tess": 1e-12,
+    "orbit_mas": 1e-12,
+    "depth_ppm": 1e-08,
+    "inclination_loglike": 1e-08,
+    "potential": 1e-08,
+    "saved_potential": 1e-08
+  },
+  "max_absolute_error": {
+    "axis_au": 2.7755575615628914e-17,
+    "fraction_g": 1.0842021724855044e-19,
+    "ratio_g": 1.0842021724855044e-19,
+    "ratio_tess": 1.0842021724855044e-19,
+    "orbit_mas": 4.440892098500626e-16,
+    "depth_ppm": 1.7053025658242404e-13,
+    "inclination_loglike": 0.0,
+    "potential": 3.637978807091713e-12,
+    "saved_potential": 6.912159733474255e-11
+  },
+  "wrong_band_max_error_mas": 0.0007342265964267458,
+  "model_pin": {
+    "id": "slb5_epoch_da",
+    "revision": "1",
+    "sha256": "23f0a5ae6f0be46fc87aecffe3ebb094bb5ce2369cfb91d773a121747dd1d3e6"
+  },
+  "source_sha256": {
+    "scripts/model_records/cases.py": "cd0a4a3c0dba5d6f2b94d6cba2369186fe6cdfa11fdc559c4c37650377f7e28b",
+    "scripts/model_records/sample.py": "34d4483b1924b5c9540e4c6c954fff898abb0e209d82130926a6db21d5e5a810",
+    "scripts/model_records/__init__.py": "98137c0f977171377fb8e6d52e7bae99e4b358164c8ef50921eeaf0225e3ff11",
+    "scripts/model_records/definitions.py": "3634212e99698f0308d9adadf855cb0a031bb65340e55567b0283780b8ef423f",
+    "scripts/model_records/verification.py": "a49e3605b240e2d8a5d24d6194a13f6a5289ae769e73df1c575d770dcba8e10e",
+    "scripts/model_records/generate.py": "b9af439e718745a76998550f52aa3592531362d9fc5a5b99abd4cafd42b5358e"
+  }
+}

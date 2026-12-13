@@ -1,0 +1,66 @@
+{
+  "model": "slb6_epoch_da",
+  "case": "slb6_primary_secondary_DA",
+  "jax": "0.10.0",
+  "platform": "cpu",
+  "x64": true,
+  "sympy": "1.14.0",
+  "samples": "results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz",
+  "sha256": "139fa3ed2f4da98057884febcb5cfcd803349e14cf3d1e4a5ee47c0c0b3571ee",
+  "sample_shape": [
+    4,
+    2000,
+    22
+  ],
+  "last_draw_index_zero_based": 1999,
+  "chains": 4,
+  "al_ccds_per_sign_per_chain": 681,
+  "cosi_signs": [
+    1,
+    -1
+  ],
+  "saved_preflight_checks": 26,
+  "identities": [
+    "primary_orbit",
+    "g_light_to_orbit",
+    "orbital_and_annual",
+    "tess_full_depth",
+    "inclination_to_potential"
+  ],
+  "tolerance": {
+    "axis_au": 1e-12,
+    "fraction_g": 1e-12,
+    "ratio_g": 1e-12,
+    "ratio_tess": 1e-12,
+    "orbit_mas": 1e-12,
+    "depth_ppm": 1e-08,
+    "inclination_loglike": 1e-08,
+    "potential": 1e-08,
+    "saved_potential": 1e-08
+  },
+  "max_absolute_error": {
+    "axis_au": 2.7755575615628914e-17,
+    "fraction_g": 2.710505431213761e-20,
+    "ratio_g": 2.710505431213761e-20,
+    "ratio_tess": 1.3552527156068805e-20,
+    "orbit_mas": 1.1102230246251565e-16,
+    "depth_ppm": 2.842170943040401e-14,
+    "inclination_loglike": 0.0,
+    "potential": 2.9103830456733704e-11,
+    "saved_potential": 2.9103830456733704e-11
+  },
+  "wrong_band_max_error_mas": 5.37538253062575e-05,
+  "model_pin": {
+    "id": "slb6_epoch_da",
+    "revision": "1",
+    "sha256": "e52b896dda063b218c7442241314335cfc030a9c8f0daa31024ddd130a241301"
+  },
+  "source_sha256": {
+    "scripts/model_records/cases.py": "cd0a4a3c0dba5d6f2b94d6cba2369186fe6cdfa11fdc559c4c37650377f7e28b",
+    "scripts/model_records/sample.py": "34d4483b1924b5c9540e4c6c954fff898abb0e209d82130926a6db21d5e5a810",
+    "scripts/model_records/__init__.py": "98137c0f977171377fb8e6d52e7bae99e4b358164c8ef50921eeaf0225e3ff11",
+    "scripts/model_records/definitions.py": "3634212e99698f0308d9adadf855cb0a031bb65340e55567b0283780b8ef423f",
+    "scripts/model_records/verification.py": "a49e3605b240e2d8a5d24d6194a13f6a5289ae769e73df1c575d770dcba8e10e",
+    "scripts/model_records/generate.py": "b9af439e718745a76998550f52aa3592531362d9fc5a5b99abd4cafd42b5358e"
+  }
+}

@@ -20,3 +20,11 @@
 /data/** -text -whitespace
 /results/** -text -whitespace
 /mceg/history/** -whitespace
+
+# Preserve source bytes pinned by the epoch model and selection records.
+/scripts/search/archive/*.py.txt -text
+/scripts/model_records/*.py text eol=lf
+/slb5_epochs/*.py text eol=lf
+/slc6/*.py text eol=lf
+/joint_slb/*.py text eol=lf
+/scripts/fitting/run_slb6_secondary.py text eol=lf
