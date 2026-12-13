@@ -85,6 +85,9 @@ evidence, analysis decisions, and their limitations using schema version 0.6.
 The [SLB5 and SLB6 model guide](mceg/adoptions/README.md) connects the
 adopted physical and statistical equations to the saved fits. It includes
 SymPy checks and a CPU replay of selected posterior draws.
+The [tracking record](mceg/tracking.yaml) lists the current and superseded
+fits. The [CI workflow](.github/workflows/model-records.yml) checks model
+coverage and the selected manuscript inputs.
 
 ## WD cooling ages
 

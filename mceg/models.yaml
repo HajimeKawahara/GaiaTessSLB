@@ -1,0 +1,425 @@
+inventory_version: '0.1'
+scope: Joint orbital fits for Figure 2 and Table 1. Includes shared physics, fitting and figure selection code. Separate
+  pixel, SED, age, search and follow-up analyses are outside this inventory.
+source_roots:
+- joint_slb
+- slb5_epochs
+- slc6
+- scripts/fitting
+- scripts/figures
+- results/full_sample/candidate_272090787/epoch_refit_20261208/old_BB/fit_definition.json
+- results/compact_pilot_20261207/tic382044802/joint_primary_epochs/fit_definition.json
+- results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_snapshot/fit_definition.json
+- results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/fit_definition.json
+- results/runs/slb6_secondary_DA_v2_20261208/fit_definition.json
+- results/runs/slb6_secondary_DA_v3_20261208/fit_definition.json
+contract_roots:
+- mceg/contracts/epoch_wd.yaml
+- mceg/contracts/joint_slb.yaml
+- mceg/contracts/joint_slb_jax.yaml
+files:
+  joint_slb/__init__.py:
+    sha256: 35efcb1b1e229e1156336fda93f92812afe29bc6d0cd244dd8ff7564d84ceb1e
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  joint_slb/analyze_nuts.py:
+    sha256: 6af7e951ffc487964ba6a9aba805ad3cfc60f7c12f239666f1b15b84d163869c
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  joint_slb/check_w3.py:
+    sha256: 4bf1debb24f7a68ecba93ed3b07eded8515aa038cb0cedc6ff53c097b5ee1bd8
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  joint_slb/compare_zenodo.py:
+    sha256: 1bba8eaafe55d9962e1e9ca320d5e61d07402c36442f20111b813a7d8fedc47d
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  joint_slb/data.py:
+    sha256: 0bf085da7369944516898b87f9962dc3386a39c4e96ce66e0655175a9d622de2
+    role: model
+    note: Native TESS data, binning and stellar inputs.
+  joint_slb/fit.py:
+    sha256: 376a69597077469ac8e5e1dc430ad3478fc0b0c277b5cf3e60c3fa2bc0cc231f
+    role: model
+    note: Original bounded fit parameters and NumPy likelihood.
+  joint_slb/jax_fit.py:
+    sha256: d788fefb03e8fdce8caa56ee3be3719fefda818318ae79576f2549b6508bf5ef
+    role: model
+    note: Marginal Gaussian event likelihood and OU interface.
+  joint_slb/jax_model.py:
+    sha256: 956d3798bf19113e7b089fa40d83a2b9ff85ede4fc0e15e6b88310e54e2bb909
+    role: model
+    note: Keplerian orbit, finite light travel time and lensing routines.
+  joint_slb/model.py:
+    sha256: b48e38dd0eec61bb594b221db10b2ccbece3cd90279667d2b9ccbd4ce03d54eb
+    role: model
+    note: Orbital conventions and constants shared with the NumPy reference.
+  joint_slb/plot_pulsedip.py:
+    sha256: 1e4a8000f988bf657c64efc36c378353386f1de03b2111bcd9c7305ca726d431
+    role: support
+    note: Figure generation from retained analysis products.
+  joint_slb/test_jax_likelihood.py:
+    sha256: ecc091990fc6a9da7419471a77482e5e7100ee712c47edf6b5969222348d2c00
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  joint_slb/test_jax_model.py:
+    sha256: b8cc844ac4509324401f516fabc4211e5bd172ea6e8f2a0a56229f75df27bdfa
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  joint_slb/test_likelihood.py:
+    sha256: 567899c13c8f0a7eec0261b23f8f2c3e945125fe92fd8e2c0a7d122a83074322
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  joint_slb/test_model.py:
+    sha256: b8a755d437c416fdcab9a01aba2e51bd765178a2df397e0508637f68fb1408ed
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  joint_slb/wd.py:
+    sha256: a98dda45b5fe002c5d9b718ff591e40a88e99e245a18298365cd11fc9928de3b
+    role: model
+    note: WD cooling tracks and passband definitions.
+  results/compact_pilot_20261207/tic382044802/joint_primary_epochs/fit_definition.json:
+    sha256: f3407d0044a3cf2b1d5ee64a2573b33c453ae460bfff0001381283116d3cc620
+    role: support
+    note: Historical SLB6 primary-only fit or its frozen snapshot.
+  ? results/compact_pilot_20261207/tic382044802/joint_primary_epochs/nuts_gpu_primary_epochs_final_snapshot/fit_definition.json
+  : sha256: f3407d0044a3cf2b1d5ee64a2573b33c453ae460bfff0001381283116d3cc620
+    role: support
+    note: Historical SLB6 primary-only fit or its frozen snapshot.
+  results/compact_pilot_20261207/tic382044802/joint_primary_epochs_ns/fit_definition.json:
+    sha256: aaf8237f9ecd1606c92ba1a114e00e2491c001449fdfaa79107311d0c93be6fc
+    role: support
+    note: Historical SLB6 NS limit outside the WD table selection.
+  results/full_sample/candidate_272090787/epoch_refit_20261208/old_BB/fit_definition.json:
+    sha256: 36219fe9c94b688142adc6fdfb44b5066f926d66dbe95209e2970a0b7b55f757
+    role: support
+    note: Comparison only. Earlier blackbody spectrum for SLB5.
+  results/runs/slb6_secondary_DA_v2_20261208/fit_definition.json:
+    sha256: fc2bf150c2f765586becd2cfaf756b00c1de5d386428c70a0a77475863fe8912
+    role: support
+    note: Earlier SLB6 secondary DA run replaced by v4.
+  results/runs/slb6_secondary_DA_v3_20261208/fit_definition.json:
+    sha256: 3501f23836bc1b71a740688188a70c2216192742d63ead84e3c99e9b2250458c
+    role: support
+    note: Earlier SLB6 secondary DA run replaced by v4.
+  scripts/figures/__init__.py:
+    sha256: 31f6d41cec73f7f8400b540040c02ca254b37d57aef02c51c6e09dfe1857f170
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  scripts/figures/export_kemasuda_isochrones.py:
+    sha256: 2fe63fb1694cb950e8cb69c6d9a53b40751f56c4d6e3b08b738d21e106ba0883
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/period_mass.py:
+    sha256: 18926d8ca55571e4bad20e0e904a9c2dbdab8abbb9d128f95d90c94d609aa402
+    role: support
+    note: Selects the adopted posterior runs for Figure 5.
+  scripts/figures/plot_382044802_pixel_field.py:
+    sha256: 09af312e8066c6d0fa52a289d40514d9b79dead193bc46b57f6eb1f744dc9674
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/plot_slc6_orbit_inset.py:
+    sha256: 5b8887daae74972b8adcc6751a71722cd02cfe997b2049afa416123897c28331
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/plot_slc6_period_mass.py:
+    sha256: c18e7e4d2babaf443235b187dff9bf92be667b8158b7b056c2993aa7768b11a1
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/plot_slc6_pulsedip.py:
+    sha256: 3ca3212873aa1a22da037b219769fbaf15b5cf56e3329ee26293e7154a5be6d0
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/plot_wdms_period_mass.py:
+    sha256: 0f89cbf5d02b669f3d054ac79dae36fa7740a931d27f75f61cbaa8d24cbf5513
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/pointwise_medians.py:
+    sha256: 423ad5d9c165f83de020283fd00278a10c0bb4fa4d3bd80c92272d8541803429
+    role: support
+    note: Selects the two DA posterior runs for Figure 2.
+  scripts/figures/reproduce.py:
+    sha256: 6e5953ab8dd9719bea4c9f20d2c46a90e79ecd0449cac1d5b736e70aa2780ca6
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/run_results.sh:
+    sha256: cca9cb580684b24bda0165a51575c64e8fa8cdb3affd8253b00ff11a1ca58a74
+    role: support
+    note: Execution settings for the retained entry points.
+  scripts/figures/slb5_manuscript.py:
+    sha256: ad326546733e4f9ddbb5b19f83bd6151177d08e4db4ddf5539e72ab13a3fc7c7
+    role: support
+    note: Builds the SLB5 manuscript panel from the saved full DA posterior.
+  scripts/figures/slb5_orbit_inset.py:
+    sha256: 0c72c45db970bed8ed4b4ab0546aed2c782effadf3016f4e119657441b9ae500
+    role: support
+    note: Figure generation from retained analysis products.
+  scripts/figures/slb6_secondary.py:
+    sha256: 49fea5578e99d466e6ff57f09e96f5d451f276e4ad95be8b664e336e882172ec
+    role: support
+    note: Builds the SLB6 manuscript panel from the saved secondary DA posterior.
+  scripts/figures/table1.py:
+    sha256: 54e12be7a30737e50ff29e48069e27cae8a4005995b9eaf16f90226651d5d07d
+    role: support
+    note: Selects the retained posterior summaries for the table and archived NS column.
+  scripts/fitting/README.md:
+    sha256: e7fbfb4b4807361aaf4f1225f06c73792c73d665462291104bf3115b83a7a159
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  scripts/fitting/__init__.py:
+    sha256: 31f6d41cec73f7f8400b540040c02ca254b37d57aef02c51c6e09dfe1857f170
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  scripts/fitting/analyze.py:
+    sha256: ad94ecf62ec978d28afc763ff154696be25eaf050c3af04605386990499a9b1a
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/analyze_slb6_ns.py:
+    sha256: cbc21df1a27721294d1b29363b422d3c7499a135b1413165ff17caf3becc0bef
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/analyze_slb6_secondary.py:
+    sha256: 7e871667a7283d35b5d400ed450a3503f360aba3c0e17e0363cbc031e0f239de
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/analyze_slc6.py:
+    sha256: 16eabf6a56e279ced5a53882decac67c0c5fca1a3540799f6414b9d19fd0b879
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/check_slc6_jaxoplanet_orbit.py:
+    sha256: b11dc747a3d27962c94ee861919bab4bc8f4047ab0f9529ab52e1b5055a247e3
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  scripts/fitting/extend_slc6.py:
+    sha256: 937e05f99f5c01e09da0252992c8bb23978f77ab69ce02a9621ab59219c02625
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/fetch_272090787_astrometry.py:
+    sha256: e05906b2b4ae99e9b674dd1497bd1550c0dc368ba379797f79516292144c1f96
+    role: support
+    note: Acquisition of archived data.
+  scripts/fitting/fetch_candidate_epochs.py:
+    sha256: 9754f6293681eb887555c9eb70bb47bb0811561d2e4db3cee5d27efe7f747e6a
+    role: support
+    note: Acquisition of archived data.
+  scripts/fitting/precondition_slc6.py:
+    sha256: aabfaa33c74a0662627416dbd4fc19843d9c518a5e6d5cfbae8fbf7b636cee7f
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  scripts/fitting/run.py:
+    sha256: 4a7b84a9b64236d80cd79aa2df4edc64554dcde0f7311487fe9bccf47144e213
+    role: support
+    note: Dispatches named fits to their recorded implementations.
+  scripts/fitting/run_nuts.sh:
+    sha256: 414ba8f2c210d9566b571e7a75e83ebc1f2cded1ad4dffc4b13cf964729dd680
+    role: support
+    note: Execution settings for the retained entry points.
+  scripts/fitting/run_slb6_ns.py:
+    sha256: 6b4922c29334d768c7b141242bf937a6cf9f02e8330b263c57f67f9f19569374
+    role: model
+    note: Historical NS-limit sampling.
+  scripts/fitting/run_slb6_secondary.py:
+    sha256: edbf463567ea1df4dd021b7ff33bd7577ce292023f3e4f3323da21b791bf7fe9
+    role: model
+    note: SLB6 production target and Kepler solver selection.
+  scripts/fitting/run_slc6_nuts.sh:
+    sha256: ed5e7f156fd94767187fe67ec375377f4c8997dfbbca3d59f34c262cd4baf1c0
+    role: support
+    note: Execution settings for the retained entry points.
+  scripts/fitting/summarize_slb6_manuscript.py:
+    sha256: bc77ed920e78ea2173f388f54d3342628836965484d6b04810bc7820276f27b8
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  slb5_epochs/README.md:
+    sha256: d8525dba6bc8e65bc8fc3b7a9ffae1e549d37c77c507b32596d7df21d75704da
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  slb5_epochs/__init__.py:
+    sha256: 456fdc0030f053eeea27beebb552b4033f00d8b256cd9c916815ddf557e53f06
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  slb5_epochs/analyze.py:
+    sha256: af85a35454348c3ee0afafc39558a1990575ef66b971cce0429af4311396e490
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  slb5_epochs/atmosphere.py:
+    sha256: f11de5cb9a685ad5d7ce04ab5e8cfc69931281c2b97924186abec2bd9a50acd6
+    role: support
+    note: Builds the archived DA response grid used by the two fitted models.
+  slb5_epochs/compare.py:
+    sha256: 86f1e12c884b85c1f45a04108abaafa4905634f6db6ba51a7e3f66ece83defcb
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  slb5_epochs/data.py:
+    sha256: bad4270c8ee4e8c3e74e95a263be4f8a7a5cdf28748087a15bbce0ed22595ede
+    role: model
+    note: SLB5 event and epoch inputs and location of the DA grid.
+  slb5_epochs/finalize.py:
+    sha256: 8d0868649e93fbec91b35fd4217c8b054756605cbbe6b8300d09f5c5deb02062
+    role: support
+    note: Saved-run analysis, diagnostics or execution support outside the adopted likelihood.
+  slb5_epochs/likelihood.py:
+    sha256: b508eefee8f99194173ec071c819c8e0a8759418dcada5a8db485d6905e5e432
+    role: model
+    note: SLB5 epoch likelihood, QLP terms and transformed target.
+  slb5_epochs/model.py:
+    sha256: e41914501c8408c05c05aa7ffee351b91b1f57524aea1f660a27950cda8424f1
+    role: model
+    note: Band fluxes for both fits and the SLB5 apparent orbit.
+  slb5_epochs/primary_spectrum_check.py:
+    sha256: ec7b59a58d6f9a9d7ee32e3c8aa9044947d3607891888c977d552db828de8e09
+    role: support
+    note: CK04 comparison outside the selected DA fits.
+  slb5_epochs/run.py:
+    sha256: d0b717e903d0499023de56acdbe1ac79a787b256423eebfc396d6162a615e2f1
+    role: model
+    note: SLB5 production selection and preflight.
+  slb5_epochs/sensitivity.py:
+    sha256: 7fdc37242137a1f300037c06f4e0434bff7f3651796bd69f4be8d3a1e8f7305e
+    role: support
+    note: Sensitivity analysis of previously fitted samples.
+  slb5_epochs/spectral_checks.py:
+    sha256: 6fa61b98422c8024c8f6ae18ed5b80f7ce819550dca87ed6c899529071e2c765
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  slc6/__init__.py:
+    sha256: 5c7c4b0264307f1efec288b61839c545d1fa809fe6ab3e79913a0091c1237762
+    role: support
+    note: Package marker or documentation for the retained analysis.
+  slc6/data.py:
+    sha256: e9796504cd30d045b75c3433ba8012022aee44f77f197eae52dfe76e84a34377
+    role: model
+    note: SLB6 epoch input, catalogue origins and primary windows.
+  slc6/kepler.py:
+    sha256: b4149da1d3545a25a0876d85a86ef9cdc172aa59fbd6aca485f88d2f4658a521
+    role: model
+    note: SLB6 photometric positions and Kepler derivative.
+  slc6/likelihood.py:
+    sha256: c63757dcc4de138a398f5f060c3a44e2d21dda2ef6255c728ab6d3b055c9be13
+    role: model
+    note: Gaussian marginalization and common prior terms.
+  slc6/model.py:
+    sha256: 9256e33f7b9d9765dd7e4c73106b57144438849fc03476c5865e5826a76903d8
+    role: model
+    note: Extended CO radius interpolation and primary velocities.
+  slc6/ns.py:
+    sha256: 39a629aa92a5efbaabf1e8eef0f9aa07c7e3f415aee3f4042c70523dd31e5b04
+    role: model
+    note: Historical SLB6 dark companion limit.
+  slc6/parallel_ou.py:
+    sha256: 24cc042bf3841a23b592261602fcd4641abf8c61076c6ab843002d7941080e9e
+    role: model
+    note: Shared OU likelihood whitening.
+  slc6/run.py:
+    sha256: 22856c7cdb8e9272a4a55fd32bde08f0a0ce04b2a2972225513d19e839f7e688
+    role: model
+    note: Historical SLB6 primary-only sampling.
+  slc6/secondary.py:
+    sha256: c194ec8ed698f268c7b5a05ef7dbc8064b351720e6ac15aeaf14db8863c293d4
+    role: model
+    note: SLB6 primary and secondary windows with a luminous DA companion.
+  slc6/secondary_checks.py:
+    sha256: bd198e3640f681622f26a5f8466b8d184d1a14098165cc8ad534e54e14ce1692
+    role: support
+    note: Numerical or data validation outside the fitted target.
+  slc6/validate.py:
+    sha256: 49d1e11d0126153b34399d48d12b0b350ac4f42088c086406c6336c8bf6e749a
+    role: support
+    note: Numerical or data validation outside the fitted target.
+models:
+- id: slb5_epoch_da
+  description: TIC 272090787. Full DA with QLP, primary and secondary events and Gaia epochs.
+  bindings:
+  - path: joint_slb/data.py
+    symbol: _native
+  - path: joint_slb/fit.py
+    symbol: JointLikelihood
+  - path: joint_slb/jax_fit.py
+    symbol: _event_likelihood
+  - path: joint_slb/jax_model.py
+    symbol: apparent_positions
+  - path: joint_slb/model.py
+    symbol: orbit
+  - path: joint_slb/wd.py
+    symbol: _tracks
+  - path: slb5_epochs/model.py
+    symbol: surface_flux
+  - path: slc6/likelihood.py
+    symbol: Likelihood.log_prior
+  - path: slc6/parallel_ou.py
+    symbol: parallel_ou
+  - path: slb5_epochs/data.py
+    symbol: load_data
+  - path: slb5_epochs/likelihood.py
+    symbol: Likelihood.potential
+  - path: slb5_epochs/run.py
+    symbol: main
+  contracts:
+  - path: mceg/contracts/epoch_wd.yaml
+    model_id: epoch_wd
+- id: slb6_epoch_da
+  description: TIC 382044802. DA with PDCSAP primary and secondary events, extended radius grid and Gaia epochs.
+  bindings:
+  - path: joint_slb/data.py
+    symbol: _native
+  - path: joint_slb/fit.py
+    symbol: JointLikelihood
+  - path: joint_slb/jax_fit.py
+    symbol: _event_likelihood
+  - path: joint_slb/jax_model.py
+    symbol: apparent_positions
+  - path: joint_slb/model.py
+    symbol: orbit
+  - path: joint_slb/wd.py
+    symbol: _tracks
+  - path: slb5_epochs/model.py
+    symbol: surface_flux
+  - path: slc6/likelihood.py
+    symbol: Likelihood.log_prior
+  - path: slc6/parallel_ou.py
+    symbol: parallel_ou
+  - path: slc6/data.py
+    symbol: load_data
+  - path: slc6/kepler.py
+    symbol: positions
+  - path: slc6/model.py
+    symbol: radius_solar
+  - path: slc6/secondary.py
+    symbol: Likelihood.components
+  - path: scripts/fitting/run_slb6_secondary.py
+    symbol: main
+  contracts:
+  - path: mceg/contracts/epoch_wd.yaml
+    model_id: epoch_wd
+- id: slb5_catalogue
+  description: Earlier NumPy and JAX catalogue-summary fits.
+  bindings:
+  - path: joint_slb/model.py
+    symbol: orbit
+  - path: joint_slb/fit.py
+    symbol: JointLikelihood
+  - path: joint_slb/jax_fit.py
+    symbol: _event_likelihood
+  contracts:
+  - path: mceg/contracts/joint_slb.yaml
+    model_id: gaiatessslb.tic272090787.joint
+  - path: mceg/contracts/joint_slb_jax.yaml
+    model_id: gaiatessslb.tic272090787.joint_jax
+- id: slb6_primary_only
+  description: Archived SLB6 primary-only WD reference.
+  bindings:
+  - path: slc6/model.py
+    symbol: radius_solar
+  - path: slc6/likelihood.py
+    symbol: Likelihood.log_prior
+  - path: slc6/run.py
+    symbol: main
+  contracts: []
+- id: slb6_ns_limit
+  description: Archived SLB6 dark-companion comparison.
+  bindings:
+  - path: slc6/ns.py
+    symbol: Likelihood.potential
+  - path: scripts/fitting/run_slb6_ns.py
+    symbol: main
+  contracts: []

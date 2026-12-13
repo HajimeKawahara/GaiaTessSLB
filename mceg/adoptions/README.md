@@ -22,13 +22,15 @@ have separate roles in the [evidence index](../README.md).
 
 From the repository root, install the reader once in an isolated environment.
 The [requirements](../requirements.txt) pin the implementation from
-[MCEG PR 43](https://github.com/HajimeKawahara/mceg/pull/43) including SymPy.
+[MCEG PR 44](https://github.com/HajimeKawahara/mceg/pull/44) including SymPy.
 
 ```bash
 python3.12 -m venv .venv-mceg
 .venv-mceg/bin/python -m pip install -r mceg/requirements.txt
-.venv-mceg/bin/mceg adoption mceg/adoptions/slb5_epoch_da.yaml --root .
-.venv-mceg/bin/mceg adoption mceg/adoptions/slb6_epoch_da.yaml --root .
+.venv-mceg/bin/mceg coverage . --stage exploration
+.venv-mceg/bin/mceg coverage . --stage publication
+.venv-mceg/bin/mceg adoption mceg/adoptions/slb5_epoch_da.yaml --root . --require-connections
+.venv-mceg/bin/mceg adoption mceg/adoptions/slb6_epoch_da.yaml --root . --require-connections
 .venv-mceg/bin/python -m scripts.model_records.tests -v
 ```
 
@@ -49,6 +51,54 @@ environment. The model command also accepts `--format mermaid` and
 .venv-mceg/bin/mceg check mceg/contracts/epoch_wd.yaml --assessment slb5_epoch_da_adequacy --root .
 .venv-mceg/bin/mceg graph mceg/contracts/epoch_wd.yaml --root .
 ```
+
+## Keep the model current through a new analysis
+
+The [inventory](../models.yaml) scans `joint_slb/`, `slb5_epochs/`,
+`slc6/`, `scripts/fitting/` and `scripts/figures/`. Its 77 reviewed files
+include six earlier fit definitions. The [tracking record](../tracking.yaml)
+independently identifies the selected model revisions, output paths, adoption
+hashes and five required checks per fit. Version control retains the previous
+milestones.
+
+- During exploration record `stale` after a change, `incomplete` while
+  writing the model, or `deferred` with the reason for postponing it.
+  Supply `reason` and `next_review`. The exploration command displays
+  `PENDING` for acknowledged work. Unknown sources or missing registrations
+  still require a review.
+- At adoption, review the five sections, the numerical boundaries and the
+  independent symbolic expectations. Verify each changed source before
+  refreshing its inventory hash. Review the selection file before recording
+  its SHA-256 digest in the tracking record. Keep the exact result paths
+  synchronized with the [case definitions](../../scripts/model_records/cases.py).
+  The publication check rejects any pending active fit.
+- For a replacement keep the old entry with `state: superseded`, its
+  `reason` and the active `superseded_by` ID. The SLB5 catalogue model
+  and two earlier SLB6 choices are historical for this use. The SLB6
+  primary-only and NS-limit fits have no formal contracts. Plain
+  `mceg coverage .` reports those two registration gaps and exits 1.
+  Both staged reports retain these facts in the `inventory` JSON.
+- In a Git checkout the tests check every tracked `results/**/fit_definition.json`
+  against the active fits or the reviewed history. They also compare the
+  saved [Figure 2 receipts](../../results/figure2_pointwise_medians_20261209/)
+  and [Table 1 inputs](../../paper_materials/tables/joint_system_parameters.json)
+  with the adopted chains. The table file retains the historical NS column.
+  Ignored local runs remain outside this check. Review the inventory roots
+  when adding a new model package or a different result naming convention.
+
+The [workflow](../../.github/workflows/model-records.yml) runs exploration on
+branch pushes and the publication check plus the tests for PRs to `main`,
+pushes to `main` and manual runs. The [agent instructions](../../AGENTS.md)
+cover the same steps locally. A failed check on a direct push reports the
+problem after the push. Branch protections are managed separately.
+
+Use `--json` with either staged command to inspect `verified_relations` and
+`outside_symbolic_checks` for each section. In each fit 13 of the 30
+relations participate in the five identities. The 17 outside those checks
+include the two symbolic limb-darkening equations and the 15 LaTeX
+definitions. A `partial` section has both kinds of relations. The prior
+is a `boundary` because the posterior assembly uses the provider's prior
+as input. Neither label assesses physical adequacy.
 
 ## What is connected
 

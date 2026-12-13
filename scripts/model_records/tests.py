@@ -2,16 +2,19 @@
 
 import json
 from pathlib import Path
+import subprocess
 import unittest
 
 import sympy as sp
 from mceg.adoption import Adoption, check_adoption
 from mceg.connections import check_connection
+from mceg.coverage import Inventory
+from mceg.tracking import Tracking
 from mceg.schema_v05 import mathematical_model_digest
 from mceg.schema_v06 import ContractV06
 from mceg.validator import load_contract, read_document
 
-from .cases import CASES
+from .cases import CASES, digest
 from .definitions import equality
 from .generate import CONTRACT, RECEIPTS
 from .verification import connections, LIMITS
@@ -21,6 +24,63 @@ class AdoptedModels(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.contract = load_contract(CONTRACT)
+        cls.inventory = Inventory.model_validate(read_document("mceg/models.yaml"))
+        cls.tracking = Tracking.model_validate(read_document("mceg/tracking.yaml"))
+
+    def test_inventory_scope(self):
+        # A narrower scan could otherwise hide an entire model family.
+        roots = {"joint_slb", "slb5_epochs", "slc6", "scripts/fitting", "scripts/figures"}
+        self.assertLessEqual(roots, set(self.inventory.source_roots))
+        self.assertIn("mceg/adoptions", self.tracking.adoption_roots)
+        contracts = {
+            str(p)
+            for p in Path("mceg/contracts").rglob("*")
+            if p.suffix.lower() in {".yaml", ".yml", ".json"}
+        }
+        # Independent imaging, radio and SED work has a separate scope.
+        other = {"mceg/contracts/tic382044802_followup.yaml"}
+        self.assertEqual(contracts - other, set(self.inventory.contract_roots))
+
+    def test_every_retained_fit_is_accounted_for(self):
+        # Local scratch fits under ignored results/ are free to evolve.
+        tracked = (
+            subprocess.check_output(["git", "ls-files", "-z", "--", "results/*fit_definition.json"])
+            .decode()
+            .split("\0")
+        )
+        retained = {p for p in tracked if Path(p).name == "fit_definition.json"}
+        archived = {p for p in self.inventory.files if Path(p).name == "fit_definition.json"}
+        current = {str(case.folder / "fit_definition.json") for case in CASES}
+        self.assertFalse(archived & current)
+        self.assertEqual(
+            retained, archived | current, "Classify each new fit as adopted or historical"
+        )
+
+    def test_tracking_matches_figure_and_table(self):
+        active = {k for k, v in self.tracking.models.items() if v.state == "current"}
+        self.assertEqual(active, {c.model for c in CASES})
+        table = read_document("paper_materials/tables/joint_system_parameters.json")["input_sha256"]
+        base = Path("results/figure2_pointwise_medians_20261209")
+        for case in CASES:
+            with self.subTest(system=case.name):
+                row = self.tracking.models[case.model]
+                outputs = {
+                    str(case.folder / name)
+                    for name in ("fit_definition.json", "analysis.json", "nuts_gpu_samples.npz")
+                }
+                self.assertEqual(set(row.outputs), outputs)
+                self.assertEqual(row.adoption, f"mceg/adoptions/{case.model}.yaml")
+                self.assertEqual(set(row.required_connections), {c.id for c in connections()})
+                for section in ("physics", "observation", "likelihood", "prior", "transform"):
+                    self.assertTrue(row.sections[section].relations, section)
+                (figure_path,) = (base / case.name.lower()).glob(f"tic{case.tic}_*.json")
+                figure = read_document(figure_path)
+                self.assertEqual(figure["run"], case.run)
+                samples = str(case.folder / "nuts_gpu_samples.npz")
+                self.assertEqual(figure["samples_sha256"], table[samples])
+                for name in ("analysis.json", "nuts_gpu_samples.npz"):
+                    path = str(case.folder / name)
+                    self.assertEqual(table[path], digest(path))
 
     def test_adopted_fits(self):
         for case in CASES:
@@ -29,7 +89,7 @@ class AdoptedModels(unittest.TestCase):
                 adoption = Adoption.model_validate(read_document(file))
                 self.assertEqual(adoption.model.id, case.model)
                 self.assertEqual(adoption.connections, connections())
-                report = check_adoption(file, root=".")
+                report = check_adoption(file, root=".", require_connections=True)
                 self.assertEqual(report["status"], "PASS", report["checks"])
                 self.assertEqual(report["recorded_support"], "supported")
                 physical = next(

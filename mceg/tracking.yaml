@@ -1,0 +1,151 @@
+format: mceg-tracking-v1
+milestone: 2026-12-14 manuscript DA fits for Figure 2 and Table 1
+adoption_roots:
+- mceg/adoptions
+models:
+  slb5_epoch_da:
+    state: current
+    adoption: mceg/adoptions/slb5_epoch_da.yaml
+    adoption_sha256: 6d490a769d1d97284428ef00af88245d8fc6d7bd3ea2cd90fa3d2af8365bd0f1
+    model:
+      id: slb5_epoch_da
+      revision: '1'
+    outputs:
+    - results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/fit_definition.json
+    - results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/analysis.json
+    - results/full_sample/candidate_272090787/epoch_refit_20261208/full_DA/nuts_gpu_samples.npz
+    required_connections:
+    - primary_orbit
+    - g_light_to_orbit
+    - orbital_and_annual
+    - tess_full_depth
+    - inclination_to_potential
+    sections:
+      physics:
+        relations:
+        - kepler_scale
+        - mass_fraction
+        - primary_axis
+        - kepler
+        - light_time
+        - radius5
+        - gravity
+        - spectra
+        - linear_ld
+        - quadratic_ld
+        boundary: The implicit Kepler solve, retarded orbit, cooling and atmosphere grids and limb darkening are upstream
+          of the tested scalar connections.
+      observation:
+        relations:
+        - gaia_ratio
+        - tess_ratio
+        - light_fraction
+        - dilute
+        - full_eclipse
+        - photometry
+        - qlp
+        - velocity
+        - projection
+        - photocentre
+        - astrometric_mean
+        boundary: Exposure integration, velocity, projection and instrument response enter through the retained numerical
+          implementation.
+      likelihood:
+        relations:
+        - windows
+        - spectroscopy
+        - epochs
+        - inclination
+        - posterior
+        boundary: OU and astrometric covariance operations and per-dataset likelihoods are inputs to the tested posterior
+          assembly.
+      prior:
+        relations:
+        - prior5
+        boundary: The replay uses the provider log prior. Its distributions and stellar assumptions need separate evaluation.
+      transform:
+        relations:
+        - transform
+        - parameters
+        - potential
+        boundary: The bounded coordinate mapping is numerical. The final potential must include its supplied log Jacobian
+          exactly once.
+  slb6_epoch_da:
+    state: current
+    adoption: mceg/adoptions/slb6_epoch_da.yaml
+    adoption_sha256: 3775156d2cba218adb11b3bcb2627741e5359940bdf0f86e6202b618bbd6df25
+    model:
+      id: slb6_epoch_da
+      revision: '1'
+    outputs:
+    - results/runs/slb6_secondary_DA_v4_20261208/fit_definition.json
+    - results/runs/slb6_secondary_DA_v4_20261208/analysis.json
+    - results/runs/slb6_secondary_DA_v4_20261208/nuts_gpu_samples.npz
+    required_connections:
+    - primary_orbit
+    - g_light_to_orbit
+    - orbital_and_annual
+    - tess_full_depth
+    - inclination_to_potential
+    sections:
+      physics:
+        relations:
+        - kepler_scale
+        - mass_fraction
+        - primary_axis
+        - kepler
+        - light_time
+        - radius6
+        - gravity
+        - spectra
+        - linear_ld
+        - quadratic_ld
+        boundary: The implicit Kepler solve, retarded orbit, cooling and atmosphere grids and limb darkening are upstream
+          of the tested scalar connections.
+      observation:
+        relations:
+        - gaia_ratio
+        - tess_ratio
+        - light_fraction
+        - dilute
+        - full_eclipse
+        - photometry
+        - pdcsap
+        - velocity
+        - projection
+        - photocentre
+        - astrometric_mean
+        boundary: Exposure integration, velocity, projection and instrument response enter through the retained numerical
+          implementation.
+      likelihood:
+        relations:
+        - windows
+        - spectroscopy
+        - epochs
+        - inclination
+        - posterior
+        boundary: OU and astrometric covariance operations and per-dataset likelihoods are inputs to the tested posterior
+          assembly.
+      prior:
+        relations:
+        - prior6
+        boundary: The replay uses the provider log prior. Its distributions and stellar assumptions need separate evaluation.
+      transform:
+        relations:
+        - transform
+        - parameters
+        - potential
+        boundary: The bounded coordinate mapping is numerical. The final potential must include its supplied log Jacobian
+          exactly once.
+  slb5_catalogue:
+    state: superseded
+    superseded_by: slb5_epoch_da
+    reason: Gaia epoch astrometry replaces the catalogue orbit in the adopted DA fit.
+  slb6_primary_only:
+    state: superseded
+    superseded_by: slb6_epoch_da
+    reason: The joint WD result now includes the secondary windows. The primary-only fit remains a reference.
+  slb6_ns_limit:
+    state: superseded
+    superseded_by: slb6_epoch_da
+    reason: The manuscript retains the WD fit. The archived NS comparison makes no independent identification claim.

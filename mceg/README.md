@@ -28,6 +28,16 @@ The [adoption records](adoptions/) pin each fit to its own implementation,
 observations, saved posterior, model and numerical review. For questions
 about the current fits, use these selections before the older contracts.
 
+### Check for unfinished model work
+
+The [source inventory](models.yaml) and [tracking record](tracking.yaml)
+cover the joint fits. Run `mceg coverage . --stage exploration` while
+developing a change. Before using the results for the manuscript, run
+`mceg coverage . --stage publication` and `python -m scripts.model_records.tests -v`
+in the pinned environment. The [maintenance guide](adoptions/README.md#keep-the-model-current-through-a-new-analysis)
+explains the five sections, independent result checks, the two uncontracted
+historical SLB6 cases and the scope of CI.
+
 ## Current primary analyses
 
 | Analysis | Adopted evidence | Manuscript use |
