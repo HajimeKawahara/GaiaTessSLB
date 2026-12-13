@@ -58,6 +58,13 @@ def check():
     assert urlsplit('kepler.html') in pages[home].links
     assert '_images/period-mass.png' in pages[kepler].images
     assert urlsplit('selection.html') in pages[home].links
+    for lang in ('en', 'ja'):
+        for name in ('nuts-model-tree.pdf', 'slb5-model-tree.html', 'slb6-model-tree.html'):
+            asset=Path('_static/model-trees')/lang/name
+            assert urlsplit(asset.as_posix()) in pages[home].links, asset
+            assert sha(HTML/asset)==sha(DOC/asset), asset
+            if asset.suffix=='.html':
+                assert f'<html lang="{lang}">' in (HTML/asset).read_text(), asset
     assert prov['date']==rec['date'] and 'v'+prov['release'] in home.read_text()
     assert f'datetime="{rec["date"]}"' in home.read_text()
     for path,page in pages.items():
@@ -114,6 +121,7 @@ def check():
     assert len(table('centroids.csv'))==sum(len(r['centroids']) for r in index.values())
     assert Counter(x['camera'] for x in table('sector105.csv'))=={'1':19,'2':3,'3':4,'4':5}
     print('Verified 124 targets, 123 FP events, 78 image sequences and 31 Sector 105 targets.')
+    print('Verified the English and Japanese model trees and overview PDFs.')
     print('Internal references checked',sum(len(p.links) for p in pages.values()))
 
 

@@ -7,6 +7,18 @@
   <a href="kepler.html">SLB 0–4 (Kepler SLBs) →</a>
   <a href="sector105.html">31 stars brightened together in Sector 105 →</a>
 </div>
+<nav class="model-trees" aria-labelledby="model-trees">
+  <h2 id="model-trees">NUTS model trees</h2>
+  {% for lang, label, overview in [('en', 'English', 'Overview'), ('ja', '日本語', '全体図')] %}
+  <div lang="{{lang}}">
+    <strong>{{label}}</strong>
+    <a href="_static/model-trees/{{lang}}/nuts-model-tree.pdf" hreflang="{{lang}}" type="application/pdf">{{overview}} <span>(PDF)</span></a>
+    {% for star in ['SLB5', 'SLB6'] %}
+    <a href="_static/model-trees/{{lang}}/{{star|lower}}-model-tree.html" hreflang="{{lang}}">{{star}} <span>(HTML)</span></a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</nav>
 <details class="guide"><summary>Types and column definitions</summary>
 <p><b>SLB</b> marks a repeating self-lensing binary. <b>Stellar variables</b> include heartbeat-like signals and eclipses, with tentative cases labeled individually. <b>FP</b> marks a particular false-positive event on the target.</p>
 <p><b>Moving source</b> indicates a track across the image. <b>Shared signal</b> appears in multiple stars. <b>Off target</b> indicates a displaced source. <b>Extraction</b>, <b>background</b> and <b>image shift</b> flag sensitivity to aperture choice, the sky or image motion.</p>
