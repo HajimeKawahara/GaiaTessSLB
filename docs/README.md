@@ -1,6 +1,6 @@
 # Gaia DR4 – TESS pulse search
 
-This is a local Sphinx site in English. The display uses only the dated MCEG record and the compact observation arrays. No network, search cache, sibling manuscript, GPU or refit is needed to build it.
+This is a local Sphinx site in English. The catalog uses the dated MCEG record and the compact observation arrays. No network, search cache, sibling manuscript, GPU or refit is needed to build it.
 
 ## Build from a snapshot
 
@@ -18,6 +18,7 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 
 ## Inputs
 
+- `kepler.rst` lists the five Kepler systems separately from the Gaia–TESS catalog. The table uses the orbital updates cited in Figure 5 of [Kawahara et al. (2026)](https://arxiv.org/pdf/2612.16695#page=9). The bundled `figures/period-mass.png` is a copy of `paper_materials/old_figures/period_mass_with_ultramassive.png`.
 - `mceg/evidence/20261213/pulse_catalog.json` records the measurements, counts, orbit and temperature labels, trigger evidence, product paths and hashes. All plotted arrays are in `catalogs/pulse_catalog/`. The complete archive of raw input files is only needed to refresh the snapshot.
 - Per-TIC NPZ arrays contain a stretched 2MASS J image, control offsets in arcseconds, and the phase means and counts. The SLB files retain baseline-corrected TESS samples and bins, along-scan displacements and epoch velocities. The other files retain target photometry, event stamps and moving-source sequences where applicable. The additional Sector 105 NPZ has synchronized measurements for the 31 targets.
 - The Sphinx sources and templates describe the sample, caveats and column meanings. The dated MCEG build receipt records their hashes. A standalone rebuild validates the snapshot arrays, CSV output and HTML links. Comparing PNG digests across different font libraries or backends is optional.

@@ -8,6 +8,7 @@
    :glob:
 
    selection
+   kepler
    sector105
    methods
    objects/*

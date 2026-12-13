@@ -54,11 +54,14 @@ def check():
     assert sha(raw/'sector105.npz')==rec['sector105_sha256']
     pages={f:Page(f) for f in HTML.rglob('*.html') if '_static' not in f.parts}
     home=HTML/'index.html'
-    assert '_static/gaia-tess.webp' in pages[home].images
+    kepler=HTML/'kepler.html'
+    assert urlsplit('kepler.html') in pages[home].links
+    assert '_images/period-mass.png' in pages[kepler].images
     assert urlsplit('selection.html') in pages[home].links
     assert prov['date']==rec['date'] and 'v'+prov['release'] in home.read_text()
     assert f'datetime="{rec["date"]}"' in home.read_text()
     for path,page in pages.items():
+        assert any((path.parent/src).resolve()==STATIC/'gaia-tess.webp' for src in page.images),path
         for link in page.links:
             if link.scheme or link.netloc:
                 assert link.scheme=='https'
