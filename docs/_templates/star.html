@@ -8,6 +8,7 @@
 <span class="badge {{r.category}}">{% if r.category=='FP' %}FP · {% endif %}{{r.kind}}</span>
 <span>Gaia DR4 <strong>{{r.gaia_dr4_source_id}}</strong></span>
 <a href="../selection.html#selection-{{r.selection}}">Selection {{r.selection}} →</a>
+{% if r.category=='SLB' %}<a href="../slb56.html">SLB5 &amp; SLB6 paper and model trees →</a>{% endif %}
 </div>
 <dl class="metrics">
 {{ metric('Period (d)',num(r.period_days,6)) }}

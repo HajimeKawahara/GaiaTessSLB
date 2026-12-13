@@ -80,6 +80,8 @@ def generate(app):
     export('sector105.csv',[r for r in rec['sector105'] if r['member']])
     src=env.get_template('catalog.html').render(objects=objects)
     write(DOC/'_generated/catalog.html',src)
+    systems=[r for r in objects if r['category']=='SLB']
+    write(DOC/'_generated/slb56.html',env.get_template('slb56.html').render(systems=systems))
     stats=[]
     for label,product,selected in [('31 listed targets','TESScut aperture',True),('Other TESScut targets','TESScut aperture',False),('SPOC targets','SPOC',False)]:
         group=[x for x in rec['sector105'] if x['product']==product and x['member']==selected]

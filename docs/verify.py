@@ -31,6 +31,11 @@ class Page(HTMLParser):
         if tag=='img':
             assert values['alt']
             self.images.append(values['src'])
+        if tag=='source' and 'srcset' in values:
+            for candidate in values['srcset'].split(','):
+                src=candidate.split()[0]
+                self.images.append(src)
+                self.links.append(urlsplit(src))
         for key in ('href','src'):
             if key in values:
                 self.links.append(urlsplit(values[key]))
@@ -54,14 +59,20 @@ def check():
     assert sha(raw/'sector105.npz')==rec['sector105_sha256']
     pages={f:Page(f) for f in HTML.rglob('*.html') if '_static' not in f.parts}
     home=HTML/'index.html'
+    binaries=HTML/'slb56.html'
     kepler=HTML/'kepler.html'
-    assert urlsplit('kepler.html') in pages[home].links
+    for topic in ('slb56.html', 'kepler.html', 'sector105.html'):
+        assert urlsplit(topic) in pages[home].links, topic
+    assert urlsplit(rec['paper']) in pages[binaries].links
+    assert urlsplit(rec['paper']) not in pages[home].links
+    assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
     assert '_images/period-mass.png' in pages[kepler].images
     assert urlsplit('selection.html') in pages[home].links
     for lang in ('en', 'ja'):
         for name in ('nuts-model-tree.pdf', 'slb5-model-tree.html', 'slb6-model-tree.html'):
             asset=Path('_static/model-trees')/lang/name
-            assert urlsplit(asset.as_posix()) in pages[home].links, asset
+            assert urlsplit(asset.as_posix()) in pages[binaries].links, asset
+            assert urlsplit(asset.as_posix()) not in pages[home].links, asset
             assert sha(HTML/asset)==sha(DOC/asset), asset
             if asset.suffix=='.html':
                 assert f'<html lang="{lang}">' in (HTML/asset).read_text(), asset
@@ -104,6 +115,10 @@ def check():
                 if 'excluded' in loc:continue
                 assert d[f'mock{n}'].shape==(loc['mocks'],2)
             if obj['category']=='SLB':
+                assert urlsplit(row['page']) in pages[binaries].links
+                for suffix in ('points', 'points-compact'):
+                    assert f"_static/plots/{row['tic_id']}-{suffix}.png" in pages[binaries].images
+                assert urlsplit('../slb56.html') in pages[path].links
                 assert len(d['al'])==obj['al_n'] and len(d['rv'])==obj['rv_n']
             if obj['category']=='FP':
                 assert len(obj['events'])==obj['count']
@@ -121,7 +136,7 @@ def check():
     assert len(table('centroids.csv'))==sum(len(r['centroids']) for r in index.values())
     assert Counter(x['camera'] for x in table('sector105.csv'))=={'1':19,'2':3,'3':4,'4':5}
     print('Verified 124 targets, 123 FP events, 78 image sequences and 31 Sector 105 targets.')
-    print('Verified the English and Japanese model trees and overview PDFs.')
+    print('Verified the SLB5 and SLB6 page, paper link, MCEG link and six bilingual model resources.')
     print('Internal references checked',sum(len(p.links) for p in pages.values()))
 
 

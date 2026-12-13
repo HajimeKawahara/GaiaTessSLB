@@ -8,6 +8,7 @@
    :glob:
 
    selection
+   slb56
    kepler
    sector105
    methods

@@ -59,8 +59,12 @@ def sky(obj, d):
     save(fig,obj['tic_id']+'-field')
 
 
-def slb(obj,d):
-    fig, axes=canvas(4,2.85,12)
+def slb(obj,d,*,compact=False):
+    if compact:
+        fig, grid=plt.subplots(2,2,figsize=(5.0,4.6),layout='constrained')
+        axes=grid.ravel()
+    else:
+        fig, axes=canvas(4,2.85,12)
     for a,key,title in zip(axes,['primary','secondary'],['Primary pulse','Secondary eclipse']):
         t,y,_=d[key].T
         b,z,e=d[key+'_bins'].T
@@ -74,7 +78,7 @@ def slb(obj,d):
         a.errorbar(x,y,yerr=e,fmt='o',color=TEAL,ms=3,elinewidth=.8)
         a.set(xlabel=xlabel,ylabel=ylabel,title=title)
         a.xaxis.set_major_locator(MaxNLocator(4))
-    save(fig,obj['tic_id']+'-points')
+    save(fig,obj['tic_id']+('-points-compact' if compact else '-points'))
 
 
 def event(obj,d,i,r):
@@ -170,6 +174,7 @@ def render(item):
     phase_plot(obj,d)
     if obj['category']=='SLB':
         slb(obj,d)
+        slb(obj,d,compact=True)
     elif obj['category']=='Variable':
         variable(obj,d)
     else:

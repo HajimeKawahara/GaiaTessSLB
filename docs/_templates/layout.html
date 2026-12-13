@@ -21,6 +21,11 @@
       {% if pagename=='index' %}
       <a href="{{ pathto('selection') }}">Selection criteria (1–3)</a>
       <a href="{{ pathto('methods') }}">Methods &amp; data</a>
+      {% elif pagename=='slb56' %}
+      <a href="{{ pathto('index') }}">← Catalog</a>
+      <a href="#model-trees">NUTS model trees</a>
+      <a href="#observations">Observations</a>
+      <a href="{{ pathto('methods') }}">Methods &amp; data</a>
       {% else %}
       {% for page, name in [('index','← Catalog'),('selection','Selections'),('sector105','Sector 105'),('methods','Methods & data')] %}
       <a href="{{ pathto(page) or page+'.html' }}"{% if pagename==page %} aria-current="page"{% endif %}>{{ name }}</a>

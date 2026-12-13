@@ -1,0 +1,47 @@
+<div class="paper-heading">
+  <h1>SLB5 &amp; SLB6</h1>
+  <a class="primary" href="{{paper}}">Kawahara et al. (2026) on arXiv <span aria-hidden="true">↗</span></a>
+</div>
+<p>In each binary, the white dwarf briefly magnifies the primary star’s light as it passes in front. TESS records this self-lensing pulse and a secondary eclipse when the white dwarf passes behind the star.</p>
+
+<section aria-labelledby="model-trees">
+  <h2 id="model-trees">NUTS model trees</h2>
+  <p>We generated these interactive model trees with <a href="https://github.com/HajimeKawahara/mceg">MCEG (Model Contracts and Evidence Graphs)</a> from the two fits in Figure 2 and Table 1. Each tree traces the physical model through the three likelihoods to the potential used by the No-U-Turn Sampler (NUTS).</p>
+  <table class="model-trees" aria-labelledby="model-trees">
+    <thead><tr><th scope="col">System</th><th scope="col">English</th><th scope="col" lang="ja">日本語</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">Both systems</th>
+        <td><a href="_static/model-trees/en/nuts-model-tree.pdf" hreflang="en" type="application/pdf">Overview <span>(PDF)</span></a></td>
+        <td lang="ja"><a href="_static/model-trees/ja/nuts-model-tree.pdf" hreflang="ja" type="application/pdf">全体図 <span>(PDF)</span></a></td>
+      </tr>
+      {% for r in systems %}
+      <tr>
+        <th scope="row">{{r.kind}}</th>
+        <td><a href="_static/model-trees/en/{{r.kind|lower}}-model-tree.html" hreflang="en"><span class="sr">{{r.kind}} </span>Model tree <span>(HTML)</span></a></td>
+        <td lang="ja"><a href="_static/model-trees/ja/{{r.kind|lower}}-model-tree.html" hreflang="ja"><span class="sr">{{r.kind}} </span>モデルツリー <span>(HTML)</span></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="observations">
+  <h2 id="observations">Observations</h2>
+  <p class="caption">For each binary, a single orbit links the TESS light curve, Gaia along-scan astrometry and the primary star’s radial velocities. The panels show the observations from Figure 2. The scales differ between systems.</p>
+  {% for r in systems %}
+  <figure>
+    <figcaption>
+      <strong>{{r.kind}}</strong>
+      <span>{{r.star_type}} · {{num(r.period_days, 3)}}-day orbit</span>
+      <a href="objects/{{r.tic_id}}.html">TIC {{r.tic_id}} <span aria-hidden="true">→</span></a>
+    </figcaption>
+    <a class="figure" href="_static/plots/{{r.tic_id}}-points.png">
+      <picture>
+        <source media="(max-width: 680px)" srcset="_static/plots/{{r.tic_id}}-points-compact.png">
+        <img src="_static/plots/{{r.tic_id}}-points.png" alt="{{r.kind}} primary pulse, secondary eclipse, Gaia astrometry and radial velocities from Figure 2">
+      </picture>
+    </a>
+  </figure>
+  {% endfor %}
+</section>

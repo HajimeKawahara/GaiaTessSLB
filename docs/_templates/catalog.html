@@ -2,22 +2,10 @@
   <p><strong>124 targets</strong> &nbsp;·&nbsp; 2 self-lensing binaries, 4 stellar variables and 118 targets with false positives.</p>
   <div class="buttons"><a class="primary" href="_static/catalog.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a></div>
 </div>
-<div class="references">
-  <a href="{{paper}}">SLB5 &amp; SLB6 &nbsp;·&nbsp; Kawahara et al. (2026) ↗</a>
-  <a href="kepler.html">SLB 0–4 (Kepler SLBs) →</a>
-  <a href="sector105.html">31 stars brightened together in Sector 105 →</a>
-</div>
-<nav class="model-trees" aria-labelledby="model-trees">
-  <h2 id="model-trees">NUTS model trees</h2>
-  {% for lang, label, overview in [('en', 'English', 'Overview'), ('ja', '日本語', '全体図')] %}
-  <div lang="{{lang}}">
-    <strong>{{label}}</strong>
-    <a href="_static/model-trees/{{lang}}/nuts-model-tree.pdf" hreflang="{{lang}}" type="application/pdf">{{overview}} <span>(PDF)</span></a>
-    {% for star in ['SLB5', 'SLB6'] %}
-    <a href="_static/model-trees/{{lang}}/{{star|lower}}-model-tree.html" hreflang="{{lang}}">{{star}} <span>(HTML)</span></a>
-    {% endfor %}
-  </div>
-  {% endfor %}
+<nav class="topics" aria-label="Catalog highlights">
+  <a href="slb56.html"><strong>SLB5 &amp; SLB6</strong><span>Paper and NUTS model trees</span></a>
+  <a href="kepler.html"><strong>SLB 0–4</strong><span>Five Kepler self-lensing binaries</span></a>
+  <a href="sector105.html"><strong>Sector 105</strong><span>31 stars brightened together</span></a>
 </nav>
 <details class="guide"><summary>Types and column definitions</summary>
 <p><b>SLB</b> marks a repeating self-lensing binary. <b>Stellar variables</b> include heartbeat-like signals and eclipses, with tentative cases labeled individually. <b>FP</b> marks a particular false-positive event on the target.</p>
