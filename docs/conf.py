@@ -4,10 +4,11 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pages import generate
+from snapshot import RELEASE
 
 project = 'Gaia DR4 – TESS pulse search'
-release = '0.1.0'
-version = '0.1'
+release = RELEASE
+version = release.rsplit('.',1)[0]
 language = 'en'
 html_theme = 'basic'
 templates_path = ['_templates']

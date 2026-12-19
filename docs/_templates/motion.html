@@ -1,0 +1,19 @@
+{% from "tracks.html" import track %}
+<div class="buttons">
+<a class="primary" href="index.html?type=MOVE">Browse {{'{:,}'.format(all_moves)}} moving-source events by target</a>
+<a class="button" href="_static/moving-sources.csv" download>Download {{'{:,}'.format(total.added)}} additions (CSV)</a>
+</div>
+<p class="caption">TIC 17592832 · Gaia DR4 667904492982561792</p>
+{% for id,sec in [('M21940',44),('M21941',72)] %}
+<p><a href="objects/17592832.html#{{id}}">Sector {{sec}} · {{id}}</a></p>
+{{ track('_static/plots/',id,'Nine difference images showing a moving bright spot in Sector '+(sec|string)) }}
+{% endfor %}
+<h2>Results by selection</h2>
+<div class="scroll"><table>
+<thead><tr><th>Selection</th><th>Single triggers</th><th>Image sequences</th><th>New classifications</th><th>Previously identified</th><th>Added to site</th></tr></thead>
+<tbody>{% for r in rows+[total] %}
+<tr><td>{% if not loop.last %}<a href="index.html?selection={{r.selection}}&amp;type=MOVE">{{r.selection}}</a>{% else %}Total{% endif %}</td>
+{% for k in ('triggers','sequences','new_move','old_move','added') %}<td>{{'{:,}'.format(r[k])}}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<p>We added {{'{:,}'.format(total.added)}} events on {{'{:,}'.format(add_tics)}} targets. Earlier reviews had identified {{total.old_move}} of these as moving sources. The original {{prior}} illustrated FP events remain in the catalog. A star can have more than one crossing.</p>
+<p class="fine">The image sample includes {{'{:,}'.format(total.archived)}} archived sequences and {{'{:,}'.format(total.sequences-total.archived)}} additional sequences. {% if recovered %}Of these, {{recovered}} sequences required a supplementary check. For those we allowed the predicted stray-light flag (2048).{% endif %}{% if missing %} {{missing}} further triggers lacked usable images.{% endif %} The new review uses movement in the images as evidence even when a lensing pulse fits poorly. See <a href="methods.html">the original photometric criteria</a>.</p>

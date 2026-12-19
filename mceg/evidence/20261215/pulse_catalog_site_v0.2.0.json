@@ -1,0 +1,166 @@
+{
+  "record_type": "sphinx_pulse_catalog_build",
+  "release": "0.2.0",
+  "catalog_date": "2026-12-15",
+  "recorded_utc": "2026-12-15T11:46:55.954226+00:00",
+  "distribution": "Local offline HTML build only",
+  "published": false,
+  "upstream_base_commit": "764aa0cc8295ce0a8c7d2bd8b1d1083e34462493",
+  "snapshot": "mceg/evidence/20261215/pulse_catalog.json",
+  "snapshot_sha256": "fd6b3fd0ebd8b4f137d08b483fcbf49d779b0fdf0381b822b44333561ba52fa2",
+  "snapshot_parents": {
+    "20261213/pulse_catalog.json": "9b1ec164b6bae809192429d114843da97cd38bee65d65e82edea6aef898a41b7",
+    "20261215/selection4_search.json": "128b561980fbab2c9b1ce4bea2275626db1e27c8016209910f4537342df8b8fa",
+    "20261215/selection4_review.json": "5666d31ae6157c332f32189dc629c264990930ccda1adec00cb258f8b1e9e4ff"
+  },
+  "fp_ledger": "catalogs/selection4/false_positives.csv",
+  "fp_ledger_sha256": "1309efa2819ec80845379dcf1b871112525fff4114ff7119c7b1a9fa7e745590",
+  "commands": [
+    ".venv-docs/bin/python docs/charts.py",
+    ".venv-docs/bin/python -m sphinx -W -E -b html docs docs/_build/html",
+    ".venv-docs/bin/python docs/verify.py"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "sphinx": "8.2.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "playwright": "1.66.0"
+  },
+  "selection_counts": {
+    "sources": [
+      11017,
+      3530,
+      2122,
+      61079
+    ],
+    "usable": [
+      10853,
+      3491,
+      2089,
+      60157
+    ],
+    "single_triggers_reviewed": [
+      3195,
+      115,
+      137,
+      1595
+    ],
+    "fp_events_listed": [
+      119,
+      3,
+      1,
+      96
+    ]
+  },
+  "listed_targets": [
+    115,
+    6,
+    3,
+    105
+  ],
+  "source_code_sha256": {
+    "docs/.gitignore": "8bdd23b1d33759e6002ce087a582459dc06be78cb7fe531ac52181276086f162",
+    "docs/README.md": "9e3de23724cf9e1e73d4f71129678bb0abe10ce152d1b9df9b06e0a957287494",
+    "docs/_static/filter.js": "10442f02a38f5cdf9d5ed05b43c555b3e4c475c2a19e830938de4692e1825c6d",
+    "docs/_static/gaia-tess.webp": "8dcb6c232dbac17980976328d8a28a3be012658f5ba518ea52c697f9fe63eae1",
+    "docs/_static/model-trees/en/nuts-model-tree.pdf": "64bdf428c6878f07a4b4662ecdc5e63d33e6be1eac05a6f669340cee1de03488",
+    "docs/_static/model-trees/en/slb5-model-tree.html": "5e071cfdcb375100ea57e7fa0ef6420ff9b39b78642022d227693c28378db00e",
+    "docs/_static/model-trees/en/slb6-model-tree.html": "8573580f932fbb7f1314a3e95efd9ee0e344fdffc62d044625c6e234e484700d",
+    "docs/_static/model-trees/ja/nuts-model-tree.pdf": "8485ddb765db85910ac599b93b617375c7d0201b5c70de0bf1d8974b904be077",
+    "docs/_static/model-trees/ja/slb5-model-tree.html": "2a4e59069da9e4d02f32251c761134e1c625b412e154ec55a086587b54b5dc67",
+    "docs/_static/model-trees/ja/slb6-model-tree.html": "4832ad0f9706a1f34fd94c3df71387c69cf9048e444b63b48309da0db6860fa6",
+    "docs/_static/pulse.css": "c1bf490f8c80402b8af0edd82fb7e1e405fd8d3755060067dc7c1d8cbc42edff",
+    "docs/_templates/case.html": "9dd369caa97a4cfcd6df56dbee3276fcfd8b6c9cfd13bb91fd149ef7054c5544",
+    "docs/_templates/catalog.html": "0c369cc071a994f9c8b287786a9d42134530bfd43c3e91d23441c2703f6be720",
+    "docs/_templates/layout.html": "594ef5ca6b86e649f6ee4067900dd71a4d469324846fda4973f1c02e3a783b21",
+    "docs/_templates/selection4.html": "c36d0919950e003cc04f0ccb59096111cc734c359e03fa7107d5269f2f10685c",
+    "docs/_templates/slb56.html": "5b556c1a48296aa478d35c9d2398ededfeb287caf72e0bf8aa20e37f0c5dee84",
+    "docs/_templates/star.html": "542dffaf927382636a76123b075ed7f72b2b2a9984e0866ca56548bf9f70d7de",
+    "docs/charts.py": "298a4f1fb4f8503b344dba8a9396c6302480a2c2beae65d5db1bf77eba6f8fef",
+    "docs/conf.py": "27f089acdfe0d88c298b0833352fbe034026761e6705726991712b3e796da100",
+    "docs/fields.py": "9e219d0f43a29025e39a85326c0ca71c3bd28ce16ec707267a0403be910f373c",
+    "docs/figures/period-mass.png": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a",
+    "docs/freeze.py": "e86596fe070ad3fee6deaa77a7857ac7ef65781b4752476358f98f9bcc1887be",
+    "docs/index.rst": "55d3f07e1de65e97db27d8bf2246fcb24f457f7eb929992639d23d78d6798900",
+    "docs/kepler.rst": "a8a3acbc6966770c4da4cccd9e48f221939c78bdfab05ceaf9f40e0403e61ab8",
+    "docs/localize.py": "cc254f2da5fa62bbaf2c0d82919a13eef1716c4515efe433f662fac13e4390f4",
+    "docs/methods.rst": "733eb1fd1f39a04c7e37f75f4d0f7cd382a915ae14ace8c2b1ad6c674316fcb8",
+    "docs/pages.py": "e33e3f13d2c9b714e1ca59a48e0a0df1c9b45a351fac4846d292a92f78afc45b",
+    "docs/requirements.txt": "38d511234466d351d3d1ff480189bac75b890e5189571bf2e8b9b36df669dbf0",
+    "docs/sector105.py": "024c6eb7e055b10c1bc4ebac5e45f2a8c6272f895ff0768b859286bb621b8587",
+    "docs/sector105.rst": "730dc006d72020636ab89d9a1627078d9eb956efc16a923e4ee790f461b54e33",
+    "docs/selection.rst": "cec1325a82f195426043ab4d7d80ce847ab4ff045ced8b9161c49cec321d8dca",
+    "docs/selection4.py": "3c02a5bfebf1b94c8a83087d8e17d028fa95ceea50cbf5857de82d03466042af",
+    "docs/selection4.rst": "99ad0192dd3d8466e9b0a6fc54559c2eb21a3c23136bff2dfd384a52575fc8df",
+    "docs/slb56.rst": "0e76a6dd894f58c1719b5d348153d09cfdc291748c104f57491124316bbca5bd",
+    "docs/snapshot.py": "73cd7018d98c6b45ccf08db14b4230ff3d25a6344444d90b2eb6dd95bb4db8cb",
+    "docs/targets.py": "6af570983f386e606a564c4e590a258cef2adcc650fcc0af8c4ffa45d776bf39",
+    "docs/verify.py": "7508cd3bc44dec00551cfc8b1288be09b19bc257cdf42d23029f4313a783d22e"
+  },
+  "archive_sha256": {
+    "results/pulse_catalog_20261215/gaia-tess-pulse-site-v0.2.0.zip": "7e61288ab6de3de716af4dc1d807e85e4067e138c6704c8a8e2460770239759c"
+  },
+  "csv_sha256": {
+    "docs/_build/html/_static/catalog.csv": "807852742f4acc52b8ee19c4b6f8b9521179cd07cc6de1488b68a4f075332626",
+    "docs/_build/html/_static/centroids.csv": "9687b3f0ba169e287454e1032001e27daf45f3111b98283b74d0fb7cf02527bf",
+    "docs/_build/html/_static/events.csv": "e88d34f053f525f789c29c9d0ee8cf2ea2d17aee1b77ff62d3af7397d909b52a",
+    "docs/_build/html/_static/sector105.csv": "791e46087e819a63b808897baf6806fd77575331a76b4c32e73dbadb3144d633",
+    "docs/_build/html/_static/selection4-fp.csv": "1309efa2819ec80845379dcf1b871112525fff4114ff7119c7b1a9fa7e745590"
+  },
+  "provenance_sha256": "956c4e15988280c9992cd5e4ed514086087b1aa6b84ee22c22e8d3bdef35d9ad",
+  "results": {
+    "targets": 229,
+    "categories": {
+      "SLB": 2,
+      "Variable": 14,
+      "FP": 212,
+      "Hold": 1
+    },
+    "fp_events": 219,
+    "shared_sector105": 41,
+    "figures": 829,
+    "hold": [
+      "165313195"
+    ],
+    "selection4_events_by_pattern": {
+      "MOVE": 85,
+      "SHIFT": 17,
+      "OFF": 35,
+      "SKY": 68,
+      "REDUCTION": 3,
+      "COMMON": 81
+    },
+    "selection4_native_by_pattern": {
+      "MOVE": 41,
+      "SHIFT": 13,
+      "OFF": 11,
+      "SKY": 16,
+      "REDUCTION": 3,
+      "COMMON": 12
+    },
+    "selection4_prf_windows": 110,
+    "selection4_prf_offsets": 109,
+    "selection4_prf_controls": {
+      "67": 108,
+      "unavailable": 1,
+      "5": 1
+    },
+    "checks": [
+      "Verified 229 targets, 219 FP events, 119 image sequences and 41 Sector 105 targets.",
+      "Verified all 289 Selection 4 FP explanations, 10 heartbeat candidates and one hold.",
+      "Verified the SLB5 and SLB6 page, paper link, MCEG link and six bilingual model resources.",
+      "Internal references checked 5782"
+    ],
+    "verified_search_hashes": 135,
+    "verified_selection4_source_hashes": 2719,
+    "standalone_rebuild": "All 1092 HTML distribution files match a clean rebuild without the survey cache. Sphinx build metadata is omitted. ZIP member digests and CRCs verified.",
+    "browser": "Headless Chromium at 1300 and 390 pixels. Checked image loading and page width on 11 pages, filters, search by Gaia ID, reset and hold labeling.",
+    "mceg_coverage": "PASS exploration"
+  },
+  "limitations": [
+    "Aperture dependence prevents a repeat claim for TIC 165313195. Its four tested windows do not count as detections.",
+    "Selection 4 uses selected reviews. Completeness is uncalibrated.",
+    "S4-0033 has five position controls. S4-0848 lacks complete image windows for an offset."
+  ]
+}

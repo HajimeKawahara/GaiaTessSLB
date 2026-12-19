@@ -34,8 +34,8 @@ code{font-size:.9em;overflow-wrap:anywhere;color:#375673}
 .primary,.button{border:1px solid var(--line);font-size:14px;padding:7px 14px;border-radius:6px;font-weight:620;white-space:nowrap}
 .primary,.primary:hover{background:var(--accent);border-color:var(--accent);color:white}
 .primary:hover{background:#173467}
-.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line);margin-top:16px;padding:12px 0}
-.topics a{padding:2px 24px;text-decoration:none}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--line);margin-top:16px;padding:12px 0}
+.topics a{padding:2px 16px;text-decoration:none}
 .topics a:first-child{padding-left:0}
 .topics a+a{border-left:1px solid var(--line)}
 .topics strong{display:block;font-size:16px}
@@ -77,6 +77,11 @@ tr:hover td{background:#f7f8fc}
 .gaia{font:13.6px ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.25px;color:#304c63}
 .badge{display:inline-block;font-size:12.8px;line-height:1.45;padding:3px 9px;font-weight:600;border-radius:5px}
 .SLB{color:#056155;background:#d8f4ea}
+.Hold{background:#fff0ce;color:#7e5013}
+.selection4 .columns{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.selection4 .columns h2{margin-top:16px}
+.selection4 .scroll td:first-child,.selection4 .scroll th:first-child{text-align:left}
+.field-only{max-width:380px}
 .Variable{background:#eeebff;color:#583c93}
 .FP{color:#844613;background:#fdf0de}
 [hidden]{display:none!important}
@@ -123,6 +128,10 @@ footer{background:var(--sky);border-top:1px solid var(--line);padding:18px 0}
 td,th{padding:10px 9px}
 .selection table{display:block}
 .metrics{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1000px){
+.selection4 .columns{grid-template-columns:1fr;gap:0}
+.topics span{font-size:13px}
 }
 @media(max-width:850px){
 .topics{grid-template-columns:1fr;padding:0}
@@ -175,4 +184,9 @@ dd{font-size:17px}
 .topics a{grid-template-columns:1fr;gap:0;padding:7px 0}
 .kepler :is(td,th){padding-inline:3px;font-size:12px}
 body:not(.index) nav{display:grid;grid-template-columns:auto auto;column-gap:28px}
+}
+
+.motion .buttons{margin:0 0 16px}
+@media(max-width:680px){
+  .track picture:has(source) img{width:100%;max-width:490px;margin:auto}
 }

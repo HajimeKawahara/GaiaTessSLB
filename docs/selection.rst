@@ -6,39 +6,13 @@ in TESS light curves. The selection number tells you which search found
 a target. The companion masses used for selection were hypotheses.
 For example, SLB6 entered through the neutron-star channel in Selection 2.
 
-.. list-table::
-   :header-rows: 1
-
-   * - Selection
-     - Gaia sources
-     - With TESS data
-     - Triggers reviewed
-     - Listed targets
-     - FP events
-   * - `1 · White dwarfs <#selection-1>`__
-     - 11,017
-     - 10,853
-     - 3,195
-     - 115
-     - 119
-   * - `2 · Massive companions <#selection-2>`__
-     - 3,530
-     - 3,491
-     - 115
-     - 6
-     - 3
-   * - `3 · Matched orbits <#selection-3>`__
-     - 2,122
-     - 2,089
-     - 137
-     - 3
-     - 1
+.. raw:: html
+   :file: _generated/selections.html
 
 Selections 1 and 2 account for the 14,344 light curves in
 `Kawahara et al. (2026) <https://arxiv.org/abs/2612.16695>`__.
-Selection 3 adds 2,089 light curves. The :doc:`catalog <index>` lists
-124 distinct targets. A target can have several false-positive (FP)
-events. Each reviewed single-pulse trigger has a time and a template
+Selections 3 and 4 add 2,089 and 60,157 light curves, respectively.
+A target can have several false-positive (FP) events. Each reviewed single-pulse trigger has a time and a template
 width. Review coverage differs across searches.
 
 Here *P* is the orbital period, *i* is the inclination (90° is edge-on)
@@ -99,6 +73,23 @@ The remaining 2,122 entered the search without a companion-mass cut or
 a minimum number of favorable transit draws. The period match alone
 cannot establish that both solutions describe the same orbit.
 
+Selection 4
+-----------
+
+**SB1 systems without an astrometric orbit.** We applied the stellar and
+SB1 cuts of Selection 3. We excluded any source with an astrometric orbit
+in either Gaia NSS table. Of 92,837 eligible SB1 sources, 29,942 had such
+an orbit. Another 1,816 had already been assessed in Selection 2.
+We searched all 61,079 remaining sources, including 434 with a photometric
+binary solution. The search imposed no inclination or companion-mass cut.
+
+We sampled isotropic orientations and the Gaia SB1 covariance. The
+mass function gives a minimum companion mass for an assumed primary
+mass. Even systems with no sampled net brightening entered the search.
+The original review counts 1,595 selected single events with automated
+checks. See the :doc:`Selection 4 results <selection4>` for the review
+scope and individual false-positive diagnoses.
+
 Matching and coverage
 ---------------------
 
@@ -106,8 +97,10 @@ We preferred a unique nonduplicate TIC entry carrying the same Gaia ID.
 The fallback required a unique position within 1 arcsec after propagation
 from J2000 to J2017.5 and a G magnitude difference below 0.75 mag.
 TESScut aperture photometry supplemented available light-curve products.
+For 29 Selection 4 sources without a unique TIC match, we extracted
+photometry at the Gaia positions. These sources have no assigned TIC.
 
-We reviewed 3,018 archived triggers from the bright white dwarf sample.
+The original review covered 3,018 archived triggers from the bright white dwarf sample.
 The subsequent pilot and extension included both Selections 1 and 2.
 We reviewed all 122 pilot triggers and 170 of 11,600 extension triggers.
 Of those 292 triggers, 177 belonged to Selection 1 and 115 to Selection 2.

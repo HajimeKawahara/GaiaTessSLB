@@ -13,6 +13,8 @@ from scripts.common.archive import RAW,ROOT,http
 from scripts.common.pulse_search import bin_series,robust_sigma,search,fit_pulse,orbit_compatibility,actual_window_fraction,PROCESSED,DURATIONS,BIN
 from scripts.search.finish_sample import OUT,dump
 
+NO_USABLE_CADENCES = 'No usable TESScut cadences after QUALITY == 0 and finite-data selection'
+
 
 def extract_cutout(path,ra,dec,bin_days=BIN):
     with fits.open(path) as h:
@@ -23,6 +25,8 @@ def extract_cutout(path,ra,dec,bin_days=BIN):
         if not (45<=column<=2092 and 1<=detector_row<=2048):
             raise ValueError(f'Target lies outside the CCD science region: column={column:.3f}, row={detector_row:.3f}')
         good=(d['QUALITY']==0)&np.isfinite(d['TIME'])&np.all(np.isfinite(d['FLUX']),axis=(1,2))
+        if not good.any():
+            raise ValueError(NO_USABLE_CADENCES)
         time=d['TIME'][good].astype(float);pixels=d['FLUX'][good].astype(float)
         x,y=WCS(h[2].header).world_to_pixel_values(ra,dec)
     yy,xx=np.indices(pixels.shape[1:]);dist=np.hypot(xx-x,yy-y)
@@ -99,7 +103,7 @@ def one(args):
     cached=OUT/'sectors'/f"{row['source_id']}_s{sector:04d}_ffi.json"
     if cached.exists():
         old=json.loads(cached.read_text())
-        if old.get('complete') or any(note in old.get('error','') for note in ['outside the CCD science region','TESScut unavailable for this target and sector']):return old
+        if old.get('complete') or old.get('error')==NO_USABLE_CADENCES or any(note in old.get('error','') for note in ['outside the CCD science region','TESScut unavailable for this target and sector']):return old
     try:return _one(args)
     except Exception as exc:
         result={'complete':False,'source_id':row['source_id'],'tic_id':row['tic_id'],

@@ -8,6 +8,8 @@
    :glob:
 
    selection
+   selection4
+   motion
    slb56
    kepler
    sector105

@@ -1,0 +1,148 @@
+{
+  "parent": {
+    "sb1": 92837,
+    "with_astrometric_orbit": 29942,
+    "rv_only": 62895,
+    "prior_search": 1816,
+    "new": 61079,
+    "new_with_photometric_solution": 434
+  },
+  "coverage": {
+    "all": {
+      "sources": 61079,
+      "with_photometry": 60157,
+      "no_coverage": 662,
+      "no_usable_data": 260,
+      "requested": 384315,
+      "searched": 362466,
+      "unavailable": 21849,
+      "singles": 24689,
+      "periodic": 42790
+    },
+    "by_period": {
+      "0_10": {
+        "sources": 35728,
+        "with_photometry": 35215,
+        "no_coverage": 379,
+        "no_usable_data": 134,
+        "requested": 228020,
+        "searched": 214919,
+        "unavailable": 13101,
+        "singles": 0,
+        "periodic": 28042
+      },
+      "10_50": {
+        "sources": 17021,
+        "with_photometry": 16753,
+        "no_coverage": 191,
+        "no_usable_data": 77,
+        "requested": 104376,
+        "searched": 98483,
+        "unavailable": 5893,
+        "singles": 17295,
+        "periodic": 14748
+      },
+      "50_1000": {
+        "sources": 8330,
+        "with_photometry": 8189,
+        "no_coverage": 92,
+        "no_usable_data": 49,
+        "requested": 51919,
+        "searched": 49064,
+        "unavailable": 2855,
+        "singles": 7394,
+        "periodic": 0
+      }
+    },
+    "methods": {
+      "original": 61006,
+      "low scatter recheck": 11,
+      "Gaia position only": 29,
+      "short series recheck": 30,
+      "no FFI for one sector": 3
+    },
+    "primary_incomplete": 62,
+    "remaining_requests": 0,
+    "no_ffi": [
+      {
+        "source_id": "6142961019024066432",
+        "sector": 37,
+        "message": "No FFIs found for input target. Cutout not performed.",
+        "path": "data/raw/tesscut/tic21821079_s0037.zip",
+        "sha256": "a6e5880c1d64435d43f05b1e6cca2ee8bfa63a6733926d290b87e40ece68bc97"
+      },
+      {
+        "source_id": "5377559918024378112",
+        "sector": 37,
+        "message": "No FFIs found for input target. Cutout not performed.",
+        "path": "data/raw/tesscut/tic275547060_s0037.zip",
+        "sha256": "a6e5880c1d64435d43f05b1e6cca2ee8bfa63a6733926d290b87e40ece68bc97"
+      },
+      {
+        "source_id": "6505347686329651200",
+        "sector": 1,
+        "message": "No FFIs found for input target. Cutout not performed.",
+        "path": "data/raw/tesscut/tic219332410_s0001.zip",
+        "sha256": "a6e5880c1d64435d43f05b1e6cca2ee8bfa63a6733926d290b87e40ece68bc97"
+      }
+    ],
+    "refined_grids": 15,
+    "new_grid_triggers": 0,
+    "alternate_priorities": 8
+  },
+  "followup": {
+    "epoch_rv": {
+      "low priority": 2,
+      "heartbeat candidate": 10,
+      "hold": 1
+    },
+    "priority": 4349,
+    "supplement": 36,
+    "native_passes": 112,
+    "images_attempted": 1595,
+    "flags_only": 3,
+    "image_errors": [
+      "tic18270950_s0053_gaia4602339104439815040_compact_t2761.322555_d1.200000",
+      "tic396950017_s0072_gaia3900116212151288960_compact_t3281.858767_d0.200000",
+      "tic364028474_s0053_gaia4551118187762660864_compact_t2764.070303_d1.200000"
+    ],
+    "joint_tests": 1095,
+    "joint_matches": 27,
+    "manual": {
+      "hold": 1,
+      "low": 43,
+      "FP": 95,
+      "variable": 14
+    },
+    "heartbeat_candidates": 10,
+    "fp_interim": 255,
+    "fp_survey": 95,
+    "fp_overlap": 61,
+    "fp_union": {
+      "events": 289,
+      "sources": 261,
+      "tics": 261,
+      "patterns": {
+        "MOVE": 85,
+        "SHIFT": 17,
+        "OFF": 35,
+        "SKY": 68,
+        "REDUCTION": 3,
+        "COMMON": 81
+      }
+    },
+    "fp_native": {
+      "events": 96,
+      "sources": 94,
+      "tics": 94,
+      "patterns": {
+        "MOVE": 41,
+        "SHIFT": 13,
+        "OFF": 11,
+        "SKY": 16,
+        "REDUCTION": 3,
+        "COMMON": 12
+      }
+    }
+  }
+}

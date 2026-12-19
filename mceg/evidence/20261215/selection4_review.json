@@ -1,0 +1,440 @@
+{
+  "record_type": "Selection 4 evidence verification and review scope",
+  "recorded_utc": "2026-12-15T11:28:24.696854+00:00",
+  "search_record": "mceg/evidence/20261215/selection4_search.json",
+  "search_record_sha256": "128b561980fbab2c9b1ce4bea2275626db1e27c8016209910f4537342df8b8fa",
+  "verified_input_hashes": 135,
+  "assessment": "No high-confidence new SLB in the selected review. Sensitivity and completeness remain uncalibrated.",
+  "coverage": {
+    "sources": 61079,
+    "with_photometry": 60157,
+    "no_coverage": 662,
+    "no_usable_data": 260,
+    "requested": 384315,
+    "searched": 362466,
+    "unavailable": 21849,
+    "singles": 24689,
+    "periodic": 42790
+  },
+  "native_trigger_decisions": {
+    "low": 8,
+    "FP": 96,
+    "variable": 8
+  },
+  "decision_basis": "Use the event-level FP union. For other triggers use the survey decision if available, then the earlier periodic cross-check. The extended image sequence for TIC 66734464 establishes motion.",
+  "fp_union": {
+    "events": 289,
+    "sources": 261,
+    "tics": 261,
+    "patterns": {
+      "MOVE": 85,
+      "SHIFT": 17,
+      "OFF": 35,
+      "SKY": 68,
+      "REDUCTION": 3,
+      "COMMON": 81
+    }
+  },
+  "fp_native": {
+    "events": 96,
+    "sources": 94,
+    "tics": 94,
+    "patterns": {
+      "MOVE": 41,
+      "SHIFT": 13,
+      "OFF": 11,
+      "SKY": 16,
+      "REDUCTION": 3,
+      "COMMON": 12
+    }
+  },
+  "scope": "The native subset passed two automated photometric tests. It still requires a separate inspection for isolated pulse morphology to enter the lookalike sample.",
+  "hold": {
+    "orbit": {
+      "tic_id": "165313195",
+      "gaia_dr4_source_id": "1547679958899014784",
+      "interpretation": "hold",
+      "gaia_period_days": "180.02984111262072",
+      "gaia_eccentricity": "0.2926772953638812",
+      "gaia_k1_kms": "13.447446268480721",
+      "m2_min_msun": "0.48902078951012085",
+      "test_period_days": "180.02984111262072",
+      "epoch_btjd": "1909.6813021887074",
+      "test_width_hours": "12.0",
+      "cycles_with_fits": "4",
+      "local_mean_ppm": "1032.9363595233667",
+      "point_lens_ppm_q995": "1425.0152294835118",
+      "valid_rvs": "55",
+      "rv_period_days": "180.0242234993298",
+      "offset_from_periastron_days": "-42.39125516850447",
+      "rv_chi2": "35.67518617235284",
+      "foreground_chi2": "35.831322762767975",
+      "foreground_delta_chi2": "0.15613659041513728",
+      "unflagged_delta_chi2": "0.14261270150513639",
+      "adjusted_sectors": "False"
+    },
+    "shifted_windows": {
+      "excluded_sector": 22,
+      "other_sectors": [
+        15,
+        48,
+        75
+      ],
+      "samples": 50000,
+      "results": {
+        "PDCSAP": {
+          "mean_ppm": 841.9008764811426,
+          "empirical_scatter_ppm": 251.90418136349194,
+          "greater_fraction": 0.00218
+        },
+        "SAP": {
+          "mean_ppm": 442.54819601218503,
+          "empirical_scatter_ppm": 200.23420505148727,
+          "greater_fraction": 0.05646
+        },
+        "1.25 px": {
+          "mean_ppm": 262.85804336504697,
+          "empirical_scatter_ppm": 328.51538237420385,
+          "greater_fraction": 0.2131
+        },
+        "1.6 px": {
+          "mean_ppm": 172.67097164909046,
+          "empirical_scatter_ppm": 207.24731530814873,
+          "greater_fraction": 0.21784
+        },
+        "2 px": {
+          "mean_ppm": 145.79746964285638,
+          "empirical_scatter_ppm": 183.37997585029862,
+          "greater_fraction": 0.21668
+        },
+        "2.5 px": {
+          "mean_ppm": 125.75981345635168,
+          "empirical_scatter_ppm": 162.73042609530233,
+          "greater_fraction": 0.21282
+        },
+        "3 px": {
+          "mean_ppm": 122.63098359228219,
+          "empirical_scatter_ppm": 157.18326496370474,
+          "greater_fraction": 0.20798
+        }
+      },
+      "scope": "One window per sector drawn independently with replacement from a sliding grid outside the event. This is a sensitivity comparison. Window overlap, target selection and period trials preclude a calibrated false-alarm probability."
+    },
+    "apertures": [
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "PDCSAP",
+        "amplitude_ppm": "809.4921622886433",
+        "formal_error_ppm": "261.427199038533",
+        "off_window_mad_sigma_ppm": "325.36106508222235",
+        "windows": "94",
+        "at_least_as_bright": "4"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "SAP",
+        "amplitude_ppm": "475.89260646833964",
+        "formal_error_ppm": "186.92703221498545",
+        "off_window_mad_sigma_ppm": "257.84279983313377",
+        "windows": "94",
+        "at_least_as_bright": "6"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "1.25 px",
+        "amplitude_ppm": "-450.7600773524103",
+        "formal_error_ppm": "144.20076166523555",
+        "off_window_mad_sigma_ppm": "357.4627290035895",
+        "windows": "119",
+        "at_least_as_bright": "102"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "1.6 px",
+        "amplitude_ppm": "-311.9406128550023",
+        "formal_error_ppm": "145.58744797018582",
+        "off_window_mad_sigma_ppm": "290.7992845772488",
+        "windows": "119",
+        "at_least_as_bright": "96"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "2 px",
+        "amplitude_ppm": "-226.05682126417295",
+        "formal_error_ppm": "107.22484415920881",
+        "off_window_mad_sigma_ppm": "297.55639953465226",
+        "windows": "119",
+        "at_least_as_bright": "92"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "2.5 px",
+        "amplitude_ppm": "-75.75021956695633",
+        "formal_error_ppm": "110.759846418197",
+        "off_window_mad_sigma_ppm": "261.9672691899868",
+        "windows": "119",
+        "at_least_as_bright": "69"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "15",
+        "center_btjd": "1729.6514610760867",
+        "product": "3 px",
+        "amplitude_ppm": "39.59533140351903",
+        "formal_error_ppm": "127.11358861912467",
+        "off_window_mad_sigma_ppm": "285.07372448317096",
+        "windows": "119",
+        "at_least_as_bright": "53"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "PDCSAP",
+        "amplitude_ppm": "1353.9330677168232",
+        "formal_error_ppm": "154.1859765969409",
+        "off_window_mad_sigma_ppm": "309.30967254041127",
+        "windows": "102",
+        "at_least_as_bright": "0"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "SAP",
+        "amplitude_ppm": "872.7090578738702",
+        "formal_error_ppm": "97.94748124598826",
+        "off_window_mad_sigma_ppm": "313.0079770497477",
+        "windows": "102",
+        "at_least_as_bright": "2"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "1.25 px",
+        "amplitude_ppm": "886.0704536590755",
+        "formal_error_ppm": "127.01889774197831",
+        "off_window_mad_sigma_ppm": "491.5779921865944",
+        "windows": "116",
+        "at_least_as_bright": "6"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "1.6 px",
+        "amplitude_ppm": "589.8016070727941",
+        "formal_error_ppm": "143.70714149540925",
+        "off_window_mad_sigma_ppm": "323.82435581118676",
+        "windows": "116",
+        "at_least_as_bright": "5"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "2 px",
+        "amplitude_ppm": "510.08218226398367",
+        "formal_error_ppm": "96.53702627216812",
+        "off_window_mad_sigma_ppm": "281.1287293819771",
+        "windows": "116",
+        "at_least_as_bright": "7"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "2.5 px",
+        "amplitude_ppm": "373.93076871504474",
+        "formal_error_ppm": "106.35840541427574",
+        "off_window_mad_sigma_ppm": "242.88881401596095",
+        "windows": "116",
+        "at_least_as_bright": "6"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "22",
+        "center_btjd": "1909.6813021887074",
+        "product": "3 px",
+        "amplitude_ppm": "291.46725949282506",
+        "formal_error_ppm": "108.64518067340579",
+        "off_window_mad_sigma_ppm": "209.77701725093868",
+        "windows": "116",
+        "at_least_as_bright": "9"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "PDCSAP",
+        "amplitude_ppm": "866.3048647558708",
+        "formal_error_ppm": "140.64043772791362",
+        "off_window_mad_sigma_ppm": "334.22279284139853",
+        "windows": "97",
+        "at_least_as_bright": "0"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "SAP",
+        "amplitude_ppm": "554.9891367584023",
+        "formal_error_ppm": "105.70454058692029",
+        "off_window_mad_sigma_ppm": "203.90034716817573",
+        "windows": "97",
+        "at_least_as_bright": "3"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "1.25 px",
+        "amplitude_ppm": "982.6779662649734",
+        "formal_error_ppm": "146.8879747278979",
+        "off_window_mad_sigma_ppm": "329.9346965182702",
+        "windows": "108",
+        "at_least_as_bright": "7"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "1.6 px",
+        "amplitude_ppm": "678.8092097686672",
+        "formal_error_ppm": "118.33252264994177",
+        "off_window_mad_sigma_ppm": "254.52362720393288",
+        "windows": "108",
+        "at_least_as_bright": "6"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "2 px",
+        "amplitude_ppm": "559.3140604652161",
+        "formal_error_ppm": "89.67513286913797",
+        "off_window_mad_sigma_ppm": "255.4171420785145",
+        "windows": "108",
+        "at_least_as_bright": "8"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "2.5 px",
+        "amplitude_ppm": "480.85085553170217",
+        "formal_error_ppm": "76.1266463395099",
+        "off_window_mad_sigma_ppm": "256.4878472444457",
+        "windows": "108",
+        "at_least_as_bright": "9"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "48",
+        "center_btjd": "2629.8006666391902",
+        "product": "3 px",
+        "amplitude_ppm": "386.5026946935242",
+        "formal_error_ppm": "85.8922669319007",
+        "off_window_mad_sigma_ppm": "254.27252353462245",
+        "windows": "108",
+        "at_least_as_bright": "8"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "PDCSAP",
+        "amplitude_ppm": "920.905215272725",
+        "formal_error_ppm": "248.88161240734144",
+        "off_window_mad_sigma_ppm": "949.2434988614631",
+        "windows": "54",
+        "at_least_as_bright": "7"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "SAP",
+        "amplitude_ppm": "96.11456593974313",
+        "formal_error_ppm": "86.06941457248126",
+        "off_window_mad_sigma_ppm": "328.7186280424896",
+        "windows": "54",
+        "at_least_as_bright": "16"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "1.25 px",
+        "amplitude_ppm": "69.28712088485791",
+        "formal_error_ppm": "115.50567134361124",
+        "off_window_mad_sigma_ppm": "433.98115398716567",
+        "windows": "57",
+        "at_least_as_bright": "23"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "1.6 px",
+        "amplitude_ppm": "47.636324851480595",
+        "formal_error_ppm": "81.01471898995979",
+        "off_window_mad_sigma_ppm": "245.04843893561326",
+        "windows": "57",
+        "at_least_as_bright": "26"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "2 px",
+        "amplitude_ppm": "-11.894473773095907",
+        "formal_error_ppm": "79.46539546010126",
+        "off_window_mad_sigma_ppm": "271.53504412514195",
+        "windows": "57",
+        "at_least_as_bright": "30"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "2.5 px",
+        "amplitude_ppm": "-12.063557175789827",
+        "formal_error_ppm": "82.83344272757115",
+        "off_window_mad_sigma_ppm": "236.63255943361634",
+        "windows": "57",
+        "at_least_as_bright": "29"
+      },
+      {
+        "tic_id": "165313195",
+        "sector": "75",
+        "center_btjd": "3349.920031089673",
+        "product": "3 px",
+        "amplitude_ppm": "-46.98684295300063",
+        "formal_error_ppm": "88.90173979411563",
+        "off_window_mad_sigma_ppm": "235.45663699835615",
+        "windows": "57",
+        "at_least_as_bright": "33"
+      }
+    ],
+    "interpretation": "The foreground epoch is allowed by the RV fit. Extraction-dependent repeats provide insufficient photometric support. Keep this system separate from the false positives and SLBs."
+  },
+  "event_products": {
+    "results/selection4_search_20261213/followup/false_positives.csv": "d79f0d81c4debc271150d2e4befcef7bdb1f621ab31f252a2250d012f922c378",
+    "results/selection4_search_20261213/followup/manual.csv": "0067510f779138e59125a314259b3bbae7c09f541a5bd8d738123e226ad1e963",
+    "catalogs/selection4_review/singles.csv": "21f30ceaeb5169454225475ea39a2d62386cbe67c086ffabcf2fb8ddd02b03fe"
+  }
+}

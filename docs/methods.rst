@@ -8,7 +8,7 @@ event on the same star requires its own assessment. Read both catalog
 identifiers as **text** to preserve all Gaia digits. The target CSV
 lists the HTML file relative to the catalog root. In the event CSV,
 ``review_id``, ``page`` and ``slot`` refer to the original FP atlas. A review
-ID identifies the batch. Six events with an S2 prefix came from the
+ID identifies the batch. Selection 4 uses stable review IDs with blank atlas page and slot fields. Six events with an S2 prefix came from the
 faint white dwarf extension and belong to Selection 1. Use the
 ``selection`` column to group events by search channel.
 
@@ -21,12 +21,15 @@ Definitions
   Counts are primary windows in the joint fit. The pixel analysis used
   10 and 35 primary events, respectively. The CSV includes the lower
   and upper differences from the posterior median for 16–84% intervals.
-* **Stellar variables** are four selected comparisons with astrophysical
-  variations. The count gives the number of covered positive windows or
+* **Stellar variables** include four selected comparisons and ten
+  additional heartbeat candidates from Selection 4. The count gives the number of covered positive windows or
   sampled search cycles. TIC 233126177 has only repeated dips after
   review. Its pulse count is zero and its peak is blank. The height
   and count definitions for each target are in the CSV. These examples
   do not constitute a systematic variable-star search.
+* **On hold** marks TIC 165313195. The four windows are measurements
+  at the tested period. Their count is independent of the number of
+  significant peaks. This source is excluded from the SLB and FP counts.
 * **False positives** use the Gaia binary period. For a single event,
   folding at this period is a diagnostic. The peak is the largest
   retained native-cadence fit. Each target links to all its events.
@@ -45,7 +48,8 @@ Definitions
 Why these false positives?
 --------------------------
 
-We screened 3,447 archived triggers using only the target photometry.
+The original Selections 1–3 review screened 3,447 archived triggers using only
+the target photometry.
 Of 779 events checked at native sampling, 260 passed a pulse-shape screen.
 It required formal S/N ≥ 7, at least four samples during the pulse, a
 core residual RMS no larger than 1.35 times the flank RMS, and no strong
@@ -59,6 +63,23 @@ peak. This left 123 events on 118 stars. The review excluded 24 likely
 FPs, two unresolved features and four real SLB5 pulses from the FP list.
 The SLB5 pulses informed the screening rules. The results cannot estimate
 survey completeness or a false-alarm probability.
+
+In the original :doc:`selection4` review, 112 events passed both automated photometric
+screens. The site includes all 96 with an identified FP explanation.
+We inspected the native light curves and retained examples with complex
+baselines as well as isolated peaks. Eight other windows overlap periodic
+variability and eight have low priority. The
+`Selection 4 FP table <_static/selection4-fp.csv>`__ retains the 289
+original decisions and adds events from the moving-source review.
+
+The :doc:`moving-source review <motion>` also includes events that
+failed one or both photometric tests. The
+`additional events <_static/moving-sources.csv>`__ have a stable
+``motion_id``. The ``shape_pass`` column records the first test and
+``native_pass`` indicates success in both. Track spans measure the
+distance between the first and last aligned peak pixels. The CSV
+distinguishes new classifications from earlier moving-source decisions.
+These selection differences limit comparisons of event frequencies.
 
 Figures and limitations
 -----------------------
@@ -78,14 +99,20 @@ nominal sampling in the event and each adjacent comparison window, with
 a gap limit. Supplementary measurements preserve short gaps in matched
 injections and require at least three samples per window. One eclipse lacks a comparison
 window. The supplementary S1-1404 fit has 59 matched injections. The
-other retained events each have 67. The table flags boundary solutions. These
+remaining original localizations in Selections 1–3 each have 67. In the initial Selection 4 review
+we examined 96 FP windows, the strongest fitted window of each heartbeat
+candidate and all four windows on the held system. S4-0848 lacks complete
+comparison windows. S4-0033 has five matched injections. The other 108
+windows have 67 each. For additional moving sources, the table gives the number of available control windows. A single PRF fit represents the average excess along part of a track. The table flags boundary solutions. These
 diagnostics leave the prior classification unchanged.
 
 The two SLB pages use the observational arrays of Figure 2 with the
-same baseline and astrometric nuisance corrections. ESA archive errors and maintenance at the AIP mirror prevented
-additional Gaia epoch downloads during preparation. For these systems the
-catalog shows the actual TESS samples and keeps the Gaia orbital period
-separate from the adopted phase period.
+same baseline and astrometric nuisance corrections. The ten new heartbeat
+candidates and TIC 165313195 also have Gaia DR4 epoch velocities. We
+retain valid velocities with positive formal errors and convert their
+barycentric times from TCB to TDB. Each velocity plot uses the period
+and epoch of the corresponding photometric test. The CSV keeps the Gaia
+orbital period separate from the adopted phase period.
 
 The full-orbit plots follow the data display of Figure 3. We retain
 events, remove a linear trend per sector and use 220 equal phase bins.
@@ -98,8 +125,10 @@ slow variability.
 Reproduction
 ------------
 
-The snapshot in ``mceg/evidence/20261213/pulse_catalog.json`` stores the
-object records, event identifiers, comparison measurements and input
+The base snapshot in ``mceg/evidence/20261213/pulse_catalog.json``,
+its Selection 4 extension in ``mceg/evidence/20261215/pulse_catalog.json``
+and the moving-source review in ``mceg/evidence/20261215/moving_sources.json``
+store the object records, event identifiers, comparison measurements and input
 hashes. The compact arrays in ``catalogs/pulse_catalog/`` reproduce the
 display without survey-wide caches. The
 `provenance file <_static/provenance.json>`__ lists the MCEG record and

@@ -20,12 +20,15 @@ def field(item):
     path = CACHE/'fields'/f'{tic}.fits'
     for attempt in range(3):
         try:
-            if not path.exists() or attempt:
+            # A cancelled transfer can leave a valid FITS header but an incomplete 320 × 320 image.
+            if not path.exists() or path.stat().st_size < 320*320*4+2880 or attempt:
                 time.sleep(.55 + 2*attempt)
                 reply = http(field_url(star), path, max_time=45)
                 if reply['http_status'] != '200':
                     raise ValueError(reply['http_status'])
-            header = fits.getheader(path)
+            with fits.open(path) as hdus:
+                header = hdus[0].header
+                assert hdus[0].data.shape == (320,320)
             assert header['NAXIS1'] == header['NAXIS2'] == 320
             x, y = WCS(header).world_to_pixel_values(float(star['ra']), float(star['dec']))
             assert abs(x-159.5) < 1 and abs(y-159.5) < 1

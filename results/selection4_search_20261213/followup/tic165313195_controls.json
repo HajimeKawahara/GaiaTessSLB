@@ -1,0 +1,47 @@
+{
+  "excluded_sector": 22,
+  "other_sectors": [
+    15,
+    48,
+    75
+  ],
+  "samples": 50000,
+  "results": {
+    "PDCSAP": {
+      "mean_ppm": 841.9008764811426,
+      "empirical_scatter_ppm": 251.90418136349194,
+      "greater_fraction": 0.00218
+    },
+    "SAP": {
+      "mean_ppm": 442.54819601218503,
+      "empirical_scatter_ppm": 200.23420505148727,
+      "greater_fraction": 0.05646
+    },
+    "1.25 px": {
+      "mean_ppm": 262.85804336504697,
+      "empirical_scatter_ppm": 328.51538237420385,
+      "greater_fraction": 0.2131
+    },
+    "1.6 px": {
+      "mean_ppm": 172.67097164909046,
+      "empirical_scatter_ppm": 207.24731530814873,
+      "greater_fraction": 0.21784
+    },
+    "2 px": {
+      "mean_ppm": 145.79746964285638,
+      "empirical_scatter_ppm": 183.37997585029862,
+      "greater_fraction": 0.21668
+    },
+    "2.5 px": {
+      "mean_ppm": 125.75981345635168,
+      "empirical_scatter_ppm": 162.73042609530233,
+      "greater_fraction": 0.21282
+    },
+    "3 px": {
+      "mean_ppm": 122.63098359228219,
+      "empirical_scatter_ppm": 157.18326496370474,
+      "greater_fraction": 0.20798
+    }
+  },
+  "scope": "One window per sector drawn independently with replacement from a sliding grid outside the event. This is a sensitivity comparison. Window overlap, target selection and period trials preclude a calibrated false-alarm probability."
+}

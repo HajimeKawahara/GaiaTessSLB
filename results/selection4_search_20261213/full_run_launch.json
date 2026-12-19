@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-12-13T00:54:06.778382+00:00",
+  "pid": 478859,
+  "command": [
+    "/home/kawahara/GaiaTessSLB/.venv/bin/python",
+    "-u",
+    "-m",
+    "scripts.search.selection4_search",
+    "--workers",
+    "8",
+    "--passes",
+    "5"
+  ],
+  "workers": 8,
+  "pilot": {
+    "updated_utc": "2026-12-13T00:54:05.198279+00:00",
+    "batch": "selection4_search_20261213",
+    "stage": "test",
+    "attempt": 1,
+    "targets": 61079,
+    "attempted": 6,
+    "resolved_targets": 6,
+    "pending_targets": 61073,
+    "attempted_unresolved": 0,
+    "resolved_with_photometry": 6,
+    "resolved_without_photometry": 0,
+    "searched_target_sectors": 77,
+    "unavailable_target_sectors": 3,
+    "single_triggers": 9,
+    "periodic_triggers": 4,
+    "capped_periodic_grids": 0,
+    "search_complete": false,
+    "vetting_complete": false,
+    "scope": "Counts use target checkpoints. Unresolved queries and missing sectors are not nondetections."
+  },
+  "log": "results/selection4_search_20261213/full_run.log",
+  "pilot_log_sha256": "8aa903a34f771c60391cf38eb8b330b47da05fa0772eb85921db80f4812fa1c7",
+  "scope": "Full RV-only TESS survey. Local only."
+}

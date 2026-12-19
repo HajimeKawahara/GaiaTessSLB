@@ -1,0 +1,27 @@
+{
+  "targets": 61079,
+  "selection": {
+    "sb1": 92837,
+    "with_astrometric_orbit": 29942,
+    "rv_only": 62895,
+    "prior_search": 1816,
+    "new": 61079,
+    "new_with_photometric_solution": 434
+  },
+  "signature": {
+    "scripts/search/selection4_prepare.py": "5872db49f706f201e53c31e834d15c218e6ffaf5652431382c316d288feee8b7",
+    "scripts/search/selection4_orbits.py": "9191222ab71545afb2240fb170e0710702fc8191fe4edcef890f5f4ce185a031",
+    "scripts/search/selection3_orbits.py": "10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d",
+    "results/selection4_search_20261213/new_sources.csv": "4257f81c283c1dcf6bc9b34b94e1f68fdf88ec8f2aba79f393c678eb5aafbe52"
+  },
+  "targets_sha256": "ebb32b598a4c41043c53d438c56fb69bacd783300780dd0e5673a048abf7aee3",
+  "draws": 4096,
+  "inclination": "No measured astrometric inclination. Stratified uniform cos(i), independent of RV draws.",
+  "ranking": "Positive detached transit fraction times a nominal window and approximate SNR term, used only for ordering.",
+  "timing": "Foreground RV conjunction, Gaia TCB converted to BTJD TDB. Use nominal edge-on timing for nontransiting draws and refine conjunction for possible transits.",
+  "wd": "Cold WD with occultation from 0.3 to 1.4 solar masses.",
+  "ns_bh": "Point-lens hypotheses from 1.2 to 100 solar masses. The mass function alone does not identify a compact object.",
+  "zero_positive_draws": 29430,
+  "search": "No mass-function, inclination or positive-draw veto. Repeated positive search below 50 days, blind singles from 10 days, all available TESS sectors.",
+  "amplitude_scope": "Ranking approximation only. No exclusion of below-threshold systems or systems outside adopted mass ranges."
+}

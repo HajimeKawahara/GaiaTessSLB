@@ -1,0 +1,167 @@
+{
+  "tic_id": "274325992",
+  "event_id": "5256682903907123968_periodic",
+  "cycles": [
+    {
+      "sector": 9,
+      "camera": 3,
+      "ccd": 1,
+      "center_btjd": 1553.849857475666,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 2.432333205477236,
+      "flux_ppm": 986.5189321319895,
+      "flux_control_windows": 182,
+      "flux_greater_windows": 10,
+      "same_camera": {
+        "total": 491,
+        "median_snr": 0.496429725181744,
+        "above_three": 45,
+        "above_five": 14,
+        "median_ppm": 166.62792297099364
+      },
+      "same_ccd": {
+        "total": 176,
+        "median_snr": 0.6443501318438101,
+        "above_three": 15,
+        "above_five": 5,
+        "median_ppm": 359.1739858750832
+      }
+    },
+    {
+      "sector": 10,
+      "camera": 3,
+      "ccd": 2,
+      "center_btjd": 1584.4425116644557,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 1.8565637229769072,
+      "flux_ppm": 729.6689257295532,
+      "flux_control_windows": 207,
+      "flux_greater_windows": 37,
+      "same_camera": {
+        "total": 47,
+        "median_snr": -0.9511689440200998,
+        "above_three": 2,
+        "above_five": 0,
+        "median_ppm": -585.2452758661764
+      },
+      "same_ccd": {
+        "total": 13,
+        "median_snr": 0.9281240332205082,
+        "above_three": 1,
+        "above_five": 0,
+        "median_ppm": 249.76162935822333
+      }
+    },
+    {
+      "sector": 36,
+      "camera": 3,
+      "ccd": 1,
+      "center_btjd": 2288.0735580066157,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 3.2256204610329693,
+      "flux_ppm": 989.5761208907223,
+      "flux_control_windows": 207,
+      "flux_greater_windows": 7,
+      "same_camera": {
+        "total": 524,
+        "median_snr": 0.13840686093129312,
+        "above_three": 40,
+        "above_five": 14,
+        "median_ppm": 45.17731407062546
+      },
+      "same_ccd": {
+        "total": 222,
+        "median_snr": 0.20538673814838773,
+        "above_three": 20,
+        "above_five": 7,
+        "median_ppm": 82.54559478664063
+      }
+    },
+    {
+      "sector": 63,
+      "camera": 3,
+      "ccd": 1,
+      "center_btjd": 3022.2972585375655,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 3.957465032376291,
+      "flux_ppm": 1410.5186919223074,
+      "flux_control_windows": 229,
+      "flux_greater_windows": 5,
+      "same_camera": {
+        "total": 564,
+        "median_snr": -0.14911942057412503,
+        "above_three": 36,
+        "above_five": 10,
+        "median_ppm": -62.53516475463553
+      },
+      "same_ccd": {
+        "total": 256,
+        "median_snr": -0.04167284124793179,
+        "above_three": 29,
+        "above_five": 7,
+        "median_ppm": -23.000251390584
+      }
+    },
+    {
+      "sector": 64,
+      "camera": 3,
+      "ccd": 2,
+      "center_btjd": 3052.8899127263553,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 1.7379533981938067,
+      "flux_ppm": 571.6277747657607,
+      "flux_control_windows": 230,
+      "flux_greater_windows": 51,
+      "same_camera": {
+        "total": 567,
+        "median_snr": 0.03470558557537712,
+        "above_three": 30,
+        "above_five": 9,
+        "median_ppm": 8.704042319398015
+      },
+      "same_ccd": {
+        "total": 259,
+        "median_snr": -0.03397225848122884,
+        "above_three": 14,
+        "above_five": 3,
+        "median_ppm": -12.693208103296458
+      }
+    },
+    {
+      "sector": 90,
+      "camera": 3,
+      "ccd": 1,
+      "center_btjd": 3756.5209590685154,
+      "width_days": 0.4062742564533597,
+      "product": "TARS",
+      "flux_snr": 3.411346626257156,
+      "flux_ppm": 1651.6282025983742,
+      "flux_control_windows": 235,
+      "flux_greater_windows": 23,
+      "same_camera": {
+        "total": 576,
+        "median_snr": 0.0819678898409157,
+        "above_three": 31,
+        "above_five": 10,
+        "median_ppm": 30.647703248804618
+      },
+      "same_ccd": {
+        "total": 264,
+        "median_snr": 0.19181573438723415,
+        "above_three": 20,
+        "above_five": 3,
+        "median_ppm": 80.35906151274953
+      }
+    }
+  ],
+  "orbit_draws": 262144,
+  "positive_transits": 7381,
+  "joint_contact": 3,
+  "joint_centers_within_quarter_width": 0,
+  "scope": "Control windows overlap. Report their ranks only. Tested epochs are extrapolated from the trigger. Joint contact counts one draw only if it covers every tested epoch."
+}

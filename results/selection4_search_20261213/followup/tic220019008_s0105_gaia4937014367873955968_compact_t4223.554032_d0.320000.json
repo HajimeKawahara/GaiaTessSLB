@@ -1,0 +1,73 @@
+{
+  "tic_id": "220019008",
+  "event_id": "tic220019008_s0105_gaia4937014367873955968_compact_t4223.554032_d0.320000",
+  "cycles": [
+    {
+      "sector": 96,
+      "camera": 3,
+      "ccd": 1,
+      "center_btjd": 3932.075491066518,
+      "width_days": 0.32,
+      "product": "TARS",
+      "flux_snr": 0.9189837521716138,
+      "flux_ppm": 209.90954353161536,
+      "flux_control_windows": 263,
+      "flux_greater_windows": 54,
+      "same_camera": {
+        "total": 107,
+        "median_snr": 0.30755001919144914,
+        "above_three": 4,
+        "above_five": 1,
+        "median_ppm": 65.81025324068449
+      },
+      "same_ccd": {
+        "total": 16,
+        "median_snr": 0.6774922017123829,
+        "above_three": 2,
+        "above_five": 1,
+        "median_ppm": 148.93082129339427
+      }
+    },
+    {
+      "sector": 105,
+      "camera": 3,
+      "ccd": 3,
+      "center_btjd": 4223.5540317571495,
+      "width_days": 0.32,
+      "product": "TESScut aperture",
+      "flux_snr": 9.283437289252506,
+      "flux_ppm": 1243.658652761062,
+      "flux_control_windows": 237,
+      "flux_greater_windows": 0,
+      "sap_snr": 7.391897844682458,
+      "sap_ppm": 1267.4276378738173,
+      "sap_control_windows": 237,
+      "sap_greater_windows": 0,
+      "background_snr": 0.7708584963089921,
+      "cx_snr": 0.6248666704828956,
+      "cy_snr": -1.5971866112657844,
+      "same_camera": {
+        "total": 76,
+        "median_snr": 4.23507460643704,
+        "above_three": 53,
+        "above_five": 29,
+        "median_ppm": 1212.720862823035
+      },
+      "same_ccd": {
+        "total": 19,
+        "median_snr": 3.931307310818196,
+        "above_three": 13,
+        "above_five": 8,
+        "median_ppm": 1230.574025416653
+      },
+      "pixel_record": "tic220019008_s0105_gaia4937014367873955968_compact_t4223.554032_d0.320000.json",
+      "aperture_ppm": 1250.1968703428915,
+      "offset_pixels": 0.26681565145164854
+    }
+  ],
+  "orbit_draws": 262144,
+  "positive_transits": 3761,
+  "joint_contact": 861,
+  "joint_centers_within_quarter_width": 105,
+  "scope": "Control windows overlap. Report their ranks only. Tested epochs are extrapolated from the trigger. Joint contact counts one draw only if it covers every tested epoch."
+}

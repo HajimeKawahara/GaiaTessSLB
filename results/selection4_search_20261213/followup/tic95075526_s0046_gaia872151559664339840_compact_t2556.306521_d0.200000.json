@@ -1,0 +1,47 @@
+{
+  "tic_id": "95075526",
+  "event_id": "tic95075526_s0046_gaia872151559664339840_compact_t2556.306521_d0.200000",
+  "cycles": [
+    {
+      "sector": 46,
+      "camera": 1,
+      "ccd": 3,
+      "center_btjd": 2556.3065205306148,
+      "width_days": 0.2,
+      "product": "TESS-SPOC",
+      "flux_snr": 13.34088607602992,
+      "flux_ppm": 1592.7111376672767,
+      "flux_control_windows": 397,
+      "flux_greater_windows": 3,
+      "sap_snr": 11.890624444547909,
+      "sap_ppm": 1555.672533549533,
+      "sap_control_windows": 397,
+      "sap_greater_windows": 3,
+      "background_snr": 1.4614810510787937,
+      "cx_snr": -0.8642418388972446,
+      "cy_snr": 0.43643054803489956,
+      "same_camera": {
+        "total": 154,
+        "median_snr": 0.0820161973793487,
+        "above_three": 3,
+        "above_five": 0,
+        "median_ppm": 18.97113752157135
+      },
+      "same_ccd": {
+        "total": 33,
+        "median_snr": 0.07471573373688253,
+        "above_three": 0,
+        "above_five": 0,
+        "median_ppm": 28.87980244872148
+      },
+      "pixel_record": "tic95075526_s0046_gaia872151559664339840_compact_t2556.306521_d0.200000.json",
+      "aperture_ppm": 1306.7185704379408,
+      "offset_pixels": 0.24270206851325543
+    }
+  ],
+  "orbit_draws": 262144,
+  "positive_transits": 2621,
+  "joint_contact": 73,
+  "joint_centers_within_quarter_width": 17,
+  "scope": "Control windows overlap. Report their ranks only. Tested epochs are extrapolated from the trigger. Joint contact counts one draw only if it covers every tested epoch."
+}

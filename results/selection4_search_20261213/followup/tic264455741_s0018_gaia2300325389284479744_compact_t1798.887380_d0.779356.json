@@ -1,0 +1,40 @@
+{
+  "tic_id": "264455741",
+  "event_id": "tic264455741_s0018_gaia2300325389284479744_compact_t1798.887380_d0.779356",
+  "cycles": [
+    {
+      "sector": 18,
+      "camera": 3,
+      "ccd": 3,
+      "center_btjd": 1798.887380375273,
+      "width_days": 0.779356385331772,
+      "product": "TARS",
+      "flux_snr": 13.155616718333798,
+      "flux_ppm": 4558.232695804827,
+      "flux_control_windows": 99,
+      "flux_greater_windows": 0,
+      "same_camera": {
+        "total": 152,
+        "median_snr": -0.031480416754620225,
+        "above_three": 15,
+        "above_five": 6,
+        "median_ppm": -8.247001287319984
+      },
+      "same_ccd": {
+        "total": 32,
+        "median_snr": 0.2558002575035063,
+        "above_three": 3,
+        "above_five": 1,
+        "median_ppm": 62.7749941053071
+      },
+      "pixel_record": "tic264455741_s0018_gaia2300325389284479744_compact_t1798.887380_d0.779356.json",
+      "aperture_ppm": -1371.554231579229,
+      "offset_pixels": 1.3778361026172745
+    }
+  ],
+  "orbit_draws": 262105,
+  "positive_transits": 1293,
+  "joint_contact": 22,
+  "joint_centers_within_quarter_width": 6,
+  "scope": "Control windows overlap. Report their ranks only. Tested epochs are extrapolated from the trigger. Joint contact counts one draw only if it covers every tested epoch."
+}

@@ -67,8 +67,8 @@ def star_type(t):
     return 'MKGFAB'[np.searchsorted([3900,5300,6000,7300,10000],t,side='right')]
 
 
-def field_image(tic):
-    img = fits.getdata(source(CACHE/'fields'/f'{tic}.fits')).astype(float)
+def field_image(tic, cache=CACHE):
+    img = fits.getdata(source(cache/'fields'/f'{tic}.fits')).astype(float)
     assert img.shape==(320,320) and np.isfinite(img).mean()>.98
     lo, high = np.nanpercentile(img,[3,99.98])
     v = np.arcsinh(60*np.clip((img-lo)/(high-lo),0,1))/np.arcsinh(60)
@@ -202,7 +202,7 @@ def false_events(obj, data, events, codes, labels):
                 data['frames'+str(n)]=z['frames'].astype('f4')
 
 
-def fold(tic, obj, data, rows):
+def fold(tic, obj, data, rows, processed=ROOT/'data/processed'):
     # Retain all available phase bins and their observed sampling counts.
     parts, types, paired = [],set(),[]
     for r in rows:
@@ -221,7 +221,7 @@ def fold(tic, obj, data, rows):
                 y,e=y/norm-1,e/norm
             types.add('SAP')
         else:
-            with np.load(source(ROOT/'data/processed'/(r['label']+'.npz'))) as z:
+            with np.load(source(processed/(r['label']+'.npz'))) as z:
                 t,y = z['time'],z['flux']
                 ix=np.isfinite(t)&np.isfinite(y)
                 if tic=='70983169' and r['provenance']=='TESS-SPOC':
@@ -254,7 +254,7 @@ def fold(tic, obj, data, rows):
     if paired:
         assert len(paired)==3
         data['matched']=np.vstack(paired).astype('f4')
-    if tic in VARIABLE:
+    if obj['category'] in ('Variable','Hold'):
         data['orbital_points']=np.column_stack([phase,y]).astype('f4')
 
 def main():

@@ -1,0 +1,5 @@
+{% macro track(prefix,code,alt) -%}
+<a class="figure track" href="{{prefix}}{{code}}-track.png"><picture>
+{% if code!='S4-0978' %}<source media="(max-width: 680px)" srcset="{{prefix}}{{code}}-track-mobile.png">{% endif %}
+<img src="{{prefix}}{{code}}-track.png" alt="{{alt}}" loading="lazy"></picture></a>
+{%- endmacro %}

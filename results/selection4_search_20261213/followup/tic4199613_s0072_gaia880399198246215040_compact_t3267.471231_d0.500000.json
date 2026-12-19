@@ -1,0 +1,80 @@
+{
+  "tic_id": "4199613",
+  "event_id": "tic4199613_s0072_gaia880399198246215040_compact_t3267.471231_d0.500000",
+  "cycles": [
+    {
+      "sector": 20,
+      "camera": 1,
+      "ccd": 4,
+      "center_btjd": 1851.734477510725,
+      "width_days": 0.5,
+      "product": "TESS-SPOC",
+      "flux_snr": 1.1510895008933135,
+      "flux_ppm": 152.7615682162636,
+      "flux_control_windows": 150,
+      "flux_greater_windows": 16,
+      "sap_snr": 0.42788206859053934,
+      "sap_ppm": 63.27846235968381,
+      "sap_control_windows": 150,
+      "sap_greater_windows": 72,
+      "background_snr": -0.023746822906394845,
+      "cx_snr": -0.409243390613114,
+      "cy_snr": 0.8368628153975003,
+      "same_camera": {
+        "total": 178,
+        "median_snr": 0.1772851470591697,
+        "above_three": 13,
+        "above_five": 6,
+        "median_ppm": 32.324512535045834
+      },
+      "same_ccd": {
+        "total": 31,
+        "median_snr": 0.03622351491752216,
+        "above_three": 0,
+        "above_five": 0,
+        "median_ppm": 13.518271525926496
+      }
+    },
+    {
+      "sector": 72,
+      "camera": 2,
+      "ccd": 3,
+      "center_btjd": 3267.4712308391995,
+      "width_days": 0.5,
+      "product": "TESS-SPOC",
+      "flux_snr": 10.350767551717416,
+      "flux_ppm": 1642.2375612486371,
+      "flux_control_windows": 127,
+      "flux_greater_windows": 0,
+      "sap_snr": 11.01517250480294,
+      "sap_ppm": 1604.166084811662,
+      "sap_control_windows": 127,
+      "sap_greater_windows": 0,
+      "background_snr": -2.9537546654368345,
+      "cx_snr": -1.3988762938901202,
+      "cy_snr": 2.1037686715854473,
+      "same_camera": {
+        "total": 155,
+        "median_snr": -0.20653747351291518,
+        "above_three": 13,
+        "above_five": 6,
+        "median_ppm": -39.077983934512964
+      },
+      "same_ccd": {
+        "total": 32,
+        "median_snr": -0.534950822767004,
+        "above_three": 1,
+        "above_five": 1,
+        "median_ppm": -220.2763678323172
+      },
+      "pixel_record": "tic4199613_s0072_gaia880399198246215040_compact_t3267.471231_d0.500000.json",
+      "aperture_ppm": 771.6899282556881,
+      "offset_pixels": 1.43485298839825
+    }
+  ],
+  "orbit_draws": 262144,
+  "positive_transits": 5134,
+  "joint_contact": 1875,
+  "joint_centers_within_quarter_width": 289,
+  "scope": "Control windows overlap. Report their ranks only. Tested epochs are extrapolated from the trigger. Joint contact counts one draw only if it covers every tested epoch."
+}

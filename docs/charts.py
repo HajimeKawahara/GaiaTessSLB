@@ -2,7 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from hashlib import sha256
-import json
+from snapshot import display_file, load_catalog
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -12,7 +12,6 @@ from matplotlib.ticker import MaxNLocator, StrMethodFormatter
 
 DOC = Path(__file__).resolve().parent
 ROOT = DOC.parent
-RECORD = ROOT/'mceg/evidence/20261213/pulse_catalog.json'
 DEST = DOC/'_static/plots'
 INK, BLUE, TEAL, RED, GREY = '#152f49','#296aa0','#007868','#b54c23','#50677c'
 COLORS = [BLUE,RED,TEAL,'#844996','#b08000','#c43866','#5e7939','#303342']
@@ -34,7 +33,9 @@ def canvas(n, height, width=11):
 
 def sky(obj, d):
     loc = obj['centroids']
-    fig, ax = canvas(3,3.85)
+    available = any('offset' in m for m in loc)
+    fig, ax = canvas(3,3.85) if available else canvas(1,3.8,4)
+    ax = np.atleast_1d(ax)
     ax[0].grid(False)
     ax[0].imshow(d['field'],extent=(-160.5,159.5,-159.5,160.5),origin='lower',cmap='gray')
     ax[0].set_title('2MASS  /  J band')
@@ -116,14 +117,26 @@ def event(obj,d,i,r):
     if 'frames'+q not in d:
         return
     frames=d['frames'+q]
-    fig, aa=canvas(9,1.55,12)
+    if len(frames)==19:
+        fig,grid=plt.subplots(2,10,figsize=(12,2.95),layout='constrained')
+        aa=grid.flatten()
+        aa[-1].set_axis_off()
+        offsets=np.arange(-9,10)/4
+    else:
+        fig,aa=canvas(9,1.55,12)
+        offsets=np.arange(-4,5)*2.1/9
     limit=max(np.nanpercentile(abs(frames),99.6),1e-6)
-    for a,frame,offset in zip(aa,frames,np.arange(-4,5)*2.1/9):
-        a.grid(False)
-        a.imshow(frame,origin='lower',cmap='RdBu_r',vmin=-limit,vmax=limit)
-        a.plot(*d['target'+q],marker='+',color=INK,mew=.95,ms=8)
-        a.set(xticks=[],yticks=[],xlabel=f"{offset*float(r['duration_days'])*24:+.1f} h")
-    save(fig,r['review_id']+'-track')
+    def strip(fig, axes, suffix):
+        for a,frame,offset in zip(axes,frames,offsets):
+            a.grid(False)
+            a.imshow(frame,origin='lower',cmap='RdBu_r',vmin=-limit,vmax=limit)
+            a.plot(*d['target'+q],marker='+',color=INK,mew=.95,ms=8)
+            a.set(xticks=[],yticks=[],xlabel=f"{offset*float(r['duration_days'])*24:+.1f} h")
+        save(fig,r['review_id']+suffix)
+    strip(fig,aa,'-track')
+    if len(frames)==9:
+        mobile,grid=plt.subplots(3,3,figsize=(4.8,5.5),layout='constrained')
+        strip(mobile,grid.flat,'-track-mobile')
 
 
 def variable(obj,d):
@@ -154,6 +167,33 @@ def variable(obj,d):
     save(fig,obj['tic_id']+'-points')
 
 
+def velocity(obj, d):
+    t,y,err=d['rv'].T
+    phase=((t-obj['epoch_btjd'])/obj['period_days']+.5)%1-.5
+    fig,a=canvas(1,2.8,10.7)
+    a.errorbar(phase,y,yerr=err,fmt='o',ms=4,color=TEAL,elinewidth=1,capsize=1.5)
+    a.axvline(0,color=RED,ls='--',lw=1.1)
+    a.set(xlim=(-.51,.51),xlabel='Orbital phase from tested brightening',
+          ylabel='Radial velocity (km/s)',title='Gaia DR4   /   radial velocities')
+    save(fig,obj['tic_id']+'-rv')
+
+
+def aperture_test(obj,d):
+    fig,ax=canvas(1,3.42,10.7)
+    x=np.arange(4)
+    ax.axvspan(.58,1.42,color='#fff2de',zorder=-1)
+    ax.axhline(0,c=INK,lw=.8)
+    for values,dx,label,color,marker in zip(d['aperture_test'],[-.18,0,.18],
+            ['PDCSAP','SAP','2.5-pixel aperture'],[BLUE,TEAL,RED],['o','s','D']):
+        sec,t,y,scatter=values.T
+        ax.errorbar(x+dx,y,yerr=scatter,fmt=marker,color=color,ms=5,elinewidth=1.1,capsize=3,label=label)
+    ax.set(xticks=x,xticklabels=['Sector 15','Sector 22 (discovery)','Sector 48','Sector 75'],
+           ylabel='Fitted height (ppm)',title='TIC 165313195   /   four tested windows')
+    ax.legend(loc='upper right',frameon=False,ncol=3,fontsize=9)
+    ax.margins(y=.22)
+    save(fig,obj['tic_id']+'-apertures')
+
+
 def phase_plot(obj,d):
     fig,a=canvas(1,2.56,10.7)
     x,y,n=d['fold'].T
@@ -166,7 +206,7 @@ def phase_plot(obj,d):
 
 def render(item):
     obj, base = item
-    p = base/(obj['tic_id']+'.npz')
+    p = display_file(base,obj)
     assert sha256(p.read_bytes()).hexdigest()==obj['display_sha256']
     with np.load(p,allow_pickle=False) as f:
         d = dict(f)
@@ -175,17 +215,27 @@ def render(item):
     if obj['category']=='SLB':
         slb(obj,d)
         slb(obj,d,compact=True)
-    elif obj['category']=='Variable':
+    elif obj['category'] in ('Variable','Hold'):
         variable(obj,d)
+        if 'rv' in d:
+            velocity(obj,d)
+        if 'aperture_test' in d:
+            aperture_test(obj,d)
     else:
         for i,r in enumerate(obj['events']):
             event(obj,d,i,r)
 
 def sector105(record,base):
-    path=base/'sector105.npz'
-    assert sha256(path.read_bytes()).hexdigest()==record['sector105_sha256']
     rows=record['sector105']
-    with np.load(path,allow_pickle=False) as f:
+    f={}
+    for name,h in record['sector105_arrays'].items():
+        path=base/name
+        assert sha256(path.read_bytes()).hexdigest()==h
+        with np.load(path,allow_pickle=False) as archive:
+            assert not f.keys() & set(archive.files)
+            f.update(archive)
+    assert len(f)==len(record['shared_events'])
+    with plt.rc_context():
         fig,axes=plt.subplots(2,2,figsize=(10.7,5.1),layout='constrained',sharey=True,sharex=True)
         for cam,a in enumerate(axes.flat,1):
             curves=[]
@@ -222,9 +272,9 @@ def sector105(record,base):
 
 if __name__=='__main__':
     DEST.mkdir(parents=True,exist_ok=True)
-    rec=json.loads(RECORD.read_text())
+    rec=load_catalog()
     base=ROOT/rec['display_directory']
     sector105(rec,base)
-    with ProcessPoolExecutor(5) as pool:
+    with ProcessPoolExecutor(10) as pool:
         list(pool.map(render,[(r,base) for r in rec['objects']]))
     print('Rendered',len(rec['objects']),'objects')

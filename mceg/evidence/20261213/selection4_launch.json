@@ -1,0 +1,190 @@
+{
+  "recorded_utc": "2026-12-13T00:55:16.237849+00:00",
+  "record_type": "Selection 4 local search launch",
+  "published": false,
+  "batch": "selection4_search_20261213",
+  "selection": {
+    "conditions": "Same RV, stellar and quality cuts as Selection 3, 0 < P < 1000 d, G < 13. Reject any astrometric orbit for the same Gaia source across both NSS tables, without period or quality cuts on that orbit.",
+    "excluded_types": [
+      "AstroSpectroSB1",
+      "AstroSpectroSB2",
+      "Orbital",
+      "OrbitalAlternative",
+      "OrbitalPoorlyConstrained",
+      "VIMO"
+    ],
+    "other_type_rows": {
+      "main_0_10": {
+        "Orbital": 3213,
+        "OrbitalAlternative": 1761,
+        "EclipsingBinary": 518,
+        "OrbitalPoorlyConstrained": 4,
+        "VIMO": 2
+      },
+      "supp_0_10": {
+        "Orbital": 137,
+        "OrbitalPoorlyConstrained": 46,
+        "OrbitalAlternative": 59
+      },
+      "main_10_50": {
+        "Orbital": 9529,
+        "OrbitalAlternative": 1627,
+        "EclipsingBinary": 14,
+        "OrbitalPoorlyConstrained": 1
+      },
+      "supp_10_50": {
+        "Orbital": 293,
+        "AstroSpectroSB1": 939,
+        "OrbitalAlternative": 34,
+        "OrbitalPoorlyConstrained": 7
+      },
+      "main_50_1000": {
+        "Orbital": 13018,
+        "EclipsingBinary": 24,
+        "OrbitalAlternative": 3035,
+        "VIMO": 3
+      },
+      "supp_50_1000": {
+        "AstroSpectroSB1": 830,
+        "OrbitalAlternative": 41,
+        "Orbital": 90,
+        "OrbitalPoorlyConstrained": 1
+      }
+    },
+    "prior_sources": 16669,
+    "prior_overlap_by_mode": {
+      "NS_BH": 1816
+    },
+    "period_intervals": {
+      "0_10": {
+        "sb1": 41597,
+        "with_astrometric_orbit": 4928,
+        "rv_only": 36669,
+        "prior_search": 941,
+        "new": 35728,
+        "new_with_photometric_solution": 424
+      },
+      "10_50": {
+        "sb1": 28640,
+        "with_astrometric_orbit": 10975,
+        "rv_only": 17665,
+        "prior_search": 644,
+        "new": 17021,
+        "new_with_photometric_solution": 6
+      },
+      "50_1000": {
+        "sb1": 22600,
+        "with_astrometric_orbit": 14039,
+        "rv_only": 8561,
+        "prior_search": 231,
+        "new": 8330,
+        "new_with_photometric_solution": 4
+      }
+    },
+    "counts": {
+      "sb1": 92837,
+      "with_astrometric_orbit": 29942,
+      "rv_only": 62895,
+      "prior_search": 1816,
+      "new": 61079,
+      "new_with_photometric_solution": 434
+    },
+    "inputs_sha256": {
+      "results/selection4_search_20261213/archive/rv_count_supp.csv": "3c25335ae52e63e852d5b75dc93cc32bb29f82624a2cc67852eb970e113c8284",
+      "results/compact_remaining_20261210/prior_assessed_status.csv": "e0e31b43890a4e586f9eb1da827028516217545a3b1ae4eebdbd7df7f268f516",
+      "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+      "results/selection3_search_20261212/targets.csv": "b72f42259d811af7298495b391579bf4083786a643d73d29013c2d9c9b48e410",
+      "results/selection4_search_20261213/archive/rv_p0_4.csv": "1f2adf7a0943edf0286094a4a694f0131a1549ed7d7fd3ab213d69d0c9ab2e97",
+      "results/selection4_search_20261213/archive/rv_p4_10.csv": "c84f7f3aa38248801b71c5d2b7621356a0889f449a2577cf6c4134ed219517b1",
+      "results/selection4_search_20261213/archive/main_p0_10.csv": "f251a3bba0bd51362129153c0435e675814f3f2e2c81e4591d333922b472def3",
+      "results/selection4_search_20261213/archive/supp_p0_10.csv": "07b3e8c87f382cad5ebf2cf2b9b3d47df06ba58a15f55ebce2e63c86adb7089f",
+      "results/selection4_search_20261213/archive/rv_p10_50.csv": "e540e3976e5f40d52d0487d7949b0d3e84955348bdb0e0a9dff785df7ece13c9",
+      "results/selection4_search_20261213/archive/main_p10_50.csv": "006296928820eadccc6441f84d5eeb2acb571d065c96f87116371a780a55010a",
+      "results/selection4_search_20261213/archive/supp_p10_50.csv": "1e6f34814218aee4d50ae2165b404f4d09a7d0b1695a482a2bbbea612fad8910",
+      "results/selection4_search_20261213/archive/rv_p50_150.csv": "46034a801eadf68326f1b26539cc71f01e792b4f4b3133e2ad329bc272bc9026",
+      "results/selection4_search_20261213/archive/rv_p150_1000.csv": "c122aaf26d53a8cdac0060bb48f104c9528712488e356eab5df529208a629e2c",
+      "results/selection4_search_20261213/archive/main_p50_1000.csv": "8158afc3e1445b7541afb4f69d9ceffe4759d506daaf4ea36c8a93774988970e",
+      "results/selection4_search_20261213/archive/supp_p50_1000.csv": "d5f106d36a448dfaa8b1e87c0c706c133961a4e2bcb6a69aadd3a4f1a55beb3f",
+      "results/selection4_search_20261213/archive/rv_count_p0_10.csv": "8d792d28faa92c518ab7b62b7f45153c2dd2aabf37f6130aef472f65e9f10362"
+    },
+    "reference": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_astrobin/ssec_cu4nss_astrobin_models.html",
+    "new_sources_sha256": "4257f81c283c1dcf6bc9b34b94e1f68fdf88ec8f2aba79f393c678eb5aafbe52"
+  },
+  "model": {
+    "targets": 61079,
+    "selection": {
+      "sb1": 92837,
+      "with_astrometric_orbit": 29942,
+      "rv_only": 62895,
+      "prior_search": 1816,
+      "new": 61079,
+      "new_with_photometric_solution": 434
+    },
+    "signature": {
+      "scripts/search/selection4_prepare.py": "5872db49f706f201e53c31e834d15c218e6ffaf5652431382c316d288feee8b7",
+      "scripts/search/selection4_orbits.py": "9191222ab71545afb2240fb170e0710702fc8191fe4edcef890f5f4ce185a031",
+      "scripts/search/selection3_orbits.py": "10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d",
+      "results/selection4_search_20261213/new_sources.csv": "4257f81c283c1dcf6bc9b34b94e1f68fdf88ec8f2aba79f393c678eb5aafbe52"
+    },
+    "targets_sha256": "ebb32b598a4c41043c53d438c56fb69bacd783300780dd0e5673a048abf7aee3",
+    "draws": 4096,
+    "inclination": "No measured astrometric inclination. Stratified uniform cos(i), independent of RV draws.",
+    "ranking": "Positive detached transit fraction times a nominal window and approximate SNR term, used only for ordering.",
+    "timing": "Foreground RV conjunction, Gaia TCB converted to BTJD TDB. Use nominal edge-on timing for nontransiting draws and refine conjunction for possible transits.",
+    "wd": "Cold WD with occultation from 0.3 to 1.4 solar masses.",
+    "ns_bh": "Point-lens hypotheses from 1.2 to 100 solar masses. The mass function alone does not identify a compact object.",
+    "zero_positive_draws": 29430,
+    "search": "No mass-function, inclination or positive-draw veto. Repeated positive search below 50 days, blind singles from 10 days, all available TESS sectors.",
+    "amplitude_scope": "Ranking approximation only. No exclusion of below-threshold systems or systems outside adopted mass ranges."
+  },
+  "pilot": {
+    "updated_utc": "2026-12-13T00:54:05.198279+00:00",
+    "batch": "selection4_search_20261213",
+    "stage": "test",
+    "attempt": 1,
+    "targets": 61079,
+    "attempted": 6,
+    "resolved_targets": 6,
+    "pending_targets": 61073,
+    "attempted_unresolved": 0,
+    "resolved_with_photometry": 6,
+    "resolved_without_photometry": 0,
+    "searched_target_sectors": 77,
+    "unavailable_target_sectors": 3,
+    "single_triggers": 9,
+    "periodic_triggers": 4,
+    "capped_periodic_grids": 0,
+    "search_complete": false,
+    "vetting_complete": false,
+    "scope": "Counts use target checkpoints. Unresolved queries and missing sectors are not nondetections."
+  },
+  "commands": "scripts/search/selection4.md",
+  "numerical_checks": "118 systems sampled in period order. Checked isotropic cosine means, RV mass-function identity and detached positive-transit conditions.",
+  "monitoring": [
+    "progress.json",
+    "screen/summary.json",
+    "screen/priority.csv"
+  ],
+  "status": "Full search and rolling diagnostics launched. A launch record makes no candidate or null-result claim.",
+  "sha256": {
+    "results/selection4_search_20261213/parent.json": "8f03546261ee35d7c1159b0bbd18a36ff0dd22fe0a4a0d85fc8fe5c8c7204313",
+    "results/selection4_search_20261213/parent.csv": "2460696edf02bd84168c9c858228dea4f41066c819a48d6acca2f45811b28974",
+    "results/selection4_search_20261213/new_sources.csv": "4257f81c283c1dcf6bc9b34b94e1f68fdf88ec8f2aba79f393c678eb5aafbe52",
+    "results/selection4_search_20261213/targets.csv": "ebb32b598a4c41043c53d438c56fb69bacd783300780dd0e5673a048abf7aee3",
+    "results/selection4_search_20261213/selection.json": "6ecc979887a8c591d553b40b75f5ec1ed613883c09e1dd68f53ff2aa8f7400f7",
+    "results/selection4_search_20261213/run_manifest.json": "de903b0c5648d112db7cd81f4fac5c5c899d678c2229c09e770d3b83be8d861f",
+    "results/selection4_search_20261213/full_run_launch.json": "be82288410b3eaed95a4823007da8260bc62371f054a38863d9724688519b78d",
+    "results/selection4_search_20261213/screen_launch.json": "b9807f01befcc178c856a0a2cf0b637c3e9e6fe203c85e694dd98ef6460334d3",
+    "results/selection4_search_20261213/pilot.log": "8aa903a34f771c60391cf38eb8b330b47da05fa0772eb85921db80f4812fa1c7",
+    "results/selection4_search_20261213/screen/manifest.json": "93c237834954e98818aa5cb4feda88120d08fe0a6a3e72e04760d7a01696d954",
+    "results/selection4_search_20261213/fetch_replay.log": "e0020b3d5be25802034ff10c8ddb2c02fb318668793c4755b9be36a71b5732bb",
+    "scripts/search/selection4_fetch.py": "37548d5e7000c19302329a029f95fcded180e3ff00fe2b67ff367130a03c775a",
+    "scripts/search/selection4_orbits.py": "9191222ab71545afb2240fb170e0710702fc8191fe4edcef890f5f4ce185a031",
+    "scripts/search/selection4_parent.py": "2a6bd360fc2883e31a089b5d7ce3f30eaea5db1f4538b417b48df119bc34ddc6",
+    "scripts/search/selection4_prepare.py": "5872db49f706f201e53c31e834d15c218e6ffaf5652431382c316d288feee8b7",
+    "scripts/search/selection4_screen.py": "6f0b25e1439499c08b7c5fdf3d6de2d8d61ab91bdb509020b93b7eeb7a9097d0",
+    "scripts/search/selection4_search.py": "a79d364a7f75455d345878256a81020128c00164c2a291ac91d91ad0b9c64e90",
+    "scripts/search/selection4.md": "becf8791d85a21dfe4c28037cecbcc7aa737b060e11d988ab9b424ad0ab78753",
+    "scripts/search/selection3_edgeon_fetch.py": "b662ea2673a7aba3f9cf9fb101e209ad37c09c618bc1a03fe4709597f557c10b"
+  }
+}

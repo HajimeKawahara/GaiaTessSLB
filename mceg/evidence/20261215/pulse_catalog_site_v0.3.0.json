@@ -1,0 +1,189 @@
+{
+  "record_type": "sphinx_pulse_catalog_build",
+  "release": "0.3.0",
+  "catalog_date": "2026-12-15",
+  "recorded_utc": "2026-12-15T13:00:59.247445+00:00",
+  "distribution": "Local offline HTML build only",
+  "published": false,
+  "upstream_base_commit": "764aa0cc8295ce0a8c7d2bd8b1d1083e34462493",
+  "snapshot": "mceg/evidence/20261215/moving_sources.json",
+  "snapshot_sha256": "d7011765d33fa6b586824fe7fa5c61edaffab64f0e3d94c2c2d7f14eec1953c2",
+  "snapshot_parents": {
+    "20261213/pulse_catalog.json": "9b1ec164b6bae809192429d114843da97cd38bee65d65e82edea6aef898a41b7",
+    "20261215/pulse_catalog.json": "fd6b3fd0ebd8b4f137d08b483fcbf49d779b0fdf0381b822b44333561ba52fa2"
+  },
+  "ledgers_sha256": {
+    "catalogs/selection4/false_positives.csv": "8bd3d10657bfee73d558bfb37e1ab87f0b80ecfb22ddffea09dfbc44bfa0b6c3",
+    "catalogs/selection4/false_positives_v0.2.0.csv": "1309efa2819ec80845379dcf1b871112525fff4114ff7119c7b1a9fa7e745590",
+    "catalogs/moving_sources/false_positives.csv": "cb0db953291db45ce87340f3acb241076ae24b16767967b999e94275f29e1d67",
+    "catalogs/moving_sources/review.csv": "fa5bc3757612cff835493a3fecaadbbd85349dbe03c466bf626166eba2fb5f6b"
+  },
+  "commands": [
+    ".venv-docs/bin/python docs/charts.py",
+    ".venv-docs/bin/python -m sphinx -W -E -b html docs docs/_build/html",
+    ".venv-docs/bin/python docs/verify.py"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "sphinx": "8.2.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "playwright": "1.66.0"
+  },
+  "selection_counts": {
+    "sources": [
+      11017,
+      3530,
+      2122,
+      61079
+    ],
+    "usable": [
+      10853,
+      3491,
+      2089,
+      60157
+    ],
+    "single_triggers_reviewed": [
+      3195,
+      115,
+      137,
+      1595
+    ],
+    "fp_events_listed": [
+      568,
+      83,
+      51,
+      1405
+    ]
+  },
+  "listed_targets": [
+    510,
+    78,
+    49,
+    1250
+  ],
+  "source_code_sha256": {
+    "docs/.gitignore": "8bdd23b1d33759e6002ce087a582459dc06be78cb7fe531ac52181276086f162",
+    "docs/README.md": "2d64c0725dcdc2897be7e41c9098cae35df46dbda4d203b3b9d6408d4118ee13",
+    "docs/_static/filter.js": "10442f02a38f5cdf9d5ed05b43c555b3e4c475c2a19e830938de4692e1825c6d",
+    "docs/_static/gaia-tess.webp": "8dcb6c232dbac17980976328d8a28a3be012658f5ba518ea52c697f9fe63eae1",
+    "docs/_static/model-trees/en/nuts-model-tree.pdf": "64bdf428c6878f07a4b4662ecdc5e63d33e6be1eac05a6f669340cee1de03488",
+    "docs/_static/model-trees/en/slb5-model-tree.html": "5e071cfdcb375100ea57e7fa0ef6420ff9b39b78642022d227693c28378db00e",
+    "docs/_static/model-trees/en/slb6-model-tree.html": "8573580f932fbb7f1314a3e95efd9ee0e344fdffc62d044625c6e234e484700d",
+    "docs/_static/model-trees/ja/nuts-model-tree.pdf": "8485ddb765db85910ac599b93b617375c7d0201b5c70de0bf1d8974b904be077",
+    "docs/_static/model-trees/ja/slb5-model-tree.html": "2a4e59069da9e4d02f32251c761134e1c625b412e154ec55a086587b54b5dc67",
+    "docs/_static/model-trees/ja/slb6-model-tree.html": "4832ad0f9706a1f34fd94c3df71387c69cf9048e444b63b48309da0db6860fa6",
+    "docs/_static/pulse.css": "4906e8cfa7dd3cb0692495e8fd13c4fdd5ae0b6952483216b2e246f11493f396",
+    "docs/_templates/case.html": "9dd369caa97a4cfcd6df56dbee3276fcfd8b6c9cfd13bb91fd149ef7054c5544",
+    "docs/_templates/catalog.html": "03f4279d2cf383143bc6aa34ad505791377d8461f8fd9cbf4f4f71fbf941d858",
+    "docs/_templates/layout.html": "594ef5ca6b86e649f6ee4067900dd71a4d469324846fda4973f1c02e3a783b21",
+    "docs/_templates/motion.html": "a1a213cb48a76a5efb0db45b298294877ab57c9a04af5b45290ac12d6913594b",
+    "docs/_templates/selection4.html": "035092e9e558965cbf0c234253cadb1e6934aaceb023e40ce2990d604d932a7c",
+    "docs/_templates/selections.html": "155b7d1f0a1daeb865ae56268b11bbccda89f88fba1fa4cf552164df1906fba6",
+    "docs/_templates/slb56.html": "5b556c1a48296aa478d35c9d2398ededfeb287caf72e0bf8aa20e37f0c5dee84",
+    "docs/_templates/star.html": "da1c9a9a4aeb2097487e76bf9cc905365b0692fa03b9a9a0d5b8c1fca312b865",
+    "docs/_templates/tracks.html": "316f7467c0dbe1dce62215b1d4875a41b85499b18dafae8b4c18d6c298db166d",
+    "docs/charts.py": "1283bc29a3d807b0b4f1a785685d8265641a4b1ad473735a5ce33d1ba7fa5047",
+    "docs/conf.py": "27f089acdfe0d88c298b0833352fbe034026761e6705726991712b3e796da100",
+    "docs/fields.py": "db3879c3c704c21ba28cfcd294ed656b117ddc8e8b6e87cb1a8a7ec4b675dfd7",
+    "docs/figures/period-mass.png": "95e997401dae06a7029dc00cb312e640eb271352cb28105c33d68d271c31639a",
+    "docs/freeze.py": "e86596fe070ad3fee6deaa77a7857ac7ef65781b4752476358f98f9bcc1887be",
+    "docs/index.rst": "ca677dcf80b0418db7b2c073312cd376f0277f2dcc810fd81b4c4dbcc6b79989",
+    "docs/kepler.rst": "a8a3acbc6966770c4da4cccd9e48f221939c78bdfab05ceaf9f40e0403e61ab8",
+    "docs/localize.py": "cc254f2da5fa62bbaf2c0d82919a13eef1716c4515efe433f662fac13e4390f4",
+    "docs/methods.rst": "1672d67efabd7541cdfd3e7bc21aa273fcc994061c26f7a30e3abe08f8246246",
+    "docs/motion.rst": "0a0e5c6690f4cb93a24d859ad3b8d82ba2038e2c663ee2778ad1913a9d4c19bc",
+    "docs/moving.py": "51acd51882bf2a97d3d2bf7611e22e6e717b3576049cce9fb6a9a3d5f381ad8e",
+    "docs/pages.py": "07b6dc38f12d725fbffaf1b0729ab531bd439805b3fa8394e794d193a4d37b0f",
+    "docs/requirements.txt": "38d511234466d351d3d1ff480189bac75b890e5189571bf2e8b9b36df669dbf0",
+    "docs/sector105.py": "024c6eb7e055b10c1bc4ebac5e45f2a8c6272f895ff0768b859286bb621b8587",
+    "docs/sector105.rst": "730dc006d72020636ab89d9a1627078d9eb956efc16a923e4ee790f461b54e33",
+    "docs/selection.rst": "d2e71035a3a95996d21212ffade0e9ed1a909d6a55df5618bc123da03c5aee48",
+    "docs/selection4.py": "629b0d76dc818229e0beee6b9e8ed520849027605bfa1737f29caf60b28c6927",
+    "docs/selection4.rst": "0dc357c034ff0c7b1c4722c53ef9100d093ce417835ff63e08122e32db8742cc",
+    "docs/slb56.rst": "0e76a6dd894f58c1719b5d348153d09cfdc291748c104f57491124316bbca5bd",
+    "docs/snapshot.py": "84a5f80bf8a15cb4d3eff3af8bcdb1463204c02b2c235607c0f78547a4d80e18",
+    "docs/targets.py": "6af570983f386e606a564c4e590a258cef2adcc650fcc0af8c4ffa45d776bf39",
+    "docs/verify.py": "ddf906da8c1055053390a519e2c5f2fde5583de0314b7ddf7dfe09c65859a277"
+  },
+  "archive_sha256": {
+    "results/moving_sources_20261215/gaia-tess-pulse-site-v0.3.0.zip": "d73ddff7fa514c9e6ef09e5989bee0297b663369700ef4d5000de283eed79a13"
+  },
+  "csv_sha256": {
+    "docs/_build/html/_static/catalog.csv": "be609f955e85b3ce01adb0f8b392f2fbfdca0129e8b86da6f5989aa232b65b9d",
+    "docs/_build/html/_static/centroids.csv": "6c0c91d689abbae057158b7c225c1edf7300befb9b871015f26486a1823b3f8a",
+    "docs/_build/html/_static/events.csv": "b749175753b6e95c7d55b6792f2dd2b1df26f8d7be284c0db8447667dc0293cf",
+    "docs/_build/html/_static/moving-sources.csv": "cb0db953291db45ce87340f3acb241076ae24b16767967b999e94275f29e1d67",
+    "docs/_build/html/_static/sector105.csv": "791e46087e819a63b808897baf6806fd77575331a76b4c32e73dbadb3144d633",
+    "docs/_build/html/_static/selection4-fp.csv": "8bd3d10657bfee73d558bfb37e1ab87f0b80ecfb22ddffea09dfbc44bfa0b6c3"
+  },
+  "provenance_sha256": "d59257ab767aca183b7160b37ca16a236a47b3ce42c9faa8a28e1e8dcc755bcc",
+  "results": {
+    "targets": 1887,
+    "categories": {
+      "SLB": 2,
+      "Variable": 14,
+      "FP": 1870,
+      "Hold": 1
+    },
+    "fp_events": 2107,
+    "shared_sector105": 41,
+    "figures": 9927,
+    "hold": [
+      "165313195"
+    ],
+    "selection4_events_by_pattern": {
+      "MOVE": 1353,
+      "SHIFT": 17,
+      "OFF": 35,
+      "SKY": 68,
+      "REDUCTION": 3,
+      "COMMON": 81
+    },
+    "fp_patterns": {
+      "COMMON": 44,
+      "MOVE": 2007,
+      "OFF": 14,
+      "REDUCTION": 9,
+      "SHIFT": 15,
+      "SKY": 18
+    },
+    "additional_moving_events": 1888,
+    "additional_moving_tics": 1684,
+    "new_classifications": [
+      308,
+      80,
+      46,
+      1268
+    ],
+    "prior_classifications": [
+      141,
+      0,
+      4,
+      41
+    ],
+    "motion_prf_windows": 1888,
+    "motion_prf_offsets": 1866,
+    "motion_prf_controls": {
+      "67": 1866,
+      "unavailable": 22
+    },
+    "checks": [
+      "Verified 1887 targets, 2107 FP events, 1888 additional tracks and 41 Sector 105 targets.",
+      "Verified 1557 Selection 4 FP explanations, 10 heartbeat candidates and one hold.",
+      "Verified the SLB5 and SLB6 page, paper link, MCEG link and six bilingual model resources.",
+      "Internal references checked 52304"
+    ],
+    "verified_motion_source_hashes": 26103,
+    "standalone_rebuild": "All 11850 HTML distribution files match a clean rebuild without the survey cache. Sphinx build metadata is omitted. ZIP member contents and CRCs verified.",
+    "browser": "Headless Chromium at 1300 and 390 pixels. Checked image loading and width on 13 pages, selection and MOVE filters, reset, the hold, Gaia ID 667904492982561792 and its two event anchors.",
+    "track_regression": "Four tests passed, including stationary, missing, distant and outlying peaks.",
+    "mceg_coverage": "PASS exploration"
+  },
+  "limitations": [
+    "TIC 165313195 stays on hold. Its four tested windows do not count as detections.",
+    "Completeness of the moving-source search is unknown. The tracks do not identify individual Solar System objects.",
+    "Eleven tracks admit quality bit 2048. The PRF checks use quality zero. Twenty-two of the added events lack complete PRF windows.",
+    "M31516 has no independent aperture amplitude. Its native photometry and residual frames remain usable."
+  ]
+}

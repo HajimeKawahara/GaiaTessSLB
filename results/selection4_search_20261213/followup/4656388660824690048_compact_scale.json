@@ -1,0 +1,99 @@
+{
+  "tic_id": "231121561",
+  "source_id": "4656388660824690048",
+  "requested": 262144,
+  "physical": 262144,
+  "trials_perturbation": "Gaussian catalog covariance and stratified uniform cos(i). Counts depend on the adopted priors.",
+  "period": 19.516407842314994,
+  "search_period": 19.517627840219607,
+  "duration": 0.3903315698216131,
+  "measured_ppm": 110.0940545072837,
+  "formal_error": 21.376811408307447,
+  "positive": 3650,
+  "joint": 160,
+  "ns_bh": 0,
+  "width_fit": 134,
+  "matching_height": 0,
+  "width_fit_max_ppm": 25.00955488635442,
+  "width_fit_q995_ppm": 21.98821463080982,
+  "comparison": {
+    "flux": {
+      "fitted": {
+        "all": {
+          "epochs": 41,
+          "ppm": 110.0940545072837,
+          "formal_snr": 5.1501625946187195
+        },
+        "early": {
+          "epochs": 21,
+          "ppm": 46.54661830533599,
+          "formal_snr": 1.5834713471948274
+        },
+        "late": {
+          "epochs": 20,
+          "ppm": 181.42303654059793,
+          "formal_snr": 5.825463835826837
+        }
+      },
+      "catalog_period_same_anchor": {
+        "all": {
+          "epochs": 41,
+          "ppm": 98.62382706478078,
+          "formal_snr": 4.641778342291192
+        },
+        "early": {
+          "epochs": 21,
+          "ppm": 37.08082335024864,
+          "formal_snr": 1.2692465589992912
+        },
+        "late": {
+          "epochs": 20,
+          "ppm": 167.72256664349499,
+          "formal_snr": 5.418042500023718
+        }
+      },
+      "n_shift": 94,
+      "stronger": 3,
+      "scope": "Shifts use the same phase offset at every cycle and can overlap. The period was selected on these data."
+    },
+    "sap": {
+      "fitted": {
+        "all": {
+          "epochs": 41,
+          "ppm": 111.30087674070393,
+          "formal_snr": 5.189415316969271
+        },
+        "early": {
+          "epochs": 21,
+          "ppm": 88.18391240129836,
+          "formal_snr": 2.9462132934139893
+        },
+        "late": {
+          "epochs": 20,
+          "ppm": 135.6972759689318,
+          "formal_snr": 4.413147946851018
+        }
+      },
+      "catalog_period_same_anchor": {
+        "all": {
+          "epochs": 41,
+          "ppm": 97.79858822323796,
+          "formal_snr": 4.4865232694430475
+        },
+        "early": {
+          "epochs": 21,
+          "ppm": 62.70913441578406,
+          "formal_snr": 2.094344976735719
+        },
+        "late": {
+          "epochs": 20,
+          "ppm": 137.36837625951344,
+          "formal_snr": 4.320267322036289
+        }
+      },
+      "n_shift": 94,
+      "stronger": 9,
+      "scope": "Shifts use the same phase offset at every cycle and can overlap. The period was selected on these data."
+    }
+  }
+}

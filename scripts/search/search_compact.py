@@ -26,7 +26,7 @@ if not BATCH.replace('_', '').isalnum():
     raise ValueError('Invalid batch name')
 OUT = ROOT/'results'/BATCH
 os.environ['GAIA_TESS_BATCH'] = BATCH
-from scripts.search.ffi_remaining import extract_cutout
+from scripts.search.ffi_remaining import extract_cutout, NO_USABLE_CADENCES
 
 
 def choose(per_class):
@@ -64,7 +64,8 @@ def get_cutout(row,sector):
     if not is_zipfile(path):
         try:payload=json.loads(path.read_text())
         except (ValueError,UnicodeDecodeError):payload={}
-        if 'No data found' in str(payload.get('msg','')):
+        if ('No data found' in str(payload.get('msg','')) or
+                (payload.get('results') == [] and payload.get('msg') == 'Missing sector information for input target. Cutout not performed.')):
             raise ValueError('TESScut unavailable for this target and sector: '+payload['msg'])
         raise ValueError('TESScut response is not a ZIP archive')
     with ZipFile(path) as z:
@@ -118,8 +119,13 @@ def periodic_search(time,flux,period,period_error,duration,cadence):
             'score_note':'Formal box-model SNR; correlated variability and period trials are not calibrated.'}
 
 
+def orbit_sample_path(row):
+    supplied=row.get('orbit_sample_path')
+    return ROOT/Path(supplied) if supplied else SAMPLES/(row['orbit_key']+'.npz')
+
+
 def run_target(row):
-    sid=row['source_id'];sample_path=SAMPLES/(row['orbit_key']+'.npz')
+    sid=row['source_id'];sample_path=orbit_sample_path(row)
     output=OUT/'targets'/f'{sid}.json'
     if output.exists():
         cached=json.loads(output.read_text())
@@ -143,7 +149,7 @@ def run_target(row):
         if checkpoint.exists():
             result=json.loads(checkpoint.read_text())
         else:result={}
-        if not result.get('complete'):
+        if not result.get('complete') and result.get('error')!=NO_USABLE_CADENCES:
             try:
                 requested=max(1/720,min(BIN,expected/6)) if period<50 else (1/144 if expected<.12 else BIN)
                 product=by_sector.get(sector)
@@ -195,7 +201,7 @@ def run_target(row):
         if periodic:
             periodic['orbit_overlap_fraction']=overlap(sample,periodic['center_btjd'],periodic['duration_days'])
             periodic['source_id']=sid;periodic['tic_id']=matched['tic_id']
-    unusable=[r for r in results if not r['complete'] and any(note in r.get('error','') for note in ['outside the CCD science region','TESScut unavailable for this target and sector'])]
+    unusable=[r for r in results if not r['complete'] and (r.get('error')==NO_USABLE_CADENCES or any(note in r.get('error','') for note in ['outside the CCD science region','TESScut unavailable for this target and sector']))]
     failures=[r for r in results if not r['complete'] and r not in unusable]
     result={'source_id':sid,'match':matched,'coverage':coverage,'complete':not failures,
             'searched_sectors':sum(r['complete'] for r in results),'requested_sectors':len(sectors),

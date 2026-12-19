@@ -339,3 +339,54 @@ In Sector 105 the 31 listed targets share one interval. A fixed-window
 test also found a positive contrast in 324 of 340 other TESScut targets
 and 21 of 22 SPOC SAP series. The median SPOC contrast decreases from
 1,644 ppm in SAP to 99 ppm in PDCSAP. Its physical cause remains open.
+
+## Selection 4 · SB1 systems without astrometric orbits (2026-12-15)
+
+The [launch](evidence/20261213/selection4_launch.json) and
+[final search record](evidence/20261215/selection4_search.json) cover 61,079
+previously unassessed Gaia DR4 sources. After the aperture and coverage audit,
+60,157 stars had usable photometry in 362,466 target–sector pairs. Another
+662 stars had no coverage and 260 had no usable samples. Neither group counts
+as a nondetection. No new high-confidence SLB was identified in the review.
+
+The [review checks](evidence/20261215/selection4_review.json) separate
+289 false-positive triggers on 261 stars from the subset of 96 on 94 stars
+that passed both photometric screens. Of the 112 triggers passing those
+screens, eight others coincide with variability and eight have low priority.
+Ten systems are provisional heartbeat candidates. The selected reviews do
+not measure survey completeness.
+
+**TIC 165313195 remains on hold.** A foreground conjunction is consistent
+with its 55 Gaia velocities. Outside discovery sector 22, the mean peak falls
+from 842 ppm in PDCSAP to 443 ppm in SAP and 126 ppm in an independent
+2.5-pixel aperture. In that aperture 21.28% of shifted controls reach the
+tested height. The repeat is sensitive to the extraction. The shifted windows
+overlap, so the fraction does not give a calibrated false-alarm probability.
+
+The [v0.2.0 catalog extension](evidence/20261215/pulse_catalog.json) adds
+105 targets to the original 124. The [v0.2.0 event ledger](../catalogs/selection4/false_positives_v0.2.0.csv)
+includes a reason for each of the 289 FP decisions. Ten of the 96
+illustrated events coincide with the shared Sector 105 signal, bringing
+that group to 41 stars. The [local build record](evidence/20261215/pulse_catalog_site_v0.2.0.json)
+documents the offline rebuild, input checks and HTML verification.
+
+## Moving sources in Selections 1–4 (2026-12-15)
+
+The [v0.3.0 review](evidence/20261215/moving_sources.json) screened 41,720
+single triggers. It tested 5,038 archived and 2,048 additional TESS image
+sequences independently of Gaia conjunction timing or repetition. The
+[review ledger](../catalogs/moving_sources/review.csv) includes 1,999
+nominations outside the earlier illustrated sample. Of these, 109 had
+inconclusive motion and two lacked usable native-cadence photometry.
+
+The [additions](../catalogs/moving_sources/README.md) include 1,702 new
+MOVE classifications and 186 previously identified crossings on 1,684
+TICs in total. The two events on TIC 17592832 (Gaia DR4 667904492982561792)
+span 8.00 and 8.25 pixels in Sectors 44 and 72. The [Selection 4 ledger](../catalogs/selection4/false_positives.csv)
+retains all 289 original rows and adds 1,268 new ones. TIC 165313195 stays
+on hold. The search does not establish completeness or identify individual
+Solar System objects.
+
+The [local build record](evidence/20261215/pulse_catalog_site_v0.3.0.json)
+covers 1,887 target pages and 2,107 illustrated FP events. It records the
+independent offline build, input hashes and HTML checks.

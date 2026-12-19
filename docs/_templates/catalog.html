@@ -1,22 +1,23 @@
 <div class="lede">
-  <p><strong>124 targets</strong> &nbsp;·&nbsp; 2 self-lensing binaries, 4 stellar variables and 118 targets with false positives.</p>
-  <div class="buttons"><a class="primary" href="_static/catalog.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a></div>
+  <p><strong>{{objects|length}} targets</strong> &nbsp;·&nbsp; {{totals.SLB}} self-lensing binaries, {{totals.Variable}} stellar variables, {{totals.Hold}} on hold and {{totals.FP}} with false positives.</p>
+  <div class="buttons"><a class="primary" href="_static/catalog.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a><a class="button" href="motion.html">Moving sources</a></div>
 </div>
 <nav class="topics" aria-label="Catalog highlights">
   <a href="slb56.html"><strong>SLB5 &amp; SLB6</strong><span>Paper and NUTS model trees</span></a>
   <a href="kepler.html"><strong>SLB 0–4</strong><span>Five Kepler self-lensing binaries</span></a>
-  <a href="sector105.html"><strong>Sector 105</strong><span>31 stars brightened together</span></a>
+  <a href="selection4.html"><strong>Selection 4</strong><span>60,157 SB1 stars with TESS data</span></a>
+  <a href="sector105.html"><strong>Sector 105</strong><span>{{shared|length}} stars brightened together</span></a>
 </nav>
 <details class="guide"><summary>Types and column definitions</summary>
-<p><b>SLB</b> marks a repeating self-lensing binary. <b>Stellar variables</b> include heartbeat-like signals and eclipses, with tentative cases labeled individually. <b>FP</b> marks a particular false-positive event on the target.</p>
+<p><b>SLB</b> marks a repeating self-lensing binary. <b>Stellar variables</b> include heartbeat-like signals and eclipses, with tentative cases labeled individually. <b>On hold</b> means that a possible repeat depends on the photometric extraction. <b>FP</b> marks a particular false-positive event on the target.</p>
 <p><b>Moving source</b> indicates a track across the image. <b>Shared signal</b> appears in multiple stars. <b>Off target</b> indicates a displaced source. <b>Extraction</b>, <b>background</b> and <b>image shift</b> flag sensitivity to aperture choice, the sky or image motion.</p>
 <p><b>P</b> gives the fitted or adopted period. For FP rows it belongs to the Gaia binary. <b>Peak</b> is the highest retained amplitude for FP rows. <b>Pulses</b> counts retained windows or events. <b>Star</b> gives an approximate temperature class. WD masses assume a white dwarf. <a href="methods.html">Measurement details</a></p>
 </details>
 <div class="filters">
   <label class="search"><span class="sr">Search catalog</span><input id="query" type="search" placeholder="Search TIC, Gaia ID or type" autocomplete="off"></label>
-  <label><span class="sr">Type</span><select id="kind"><option value="">All types</option><option value="SLB">Self-lensing binaries</option><option value="Variable">Stellar variables</option><option value="FP">All false positives</option>
+  <label><span class="sr">Type</span><select id="kind"><option value="">All types</option><option value="SLB">Self-lensing binaries</option><option value="Variable">Stellar variables</option><option value="Hold">On hold</option><option value="FP">All false positives</option>
   {% for code,label in names.items() %}<option value="{{code}}">FP · {{label}}</option>{% endfor %}</select></label>
-  <label><span class="sr">Selection</span><select id="sel"><option value="">All selections</option>{% for s in [1,2,3] %}<option value="{{s}}">Selection {{s}}</option>{% endfor %}</select></label>
+  <label><span class="sr">Selection</span><select id="sel"><option value="">All selections</option>{% for s in selections %}<option value="{{s}}">Selection {{s}}</option>{% endfor %}</select></label>
   <button id="reset" type="button">Reset</button><output aria-live="polite" id="total">{{objects|length}} targets</output>
 </div>
 <div class="scroll catalog"><table id="stars">
@@ -27,10 +28,10 @@
 <td><a class="tic" href="objects/{{r.tic_id}}.html">{{r.tic_id}}</a></td>
 <td class="gaia">{{r.gaia_dr4_source_id}}</td>
 <td><span class="badge {{r.category}}">{% if r.category=='FP' %}FP · {% endif %}{{r.kind}}</span></td>
-<td><a href="selection.html#selection-{{r.selection}}">{{r.selection}}</a></td>
+<td><a href="{{'selection4.html' if r.selection==4 else 'selection.html#selection-' ~ r.selection}}">{{r.selection}}</a></td>
 <td data-value="{{r.period_days}}">{{num(r.period_days, 6 if r.category=='SLB' else 3)}}</td>
 <td data-value="{{r.height_ppm if r.height_ppm is not none else ''}}">{{'{:,.0f}'.format(r.height_ppm) if r.height_ppm is not none else '—'}}</td>
-<td>{{r.count}}</td><td>{{r.star_type}}</td><td>{{num(r.get('wd_mass_msun'),3)}}</td>
+<td>{{'—' if r.category=='Hold' else r.count}}</td><td>{{r.star_type}}</td><td>{{num(r.get('wd_mass_msun'),3)}}</td>
 </tr>
 {% endfor %}
 </tbody></table></div>

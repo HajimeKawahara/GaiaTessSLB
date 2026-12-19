@@ -42,6 +42,11 @@
     filter()
     table.parentNode.scrollTop = 0
   })
+  const params = new URLSearchParams(window.location.search)
+  for (const [key, id] of [['selection', 'sel'], ['type', 'kind']]) {
+    const value = params.get(key)
+    if (value && Array.from(q(id).options).some(o => o.value === value)) q(id).value = value
+  }
   window.addEventListener('pageshow',filter)
   filter()
 })()

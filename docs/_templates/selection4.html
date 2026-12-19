@@ -1,0 +1,24 @@
+<div class="columns">
+<section>
+<h2>False positives</h2>
+<p>The <a href="index.html?selection=4&amp;type=FP">{{listed_tics}} target pages</a> include the 96 original events and {{added}} additional <a href="motion.html">moving-source detections</a>. The download also covers events without individual pages.</p>
+<div class="scroll"><table>
+<thead><tr><th>Evidence</th><th>Listed events</th><th>All reviewed FPs</th></tr></thead>
+<tbody>{% for code,label in names.items() %}
+<tr><td><a href="index.html?selection=4&amp;type={{code}}">{{label}}</a></td><td>{{listed[code]}}</td><td>{{broad[code]}}</td></tr>
+{% endfor %}
+<tr><td><strong>Total</strong></td><td><strong>{{listed.values()|sum}}</strong></td><td><strong>{{broad.values()|sum}}</strong></td></tr>
+</tbody></table></div>
+<p><a class="button" href="_static/selection4-fp.csv" download>Download all {{broad.values()|sum}} FP events with evidence</a></p>
+<p class="fine">The {{broad.values()|sum}} triggers belong to {{broad_tics}} TICs. Match TIC, sector and time together. The same star can have unrelated events. Ten of the listed detections coincide with the <a href="sector105.html">Sector 105 brightening</a>.</p>
+</section>
+<section>
+<h2>Heartbeat candidates</h2>
+<p>These ten eccentric binaries show a peak within 0.05 orbital cycles of periastron. The interpretation is tentative. Each TIC links to the TESS photometry and Gaia velocities.</p>
+<div class="scroll"><table>
+<thead><tr><th>TIC</th><th>Period (d)</th><th>e</th><th>Peak (ppm)</th><th>RVs</th></tr></thead>
+<tbody>{% for r in variables %}
+<tr><td><a class="tic" href="objects/{{r.tic_id}}.html">{{r.tic_id}}</a></td><td>{{num(r.period_days,4)}}</td><td>{{num(r.gaia_eccentricity,3)}}</td><td>{{num(r.height_ppm)}}</td><td>{{r.rv_n}}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+</div>
