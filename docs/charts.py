@@ -116,7 +116,10 @@ def event(obj,d,i,r):
     save(fig,r['review_id']+'-event')
     if 'frames'+q not in d:
         return
-    frames=d['frames'+q]
+    track_images(d['frames'+q],d['target'+q],r['review_id'],float(r['duration_days']))
+
+
+def track_images(frames, target, code, duration):
     if len(frames)==19:
         fig,grid=plt.subplots(2,10,figsize=(12,2.95),layout='constrained')
         aa=grid.flatten()
@@ -130,13 +133,32 @@ def event(obj,d,i,r):
         for a,frame,offset in zip(axes,frames,offsets):
             a.grid(False)
             a.imshow(frame,origin='lower',cmap='RdBu_r',vmin=-limit,vmax=limit)
-            a.plot(*d['target'+q],marker='+',color=INK,mew=.95,ms=8)
-            a.set(xticks=[],yticks=[],xlabel=f"{offset*float(r['duration_days'])*24:+.1f} h")
-        save(fig,r['review_id']+suffix)
+            a.plot(*target,marker='+',color=INK,mew=.95,ms=8)
+            a.set(xticks=[],yticks=[],xlabel=f"{offset*duration*24:+.1f} h")
+        save(fig,code+suffix)
     strip(fig,aa,'-track')
     if len(frames)==9:
         mobile,grid=plt.subplots(3,3,figsize=(4.8,5.5),layout='constrained')
         strip(mobile,grid.flat,'-track-mobile')
+
+
+def candidate(obj,d):
+    sec,cycle,_,value,err,drop=d['windows'].T
+    x=np.arange(len(value))
+    fig,a=canvas(1,3.25)
+    a.axhline(0,color=GREY,lw=.8)
+    for m,col,label in [(drop==0,BLUE,'Retained'),(drop==1,RED,'Moving source · omitted')]:
+        if m.any():
+            a.errorbar(x[m],value[m],yerr=err[m],fmt='o',ms=5,color=col,capsize=3,label=label)
+    mean,sigma=obj['search_mean_ppm'],obj['search_error_ppm']
+    a.axhspan(mean-sigma,mean+sigma,color=TEAL,alpha=.12)
+    a.axhline(mean,color=TEAL,lw=1.4,label='Weighted mean ± 1σ')
+    a.set(xticks=x,xticklabels=[f'S{int(s)}\n{int(c)}' for s,c in zip(sec,cycle)],
+          xlabel='Sector and search cycle',ylabel='Fitted brightening (ppm)')
+    a.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,1),frameon=False)
+    save(fig,obj['tic_id']+'-windows')
+    if 'crossing' in d:
+        track_images(d['crossing'],d['crossing_target'],obj['tic_id'],obj['crossing_days'])
 
 
 def variable(obj,d):
@@ -215,8 +237,10 @@ def render(item):
     if obj['category']=='SLB':
         slb(obj,d)
         slb(obj,d,compact=True)
-    elif obj['category'] in ('Variable','Hold'):
+    elif obj['category'] in ('Variable','Hold','SLC'):
         variable(obj,d)
+        if obj['category']=='SLC':
+            candidate(obj,d)
         if 'rv' in d:
             velocity(obj,d)
         if 'aperture_test' in d:

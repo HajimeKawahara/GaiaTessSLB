@@ -8,7 +8,7 @@ from textwrap import indent
 
 from jinja2 import Environment, FileSystemLoader
 
-from snapshot import FP_REVIEW, MOTION, RECORD, digest, display_file, load_catalog
+from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, RECORD, digest, display_file, load_catalog
 
 DOC = Path(__file__).resolve().parent
 ROOT = DOC.parent
@@ -40,7 +40,7 @@ def number(value,precision=0):
 def breakdown(rec, objects, events):
     counts=rec['motion_counts']
     added=[e for e in events if e.get('motion_id')]
-    original=[e for e in events if not e.get('motion_id')]
+    original=[e for e in events if e['selection']!='5' and not e.get('motion_id')]
     assert sum(counts['added'])==len(added)
     rows=[]
     for i in range(4):
@@ -68,10 +68,12 @@ def generate(app):
     shared={r['tic_id'] for r in members}
     def order(o):
         if o['category']!='FP':
-            return (0, ['SLB','Hold','Variable'].index(o['category']))
+            return (0, ['SLB','SLC','Hold','Variable'].index(o['category']))
         return (1, list(NAMES).index(o['events'][0]['pattern']), o['tic_id']!='402266644', int(o['tic_id']))
     objects.sort(key=order)
+    notes=rec['slc_notes']
     env.globals.update(num=number, paper=rec['paper'], shared=shared, names=NAMES, colors=COLORS,
+                       credit=notes['first_identification'],
                        totals=Counter(o['category'] for o in objects), selections=sorted({o['selection'] for o in objects}))
     table=[]
     centroids=[]
@@ -89,6 +91,7 @@ def generate(app):
                                   **{k:v for k,v in m.items() if k!='offset'},east_arcsec=xy[0],north_arcsec=xy[1]))
         title='TIC '+tic
         body=env.get_template('star.html').render(r=r,loc=[m for m in r['centroids'] if 'offset' in m],
+                                                  note=notes['systems'].get(tic),
                                                   prev=objects[i-1] if i else None,following=objects[i+1] if i+1<len(objects) else None)
         text=title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n'
         write(DOC/'objects'/(tic+'.rst'),text)
@@ -97,8 +100,30 @@ def generate(app):
     export('events.csv',events)
     (STATIC/'moving-sources.csv').write_bytes(MOTION.read_bytes())
     stats=breakdown(rec,objects,events)
-    for name in ('motion','selections'):
-        write(DOC/('_generated/'+name+'.html'),env.get_template(name+'.html').render(**stats))
+    write(DOC/'_generated/motion.html',env.get_template('motion.html').render(**stats))
+    s5=[o for o in objects if o['selection']==5]
+    five=rec['five']
+    r5=dict(selection=5,listed=len(s5),sources=five['search']['targets'],
+            usable=five['reconciliation']['totals']['with_photometry'],reviewed=five['singles'],
+            fp=rec['selection_counts']['fp_events_listed'][4])
+    stats['rows'].append(r5)
+    for key in ('listed','fp'):
+        stats['total'][key]+=r5[key]
+    write(DOC/'_generated/selections.html',env.get_template('selections.html').render(**stats))
+    for name in rec['ledgers']:
+        (STATIC/('selection5-'+name)).write_bytes((FIVE/name).read_bytes())
+    (STATIC/'selection5-review.pdf').write_bytes((FIVE/'review.pdf').read_bytes())
+    periodic=rec['periodic_review']
+    for name in periodic['outputs']:
+        (STATIC/('selection5-periodic-'+name)).write_bytes((FIVE/'periodic_review'/name).read_bytes())
+    for obj in s5:
+        if obj['category']=='SLC':
+            note=notes['systems'][obj['tic_id']]
+            source=EVIDENCE/note['note']
+            (STATIC/obj['report']).write_bytes(source.read_bytes())
+            export('selection5-'+obj['tic_id']+'-parameters.csv',note['parameters'])
+    write(DOC/'_generated/selection5.html',env.get_template('selection5.html').render(
+        objects=s5,review=five,periodic=periodic,search=five['search'],screen=five['screen'],listed=r5['fp']))
     export('centroids.csv',centroids)
     export('sector105.csv',[r for r in rec['sector105'] if r['member']])
     (STATIC/'selection4-fp.csv').write_bytes(FP_REVIEW.read_bytes())
@@ -125,4 +150,5 @@ def generate(app):
     write(STATIC/'provenance.json',json.dumps(dict(release=app.config.release,date=rec['date'],
           record=RECORD.relative_to(ROOT).as_posix(),
           record_sha256=digest(RECORD),parents=rec['parents'],paper=rec['paper'],
-          outputs={f.name:digest(f) for f in sorted(STATIC.glob('*.csv'))}),indent=2)+'\n')
+          outputs={f.relative_to(STATIC).as_posix():digest(f) for f in
+                   sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png')])}),indent=2)+'\n')

@@ -1,0 +1,459 @@
+{
+  "record_type": "Selection 5 individual pixel review",
+  "recorded_utc": "2026-12-19T13:13:33.731161+00:00",
+  "batch": "selection5_search_20261219",
+  "source_id": "5583084926455785728",
+  "tic_id": "52869343",
+  "published": false,
+  "scope": "Target-level exploratory review of existing discovery exposures. Independent of adopted SLB5 and SLB6 fits.",
+  "assessment": {
+    "retain_for_followup": true,
+    "physical_origin": "unknown",
+    "companion_identity": "unknown",
+    "evidence": "Recurrent brightening compatible with the target position and the Gaia foreground ephemeris.",
+    "reason": "Nearest faint star unresolved. Circular astrometric best fit misses the disk. Selection trials and PRF errors remain uncalibrated.",
+    "next_review": "Pre-specified conjunction photometry resolving the 6.34 arcsec neighbour and a joint epoch fit with correlated errors."
+  },
+  "selection": {
+    "sectors": [
+      6,
+      7,
+      33,
+      34,
+      87,
+      108,
+      109,
+      110
+    ],
+    "windows": 13,
+    "excluded": [
+      {
+        "sector": 87,
+        "cycle": 132,
+        "reason": "Missing pre-event baseline and incomplete core"
+      }
+    ],
+    "included_cycles": [
+      0,
+      1,
+      2,
+      45,
+      46,
+      47,
+      133,
+      170,
+      171,
+      172,
+      173,
+      174
+    ],
+    "nominal_width_hours": 3.4215207234694356,
+    "P_days": 16.61875157533705,
+    "epoch_btjd": 1469.3464637803809,
+    "extra_image_mask": "Seven off-pulse cadences with relative image residual > 0.12. Rule chosen after observing a large S110 displacement.",
+    "measurement_units": "Heights and errors are in ppm. PRF fits use the reference target flux. S/N is local."
+  },
+  "measurement": {
+    "n": 12,
+    "positive": 12,
+    "height": 1171.0551589761928,
+    "error": 175.30754541229996,
+    "snr": 6.680004310265296,
+    "chi2": 12.384012924399691
+  },
+  "aperture_and_ephemeris_checks": {
+    "ap1.1": {
+      "n": 12,
+      "positive": 11,
+      "height": 1208.8361633619943,
+      "error": 229.27812239385696,
+      "snr": 5.272357217255293,
+      "chi2": 10.562985235581468
+    },
+    "ap1.6": {
+      "n": 12,
+      "positive": 11,
+      "height": 1097.5071538281309,
+      "error": 254.69341389156503,
+      "snr": 4.30913048381923,
+      "chi2": 19.05720092377343
+    },
+    "ap2.1": {
+      "n": 12,
+      "positive": 10,
+      "height": 1007.5300599057215,
+      "error": 326.4997798534499,
+      "snr": 3.0858521875817293,
+      "chi2": 17.610056438224696
+    },
+    "without_extra_mask": {
+      "n": 12,
+      "positive": 11,
+      "height": 637.4125055228767,
+      "error": 175.29569274617236,
+      "snr": 3.6362131638102944,
+      "chi2": 135.81696316166168
+    },
+    "omit_S110": {
+      "n": 11,
+      "positive": 11,
+      "height": 1213.6953623326021,
+      "error": 182.76862974489637,
+      "snr": 6.640610940874515,
+      "chi2": 11.703461167144722
+    },
+    "quiet_sky": {
+      "n": 10,
+      "positive": 10,
+      "height": 1165.4823688120885,
+      "error": 191.53586041950126,
+      "snr": 6.084930342858264,
+      "chi2": 10.99512286765445
+    },
+    "quiet_images": {
+      "n": 8,
+      "positive": 8,
+      "height": 1005.9400779152068,
+      "error": 214.06573026890453,
+      "snr": 4.699211203267182,
+      "chi2": 8.146411459562435
+    },
+    "qlp_sap": {
+      "n": 7,
+      "positive": 5,
+      "height": 1049.836987495466,
+      "error": 264.62075981307646,
+      "snr": 3.967326630900209,
+      "chi2": 15.275157274450558
+    },
+    "qlp_detrended": {
+      "n": 7,
+      "positive": 4,
+      "height": 1069.6608884471898,
+      "error": 263.31094752375276,
+      "snr": 4.062348711690758,
+      "chi2": 17.848194373331346
+    },
+    "tars": {
+      "n": 7,
+      "positive": 5,
+      "height": 838.1299007520199,
+      "error": 377.7729201402885,
+      "snr": 2.218607676910179,
+      "chi2": 12.180005324716491
+    },
+    "prf_on_tars_sectors": {
+      "n": 7,
+      "positive": 7,
+      "height": 923.5621673153589,
+      "error": 223.64781308909858,
+      "snr": 4.129538109757519,
+      "chi2": 5.524861283635221
+    },
+    "opposite": {
+      "n": 11,
+      "positive": 8,
+      "height": 182.50060430417568,
+      "error": 183.54093091003264,
+      "snr": 0.994331909505423,
+      "chi2": 11.616637698693346
+    }
+  },
+  "localization": {
+    "prf": {
+      "east_north_arcsec": [
+        -6.5,
+        0.0
+      ],
+      "radius_arcsec": 6.5,
+      "target_score": 6.680004310265264,
+      "best_score": 6.781750096463095,
+      "best_amplitude_ppm": 1212.2787047200575,
+      "injection_ppm": 1171.0551589761872,
+      "injections": 2000,
+      "along_axis_16_50_84_arcsec": [
+        [
+          -5.0,
+          -5.0
+        ],
+        [
+          0.5,
+          4.263256414560601e-14
+        ],
+        [
+          5.5,
+          6.30000000000004
+        ]
+      ],
+      "radial_50_68_90_95_arcsec": [
+        6.576473218982953,
+        8.54400374531753,
+        12.094419803894063,
+        14.0089257261219
+      ],
+      "at_least_as_far": 1047,
+      "edge_hits": 0,
+      "positive_recoveries": 2000
+    },
+    "plain": {
+      "east_north_arcsec": [
+        -5.0,
+        2.5
+      ],
+      "radius_arcsec": 5.5901699437494745,
+      "target_score": 6.718369093400332,
+      "best_score": 7.030970952324994,
+      "best_amplitude_ppm": 1209.8652047635728,
+      "injection_ppm": 1177.7807949378712,
+      "injections": 2000,
+      "along_axis_16_50_84_arcsec": [
+        [
+          -3.5,
+          -3.5
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          4.0,
+          4.0
+        ]
+      ],
+      "radial_50_68_90_95_arcsec": [
+        4.242640687119285,
+        5.70087712549569,
+        9.055385138137417,
+        10.793516572461451
+      ],
+      "at_least_as_far": 669,
+      "edge_hits": 0,
+      "positive_recoveries": 2000
+    }
+  },
+  "sector_resampling": {
+    "n": 20000,
+    "mean": -13.182702124449984,
+    "sd": 180.4197774650367,
+    "q": [
+      -478.2318402114226,
+      -369.8430226777199,
+      -191.51028537688265,
+      -13.474860571295507,
+      165.92452426027015,
+      338.5078306374225,
+      452.2429863019723
+    ],
+    "maximum": 653.2611818187182,
+    "at_least_observed": 0
+  },
+  "phase_shifts": {
+    "n": 797,
+    "min": -4.003015572514324,
+    "max": 3.5861392406704424,
+    "sd": 1.0900101352646439,
+    "max_at": 3.455581757852535,
+    "above": 0,
+    "peak": {
+      "shift_days": 0.0,
+      "n": 12,
+      "positive": 12,
+      "height": 1171.0551589761928,
+      "error": 175.30754541229996,
+      "snr": 6.680004310265296,
+      "chi2": 12.384012924399691
+    }
+  },
+  "gaia": {
+    "catalog": {
+      "n": 12,
+      "positive": 12,
+      "height": 839.8377696354981,
+      "error": 174.9214200845924,
+      "snr": 4.801228855959154,
+      "chi2": 3.7824667722040464,
+      "t0": 1469.3703142290324,
+      "period": 16.618988685733374,
+      "inclination": 93.88440962392839,
+      "i_error": 2.0588963,
+      "e": 0.003920943551541697,
+      "e_error": 0.016285855,
+      "late_offset_h": 1.5625837826813864
+    },
+    "circular_rv": {
+      "n": 12,
+      "positive": 12,
+      "height": 740.512797800128,
+      "error": 174.8939594637456,
+      "snr": 4.23406731753724,
+      "chi2": 5.758247625225448,
+      "n_rv": 52,
+      "gamma": -14.278716269525955,
+      "K": 62.63283062080744,
+      "t0": 1469.3313257724408,
+      "period": 16.61933952274079,
+      "errors_gamma_K_t0_period": [
+        0.7740051192545068,
+        0.9676207911526232,
+        0.06976076924551136,
+        0.0014166920020378519
+      ],
+      "chi2_rv": 35.867008311904335,
+      "chi2_forced": 36.47181186814675,
+      "dof_forced": 50,
+      "late_offset_h": 2.091956167458818,
+      "late_sigma_h": 7.153867286450707
+    },
+    "circular_astrometry": {
+      "n_transits": 101,
+      "n_ccd": 886,
+      "inclination": 92.93275489514038,
+      "axis_mas": 0.2232193111831777,
+      "parallax_mas": 2.3056879244025974,
+      "bootstrap_sd_i_a_plx": [
+        1.7754042406916195,
+        0.007271931890648907,
+        0.006021845066586602
+      ],
+      "chi2": 982.4974270313978,
+      "nominal_dof": 878,
+      "dchi2_grazing": 0.5523270666599274,
+      "dchi2_edge_on": 2.4645777493715286,
+      "rv_projected_axis_mas": 0.22060979293572144
+    },
+    "scales": {
+      "primary_mass": 0.993451,
+      "primary_radius": 0.9751562,
+      "mass_function": 0.42309909001529006,
+      "minimum_mass": 1.3090063819053925,
+      "axis_au": 0.16829823336663544,
+      "crossing_half_angle_deg": 1.5440689078472496,
+      "central_width_h": 3.421520723469467,
+      "uniform_ppm": 845.7174686495806,
+      "limb_u06_peak_ppm": 1057.1468358119757,
+      "illustrative_R2_0005_Rsun_peak_ppm": 1024.284256366736
+    }
+  },
+  "limitations": "Exploratory reanalysis of discovery exposures. The errors use the dispersion of out-of-conjunction measurements per sector. Shifted windows overlap. No survey trials correction, PRF systematics calibration or companion identification.",
+  "inputs": {
+    "sha256": {
+      "data/raw/candidate_52869343_pixel_neighbors.csv": "f8ab5d4bb628034e3244c9c0f2235180d3ab4d9050a081988ba6cdbca91e1d88",
+      "data/raw/candidate_52869343_pixel_neighbors.request.json": "bf144a2df6075c1d073a2c79fad9846654735abf0eb9c394d141671b86972e8e",
+      "data/raw/candidate_52869343_qlp/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits": "28addbac811d6e11dedfa34f09130d52cda677a0f975675a2fbeb0e6094e8db5",
+      "data/raw/candidate_52869343_qlp/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits": "e53d00d1187e3b108a7e5eb28f18ccd979075b1e7cb1c6184c50443e13de467f",
+      "data/raw/candidate_52869343_qlp/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits": "d7eb8832b1c243b85334294adc8bac86b5f1d34ca78096bab2e201d759eab322",
+      "data/raw/candidate_52869343_qlp/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits": "f021d3c8f092ab3ddc934054653883a23a7ca414abd4126794d55335865ce964",
+      "data/raw/candidate_52869343_qlp/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits": "dbe3e254be3316c1269c6b71e943590ae1753a388af7265f893b3ec1287d4045",
+      "data/raw/lightcurves/hlsp_tars_tess_ffi_s0006-0000000052869343_tess_v01_lc.fits": "6ca96c6a11e9b6195222cfc5bf326be2b77851c0ce798cd3cc360ea8b50c5904",
+      "data/raw/lightcurves/hlsp_tars_tess_ffi_s0007-0000000052869343_tess_v01_lc.fits": "2633ed8fcc1b741782dfd1437de8281b9a45f99b397af9b06ce23f81316eea26",
+      "data/raw/lightcurves/hlsp_tars_tess_ffi_s0033-0000000052869343_tess_v01_lc.fits": "8f0762ea4ba06e28ca379f12b07a12084810e58f151d200cbdac795de71437f0",
+      "data/raw/lightcurves/hlsp_tars_tess_ffi_s0034-0000000052869343_tess_v01_lc.fits": "64e6e671082e8932676e46e28b67e08550de462dd6662bb194cfa78d7a503f9a",
+      "data/raw/lightcurves/hlsp_tars_tess_ffi_s0087-0000000052869343_tess_v01_lc.fits": "b752929345b87f444a7fba596acd6b113136cc3d8e708a702af14e7dc44fcda3",
+      "data/raw/mast/observations_tic_52869343.json": "3133d9f893d8a29dd9041e3d942b8fb39f2f389ba1031087445c51a3e48d55ce",
+      "data/raw/mast/tic_5583084926455785728.json": "5a21388e9f0d1e4f829af409fdb45b30845f5c79f7f17a0716c76a9f6ae2b889",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col0557.fits": "4a8690461327884b33736d45eff12d82500933cd638ecb2013d5ed266262dc10",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits": "357ef3a6a581ec5f143da7c8692acd6c603431780816ca778de6fcdf49dcdd36",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1580.fits": "c7ceda6d39f80ec5c8eb4d8230960172579657c74dec991b863fc21c2cc24d81",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col0557.fits": "74f59c0ecf4c2561ce3b1d9d2482f53d37799a5247371d80ec38674e5865b604",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits": "de96520d54cfe245475a15ee86db3f10a780c5268d6cc0659a61fbe05ccb6f24",
+      "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1580.fits": "e6771a2303f2094fcfa1b0f8105364f1d584545dc017ffbabef87556c5b3fa8e",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1069.fits": "4b58e3406ea1110be757378c695ab9b88722fe8ba4ae5b8c64e228384792d562",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1580.fits": "3ccb25c934a0e4f102f35103772a22ce5a4ee7407b136855acb1c1881345b79f",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col2092.fits": "06a94a57b900418d96ba3add94206db6ccc18254dfebe8cc332635e7de3f3b90",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1069.fits": "599e698465e81e622b6fd791e4d142eaacbc7e858dc4f8a2ae2353eb2480f592",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits": "8b3e7e5b6febb1f7ee425df7bd0bf2283121ea5b7ca0f8a70edf4a4a14d53128",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col2092.fits": "ff2fcf4372cfc8fe95445d28338a984a3da7b23932c721f65ba6659ff9a5b71e",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col1580.fits": "40c2a7e5b462b2d820a3e8a397a1df19e41608fa8569cc8cdade3552c81193c5",
+      "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col2092.fits": "def3b35425af06c69e587309aab1231b6b52d47404b0dd85ad908805098fee4a",
+      "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1069.fits": "748ccf2c4363837e4f30ec9fc98ec37dec14bee30793713103a60aca55b5f9f3",
+      "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1580.fits": "718aaf033dded158e1bcef0e681a1a86740e455342e63e4226930ba0a490a4fb",
+      "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1069.fits": "e52981f06c82c92890c0493c5d500e47d63cf276908785df2c7fcc9f828b9788",
+      "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1580.fits": "ecee0917d41883a4752fec8fad3cc814cd82c9a95e218885b0c4bebfe8f330cf",
+      "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1069.fits": "a01189f0361311202f8616c31899066710a336ac51f6c2a90bd0fae47ac540a6",
+      "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1580.fits": "8b4fb1deafaa7e14fc4e31b8af5a3267d1570856dacb2da6b7d18860b222b58b",
+      "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1069.fits": "ac487b8ad2fcbf4d66434f9d98588817d629586368f566722cdacf3009be2e7a",
+      "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1580.fits": "9b6ab02a3db3196b04560575b8e5047040ad5e2fcd68860570cdeef97ea06f45",
+      "data/raw/tesscut/tess-s0006-3-1_102.073642_-33.017858_9x9_astrocut.fits": "22b7ca8595e4fd0a77c077a84acf3bb3398c9af6b4418b60713c8f6db738e6df",
+      "data/raw/tesscut/tess-s0007-3-2_102.073642_-33.017858_9x9_astrocut.fits": "4a516ed43c1b57234a42b6484d633f7f8261d5508c7597d90faee7e9958a8d4c",
+      "data/raw/tesscut/tess-s0033-3-1_102.073642_-33.017858_9x9_astrocut.fits": "15a2349f4aeb450b94edfb663e368ef3c6a7230d2f3506e8d8531e3ad5036dc5",
+      "data/raw/tesscut/tess-s0034-3-2_102.073642_-33.017858_9x9_astrocut.fits": "83fba5477a68055c7da91a016b20ab283b17893b5557b7db1322092f5c634edd",
+      "data/raw/tesscut/tess-s0087-3-1_102.073642_-33.017858_9x9_astrocut.fits": "9a0d7139853bfdb2efb162558cec58f47f37bc0dd81ff3964b8e0b26ca732014",
+      "data/raw/tesscut/tess-s0108-4-2_102.073642_-33.017858_9x9_astrocut.fits": "31b56832ece756d35de64ac041cf1d6d6c7ac5b99c023cdf36a8f76a543c18a4",
+      "data/raw/tesscut/tess-s0109-3-3_102.073642_-33.017858_9x9_astrocut.fits": "dac6508f7619e90ab05c16075a62cff2c8b0c3d3ed50b1f4f137db22b435999b",
+      "data/raw/tesscut/tess-s0110-3-2_102.073642_-33.017858_9x9_astrocut.fits": "0277613db8ade24f736f14f1ccb88a7f86c4449708486494c58adf1f33e922c2",
+      "results/selection5_search_20261219/archive/astro_main_13_14_s8_b_b.csv": "c9de06131e0a810456834282bbf2e9ae4c453de162159da64572350309e0819e",
+      "results/selection5_search_20261219/followup/5583084926455785728/diagnostics.json": "19e86f5c469ba2f8fc092606b54723472c17901a056ad6ffd6015c676699933f",
+      "results/selection5_search_20261219/followup/5583084926455785728/epoch_astrometry.request.json": "3363a8afda180fb0121876d782254bdd7a27d4592af733df587c22536ad65c95",
+      "results/selection5_search_20261219/followup/5583084926455785728/epoch_astrometry.vot": "6aafc72d0db79b6e04c2dc33259beafd595673d9cd0eb6c1cb15795adcc50e58",
+      "results/selection5_search_20261219/followup/5583084926455785728/epoch_rv.csv": "d91d7b119c8af38351aa6b3fe6bf0a685e730457ecb5450a095f800d7ffb28b6",
+      "results/selection5_search_20261219/followup/5583084926455785728/epoch_rv.request.json": "47e608283f74cf9886c7f8c62d281041891799ac89e9c903b09eefcf88edbed3",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0006_n000.json": "06f0945f53b19dd68d69ccbe627e6ada70c365adeb691b8cdbf36d076ff7e365",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0006_n001.json": "e23e960eaac6f6eddd584f43e24829c344030ea0a9f759878afa2e53f802b8a1",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0007_n002.json": "8df769dbe68c2a8b17c78bb430478712e5464cf22e02a9b6591436966a442d8f",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0033_n045.json": "21329c3e1e06ca000bdf5c19b3440c11fc830ba98503c40e407a6ab974408c93",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0034_n046.json": "ecc64c7cd56ed78fb0fdc42e62b1935073579b1def83730fc47379eaf09b82c7",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0034_n047.json": "06058480e39f001d339e3c66605dfaf9c6626d6285bd6e4df53a83cf0267c09c",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0087_n132.json": "d9652650ac957b358596f646bdf7eb42b85112c342f8db8f1276116420313f27",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0087_n133.json": "23b889712c932f2ffc2c94b0f2975446c104a6b3badf5f432f379637430da31a",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0108_n170.json": "a95be066a3e36c6189a4e4936e47a4315f62fc18ed11f8d32cd1d848190f16cd",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0108_n171.json": "dcb235bb650d7e33c82bf78f1044d8e6e7dfe0067a125d33738c33226713d7b8",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0109_n172.json": "0bce9fb6229251fe679d559cde81411eb2e22e0dc2b05dfca951f61e897d7b8b",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0109_n173.json": "c1b2a3514a8275c902ae52afd13277b1b18d7278902160425fa38114dd82bd74",
+      "results/selection5_search_20261219/followup/5583084926455785728/pixels/5583084926455785728_s0110_n174.json": "8d8ce5ef08c351ab9c0e0ac966cd6a4a9843f645247902f60924f9dd729f2a11",
+      "results/selection5_search_20261219/targets/5583084926455785728.json": "4e5a38f07f306f91f39991cd1f569ac2e172b39c01a7913f12f70e5ef80b2932",
+      "scripts/common/archive.py": "9691a34283fcb9c64e574194ae3d51f2f5c370d7939757194cbb04c27e0c5a01",
+      "scripts/pixels/inspect_382044802_pixels.py": "29b5edd62afd8185dba7606ef63f1578a39f0fc0c9c73948c3f6099f77bcf915",
+      "scripts/pixels/inspect_prf_centroids.py": "6bc22dc15cc38a50b3c177fe99dafb041d71fc6677198415344a6dd411b52654",
+      "scripts/pixels/plot_tic52869343.py": "bcfe0676523e839a4cde9d9ecbf02a6c9b21102d3a1740421c5a19f86220b9e0",
+      "scripts/pixels/tic52869343.py": "119a2d05c9adae8caffee70e207a9bb8710798eae79c971e25d0f6ebf403ce61",
+      "scripts/search/selection3_orbits.py": "10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d",
+      "scripts/search/selection4_epoch.py": "eb0d04df24607a1c179332a2b4d6d4c992f697a9d11a402d094114feaed8a500"
+    },
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "astropy": "8.0.3",
+      "matplotlib": "3.11.2",
+      "TESS_PRF": "0.1.3"
+    },
+    "seed": 52869343
+  },
+  "validation": {
+    "checked_input_hashes": 71,
+    "max_direct_fit_error_ppm": 0.00799904,
+    "synthetic_test_ppm": 1000,
+    "maximum_synthetic_error_ppm": 3.83238e-10,
+    "replay": "12 CSV tables and two JSON files matched byte for byte. All 18 NPZ arrays matched exactly.",
+    "mceg_exploration": {
+      "pin": "32326403fdaab05bb3ae760beeea248c8bab3c4d",
+      "status": "pass",
+      "scope": "Existing manuscript joint models only."
+    }
+  },
+  "evidence_sha256": {
+    "mceg/evidence/20261219/tic52869343/pixel_review_ja.md": "16b7e0eb80fca133c84f900cd54cb608d6bab3ba646efe0a7fc2a1f3ea089bcd",
+    "results/tic52869343_pixels_20261219/TIC52869343.pdf": "93c707c03e6b21632104fb380611ceaa0829af3bb4667fba1f0ac8164259ab25",
+    "results/tic52869343_pixels_20261219/early.png": "311429994367622ee7304ab590ead13b42a873c4703fd5fba3d70c81805faee9",
+    "results/tic52869343_pixels_20261219/events.csv": "0ffa06fc7e364295101ee222db3f6978e5d021b011c91b9a313c73f2acb6b553",
+    "results/tic52869343_pixels_20261219/field.png": "ff250e9218c2373680b07ffbbb48c3d1864e914d37ffffc602baf46404c4427d",
+    "results/tic52869343_pixels_20261219/images.npz": "cf15cb38d42de43d924f19b8799988d325d2e50e2cce5f50c405698bebb15eb5",
+    "results/tic52869343_pixels_20261219/inputs.json": "11e4f6b71013b505cc17d366e468a136138a706c804bf87ded925075c83dd529",
+    "results/tic52869343_pixels_20261219/late.png": "40ff5bab6104429e3c8e7f0228ed8f42360e1e5da9e62d5049c4b22188f4cbb9",
+    "results/tic52869343_pixels_20261219/lightcurve.csv": "77d306d55415325f0419281f7bc5b6df1e984298cb3b0173ee1edd6c72a9cda9",
+    "results/tic52869343_pixels_20261219/masked.csv": "70482d13681188b5ca7a43d82ecca830094c3842a486b7993462f3053958ad9c",
+    "results/tic52869343_pixels_20261219/phase.csv": "d081f90fa7eb786519ff65a941e92acddce20ba530a967a19227cc72bc998cd4",
+    "results/tic52869343_pixels_20261219/positions_plain.csv": "7c4320024bb06dbb08ec2c7a3294707558d95a401cfbf65f53843c89055ce1ab",
+    "results/tic52869343_pixels_20261219/positions_prf.csv": "1e8bfb5ae00e0f7628fd89b060bea7926b0ea77b9bfdb0e41dcbbd24cda1223d",
+    "results/tic52869343_pixels_20261219/qlp.csv": "bcc889d4df5ae412effc383be78a54709a6c2538f0b6ae47d43a009aa2aa9b4e",
+    "results/tic52869343_pixels_20261219/sectors.csv": "875bd25f2d3a7adaa02e4107a80926192553b62ade4de808eb9036b1a74c9ee7",
+    "results/tic52869343_pixels_20261219/sensitivity.csv": "43db5a5aafaccf466899511580c6035ca2555399853309e0cd54fe3061bf57ab",
+    "results/tic52869343_pixels_20261219/sources_plain.csv": "98961d32ec6df20e65378b4d6b72dcb57734f2fbb6db1a897e73db5aeb8314e3",
+    "results/tic52869343_pixels_20261219/sources_prf.csv": "3e75342625b9a663440f5552808fc56e919dceedd32ca87a30bafc5b6a2855cc",
+    "results/tic52869343_pixels_20261219/summary.json": "8b3fee3475124150bc4e7b99a83485774b634604dc2e8830b2bb5c3763d036a4",
+    "results/tic52869343_pixels_20261219/summary.png": "f3aae8788accfcab9dfe4c59c24911b29eda6394e82f3f85ed490c76ac1add10",
+    "results/tic52869343_pixels_20261219/width.csv": "f4f1aca388dcf6148e79932c85937c8fc3e00f95ac8a6371af8dbeaf0ac18908",
+    "scripts/pixels/check_tic52869343.py": "f7221792ef7f271942878e4d36602771c4d6915faa4251d9f52a3d884f2c90fe",
+    "scripts/pixels/plot_tic52869343.py": "bcfe0676523e839a4cde9d9ecbf02a6c9b21102d3a1740421c5a19f86220b9e0",
+    "scripts/pixels/tic52869343.py": "119a2d05c9adae8caffee70e207a9bb8710798eae79c971e25d0f6ebf403ce61"
+  }
+}

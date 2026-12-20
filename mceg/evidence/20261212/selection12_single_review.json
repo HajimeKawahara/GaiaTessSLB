@@ -1,0 +1,274 @@
+{
+  "recorded_utc": "2026-12-12T12:19:30.687016+00:00",
+  "record_type": "selection12_single_event_review",
+  "status": "local draft",
+  "published": false,
+  "scope": "Event-level review of the seven archived vetting ledgers. No change to previous search decisions. The periodic searches are separate.",
+  "included_by_batch": {
+    "pilot_completion": 12,
+    "remaining231": 104,
+    "full_sample": 2244,
+    "mass_boundary474": 320,
+    "coverage_extension_20261207": 338,
+    "compact_pilot_20261207": 122,
+    "compact_remaining_20261210": 170
+  },
+  "parent_samples": {
+    "1": {
+      "sources": 3829,
+      "photometry": 3762,
+      "target_sectors": 24090
+    },
+    "2": {
+      "sources": 10718,
+      "photometry": 10582,
+      "target_sectors": 66258,
+      "pilot_triggers": 122,
+      "remaining_screen": 11600,
+      "remaining_reviewed": 170,
+      "original_priority_included": 66,
+      "remaining_outside_review": 11430
+    }
+  },
+  "by_selection": {
+    "1": {
+      "triggers": 3018,
+      "sources": 1484,
+      "target_sectors": 2334,
+      "decisions": {
+        "FP": 2438,
+        "likely_FP": 548,
+        "unresolved": 17,
+        "SLB_recovery": 4,
+        "other_on_SLB": 11
+      },
+      "fp_sources": 1312,
+      "fp_patterns": {
+        "REDUCTION": 124,
+        "DIP": 156,
+        "MOVE": 215,
+        "SHIFT": 1134,
+        "VAR": 25,
+        "COMMON": 592,
+        "OFF": 134,
+        "SPIKE": 4,
+        "GAP": 34,
+        "COLUMN": 5,
+        "SKY": 15
+      },
+      "images": {
+        "strict": 3011,
+        "unavailable": 1,
+        "bit2048": 5,
+        "invalid_norm": 1
+      },
+      "comparison_fits": 150773,
+      "measurable_other_cycles": 1252,
+      "unresolved_with_archived_contact": [
+        "S1-0758",
+        "S1-0779",
+        "S1-2309"
+      ]
+    },
+    "2": {
+      "triggers": 292,
+      "sources": 213,
+      "target_sectors": 262,
+      "decisions": {
+        "FP": 222,
+        "likely_FP": 65,
+        "other_on_SLB": 1,
+        "unresolved": 4
+      },
+      "fp_sources": 165,
+      "fp_patterns": {
+        "SHIFT": 122,
+        "MOVE": 23,
+        "REDUCTION": 9,
+        "DIP": 6,
+        "COMMON": 43,
+        "OFF": 13,
+        "GAP": 2,
+        "VAR": 1,
+        "SKY": 2,
+        "COLUMN": 1
+      },
+      "images": {
+        "strict": 291,
+        "bit2048": 1
+      },
+      "comparison_fits": 52420,
+      "measurable_other_cycles": 135,
+      "unresolved_with_archived_contact": [
+        "S2-0178",
+        "S2-0185"
+      ]
+    }
+  },
+  "overall": {
+    "triggers": 3310,
+    "sources": 1697,
+    "target_sectors": 2596,
+    "decisions": {
+      "FP": 2660,
+      "likely_FP": 613,
+      "unresolved": 21,
+      "SLB_recovery": 4,
+      "other_on_SLB": 12
+    },
+    "fp_sources": 1477,
+    "fp_patterns": {
+      "REDUCTION": 133,
+      "DIP": 162,
+      "MOVE": 238,
+      "SHIFT": 1256,
+      "VAR": 26,
+      "COMMON": 635,
+      "OFF": 147,
+      "SPIKE": 4,
+      "GAP": 36,
+      "COLUMN": 6,
+      "SKY": 17
+    },
+    "images": {
+      "strict": 3302,
+      "unavailable": 1,
+      "bit2048": 6,
+      "invalid_norm": 1
+    },
+    "comparison_fits": 203193,
+    "measurable_other_cycles": 1387,
+    "unresolved_with_archived_contact": [
+      "S1-0758",
+      "S1-0779",
+      "S1-2309",
+      "S2-0178",
+      "S2-0185"
+    ]
+  },
+  "additional_robust_slb": 0,
+  "scientific_vetting_complete": false,
+  "protected_triggers": "Four recovered SLB5 pulses and twelve additional triggers on SLB5 and SLB6 remain outside all FP lists.",
+  "previously_unclassified": {
+    "S1-0758": "OPEN",
+    "S1-0779": "OPEN",
+    "S1-1597": "MOVE",
+    "S1-1598": "MOVE",
+    "S1-1601": "MOVE",
+    "S1-1707": "MOVE",
+    "S1-1770": "MOVE",
+    "S1-2245": "MOVE",
+    "S1-2304": "OPEN",
+    "S1-2309": "OPEN",
+    "S1-2402": "MOVE",
+    "S1-2431": "OPEN",
+    "S1-2531": "MOVE",
+    "S2-0052": "OPEN"
+  },
+  "diagnostics": {
+    "measured_cutouts": 2595,
+    "astrocut_offset_requests": [
+      "S1-0299",
+      "S1-1858",
+      "S2-0254"
+    ],
+    "camera_ccd_sector_wcs_checks": "All 3309 measured events matched the light-curve camera, CCD, sector and target position.",
+    "unavailable": "S1-0199 has 51 in-event images with quality bit 128.",
+    "invalid_normalization": "S1-1592 has a nonpositive aperture baseline.",
+    "motion_sequences_examined": 451,
+    "previously_unclassified_reexamined": 14,
+    "open_cases_reviewed": 49,
+    "nominal_fits": 7002,
+    "nominal_repeat_flags": 5,
+    "repeat_targets": 3,
+    "repeat_masked_measurable": 7,
+    "repeat_masked_max_snr": 1.5481369100886315,
+    "within_target_pairs": 4275,
+    "nonzero_joint_contact": 481,
+    "dip_checks": 427,
+    "short_period_checks": 156,
+    "short_period_pass": 26
+  },
+  "validation": {
+    "original_ledger_match": true,
+    "all_fp_subsets_verified": true,
+    "csv_fits_fields": 69,
+    "csv_fits_cells": 228390,
+    "verified_atlas_pages": 1104,
+    "verified_atlas_entries": 3310,
+    "offline_package_members": 20,
+    "zip_crc_and_content_verified": true
+  },
+  "methods": "catalogs/selection12_singles/README.md",
+  "draft_zip": "results/selection12_single_review_20261212/selection12_singles_draft.zip",
+  "draft_zip_sha256": "75a9be1c01a13317049229e535412ed358d0e65ffc077d44d0ec660c85c11c89",
+  "input_sha256": {
+    "results/pilot_completion/targets.csv": "e4b258f9b853b99b5ad4334448e4305998dadb67052f300a3fc2a2dfd6c84368",
+    "results/pilot_completion/vetting_decisions.csv": "ca0a25f651b549297efdbd057a6a1bab3a697531e97ca278b78cb29efa5c1e0f",
+    "results/remaining231/targets.csv": "c73d3bff785d7f486369bb986eb30e2b7ebc940a341770ab0c383915552adf03",
+    "results/remaining231/vetting_decisions.csv": "b5458c04841ca7df7161a3e3f8b422cbeaa2c40712350b38b7c0d029564525b3",
+    "results/full_sample/targets.csv": "ef43823a16fd98ae8d77047320881c864631f47dee56001627b919fd498c8069",
+    "results/full_sample/vetting_decisions.csv": "6ed4c1eb111a1bd1a297d067ef19dad4a85314cc22e74f0042d3b5ebf6430391",
+    "results/mass_boundary474/targets.csv": "b4827d4def7695d7ec71857fa91375bb337859323d25d14e49b43fdfc7378b27",
+    "results/mass_boundary474/vetting_decisions.csv": "503bf90f25ef5cf2ecbb433b8eb1b9a6e202d3f6496d760fc5ca554d408ce178",
+    "results/coverage_extension_20261207/targets.csv": "a27219872bf8e085f2efc60db2b8dc316dbad8bdfab1a9e600033e2d689ec688",
+    "results/coverage_extension_20261207/vetting_decisions.csv": "22908ecef26fbb8d4a6bccb6f87a2e514b6609e18de2c6d9588e2dc18cf35354",
+    "results/compact_pilot_20261207/targets.csv": "3ba25a12fa0c9d92696ad7afb5088beba9f9100bf832913e48803ca247084f60",
+    "results/compact_pilot_20261207/vetting_decisions.csv": "7b05fb8317dd6524ea12a49bd9fd0ba511e03bf9a9d5ed5457e56b93fc5a62e1",
+    "results/compact_remaining_20261210/targets.csv": "9ffedf3f561ed9141aa69f693d622058b04de32c26d44500fc0e336f365c2ba3",
+    "results/compact_remaining_20261210/vetting_decisions.csv": "f55a44aa7098fef9346ef7b1b81017b0b98672a7149a187d39130f78b1b39265",
+    "results/pilot_completion/pulse_events.csv": "bb3d0bfcca5b2b6c27d405ab413beb54f03fc918bf6c2e62a09dc94faca80d1d",
+    "results/remaining231/pulse_events.csv": "73af4956e2d7de54ede396b6217b62953f84055764791e329a6aaf87588ff2d1",
+    "results/full_sample/pulse_events.csv": "c7bbaa759f5ba00f21c70dd31e947da4ee2bad8b7fb84a29767edd9803bb1150",
+    "results/mass_boundary474/pulse_events.csv": "75f3870c0bdf86f97a105a206624cfc6ddf2a2536b0a76c97119750ec768ef2a",
+    "results/coverage_extension_20261207/pulse_events.csv": "ada6e1a8cf98c333f3b681fd1388d7faf4ef2318b6619c1dec34e8086c2a95bb",
+    "results/compact_pilot_20261207/pulse_events.csv": "1ce5c90dc5cc493f9747ec76f15576f30b7b21fce1a7ce96d490500f654c917c",
+    "results/compact_remaining_20261210/screen007/single_metrics.csv": "d9362f575ae9d0607c97a93fcbb63d25a1426ce9306c461f49f0590fb54dfa06",
+    "mceg/evidence/20261210/parent_search_vetting_007.json": "beb76e3950614c1b71bcdeb2486724aa08223eb4cde671d3070962f416ea5f6b",
+    "results/selection12_single_review_20261212/sectors.csv": "719dfec2a05a046f6959bf3765ace5688bafba9a2dd7a1bb748d6b03151903c3",
+    "results/selection12_single_review_20261212/stars.csv": "2ab4f4c21a8209fcfd7658a4c9ef7f2c1606b7168f1b10968384467d390ab2ff",
+    "results/selection12_single_review_20261212/photometry.csv": "40680e82097f5da1df02e74087aefc079a931c350bb6cc73bf871710b54c7a0b",
+    "results/selection12_single_review_20261212/cycles.csv": "63c3cf04dae7666a3e655f8756f8991ad50eedff8b5d2fc6a55cd98b484f7c1d",
+    "results/selection12_single_review_20261212/pairs.csv": "53fb5d9473daa0f5ca48320b6e88d61cd67d6160cebd36f48583461252359989",
+    "results/selection12_single_review_20261212/images.csv": "a38a9faa32e917aa4a5fff244d5b59746c2f442b7776b08601522c2a3e6ed548",
+    "results/selection12_single_review_20261212/controls.csv": "411d61881893c8ef3e33f73af39956242d8ed812227422f9116312a0725deefb",
+    "results/selection12_single_review_20261212/image_errors.json": "8fc9c895a95d0ec62bf013a787b8478939daa0895656cf61e5c1e3eb1829008f"
+  },
+  "script_sha256": {
+    "scripts/search/selection12_single_catalog.py": "36fe8a0f19b33ddb170255fd2ee3629f39b07fca3b468101577742fec79675d9",
+    "scripts/search/selection12_single_figures.py": "3432e4a71cd7517ff0b9be02bc46a9382b0552a860b6e69e30d46bdaec969581",
+    "scripts/search/selection12_single_frames.py": "b4088747918f3e1d632dad686a9d7b41f71beebddd4d2484e50972e968420b0d",
+    "scripts/search/selection12_single_images.py": "166523819edf9b91093004f9f9a3038622a963e634c11d12cc26c2db34bd1f71",
+    "scripts/search/selection12_single_metrics.py": "216f2299bc010c8a566c2ce8383ca22d88f7dff4f1bf2744b73968fc2ac6ee1c",
+    "scripts/search/selection12_single_notes.csv": "b607da05f47c2c2b599064917abc046daeed756772ec83135dc6b8f3111a86f7",
+    "scripts/search/selection12_single_repeat.py": "2fd0f2ca7afcd10e62b90afd5e01510634a97e5fb1aa9b5307b6468ff3cf6766",
+    "scripts/search/selection12_single_tracks.csv": "eac0a8c3cce7164669131d986d1a50ff8daa40108b58661a4ac6202357700ae7",
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/pixels/pixel_vet.py": "7bb811a22b21d23b93f2c54544c2339424b07d96805cdc39b6278a4ddcbf14bf",
+    "scripts/search/selection3_review.py": "6f7b71232f6d5b3e938e25fbd221d0ae038461b76b8b915c3cc1c00be6285c9b",
+    "scripts/search/rank_candidates.py": "93f6000fd5cf1c9adbe3ad88a727c8c31890bec9b9c6e52e9f939ee20d288750",
+    "scripts/search/expand_compact.py": "050bdee4bd570728aae344b06e4948da2d9ef0428e2d355a41c9d618a1df1b9b"
+  },
+  "catalog_sha256": {
+    "catalogs/selection12_singles/README.md": "80c7cdf2a4975c98d3dfc918100fc35a828dc53ec4e178e284268f4df903b4c0",
+    "catalogs/selection12_singles/S1_atlas_1.pdf": "b954cbc3c0065e4eafabaf01d9e3c0b6642827b3913555da98a9a9bfb5be0c2a",
+    "catalogs/selection12_singles/S1_atlas_2.pdf": "30e9f1ce325f5a093d43dbbd9f7d3952eaf9f6f908363c6b89471107d1813d76",
+    "catalogs/selection12_singles/S1_atlas_3.pdf": "43e81e429e1dd6ab665acb4d321b7fd6d29774cdb9b3ba2c08195ca3021d50cc",
+    "catalogs/selection12_singles/S1_atlas_4.pdf": "2b0d029d915a3424445af9d6a4572eab15f962bd1c22f57e4c7fea4310532b5b",
+    "catalogs/selection12_singles/S1_atlas_5.pdf": "05bdb3b3b5927bca0d51a66b680a776e0dd0e0350b78f6d85b64dcb34d1ce14f",
+    "catalogs/selection12_singles/S1_atlas_6.pdf": "8d2142d9ac9fb176d7770764a5a43c44cbb9042ac10fc9d91fadc5d5d5e31a2d",
+    "catalogs/selection12_singles/S1_false_positives.csv": "475b8efeaa445b26a695cfda8da2422a0e85ed7dcc961e87c4b096aef32f6257",
+    "catalogs/selection12_singles/S2_atlas_1.pdf": "cab87ec0ef39c0e4b6043f48ce4ac257649db6a6be7b9d76f5564cb22e652c1e",
+    "catalogs/selection12_singles/S2_false_positives.csv": "9c4d663898865085048b44ae36e04f43075b686968c03a92baa18db5164ed2da",
+    "catalogs/selection12_singles/dip_check.csv": "4710667aacdd59118637d03d5a365332a73ec905caa45e950fd8e3d0a880aa06",
+    "catalogs/selection12_singles/false_positives.csv": "bd6d0e7c6aa56bd3cc78dc14e96b5bf6fd9acf48307fb93a90fe6873016fb849",
+    "catalogs/selection12_singles/pairs.csv": "53fb5d9473daa0f5ca48320b6e88d61cd67d6160cebd36f48583461252359989",
+    "catalogs/selection12_singles/patterns.pdf": "e5c8ab6845bde147f0f3787feb9a04700ea885f666695616a6bbe03ac56a35eb",
+    "catalogs/selection12_singles/previous.pdf": "d8bf6d4afecfc9766366efffc2f857d93006e6fd8a245e7c6b3f7e966b4bc86c",
+    "catalogs/selection12_singles/repeat_check.csv": "03f76c14d8efe61f6ed94b2ad1bfe275f8e393c3c2b0910da917061d1104f9a1",
+    "catalogs/selection12_singles/repeat_check.pdf": "6f8e3b20fa326455a9e1721088772c2e873456a199bc09504cff7c3b4d1e6859",
+    "catalogs/selection12_singles/review.csv": "ed62e115ec48ce4716eac23ce9fad83bffdf97ae2abc31dd2b03fdb6462a7bd0",
+    "catalogs/selection12_singles/review.fits": "04cb13b58e5ef3dc6118ac00dcbdca9c108f52058cbc6efa46c666472db76d72",
+    "catalogs/selection12_singles/short_check.csv": "db4c061c4ab48198b1e49e671d57a2203cf02bfb991e7ee3d723952d8dad70c5"
+  }
+}

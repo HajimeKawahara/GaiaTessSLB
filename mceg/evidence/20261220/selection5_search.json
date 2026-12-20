@@ -1,0 +1,234 @@
+{
+  "record_type": "Selection 5 faint extension search",
+  "recorded_utc": "2026-12-20T05:02:07.029366+00:00",
+  "batch": "selection5_search_20261219",
+  "published": false,
+  "report": "results/selection5_search_20261219/report.md",
+  "selection": "13 <= G < 14, Selections 1 to 3. Exclude the union of all four previous source lists.",
+  "initial_gaia_sources": 117104,
+  "channels_including_overlap": {
+    "1": 17138,
+    "2": 1700,
+    "3": 292
+  },
+  "coverage": {
+    "sources": 18765,
+    "with_photometry": 18464,
+    "no_coverage": 235,
+    "no_usable_data": 66,
+    "requested": 124650,
+    "searched": 118074,
+    "unavailable": 6576,
+    "singles": 26684,
+    "periodic": 684
+  },
+  "status": "All requests resolved. Missing data and open events remain distinct from nondetections.",
+  "primary_review": {
+    "periodic": 12,
+    "single": 220
+  },
+  "cross_checked_review": {
+    "singles": {
+      "sha256": "7912c2f773b377827a7d2cda01a054b382273df1b6d501620900e866eebbb82b",
+      "dispositions": {
+        "FP": 136,
+        "likely_FP": 66,
+        "unresolved": 18
+      }
+    },
+    "periodic": {
+      "sha256": "d86a5c908b5fb09d12931ee71b70770a1f4c5f206591715aa03b9c5efdedaa4a",
+      "dispositions": {
+        "unresolved": 3,
+        "Variable": 6,
+        "SLC": 2,
+        "Hold": 1
+      }
+    },
+    "alternate_orbits": {
+      "sha256": "d73e3cc72ca2ae27739dc9398ad653035be2a7e2d2d6045998e8c276173ae8ff",
+      "dispositions": {
+        "likely_FP": 3,
+        "MOVE": 2,
+        "SLC": 2,
+        "unresolved": 1
+      }
+    }
+  },
+  "candidates": [
+    {
+      "tic_id": "52869343",
+      "source_id": "5583084926455785728",
+      "status": "SLC",
+      "channels": "2",
+      "g_mag": "13.080231",
+      "search_period_days": 16.61875157533705,
+      "reference_period_days": 16.61875157533705,
+      "period_basis": "TESS",
+      "aperture_pixels": 1.1,
+      "positive_windows": 9,
+      "measured_windows": 11,
+      "height_ppm": 1046.7995859597067,
+      "formal_error_ppm": 193.11832137708075,
+      "opposite_windows": 12,
+      "opposite_signed_ppm": 410.6009787106569,
+      "opposite_error_ppm": 207.97201488637643,
+      "plot": "followup/5583084926455785728/candidate.pdf",
+      "also_reported": "https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates"
+    },
+    {
+      "tic_id": "63082902",
+      "source_id": "668547707285277440",
+      "status": "SLC",
+      "channels": "2|3",
+      "g_mag": "13.032157",
+      "search_period_days": 10.298992133229582,
+      "reference_period_days": 10.29862,
+      "period_basis": "Motherway et al. 2026",
+      "aperture_pixels": 1.1,
+      "positive_windows": 8,
+      "measured_windows": 8,
+      "height_ppm": 1751.0439688607037,
+      "formal_error_ppm": 276.45224942444923,
+      "opposite_windows": 11,
+      "opposite_signed_ppm": -3547.4800257592733,
+      "opposite_error_ppm": 233.70790396279756,
+      "plot": "followup/668547707285277440/clean/candidate.pdf",
+      "also_reported": "https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates"
+    }
+  ],
+  "scope": "Exploratory aperture fits. Separate candidate studies are archived under mceg/evidence/20261220. Both systems also appear in the SkyDex search of overlapping TESS data.",
+  "injection": [
+    {
+      "g": [
+        12,
+        13
+      ],
+      "n": 150,
+      "counts": {
+        "score_1000": 0,
+        "score_3000": 57,
+        "score_5000": 99
+      },
+      "median_noise_ppm": 1387.4497306242397,
+      "scope": "One injected 0.5-day pulse per amplitude per WD-channel source after detrending. Random covered sector and time without a pre-existing score >=6. Recovery requires score >=6 within 0.25 d. Conditional diagnostic only."
+    },
+    {
+      "g": [
+        13,
+        13.5
+      ],
+      "n": 150,
+      "counts": {
+        "score_1000": 0,
+        "score_3000": 22,
+        "score_5000": 69
+      },
+      "median_noise_ppm": 2089.522230386803,
+      "scope": "One injected 0.5-day pulse per amplitude per WD-channel source after detrending. Random covered sector and time without a pre-existing score >=6. Recovery requires score >=6 within 0.25 d. Conditional diagnostic only."
+    },
+    {
+      "g": [
+        13.5,
+        14
+      ],
+      "n": 150,
+      "counts": {
+        "score_1000": 0,
+        "score_3000": 3,
+        "score_5000": 35
+      },
+      "median_noise_ppm": 3190.779757832427,
+      "scope": "One injected 0.5-day pulse per amplitude per WD-channel source after detrending. Random covered sector and time without a pre-existing score >=6. Recovery requires score >=6 within 0.25 d. Conditional diagnostic only."
+    }
+  ],
+  "sha256": {
+    "results/selection5_search_20261219/report.md": "eb0f593f2a42524b542a1274c80b4126e8ce06f5d51d1e625b038788492b6575",
+    "results/selection5_search_20261219/summary.json": "9a2f55af46d60bdf47484d109e67cf31cac0480d04f88f930c60ddcc1db2e96a",
+    "results/selection5_search_20261219/queries.json": "2055fc0e5bf061091ed8262a39c0eadebca5ba89963f829186f5b0a7821abb2f",
+    "results/selection5_search_20261219/inventory.json": "b1cd08e228183903a6d082b98c01b47b4470d9d1973cc31f093e310d2489ac08",
+    "results/selection5_search_20261219/selection.json": "c576f0ddd9fafb94019c39fbe2c5379bb1cc992655263a80b84ed1db3ec450f3",
+    "results/selection5_search_20261219/targets.csv": "ef29c9bcfc8ad68c1f477ed161c786459e6e65128cd1d6608410dfb39aa5408c",
+    "results/selection5_search_20261219/hypotheses.csv": "be626dc03361a55e394e9b987d19bbbb8639c462b2ebf327b0baaca3d460009b",
+    "results/selection5_search_20261219/run_manifest.json": "fb23985426da8e0bcb7a7c397f05e929a87218c2093fad2c1b20e43a5cda9a95",
+    "results/selection5_search_20261219/progress.json": "7c54a0757bbcc1e716181f0b90c38b46b100f5027117604f598d8f821dcb1d97",
+    "results/selection5_search_20261219/primary_coverage.csv": "d04df2686f5a932eda11ace7228c29430d9fecec00bdf1ca21b459e98c6f0d00",
+    "results/selection5_search_20261219/final_coverage.csv": "bef32e984244e6f1367aa14f9a59be3c2d459a60f812162cf08ffa490c3bac01",
+    "results/selection5_search_20261219/screen/coverage.csv": "cdec71344c00fb57a7447d384c6eadb1e1d355d8730bd78ce756800d61e4352b",
+    "results/selection5_search_20261219/screen/triggers.csv": "d584779d197ca492342d6a3d208e15f0b151a69d4c5f9999ce9c370f9634652f",
+    "results/selection5_search_20261219/screen/priority.csv": "c00bb7e04e1a630512af38a59d3948270e150807ff5872a19c2c6dd646f08f56",
+    "results/selection5_search_20261219/screen/supplement.csv": "6140679c15e10802e5d5f00ce758988567b4a1fc30c54dc100a9e4e1cb7f0c67",
+    "results/selection5_search_20261219/screen/summary.json": "53b821d09def3d2ee0fbbe0f696ef6169bbf7cd7bbaa0c52e729af1a46f059bf",
+    "results/selection5_search_20261219/checks/summary.json": "57b68c73d67b5c20675bce1c014b8bc839ff456e52ae8ddd7a714ae0da1ecdc7",
+    "results/selection5_search_20261219/checks/priority_checks.csv": "d2f70de1ac67a4d62b319505bbeea0a537eb226e00de87ed839db08300683683",
+    "results/selection5_search_20261219/checks/supplement.csv": "1cc65339bc21497125e958c4448c34ac649ce71ee031d8f216e20015b7da706d",
+    "results/selection5_search_20261219/checks/coherence.csv": "99784b73b1f10faa3896caf7b3973884b218669eec7b5f26ada8b789db411b79",
+    "results/selection5_search_20261219/checks/sector_diagnostic.json": "62c73e2c537b736de6df31e948b28cea55f96426bd4228d3568593665e6b94ee",
+    "results/selection5_search_20261219/checks/period_grid.csv": "39154a298bd69973c7268004a95e8d7a043cdf945a2de551df0c60e08ab846ae",
+    "results/selection5_search_20261219/checks/frames.csv": "d1dde28a2ad5a67f37d19342806077c6662b390478c6a0a28b7316cffe145b82",
+    "results/selection5_search_20261219/checks/controls.csv": "15e1529dfe2c9fcd15f5cb915d9e0d69bd9d5abd4b3a37e8be0cf68935379f94",
+    "results/selection5_search_20261219/alternatives/coverage.csv": "454defb5dc4044cd51f68a911ada6245b3732474554e875c1614c0d099f52079",
+    "results/selection5_search_20261219/alternatives/priority.csv": "da87c7e5d97cb99a361a78f349922b065988f8ccd139663143befec9d292554c",
+    "results/selection5_search_20261219/late/coverage.csv": "ce65c294522694c8e795e89a13d9934cb45dd5347756fb54c26b4b44a3017d30",
+    "results/selection5_search_20261219/late/triggers.csv": "14091c4cb63e25b19e8ef10c62a6b1f71165b489819743ad73d5c32076e06ecb",
+    "results/selection5_search_20261219/aperture_review/summary.csv": "f9e7a66da98b4e827b7767535bd929eded34a75759a4c5da5e1f9709446bb77f",
+    "results/selection5_search_20261219/followup/epoch_summary.csv": "473df6801141877675348b6648911b6b0b5288995e29bcbb6b02c4fb65e80ed0",
+    "results/selection5_search_20261219/followup/candidates.csv": "0df9f44a6709d938be9b318cecc1108ff3fe8c6fadadc93f01d64fb2d21e5652",
+    "results/selection5_search_20261219/exploration_final.log": "7a03cbba409df0ff9019c0ff9b2e97440d40c9d8afb0ee4340f13ea69ba5401d",
+    "results/selection5_search_20261219/injection/bin0.csv": "dc3626fba766da9935b2a7bdf166994a655d641a8510b8b643b49f825516df28",
+    "results/selection5_search_20261219/injection/bin0.json": "920ee5ad70d5415725ab6d119e49505114c8eb2c42729bb5b8b6598af8f5e477",
+    "results/selection5_search_20261219/injection/bin1.csv": "0bdee7c5c14d1323aa61adf77f5a688aa6cde4a861f9a64ce88e4fb2b720ce6a",
+    "results/selection5_search_20261219/injection/bin1.json": "9c0a397535718fe03ba77dfb98cc93da9b8594f87c29d38bdf8c3d2dd6bab9c1",
+    "results/selection5_search_20261219/injection/bin2.csv": "f839895d45f73f0cd53898a2bc2add47d5bdd5a62bf0ffe01ea48935a7148c0b",
+    "results/selection5_search_20261219/injection/bin2.json": "040540efff63a56a73f4fcb8f4e809708802fb6c7f1cad9e51be0f8378bdf3a2",
+    "results/selection5_search_20261219/followup/2990820753114319872/rv_phase_check.json": "446188bac088318a0dc66e18e2217d697337ec57098616fd84c6a565ab9bf879",
+    "results/selection5_search_20261219/followup/668547707285277440/rv_phase_check.json": "4c9e73e77d0d0e138fa6eb83c782e2e31a00376d60babf3563c1b83d730ea479",
+    "results/selection5_search_20261219/followup/5482986934049276928/rv_phase_check.json": "b31fab71d45ed89f427db78986d3d827da47f1cef61cf94fd9ec60a895558f3f",
+    "results/selection5_search_20261219/followup/5330584348883622912/rv_phase_check.json": "25e7b9f9ec47b11ab58d54f21bce0bc95283d8d9688bd5bfcf13a37f72916e55",
+    "results/selection5_search_20261219/followup/5258920517453287296/rv_phase_check.json": "d15642f2cc260faf928d1a1f735da248347851da2da28acc7b70b17029955afb",
+    "results/selection5_search_20261219/followup/5583084926455785728/rv_phase_check.json": "638aa96b800a463c7b4dc3d08827d8e679d99ee5959fae869ef250549dbdf931",
+    "results/selection5_search_20261219/followup/1000841011921111808/rv_phase_check.json": "8545d08b94e0ec5be993391bb0c6ec1951a2d933e3aa782faca35ed3d3181fdb",
+    "results/selection5_search_20261219/followup/1863839510958862976/rv_phase_check.json": "c0074bc37bd47bf561aeb9854cee66704aaa0a6f48537a295f72c4dab485baa2",
+    "results/selection5_search_20261219/followup/5895203360981005824/rv_phase_check.json": "c5468a9b5d5f0ab176a1442b2ee55ca2e481d220de3db1d78c41d32e6a72380f",
+    "results/selection5_search_20261219/followup/2428245939313109248/rv_phase_check.json": "41d6d0f9f6cb6444609d971592fe9f7ad6826910e1fa11ca36d744b97b556b6e",
+    "results/selection5_search_20261219/followup/2073222877489504896/rv_phase_check.json": "6b37b80e452cdd45b73a133e4284ea53eff8cebcf24cfc41477c617e3a2f6535",
+    "results/selection5_search_20261219/followup/2990820753114319872/epoch_rv.request.json": "3e50085eba1f2bf218dbb40e50924bba2dfc473a11a847b9251b5ef22fbfc9a3",
+    "results/selection5_search_20261219/followup/668547707285277440/epoch_rv.request.json": "a0074edf8951677ce3cbd05969e13085fe79003a9cdb960d7853f557ff0aaf9e",
+    "results/selection5_search_20261219/followup/5482986934049276928/epoch_rv.request.json": "2187ce9ce024a4c0a0514508c6f4d32120462374a6b8528c0550842fbf34a74f",
+    "results/selection5_search_20261219/followup/5330584348883622912/epoch_rv.request.json": "3ebefb886a9583787be30bc21857b9271165473bad5f84f078e2b1b22761ff7f",
+    "results/selection5_search_20261219/followup/5258920517453287296/epoch_rv.request.json": "9c0173e3cf63e057addb8d3abcc95593f0be1525bdbc4cecbbd761a74edc0a8f",
+    "results/selection5_search_20261219/followup/5583084926455785728/epoch_rv.request.json": "47e608283f74cf9886c7f8c62d281041891799ac89e9c903b09eefcf88edbed3",
+    "results/selection5_search_20261219/followup/5583084926455785728/epoch_astrometry.request.json": "3363a8afda180fb0121876d782254bdd7a27d4592af733df587c22536ad65c95",
+    "results/selection5_search_20261219/followup/1000841011921111808/epoch_rv.request.json": "f315b9b08255040adfd3486388ac8220a0c639fb0c4f6c3328ddb4abaf89eebc",
+    "results/selection5_search_20261219/followup/1863839510958862976/epoch_rv.request.json": "8b41729ad8d1869789d0bcdb385976235e1bafb060a1e06560c0245cf4f1d1f3",
+    "results/selection5_search_20261219/followup/5795606707192913536/epoch_rv.request.json": "f2c48eba26d6f5813ba39cc0951a76219516d0481fd3ca89cd42bdbe2c4afc67",
+    "results/selection5_search_20261219/followup/5895203360981005824/epoch_rv.request.json": "56e45a70c7ff1ccb8e41f9407c4da7484a27d78e59b124a4f9c9475786ccaa9f",
+    "results/selection5_search_20261219/followup/2428245939313109248/epoch_rv.request.json": "023d7de0624a7310e377b5fa52740a1d8b4f09aa06defe08bcaf102c6d9afcb3",
+    "results/selection5_search_20261219/followup/2073222877489504896/epoch_rv.request.json": "015007ba568e6651af5f984af22246086bd48e03201a6581723fbaa762d726d6",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/diagnostics.json": "446c14ff4a6b14cd1dd2129254b36f4c0ae92b8f2695bfcd40aca8a49a8cb25a",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/pulse.csv": "1e63b8be5e66204fcece9ffd19a8438424b453edc187fbb5818647f06d582617",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/candidate.pdf": "8772f7d5fec1b1f27741d00f96012d94472100e1c5befff00160e5502d265c63",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/sky_stack.npz": "a429619652506a706efecf14a78529ae5cfa1f2d7515a035542d8ac7466a114b",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/candidate.png": "c77677270dfd5834a42f989de74590743fa32d06f8121ac8a60c92bd115c1789",
+    "results/selection5_search_20261219/followup/668547707285277440/clean/occultation.csv": "88b9d952459e0f8ffca6e0f3d00319f588a7cab5731705cfb2929c55aaef78f6",
+    "results/selection5_search_20261219/followup/5795606707192913536/single.json": "49d9ef4df1da0ee874fe47e0eebacf1509b998037928afe49050df38fe582ef7",
+    "results/selection5_search_20261219/followup/5795606707192913536/single.pdf": "e017f34b3413e592b5e9c8341b2b4628fb363365fdc7b209337f7ae5e3132684",
+    "results/selection5_search_20261219/followup/5583084926455785728/diagnostics.json": "19e86f5c469ba2f8fc092606b54723472c17901a056ad6ffd6015c676699933f",
+    "results/selection5_search_20261219/followup/5583084926455785728/candidate.pdf": "8246264c250c6136433f563a56aa91a811f8eb5c25281f59241fa42100dcc3a4",
+    "results/selection5_search_20261219/followup/5583084926455785728/localization.json": "b0fb73851ba323853e552e4975d291b070e60e9377522b83db5e852e380838d2",
+    "results/selection5_search_20261219/followup/5583084926455785728/cycles.csv": "456e54cf2408892ed6fc7c6b9702d2df871e52e6a8725ac27823ba8612b7aa03",
+    "scripts/search/selection5_fetch.py": "077718a95f52d3f48f1b27b19bb5db4a39ef83c124c6f3cbc9e7bba26d9afcd6",
+    "scripts/search/selection5_prepare.py": "d175b05f58f25a53792b831a0ebde6916424227625761d39881455b0f6e2389f",
+    "scripts/search/selection5_run.py": "4f9b51b10542f16f8acdd45161b38706d65c816dea8d16124d11ab411d780a6a",
+    "scripts/search/selection5_alternatives.py": "41388b0dece4b368af04b64dc1f0dc1ea2077143a5ec0ee45af41f422ae41f1a",
+    "scripts/search/selection5_eclipsing.py": "9a08c1b7574734ab545de4b70caab3106d6e3826b282b63db91802494aac7d98",
+    "scripts/search/selection5_inject.py": "cf03ff5068ae154e52d24edd45385c008be118dbcf26d796bdd91e8211857765",
+    "scripts/search/selection5_localization.py": "4cfee2c5fe2d2cd06736e66f3a268f81de459bf4c4aa51e893ca313cb7faf452",
+    "scripts/search/selection5_repeat.py": "a54e71ce3a2430c664e57265644f388dd07231fb53fff307d832d46227a58f04",
+    "scripts/search/selection5_retry.py": "df7eba255c063397258f059fcb3876066cc53b9b3165cd50782261da47b1e0a6",
+    "scripts/search/selection5_single.py": "fda3215a1f9b725671b0fe0e542fc459e6d73e2f4d50afd31750a17a026bb00b",
+    "scripts/search/selection5_summary.py": "4284e70eb0530df56c2abe659c2a99a19718eb26f68e90e2014910e5a9f429c7",
+    "scripts/search/selection5_velocity.py": "b61cd3f45e58898833cf9f3666b9da9354f6a7d701ffc27c183bfaeb5e27cda5",
+    "mceg/evidence/20261220/tic63082902/pixels/asteroid.json": "90fadbffe85e54fca99e1e93f673f9c0edf1c59bdcf7d69074339703d09fb7cb"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "selection": 5,
+  "status": "Catalog v0.4.1",
+  "date": "2026-12-20",
+  "recorded_utc": "2026-12-20T05:33:45.661488+00:00",
+  "scope": "Periodic trigger assessment for Selection 5. Local catalog extension preserving all previous decisions.",
+  "parents": {
+    "20261220/pulse_catalog.json": "bb6d1bad59b5a9988551a531a47130f87d08def0c950a8ce9677679ede8987be",
+    "20261220/selection5_review.json": "e76dc47807ad1fa80a77fe295723407a58fbdb2ed0a9874bed8e68a55d5fa9b8",
+    "20261220/selection5_search.json": "a27dcf275e1589a407c9c5f26e7b379b81e4825dca8319ea717920dbce80e73c"
+  },
+  "review_complete": true,
+  "primary": 684,
+  "previous": {
+    "unresolved": 3,
+    "Variable": 6,
+    "SLC": 2,
+    "Hold": 1
+  },
+  "additional": 672,
+  "additional_alternatives": 3,
+  "alternatives": 5,
+  "new_candidates": [],
+  "candidates": {
+    "52869343": "5583084926455785728",
+    "63082902": "668547707285277440"
+  },
+  "primary_screen": {
+    "weak": 411,
+    "coverage": 162,
+    "dominant": 31,
+    "timing": 49,
+    "scale": 12,
+    "geometry": 7
+  },
+  "predicted_screen": {
+    "weak": 470,
+    "coverage": 142,
+    "timing": 32,
+    "dominant": 20,
+    "scale": 5,
+    "geometry": 3
+  },
+  "repeats": 21,
+  "repeat_screen": {
+    "timing": 17,
+    "geometry": 3,
+    "scale": 1
+  },
+  "morphology": {
+    "D": 59,
+    "P": 80,
+    "X": 28,
+    "U": 151,
+    "M": 251,
+    "E": 76,
+    "O": 27
+  },
+  "limited_cycles": {
+    "0": 41,
+    "1": 63,
+    "2": 58
+  },
+  "scale_without_height_match": 12,
+  "sectors": 4250,
+  "search_fits": 12405,
+  "predicted_fits": 13272,
+  "grid_refined": 8,
+  "comparison_phases_available": 534,
+  "sap_available": 587,
+  "detail_checks": 49,
+  "velocities": {
+    "requested": 39,
+    "valid_epochs": 1242,
+    "sb1_restarts": 37,
+    "fixed_orbit": 2,
+    "errors": [],
+    "initial_nonconvergence": [
+      "183492760",
+      "342476241"
+    ]
+  },
+  "screen_rules": {
+    "min_cycles": 3,
+    "min_combined_snr": 4,
+    "min_remaining_snr": 3,
+    "condition": "One detached transiting draw covers every fitted center at the same width.",
+    "width_ratio_open": [
+      0.4,
+      2.2
+    ],
+    "height_condition": "1.5 * point height > mean - 2 formal errors",
+    "widths": [
+      "search",
+      "predicted"
+    ],
+    "labels": {
+      "coverage": "Fewer than three measurable cycles",
+      "weak": "Combined S/N below four",
+      "dominant": "S/N below three after removing the strongest cycle",
+      "timing": "No shared timing or transit match",
+      "geometry": "No shared transit match despite timing overlap",
+      "scale": "Incompatible width or amplitude on shared transits",
+      "compatible": "Passes the exploratory screen"
+    }
+  },
+  "limitations": [
+    "Formal errors omit correlated noise and trial corrections.",
+    "Finite orbit draws give a compatibility test without calibrated completeness.",
+    "Alternate hypotheses reuse exposures. Only periodic triggers enter this extension.",
+    "Survey statistics include Sector 46 for TIC 63082902. The joint fit excludes the asteroid crossing."
+  ],
+  "identification": {
+    "state": "incomplete",
+    "reason": "Candidate identities and the origin of many variable or poorly sampled peaks remain uncertain.",
+    "next_review": "Revisit with additional conjunction coverage, improved orbital solutions or independent photometry."
+  },
+  "singles_added": 0,
+  "inputs": {
+    "results/selection5_search_20261219/screen/triggers.csv": "d584779d197ca492342d6a3d208e15f0b151a69d4c5f9999ce9c370f9634652f",
+    "results/selection5_search_20261219/late/triggers.csv": "14091c4cb63e25b19e8ef10c62a6b1f71165b489819743ad73d5c32076e06ecb",
+    "results/selection5_search_20261219/checks/period_grid.csv": "39154a298bd69973c7268004a95e8d7a043cdf945a2de551df0c60e08ab846ae",
+    "results/selection5_search_20261219/alternatives/triggers.csv": "27ed623065de2136b26f2d218e59d7cb24d6ae508f496b3e5c3145902e820d67",
+    "results/selection5_search_20261219/queries.json": "2055fc0e5bf061091ed8262a39c0eadebca5ba89963f829186f5b0a7821abb2f",
+    "catalogs/selection5/coverage.csv": "bef32e984244e6f1367aa14f9a59be3c2d459a60f812162cf08ffa490c3bac01",
+    "catalogs/selection5/periodic.csv": "d86a5c908b5fb09d12931ee71b70770a1f4c5f206591715aa03b9c5efdedaa4a",
+    "catalogs/selection5/alternate_orbits.csv": "d73e3cc72ca2ae27739dc9398ad653035be2a7e2d2d6045998e8c276173ae8ff",
+    "scripts/search/selection5_periodic.py": "761918d465b729bf35e84f7ec20d63004213e4f3cf4265d94e1269263ca1099a",
+    "scripts/search/selection5_periodic_visual.csv": "18da168a41a502ef6194166b9ece7d668a72c019ac1dea81dde377e477222eb5",
+    "catalogs/selection5/periodic_review/README.md": "af648e3300037f18720f3823311ee11796c7c31a6a6cfc27e296b160b49e712d",
+    "scripts/search/test_selection5_periodic.py": "aff85a394f6a1970cf67632b675306c0a1a66549141d238f6cdd588e4e76bbf1",
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/search/selection4_epoch.py": "eb0d04df24607a1c179332a2b4d6d4c992f697a9d11a402d094114feaed8a500",
+    "scripts/search/selection3_review.py": "6f7b71232f6d5b3e938e25fbd221d0ae038461b76b8b915c3cc1c00be6285c9b",
+    "scripts/search/search_compact.py": "0e95512167fd2dc3606eb172d6ed63a70029ad7c0de77bdb0241de2e5deb5a13",
+    "scripts/fitting/fetch_candidate_epochs.py": "9754f6293681eb887555c9eb70bb47bb0811561d2e4db3cee5d27efe7f747e6a",
+    "results/selection5_periodic_20261220/inputs.json": "26719ad8d36e6c98e89151e831590832746fba7a0f06f6b1cd8ee8d41735e86e"
+  },
+  "outputs": {
+    "all.csv": "5f143788a4fd3125f87f6a88bcd83c13c22c782ae2e7ffeb2df5fe9ff745ab53",
+    "alternatives.csv": "44f8dc89b39f0e3bf46366a39e47d72fcf5e87e9ad92eac67782f45551d5195f",
+    "cycles.csv": "1e40a9609b9758cc70a22a0630589d1bca70d244aae81ee3fe50ec84e08c2203",
+    "atlas.pdf": "5160895439b377dc70c89d3103fffbe41c86c5485dd59099df70392184c65d20"
+  },
+  "cycle_rows": 26258
+}

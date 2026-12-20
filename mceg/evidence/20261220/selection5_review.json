@@ -1,0 +1,669 @@
+{
+  "selection": 5,
+  "batch": "selection5_search_20261219",
+  "date": "2026-12-20",
+  "search": {
+    "updated_utc": "2026-12-20T04:41:23.950579+00:00",
+    "batch": "selection5_search_20261219",
+    "stage": "search_passes_finished",
+    "attempt": 5,
+    "targets": 18765,
+    "attempted": 18765,
+    "resolved_targets": 18759,
+    "pending_targets": 6,
+    "attempted_unresolved": 6,
+    "resolved_with_photometry": 18458,
+    "resolved_without_photometry": 301,
+    "searched_target_sectors": 118050,
+    "unavailable_target_sectors": 6574,
+    "single_triggers": 26683,
+    "periodic_triggers": 684,
+    "capped_periodic_grids": 8,
+    "search_complete": false,
+    "vetting_complete": false,
+    "scope": "Counts use target checkpoints. Unresolved queries and missing sectors are not nondetections."
+  },
+  "screen": {
+    "recorded_utc": "2026-12-20T04:45:00.431738+00:00",
+    "targets": 18765,
+    "processed": 18765,
+    "automated_diagnostics_complete": true,
+    "full_photometry_execution": false,
+    "errors": {},
+    "thresholds": {
+      "single_score": 6.0,
+      "periodic_snr": 6.0,
+      "local_snr": 4.0,
+      "timing_fraction": 0.01,
+      "repeat_cycles": 3,
+      "positive_fit_fraction": 0.8,
+      "repeat_chi2_per_dof": 3.0,
+      "shape_rms_sigma": 3.0,
+      "duration_ratio_min": 0.4,
+      "duration_ratio_max": 2.2,
+      "amplitude_ratio_max": 8.0
+    },
+    "triggers": 27367,
+    "singles": 26683,
+    "periodic": 684,
+    "high_singles": 194,
+    "high_periodic": 11,
+    "high_repeat_with_rv": 1,
+    "scientific_vetting_complete": false,
+    "scope": "Formal triggers and review priorities only. A high score is not an SLB identification."
+  },
+  "reconciliation": {
+    "totals": {
+      "with_photometry": 18464,
+      "without_photometry": 301,
+      "sectors": 118074,
+      "singles": 26684,
+      "periodic": 684
+    },
+    "retries": [
+      {
+        "source_id": "5254261680567867520",
+        "tic_id": "390672214",
+        "complete": true,
+        "searched": 8,
+        "error": null,
+        "short": [
+          11,
+          63
+        ],
+        "priority": [],
+        "supplement": [],
+        "replaced": [
+          11,
+          63
+        ],
+        "singles": 1,
+        "periodic": 0,
+        "previous_sectors": 6,
+        "previous_singles": 1,
+        "target_sha256": "e65df71e2deca225c01036bbafa9ae095f8eecf42432f4d5052da5630d4d90e5",
+        "screen_sha256": "fbcf4c5edaa803958791a1b9d882191761537a61467234a9e4a1628ea50f27a6"
+      },
+      {
+        "source_id": "5932349571145658752",
+        "tic_id": "315673294",
+        "complete": true,
+        "searched": 6,
+        "error": null,
+        "short": [
+          12
+        ],
+        "priority": [],
+        "supplement": [],
+        "replaced": [
+          12
+        ],
+        "singles": 2,
+        "periodic": 0,
+        "previous_sectors": 5,
+        "previous_singles": 2,
+        "target_sha256": "2da8603212b78ebc33ce74e2e0f99526d1ae2dac7ab557cb0fb9f30bf02dc82d",
+        "screen_sha256": "3551adf9b4b0df7e077e970d5fc01a01b89adc7baf3e4f483a87b85a00850e75"
+      },
+      {
+        "source_id": "4049876292927923328",
+        "tic_id": "194882504",
+        "complete": true,
+        "searched": 5,
+        "error": null,
+        "short": [
+          13
+        ],
+        "priority": [],
+        "supplement": [],
+        "replaced": [
+          13
+        ],
+        "singles": 0,
+        "periodic": 0,
+        "previous_sectors": 4,
+        "previous_singles": 0,
+        "target_sha256": "60b4ebf8d9fa87b7bc0245856089de20219cc52030e0b588357a6ff03119b7aa",
+        "screen_sha256": "1df4187515b579d29a7e04dbf77021c1b1ba65b2333a5de989e8fd9ce433e1aa"
+      },
+      {
+        "source_id": "5865186075178544384",
+        "tic_id": "449610544",
+        "complete": true,
+        "searched": 6,
+        "error": null,
+        "short": [
+          11
+        ],
+        "priority": [],
+        "supplement": [],
+        "replaced": [
+          11
+        ],
+        "singles": 3,
+        "periodic": 0,
+        "previous_sectors": 5,
+        "previous_singles": 3,
+        "target_sha256": "d1cc64b9273abc62d148d0210a11bd31753155e2d81c42ed9e9706663b14d76d",
+        "screen_sha256": "3a92bde49d32ad9f090f6509482074f08376710d125cea3455203aa31d6a55c7"
+      },
+      {
+        "source_id": "5609781755978862208",
+        "tic_id": "64451029",
+        "complete": true,
+        "searched": 7,
+        "error": null,
+        "short": [],
+        "priority": [],
+        "supplement": [],
+        "replaced": [],
+        "singles": 0,
+        "periodic": 0,
+        "previous_sectors": 0,
+        "previous_singles": 0,
+        "target_sha256": "f8b7f589092810798ae5cd284d76fdb2d3a0e3a772c20e4b911d061a4f0a811e",
+        "screen_sha256": "9fa01c6eaa7faedebc87b00dc1aaf109400b62b0ffe997ab5d9a886577dbb7e6"
+      },
+      {
+        "source_id": "2132668660828576128",
+        "tic_id": "299154497",
+        "complete": true,
+        "searched": 12,
+        "error": null,
+        "short": [],
+        "priority": [],
+        "supplement": [],
+        "replaced": [],
+        "singles": 1,
+        "periodic": 0,
+        "previous_sectors": 0,
+        "previous_singles": 0,
+        "target_sha256": "e5043deebe7e6139ffd6c0ba9245f8537532d9378af51ea563cd3f49d97f654a",
+        "screen_sha256": "4cdc189d3ab98e689899b24132f6b90aeafe31f195f81ba0af6320e65c958096"
+      }
+    ],
+    "additional": {
+      "event_id": "tic299154497_s0082_gaia2132668660828576128_compact_t3545.783284_d0.200000",
+      "center_btjd": 3545.783283878534,
+      "duration_days": 0.2,
+      "amplitude_ppm": 9400.119660800297,
+      "score": 7.565858690534937,
+      "compact_contact_fraction": 0.0,
+      "geometry_nearest_offset_days": 13.829392880661032,
+      "image": {
+        "review_id": "tic299154497_s0082_gaia2132668660828576128_compact_t3545.783284_d0.200000",
+        "event_id": "tic299154497_s0082_gaia2132668660828576128_compact_t3545.783284_d0.200000",
+        "image_status": "strict",
+        "n_early": 43,
+        "n_late": 44,
+        "aperture_ppm": 11873.4,
+        "fixed_sky_ppm": 12081.81,
+        "offset_pix": 2.1737897778298416,
+        "positive_fraction": 0.4501587201306092,
+        "sky_pixels": 21,
+        "max_delta_eps": 26.033,
+        "max_dist_pix": 1.231,
+        "min_delta_eps": -28.8014,
+        "min_dist_pix": 4.505,
+        "core_high": 20.247,
+        "core_low": 0.182,
+        "core_max_eps": 25.9188,
+        "core_min_eps": 0.0335,
+        "stamp_high": 20.247,
+        "stamp_low": -18.297,
+        "track_speed": 0.773,
+        "track_offset": 2.038,
+        "track_scatter": 0.892,
+        "cutout_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=288.987394294446&dec=49.52118708407745&x=9&y=9&units=px&sector=82"
+      },
+      "disposition": "likely_FP",
+      "pattern": "SHIFT",
+      "evidence": "Simultaneous positive and negative lobes around two stars suggest image motion. No sampled compact orbit overlaps this pulse. The first two slices are empty."
+    }
+  },
+  "primary_checks": {
+    "updated_utc": "2026-12-20T04:45:57.522631+00:00",
+    "priority_events": 205,
+    "diagnostics": 205,
+    "pixel_errors": 0,
+    "both_rv_repeat": 1,
+    "isolated_shape_matches": 22,
+    "isolated_native_matches": 4,
+    "errors": [],
+    "screen_complete": true,
+    "scope": "Ranking evidence only. Review of individual cases is required."
+  },
+  "refined": [
+    {
+      "source_id": "5614853803122628864",
+      "tic_id": "140949104",
+      "segments": "3",
+      "grid_evaluations": "1079",
+      "coarse_snr": "879.7375654178019",
+      "refined_snr": "904.6234476565988",
+      "refined_days": "21.396964216048637",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "4768170235576099712",
+      "tic_id": "270573556",
+      "segments": "2",
+      "grid_evaluations": "524",
+      "coarse_snr": "22.796758820775228",
+      "refined_snr": "22.796758820775228",
+      "refined_days": "24.179348661022228",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "5542072008881813632",
+      "tic_id": "183579530",
+      "segments": "5",
+      "grid_evaluations": "2257",
+      "coarse_snr": "23.366987397387703",
+      "refined_snr": "23.464175458209656",
+      "refined_days": "33.18410766209272",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "4764912382623353728",
+      "tic_id": "350654946",
+      "segments": "2",
+      "grid_evaluations": "510",
+      "coarse_snr": "169.399642792936",
+      "refined_snr": "169.399642792936",
+      "refined_days": "45.63465766730499",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "5309085735477922944",
+      "tic_id": "280838762",
+      "segments": "2",
+      "grid_evaluations": "630",
+      "coarse_snr": "36.48889595924107",
+      "refined_snr": "36.48889595924107",
+      "refined_days": "15.367062533394387",
+      "repeat": "False",
+      "rv": "True",
+      "priority": "standard"
+    },
+    {
+      "source_id": "5932988043820462208",
+      "tic_id": "409625675",
+      "segments": "2",
+      "grid_evaluations": "504",
+      "coarse_snr": "169.4107231716721",
+      "refined_snr": "169.4107231716721",
+      "refined_days": "50.07970168311836",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "5601315482090416512",
+      "tic_id": "129598908",
+      "segments": "2",
+      "grid_evaluations": "968",
+      "coarse_snr": "273.5008848890938",
+      "refined_snr": "273.5008848890938",
+      "refined_days": "42.82198371310768",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    },
+    {
+      "source_id": "6061087367455538688",
+      "tic_id": "273908285",
+      "segments": "2",
+      "grid_evaluations": "672",
+      "coarse_snr": "54.46897487597796",
+      "refined_snr": "54.689127869110756",
+      "refined_days": "23.791286523605596",
+      "repeat": "False",
+      "rv": "False",
+      "priority": "standard"
+    }
+  ],
+  "aperture_review": [
+    {
+      "source_id": "5254261680567867520",
+      "tic_id": "390672214",
+      "unassociated": "False",
+      "short": "[11, 63]",
+      "quiet": "[]",
+      "complete": "True",
+      "searched": "8",
+      "requested": "8",
+      "replacement_sectors": "[11, 63]",
+      "priority": "[]",
+      "triggers": "1"
+    },
+    {
+      "source_id": "5932349571145658752",
+      "tic_id": "315673294",
+      "unassociated": "False",
+      "short": "[12]",
+      "quiet": "[]",
+      "complete": "True",
+      "searched": "6",
+      "requested": "6",
+      "replacement_sectors": "[12]",
+      "priority": "[]",
+      "triggers": "2"
+    },
+    {
+      "source_id": "4049876292927923328",
+      "tic_id": "194882504",
+      "unassociated": "False",
+      "short": "[13]",
+      "quiet": "[]",
+      "complete": "True",
+      "searched": "5",
+      "requested": "6",
+      "replacement_sectors": "[13]",
+      "priority": "[]",
+      "triggers": "0"
+    },
+    {
+      "source_id": "5865186075178544384",
+      "tic_id": "449610544",
+      "unassociated": "False",
+      "short": "[11]",
+      "quiet": "[]",
+      "complete": "True",
+      "searched": "6",
+      "requested": "6",
+      "replacement_sectors": "[11]",
+      "priority": "[]",
+      "triggers": "3"
+    }
+  ],
+  "coverage": {
+    "sources": 18765,
+    "with_photometry": 18464,
+    "no_coverage": 235,
+    "no_usable_data": 66,
+    "requested": 124650,
+    "searched": 118074,
+    "unavailable": 6576,
+    "singles": 26684,
+    "periodic": 684
+  },
+  "by_channel": {
+    "1": {
+      "sources": 17098,
+      "with_photometry": 16812,
+      "no_coverage": 226,
+      "no_usable_data": 60,
+      "requested": 113932,
+      "searched": 107922,
+      "unavailable": 6010,
+      "singles": 25003,
+      "periodic": 0
+    },
+    "2": {
+      "sources": 1502,
+      "with_photometry": 1489,
+      "no_coverage": 7,
+      "no_usable_data": 6,
+      "requested": 9298,
+      "searched": 8806,
+      "unavailable": 492,
+      "singles": 1410,
+      "periodic": 610
+    },
+    "3": {
+      "sources": 165,
+      "with_photometry": 163,
+      "no_coverage": 2,
+      "no_usable_data": 0,
+      "requested": 1420,
+      "searched": 1346,
+      "unavailable": 74,
+      "singles": 271,
+      "periodic": 74
+    }
+  },
+  "survey_sha256": "9a2f55af46d60bdf47484d109e67cf31cac0480d04f88f930c60ddcc1db2e96a",
+  "sector_audit": {
+    "n": 118050,
+    "counts": {
+      "QLP": 87800,
+      "TESScut aperture": 17130,
+      "TARS": 7731,
+      "TESS-SPOC": 5227,
+      "SPOC": 162
+    },
+    "anomalous": 0,
+    "sid": 0,
+    "by_prod": {},
+    "ranges": {
+      "QLP": [
+        223.73870679394224,
+        935.6280540596913,
+        1152.5349671991266,
+        1731.2008549710044,
+        2913.6484841690376,
+        8691.014210366602
+      ],
+      "TESScut aperture": [
+        28.217197529909832,
+        297.91856222787857,
+        664.9766722105061,
+        1409.61682120938,
+        2595.3297126653956,
+        10022.29136728239
+      ],
+      "TARS": [
+        33.05568777651579,
+        406.17066042944964,
+        799.8711027841874,
+        1414.4342370089992,
+        2088.713993193171,
+        4358.461197693435
+      ],
+      "TESS-SPOC": [
+        779.0253597264492,
+        873.0234868955718,
+        983.7954744882138,
+        1141.6530334929407,
+        1427.017839026895,
+        2177.388087713341
+      ],
+      "SPOC": [
+        834.7433854770936,
+        839.3842377947009,
+        868.2405560383393,
+        1322.2291182442605,
+        2010.2311786007735,
+        3368.0284720346067
+      ]
+    },
+    "gaps": {
+      "Target lies outside ": 6555,
+      "TESScut unavailable ": 18,
+      "Fewer than 50 usable": 5,
+      "No usable TESScut ca": 1
+    },
+    "utc": "2026-12-20T04:58:21.230200+00:00"
+  },
+  "sector102": {
+    "valid_rvs": 47,
+    "expected_K_kms": 11.717551249628936,
+    "fixed_orbit_K_kms": 10.210666356012158,
+    "error_kms": 1.1313792266021647,
+    "chi2": 62.518975864334806,
+    "foreground_draws": 4096,
+    "transiting": 1587,
+    "foreground_minus_trigger_days": [
+      -1.112546470777012,
+      5.048155578347945,
+      10.913803679796423
+    ],
+    "transiting_within_half_day": 63,
+    "median_width_hours": 10.584412006150457,
+    "median_net_height_ppm": 4508.0521598381465,
+    "tic_id": "425703690",
+    "source_id": "5795606707192913536",
+    "discovery_btjd": 4130.45858147385,
+    "flare_minus_pulse_white_chi2": [
+      12.189331787127173,
+      12.998955700946055,
+      -11.460296420483019,
+      15.132696952430138,
+      -19.602510832517396,
+      19.273110768052902,
+      -85.95638493537444,
+      10.929198402365046,
+      11.317465851104203,
+      1.1164593254434863,
+      0.5756546468943498,
+      12.477032619565762,
+      -16.1074622658183,
+      16.733928514742615,
+      -73.76010967458842,
+      8.211949287706602
+    ],
+    "scope": "Selected single event. Varying baseline and extraction are correlated. No trial correction or physical model selection."
+  },
+  "injections": [
+    {
+      "g": [
+        13,
+        13.5
+      ],
+      "n": 150,
+      "counts": {
+        "score_1000": 0,
+        "score_3000": 22,
+        "score_5000": 69
+      },
+      "median_noise_ppm": 2089.522230386803,
+      "scope": "One injected 0.5-day pulse per amplitude per WD-channel source after detrending. Random covered sector and time without a pre-existing score >=6. Recovery requires score >=6 within 0.25 d. Conditional diagnostic only."
+    },
+    {
+      "g": [
+        13.5,
+        14
+      ],
+      "n": 150,
+      "counts": {
+        "score_1000": 0,
+        "score_3000": 3,
+        "score_5000": 35
+      },
+      "median_noise_ppm": 3190.779757832427,
+      "scope": "One injected 0.5-day pulse per amplitude per WD-channel source after detrending. Random covered sector and time without a pre-existing score >=6. Recovery requires score >=6 within 0.25 d. Conditional diagnostic only."
+    }
+  ],
+  "selection_record": {
+    "batch": "selection5_search_20261219",
+    "targets": 18765,
+    "targets_sha256": "ef29c9bcfc8ad68c1f477ed161c786459e6e65128cd1d6608410dfb39aa5408c",
+    "draws": 4096,
+    "channels": {
+      "1|2": 233,
+      "1": 16795,
+      "2|3": 17,
+      "1|3": 105,
+      "2": 1445,
+      "1|2|3": 5,
+      "3": 165
+    },
+    "assigned": {
+      "2": 1502,
+      "1": 17098,
+      "3": 165
+    },
+    "hypotheses": {
+      "NS-mass": 1410,
+      "WD": 17098,
+      "BH-mass": 92,
+      "WD / NS / BH hypotheses; identity unconfirmed": 165
+    },
+    "failed": 0,
+    "selection": "13 <= G < 14. Original faint WD, NS/BH and matched SB1 channels. No broad SB1-only extension.",
+    "inputs": {
+      "queries.json": "2055fc0e5bf061091ed8262a39c0eadebca5ba89963f829186f5b0a7821abb2f",
+      "inventory.json": "b1cd08e228183903a6d082b98c01b47b4470d9d1973cc31f093e310d2489ac08",
+      "parent.csv": "5518cf147b8753077725c4944c5a587a2e86b21bd038095f3fcd3e6494f1814d",
+      "hypotheses.csv": "be626dc03361a55e394e9b987d19bbbb8639c462b2ebf327b0baaca3d460009b"
+    }
+  },
+  "diagnoses": {
+    "FP": 136,
+    "likely_FP": 66,
+    "unresolved": 18
+  },
+  "periodic": {
+    "unresolved": 3,
+    "Variable": 6,
+    "SLC": 2,
+    "Hold": 1
+  },
+  "controls": 9760,
+  "images": {
+    "strict": 219,
+    "invalid_norm": 1
+  },
+  "priority": 205,
+  "supplement": 27,
+  "singles": 220,
+  "native_pass": 6,
+  "shape_pass": 25,
+  "alternate": {
+    "hypotheses": 373,
+    "incomplete": 0,
+    "reviewed": 8
+  },
+  "crossing": {
+    "event_id": "tic63082902_s0046_gaia668547707285277440_compact_t2561.257874_d0.120000",
+    "center_btjd": 2561.2578742630485,
+    "width_days": 0.12,
+    "n": 9,
+    "i": 1,
+    "j": 9,
+    "x": 4,
+    "y": 7,
+    "x2": 6,
+    "y2": 2,
+    "span": 5.39,
+    "speed": 0.74,
+    "offset": 0.61,
+    "rms": 0.416,
+    "contrast": 6.0,
+    "score": 11.409
+  },
+  "candidates": {
+    "52869343": "5583084926455785728",
+    "63082902": "668547707285277440"
+  },
+  "sha256": {
+    "scripts/search/selection5_visual.csv": "cb892bad52c37f7511e05702e2f271ce2f402498aad1d8c00f9d48a1283bb181",
+    "scripts/search/selection5_review.py": "050bae9d6420f62485a716d4e3b3f445c7a6de1c35747e3d0cd35fc2fcb66e20",
+    "scripts/search/selection5_atlas.py": "f3b605db60d41d9304b24fc50323e846df8df06f2723bbd5187604907d57ffeb",
+    "scripts/search/selection4_coherence.py": "3adcb419510111116434462af1dab67d3de859ea6d6249477bff1dc7bae8560a",
+    "scripts/search/selection4_catalog.py": "8a51522c8c9619d122abaa031154374dda29fc15a956334917ddcffd540682a8",
+    "scripts/search/selection4_review.py": "413c8f2b1bccf687472c31692a82a81826e158f4c15d5a8252a879b7fca3acf8",
+    "scripts/search/selection12_single_frames.py": "b4088747918f3e1d632dad686a9d7b41f71beebddd4d2484e50972e968420b0d",
+    "scripts/search/moving_source_tracks.py": "29a5520ee1b1638f86ab0daad793fed06bcaa0c4579af9b2ecf7c99dbc46bbb4",
+    "catalogs/selection5/singles.csv": "7912c2f773b377827a7d2cda01a054b382273df1b6d501620900e866eebbb82b",
+    "catalogs/selection5/periodic.csv": "d86a5c908b5fb09d12931ee71b70770a1f4c5f206591715aa03b9c5efdedaa4a",
+    "catalogs/selection5/false_positives.csv": "756093d49b5dfb1d515ae0f21c9501fe23d4c604e336010b1eb03f0956cadba0",
+    "catalogs/selection5/alternate_orbits.csv": "d73e3cc72ca2ae27739dc9398ad653035be2a7e2d2d6045998e8c276173ae8ff",
+    "catalogs/selection5/coherence.csv": "0c644d6e16228a34c5eaf6028dcd6af97ae80f541fa437a23fcc04a0c9915238",
+    "catalogs/selection5/coverage.csv": "bef32e984244e6f1367aa14f9a59be3c2d459a60f812162cf08ffa490c3bac01",
+    "catalogs/selection5/review.pdf": "cff30b63f9fd2199da411f443eec14bfeb5431d90da66927b67a21d7c916b772"
+  },
+  "scope": "Local catalog review of primary high-priority and point-lens supplement events. Alternative orbits are separate. Missing data and unreviewed events are not negative detections.",
+  "assessment": "incomplete",
+  "reason": "Candidate interpretations and remaining lower-priority triggers are open.",
+  "next_review": "Reassess the open cases with new sectors and independent photometry. Selection efficiency requires separate calibration."
+}

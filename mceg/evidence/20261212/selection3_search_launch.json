@@ -1,0 +1,118 @@
+{
+  "recorded_utc": "2026-12-12T05:39:24.761725+00:00",
+  "status": "in_progress",
+  "batch": "selection3_search_20261212",
+  "scope": "Search all 2122 previously unassessed Selection 3 sources using measured inclinations and RVs; follow up photometric triggers separately.",
+  "selection": {
+    "period_days": "0 < P < 1000",
+    "inclination_degrees": "80 <= i <= 100",
+    "inclination_error_degrees": "0 < sigma_i < 5",
+    "association": "Independent SB1 row plus a period-matched Orbital or AstroSpectroSB1 row; period matching is not full orbit validation.",
+    "nominal_mass_veto": false,
+    "finite_mc_transit_veto": false
+  },
+  "total_targets": 2122,
+  "short_period_targets": 575,
+  "zero_usable_draw_targets_retained": 1495,
+  "model": {
+    "draws_per_source": 4096,
+    "independent_solution": "SB1 covariance with the measured astrometric inclination marginal, treated as independent.",
+    "joint_solution": "Joint astrospectroscopic marginal covariance; the independent SB1 likelihood is not reused.",
+    "masses": "RV mass function plus inclination; no dark-photocentre mass approximation.",
+    "lenses": "Cold ordinary WD radius for 0.3--1.4 Msun and point-lens NS/BH hypothesis for 1.2--100 Msun; overlapping hypotheses are retained separately.",
+    "unsupported_mass_draws": "Sources below the ordinary-WD model range remain in the blind search.",
+    "zero_usable_draws": "Finite central-transit duration is used only for search scale; zero draw fraction is retained and does not establish exclusion.",
+    "reference_epoch": "All 2122 independently checked against the archived Gaia catalogue: 2017.5 TCB. Predicted epochs and periods are converted to TDB."
+  },
+  "initial_validation": {
+    "recorded_utc": "2026-12-12T05:38:08.024135+00:00",
+    "scope": "Successful target-level execution for short-period, long-period, and zero-usable-draw inputs; triggers remain unvetted.",
+    "status": {
+      "batch": "selection3_search_20261212",
+      "updated_utc": "2026-12-12T05:36:40.741666+00:00",
+      "targets": 2122,
+      "resolved_targets": 3,
+      "pending_targets": 2119,
+      "attempted_unresolved": 0,
+      "resolved_with_photometry": 3,
+      "resolved_without_photometry": 0,
+      "searched_target_sectors": 15,
+      "single_triggers": 2,
+      "periodic_triggers": 1,
+      "capped_periodic_grids": 0,
+      "search_complete": false,
+      "vetting_complete": false,
+      "note": "Sector counts include in-progress targets; triggers are unvetted. Missing data are not nondetections."
+    }
+  },
+  "numerical_validation": {
+    "sources": 2122,
+    "successful": 2122,
+    "errors": [],
+    "draws_per_source": 4096,
+    "joint_count": 65,
+    "zero_usable_draw_sources": 1495,
+    "minimum_physical_draw_fraction": 0.56298828125,
+    "positive_wd_draw_sources": 627,
+    "positive_nsbh_draw_sources": 16,
+    "duration_range": [
+      0.061165628418575424,
+      3.628348246535543
+    ],
+    "period_range": [
+      10.036960674657836,
+      999.3247685052788
+    ],
+    "mass_root_identity_verified": true,
+    "foreground_circular_timing_verified": true,
+    "maximum_independent_projected_separation_squared_error_au2": 8.135582051788104e-17,
+    "elapsed_seconds": 18.570397144183517,
+    "source_sha256": {
+      "scripts/search/selection3_orbits.py": "10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d",
+      "results/selection3_edgeon_20261212/new_sources.csv": "ee3646921485d5ae293ec792640438be16ab165132ebb731cbbc668cec5ac9cc",
+      "results/selection3_search_20261212/reference_epochs.json": "993a9de1011a3c79bea8c9543e2021dba2d8bddf0ef69a11a17b287262f56d39"
+    }
+  },
+  "execution": {
+    "workers": 10,
+    "max_passes": 3,
+    "progress_file": "results/selection3_search_20261212/progress.json",
+    "log_file": "results/selection3_search_20261212/full_run.log",
+    "search": "All usable supplied and TESScut sectors; blind singles for all selected sources, periodic positive searches below 50 days.",
+    "query_failures": "Unresolved; never treated as nondetections."
+  },
+  "source_sha256": {
+    "scripts/search/selection3_search.py": "72344c26e20f623e388bf38326fb3c815ec57a1845bfd9cf29c8b928ecea9858",
+    "scripts/search/selection3_orbits.py": "10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d",
+    "scripts/search/search_compact.py": "eebbad784cf1d2ba36707ba65fbe9633b018da20cc36d769f656b1bcebc768d9",
+    "scripts/search/fetch_tess.py": "c6e16ce13254517807e7ce2c0540c6651c9c2f73fbb8fb5dca7bf64c301dcc7b",
+    "scripts/search/expand_coverage.py": "487f3d7133985eaebeb1f30dc9a6f1ef7e96dcc748c67964abd0b4a2f9da8619",
+    "scripts/search/download_lcs.py": "6995e9d264f11eae5f64cbba227e10ff916bd530dc9c592510edc3a142c7c804",
+    "scripts/search/ffi_remaining.py": "f81c110eb27d72568dc517ab40f078ca0087c80c0795fad75cf2bb7781063c48",
+    "scripts/common/archive.py": "9691a34283fcb9c64e574194ae3d51f2f5c370d7939757194cbb04c27e0c5a01",
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "results/selection3_edgeon_20261212/new_sources.csv": "ee3646921485d5ae293ec792640438be16ab165132ebb731cbbc668cec5ac9cc",
+    "results/selection3_search_20261212/selection.json": "76f3da0d7495b0c48a11cc4bff25f3e01c085c22150c87f8fd12ce23b5ec6faf",
+    "results/selection3_search_20261212/targets.csv": "b72f42259d811af7298495b391579bf4083786a643d73d29013c2d9c9b48e410",
+    "results/selection3_search_20261212/sample_hashes.json": "a65ba54196478be770d66f12e745a7c1edb2b35a078b0f4d02cae3717b0d4b6f",
+    "results/selection3_search_20261212/reference_epochs.json": "993a9de1011a3c79bea8c9543e2021dba2d8bddf0ef69a11a17b287262f56d39",
+    "results/selection3_search_20261212/orbital_model_validation.json": "db5643c555c0765bf83bcd127a7c502827dc269f044987984f8b70a0e5929387",
+    "results/selection3_search_20261212/run_manifest.json": "90a6d8f484c3037c49d7ad8e259c432e1c5915cc0b0084269d0fb8c2fd486325",
+    "results/selection3_search_20261212/full_run_launch.json": "cc883ef5053cf04d0e3c91eb0366d3adf5ef954656a69e310f3dde9f436bd88b",
+    "results/selection3_search_20261212/smoke_validation.json": "0cd9307a3a1b5c5cd10b0dfdee1fed414b58e835e459c2ff34c2a21499e4b672"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Execution and numerical evidence only; no physical-adequacy, detection, completion, or completeness claim.",
+  "limitations": [
+    "The sample requires a separately published SB1 solution and a usable astrometric counterpart; joint-only solutions and unsupported hosts are outside this branch.",
+    "Independent astrometric and RV solutions require later eccentricity and phase validation. The parent retains 36 eccentricity-tension flags.",
+    "Catalogue-Gaussian fractions are not companion-population probabilities. Stellar uncertainty floors, cold WD radii, primary flux contamination and unresolved companions remain approximations.",
+    "Finite cadence, positive-template shapes, harmonic removal and capped period grids require follow-up; injected-signal completeness is not established.",
+    "Photometric triggers need light-curve and image vetting. This immutable launch snapshot is distinct from live progress."
+  ]
+}

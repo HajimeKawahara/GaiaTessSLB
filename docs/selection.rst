@@ -90,6 +90,18 @@ The original review counts 1,595 selected single events with automated
 checks. See the :doc:`Selection 4 results <selection4>` for the review
 scope and individual false-positive diagnoses.
 
+Selection 5
+-----------
+
+The faint extension covers 13 ≤ G < 14. We assigned each Gaia source
+to one primary channel. When more than one direct orbit qualified, the
+highest preliminary score set the primary hypothesis. Matched SB1 and
+astrometric solutions had lower priority. The white dwarf search supplied
+17,098 sources, the massive companion search 1,502 and the matched orbit
+search 165. The broad RV-only sample in Selection 4
+falls outside this extension. The :doc:`Selection 5 review <selection5>`
+reports coverage gaps and distinguishes candidates from confirmed systems.
+
 Matching and coverage
 ---------------------
 

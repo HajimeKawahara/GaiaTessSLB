@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title|striptags }}{% if pagename != 'index' %} · Gaia DR4 – TESS{% endif %}</title>
-<link rel="stylesheet" href="{{ pathto('_static/pulse.css',1) }}">
+<link rel="stylesheet" href="{{ pathto('_static/pulse.css',1) }}?v={{ pulse_css_version }}">
 {% if pagename=='index' %}<script defer src="{{ pathto('_static/filter.js',1) }}"></script>{% endif %}
 </head>
 <body class="{{ 'object' if pagename.startswith('objects/') else pagename }}">
@@ -19,7 +19,7 @@
     {% endif %}
     <nav aria-label="Main">
       {% if pagename=='index' %}
-      <a href="{{ pathto('selection') }}">Selection criteria (1–4)</a>
+      <a href="{{ pathto('selection') }}">Selection criteria (1–5)</a>
       <a href="{{ pathto('methods') }}">Methods &amp; data</a>
       {% elif pagename=='slb56' %}
       <a href="{{ pathto('index') }}">← Catalog</a>

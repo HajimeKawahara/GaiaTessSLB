@@ -18,6 +18,12 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 
 ## Inputs
 
+- The [v0.4.2 candidate pages](../mceg/evidence/20261220/selection5_slc_notes.json) use [TIC 63082902](../mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) and [TIC 52869343](../mceg/evidence/20261220/tic52869343/tic52869343_en.pdf). Each page includes the original SkyDex identification, an English note, its figures and a downloadable Table 1. Include the [rendered plots](_static/slc/) in offline builds. The current record identifies the exact older README and PDF digests replaced by the new citations.
+
+- The [periodic extension](../mceg/evidence/20261220/selection5_periodic_review.json) for v0.4.1 pins the v0.4.0 snapshot below and the [complete periodic review](../catalogs/selection5/periodic_review/README.md). Keep the three CSV files and atlas in that subdirectory for offline builds. The Selection 5 page links to all 684 primary decisions and five alternate orbit checks. The single-event decisions have not changed.
+
+- [Selection 5](selection5.rst) adds two SLCs, six variables, a hold and five illustrated FP cases. The [snapshot](../mceg/evidence/20261220/pulse_catalog.json) pins the [review](../mceg/evidence/20261220/selection5_review.json), two joint analyses and their PDF reports. Include the dated parent files, the [review ledgers and atlas](../catalogs/selection5/), and `catalogs/pulse_catalog/selection5/` in an offline build. The catalog filters accept `index.html?selection=5&type=SLC`.
+
 - The home page links to [SLB5 & SLB6](slb56.rst), the Kepler binaries, the Sector 105 event, [Selection 4](selection4.rst) and [moving sources](motion.rst). The Selection 4 tables link back to the catalog with filters such as `index.html?selection=4&type=MOVE`. The SLB5 & SLB6 page brings together the arXiv paper, observations and NUTS model trees generated with [MCEG](https://github.com/HajimeKawahara/mceg) for the fits in Figure 2 and Table 1. The [English originals](_static/model-trees/en/) and [Japanese translations](_static/model-trees/ja/) each include a one-page PDF and two standalone viewers. Sphinx copies all six files unchanged. The viewers retain the original English definitions and equations.
 - `kepler.rst` lists the five Kepler systems separately from the Gaia–TESS catalog. The table uses the orbital updates cited in Figure 5 of [Kawahara et al. (2026)](https://arxiv.org/pdf/2612.16695#page=9). The bundled `figures/period-mass.png` is a copy of `paper_materials/old_figures/period_mass_with_ultramassive.png`.
 - `mceg/evidence/20261213/pulse_catalog.json` records the measurements, counts, orbit and temperature labels, trigger evidence, product paths and hashes. `mceg/evidence/20261215/pulse_catalog.json` adds Selection 4, pins both the search and review records in the same folder and checks the [v0.2.0 event ledger](../catalogs/selection4/false_positives_v0.2.0.csv). `mceg/evidence/20261215/moving_sources.json` extends both snapshots with the [motion review](../catalogs/moving_sources/README.md) and pins the current Selection 4 ledger. The arrays in `catalogs/pulse_catalog/motion/` include previous events for any existing TIC. All plotted arrays are in `catalogs/pulse_catalog/`. The complete archive of raw input files is only needed to refresh the snapshot.
@@ -25,6 +31,38 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 - The Sphinx sources and templates describe the sample, caveats and column meanings. The dated MCEG build receipt records their hashes. A standalone rebuild validates the snapshot arrays, CSV output and HTML links. Comparing PNG digests across different font libraries or backends is optional.
 
 ## Refresh from the original search workspace
+
+### Candidate pages only
+
+From the root, run `.venv-docs/bin/python docs/slc_notes.py` with Poppler's `pdfinfo`, `pdftotext` and `pdftocairo` installed. This reads Table 1 on page 3 of each English note, compares key intervals with the catalog, checks the citation links and renders the ten original figure PDFs referenced by the TeX sources. Check the text of [the candidate template](_templates/slc.html) against the notes when they change. Then build Sphinx and run `docs/verify.py` as above. The regular offline build reads the saved snapshot and plots. The v0.4.0 and v0.4.1 steps below cover the earlier search products and are unnecessary for a page refresh.
+
+### Selection 5
+
+Use the original search environment with the completed primary diagnostics, supplement, orbit checks and local caches. The review reads the final coverage and summary from `scripts.search.selection5_summary`, the late responses and aperture rechecks, the two faint injection bins and the Sector 102 test from `scripts.search.selection5_single`. Review the image sequence and fold of each new trigger before updating the [visual decisions](../scripts/search/selection5_visual.csv). Export checks the actual event IDs against the reviewed sets. It writes the ledgers, atlas and MCEG review. The final two steps prepare fields and PRF tests and freeze the display data.
+
+```sh
+export PYTHONPATH=.:docs OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -m scripts.search.selection5_review measure
+.venv/bin/python -m scripts.search.selection5_review retry
+.venv/bin/python -m scripts.search.selection5_review export
+.venv/bin/python docs/selection5.py prepare
+.venv/bin/python docs/selection5.py freeze
+```
+
+### Periodic extension
+
+For the periodic review alone, start from the saved v0.4.0 files and the search workspace. Keep the original snapshot unchanged. The first two stages read the survey photometry and orbit draws. Compare the sheets with the [fold labels](../scripts/search/selection5_periodic_visual.csv) before exporting decisions. The two velocity stages use the cached Gaia DR4 epoch RV tables when their digests match. They request missing tables from the archive. The restart stage fits the spectroscopic orbits from multiple starting points.
+
+```sh
+export PYTHONPATH=.:docs OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for stage in measure robustness sheets velocity velocity_extra restarts atlas export
+do
+    .venv/bin/python -m scripts.search.selection5_periodic "$stage" || break
+done
+.venv/bin/python -m unittest -v scripts.search.test_selection5_periodic
+```
+
+### Earlier selections
 
 Use the full GaiaTessSLB checkout and its existing science environment. These optional commands require the archived search ledgers, photometry, epoch fits, cutouts and PRF package. The first two commands retrieve missing public sky fields and TESS calibration data. They cache results in `results/pulse_catalog_20261213/`. The third regenerates this dated snapshot and its numerical arrays. Preserve the original snapshot when changing the inputs or selection.
 

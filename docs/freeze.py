@@ -224,6 +224,9 @@ def fold(tic, obj, data, rows, processed=ROOT/'data/processed'):
             with np.load(source(processed/(r['label']+'.npz'))) as z:
                 t,y = z['time'],z['flux']
                 ix=np.isfinite(t)&np.isfinite(y)
+                if 'crossing_btjd' in obj:
+                    # Omit the contaminated conjunction from the candidate display fold.
+                    ix &= abs(t-obj['crossing_btjd']) > 0.5
                 if tic=='70983169' and r['provenance']=='TESS-SPOC':
                     a=z['sap']
                     m=ix & np.isfinite(a)
@@ -254,7 +257,7 @@ def fold(tic, obj, data, rows, processed=ROOT/'data/processed'):
     if paired:
         assert len(paired)==3
         data['matched']=np.vstack(paired).astype('f4')
-    if obj['category'] in ('Variable','Hold'):
+    if obj['category'] in ('Variable','Hold','SLC'):
         data['orbital_points']=np.column_stack([phase,y]).astype('f4')
 
 def main():

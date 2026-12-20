@@ -1,0 +1,726 @@
+{
+  "schema": 1,
+  "date": "2026-12-20",
+  "status": "Catalog v0.4.2",
+  "selection": 5,
+  "scope": "Candidate pages based on the English analysis notes. The two SLC classifications and the joint fits are unchanged.",
+  "first_identification": {
+    "post": "https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates",
+    "posted": "2026-12-19",
+    "author": "David Jiménez Alba",
+    "doi": "10.5281/zenodo.25403884",
+    "scope": "First identification as self-lensing candidates. The follow-up uses the same TESS exposures."
+  },
+  "systems": {
+    "63082902": {
+      "candidate": "A",
+      "source_id": "668547707285277440",
+      "pages": 4,
+      "g_mag": "13.032",
+      "t_mag": "12.271",
+      "note": "20261220/tic63082902/tic63082902_en.pdf",
+      "summary": "Eight primary windows show brightening. The secondary eclipse and far-ultraviolet flux constrain the white dwarf radius. Its interpretation depends on flux extraction and on the assumed relation between emitting and occulting radii.",
+      "parameters": [
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Orbital period, P",
+          "unit": "d",
+          "p16": "10.2985521",
+          "median": "10.2985673",
+          "p84": "10.2985822"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Primary conjunction at cycle 0, T0",
+          "unit": "BTJD",
+          "p16": "3271.87663",
+          "median": "3271.87825",
+          "p84": "3271.87989"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Eccentricity, e",
+          "unit": "—",
+          "p16": "0.01555",
+          "median": "0.01603",
+          "p84": "0.01652"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Departure from edge-on, |i − 90°|",
+          "unit": "deg",
+          "p16": "0.065",
+          "median": "0.217",
+          "p84": "0.439"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Relative semimajor axis, a",
+          "unit": "au",
+          "p16": "0.11078",
+          "median": "0.11345",
+          "p84": "0.11595"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "RV semi-amplitude, K1",
+          "unit": "km s−1",
+          "p16": "72.961",
+          "median": "73.015",
+          "p84": "73.068"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Gaia zero point, γGaia",
+          "unit": "km s−1",
+          "p16": "21.79",
+          "median": "22.56",
+          "p84": "23.33"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "APOGEE zero point, γAPOGEE",
+          "unit": "km s−1",
+          "p16": "24.23",
+          "median": "24.36",
+          "p84": "24.49"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "NEID zero point, γNEID",
+          "unit": "km s−1",
+          "p16": "24.082",
+          "median": "24.115",
+          "p84": "24.149"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Mass function, f(M)",
+          "unit": "M⊙",
+          "p16": "0.4143",
+          "median": "0.4152",
+          "p84": "0.4161"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Photocentre semimajor axis, α",
+          "unit": "mas",
+          "p16": "0.4908",
+          "median": "0.4925",
+          "p84": "0.4941"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Parallax, ϖ",
+          "unit": "mas",
+          "p16": "7.1975",
+          "median": "7.2203",
+          "p84": "7.2428"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Distance, d",
+          "unit": "pc",
+          "p16": "138.07",
+          "median": "138.50",
+          "p84": "138.94"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Stellar mass, M1",
+          "unit": "M⊙",
+          "p16": "0.643",
+          "median": "0.718",
+          "p84": "0.792"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Stellar radius, R1",
+          "unit": "R⊙",
+          "p16": "0.597",
+          "median": "0.617",
+          "p84": "0.642"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf mass, M2",
+          "unit": "M⊙",
+          "p16": "1.067",
+          "median": "1.119",
+          "p84": "1.169"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf radius, R2",
+          "unit": "R⊙",
+          "p16": "0.00923",
+          "median": "0.00958",
+          "p84": "0.00994"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf radius, R2",
+          "unit": "R⊕",
+          "p16": "1.006",
+          "median": "1.045",
+          "p84": "1.084"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf effective temperature, T2",
+          "unit": "K",
+          "p16": "11230",
+          "median": "11329",
+          "p84": "11426"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf surface gravity, log10 g2",
+          "unit": "cgs",
+          "p16": "8.485",
+          "median": "8.524",
+          "p84": "8.562"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Predicted radius at M2, T2, Rth",
+          "unit": "R⊕",
+          "p16": "0.663",
+          "median": "0.730",
+          "p84": "0.796"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Radius relative to prediction, R2/Rth",
+          "unit": "—",
+          "p16": "1.30",
+          "median": "1.43",
+          "p84": "1.59"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Primary impact parameter, b",
+          "unit": "—",
+          "p16": "0.046",
+          "median": "0.152",
+          "p84": "0.298"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Approximate crossing time",
+          "unit": "h",
+          "p16": "1.94",
+          "median": "1.97",
+          "p84": "2.01"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Secondary conjunction phase",
+          "unit": "cycles",
+          "p16": "0.50807",
+          "median": "0.50827",
+          "p84": "0.50847"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Lensing contribution at primary conjunction",
+          "unit": "ppm",
+          "p16": "1350",
+          "median": "1537",
+          "p84": "1782"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "White dwarf transit contribution",
+          "unit": "ppm",
+          "p16": "-360",
+          "median": "-302",
+          "p84": "-257"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Net primary brightening",
+          "unit": "ppm",
+          "p16": "1078",
+          "median": "1235",
+          "p84": "1434"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Predicted secondary eclipse depth",
+          "unit": "ppm",
+          "p16": "3691",
+          "median": "3891",
+          "p84": "4088"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "TESS flux ratio, F2/F1",
+          "unit": "ppm",
+          "p16": "3772",
+          "median": "3984",
+          "p84": "4197"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Gaia G flux ratio, F2/F1",
+          "unit": "ppm",
+          "p16": "7639",
+          "median": "8054",
+          "p84": "8470"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Gaia RV jitter",
+          "unit": "km s−1",
+          "p16": "2.52",
+          "median": "3.18",
+          "p84": "3.92"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Ground-based RV jitter",
+          "unit": "km s−1",
+          "p16": "0.093",
+          "median": "0.117",
+          "p84": "0.150"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Additional photometric white noise",
+          "unit": "ppm",
+          "p16": "72",
+          "median": "214",
+          "p84": "363"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Correlated photometric noise amplitude",
+          "unit": "ppm",
+          "p16": "238",
+          "median": "400",
+          "p84": "698"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Photometric correlation time",
+          "unit": "d",
+          "p16": "0.021",
+          "median": "0.182",
+          "p84": "1.134"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "AL white jitter per CCD measurement",
+          "unit": "µas",
+          "p16": "13.2",
+          "median": "27.0",
+          "p84": "37.5"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "AL jitter shared within each transit",
+          "unit": "µas",
+          "p16": "5.6",
+          "median": "14.3",
+          "p84": "22.1"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Third light relative to the binary flux",
+          "unit": "%",
+          "p16": "0.47",
+          "median": "1.65",
+          "p84": "3.61"
+        }
+      ],
+      "figures": {
+        "field": {
+          "file": "tic63082902-field.png",
+          "width": 2400,
+          "height": 883,
+          "sha256": "3333db4190b31d5dcb89c23910b9a8b2e2de02db2b96837224684833413475e9",
+          "source": "20261220/tic63082902/comparison/tic63082902_centroid_offsets.pdf"
+        },
+        "fit": {
+          "file": "tic63082902-fit.png",
+          "width": 2401,
+          "height": 1006,
+          "sha256": "5e0d19b86c198db758c25d8621916d1fd7bf8f9c3dd34101aa08d9d0db498abe",
+          "source": "20261220/tic63082902/comparison/tic63082902_joint_fit_orbit_inset.pdf"
+        },
+        "phase": {
+          "file": "tic63082902-phase.png",
+          "width": 1600,
+          "height": 1306,
+          "sha256": "45e1f5e9ec3fd5dcc71222c9c254d61f6436abf70947547caed5ff92935994fd",
+          "source": "20261220/tic63082902/comparison/tic63082902_phasecurve_prediction.pdf"
+        },
+        "aperture": {
+          "file": "tic63082902-aperture.png",
+          "width": 2400,
+          "height": 1086,
+          "sha256": "c09a67f6e6144bc31cafb78af9db27e94764ae4ac1df3dfa61f7cb1cf4a7bb66",
+          "source": "20261220/tic63082902/comparison/tic63082902_phasecurve_checks.pdf"
+        },
+        "radius": {
+          "file": "tic63082902-radius.png",
+          "width": 2400,
+          "height": 1207,
+          "sha256": "28225ae677e1ee2e7eb735024fd302cc3a33676686705aeeba23a7e3a61f6fa1",
+          "source": "20261220/tic63082902/radius/radius.pdf"
+        },
+        "relation": {
+          "file": "tic63082902-relation.png",
+          "width": 2400,
+          "height": 1293,
+          "sha256": "b17a2a4cf85232870bb9ad7606318c4348a4eae02bdfb6feeb0ccd90f61ee038",
+          "source": "20261220/tic63082902/closure/mass_radius.pdf"
+        }
+      }
+    },
+    "52869343": {
+      "candidate": "B",
+      "source_id": "5583084926455785728",
+      "pages": 3,
+      "g_mag": "13.080",
+      "t_mag": "12.606",
+      "note": "20261220/tic52869343/tic52869343_en.pdf",
+      "summary": "All eleven primary windows in the joint fit favour brightening. The secondary eclipse remains undetected and a dark lens also fits the data.",
+      "parameters": [
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Orbital period, P",
+          "unit": "d",
+          "p16": "16.618605",
+          "median": "16.618772",
+          "p84": "16.619012"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Primary conjunction at cycle 0, T0",
+          "unit": "BTJD",
+          "p16": "1469.30664",
+          "median": "1469.34325",
+          "p84": "1469.36560"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Eccentricity, e",
+          "unit": "—",
+          "p16": "0.0088",
+          "median": "0.0170",
+          "p84": "0.0295"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Departure from edge-on, |i − 90°|",
+          "unit": "deg",
+          "p16": "0.086",
+          "median": "0.280",
+          "p84": "0.566"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Relative semimajor axis, a",
+          "unit": "au",
+          "p16": "0.1615",
+          "median": "0.1653",
+          "p84": "0.1676"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "RV semi-amplitude, K1",
+          "unit": "km s−1",
+          "p16": "61.18",
+          "median": "62.04",
+          "p84": "62.97"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Systemic velocity, γ",
+          "unit": "km s−1",
+          "p16": "-14.84",
+          "median": "-14.10",
+          "p84": "-13.34"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Mass function, f(M)",
+          "unit": "M⊙",
+          "p16": "0.394",
+          "median": "0.411",
+          "p84": "0.430"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Photocentre semimajor axis, α",
+          "unit": "mas",
+          "p16": "0.2208",
+          "median": "0.2244",
+          "p84": "0.2280"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Parallax, ϖ",
+          "unit": "mas",
+          "p16": "2.3482",
+          "median": "2.3682",
+          "p84": "2.3885"
+        },
+        {
+          "section": "Orbit and astrometry",
+          "parameter": "Distance, d",
+          "unit": "pc",
+          "p16": "418.7",
+          "median": "422.3",
+          "p84": "425.9"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Stellar mass, M1",
+          "unit": "M⊙",
+          "p16": "0.835",
+          "median": "0.926",
+          "p84": "0.996"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Stellar radius, R1",
+          "unit": "R⊙",
+          "p16": "0.888",
+          "median": "0.970",
+          "p84": "1.057"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "Stellar effective temperature, T1",
+          "unit": "K",
+          "p16": "5631",
+          "median": "5834",
+          "p84": "6032"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf mass, M2",
+          "unit": "M⊙",
+          "p16": "1.196",
+          "median": "1.253",
+          "p84": "1.286"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf radius, R2",
+          "unit": "R⊙",
+          "p16": "0.00444",
+          "median": "0.00496",
+          "p84": "0.00571"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf effective temperature, T2",
+          "unit": "K",
+          "p16": "3939",
+          "median": "6908",
+          "p84": "13469"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf surface gravity, log10 g2",
+          "unit": "cgs",
+          "p16": "9.002",
+          "median": "9.146",
+          "p84": "9.253"
+        },
+        {
+          "section": "Luminous star and companion",
+          "parameter": "White dwarf cooling time, tcool",
+          "unit": "Gyr",
+          "p16": "1.66",
+          "median": "4.17",
+          "p84": "6.82"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Primary impact parameter, b",
+          "unit": "—",
+          "p16": "0.056",
+          "median": "0.180",
+          "p84": "0.362"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Approximate crossing time",
+          "unit": "h",
+          "p16": "3.08",
+          "median": "3.41",
+          "p84": "3.74"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Secondary conjunction phase",
+          "unit": "cycles",
+          "p16": "0.49516",
+          "median": "0.50129",
+          "p84": "0.50764"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Lensing contribution at primary conjunction",
+          "unit": "ppm",
+          "p16": "832",
+          "median": "1013",
+          "p84": "1218"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "White dwarf transit contribution",
+          "unit": "ppm",
+          "p16": "-47.6",
+          "median": "-32.8",
+          "p84": "-24.3"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Net primary brightening",
+          "unit": "ppm",
+          "p16": "803",
+          "median": "978",
+          "p84": "1177"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Predicted secondary eclipse depth",
+          "unit": "ppm",
+          "p16": "7.8",
+          "median": "44.5",
+          "p84": "182.6"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "TESS flux ratio, F2/F1",
+          "unit": "ppm",
+          "p16": "8.0",
+          "median": "45.7",
+          "p84": "186.8"
+        },
+        {
+          "section": "Conjunctions and fluxes",
+          "parameter": "Gaia G flux ratio, F2/F1",
+          "unit": "ppm",
+          "p16": "6.4",
+          "median": "53.3",
+          "p84": "302.7"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "RV jitter",
+          "unit": "km s−1",
+          "p16": "0.167",
+          "median": "0.569",
+          "p84": "1.175"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Additional photometric white noise",
+          "unit": "ppm",
+          "p16": "32",
+          "median": "108",
+          "p84": "211"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Correlated photometric noise amplitude",
+          "unit": "ppm",
+          "p16": "331",
+          "median": "466",
+          "p84": "725"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Photometric correlation time",
+          "unit": "d",
+          "p16": "0.113",
+          "median": "0.525",
+          "p84": "1.415"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "AL white jitter per CCD measurement",
+          "unit": "µas",
+          "p16": "19.2",
+          "median": "30.9",
+          "p84": "39.2"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "AL jitter shared within each transit",
+          "unit": "µas",
+          "p16": "2.7",
+          "median": "8.3",
+          "p84": "15.5"
+        },
+        {
+          "section": "Noise and dilution",
+          "parameter": "Third light relative to the binary flux",
+          "unit": "%",
+          "p16": "0.52",
+          "median": "1.88",
+          "p84": "3.95"
+        }
+      ],
+      "figures": {
+        "field": {
+          "file": "tic52869343-field.png",
+          "width": 2400,
+          "height": 882,
+          "sha256": "199c38b1d99c476ef4c342d22884b003614a1ec5072c115458ab95843d803307",
+          "source": "20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf"
+        },
+        "fit": {
+          "file": "tic52869343-fit.png",
+          "width": 2401,
+          "height": 1006,
+          "sha256": "b1ac030bcf97c572efaf4f7fbc537240d8f010232f6c31c8f517cfe1083e9315",
+          "source": "20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf"
+        },
+        "phase": {
+          "file": "tic52869343-phase.png",
+          "width": 1600,
+          "height": 1306,
+          "sha256": "d3334710526ccb93a8587ce3141fd51330fd8a4144dbb40876b57cbdba6e6a99",
+          "source": "20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf"
+        },
+        "aperture": {
+          "file": "tic52869343-aperture.png",
+          "width": 2400,
+          "height": 1086,
+          "sha256": "248e724c9bbff8d3ff8dae0385621aade4abf26c565896368eb198b5a4852c80",
+          "source": "20261220/tic52869343/phase/tic52869343_phasecurve_checks.pdf"
+        }
+      }
+    }
+  },
+  "replaced_parent_sha256": {
+    "20261220/tic63082902/tic63082902_en.pdf": "f2784ae6b7fd59f14ef09b5fdce76c3a37a8c937e31b80be8da3e00fbad816b8",
+    "20261220/tic63082902/README.md": "ea2603e93628f767e68e0d5c8e3d6c6f4aa1e1d19c13116a723e2817faae25a1",
+    "20261220/tic52869343/README.md": "68ecd047d729d62f2b1031504599f164e764dafadb5375b0af2ab1192044f7aa"
+  },
+  "parents": {
+    "20261220/selection5_periodic_review.json": "80e4393511eed4b090e4170dc94104b580c6e41444c4896e4c84f5e3b0222abe",
+    "20261220/tic52869343/README.md": "d631bd157491349695aa0b41823c7b5748258002b50dd71cd3b9fb6401445a43",
+    "20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf": "004451827516ec180e87b14a0bc208e0e736f9dd3cf2f3850fabf28f74dc8d71",
+    "20261220/tic52869343/phase/tic52869343_phasecurve_checks.pdf": "6aa430d9efd360394d042a55c399d050a45fff441988fc72edb46eab4b544110",
+    "20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf": "0a8b6db0ed84a91c1d5e72ba694e326dd79758ee1702e4dee9509cb77fb7bd47",
+    "20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf": "cf0f54bc4b5fb54acd6ebf2dae9a103797867004bb97916f3aa36367813090fc",
+    "20261220/tic52869343/tic52869343_en.pdf": "42330a6d9b2064253ac5d2dc61c0d8a04b5349e2903ce58fad24862c536d22db",
+    "20261220/tic63082902/README.md": "fe2aa32726d36b5d7969c0e135de936bd1987d91519d360fa646d58371e2cd8a",
+    "20261220/tic63082902/closure/mass_radius.pdf": "6d032d7e00aad72276fde3efb2d0cf73f6e34c3239bcdf9e3d1eac0e0643f915",
+    "20261220/tic63082902/comparison/tic63082902_centroid_offsets.pdf": "ee014786c37a3f566ebf4878453fe43f497db7a830705517cf41c87acf71b4cf",
+    "20261220/tic63082902/comparison/tic63082902_joint_fit_orbit_inset.pdf": "48a1501ad4264f497e3ae97072568be7c949f083a5488f04c3859c56661145aa",
+    "20261220/tic63082902/comparison/tic63082902_phasecurve_checks.pdf": "6af9350619fdf3eb73dc48924b703b7fed4a0272efe43252717d9e53b244e994",
+    "20261220/tic63082902/comparison/tic63082902_phasecurve_prediction.pdf": "6e04bf048df7c542e9c09c4cfa30ef303abca1416733d267d59da15de43c12ad",
+    "20261220/tic63082902/radius/radius.pdf": "8560a00ac54e4c6757e2ff188429271db0fdf5fa58426040514e0fcabb8febfb",
+    "20261220/tic63082902/tic63082902_en.pdf": "afaa0b9e6fe5b3992b6611d38d2e6f57c62a290885ff1c9f8496a0612127c374"
+  }
+}

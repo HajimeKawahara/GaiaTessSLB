@@ -1,0 +1,242 @@
+{
+  "record_type": "sphinx_pulse_catalog_build",
+  "release": "0.4.0",
+  "catalog_date": "2026-12-20",
+  "recorded_utc": "2026-12-20T05:02:41.222536+00:00",
+  "distribution": "Local offline HTML build and review files",
+  "published": false,
+  "upstream_base_commit": "2dc1603bc10bd8d2f8effc43cb2d9fe2dac842a7",
+  "snapshot": "mceg/evidence/20261220/pulse_catalog.json",
+  "snapshot_sha256": "bb6d1bad59b5a9988551a531a47130f87d08def0c950a8ce9677679ede8987be",
+  "snapshot_parents": {
+    "20261210/manuscript_search_selections.json": "07c608613ace3481d838296c03883a5b8573cd6221faf49fa87110920c643eae",
+    "20261212/lc_lookalikes.json": "3e767d841619475375cc4529718f1a5f7f578b76bcb46c2211c22cf13379c465",
+    "20261212/selection12_single_review.json": "0c4ab9374e6b7ac23b711a425825f13967db660b703b6407a0b0455bad1862c2",
+    "20261212/selection3_search_review_003.json": "280cd8d8937fd6ffb97a9df17f5e907d26e7caa6fc1c02747c50f0eb168b5f43",
+    "20261212/selection3_search_review_001.json": "692a4fff1df88ec00a4c75783d52baa9b01a77f4f192e98a51fbd9623f914b78",
+    "20261210/tic20227700_followup.json": "eacf8f207135187dc531d278b6aa9ff1a9425461331a42f74bee935084b34126",
+    "20261210/parent_search_vetting_007.json": "beb76e3950614c1b71bcdeb2486724aa08223eb4cde671d3070962f416ea5f6b",
+    "20261209/figure2_pointwise_medians.json": "f4e0f2df5c761de4f8987e773a31aa6d1b7a27df48133cef3ce46a844ae6f9df",
+    "20261209/manuscript_slb_naming.json": "2b2b7d693dd9550031d66eaf63bb4b19509be7128c96d6908d871839069b0304",
+    "20261213/pulse_catalog.json": "9b1ec164b6bae809192429d114843da97cd38bee65d65e82edea6aef898a41b7",
+    "20261215/selection4_search.json": "128b561980fbab2c9b1ce4bea2275626db1e27c8016209910f4537342df8b8fa",
+    "20261215/selection4_review.json": "5666d31ae6157c332f32189dc629c264990930ccda1adec00cb258f8b1e9e4ff",
+    "20261215/pulse_catalog.json": "fd6b3fd0ebd8b4f137d08b483fcbf49d779b0fdf0381b822b44333561ba52fa2",
+    "20261215/moving_sources.json": "d7011765d33fa6b586824fe7fa5c61edaffab64f0e3d94c2c2d7f14eec1953c2",
+    "20261220/selection5_review.json": "e76dc47807ad1fa80a77fe295723407a58fbdb2ed0a9874bed8e68a55d5fa9b8",
+    "20261220/selection5_pair/review.json": "d1bbb5431fc32f24024ee75599f3f3a3d7a9fe0d85573512ea2513459f68450c",
+    "20261219/tic52869343/pixel_review.json": "a03561dc87066285e66bf44203057f043f318b2b95d69856c3d6d94900354510",
+    "20261220/tic63082902/pixels/asteroid.json": "90fadbffe85e54fca99e1e93f673f9c0edf1c59bdcf7d69074339703d09fb7cb",
+    "20261220/tic52869343/joint/posterior_summary.csv": "6e1963049bb0913228ee97a74cf652118d06708039f3041467dc9bb86890a129",
+    "20261220/tic52869343/tic52869343_report.pdf": "0dd744ca6ab114acd5f6312ef25972b13fd1c75fb03c5bdfdf06a89ad2a47cdd",
+    "20261220/tic52869343/README.md": "68ecd047d729d62f2b1031504599f164e764dafadb5375b0af2ab1192044f7aa",
+    "20261220/tic52869343/tracking.yaml": "af5b35b4ad39a9904588a7841518a5f4c840b0610d68ea72bd2c63b301bfa026",
+    "20261220/tic63082902/comparison/posterior.csv": "dd5f8d8bb64f9ceb926fe064baa03497f40899524d0063574b984ce052272024",
+    "20261220/tic63082902/tic63082902_en.pdf": "f2784ae6b7fd59f14ef09b5fdce76c3a37a8c937e31b80be8da3e00fbad816b8",
+    "20261220/tic63082902/README.md": "ea2603e93628f767e68e0d5c8e3d6c6f4aa1e1d19c13116a723e2817faae25a1",
+    "20261220/tic63082902/tracking.yaml": "63cfcaf91272459fb187410d9d08fb939528e0294c929e4845fbc3dd56a21848"
+  },
+  "selection_counts": {
+    "sources": [
+      11017,
+      3530,
+      2122,
+      61079,
+      18765
+    ],
+    "usable": [
+      10853,
+      3491,
+      2089,
+      60157,
+      18464
+    ],
+    "single_triggers_reviewed": [
+      3195,
+      115,
+      137,
+      1595,
+      220
+    ],
+    "fp_events_listed": [
+      568,
+      83,
+      51,
+      1405,
+      5
+    ]
+  },
+  "categories": {
+    "SLB": 2,
+    "Variable": 20,
+    "FP": 1875,
+    "Hold": 2,
+    "SLC": 2
+  },
+  "selection5": {
+    "categories": {
+      "Variable": 6,
+      "SLC": 2,
+      "Hold": 1,
+      "FP": 5
+    },
+    "coverage": {
+      "sources": 18765,
+      "with_photometry": 18464,
+      "no_coverage": 235,
+      "no_usable_data": 66,
+      "requested": 124650,
+      "searched": 118074,
+      "unavailable": 6576,
+      "singles": 26684,
+      "periodic": 684
+    },
+    "candidates": {
+      "52869343": "5583084926455785728",
+      "63082902": "668547707285277440"
+    },
+    "reviewed_singles": {
+      "FP": 136,
+      "likely_FP": 66,
+      "unresolved": 18
+    },
+    "reviewed_periodic": {
+      "unresolved": 3,
+      "Variable": 6,
+      "SLC": 2,
+      "Hold": 1
+    },
+    "alternate": {
+      "hypotheses": 373,
+      "incomplete": 0,
+      "reviewed": 8
+    },
+    "illustrated_targets": 14,
+    "illustrated_fp": 5
+  },
+  "site": {
+    "targets": 1901,
+    "events": 2112,
+    "html_pages": 1910,
+    "checked_links": 52683,
+    "plots": 9985,
+    "plots_scope": "New Selection 5 plots rendered from the frozen arrays. Existing plots retained for Selections 1 to 4.",
+    "browser": "Offline headless Chromium, 1300 and 390 pixels. All 14 new TICs, index, methods and two selection pages. Image decoding, width, SLC, SLB, MOVE, Gaia ID, selection and reset passed.",
+    "build": "Sphinx -W -E and docs/verify.py passed. Review atlas has 12 pages."
+  },
+  "environment": {
+    "python": "3.12.3",
+    "mceg": "832c939696aa06c2070d97dbd6db9496c21eebf0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "sphinx": "8.2.3",
+    "playwright": "1.66.0"
+  },
+  "verification": {
+    "exploration": "PASS exploration  2026-12-14 manuscript DA fits for Figure 2 and Table 1",
+    "model_tests": "7 passed",
+    "tic52869343": "PENDING exploration  TIC 52869343 candidate figures, 20 December 2026 JST",
+    "tic63082902": "PENDING exploration  2026-12-20. TIC 63082902 Three-page report matching TIC 52869343, Figures 1 to 3, conditional WD radii and UV tests.",
+    "portable_checks": "Candidate decision checks pass. TIC 63082902 has eight assessment checks with no failures. Stored physical radius support remains unknown.",
+    "reader": "Pinned local source and Python 3.12 with SymPy 1.14.0. Candidate trial stores were outside the portable check."
+  },
+  "inputs_sha256": {
+    "catalogs/selection5/README.md": "d7be998c438c2ee189d6c1419dbd3368ae73f61e3cd828029e7558afdd9a142f",
+    "catalogs/selection5/alternate_orbits.csv": "d73e3cc72ca2ae27739dc9398ad653035be2a7e2d2d6045998e8c276173ae8ff",
+    "catalogs/selection5/coherence.csv": "0c644d6e16228a34c5eaf6028dcd6af97ae80f541fa437a23fcc04a0c9915238",
+    "catalogs/selection5/coverage.csv": "bef32e984244e6f1367aa14f9a59be3c2d459a60f812162cf08ffa490c3bac01",
+    "catalogs/selection5/false_positives.csv": "756093d49b5dfb1d515ae0f21c9501fe23d4c604e336010b1eb03f0956cadba0",
+    "catalogs/selection5/periodic.csv": "d86a5c908b5fb09d12931ee71b70770a1f4c5f206591715aa03b9c5efdedaa4a",
+    "catalogs/selection5/review.pdf": "cff30b63f9fd2199da411f443eec14bfeb5431d90da66927b67a21d7c916b772",
+    "catalogs/selection5/singles.csv": "7912c2f773b377827a7d2cda01a054b382273df1b6d501620900e866eebbb82b",
+    "docs/README.md": "46e047338f3b4112343386456c06e1fd3f452771a55593a6f749c1d3e900f444",
+    "docs/_static/filter.js": "10442f02a38f5cdf9d5ed05b43c555b3e4c475c2a19e830938de4692e1825c6d",
+    "docs/_static/pulse.css": "e92fefa885b23e5ff012dfe36bd30611c7307a6aaf3bdff2217b4259b71a5425",
+    "docs/_templates/case.html": "9dd369caa97a4cfcd6df56dbee3276fcfd8b6c9cfd13bb91fd149ef7054c5544",
+    "docs/_templates/catalog.html": "713acaffe2b72c5763d91025f766915c0b71fb3e0dbba6224b0d1e9e7e61e318",
+    "docs/_templates/layout.html": "9af17e209ea218f25250bb5d9a949f0bdb25a78d422a09adf969c4b120537af5",
+    "docs/_templates/motion.html": "a1a213cb48a76a5efb0db45b298294877ab57c9a04af5b45290ac12d6913594b",
+    "docs/_templates/selection4.html": "035092e9e558965cbf0c234253cadb1e6934aaceb023e40ce2990d604d932a7c",
+    "docs/_templates/selection5.html": "3374f06e21a377185109b9ac1489fe19f2ca6d2ce13a13b8063b160a9eb8e408",
+    "docs/_templates/selections.html": "f7775b6ba7446eada145e13a86edb3c1a999855a724fa3a0164367690105cd6d",
+    "docs/_templates/slb56.html": "5b556c1a48296aa478d35c9d2398ededfeb287caf72e0bf8aa20e37f0c5dee84",
+    "docs/_templates/star.html": "511233d51e489febdfb4b7f40975bcbdcb189b3a68bc73c4f7776c99b8713fa3",
+    "docs/_templates/tracks.html": "316f7467c0dbe1dce62215b1d4875a41b85499b18dafae8b4c18d6c298db166d",
+    "docs/charts.py": "dff71654317736f86b31683fed729416c00e7557b89c0e1281861ab0b1c3d154",
+    "docs/conf.py": "27f089acdfe0d88c298b0833352fbe034026761e6705726991712b3e796da100",
+    "docs/fields.py": "db3879c3c704c21ba28cfcd294ed656b117ddc8e8b6e87cb1a8a7ec4b675dfd7",
+    "docs/freeze.py": "83ebb027a9d86a1f734e4c5b9227e3db54a4ddab0548807f8fc986b72ff867a8",
+    "docs/index.rst": "11c964b3f8a8fe1d222a20fd20c8d1c5fef291a5e50736d09b9f547b743e296a",
+    "docs/kepler.rst": "a8a3acbc6966770c4da4cccd9e48f221939c78bdfab05ceaf9f40e0403e61ab8",
+    "docs/localize.py": "cc254f2da5fa62bbaf2c0d82919a13eef1716c4515efe433f662fac13e4390f4",
+    "docs/methods.rst": "04de6387f7091ad3d9daf31d053ea37a1871b61d6aa9618070b598a55afc8cbf",
+    "docs/motion.rst": "0a0e5c6690f4cb93a24d859ad3b8d82ba2038e2c663ee2778ad1913a9d4c19bc",
+    "docs/moving.py": "51acd51882bf2a97d3d2bf7611e22e6e717b3576049cce9fb6a9a3d5f381ad8e",
+    "docs/pages.py": "33c691f3ef4afe6c22b274d5fd4ac924f32f2189023c1514407ffa50e05c5024",
+    "docs/requirements.txt": "38d511234466d351d3d1ff480189bac75b890e5189571bf2e8b9b36df669dbf0",
+    "docs/sector105.py": "024c6eb7e055b10c1bc4ebac5e45f2a8c6272f895ff0768b859286bb621b8587",
+    "docs/sector105.rst": "730dc006d72020636ab89d9a1627078d9eb956efc16a923e4ee790f461b54e33",
+    "docs/selection.rst": "1bd8e905d4a3c62f08ee8fc3a45084e0253cc841cc321b6e12069e602d39773a",
+    "docs/selection4.py": "629b0d76dc818229e0beee6b9e8ed520849027605bfa1737f29caf60b28c6927",
+    "docs/selection4.rst": "0dc357c034ff0c7b1c4722c53ef9100d093ce417835ff63e08122e32db8742cc",
+    "docs/selection5.py": "e06c8aabf30930329c8ce453a953dfc390f9c944cbfe8d7b1306b65a25c8bd7e",
+    "docs/selection5.rst": "693094b6f88fd0b0c270d8d68e984ecb82e440f29a16e469fa5472928e33993b",
+    "docs/slb56.rst": "0e76a6dd894f58c1719b5d348153d09cfdc291748c104f57491124316bbca5bd",
+    "docs/snapshot.py": "8412ad8b99f01f429431fb124f5480c029e1f0cc18e5d2e6d477c1e32ae043ac",
+    "docs/targets.py": "6af570983f386e606a564c4e590a258cef2adcc650fcc0af8c4ffa45d776bf39",
+    "docs/verify.py": "12aea3dcc9b705b37f8225fd02d4804f1486523560bf336d6d0ad4a6fca396cb"
+  },
+  "built_pages_sha256": {
+    "docs/_build/html/_static/provenance.json": "f521369cbe9d289ecb83f3160e344d72bbcef6fe5263ed1d8641d4e7121b5591",
+    "docs/_build/html/index.html": "123a0af65126be746f20655c6f0f9194b26ca3bf3e63f31058878791cd7108c8",
+    "docs/_build/html/methods.html": "ecb07623573faec7aa5bf500d24d04c4bad5f0084ddacf7f6e541d2835afa498",
+    "docs/_build/html/objects/123757540.html": "629f7954839c838c323972729957acccbc9513958499ea6fd1ac72568d9d63cd",
+    "docs/_build/html/objects/137483610.html": "306b5f832c1d771c990ae1d047646ce8e09d980d49df2c69c5d880f0e523490b",
+    "docs/_build/html/objects/1551610817.html": "b9cb5536b0818710328985fb4efd9324edff5965664e0fe5cf78220507b8188d",
+    "docs/_build/html/objects/156169698.html": "30c16207f2a433025a28630e8b6fc4e23722ab65331bf674e904fb56d24413c1",
+    "docs/_build/html/objects/184553891.html": "33897f35d3b26432c1e791655b99f1309385c5c3ccbec6946ced55e486f2d66a",
+    "docs/_build/html/objects/201965191.html": "d8b9ac42e76ecc915e2e8f5a1548a2b4ee5a0001b26cb119e556591073419cfa",
+    "docs/_build/html/objects/247374747.html": "1f7a02e890603eb1cd3bec9c3dc8fb0ae5813c7441a1cd31ae261d391255bdcc",
+    "docs/_build/html/objects/260476144.html": "6292c156c7e2a0f6f4011506e0b3b87a6284d1f5c395393bf9894f0a08855c09",
+    "docs/_build/html/objects/312888710.html": "c97ac168f1865775ad003740ff0c13b1524ef3432f71676a4d614161e94ba0ec",
+    "docs/_build/html/objects/31916092.html": "1fd2fe23588cc29ee537d96ba5854218adf267866f196fb72cd0c23a70c0c408",
+    "docs/_build/html/objects/37745985.html": "76d5f73096428144c17c51629cc996d77e1ef5fdc88b2b357a2d03cb9122c6be",
+    "docs/_build/html/objects/420384456.html": "76e4d65a1c7683fd0646037df86142bcd7f0d604aa64af766bc6c7cce6ddcee9",
+    "docs/_build/html/objects/52869343.html": "4ab4a66fb6f1a67dc42e121c7ce4ee4b448e04d8af0540e6c34b31f88852060f",
+    "docs/_build/html/objects/63082902.html": "f1cdf24883d680cd2af63bf17572743c88d6813c5d62ba997c57caeb657fd456",
+    "docs/_build/html/selection.html": "c51e9183692af1a73dbdbaa3c11eab1c16a626e9aa499c0a87d3426c356ff8ae",
+    "docs/_build/html/selection5.html": "a6a49d289b833ecdf05cbd6e04f808b7dabf0b3f38f3d81e58150398339c1e7a"
+  },
+  "downloads_sha256": {
+    "catalog.csv": "2ee7443dff40f9b48e961b92fe8c001aa498ff2ea7e6c6c465b6ecfc0e4bec2c",
+    "centroids.csv": "32d68da145444c8f00b06ac64492dc20726d25ce58079d682dc29aed6f68818a",
+    "events.csv": "fbe695151ff93c6615307a823b4ac20b7bf92d9e251d342ad91bb301866a958c",
+    "moving-sources.csv": "cb0db953291db45ce87340f3acb241076ae24b16767967b999e94275f29e1d67",
+    "sector105.csv": "791e46087e819a63b808897baf6806fd77575331a76b4c32e73dbadb3144d633",
+    "selection4-fp.csv": "8bd3d10657bfee73d558bfb37e1ab87f0b80ecfb22ddffea09dfbc44bfa0b6c3",
+    "selection5-52869343.pdf": "0dd744ca6ab114acd5f6312ef25972b13fd1c75fb03c5bdfdf06a89ad2a47cdd",
+    "selection5-63082902.pdf": "f2784ae6b7fd59f14ef09b5fdce76c3a37a8c937e31b80be8da3e00fbad816b8",
+    "selection5-alternate_orbits.csv": "d73e3cc72ca2ae27739dc9398ad653035be2a7e2d2d6045998e8c276173ae8ff",
+    "selection5-coherence.csv": "0c644d6e16228a34c5eaf6028dcd6af97ae80f541fa437a23fcc04a0c9915238",
+    "selection5-coverage.csv": "bef32e984244e6f1367aa14f9a59be3c2d459a60f812162cf08ffa490c3bac01",
+    "selection5-false_positives.csv": "756093d49b5dfb1d515ae0f21c9501fe23d4c604e336010b1eb03f0956cadba0",
+    "selection5-periodic.csv": "d86a5c908b5fb09d12931ee71b70770a1f4c5f206591715aa03b9c5efdedaa4a",
+    "selection5-review.pdf": "cff30b63f9fd2199da411f443eec14bfeb5431d90da66927b67a21d7c916b772",
+    "selection5-singles.csv": "7912c2f773b377827a7d2cda01a054b382273df1b6d501620900e866eebbb82b"
+  },
+  "review_bundle_sha256": {
+    "results/selection5_review_20261220/selection5-review-20261220.zip": "cc070f9baa58eeb71578b32bc05e9ef9658322afe24946f1c6108db445f6a76b"
+  },
+  "assessment": "incomplete",
+  "reason": "TIC 52869343 companion identity and TIC 63082902 physical radius remain open. Only selected triggers received a detailed review.",
+  "next_review": "Revisit the candidate follow-up records with independent data and assess the unreviewed triggers before any completeness claim.",
+  "search_cross_check": {
+    "record": "mceg/evidence/20261220/selection5_search.json",
+    "sha256": "a27dcf275e1589a407c9c5f26e7b379b81e4825dca8319ea717920dbce80e73c",
+    "agrees_on": [
+      "final coverage",
+      "SLC identities",
+      "single, periodic and alternate-orbit dispositions and CSV hashes"
+    ]
+  }
+}

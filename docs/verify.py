@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from snapshot import FP_REVIEW, MOTION, PRIOR_FP, RECORD, REVIEW, display_file, load_catalog
+from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, PRIOR_FP, RECORD, REVIEW, display_file, load_catalog
 
 DOC = Path(__file__).resolve().parent
 ROOT = DOC.parent
@@ -51,6 +51,121 @@ def table(file):
         return list(csv.DictReader(f))
 
 
+def check_five(rec,objects,events,pages):
+    review=rec['five']
+    summary=HTML/'selection5.html'
+    credit=rec['slc_notes']['first_identification']
+    assert urlsplit(credit['post']) in pages[summary].links
+    assert urlsplit('https://doi.org/'+credit['doi']) in pages[summary].links
+    assert 'first identified both systems as self-lensing candidates' in summary.read_text()
+    for name,h in rec['ledgers'].items():
+        assert sha(STATIC/('selection5-'+name))==h==sha(FIVE/name)
+        assert urlsplit('_static/selection5-'+name) in pages[summary].links
+    assert sha(STATIC/'selection5-review.pdf')==sha(FIVE/'review.pdf')
+    singles=table('selection5-singles.csv')
+    repeats=table('selection5-periodic.csv')
+    assert len(singles)==review['singles']==220 and len(repeats)==12
+    assert len({r['event_id'] for r in singles+repeats})==review['priority']+review['supplement']==232
+    assert Counter(r['disposition'] for r in singles)==review['diagnoses']
+    assert Counter(r['disposition'] for r in repeats)==review['periodic']
+    fp=table('selection5-false_positives.csv')
+    assert [r for r in singles if r['disposition']=='FP']==fp
+    keep={r['event_id']:r for r in fp if r['native_pass']=='True' or r['pattern']=='MOVE'}
+    selected=[e for e in events if e['selection']=='5']
+    assert len(selected)==len(keep)==5
+    for e in selected:
+        src=keep[e['event_id']]
+        assert all(e[k]==src[k] for k in ('review_id','tic_id','sector','evidence','pattern'))
+    assert {r['tic_id'] for r in repeats if r['disposition']!='unresolved'}=={
+        r['tic_id'] for r in objects if r['selection']=='5' and r['category']!='FP'}
+    assert {r['tic_id'] for r in objects if r['category']=='SLC'}=={'52869343','63082902'}
+    assert review['reconciliation']['totals']['with_photometry']==18464
+    coverage=table('selection5-coverage.csv')
+    stat=review['coverage']
+    assert len(coverage)==len({r['source_id'] for r in coverage})==stat['sources']==18765
+    assert all(r['complete']=='True' and int(r['searched'])+int(r['unavailable'])==int(r['requested'])
+               for r in coverage)
+    assert sum(int(r['searched'])>0 for r in coverage)==stat['with_photometry']==18464
+    for name in ('searched','requested','unavailable','singles','periodic'):
+        assert sum(int(r[name]) for r in coverage)==stat[name]
+    assert len(table('selection5-alternate_orbits.csv'))==review['alternate']['reviewed']
+    assert all(r['event_id'] in {e['event_id'] for e in singles+repeats}
+               for r in table('selection5-coherence.csv'))
+    extra=rec['periodic_review']
+    for name,h in extra['outputs'].items():
+        path='selection5-periodic-'+name
+        assert sha(STATIC/path)==h==sha(FIVE/'periodic_review'/name)
+        assert urlsplit('_static/'+path) in pages[summary].links
+    primary=table('selection5-periodic-all.csv')
+    alt=table('selection5-periodic-alternatives.csv')
+    assert len(primary)==len({r['source_id'] for r in primary})==extra['primary']==684
+    assert {r['source_id'] for r in primary}=={r['source_id'] for r in coverage if int(r['periodic'])}
+    assert {r['event_id']:r['disposition'] for r in repeats}=={
+        r['event_id']:r['disposition'] for r in primary if r['previous']}
+    assert len(alt)==extra['alternatives']==5 and sum(not r['previous'] for r in alt)==3
+    assert {r['source_id'] for r in alt}<={r['source_id'] for r in primary}
+    assert len({r['orbit_key'] for r in primary+alt})==len({r['review_id'] for r in primary+alt})==689
+    new=[r for r in primary if not r['previous']]
+    assert len(new)==extra['additional']==672 and all(r['disposition']=='no_promotion' for r in new)
+    assert Counter(r['screen'] for r in new)==extra['primary_screen']
+    assert Counter(r['predicted_screen'] for r in new)==extra['predicted_screen']
+    assert len(table('selection5-periodic-cycles.csv'))==extra['cycle_rows']
+    print(f"Verified Selection 5, {len(singles)} selected singles, {len(primary)} periodic signals, "
+          f"{len(alt)} alternate orbits and two SLC reports.")
+
+
+def check_candidate(obj,d,page,rec):
+    t=obj['tic_id']
+    note=rec['slc_notes']['systems'][t]
+    parents=rec['parents']
+    report=obj['report']
+    assert urlsplit('../_static/'+report) in page.links
+    assert f'../_static/plots/{t}-windows.png' in page.images
+    folder='20261220/tic'+t+'/'
+    src=folder+'tic'+t+'_en.pdf'
+    assert src==note['note'] and sha(STATIC/report)==parents[src]==sha(EVIDENCE/src)
+    letter,nplots,nparams=('B',4,35) if t=='52869343' else ('A',6,39)
+    assert obj['skydex_candidate']==note['candidate']==letter
+    assert obj['identification_doi']=='10.5281/zenodo.25403884'
+    assert obj['skydex_post']=='https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates'
+    assert urlsplit(obj['skydex_post']) in page.links
+    assert urlsplit('https://doi.org/'+obj['identification_doi']) in page.links
+    body=(HTML/'objects'/(t+'.html')).read_text()
+    assert f'first identified TIC {t} as a self-lensing candidate' in body
+    assert f'Candidate {letter}' in body and 'Jiménez Alba (2026), Zenodo,' in body
+    assert {'joint-fit','companion','positions','phase','parameters','survey'} <= page.ids
+    assert len(note['figures'])==nplots
+    for f in note['figures'].values():
+        assert '../_static/slc/'+f['file'] in page.images
+        assert sha(STATIC/'slc'/f['file'])==f['sha256']
+    params=f'selection5-{t}-parameters.csv'
+    assert urlsplit('../_static/'+params) in page.links
+    assert len(note['parameters'])==nparams and table(params)==note['parameters']
+    for q in note['parameters']:
+        values=[q[k].replace('-','−') for k in ('p16','median','p84')]
+        assert f"<td>{values[0]}</td><td><strong>{values[1]}</strong></td><td>{values[2]}</td>" in body
+    posterior,=[p for p in parents if p.startswith(folder) and p.endswith('.csv')]
+    with (EVIDENCE/posterior).open() as f:
+        estimates={r.get('parameter',r.get('name')):float(r['median']) for r in csv.DictReader(f)}
+    first=t=='52869343'
+    assert obj['period_days']==estimates['period'] and obj['wd_mass_msun']==estimates['m2']
+    assert obj['epoch_btjd']==estimates['epoch_btjd' if first else 't_front']
+    assert obj['height_ppm']==estimates['peak_ppm' if first else 'peak']
+    assert obj['count']==(11 if first else 8)
+    v=d['windows']
+    use=v[:,5]==0
+    assert use.sum()==obj['search_windows'] and (~use).sum()==obj['omitted_windows']==int(not first)
+    assert (v[use,3]>0).sum()==obj['positive_fits']
+    w=v[use,4]**-2
+    assert np.isclose(np.average(v[use,3],weights=w),obj['search_mean_ppm'])
+    assert np.isclose(w.sum()**-.5,obj['search_error_ppm'])
+    assert len(d['orbital_points'])==obj['phase_samples']
+    if not first:
+        assert v[~use,0].item()==46 and abs(v[~use,2].item()-obj['crossing_btjd'])<.02
+        assert d['crossing'].shape==(9,9,9) and '(71543)' in obj['asteroid']
+        assert f'../_static/plots/{t}-track.png' in page.images
+
+
 def check():
     rec=load_catalog()
     raw=ROOT/rec['display_directory']
@@ -66,8 +181,12 @@ def check():
     home=HTML/'index.html'
     binaries=HTML/'slb56.html'
     kepler=HTML/'kepler.html'
-    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection4.html', 'sector105.html'):
+    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection4.html', 'selection5.html', 'sector105.html'):
         assert urlsplit(topic) in pages[home].links, topic
+    highlights=[link.path for link in pages[home].links]
+    start=highlights.index('slb56.html')
+    assert highlights[start:start+7]==['slb56.html','kepler.html','objects/52869343.html',
+                                       'objects/63082902.html','selection4.html','selection5.html','sector105.html']
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
@@ -83,7 +202,11 @@ def check():
                 assert f'<html lang="{lang}">' in (HTML/asset).read_text(), asset
     assert prov['date']==rec['date'] and 'v'+prov['release'] in home.read_text()
     assert f'datetime="{rec["date"]}"' in home.read_text()
+    css=sha(DOC/'_static/pulse.css')
+    assert sha(STATIC/'pulse.css')==css
     for path,page in pages.items():
+        assert any(link.path.endswith('_static/pulse.css') and link.query=='v='+css[:12]
+                   for link in page.links),path
         assert any((path.parent/src).resolve()==STATIC/'gaia-tess.webp' for src in page.images),path
         for link in page.links:
             if link.scheme or link.netloc:
@@ -97,10 +220,12 @@ def check():
     assert len(objects)==len({r['tic_id'] for r in objects})==len(rec["objects"])
     assert len({r['gaia_dr4_source_id'] for r in objects})==len(rec["objects"])
     assert len(list((HTML/'objects').glob('*.html')))==len(rec["objects"])
-    assert [r['category'] for r in objects]==['SLB']*2+['Hold']+['Variable']*14+['FP']*(len(objects)-17)
+    assert [r['category'] for r in objects]==['SLB']*2+['SLC']*2+['Hold']*2+['Variable']*20+['FP']*(len(objects)-26)
+    assert 'value="SLC"' in home.read_text()
     index={r['tic_id']:r for r in rec['objects']}
     events=[]
     expected={'WD':1,'WD hypothesis':1,'NS-mass hypothesis':2,'BH-mass hypothesis':2,'Matched SB1 and astrometry':3,'SB1 without an astrometric orbit':4}
+    expected.update({'Faint extension / '+s:5 for s in ('WD','Massive companion','Matched SB1 and astrometry')})
     for row in objects:
         t=row['tic_id']
         obj=index[t]
@@ -127,6 +252,13 @@ def check():
                 assert len(d['al'])==obj['al_n'] and len(d['rv'])==obj['rv_n']
             if obj['category']=='FP':
                 assert len(obj['events'])==obj['count']
+            if obj['selection']==5:
+                assert urlsplit('../selection5.html') in pages[path].links
+                if obj['category']=='SLC':
+                    check_candidate(obj,d,pages[path],rec)
+                if 'rv_n' in obj:
+                    assert len(d['rv'])==obj['rv_n'] and (d['rv'][:,2]>0).all() and np.isfinite(d['rv']).all()
+                    assert f"../_static/plots/{t}-rv.png" in pages[path].images
             if obj['selection']==4 and obj['category'] in ('Hold','Variable'):
                 assert len(d['rv'])==int(row['rv_n']) and np.isfinite(d['rv']).all()
                 assert (d['rv'][:,2]>0).all()
@@ -142,7 +274,7 @@ def check():
                 if e['pattern']=='MOVE':
                     assert d['frames'+str(n)].shape==((19 if e['review_id']=='S4-0978' else 9),9,9)
                     assert any(x.endswith(e['review_id']+'-track.png') for x in pages[path].images)
-                    if e.get('motion_id'):
+                    if e.get('motion_id') or obj['selection']==5:
                         frames=d['frames'+str(n)]
                         endpoints=[]
                         for label in ('first','last'):
@@ -154,7 +286,9 @@ def check():
                         assert abs(length-float(e['track_span_pix']))<.0051 and length>=3.5
     moves=table('moving-sources.csv')
     counts=rec['motion_counts']
-    assert len(events)==219+len(moves) and len(moves)==sum(counts['added'])
+    check_five(rec,objects,events,pages)
+    previous=[e for e in events if e['selection']!='5']
+    assert len(previous)==219+len(moves) and len(moves)==sum(counts['added'])
     review={r['event_id']:r for r in csv.DictReader(REVIEW.open())}
     assert set(r['event_id'] for r in moves)=={k for k,v in review.items() if v['decision']=='MOVE'}
     assert len(review)==sum(counts['nominated'])
@@ -168,8 +302,8 @@ def check():
     assert len(flat)==len(events)
     for item,out in zip(events,flat,strict=True):
         assert all(item.get(k,'')==v for k,v in out.items()),item['event_id']
-    assert Counter(x['selection'] for x in events)==dict(zip('1234',rec['selection_counts']['fp_events_listed']))
-    assert Counter(x['pattern'] for x in events)['MOVE']==119+len(moves)
+    assert Counter(x['selection'] for x in events)==dict(zip('12345',rec['selection_counts']['fp_events_listed']))
+    assert Counter(x['pattern'] for x in previous)['MOVE']==119+len(moves)
     assert sum(counts['triggers'])==41720 and sum(counts['shape'])==10934
     assert all(a+b==n for a,b,n in zip(counts['old_move'],counts['new_move'],counts['added']))
     example=index['17592832']

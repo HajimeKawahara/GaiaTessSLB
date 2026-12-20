@@ -1,0 +1,94 @@
+{
+  "recorded_utc": "2026-12-12T10:39:03.114172+00:00",
+  "record_type": "scoped_post_search_trigger_review",
+  "automatic_search_complete": true,
+  "scientific_vetting_complete": false,
+  "prior_reviewed_targets": 24,
+  "new_periodic_targets_reviewed": 5,
+  "new_single_events_reviewed": 9,
+  "new_single_targets_with_a_reviewed_event": 9,
+  "remaining_new_high_single_events": 127,
+  "targets_with_remaining_high_single_events": 96,
+  "targets_with_no_reviewed_high_single_event": 91,
+  "robust_slb_promotions": [],
+  "periodic_reviews": [
+    {
+      "tic_id": "114858660",
+      "disposition": "not_promoted_nonrepeating_centroid_associated_outlier",
+      "record": "results/selection3_search_20261212/vetting/final_periodics/tic114858660/review.json",
+      "sha256": "da39df53b8c33bfce843e8de01d4dd4a5305a3f3621f4daf9d77aa7ad568e9f3",
+      "physical_exclusion": false
+    },
+    {
+      "tic_id": "70847587",
+      "disposition": "broad_near_periastron_variability_not_a_robust_isolated_lensing_pulse",
+      "record": "results/selection3_search_20261212/vetting/final_periodics/tic70847587/review.json",
+      "sha256": "007d0f7aa8fc1f5f963c7035faf8112b827a1f8b65b607d7336c8d6100f56aae",
+      "physical_exclusion": false
+    },
+    {
+      "tic_id": "418759867",
+      "disposition": "weak_unconfirmed_excess_with_catalogue_geometry_tension_pixel_followup_pending",
+      "record": "results/selection3_search_20261212/vetting/final_periodics/tic418759867/review.json",
+      "sha256": "d59a53bfe81181018da405b3c865aed437d9c028fd2d1f55da3dcd57e816241c",
+      "physical_exclusion": false
+    },
+    {
+      "tic_id": "384293951",
+      "disposition": "not_retained_as_a_robust_isolated_pulse_broad_correlated_variability",
+      "record": "results/selection3_search_20261212/vetting/final_periodics/tic384293951/review.json",
+      "sha256": "361605beb138371adb9c42fcb6c2ffe43bf64cd62f15c9f91ad83b34586082e0",
+      "physical_exclusion": false
+    },
+    {
+      "tic_id": "311256573",
+      "disposition": "weak_unconfirmed_periodic_excess_no_robust_same_Gaia_orbit_lensing_interpretation",
+      "record": "results/selection3_search_20261212/vetting/final_periodics/tic311256573/review.json",
+      "sha256": "44b977e9762c9a26a087277c50ca7f04e01c49e6f9e8f3c463a2053cf507d076",
+      "physical_exclusion": false
+    }
+  ],
+  "single_review": "results/selection3_search_20261212/vetting/final_singles/manual_review.json",
+  "single_ranking": "results/selection3_search_20261212/vetting/final_singles/ranked_events.csv",
+  "weak_periodic_excesses_retained": [
+    "418759867",
+    "311256573"
+  ],
+  "tic418759867": {
+    "cleaner_sectors": [
+      42,
+      70
+    ],
+    "prepared_flux_amplitude_ppm": 627.1688784962754,
+    "prepared_flux_formal_error_ppm": 206.83756532431758,
+    "sap_amplitude_ppm": 465.2814035906242,
+    "sap_formal_error_ppm": 214.18598359870657,
+    "gaia_inclination_deg": 82.52497538903083,
+    "gaia_inclination_error_deg": 1.484555,
+    "nominal_required_inclination_deg": [
+      89.146,
+      90.854
+    ],
+    "distance_to_nominal_transit_boundary_sigma": 4.46,
+    "scope": "Weak photometric excess is not a robust SLB candidate. RV timing alone is permissive; the published Gaia geometry strongly disfavors a transit. Central point-lens amplitude is hypothetical and does not establish a realized lensing pulse.",
+    "pending": "Independent pixel check remains explicitly pending; no all-star physical exclusion.",
+    "photometric_source": "results/selection3_search_20261212/vetting/final_periodics/tic418759867/photometry_review.json; inverse-variance combination of S42 and S70 local fits."
+  },
+  "limitations": [
+    "Priorities and local SNRs are uncalibrated screening diagnostics.",
+    "Only the explicitly documented events and periodic features were manually reviewed; the remainder is unclassified.",
+    "The nine single-event decisions do not classify every event in those nine targets.",
+    "Additional lower-priority triggers also remain outside complete manual scientific vetting."
+  ],
+  "publishing": {
+    "committed": false,
+    "pushed": false,
+    "doc_SLB6_modified": false
+  },
+  "artifact_sha256": {
+    "results/selection3_search_20261212/vetting/final_periodics/REVIEW_SUMMARY.md": "d2d02e98d87f2183dcd98d4df4ec565892c42f06d53d0536e742e577c0e4f552",
+    "results/selection3_search_20261212/vetting/final_periodics/PORTABLE_VALIDATION.json": "c617c20261ba5c2672980679b719f79c64397098081ff5be6a27c9bf68fd3d0f",
+    "results/selection3_search_20261212/vetting/final_singles/manual_review.json": "3840fd068f0dc955e90af3e73d6b070e82561fd3d0b40f95c154cbd05091f80e",
+    "results/selection3_search_20261212/vetting/final_singles/bookkeeping_validation.json": "41c533167a6abf76f17e55d3f42b3020f498ca0779a2a693195c2fb09f6632aa"
+  }
+}

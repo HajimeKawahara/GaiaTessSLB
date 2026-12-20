@@ -43,6 +43,20 @@ historical SLB6 cases and the scope of CI.
 These Selection 5 follow-ups retain their TIC identifiers and separate
 exploratory records. The adopted SLB5 and SLB6 fits are unchanged.
 
+The [Selection 5 catalog review](#selection-5-catalog-review-2026-12-20)
+links both candidates to the final survey coverage and the local site.
+
+David Jiménez Alba first identified TIC 63082902 (Candidate A) and
+TIC 52869343 (Candidate B) as self-lensing candidates in the
+[SkyDex post of 19 December 2026](https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates).
+The follow-up uses the same TESS exposures. See Jiménez Alba (2026),
+Zenodo, [DOI: 10.5281/zenodo.25403884](https://doi.org/10.5281/zenodo.25403884).
+The [candidate page record](evidence/20261220/selection5_slc_notes.json)
+links the English analysis notes, all 74 parameter intervals, and the
+original figure files to the two catalog entries. The
+[v0.4.2 local build](evidence/20261220/pulse_catalog_site_v0.4.2.json)
+records the downloadable files and browser checks.
+
 ### TIC 52869343
 
 The [three-page English analysis note](evidence/20261220/tic52869343/tic52869343_en.pdf)
@@ -454,3 +468,85 @@ Solar System objects.
 The [local build record](evidence/20261215/pulse_catalog_site_v0.3.0.json)
 covers 1,887 target pages and 2,107 illustrated FP events. It records the
 independent offline build, input hashes and HTML checks.
+
+## Selection 5 catalog review (2026-12-20)
+
+The [final coverage ledger](../catalogs/selection5/coverage.csv) counts
+18,765 Gaia sources once each. Two late archive responses and four
+aperture rechecks resolve all six pending targets from the five search
+passes. We searched 118,074 target–sector pairs for 18,464 sources.
+235 sources had no requested sectors and 66 had no usable measurements.
+The [review record](evidence/20261220/selection5_review.json) retains
+the original checkpoints under `search` and `screen`. Use `coverage` for
+the reconciled totals of 26,684 single and 684 periodic triggers.
+The [search completion record](evidence/20261220/selection5_search.json)
+agrees on the coverage, candidate identities and three review ledger
+hashes. Its aperture tests use a different extraction from the joint fits.
+
+The [review ledgers](../catalogs/selection5/README.md) and
+[atlas](../catalogs/selection5/review.pdf) cover 205 high-priority
+and 27 supplemental triggers. Of 220 single events, 136 have an FP
+explanation, 66 are likely FPs and 18 remain open. The 12 periodic
+decisions comprise two SLCs, six variables, one hold and three open
+cases. Eight alternate-orbit entries use a separate ledger. The late
+Sector 82 trigger on TIC 299154497 is a separate image-motion check.
+
+The [v0.4.0 catalog extension](evidence/20261220/pulse_catalog.json)
+adds 14 illustrated targets including both SLCs. The main table uses
+the candidate joint fits. Separate panels show the original survey
+windows and the Sector 46 crossing by asteroid (71543) on TIC 63082902.
+The [local build record](evidence/20261220/pulse_catalog_site_v0.4.0.json)
+records site checks and outstanding interpretations. The trigger review
+is selective and the single-pulse injection tests do not establish
+survey completeness. The public site has not been updated by this build.
+
+### Complete periodic review
+
+The [periodic record](evidence/20261220/selection5_periodic_review.json)
+extends the initial review to all **684 primary periodic triggers**.
+The [ledger](../catalogs/selection5/periodic_review/all.csv) and
+[atlas](../catalogs/selection5/periodic_review/atlas.pdf) include
+the 12 earlier decisions and the remaining 672. The five
+[alternate orbit checks](../catalogs/selection5/periodic_review/alternatives.csv)
+reuse three targets. The single-event review is unchanged.
+
+At the search width, 162 of the 672 had fewer than three measurable cycles.
+Another 411 had combined S/N below four and 31 fell below three when
+we omitted the strongest cycle. Of the remaining 68, 56 lacked a shared
+transit in the sampled orbits. All 12 others exceeded the point-lens
+height allowance. Repeating the test at the predicted width yielded
+no new SLC. The [methods and individual checks](../catalogs/selection5/periodic_review/README.md)
+include Gaia epoch velocities for 39 targets and explain the limits
+of the finite orbit sample. Both SLCs remain provisional.
+
+The [v0.4.1 build record](evidence/20261220/pulse_catalog_site_v0.4.1.json)
+documents the local catalog update. The joint model selections are unchanged.
+
+## Selection 5 · TIC 52869343 (2026-12-19)
+
+The [individual pixel review](evidence/20261219/tic52869343/pixel_review_ja.md)
+and [evidence record](evidence/20261219/tic52869343/pixel_review.json)
+retain this source for follow-up. A fixed 3.42-hour profile gives a positive
+amplitude in all 12 usable conjunctions and a mean peak of 1,171 ± 175 ppm.
+The location is consistent with the target. A neighbour 6.34 arcsec away
+remains unresolved. The best circular astrometric inclination lies outside
+the crossing range, though a crossing orbit fits nearly as well.
+
+The identification and companion type remain open. The review uses the
+discovery exposures and gives no survey-wide false-alarm probability or
+Selection 5 census. The adopted joint fits are unchanged.
+
+## Selection 5 · TIC 260476144 and TIC 178968052 (2026-12-20)
+
+The [individual review](evidence/20261220/selection5_pair/README.md),
+[diagnostic plots](evidence/20261220/selection5_pair/pair_review.pdf) and
+[evidence record](evidence/20261220/selection5_pair/review.json) cover two
+exploratory follow-ups. TIC 260476144 remains on hold. Its 20.30276-day
+signal gives 286 ± 139 ppm in 52 usable PRF windows and 141 ± 116 ppm
+when the background is quiet. The predicted white-dwarf pulses are
+generally smaller.
+
+For TIC 178968052, all five comparison stars brighten during the Sector 108
+event. The sensitivity to background subtraction and the changing location
+favor a shared systematic. The source of any residual flux remains open.
+Neither review changes a survey disposition or an adopted joint fit.

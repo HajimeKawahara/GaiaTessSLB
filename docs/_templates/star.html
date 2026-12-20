@@ -6,30 +6,47 @@
 <div><dt>{{term}}</dt><dd>{{value}}</dd></div>
 {%- endmacro %}
 <div class="identity">
-<span class="badge {{r.category}}">{% if r.category=='FP' %}FP · {% endif %}{{r.kind}}</span>
+<span class="badge {{r.category}}">{% if r.category=='FP' %}FP · {% endif %}{{r.kind}}{% if note %} · Self-lensing candidate{% endif %}</span>
 <span>Gaia DR4 <strong>{{r.gaia_dr4_source_id}}</strong></span>
-<a href="../{{'selection4.html' if r.selection==4 else 'selection.html#selection-' ~ r.selection}}">Selection {{r.selection}} →</a>
+{% if note %}<span>G = {{note.g_mag}} &nbsp;·&nbsp; T = {{note.t_mag}}</span>{% endif %}
+<a href="../{{'selection' ~ r.selection ~ '.html' if r.selection in (4,5) else 'selection.html#selection-' ~ r.selection}}">Selection {{r.selection}} →</a>
 {% if r.category=='SLB' %}<a href="../slb56.html">SLB5 &amp; SLB6 paper and model trees →</a>{% endif %}
 </div>
+{% if note %}
+{% include 'slc.html' %}
+<details id="survey" class="slc-more">
+<summary>Survey photometry and additional diagnostics</summary>
+<p class="fine">These diagnostic plots use the survey reductions. The joint analysis above uses different extractions and window selections from the same TESS observations.</p>
+{% else %}
 <dl class="metrics">
 {{ metric('Period (d)',num(r.period_days,6)) }}
 {{ metric('Peak (ppm)',num(r.height_ppm)) }}
 {{ metric('Tested windows' if r.category=='Hold' else 'Pulses',r.count) }}
 {{ metric('Star',r.star_type) }}
 {{ metric('Gaia G (mag)',num(r.g_mag,2)) }}
-{% if r.category=='SLB' %}{{ metric('WD mass (M☉)',num(r.wd_mass_msun,3)) }}
+{% if r.category in ('SLB','SLC') %}{{ metric('WD mass (M☉)',num(r.wd_mass_msun,3)) }}
 {% else %}{{ metric('Tₑff (K)',num(r.teff_k)) }}{% endif %}
 </dl>
 <p class="diagnosis">{{r.evidence}}{% if r.events|length>1 %} See all {{r.events|length}} events below.{% endif %}
 {% if r.tic_id in shared %} <a href="../sector105.html">Compare all {{shared|length}} stars in Sector 105 →</a>{% endif %}</p>
 <p class="fine">{% if r.category=='SLB' %}The joint fit gives the period and 10-minute peak. The WD mass has a 16–84% interval of {{num(r.wd_mass_msun-r.wd_mass_msun_minus,3)}}–{{num(r.wd_mass_msun+r.wd_mass_msun_plus,3)}} M☉ under the WD model. <a href="{{paper}}">Kawahara et al. (2026)</a>{% elif r.category=='FP' %}P describes the Gaia binary orbit. The table gives the largest retained peak and the number of distinct brightenings.{% else %}{{r.period_basis}} · {{r.height_basis}} · {{r.count_basis}}.{% endif %}</p>
+{% endif %}
 <details class="guide"><summary>Gaia orbit and source selection</summary>
 <p>Gaia DR4 {{r.gaia_solution}} · P = {{num(r.gaia_period_days,6)}} d · e = {{num(r.gaia_eccentricity,4)}} ·
 {% if r.inclination_deg is not none %}i = {{num(r.inclination_deg,3)}}°{% else %}inclination unavailable from SB1 alone{% endif %}.</p>
 <p>Selection {{r.selection}} · {{r.search_hypothesis}}. {{'The TIC entry lists the same Gaia identifier.' if r.tic_match=='Gaia ID' else 'We matched the TIC position using proper motion and magnitude.'}}</p>
 <p>ICRS {{num(r.ra_deg,6)}}°, {{num(r.dec_deg,6)}}° · T = {{num(r.t_mag,2)}} mag · Gaia effective temperature {{num(r.teff_k)}} K · log g = {{num(r.logg,2)}}.</p>
 </details>
-{% if r.category=='Hold' %}
+{% if r.category=='SLC' %}
+<h2>Individual survey windows</h2>
+{{ picture(r.tic_id+'-windows','Search-window pulse heights and formal uncertainties for TIC '+r.tic_id) }}
+<p class="caption">The survey used P = {{num(r.search_period_days,8)}} d, epoch BTJD {{num(r.search_epoch_btjd,5)}} and a {{num(r.width_hours,2)}} h template. {{r.positive_fits}} of {{r.search_windows}} retained fits are positive. Their weighted mean is {{num(r.search_mean_ppm)}} ± {{num(r.search_error_ppm)}} ppm. Bars show formal uncertainties. These measurements and the joint fit share exposures.</p>
+{% if r.omitted_windows %}
+<h3>Sector 46 crossing</h3>
+{{ track('../_static/plots/',r.tic_id,'Moving excess passing the target in nine time-ordered images in Sector 46') }}
+<p class="caption">The brightest residual travels {{num(r.crossing_span_pix,2)}} pixels in nine time slices around BTJD {{num(r.crossing_btjd,5)}}. The cross marks the target. Asteroid {{r.asteroid}} passed within {{num(r.closest_pixels,2)}} pixel. Including this one window raises the survey mean to {{num(r.discovery_peak_ppm)}} ppm. The two TESS folds below omit ±0.5 d around the crossing.</p>
+{% endif %}
+{% elif r.category=='Hold' and r.selection==4 %}
 <h2>Does the brightening repeat?</h2>
 {{ picture(r.tic_id+'-apertures','Fitted heights for three extractions in sectors 15, 22, 48 and 75') }}
 <p class="caption">Bars show the scatter of the same fit in other windows of each sector. The shaded sector supplied the original trigger.</p>
@@ -37,6 +54,7 @@
 {% endif %}
 {% if loc %}
 <h2>Field and centroid offsets</h2>
+{% if r.selection==5 and r.category!='FP' %}<p class="note">This illustration uses only the strongest local search fit.{% if r.omitted_windows %} It shows the contaminated Sector 46 window and cannot locate the repeating source.{% endif %}{% if r.category=='SLC' %} The <a href="../_static/{{r.report}}">joint analysis</a> shows individual positions across sectors.{% endif %}</p>{% endif %}
 {{ picture(r.tic_id+'-field','2MASS J field and two views of centroid offsets in arcseconds for TIC '+r.tic_id) }}
 <p class="caption">North is up and east is right. The 21″ bar spans one TESS pixel. The outlined {{'marker shows one' if loc|length==1 else 'markers show '+(loc|length|string)}} measured {{'eclipse' if r.tic_id in ['20227700','233126177'] else 'brightening'}} {{'offset' if loc|length==1 else 'offsets'}} relative to the out-of-event PRF centroid. Small dots show {{loc|sum(attribute='mocks')}} artificial events. The right panel enlarges the dashed square. <a href="{{r.field_url}}">2MASS J image (FITS)</a></p>
 {% if loc|selectattr('supplemental')|list %}<p class="note">Supplementary localization includes incomplete image windows. Injections reproduce the sampled cadence pattern. Treat these offsets as diagnostic.</p>{% endif %}
@@ -57,7 +75,7 @@
 <h2>Pulse, eclipse and Gaia observations</h2>
 {{ picture(r.tic_id+'-points','Primary and secondary TESS data, along-scan astrometry and radial velocities') }}
 <p class="caption">The {{r.primary_windows}} primary and {{r.secondary_windows}} secondary windows use 10-minute samples in gray and 20-minute averages in black after local baseline removal. Gaia contributes {{r.al_n}} transit-averaged along-scan measurements and {{r.rv_n}} radial velocities. All panels show the data from Figure 2 without model curves.</p>
-{% elif r.category in ('Variable','Hold') %}
+{% elif r.category in ('Variable','Hold','SLC') %}
 <h2>Folded TESS observations</h2>
 {{ picture(r.tic_id+'-points','Prepared TESS observations around the selected phase') }}
 <p class="caption">{% if r.tic_id=='70983169' %}The same TESS-SPOC observations from Sectors 9, 36 and 63 after linear detrending per sector. Dark dots show medians in 0.1-day bins. The broad SAP rise and fall extend beyond the narrow peak in PDCSAP.{% else %}Individual prepared measurements after sector detrending, folded on the period above.{% if r.tic_id=='20227700' %} Panels are centered on the two eclipses. The positive residual is much smaller than the eclipse depths.{% elif r.tic_id=='233126177' %} The two panels show the same dip at different scales.{% else %} Both panels center on the tested brightening.{% endif %}{% endif %}</p>
@@ -70,7 +88,9 @@
 <p class="caption">Times are relative to the fitted peak. Flux is in parts per thousand. The circle marks the aperture. Red indicates excess flux, blue a deficit. <a href="{{e.cutout_url}}">TESS cutout</a></p>
 {% if e.pattern=='MOVE' %}
 <h3>Motion across the detector</h3>
-{% if e.motion_id is defined %}
+{% if r.selection==5 %}
+<p class="fine">{{e.track_frames}} of nine slices trace {{e.track_span_pix}} pixels of motion. The scatter about a line is {{e.track_rms_pix}} pixels.{% if e.native_pass=='False' %} This track is included on image evidence alone.{% endif %}</p>
+{% elif e.motion_id is defined %}
 <p class="fine"><a href="../motion.html">Moving-source review</a> · {{e.track_frames}} of 9 frames trace a path of {{e.track_span_pix}} pixels. The scatter about the line is {{e.track_rms_pix}} pixels. {% if e.image_quality=='bit2048' %}The difference images include cadences flagged for predicted stray light (2048).{% endif %} {% if e.native_pass=='False' %}The original two photometric tests did not both pass.{% endif %}</p>
 {% endif %}
 {{ track('../_static/plots/',e.review_id,'Successive TESS difference images in time order') }}
@@ -84,9 +104,14 @@
 <h2>Full orbital phase</h2>
 {{ picture(r.tic_id+'-phase','Observed TESS flux folded at the adopted period for TIC '+r.tic_id) }}
 <p class="caption">{{'{:,}'.format(r.phase_samples)}} observations in {{r.phase_sectors}} {{'sector' if r.phase_sectors==1 else 'sectors'}} · {{r.phase_sources}} · 220 phase bins. Phase zero is the {{r.phase_zero|lower}} at BTJD {{num(r.epoch_btjd,5)}}. Empty bins are omitted.{% if r.category=='FP' %} The selected peak sets the phase origin by convention. No phase identifies a predicted conjunction here.{% endif %}</p>
-{% if r.selection==4 and r.rv_n is defined %}
+{% if r.selection==5 and r.rv_n is defined %}
+<h2>Gaia radial velocities</h2>
+{{ picture(r.tic_id+'-rv','Gaia radial velocities versus phase for TIC '+r.tic_id) }}
+<p class="caption">{{r.rv_n}} valid epoch velocities with formal errors. Phase zero marks the {{r.phase_zero|lower}}.</p>
+{% elif r.selection==4 and r.rv_n is defined %}
 <h2>Gaia radial velocities</h2>
 {{ picture(r.tic_id+'-rv','Gaia radial velocities at the tested photometric period for TIC '+r.tic_id) }}
 <p class="caption">{{r.rv_n}} valid velocities with formal errors. Phase zero marks the tested brightening. The minimum companion mass is {{num(r.m2_min_msun,3)}} M☉ for the adopted primary mass. The SB1 orbit leaves the inclination undetermined.</p>
 {% elif r.category!='SLB' %}<p class="fine">Gaia epoch astrometry and radial velocities are unavailable in this snapshot. <a href="../methods.html#figures-and-limitations">Data coverage</a></p>{% endif %}
+{% if note %}</details>{% endif %}
 <div class="pager">{% if prev %}<a href="{{prev.tic_id}}.html">← TIC {{prev.tic_id}}</a>{% endif %}<a href="../index.html">Full catalog</a>{% if following %}<a href="{{following.tic_id}}.html">TIC {{following.tic_id}} →</a>{% endif %}</div>

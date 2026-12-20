@@ -1,0 +1,154 @@
+{
+  "recorded_utc": "2026-12-12T13:47:55.286289+00:00",
+  "record_type": "target_light_curve_false_positive_subset",
+  "status": "local draft",
+  "published": false,
+  "parents": [
+    "selection12_single_review.json",
+    "selection3_search_review_003.json"
+  ],
+  "scope": "Archived single triggers only. Excludes 11430 subsequent Selection 2 and 2154 standard-priority Selection 3 triggers. The parent reviews and periodic searches are unchanged.",
+  "procedure": "Screen the prepared target flux, compare cadence-averaged pulse, Gaussian and asymmetric models at native sampling, and inspect coded light curves. Use the parent FP classification to select the final subset. See catalogs/lc_lookalikes/README.md for definitions.",
+  "limits": "The visual decision is subjective and the selected examples are correlated. Neither completeness nor a false-positive rate is inferred.",
+  "command": "OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.search.lc_lookalikes",
+  "by_selection": {
+    "1": {
+      "reviewed": 3018,
+      "parent_fp": 2438,
+      "native_checks": 684,
+      "inspected": 234,
+      "fp_events": 113,
+      "fp_stars": 108,
+      "patterns": {
+        "MOVE": 69,
+        "REDUCTION": 6,
+        "SKY": 2,
+        "COMMON": 31,
+        "OFF": 3,
+        "SHIFT": 2
+      }
+    },
+    "2": {
+      "reviewed": 292,
+      "parent_fp": 222,
+      "native_checks": 64,
+      "inspected": 21,
+      "fp_events": 9,
+      "fp_stars": 9,
+      "patterns": {
+        "MOVE": 9
+      }
+    },
+    "3": {
+      "reviewed": 137,
+      "parent_fp": 103,
+      "native_checks": 31,
+      "inspected": 5,
+      "fp_events": 1,
+      "fp_stars": 1,
+      "patterns": {
+        "COMMON": 1
+      }
+    }
+  },
+  "counts": {
+    "reviewed": 3447,
+    "parent_fp": 2763,
+    "native_fits": 779,
+    "visual_review": 260,
+    "visual_pass_before_recurrence_and_merge": {
+      "FP": 129,
+      "likely_FP": 24,
+      "SLB_recovery": 4,
+      "unresolved": 2
+    },
+    "removed_for_recurrence": 5,
+    "merged_duplicate": 1,
+    "retained_fp_events": 123,
+    "retained_fp_stars": 118,
+    "primary_patterns": {
+      "MOVE": 78,
+      "COMMON": 32,
+      "REDUCTION": 6,
+      "SKY": 2,
+      "OFF": 3,
+      "SHIFT": 2
+    }
+  },
+  "positive_control": "A preliminary sector variability cut lost all four recovered SLB5 pulses. Allowing a local linear slope without a sector-wide variability veto recovered all four. The pulses helped refine the screen and stay outside the FP list.",
+  "recurrence": {
+    "tic_id": "314503080",
+    "sectors": [
+      75,
+      76
+    ],
+    "fit": "Straight line through the five native centers with the cycle assignments below. Use fit_pulse at each predicted cycle in the two sector series with 0.12 d width and 30-minute bins. Null entries denote insufficient coverage.",
+    "fitted_cycles": [
+      0,
+      2,
+      3,
+      16,
+      18
+    ],
+    "period_days": 2.184081809568622,
+    "zero_btjd": 3352.973267891771,
+    "max_abs_oc_minutes": 4.540060049831993,
+    "prepared_local_snr_by_cycle": {
+      "-6": null,
+      "-5": 4.9712,
+      "-4": 6.7251,
+      "-3": 0.7238,
+      "-2": 6.431,
+      "-1": 7.5815,
+      "0": 12.1037,
+      "1": 2.0038,
+      "2": 7.8895,
+      "3": 9.3145,
+      "4": 7.1138,
+      "5": 4.1489,
+      "6": 6.6514,
+      "7": null,
+      "8": 6.7279,
+      "9": 0.157,
+      "10": 7.7302,
+      "11": -0.7793,
+      "12": 6.4841,
+      "13": null,
+      "14": -0.6202,
+      "15": 4.8314,
+      "16": 8.9771,
+      "17": 1.6547,
+      "18": 8.4576,
+      "19": null
+    },
+    "measurable": 22,
+    "at_least_three": 16
+  },
+  "duplicate": "Two widths detected one peak on TIC 34614252. Retain S1-2958 and link S1-2959 in also_matched.",
+  "sector_105_shared": {
+    "tics": 31,
+    "cameras": {
+      "1": 19,
+      "3": 4,
+      "4": 5,
+      "2": 3
+    },
+    "min_center_btjd": 4231.39019113,
+    "max_center_btjd": 4231.4320745,
+    "reference_btjd": 4231.42
+  },
+  "checks": "Parent event IDs, evidence, host exclusions, duplicate and recurrence decisions, all 4428 CSV and FITS cells, 123 atlas locations, both example pages and five archive members verified.",
+  "sha256": {
+    "catalogs/selection12_singles/review.csv": "ed62e115ec48ce4716eac23ce9fad83bffdf97ae2abc31dd2b03fdb6462a7bd0",
+    "catalogs/selection3_singles/review.csv": "9065839b9cc190eab919547942081aac4bf59a61db04d6d66787aa886f289208",
+    "scripts/search/lc_lookalikes.py": "3faa39fb60891ed711db9b9624ec2faac7e7b5559ef0ca32742574404d70d85a",
+    "scripts/search/lc_lookalikes_review.csv": "f296b9d105962a7f629e75f2d875b187ef54d4d5a1b9bce63ff508ba2844ff08",
+    "results/lc_lookalikes_20261212/screen.csv": "c3c1859cb50d2edd8b99ff9760dce606da00e037236a5936d4d6c31f19ce7823",
+    "catalogs/lc_lookalikes/README.md": "d9be811d0d8adb4ce261aa2bde700195064dc4f3c3f076935dee2c5ab2444521",
+    "catalogs/lc_lookalikes/atlas.pdf": "b37bac656d2b0083cd9fe2bbb7360e9f04ddf9a6192173922c77ffa6ceae9dec",
+    "catalogs/lc_lookalikes/examples.pdf": "87abcf2607e49fb9b09f5d37cfc0c6a3a1d0d542e541513cee57f4c4e0bf72e2",
+    "catalogs/lc_lookalikes/false_positives.csv": "f503cb3f6ec26838f579c67545079f21ce7b26dfae26214486fa4046e7f827ff",
+    "catalogs/lc_lookalikes/false_positives.fits": "7f0f5b641c07ef6ac2e84b34c318213e79ba324f7a6c11efb6d2c2f62434e96c",
+    "results/lc_lookalikes_20261212/lc_lookalikes_draft.zip": "9bb5bbc8b8b56a0bd5e884f72eaf4903ed4911a51ad7051e01e5b284978bf973"
+  }
+}

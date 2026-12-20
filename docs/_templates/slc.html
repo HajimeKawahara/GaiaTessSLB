@@ -1,0 +1,140 @@
+{% set a = note.candidate=='A' %}
+{% set other = '52869343' if a else '63082902' %}
+{% macro plot(key,alt) -%}
+{% set f=note.figures[key] %}
+<a class="slc-plot" href="../_static/slc/{{f.file}}" title="Open full-size plot"><img src="../_static/slc/{{f.file}}" width="{{f.width}}" height="{{f.height}}" alt="{{alt}}"{% if key!='fit' %} loading="lazy"{% endif %}></a>
+{%- endmacro %}
+{% macro estimate(label,field,unit) -%}
+{% set q=note.parameters|selectattr('parameter','equalto',field)|selectattr('unit','equalto',unit)|first %}
+<div><dt>{{label}} ({{unit}})</dt><dd>{{q.median}}<span>{{q.p16}} – {{q.p84}}</span></dd></div>
+{%- endmacro %}
+<article class="slc-note">
+<p class="slc-lead">{% if a %}Every 10.30 days, TESS sees a short brightening as the white dwarf passes in front of a K star. The eclipse half an orbit later helps measure the white dwarf’s size.{% else %}A star brightens by about 0.1% every 16.62 days, near the time its companion passes in front. A massive white dwarf could produce this pulse. A dark lens also fits the observations.{% endif %}</p>
+<aside class="slc-credit" aria-label="First identification">
+<p>{{credit.author}} first identified TIC {{r.tic_id}} as a self-lensing candidate in the <a href="{{credit.post}}">SkyDex post of <time datetime="{{credit.posted}}">19 December 2026</time></a> (Candidate {{note.candidate}}). This analysis uses the same TESS exposures.</p>
+<p>Jiménez Alba (2026), Zenodo, <a href="https://doi.org/{{credit.doi}}">DOI: {{credit.doi}}</a></p>
+</aside>
+
+<dl class="slc-estimates">
+{{ estimate('Orbital period','Orbital period, P','d') }}
+{{ estimate('10-min peak','Net primary brightening','ppm') }}
+{{ estimate('WD mass','White dwarf mass, M2','M⊙') }}
+{{ estimate('WD radius','White dwarf radius, R2','R⊕' if a else 'R⊙') }}
+</dl>
+<p class="fine">Medians and 16th–84th percentiles from the joint fit assuming a hydrogen-atmosphere white dwarf (DA). {% if a %}The model fits a single radius for emission and occultation.{% else %}The radius comes from the white dwarf cooling model.{% endif %}</p>
+<div class="buttons">
+<a class="primary" href="../_static/{{r.report}}">Analysis note (PDF, {{note.pages}} pages)</a>
+<a class="button" href="#parameters">All {{note.parameters|length}} parameters</a>
+<a class="button" href="../selection5.html#candidates">Compare candidates</a>
+</div>
+<div class="slc-links">
+<a href="#joint-fit">Joint fit</a>
+<a href="#companion">{{'Radius tests' if a else 'Companion identity'}}</a>
+<a href="#positions">Pulse positions</a>
+<a href="#phase">Doppler beaming</a>
+<a href="#survey">Survey data</a>
+</div>
+
+<h2 id="joint-fit">The pulse and the secondary eclipse</h2>
+<p>In the self-lensing model, the foreground companion bends light from the star towards us. The resulting magnification exceeds the light blocked by the companion, producing a net brightening.</p>
+{% if a %}
+<p>All eight primary windows show a brightening. The joint fit predicts a net peak of <strong>1,235 ppm</strong> in a 10-minute exposure. The measured secondary eclipse depth is <strong>3,893 ± 214 ppm</strong>. The fit excludes one window affected by asteroid (71543) in Sector 46.</p>
+{% else %}
+<p>All eleven primary windows favour a brightening. The joint fit predicts a net peak of <strong>978 ppm</strong> in a 10-minute exposure. Allowing the pulse and eclipse amplitudes to vary at fixed geometry and noise gives +1,328 ± 223 ppm at primary conjunction and −157 ± 184 ppm at secondary conjunction. <strong>The secondary eclipse remains undetected.</strong></p>
+{% endif %}
+<figure>
+{{ plot('fit','Joint model and residuals for the TESS brightening, secondary conjunction, Gaia along-scan astrometry and radial velocities of TIC '+r.tic_id) }}
+<figcaption><b>Fig. 2</b> The first two panels show TESS flux at the two conjunctions. Black points average 20 minutes of data. Blue curves and bands give the joint model and its 68% and 95% intervals. The last two panels show Gaia astrometry and radial velocities. The inset traces the photocentre orbit. Select any figure to enlarge it.</figcaption>
+</figure>
+<div class="slc-data">
+{% if a %}
+<p><strong>TESS</strong> recorded 2,927 measurements weighted by the pixel response function (PRF) across eight primary and eleven secondary windows in sectors 44–46, 71 and 72.</p>
+<p><strong>Astrometry and velocities</strong> include 684 Gaia along-scan measurements in 77 transits and 51 velocities from Gaia, APOGEE and NEID. The ground-based velocities come from <a href="https://arxiv.org/abs/2601.14378">Motherway et al. (2026)</a>.</p>
+{% else %}
+<p><strong>TESS</strong> supplied 5,425 profile-weighted TESScut measurements in eleven primary and eleven secondary windows. The Sector 7 pulse lacks enough surrounding data to fit a local baseline.</p>
+<p><strong>Gaia DR4</strong> supplied 886 along-scan measurements in 101 transits and 52 radial velocities. The fit allows either sign of the orbital inclination’s cosine.</p>
+{% endif %}
+</div>
+
+{% if a %}
+<h2 id="companion">How large is the white dwarf?</h2>
+<p>A larger white dwarf blocks more of the K star’s light during the pulse. Fitting the same radius for occultation and emission gives <strong>1.045 R⊕</strong>. The Montréal thick-hydrogen model predicts 0.730 R⊕ at the fitted mass and temperature. The spectral energy distribution estimate from <a href="https://arxiv.org/abs/2601.14378">Motherway et al. (2026)</a> is 1.54 ± 0.07 R⊕.</p>
+<figure>
+{{ plot('radius','Model brightening for three white dwarf radii and constraints on the occulting radius from two photometric reductions') }}
+<figcaption><b>Fig. 4</b> Allowing the light and occulting radius to vary independently gives 95% upper limits of 0.938 R⊕ for the PRF extraction and 1.218 R⊕ for pipeline photometry under a uniform radius prior. These limits use a different model from the joint radius estimate above.</figcaption>
+</figure>
+<p>The pulse also depends on the extraction. A template fit at times predicted without the pulse gives +1,838 ± 278 ppm. The same estimator applied to the joint model gives 1,205 ppm. At the published spectral energy distribution parameters, the predicted undiluted eclipse is 7,892 ppm, about twice the observed depth.</p>
+<details class="slc-expand">
+<summary>Mass–radius comparison and sensitivity to the K star</summary>
+<figure>
+{{ plot('relation','White dwarf mass versus radius and the dependence of inferred radius on the primary star and flux calibration') }}
+<figcaption><b>Fig. 5</b> Adding Gaia XP and GALEX far-ultraviolet flux constrains the radius. Replacing the K star’s radius prior with a spectroscopic gravity constraint lowers the median ratio of the inferred to predicted radius from 1.43 to 1.25.</figcaption>
+</figure>
+<p>The fit attributes all far-ultraviolet flux to the white dwarf, assumes a visual extinction of 0.09 mag and allows 3% uncertainty in the Gaia XP scale. About 103 µJy of near-ultraviolet flux remains unexplained.</p>
+</details>
+<p><strong>Physical inflation remains uncertain.</strong> The inferred radius depends on the stellar constraints, flux scale and treatment of the white dwarf’s light.</p>
+{% else %}
+<h2 id="companion">What do we know about the companion?</h2>
+<p>The orbit and pulse are consistent with a faint companion. In the DA model, its median mass is <strong>1.253 M⊙</strong>. The cooling grid ends at 1.30 M⊙, and 22.7% of the posterior draws lie above 1.28 M⊙. This boundary limits the upper end of the mass estimate.</p>
+<p>The model predicts a median eclipse depth of 44.5 ppm, with a 95th percentile of 296 ppm. Uncertainty in the timing spreads the eclipse across the folded profile in Figure 2. The current data leave the nature of the lens open.</p>
+<p>There is no direct far- or near-ultraviolet limit on the companion. Its inferred temperature and cooling time depend on the temperature prior, which is uniform in the logarithm from 3,000 to 40,000 K. The cooling age excludes the progenitor’s lifetime.</p>
+{% endif %}
+
+<h2 id="positions">Where do the pulses come from?</h2>
+{% if a %}
+<p>All eight positions lie within the 95th-percentile radii of the artificial-pulse tests. The stacked position is 1.3″ from the target. The large individual offset of 90.9″ in Sector 46 falls within the simulated scatter. An unresolved blend remains possible.</p>
+{% else %}
+<p>All twelve pulse positions lie within the 95th-percentile radii of the artificial-pulse tests. The Sector 110 fit reached the boundary at 102.9″. An unresolved blend remains possible. The position check includes the Sector 7 event omitted from the joint fit.</p>
+{% endif %}
+<figure>
+{{ plot('field','Archival 2MASS J image, pulse centroid offsets, simulated measurements and the central 70 arcseconds for TIC '+r.tic_id) }}
+<figcaption><b>Fig. 1</b> The 2MASS J image spans 310″. North is up and east is right. Outlined triangles mark individual pulses and faint triangles show {{'536' if a else '804'}} artificial pulses, 67 per event. The purple cross marks the mean offset of {{'6.3″ west and 12.4″ north' if a else '4.4″ east and 10.2″ north'}}.</figcaption>
+</figure>
+
+<h2 id="phase">Doppler beaming over the full orbit</h2>
+<div class="slc-phase">
+<figure>
+{{ plot('phase','TESS simple aperture photometry in 220 phase bins, predicted beaming and ellipsoidal variations, and residuals') }}
+<figcaption><b>Fig. 3</b> Equal weights for five sectors in 220 phase bins. The pulse sets phase zero. The orange curve combines beaming and ellipsoidal variations.</figcaption>
+</figure>
+<div>
+<p><strong>No secure detection.</strong> The scatter between sectors allows both zero and the predicted beaming signal. This comparison uses simple aperture photometry (SAP) outside the joint fit.</p>
+<table class="slc-phase-table"><thead><tr><th>Beaming amplitude</th><th>ppm</th></tr></thead>
+<tbody>
+<tr><td>Predicted</td><td>{{'1,023.6' if a else '667'}}</td></tr>
+<tr><td>220-bin fold</td><td>{{'+1,001 ± 1,296' if a else '+335 ± 311'}}</td></tr>
+<tr><td>All epochs</td><td>{{'+321 ± 1,274' if a else '+388 ± 258'}}</td></tr>
+<tr><td>Masked</td><td>{{'+231 ± 1,283' if a else '+422 ± 256'}}</td></tr>
+</tbody></table>
+<p class="fine">{{'15,075 TESS-SPOC and QLP samples from sectors 44–46, 71 and 72.' if a else '11,742 Quick-Look Pipeline (QLP) samples from sectors 6, 7, 33, 34 and 87.'}} The masked fit omits one day on either side of each conjunction.</p>
+</div>
+</div>
+<details class="slc-expand">
+<summary>Compare apertures and sector uncertainties</summary>
+<figure>
+{{ plot('aperture','Phase curves for the pipeline and 1.6-pixel aperture and beaming amplitudes for alternative flux extractions') }}
+<figcaption><b>Aperture test</b> Both 44-bin folds include the conjunctions. Bars show the standard deviation over resampled sectors. The data reductions share exposures.</figcaption>
+</figure>
+{% if a %}<p>Using identical weights on 9,353 samples, the pipeline gives +266 ± 1,260 ppm and the 1.6-pixel aperture gives +974 ± 1,594 ppm.</p>
+{% else %}<p>On the same 8,935 samples, QLP gives +421 ± 257 ppm and a 1.6-pixel aperture gives −188 ± 342 ppm. Adding sectors 108–110 gives −18 ± 321 ppm with that aperture.</p>{% endif %}
+</details>
+
+<h2 id="parameters">Joint parameter estimates</h2>
+<p>Table 1 in the <a href="../_static/{{r.report}}">English analysis note</a> gives marginal posterior percentiles. The peak uses a 10-minute exposure centred on conjunction in each posterior draw. BTJD is BJD (TDB) minus 2,457,000.</p>
+<div class="buttons">
+<a class="button" href="../_static/selection5-{{r.tic_id}}-parameters.csv" download>Download Table 1 (CSV)</a>
+<a class="button" href="{{other}}.html">View TIC {{other}} →</a>
+</div>
+{% for p in note.parameters %}
+{% if loop.changed(p.section) %}
+{% if not loop.first %}</tbody></table></div></details>{% endif %}
+<details class="slc-expand"{% if loop.first %} open{% endif %}>
+<summary>{{p.section}}</summary>
+<div class="scroll"><table class="slc-parameters" aria-label="{{p.section}}">
+<thead><tr><th>Parameter</th><th>Unit</th><th>16th</th><th>Median</th><th>84th</th></tr></thead><tbody>
+{% endif %}
+<tr><td>{{p.parameter}}</td><td>{{p.unit}}</td><td>{{p.p16|replace('-','−')}}</td><td><strong>{{p.median|replace('-','−')}}</strong></td><td>{{p.p84|replace('-','−')}}</td></tr>
+{% endfor %}
+</tbody></table></div></details>
+<p class="fine">{% if a %}Sixteen Metropolis chains retained 4,000 draws each. The largest rank R̂ was 1.0027.{% else %}Four NUTS chains retained 2,000 draws each. The largest rank R̂ was 1.0026, with no divergences or tree-depth hits in the fitted orbital mode.{% endif %} Figures 1–3 follow <a href="{{paper}}">Kawahara et al. (2026)</a>. Figure numbers and parameter values follow the 20 December 2026 analysis note.</p>
+</article>

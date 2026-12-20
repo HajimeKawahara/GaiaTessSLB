@@ -1,0 +1,72 @@
+{% set n = review.reconciliation.totals %}
+<div class="lede">
+<p><strong>{{'{:,}'.format(search.targets)}} Gaia sources with 13 ≤ G &lt; 14</strong> · {{'{:,}'.format(n.with_photometry)}} with searched TESS photometry · {{n.without_photometry}} without usable data</p>
+<div class="buttons">
+<a class="primary" href="index.html?selection=5">Browse {{objects|length}} targets</a>
+<a class="button" href="_static/selection5-periodic-atlas.pdf">Periodic atlas (PDF)</a>
+<a class="button" href="selection.html#selection-5">Selection criteria</a>
+</div>
+</div>
+<h2 id="candidates">Two self-lensing candidates</h2>
+<p>{{credit.author}} first identified both systems as self-lensing candidates in a <a href="{{credit.post}}">SkyDex post on 19 December 2026</a>. The joint fits below use the same TESS exposures. See Jiménez Alba (2026), Zenodo, <a href="https://doi.org/{{credit.doi}}">DOI: {{credit.doi}}</a>.</p>
+<p>The <span class="badge SLC">SLC</span> designation is provisional. Open a TIC page for the pulse profiles, the orbital fits and their uncertainties. The table gives posterior medians under a hydrogen-atmosphere white dwarf model.</p>
+<div class="scroll"><table>
+<thead><tr><th>TIC</th><th>SkyDex</th><th>Period (d)</th><th>10-min peak (ppm)</th><th>WD mass (M☉)</th><th>Primary windows</th><th>Joint fit</th></tr></thead>
+<tbody>{% for r in objects|selectattr('category','equalto','SLC')|sort(attribute='skydex_candidate') %}
+<tr><td><a class="tic" href="objects/{{r.tic_id}}.html">{{r.tic_id}}</a></td><td>Candidate {{r.skydex_candidate}}</td><td>{{num(r.period_days,7 if r.skydex_candidate=='A' else 6)}}</td><td>{{num(r.height_ppm)}}</td><td>{{num(r.wd_mass_msun,3)}}</td><td>{{r.count}}</td><td><a href="_static/{{r.report}}">Analysis note (PDF)</a></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="caption">TIC 52869343 has an unresolved neighbor and lacks a secure secondary eclipse. For TIC 63082902 the joint fit omits a Sector 46 crossing by asteroid (71543). The inferred radius depends on how the photometry and white dwarf light are modeled.</p>
+
+<h2 id="periodic-review">All {{periodic.primary}} periodic triggers</h2>
+<p>We reviewed the {{periodic.additional}} remaining primary signals after the first 12 decisions. <strong>No further SLC emerged.</strong> The <a href="_static/selection5-periodic-atlas.pdf">periodic atlas (PDF)</a> shows each folded light curve, a close view of the peak and the signal in each cycle.</p>
+<div class="buttons">
+<a class="primary" href="_static/selection5-periodic-all.csv" download>All {{periodic.primary}} decisions (CSV)</a>
+<a class="button" href="_static/selection5-periodic-cycles.csv" download>Cycle fits (CSV)</a>
+<a class="button" href="_static/selection5-periodic-alternatives.csv" download>{{periodic.alternatives}} alternate orbits (CSV)</a>
+</div>
+<h3>Why the additional signals remain outside the candidate list</h3>
+<p>The columns show the first limitation at two widths for the same {{periodic.additional}} signals. We kept the tested period and phase fixed. The width changes how many cycles have enough data to fit a baseline.</p>
+<div class="scroll"><table class="periodic-counts">
+<thead><tr><th>First limitation</th><th>Search width</th><th>Predicted width</th></tr></thead><tbody>
+{% for key in ('coverage','weak','dominant','timing','geometry','scale') %}
+<tr><td>{{periodic.screen_rules.labels[key]}}</td><td>{{periodic.primary_screen[key]}}</td><td>{{periodic.predicted_screen[key]}}</td></tr>
+{% endfor %}
+<tr><td><strong>Additional primary signals</strong></td><td><strong>{{periodic.additional}}</strong></td><td><strong>{{periodic.additional}}</strong></td></tr>
+</tbody></table></div>
+<p>At the search width, {{periodic.primary_screen.timing + periodic.primary_screen.geometry + periodic.primary_screen.scale}} peaks retained support after removing the strongest cycle. For {{periodic.primary_screen.timing + periodic.primary_screen.geometry}} we found no sampled transit covering every fitted center. The other {{periodic.scale_without_height_match}} were brighter than every matching transit allowed. We checked Gaia epoch velocities for {{periodic.velocities.requested}} targets.</p>
+<p class="caption">Limited coverage leaves the origin of a signal open. All {{periodic.alternatives}} alternate orbit hypotheses reuse targets in the primary list. See the <a href="methods.html#periodic-review">periodic review methods</a> for assumptions and limits.</p>
+
+<h2>Initial review</h2>
+<p>We checked all {{review.priority}} high-priority triggers and {{review.supplement}} additional events compatible with the point-lens amplitude and duration range. The <a href="_static/selection5-review.pdf">initial atlas (PDF)</a> shows the 12 original folds and nine time slices per selected single event. The single-event sample remains unchanged.</p>
+<div class="columns">
+<section><h3>Periodic signals</h3>
+<p>Two SLCs, six variable stars and <a href="objects/260476144.html">one signal on hold</a> have individual pages. Three other triggers remain unresolved.</p>
+<div class="scroll"><table><thead><tr><th>TIC</th><th>Interpretation</th><th>Period (d)</th></tr></thead><tbody>
+{% for r in objects if r.category in ('Variable','Hold') %}
+<tr><td><a href="objects/{{r.tic_id}}.html">{{r.tic_id}}</a></td><td>{{r.kind}}</td><td>{{num(r.period_days,5)}}</td></tr>
+{% endfor %}</tbody></table></div>
+<p><a href="_static/selection5-periodic.csv">Initial 12 decisions</a> · <a href="_static/selection5-coherence.csv">13 initial timing tests</a></p>
+</section>
+<section><h3>Single events</h3>
+<div class="scroll"><table><thead><tr><th>Assessment</th><th>Events</th></tr></thead><tbody>
+<tr><td>False positive</td><td>{{review.diagnoses.FP}}</td></tr>
+<tr><td>Likely false positive</td><td>{{review.diagnoses.likely_FP}}</td></tr>
+<tr><td>Unresolved</td><td>{{review.diagnoses.unresolved}}</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>{{review.singles}}</strong></td></tr>
+</tbody></table></div>
+<p>We show <a href="index.html?selection=5&amp;type=FP">{{listed}} examples</a> with a passing native-cadence fit or a clear moving track. TIC 178968052 shows a likely shared disturbance. TIC 425703690 remains open because the preferred pulse or flare shape changes with the baseline and extraction.</p>
+<p><a href="_static/selection5-singles.csv">{{review.singles}} selected single events</a> · <a href="_static/selection5-false_positives.csv">All {{review.diagnoses.FP}} FP decisions</a></p>
+</section></div>
+
+<h2>What the search covered</h2>
+<p>Five passes produced {{'{:,}'.format(screen.singles)}} single and {{screen.periodic}} periodic triggers. We resolved the last {{search.pending_targets}} targets separately. Two archive queries succeeded on retry and TESScut supplied five short sectors on four other targets. We kept overlapping events once. The combined search covers {{'{:,}'.format(n.sectors)}} target–sector pairs and yields <strong>{{'{:,}'.format(n.singles)}} single and {{n.periodic}} periodic triggers</strong>.</p>
+<p>The one additional single trigger, TIC 299154497 in Sector 82, falls outside the priority review. Paired positive and negative residuals suggest image motion. The sampled compact orbits miss the event. Refining {{review.refined|length}} capped period grids added no priority cases.</p>
+<p>The <a href="_static/selection5-alternate_orbits.csv">{{review.alternate.reviewed}} selected events under alternate orbits</a> come from {{review.alternate.hypotheses}} additional orbit hypotheses. They can reuse the same exposures. We keep them separate from the primary totals.</p>
+<p><a href="_static/selection5-coverage.csv" download>Coverage by Gaia source (CSV)</a> · {{review.coverage.no_coverage}} targets had no requested sectors. Another {{review.coverage.no_usable_data}} had no usable photometry in the requested sectors. The independent aperture rechecks added no priority events.</p>
+<h3>Recovery of injected single pulses</h3>
+<p>In each magnitude bin we tested 150 white dwarf channel targets. Each received a half-day pulse at each amplitude after detrending. These tests condition on covered times without an existing score ≥ 6. A recovery needs a score ≥ 6 within 0.25 d.</p>
+<div class="scroll"><table>
+<thead><tr><th>Gaia G (mag)</th><th>1,000 ppm</th><th>3,000 ppm</th><th>5,000 ppm</th></tr></thead><tbody>
+{% for r in review.injections %}<tr><td>{{r.g[0]}} ≤ G &lt; {{r.g[1]}}</td>{% for k in ('score_1000','score_3000','score_5000') %}<td>{{r.counts[k]}} / {{r.n}}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<p class="fine">These trials describe a single-pulse test. Recovery of periodic signals requires its own calibration. Missing observations and unreviewed triggers remain outside the scientific assessment. See <a href="methods.html">methods and limitations</a>.</p>

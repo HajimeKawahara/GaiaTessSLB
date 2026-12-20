@@ -8,7 +8,7 @@ event on the same star requires its own assessment. Read both catalog
 identifiers as **text** to preserve all Gaia digits. The target CSV
 lists the HTML file relative to the catalog root. In the event CSV,
 ``review_id``, ``page`` and ``slot`` refer to the original FP atlas. A review
-ID identifies the batch. Selection 4 uses stable review IDs with blank atlas page and slot fields. Six events with an S2 prefix came from the
+ID identifies the batch. Selections 4 and 5 use stable review IDs with blank atlas page and slot fields. Six events with an S2 prefix came from the
 faint white dwarf extension and belong to Selection 1. Use the
 ``selection`` column to group events by search channel.
 
@@ -21,15 +21,29 @@ Definitions
   Counts are primary windows in the joint fit. The pixel analysis used
   10 and 35 primary events, respectively. The CSV includes the lower
   and upper differences from the posterior median for 16–84% intervals.
-* **Stellar variables** include four selected comparisons and ten
-  additional heartbeat candidates from Selection 4. The count gives the number of covered positive windows or
+* **SLC** labels the two provisional self-lensing candidates in
+  :doc:`selection5`. Each report gives an exploratory joint fit for a
+  hydrogen-atmosphere white dwarf. The main table uses its median period,
+  10-minute peak, conditional mass and number of primary windows. The
+  ``search_`` columns preserve the survey ephemeris and retained fit mean.
+  David Jiménez Alba first identified
+  `TIC 63082902 <objects/63082902.html>`__ (Candidate A) and
+  `TIC 52869343 <objects/52869343.html>`__ (Candidate B) as self-lensing
+  candidates in the `SkyDex post of 19 December 2026 <https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates>`__.
+  The follow-up uses the same TESS exposures. See Jiménez Alba (2026),
+  Zenodo, `DOI: 10.5281/zenodo.25403884 <https://doi.org/10.5281/zenodo.25403884>`__.
+  The catalog CSV records this credit in ``skydex_candidate``,
+  ``skydex_post`` and ``identification_doi``.
+* **Stellar variables** include four selected comparisons, ten
+  heartbeat candidates from Selection 4 and six examples from Selection 5.
+  The count gives the number of covered positive windows or
   sampled search cycles. TIC 233126177 has only repeated dips after
   review. Its pulse count is zero and its peak is blank. The height
   and count definitions for each target are in the CSV. These examples
   do not constitute a systematic variable-star search.
-* **On hold** marks TIC 165313195. The four windows are measurements
-  at the tested period. Their count is independent of the number of
-  significant peaks. This source is excluded from the SLB and FP counts.
+* **On hold** marks TIC 165313195 and TIC 260476144. The counts give
+  the four and fifty survey windows tested, respectively. Both sources
+  remain outside the SLB, SLC and FP counts.
 * **False positives** use the Gaia binary period. For a single event,
   folding at this period is a diagnostic. The peak is the largest
   retained native-cadence fit. Each target links to all its events.
@@ -81,6 +95,49 @@ distance between the first and last aligned peak pixels. The CSV
 distinguishes new classifications from earlier moving-source decisions.
 These selection differences limit comparisons of event frequencies.
 
+In :doc:`selection5`, the 205 high-priority events and 27 point-lens
+supplement events comprise 220 single and 12 periodic triggers. For the
+supplement we required compatible timing, either photometric or repeat
+priority, a positive local fit below 1.5 times the 99.5th percentile
+point-lens amplitude, and a duration between 0.5 times the 0.5th and
+1.4 times the 99.5th percentile duration. The
+`review atlas <_static/selection5-review.pdf>`__ shows all 232.
+Same-camera controls and nine time slices help identify shared signals,
+image shifts and moving sources. One event lacked a valid normalization
+for aperture photometry. Only definite FP decisions with a passing
+native-cadence fit or a moving track have illustrated pages.
+
+Periodic review
+---------------
+
+The Selection 5 `periodic ledger <_static/selection5-periodic-all.csv>`__
+covers all 684 primary triggers. We kept the initial 12 decisions and
+examined the 672 other folds. For each signal we measured the local pulse
+at the search width and at the predicted width. At a fixed width we
+required three measurable cycles, combined formal S/N of at least four
+and S/N of at least three after removing the cycle with the largest
+individual S/N. The ``raw_`` fields use photometry before harmonic removal.
+The ``expected_fit_`` fields give the predicted-width repeat test.
+The ``omitted`` field in the `cycle table <_static/selection5-periodic-cycles.csv>`__
+identifies the removed cycle. Missing measurements have empty cells.
+
+One sampled, detached orbit with impact parameter below one had to
+cover every fitted center. We allowed a time offset less than half
+the sum of the two widths, each floored at 0.02 d. The tested width
+had to be between 0.4 and 2.2 times the transit duration. We required
+the measured height minus two formal errors to lie below 1.5 times
+the point-lens prediction. The timing check first considers central
+durations regardless of impact parameter. The geometry check uses the
+transit durations of detached crossings. A zero count applies to the
+sampled orbits. The five `alternate orbits <_static/selection5-periodic-alternatives.csv>`__
+reuse targets and exposures.
+
+These are exploratory criteria. The formal errors omit red noise
+and the search over periods and phases. A peak that passes can also
+arise from variability, as in TIC 31916092. The `atlas <_static/selection5-periodic-atlas.pdf>`__
+shows the original survey windows, including the contaminated Sector 46
+window for TIC 63082902. Its joint analysis excludes that crossing.
+
 Figures and limitations
 -----------------------
 
@@ -114,6 +171,14 @@ barycentric times from TCB to TDB. Each velocity plot uses the period
 and epoch of the corresponding photometric test. The CSV keeps the Gaia
 orbital period separate from the adopted phase period.
 
+For Selection 5 the individual field panel shows one illustrative window.
+The two SLC reports give the multi-event localization tests. The survey
+window diagrams show formal fit errors and an inverse-variance mean.
+In TIC 63082902 one window coincides with a moving object. Its red marker
+remains visible. The survey mean excludes it, and the displayed folds
+mask half a day on either side of BTJD 2561.25787. All other windows
+remain eligible. The joint analysis has its own exposure and coverage cuts.
+
 The full-orbit plots follow the data display of Figure 3. We retain
 events, remove a linear trend per sector and use 220 equal phase bins.
 For both SLBs we use quality-zero SAP, 10-minute sampling and inverse
@@ -126,10 +191,17 @@ Reproduction
 ------------
 
 The base snapshot in ``mceg/evidence/20261213/pulse_catalog.json``,
-its Selection 4 extension in ``mceg/evidence/20261215/pulse_catalog.json``
-and the moving-source review in ``mceg/evidence/20261215/moving_sources.json``
+its Selection 4 extension in ``mceg/evidence/20261215/pulse_catalog.json``,
+the moving-source review in ``mceg/evidence/20261215/moving_sources.json``
+and the Selection 5 snapshot in ``mceg/evidence/20261220/pulse_catalog.json``
 store the object records, event identifiers, comparison measurements and input
-hashes. The compact arrays in ``catalogs/pulse_catalog/`` reproduce the
+hashes. The periodic extension in
+``mceg/evidence/20261220/selection5_periodic_review.json`` pins the earlier
+snapshot, the full periodic tables and the atlas. The
+``mceg/evidence/20261220/selection5_slc_notes.json`` record links both
+candidate pages to the English notes, the original figures and all 74
+parameter intervals in their two tables.
+The compact arrays in ``catalogs/pulse_catalog/`` reproduce the
 display without survey-wide caches. The
 `provenance file <_static/provenance.json>`__ lists the MCEG record and
 CSV hashes. See ``docs/README.md`` in GaiaTessSLB for the build and

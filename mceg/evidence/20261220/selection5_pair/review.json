@@ -1,0 +1,114 @@
+{
+  "record_type": "Selection 5 individual follow-up evidence",
+  "recorded_utc": "2026-12-20T04:13:25.687350+00:00",
+  "batch": "selection5_search_20261219",
+  "scope": "TIC 260476144 periodic trigger and TIC 178968052 Sector 108 single trigger. Reanalysis of discovery photometry with DR4 epoch diagnostics. Independent of the adopted SLB5 and SLB6 fits.",
+  "published": false,
+  "survey_ledger_changed": false,
+  "adopted_models_changed": false,
+  "assessments": [
+    {
+      "tic_id": "260476144",
+      "source_id": "5482986934049276928",
+      "event_id": "5482986934049276928_periodic",
+      "decision": "hold",
+      "priority": "low",
+      "physical_origin": "unknown",
+      "companion_identity": "unknown",
+      "evidence": "31 positive PRF fits among 52. Mean 286 \u00b1 139 ppm at 5.22 h, 141 \u00b1 116 ppm on quiet backgrounds and 111 \u00b1 152 ppm at the predicted 2.61 h.",
+      "reason": "A weak signal persists across reductions. Its amplitude and duration challenge the WD interpretation under the adopted catalog assumptions. The RV and astrometry allow a crossing. A neighbor at 2.67 arcsec remains unresolved.",
+      "next_review": "Test pre-specified conjunction windows in new observations and localize the flux relative to the nearest neighbor."
+    },
+    {
+      "tic_id": "178968052",
+      "source_id": "4893470340159951488",
+      "event_id": "tic178968052_s0108_gaia4893470340159951488_compact_t4307.793646_d0.779170",
+      "decision": "deprioritize this event",
+      "priority": "low",
+      "physical_origin": "shared systematic favored",
+      "companion_identity": "unknown",
+      "evidence": "Five field stars show simultaneous positive changes. A 3 by 3 aperture yields 8034 ppm and subtracting their median count-rate change leaves 1047 ppm with a shifted-window scatter of 790 ppm.",
+      "reason": "The residual depends on subtraction. A stationary single source fits poorly, but the apparent motion is ambiguous. A weak intrinsic contribution is possible.",
+      "next_review": "Seek target-specific stationary excess on independent exposures and secure the foreground branch with more precise velocities."
+    }
+  ],
+  "limits": [
+    "The controls share exposures. No survey-wide false-alarm calibration.",
+    "Draw counts are conditional catalog propagation. Neither Gaussian draws nor the separate epoch fits give companion-type probabilities.",
+    "Image and subtraction choices are exploratory. There is no confirmation of a moving source."
+  ],
+  "data_sources": {
+    "gaia": "Gaia DR4 TAP and DataLink epoch products with request receipts listed in inputs.csv",
+    "tess": "MAST TESScut 9x9, TARS, QLP, TESS detector PRFs",
+    "survey": "results/selection5_search_20261219"
+  },
+  "reproduction": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m scripts.pixels.selection5_pair",
+    "script": "scripts/pixels/selection5_pair.py",
+    "script_sha256": "0a79be00890d2a668a91b2bbb7e15094a7be19aa00e001c857969c46c22582e8",
+    "output": "results/selection5_pair_20261220",
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "astropy": "8.0.3",
+      "matplotlib": "3.11.2"
+    },
+    "input_hashes": "inputs.csv",
+    "validation": "Fresh-directory rerun reproduced summary.json and nine measurement CSVs byte-for-byte. All input digests checked. CSV evidence copies use LF endings."
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "c9308642cb50b7c7789324905431bcc9d31c5887c9dd7497d57812c6f3e5bc96"
+    },
+    {
+      "path": "common_mode.csv",
+      "sha256": "28debd91b23d2a0ece6a138e6003265fde4bb8869a9f5789e7287722d2adf68a"
+    },
+    {
+      "path": "comparison_stars.csv",
+      "sha256": "5ae530004194d96ac4b3b1ef551a259551d3b9ebd126505d150e1cf832428f35"
+    },
+    {
+      "path": "cycles.csv",
+      "sha256": "e686e177223e3c4b0aca94127d96d3a24db32de3323f910bed58cc482a3fee17"
+    },
+    {
+      "path": "inputs.csv",
+      "sha256": "f849ae1fb27752ff79230550ca8c568fbb03a0a4e6d510109d05b585be57a192"
+    },
+    {
+      "path": "pair_review.pdf",
+      "sha256": "4dcd3b45ed2ad01f7f155e9ed3efa5db0ebc5763ef2cc3043c4d7d392c8e6071"
+    },
+    {
+      "path": "pixel_calibration.csv",
+      "sha256": "a7b67517b765f940c8d0c1fcfc72255054654cacc19c1fb6dd794ff13c600b09"
+    },
+    {
+      "path": "pixel_shifts.csv",
+      "sha256": "be56c28a74ef6e291b8365d8301977e44a73c3c3d9eb5fc70a7e1a1f2ef31a22"
+    },
+    {
+      "path": "pixel_windows.csv",
+      "sha256": "ca14000eab6928ac6af453774b9197652e83e67b9baaec7b8b68eb9bd0b97384"
+    },
+    {
+      "path": "profiles.csv",
+      "sha256": "3a4f19f52d3faee4cf0b31b30869a02e3ac797ad2ba5b5a2a582335057b0a9db"
+    },
+    {
+      "path": "s108_pixels.csv",
+      "sha256": "64d630d188aa114beb3051206fc4ce35df2326b467f3639ac13ccda9e98103fa"
+    },
+    {
+      "path": "shifts.csv",
+      "sha256": "42f1bf695fffdbbb369ca47ec29cceec3993f61bbc6aadeb9d817100cbd32099"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "8cc6363e3d735351a0b09a85226555fc3a829ca20c1599a8795b678b5dcfd7c6"
+    }
+  ]
+}
