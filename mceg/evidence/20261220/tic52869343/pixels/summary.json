@@ -1,0 +1,548 @@
+{
+  "tic": 52869343,
+  "gaia": "5583084926455785728",
+  "period": 16.618751833014084,
+  "epoch": 1469.346463780382,
+  "duration_days": 0.22475173628720735,
+  "injection_ppm": 1101.9213750079016,
+  "total": 12,
+  "excluded": [
+    {
+      "sector": 87,
+      "cycle": 132,
+      "center_btjd": 3663.0217057382415,
+      "reason": "Incomplete pulse or adjacent windows."
+    }
+  ],
+  "metadata": [
+    {
+      "sector": 6,
+      "cadences": 980,
+      "cadence": 0.020833333333333332,
+      "reference_pixel": [
+        4.716817998815669,
+        4.368520723356444
+      ],
+      "catalogue_pixel": [
+        4.720636800634454,
+        4.394878147082146
+      ],
+      "reference_flux": 1493.3583622703964,
+      "sky_matrix": [
+        [
+          -19.901212677034437,
+          2.255994944811826
+        ],
+        [
+          -1.2203843711213826,
+          -19.726672084382088
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col0557.fits",
+          "sha256": "4a8690461327884b33736d45eff12d82500933cd638ecb2013d5ed266262dc10",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col0557.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col0557.fits",
+          "sha256": "74f59c0ecf4c2561ce3b1d9d2482f53d37799a5247371d80ec38674e5865b604",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col0557.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits",
+          "sha256": "357ef3a6a581ec5f143da7c8692acd6c603431780816ca778de6fcdf49dcdd36",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits",
+          "sha256": "de96520d54cfe245475a15ee86db3f10a780c5268d6cc0659a61fbe05ccb6f24",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits"
+        }
+      ],
+      "recovery_error_arcsec": 1.290230690895843e-05
+    },
+    {
+      "sector": 7,
+      "cadences": 1086,
+      "cadence": 0.020833333333333332,
+      "reference_pixel": [
+        4.522343861075761,
+        4.982346678483011
+      ],
+      "catalogue_pixel": [
+        4.517127838944971,
+        4.995612257294383
+      ],
+      "reference_flux": 1513.9952847707286,
+      "sky_matrix": [
+        [
+          -19.334127725846066,
+          -6.707226789244226
+        ],
+        [
+          6.0342837067662805,
+          -18.74438455174796
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1069.fits",
+          "sha256": "4b58e3406ea1110be757378c695ab9b88722fe8ba4ae5b8c64e228384792d562",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1069.fits",
+          "sha256": "599e698465e81e622b6fd791e4d142eaacbc7e858dc4f8a2ae2353eb2480f592",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1580.fits",
+          "sha256": "3ccb25c934a0e4f102f35103772a22ce5a4ee7407b136855acb1c1881345b79f",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits",
+          "sha256": "8b3e7e5b6febb1f7ee425df7bd0bf2283121ea5b7ca0f8a70edf4a4a14d53128",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits"
+        }
+      ],
+      "recovery_error_arcsec": 1.4113181365935938e-07
+    },
+    {
+      "sector": 33,
+      "cadences": 3485,
+      "cadence": 0.006944444444444444,
+      "reference_pixel": [
+        4.711110049023436,
+        4.807286348874768
+      ],
+      "catalogue_pixel": [
+        4.704827642072532,
+        4.766706024401934
+      ],
+      "reference_flux": 1503.7726612176752,
+      "sky_matrix": [
+        [
+          -20.437747106973223,
+          -0.002624620490691893
+        ],
+        [
+          0.6311214357480105,
+          -19.95357987753783
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits",
+          "sha256": "357ef3a6a581ec5f143da7c8692acd6c603431780816ca778de6fcdf49dcdd36",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits",
+          "sha256": "de96520d54cfe245475a15ee86db3f10a780c5268d6cc0659a61fbe05ccb6f24",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1580.fits",
+          "sha256": "c7ceda6d39f80ec5c8eb4d8230960172579657c74dec991b863fc21c2cc24d81",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1580.fits",
+          "sha256": "e6771a2303f2094fcfa1b0f8105364f1d584545dc017ffbabef87556c5b3fa8e",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1580.fits"
+        }
+      ],
+      "recovery_error_arcsec": 1.586379997154736e-07
+    },
+    {
+      "sector": 34,
+      "cadences": 3474,
+      "cadence": 0.006944444444444444,
+      "reference_pixel": [
+        4.464866753406467,
+        4.23747474308915
+      ],
+      "catalogue_pixel": [
+        4.520267993912613,
+        4.201973404388038
+      ],
+      "reference_flux": 1489.3982719251283,
+      "sky_matrix": [
+        [
+          -17.933818222824407,
+          -8.922791627756737
+        ],
+        [
+          7.690326971716317,
+          -17.624598364519223
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits",
+          "sha256": "8b3e7e5b6febb1f7ee425df7bd0bf2283121ea5b7ca0f8a70edf4a4a14d53128",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col1580.fits",
+          "sha256": "40c2a7e5b462b2d820a3e8a397a1df19e41608fa8569cc8cdade3552c81193c5",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col2092.fits",
+          "sha256": "ff2fcf4372cfc8fe95445d28338a984a3da7b23932c721f65ba6659ff9a5b71e",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col2092.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col2092.fits",
+          "sha256": "def3b35425af06c69e587309aab1231b6b52d47404b0dd85ad908805098fee4a",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row1025-col2092.fits"
+        }
+      ],
+      "recovery_error_arcsec": 2.5753096152165076e-05
+    },
+    {
+      "sector": 87,
+      "cadences": 11168,
+      "cadence": 0.0023148148148148,
+      "reference_pixel": [
+        4.983300980352094,
+        4.784582168593467
+      ],
+      "catalogue_pixel": [
+        4.952731712031369,
+        4.759659361789627
+      ],
+      "reference_flux": 1495.5901218007332,
+      "sky_matrix": [
+        [
+          -20.38651210283782,
+          -0.1831251339072597
+        ],
+        [
+          0.7410715700414592,
+          -19.617674434997205
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits",
+          "sha256": "357ef3a6a581ec5f143da7c8692acd6c603431780816ca778de6fcdf49dcdd36",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits",
+          "sha256": "de96520d54cfe245475a15ee86db3f10a780c5268d6cc0659a61fbe05ccb6f24",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1580.fits",
+          "sha256": "c7ceda6d39f80ec5c8eb4d8230960172579657c74dec991b863fc21c2cc24d81",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0001-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1580.fits",
+          "sha256": "e6771a2303f2094fcfa1b0f8105364f1d584545dc017ffbabef87556c5b3fa8e",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd1/tess2019107181901-prf-3-1-row0513-col1580.fits"
+        }
+      ],
+      "recovery_error_arcsec": 1.1818223225996616e-05
+    },
+    {
+      "sector": 108,
+      "cadences": 10999,
+      "cadence": 0.0023148148148148,
+      "reference_pixel": [
+        4.60876556866366,
+        4.70467823973521
+      ],
+      "catalogue_pixel": [
+        4.657373558962842,
+        4.681314410227092
+      ],
+      "reference_flux": 1444.648671866092,
+      "sky_matrix": [
+        [
+          2.6294378078496696,
+          20.57716827671913
+        ],
+        [
+          -20.332516841696158,
+          2.2314842224521647
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1069.fits",
+          "sha256": "a01189f0361311202f8616c31899066710a336ac51f6c2a90bd0fae47ac540a6",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1069.fits",
+          "sha256": "ac487b8ad2fcbf4d66434f9d98588817d629586368f566722cdacf3009be2e7a",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1580.fits",
+          "sha256": "8b4fb1deafaa7e14fc4e31b8af5a3267d1570856dacb2da6b7d18860b222b58b",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1025-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1580.fits",
+          "sha256": "9b6ab02a3db3196b04560575b8e5047040ad5e2fcd68860570cdeef97ea06f45",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row1536-col1580.fits"
+        }
+      ],
+      "recovery_error_arcsec": 1.739539107247114e-05
+    },
+    {
+      "sector": 109,
+      "cadences": 11173,
+      "cadence": 0.0023148148148148,
+      "reference_pixel": [
+        4.465773626475644,
+        4.579986436612684
+      ],
+      "catalogue_pixel": [
+        4.398269295608786,
+        4.499858013689682
+      ],
+      "reference_flux": 1485.2420119106384,
+      "sky_matrix": [
+        [
+          4.867982317613316,
+          -20.313698763293456
+        ],
+        [
+          20.1412365741167,
+          4.581762100865588
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1069.fits",
+          "sha256": "748ccf2c4363837e4f30ec9fc98ec37dec14bee30793713103a60aca55b5f9f3",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1069.fits",
+          "sha256": "e52981f06c82c92890c0493c5d500e47d63cf276908785df2c7fcc9f828b9788",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1069.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1580.fits",
+          "sha256": "718aaf033dded158e1bcef0e681a1a86740e455342e63e4226930ba0a490a4fb",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1580.fits",
+          "sha256": "ecee0917d41883a4752fec8fad3cc814cd82c9a95e218885b0c4bebfe8f330cf",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1536-col1580.fits"
+        }
+      ],
+      "recovery_error_arcsec": 7.022222963715164e-06
+    },
+    {
+      "sector": 110,
+      "cadences": 9114,
+      "cadence": 0.002314814815,
+      "reference_pixel": [
+        4.479147891959221,
+        4.391329230917096
+      ],
+      "catalogue_pixel": [
+        4.560136279028891,
+        4.341879578164642
+      ],
+      "reference_flux": 1445.8541842376587,
+      "sky_matrix": [
+        [
+          -10.438609754082679,
+          15.84973677489061
+        ],
+        [
+          -16.609137029286824,
+          -11.49435516087876
+        ]
+      ],
+      "prf_files": [
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1580.fits",
+          "sha256": "3ccb25c934a0e4f102f35103772a22ce5a4ee7407b136855acb1c1881345b79f",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits",
+          "sha256": "8b3e7e5b6febb1f7ee425df7bd0bf2283121ea5b7ca0f8a70edf4a4a14d53128",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col1580.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col2092.fits",
+          "sha256": "06a94a57b900418d96ba3add94206db6ccc18254dfebe8cc332635e7de3f3b90",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0001-col2092.fits"
+        },
+        {
+          "path": "data/raw/prf/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col2092.fits",
+          "sha256": "ff2fcf4372cfc8fe95445d28338a984a3da7b23932c721f65ba6659ff9a5b71e",
+          "url": "https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/cam3_ccd2/tess2019107181902-prf-3-2-row0513-col2092.fits"
+        }
+      ],
+      "recovery_error_arcsec": 2.5131121844238956e-05
+    }
+  ],
+  "mean_arcsec": [
+    4.417238792482401,
+    10.216050823069123
+  ],
+  "maximum_arcsec": 102.91946468112957,
+  "maximum_event": "primary_s0110_n174",
+  "comparison": {
+    "mock_exceedances": 30,
+    "mock_trials": 804,
+    "pooled_fraction": 0.03731343283582089,
+    "expected_count": 0.4477611940298507,
+    "probability_at_least_one": 0.37030314523568786,
+    "probability_exactly_one": 0.3010200614876787,
+    "event_counts": [
+      {
+        "event_id": "primary_s0006_n000",
+        "exceedances": 2,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0006_n001",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0007_n002",
+        "exceedances": 6,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0033_n045",
+        "exceedances": 2,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0034_n046",
+        "exceedances": 1,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0034_n047",
+        "exceedances": 3,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0087_n133",
+        "exceedances": 6,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0108_n170",
+        "exceedances": 4,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0108_n171",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0109_n172",
+        "exceedances": 2,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0109_n173",
+        "exceedances": 0,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0110_n174",
+        "exceedances": 4,
+        "trials": 67
+      }
+    ]
+  },
+  "interior": {
+    "mock_exceedances": 17,
+    "mock_trials": 772,
+    "pooled_fraction": 0.022020725388601035,
+    "expected_count": 0.2630765482444587,
+    "probability_at_least_one": 0.23625937017441023,
+    "probability_exactly_one": 0.2109774837341737,
+    "event_counts": [
+      {
+        "event_id": "primary_s0006_n000",
+        "exceedances": 1,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0006_n001",
+        "exceedances": 0,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0007_n002",
+        "exceedances": 5,
+        "trials": 63
+      },
+      {
+        "event_id": "primary_s0033_n045",
+        "exceedances": 2,
+        "trials": 67
+      },
+      {
+        "event_id": "primary_s0034_n046",
+        "exceedances": 0,
+        "trials": 64
+      },
+      {
+        "event_id": "primary_s0034_n047",
+        "exceedances": 3,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0087_n133",
+        "exceedances": 0,
+        "trials": 59
+      },
+      {
+        "event_id": "primary_s0108_n170",
+        "exceedances": 2,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0108_n171",
+        "exceedances": 0,
+        "trials": 65
+      },
+      {
+        "event_id": "primary_s0109_n172",
+        "exceedances": 2,
+        "trials": 66
+      },
+      {
+        "event_id": "primary_s0109_n173",
+        "exceedances": 0,
+        "trials": 63
+      },
+      {
+        "event_id": "primary_s0110_n174",
+        "exceedances": 2,
+        "trials": 64
+      }
+    ]
+  },
+  "observed_failures": 0,
+  "observed_boundary": 1,
+  "outside_centered_95": [],
+  "mock_failures": 0,
+  "mock_boundary": 32,
+  "reference": "PRF of each sector mean outside one search duration on either side of all predicted primary centers.",
+  "rule": "No cuts on amplitude, SNR, offset or fit boundary. Same-sector controls can overlap. Tails measure localization scatter only."
+}

@@ -1,0 +1,143 @@
+{
+  "scope": "Kawahara et al. (2026) Figure 3 counterpart. A fixed intrinsic prediction against full-phase QLP SAP. A diagnostic fit is reported separately.",
+  "posterior": "NUTS",
+  "display": {
+    "phase_bins": 220,
+    "phase_range": [
+      -0.5,
+      0.5
+    ],
+    "primary_at_zero_bin_centre": true,
+    "title": null,
+    "main_y_limits": [
+      -2000.0,
+      2000.0
+    ],
+    "residual_y_limits": [
+      -2250.0,
+      2250.0
+    ],
+    "bin_width_days": 0.07553987440264476,
+    "bin_width_hours": 1.8129569856634744,
+    "minimum_sectors_per_bin": 3,
+    "maximum_sectors_per_bin": 5,
+    "minimum_points_per_bin": 18,
+    "central_bin_data_ppm": 662.698650996383,
+    "central_bin_error_ppm": 399.49343743789575
+  },
+  "photometry": {
+    "sectors": 5,
+    "binned_points": 11742,
+    "native_points": 18632,
+    "full_quality_native": 18700,
+    "selection": [
+      {
+        "sector": 6,
+        "cadence_minutes": 29.999999999999993,
+        "quality_zero_rows": 852,
+        "usable_native": 852,
+        "represented_native": 852,
+        "binned_points": 852,
+        "normalization": {
+          "sap": 1.0000198483467102
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits",
+        "sha256": "28addbac811d6e11dedfa34f09130d52cda677a0f975675a2fbeb0e6094e8db5",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.0012318756198510528,
+        "source": "mast:HLSP/qlp/s0006/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 7,
+        "cadence_minutes": 29.999999999999993,
+        "quality_zero_rows": 1012,
+        "usable_native": 1012,
+        "represented_native": 1012,
+        "binned_points": 1012,
+        "normalization": {
+          "sap": 0.9999500215053558
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits",
+        "sha256": "e53d00d1187e3b108a7e5eb28f18ccd979075b1e7cb1c6184c50443e13de467f",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.0012678421335294843,
+        "source": "mast:HLSP/qlp/s0007/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 33,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 3430,
+        "usable_native": 3430,
+        "represented_native": 3430,
+        "binned_points": 3430,
+        "normalization": {
+          "sap": 1.0000073313713074
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits",
+        "sha256": "d7eb8832b1c243b85334294adc8bac86b5f1d34ca78096bab2e201d759eab322",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.002312349621206522,
+        "source": "mast:HLSP/qlp/s0033/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 34,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 2931,
+        "usable_native": 2931,
+        "represented_native": 2931,
+        "binned_points": 2931,
+        "normalization": {
+          "sap": 0.9999533891677856
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits",
+        "sha256": "f021d3c8f092ab3ddc934054653883a23a7ca414abd4126794d55335865ce964",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.002479355316609144,
+        "source": "mast:HLSP/qlp/s0034/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 87,
+        "cadence_minutes": 3.3333333333333317,
+        "quality_zero_rows": 10475,
+        "usable_native": 10475,
+        "represented_native": 10407,
+        "binned_points": 3517,
+        "normalization": {
+          "sap": 1.0000718832015991
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits",
+        "sha256": "dbe3e254be3316c1269c6b71e943590ae1753a388af7265f893b3ec1287d4045",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "DET_FLUX_ERR",
+        "sector_scale": 0.004133907146751881,
+        "source": "mast:HLSP/qlp/s0087/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "tic52869343_phasecurve_full_phase_data.json": "50a2f4c1b265d2cd54bc9e08906f8366a876446ba5d4aab38445a3e0d3fe0c18",
+    "tic52869343_phasecurve_full_phase_fold.csv": "571e92d89b61ac3e058222bc141d6be7b19c3636b937c94037831e441ec76d9a",
+    "tic52869343_phasecurve_intrinsic_curve.csv": "e72e49d9816485516c969ebf9bc3611a321885334b69f9b7666c2c4f0d66e995"
+  },
+  "renderer_sha256": "b4ad3877212a55b5a4e72efa6b100257f6aec646c983a80c9a5a2d44139dab19",
+  "versions": {
+    "numpy": "2.1.0",
+    "matplotlib": "3.10.1"
+  },
+  "checks": {
+    "input_hashes_match": true,
+    "all_220_bins_displayed": true,
+    "primary_at_zero_bin_centre": true,
+    "no_title": true,
+    "components_sum_to_total": true,
+    "matched_residual_weights": true
+  },
+  "outputs_sha256": {
+    "tic52869343_phasecurve_prediction.pdf": "0a8b6db0ed84a91c1d5e72ba694e326dd79758ee1702e4dee9509cb77fb7bd47",
+    "tic52869343_phasecurve_prediction.png": "b5914f330448f4ad9b400bf5ea521da39e99501c633da5fd3cf5cbfcf2a6a58c"
+  }
+}

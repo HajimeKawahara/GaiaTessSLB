@@ -1,0 +1,65 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:54:04.850150Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "T2_median": {
+      "unit": "K",
+      "value": 11387.835971838605
+    },
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3658.6280960407394
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.1019671845558459
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.0032477452851134
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 6638.906415111979
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 3347.728101697168
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 1.0817369233895409
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 1095.6273252096253
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298577444630894
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 1.0096466828232762
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/common_pipeline/acceptance.csv": "ab3030976c3b51678e2a6f4d81009148567f48a4a90753238728d89e1400ff6f",
+    "results/followup/tic63082902/common_pipeline/chains.npz": "f91a0a9a1def62bdec924375d376acd290a9cf62e47733f4a8e31b19095b022a",
+    "results/followup/tic63082902/common_pipeline/diagnostics.json": "4aa06dd69d77ac20ba75c23e8a2c48680ee6cd0f0416a3f5d1e56086bb9c4f41",
+    "results/followup/tic63082902/common_pipeline/model.json": "587572899ff22ef7ad0cf1a8332e0f9ad314eba623bbc5acfcf08a0d3a3a02a7",
+    "results/followup/tic63082902/common_pipeline/physical.npz": "ff5e175e21270bcd75fb1538e375eaf10050639376cab5c87d3b37f81f7fc4ad",
+    "results/followup/tic63082902/common_pipeline/summary.csv": "69468cd7507159f8d28461f7c853fff2e4c88dc6b151e957cfc7fb6e9bc8bf54",
+    "results/followup/tic63082902/common_pipeline/validation.json": "33dd797d2714c1a1ed41e352dc69e6850565faabfbbcaadab69983d1023e8562",
+    "results/followup/tic63082902/common_pipeline/windows.csv": "73776a8cb04b4ead6959fd6ec5baaa5b3c3a1bad8dd3a3450966ae0f2d120189"
+  },
+  "start_sha256": "b82e2b6be42686d9557845e7a0e68eed019993f935dfff54f7bcde5d531ce14b",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. XP-calibrated DA model, original time series plus one GALEX FUV measurement. No NUV, g, separate depth or literature radius likelihood. Independent radius.",
+  "trial_id": "e3f3d3e46bad4d3fabb3c7394ddf077b"
+}

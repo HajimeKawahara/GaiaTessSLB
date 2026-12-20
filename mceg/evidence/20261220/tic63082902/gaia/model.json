@@ -1,0 +1,231 @@
+{
+  "name": "geometry",
+  "mode": 0,
+  "keys": [
+    "period",
+    "t_geo",
+    "h",
+    "k",
+    "cosi",
+    "node",
+    "K",
+    "m2",
+    "half_chord",
+    "parallax",
+    "gaia",
+    "apogee",
+    "neid",
+    "q1",
+    "q2",
+    "third",
+    "ln_gaia",
+    "ln_ext",
+    "ln_phot",
+    "ln_red",
+    "ln_tau",
+    "ln_white",
+    "ln_transit",
+    "depth",
+    "beta",
+    "radius"
+  ],
+  "bounds": [
+    [
+      10.29,
+      10.31
+    ],
+    [
+      3266.6,
+      3267.0
+    ],
+    [
+      -0.1,
+      0.1
+    ],
+    [
+      -0.1,
+      0.1
+    ],
+    [
+      0.0,
+      0.08
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    [
+      55.0,
+      95.0
+    ],
+    [
+      0.40001,
+      1.29999
+    ],
+    [
+      0.001,
+      0.15
+    ],
+    [
+      6.0,
+      8.5
+    ],
+    [
+      0.0,
+      50.0
+    ],
+    [
+      0.0,
+      50.0
+    ],
+    [
+      0.0,
+      50.0
+    ],
+    [
+      0.001,
+      0.999
+    ],
+    [
+      0.001,
+      0.999
+    ],
+    [
+      0.0,
+      0.3
+    ],
+    [
+      -12.0,
+      3.0
+    ],
+    [
+      -12.0,
+      1.0
+    ],
+    [
+      -16.0,
+      -5.0
+    ],
+    [
+      -16.0,
+      -4.0
+    ],
+    [
+      -4.605170185988091,
+      0.6931471805599453
+    ],
+    [
+      -16.0,
+      0.0
+    ],
+    [
+      -16.0,
+      0.0
+    ],
+    [
+      0.0,
+      12000.0
+    ],
+    [
+      0.0,
+      0.04
+    ],
+    [
+      0.05,
+      2.8
+    ]
+  ],
+  "sampler": {
+    "seed": 63104014,
+    "chains": 16,
+    "warmup": 7500,
+    "n": 100000,
+    "thin": 25,
+    "order": 12
+  },
+  "phot": "prf",
+  "width": 0.55,
+  "native": false,
+  "gaia_only": true,
+  "ndata": [
+    [
+      2927,
+      5
+    ],
+    [
+      20
+    ],
+    [
+      19
+    ],
+    [
+      33,
+      4
+    ],
+    [
+      684,
+      12
+    ],
+    [
+      78
+    ]
+  ],
+  "skipped": [
+    {
+      "sector": 44,
+      "cycle": -75,
+      "kind": "primary",
+      "center": 2499.484975,
+      "reason": "core"
+    },
+    {
+      "sector": 44,
+      "cycle": -72,
+      "kind": "secondary",
+      "center": 2525.3171,
+      "reason": "core"
+    },
+    {
+      "sector": 45,
+      "cycle": -72,
+      "kind": "secondary",
+      "center": 2525.3171,
+      "reason": "core"
+    },
+    {
+      "sector": 45,
+      "cycle": -71,
+      "kind": "primary",
+      "center": 2540.679275,
+      "reason": "core"
+    },
+    {
+      "sector": 45,
+      "cycle": -70,
+      "kind": "primary",
+      "center": 2550.97785,
+      "reason": "core"
+    },
+    {
+      "sector": 46,
+      "cycle": -69,
+      "kind": "primary",
+      "center": 2561.276425,
+      "reason": "71543"
+    },
+    {
+      "sector": 46,
+      "cycle": -68,
+      "kind": "secondary",
+      "center": 2566.5114,
+      "reason": "core"
+    },
+    {
+      "sector": 72,
+      "cycle": -1,
+      "kind": "primary",
+      "center": 3261.579525,
+      "reason": "baseline"
+    }
+  ]
+}

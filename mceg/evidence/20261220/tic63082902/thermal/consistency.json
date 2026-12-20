@@ -1,0 +1,49 @@
+{
+  "si_photon_integrals": 42,
+  "max_relative_error": 1.1102230246251565e-15,
+  "inverse_errors": {
+    "TESS": {
+      "max_radius_delta": 1.7763568394002505e-15,
+      "max_temp_delta": 7.022298086667433e-05
+    },
+    "NUV": {
+      "max_radius_delta": 4.884981308350689e-15,
+      "max_temp_delta": 1.6443882486782968e-06
+    }
+  },
+  "nominal_SED_depth_ppm": 7956.3146260570475,
+  "required_contaminant_over_binary": 1.0351883882223776,
+  "depth_choice_at_common_mass": {
+    "no_pulse": {
+      "fTESS": 139.18400481005426,
+      "temp": 11312.96394743387,
+      "radius": 1.0518834152713499
+    },
+    "geometry": {
+      "fTESS": 139.2433871352877,
+      "temp": 11312.500386884933,
+      "radius": 1.052149342163949
+    },
+    "native": {
+      "fTESS": 139.24743562405678,
+      "temp": 11312.46879004379,
+      "radius": 1.052167470364083
+    },
+    "wide": {
+      "fTESS": 139.48487565105702,
+      "temp": 11310.617263951928,
+      "radius": 1.0532302688243387
+    },
+    "pipeline": {
+      "fTESS": 131.0364185153491,
+      "temp": 11378.510687842829,
+      "radius": 1.0149125857781256
+    }
+  },
+  "unassigned_NUV_microjy": 102.56680835733431,
+  "photosphere_nuv_range": [
+    1.1644331964999515,
+    3.2002818812678004,
+    7.995371862733542
+  ]
+}

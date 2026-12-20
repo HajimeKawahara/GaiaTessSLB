@@ -1,0 +1,61 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:24:18.811878Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3922.4635008281593
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.1061736581425732
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.0031254448284035
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 5472.88793470387
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 4728.995271175353
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 0.9433832908694111
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 1397.7488876970287
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298571426846571
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 0.3750962305274375
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/native/acceptance.csv": "a476f49907015a89355354156753023beda1dc588b8beab8b0f12477363a2cde",
+    "results/followup/tic63082902/native/chains.npz": "45ec76ba8a62f6b92889e30ffdf4e3a7ad417a97d77007ee144b3bcb6f111359",
+    "results/followup/tic63082902/native/diagnostics.json": "a12630e8272cc26553daa8179c9b28a4ac4e1075f49fb7571a5d49c3c733d169",
+    "results/followup/tic63082902/native/model.json": "920627109f6fee025a45f1c738b540d7e5fd83b8d55beaa0af0bdef92b237f06",
+    "results/followup/tic63082902/native/physical.npz": "fcb84e7e5d4447837eca4572f2d81ea72af57b6985579b65138b188961157557",
+    "results/followup/tic63082902/native/summary.csv": "455c96eb08d712b0dc584fbfdb6299cd32f7e617ca0bdf2e4907e2f97bcd385e",
+    "results/followup/tic63082902/native/validation.json": "1db0e6d5b27dbb2d1e9e2eeffc30a168e60cc0b840c40beac6e35edacc87b82c",
+    "results/followup/tic63082902/native/windows.csv": "057ea797eb56e15f4d8ee7d3182e025caf48533960aa7c95c52a309003c2d7b5"
+  },
+  "start_sha256": "5196ea73dc70cb4d4341b269ce0d1518ef364f329a9e050cee3f66db17b69025",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. Observation sensitivity check with the same free-depth and opaque-radius physics as geometry. No new manuscript selection.",
+  "trial_id": "58d7777dc7e1468ca2c5d411f18bceb8"
+}

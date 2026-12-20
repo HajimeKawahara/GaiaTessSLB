@@ -1,0 +1,412 @@
+{
+  "checkpoint_sha256": "04dba7959c94d656f279c00c8927121f798e52177bfc7894c7eb14dc12855fc9",
+  "configuration": {
+    "atmosphere": "DA",
+    "bounds": {
+      "cosi": [
+        0.0,
+        0.25
+      ],
+      "gamma": [
+        -80.0,
+        80.0
+      ],
+      "h": [
+        -0.1,
+        0.1
+      ],
+      "k": [
+        -0.1,
+        0.1
+      ],
+      "lambda0": [
+        -0.6,
+        0.6
+      ],
+      "log_astrom_transit": [
+        -16.0,
+        0.0
+      ],
+      "log_astrom_white": [
+        -16.0,
+        0.0
+      ],
+      "log_phot_jitter": [
+        -16.0,
+        -5.0
+      ],
+      "log_red_amp": [
+        -16.0,
+        -4.0
+      ],
+      "log_red_tau": [
+        -4.605170185988091,
+        0.6931471805599453
+      ],
+      "log_rv_jitter": [
+        -12.0,
+        2.3
+      ],
+      "m1": [
+        0.5,
+        3.0
+      ],
+      "m2": [
+        0.400001,
+        1.299999
+      ],
+      "node": [
+        -3.141592653589793,
+        3.141592653589793
+      ],
+      "parallax": [
+        1.0,
+        4.0
+      ],
+      "period": [
+        16.6,
+        16.64
+      ],
+      "q1": [
+        0.001,
+        0.999
+      ],
+      "q2": [
+        0.001,
+        0.999
+      ],
+      "r1": [
+        0.5,
+        3.0
+      ],
+      "t1": [
+        4500.0,
+        8500.0
+      ],
+      "t2": [
+        3000.01,
+        39999.9
+      ],
+      "third_light": [
+        0.0,
+        0.3
+      ]
+    },
+    "chain_method": "vectorized",
+    "chains": 4,
+    "chunk": 250,
+    "code": {
+      "fit.py": "2279ea552f25e92c409b3c2d5ac211636d7a1affb742f3309ee72317b63bf59d",
+      "preflight51.json": "1e68230477adf421bfae5193e9bb8e84024dafe691dc0f155977f9926318657c",
+      "target.py": "371758fe25898308e9c5f27ec5c43cd53b3681efe7a7ca3c41c3e079beef5c6f"
+    },
+    "exposure_nodes": 51,
+    "m1_logit_tilt": 4.736840402531802,
+    "max_samples": 5000,
+    "max_tree_depth": 10,
+    "metric": "Pilot covariance in the new coordinates, then dense adaptation in warm-up.",
+    "minimum_saved_per_chain": 2000,
+    "order": 40,
+    "pilot_sha256": "ff09160db1ce61e1a9a28d996e00d664f976ddb1b4954edab5a79efd1fe21626",
+    "prior": "Local epoch fit priors. Both signs of cos(i) receive equal prior weight. The centre to mean-longitude Jacobian and all coordinate determinants enter once.",
+    "seed": 52869347,
+    "source_id": "5583084926455785728",
+    "target_accept": 0.95,
+    "temperature_coordinate": "natural logarithm of T2",
+    "tic": 52869343,
+    "time_coordinate": "offset of true longitude pi/2 at cycle 90, in days",
+    "warmup": 1000
+  },
+  "diagnostics": {
+    "by_parameter": {
+      "cosi": {
+        "bulk_ess": 6096.1753050485,
+        "rank_rhat": 0.9999318140965818,
+        "tail_ess": 3793.435204237644
+      },
+      "gamma": {
+        "bulk_ess": 11535.919202192039,
+        "rank_rhat": 1.0007812026844072,
+        "tail_ess": 5674.539219873422
+      },
+      "h": {
+        "bulk_ess": 4951.796574710695,
+        "rank_rhat": 1.000600640260986,
+        "tail_ess": 5920.2235748297935
+      },
+      "k": {
+        "bulk_ess": 9212.415618385898,
+        "rank_rhat": 1.0005618718167641,
+        "tail_ess": 5332.696094188822
+      },
+      "lambda0": {
+        "bulk_ess": 5831.677921506583,
+        "rank_rhat": 1.0002694519820565,
+        "tail_ess": 5811.949236933541
+      },
+      "log_astrom_transit": {
+        "bulk_ess": 4966.991773594408,
+        "rank_rhat": 1.0008971797718265,
+        "tail_ess": 2612.4402805600625
+      },
+      "log_astrom_white": {
+        "bulk_ess": 2837.3967051499635,
+        "rank_rhat": 1.0026370726271254,
+        "tail_ess": 1224.6561725637068
+      },
+      "log_phot_jitter": {
+        "bulk_ess": 5301.386198889366,
+        "rank_rhat": 0.9999427085648714,
+        "tail_ess": 3001.1236913195676
+      },
+      "log_red_amp": {
+        "bulk_ess": 4990.71002637264,
+        "rank_rhat": 1.000321000931938,
+        "tail_ess": 3633.4875930910152
+      },
+      "log_red_tau": {
+        "bulk_ess": 5220.162076649343,
+        "rank_rhat": 1.000241143048062,
+        "tail_ess": 4378.556767069199
+      },
+      "log_rv_jitter": {
+        "bulk_ess": 8190.558707567436,
+        "rank_rhat": 1.0005361421458423,
+        "tail_ess": 4285.789371221203
+      },
+      "m1": {
+        "bulk_ess": 7518.641349261755,
+        "rank_rhat": 1.0005100540120972,
+        "tail_ess": 4756.113784915625
+      },
+      "m2": {
+        "bulk_ess": 5707.918431749622,
+        "rank_rhat": 1.0001558127736816,
+        "tail_ess": 3879.1739917831815
+      },
+      "node": {
+        "bulk_ess": 8757.371453687596,
+        "rank_rhat": 1.0006105917727202,
+        "tail_ess": 4904.944744012131
+      },
+      "parallax": {
+        "bulk_ess": 10877.316063369974,
+        "rank_rhat": 1.0000086517158797,
+        "tail_ess": 5704.152579895833
+      },
+      "period": {
+        "bulk_ess": 3840.7148382730556,
+        "rank_rhat": 1.0008332791729786,
+        "tail_ess": 4338.40419706603
+      },
+      "q1": {
+        "bulk_ess": 8376.756719968924,
+        "rank_rhat": 1.000242499386056,
+        "tail_ess": 4483.623134772484
+      },
+      "q2": {
+        "bulk_ess": 7667.001296899926,
+        "rank_rhat": 1.0002753680644023,
+        "tail_ess": 4755.596759043797
+      },
+      "r1": {
+        "bulk_ess": 7899.318140004367,
+        "rank_rhat": 1.0000737529808184,
+        "tail_ess": 4962.00202791023
+      },
+      "t1": {
+        "bulk_ess": 9100.149942838232,
+        "rank_rhat": 1.0004361629999354,
+        "tail_ess": 5440.762989690662
+      },
+      "t2": {
+        "bulk_ess": 7722.516530583539,
+        "rank_rhat": 1.000043120602248,
+        "tail_ess": 4468.455948476936
+      },
+      "third_light": {
+        "bulk_ess": 6705.244140714546,
+        "rank_rhat": 1.0006587991857017,
+        "tail_ess": 3258.0927941125096
+      }
+    },
+    "divergences": 0,
+    "e_bfmi_by_chain": [
+      0.9165318215353955,
+      0.830180442598378,
+      0.9218880887256776,
+      0.8985717460346068
+    ],
+    "max_rank_rhat": 1.0026370726271254,
+    "mean_accept_probability": 0.952375872384819,
+    "mean_num_steps": 124.172,
+    "min_bulk_ess": 2837.3967051499635,
+    "min_tail_ess": 1224.6561725637068,
+    "passes_scoped_thresholds": true,
+    "tree_depth_limit_hits": 0
+  },
+  "elapsed_seconds": 14555.613697007298,
+  "history": [
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9457689243318435,
+        0.897474316669397,
+        1.0402338936527176,
+        1.0014274368579406
+      ],
+      "elapsed": 8651.722448412329,
+      "max_rank_rhat": 1.0115486687750104,
+      "mean_accept_probability": 0.9506919928437171,
+      "mean_num_steps": 123.48,
+      "min_bulk_ess": 492.425602656768,
+      "min_tail_ess": 281.4877620909027,
+      "n": 250,
+      "passes_scoped_thresholds": false,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.8928588891708218,
+        0.8882323967385878,
+        0.9493093223236508,
+        0.930817819522019
+      ],
+      "elapsed": 9489.972512315959,
+      "max_rank_rhat": 1.0060483584090245,
+      "mean_accept_probability": 0.949877905018864,
+      "mean_num_steps": 123.704,
+      "min_bulk_ess": 873.411674171968,
+      "min_tail_ess": 467.7937302919458,
+      "n": 500,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9035847183059836,
+        0.8402962246595416,
+        0.8838212401425093,
+        0.9294557807290226
+      ],
+      "elapsed": 10314.910226665437,
+      "max_rank_rhat": 1.00264172402485,
+      "mean_accept_probability": 0.9512465008193454,
+      "mean_num_steps": 123.448,
+      "min_bulk_ess": 1356.6698747912603,
+      "min_tail_ess": 752.2120186315203,
+      "n": 750,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9247356520023168,
+        0.8512270524512755,
+        0.8805228724097047,
+        0.9291428493385853
+      ],
+      "elapsed": 11150.128247048706,
+      "max_rank_rhat": 1.0027596851932739,
+      "mean_accept_probability": 0.951660622625762,
+      "mean_num_steps": 123.6,
+      "min_bulk_ess": 1850.4288241670956,
+      "min_tail_ess": 1046.4196934771076,
+      "n": 1000,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9241140480787572,
+        0.8455459175091921,
+        0.8724228872882857,
+        0.9314361327649717
+      ],
+      "elapsed": 11997.529545992613,
+      "max_rank_rhat": 1.001812665662237,
+      "mean_accept_probability": 0.9515134748152021,
+      "mean_num_steps": 123.7936,
+      "min_bulk_ess": 2242.559658680579,
+      "min_tail_ess": 1089.7206422093152,
+      "n": 1250,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9072067059920675,
+        0.8573991502960102,
+        0.9102972964342233,
+        0.9210414590225876
+      ],
+      "elapsed": 12849.140017360449,
+      "max_rank_rhat": 1.001672973103938,
+      "mean_accept_probability": 0.9523196532566447,
+      "mean_num_steps": 124.008,
+      "min_bulk_ess": 2678.975243073465,
+      "min_tail_ess": 1363.6938965071988,
+      "n": 1500,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9274938838380777,
+        0.8309950065332654,
+        0.9187588045695142,
+        0.8939803322907306
+      ],
+      "elapsed": 13704.439506866038,
+      "max_rank_rhat": 1.0021608991908673,
+      "mean_accept_probability": 0.9520017669985346,
+      "mean_num_steps": 124.16114285714286,
+      "min_bulk_ess": 2625.2197084616737,
+      "min_tail_ess": 1123.1082406088742,
+      "n": 1750,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    },
+    {
+      "divergences": 0,
+      "e_bfmi_by_chain": [
+        0.9165318215353955,
+        0.830180442598378,
+        0.9218880887256776,
+        0.8985717460346068
+      ],
+      "elapsed": 14555.613697007298,
+      "max_rank_rhat": 1.0026370726271254,
+      "mean_accept_probability": 0.952375872384819,
+      "mean_num_steps": 124.172,
+      "min_bulk_ess": 2837.3967051499635,
+      "min_tail_ess": 1224.6561725637068,
+      "n": 2000,
+      "passes_scoped_thresholds": true,
+      "tree_depth_limit_hits": 0
+    }
+  ],
+  "retained_per_chain": 2000,
+  "rule": "At least 2000 per chain with two consecutive passes. Rank Rhat < 1.01, bulk and tail ESS > 400, E-BFMI > 0.3, no divergences or depth hits.",
+  "runtime": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "versions": {
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpy": "2.1.0",
+      "numpyro": "0.21.0",
+      "scipy": "1.17.1"
+    }
+  },
+  "samples_sha256": "eb1463bba721ac6680a883edb1cb4a2972c4edb7ed3de9dfbbf104ad0163fade",
+  "status": "complete",
+  "streak": 5
+}

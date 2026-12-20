@@ -1,0 +1,918 @@
+{
+  "adopted": [
+    "note",
+    "figures",
+    "comparison_pdf",
+    "comparison_png"
+  ],
+  "format": "mceg-product-v1",
+  "id": "tic63082902_report",
+  "references": {
+    "comparison_pdf": {
+      "map": "/outputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/finish.json",
+      "record_sha256": "3098de9917083a6376dc249f27ef37bcaa5554fe758c2ec51bc6fafe3e61a5d6",
+      "source": "results/followup/tic63082902/report/pulse_comparison.pdf"
+    },
+    "comparison_png": {
+      "map": "/outputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/finish.json",
+      "record_sha256": "3098de9917083a6376dc249f27ef37bcaa5554fe758c2ec51bc6fafe3e61a5d6",
+      "source": "results/followup/tic63082902/report/pulse_comparison.png"
+    },
+    "figures": {
+      "map": "/outputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/finish.json",
+      "record_sha256": "3098de9917083a6376dc249f27ef37bcaa5554fe758c2ec51bc6fafe3e61a5d6",
+      "source": "results/followup/tic63082902/report/tic63082902_figures_1-3.pdf"
+    },
+    "input_1": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/closure/amplitudes.csv"
+    },
+    "input_10": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_flexible/diagnostics.json"
+    },
+    "input_100": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/controls.pdf"
+    },
+    "input_101": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/events.csv"
+    },
+    "input_102": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/other_shifts.json"
+    },
+    "input_103": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/shift_events.csv"
+    },
+    "input_104": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/shifts.csv"
+    },
+    "input_105": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/signals.csv"
+    },
+    "input_106": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/timing.csv"
+    },
+    "input_107": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/standard/diagnostics.json"
+    },
+    "input_108": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/standard/model.json"
+    },
+    "input_109": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/standard/summary.csv"
+    },
+    "input_11": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_flexible/model.json"
+    },
+    "input_110": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/standard/validation.json"
+    },
+    "input_111": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/standard/windows.csv"
+    },
+    "input_112": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/thermal/colors.pdf"
+    },
+    "input_113": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/thermal/consistency.json"
+    },
+    "input_114": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/thermal/solutions.csv"
+    },
+    "input_115": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/thermal/thermal.json"
+    },
+    "input_116": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/wide/diagnostics.json"
+    },
+    "input_117": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/wide/model.json"
+    },
+    "input_118": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/wide/summary.csv"
+    },
+    "input_119": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/wide/validation.json"
+    },
+    "input_12": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_flexible/summary.csv"
+    },
+    "input_120": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/wide/windows.csv"
+    },
+    "input_121": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "scripts/tic63082902/figures.tex"
+    },
+    "input_122": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "scripts/tic63082902/layout.tex"
+    },
+    "input_123": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "scripts/tic63082902/note.sh"
+    },
+    "input_124": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "scripts/tic63082902/note.tex"
+    },
+    "input_125": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "scripts/tic63082902/report_plot.py"
+    },
+    "input_13": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_flexible/validation.json"
+    },
+    "input_14": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_flexible/windows.csv"
+    },
+    "input_15": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_pipeline/diagnostics.json"
+    },
+    "input_16": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_pipeline/model.json"
+    },
+    "input_17": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_pipeline/summary.csv"
+    },
+    "input_18": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_pipeline/validation.json"
+    },
+    "input_19": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_pipeline/windows.csv"
+    },
+    "input_2": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/closure/mass_radius.pdf"
+    },
+    "input_20": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_track/diagnostics.json"
+    },
+    "input_21": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_track/model.json"
+    },
+    "input_22": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_track/summary.csv"
+    },
+    "input_23": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_track/validation.json"
+    },
+    "input_24": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common_track/windows.csv"
+    },
+    "input_25": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/external/checks.json"
+    },
+    "input_26": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/external/ztf.pdf"
+    },
+    "input_27": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/external/ztf_eclipse.csv"
+    },
+    "input_28": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/external/ztf_good.csv"
+    },
+    "input_29": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/finite/finite.csv"
+    },
+    "input_3": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/closure/primary_flux.json"
+    },
+    "input_30": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/finite/finite.json"
+    },
+    "input_31": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/forecast/ephemeris.json"
+    },
+    "input_32": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/forecast/events.csv"
+    },
+    "input_33": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/free/diagnostics.json"
+    },
+    "input_34": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/free/model.json"
+    },
+    "input_35": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/free/summary.csv"
+    },
+    "input_36": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/free/validation.json"
+    },
+    "input_37": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/free/windows.csv"
+    },
+    "input_38": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/gaia/diagnostics.json"
+    },
+    "input_39": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/gaia/model.json"
+    },
+    "input_4": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/closure/priors.csv"
+    },
+    "input_40": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/gaia/summary.csv"
+    },
+    "input_41": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/gaia/validation.json"
+    },
+    "input_42": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/gaia/windows.csv"
+    },
+    "input_43": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/geometry/diagnostics.json"
+    },
+    "input_44": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/geometry/model.json"
+    },
+    "input_45": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/geometry/summary.csv"
+    },
+    "input_46": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/geometry/validation.json"
+    },
+    "input_47": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/geometry/windows.csv"
+    },
+    "input_48": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/joint/bins.csv"
+    },
+    "input_49": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/joint/fig2.pdf"
+    },
+    "input_5": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common/diagnostics.json"
+    },
+    "input_50": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/joint/residuals.json"
+    },
+    "input_51": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/koester/koester.csv"
+    },
+    "input_52": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/koester/koester.json"
+    },
+    "input_53": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/large/diagnostics.json"
+    },
+    "input_54": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/large/model.json"
+    },
+    "input_55": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/large/summary.csv"
+    },
+    "input_56": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/large/validation.json"
+    },
+    "input_57": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/large/windows.csv"
+    },
+    "input_58": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/leverage/leverage.json"
+    },
+    "input_59": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/leverage/omit.csv"
+    },
+    "input_6": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common/model.json"
+    },
+    "input_60": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/measurements/rv_literature.csv"
+    },
+    "input_61": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/measurements/sectors.json"
+    },
+    "input_62": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/native/diagnostics.json"
+    },
+    "input_63": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/native/model.json"
+    },
+    "input_64": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/native/summary.csv"
+    },
+    "input_65": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/native/validation.json"
+    },
+    "input_66": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/native/windows.csv"
+    },
+    "input_67": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/no_pulse/diagnostics.json"
+    },
+    "input_68": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/no_pulse/model.json"
+    },
+    "input_69": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/no_pulse/summary.csv"
+    },
+    "input_7": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common/summary.csv"
+    },
+    "input_70": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/no_pulse/validation.json"
+    },
+    "input_71": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/no_pulse/windows.csv"
+    },
+    "input_72": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/phase/fig3.pdf"
+    },
+    "input_73": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/phase/periods.pdf"
+    },
+    "input_74": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/phase/phase.json"
+    },
+    "input_75": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/phase/phase_bins.csv"
+    },
+    "input_76": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/phase/sectors.csv"
+    },
+    "input_77": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pipeline/diagnostics.json"
+    },
+    "input_78": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pipeline/model.json"
+    },
+    "input_79": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pipeline/summary.csv"
+    },
+    "input_8": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common/validation.json"
+    },
+    "input_80": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pipeline/validation.json"
+    },
+    "input_81": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pipeline/windows.csv"
+    },
+    "input_82": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/asteroid.json"
+    },
+    "input_83": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/centroids.csv"
+    },
+    "input_84": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/field.json"
+    },
+    "input_85": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/fig1.pdf"
+    },
+    "input_86": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/pixels.json"
+    },
+    "input_87": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/pixels/secondary_positions.pdf"
+    },
+    "input_88": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/radius/marginal.csv"
+    },
+    "input_89": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/radius/prior_checks.csv"
+    },
+    "input_9": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/common/windows.csv"
+    },
+    "input_90": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/radius/radius.pdf"
+    },
+    "input_91": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/radius/ratios.json"
+    },
+    "input_92": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/raw/gaia_source.csv"
+    },
+    "input_93": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/raw/mast/tic.json"
+    },
+    "input_94": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/raw/motherway.pdf"
+    },
+    "input_95": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/raw/motherway.pdf.request.json"
+    },
+    "input_96": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/raw/skydex-v1.0.0-REPORT.md"
+    },
+    "input_97": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/replication/fits.csv"
+    },
+    "input_98": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/replication/recovery.json"
+    },
+    "input_99": {
+      "map": "/inputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/start.json",
+      "record_sha256": "13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb",
+      "source": "results/followup/tic63082902/signal/controls.json"
+    },
+    "note": {
+      "map": "/outputs",
+      "record": "mceg/trials/ba21313061f14f858122c3a7ff740073/finish.json",
+      "record_sha256": "3098de9917083a6376dc249f27ef37bcaa5554fe758c2ec51bc6fafe3e61a5d6",
+      "source": "results/followup/tic63082902/report/tic63082902.pdf"
+    }
+  },
+  "regeneration": {
+    "command": "bash scripts/tic63082902/note.sh",
+    "requires": [
+      "input_1",
+      "input_2",
+      "input_3",
+      "input_4",
+      "input_5",
+      "input_6",
+      "input_7",
+      "input_8",
+      "input_9",
+      "input_10",
+      "input_11",
+      "input_12",
+      "input_13",
+      "input_14",
+      "input_15",
+      "input_16",
+      "input_17",
+      "input_18",
+      "input_19",
+      "input_20",
+      "input_21",
+      "input_22",
+      "input_23",
+      "input_24",
+      "input_25",
+      "input_26",
+      "input_27",
+      "input_28",
+      "input_29",
+      "input_30",
+      "input_31",
+      "input_32",
+      "input_33",
+      "input_34",
+      "input_35",
+      "input_36",
+      "input_37",
+      "input_38",
+      "input_39",
+      "input_40",
+      "input_41",
+      "input_42",
+      "input_43",
+      "input_44",
+      "input_45",
+      "input_46",
+      "input_47",
+      "input_48",
+      "input_49",
+      "input_50",
+      "input_51",
+      "input_52",
+      "input_53",
+      "input_54",
+      "input_55",
+      "input_56",
+      "input_57",
+      "input_58",
+      "input_59",
+      "input_60",
+      "input_61",
+      "input_62",
+      "input_63",
+      "input_64",
+      "input_65",
+      "input_66",
+      "input_67",
+      "input_68",
+      "input_69",
+      "input_70",
+      "input_71",
+      "input_72",
+      "input_73",
+      "input_74",
+      "input_75",
+      "input_76",
+      "input_77",
+      "input_78",
+      "input_79",
+      "input_80",
+      "input_81",
+      "input_82",
+      "input_83",
+      "input_84",
+      "input_85",
+      "input_86",
+      "input_87",
+      "input_88",
+      "input_89",
+      "input_90",
+      "input_91",
+      "input_92",
+      "input_93",
+      "input_94",
+      "input_95",
+      "input_96",
+      "input_97",
+      "input_98",
+      "input_99",
+      "input_100",
+      "input_101",
+      "input_102",
+      "input_103",
+      "input_104",
+      "input_105",
+      "input_106",
+      "input_107",
+      "input_108",
+      "input_109",
+      "input_110",
+      "input_111",
+      "input_112",
+      "input_113",
+      "input_114",
+      "input_115",
+      "input_116",
+      "input_117",
+      "input_118",
+      "input_119",
+      "input_120",
+      "input_121",
+      "input_122",
+      "input_123",
+      "input_124",
+      "input_125"
+    ]
+  },
+  "reviews": [],
+  "scope": "TIC 63082902. Exploratory Japanese research note and two-page figure sheet."
+}

@@ -1,0 +1,83 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:55:19.094429Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "max_quadrature": {
+      "unit": "ppm",
+      "value": 0.2551292391794746
+    },
+    "max_rank_rhat": {
+      "unit": "1",
+      "value": 1.0026370726271254
+    },
+    "min_bulk_ess": {
+      "unit": "draws",
+      "value": 2837.3967051499635
+    },
+    "min_tail_ess": {
+      "unit": "draws",
+      "value": 1224.6561725637068
+    },
+    "period": {
+      "unit": "d",
+      "value": 16.618772368581848
+    },
+    "primary_peak": {
+      "unit": "ppm",
+      "value": 978.1427766533993
+    },
+    "scan_residual_error": {
+      "unit": "mas",
+      "value": 2.7755575615628914e-17
+    },
+    "secondary_at_own_center": {
+      "unit": "ppm",
+      "value": 44.487563161382624
+    },
+    "secondary_fixed_grid": {
+      "unit": "ppm",
+      "value": 3.53065082931996
+    },
+    "secondary_mass": {
+      "unit": "solar masses",
+      "value": 1.252590769137015
+    },
+    "signed_depth": {
+      "unit": "ppm",
+      "value": -157.42315479840323
+    },
+    "signed_depth_error": {
+      "unit": "ppm",
+      "value": 184.0617025763698
+    },
+    "stress_max_quadrature": {
+      "unit": "ppm",
+      "value": 0.9530457838469175
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/fig12/joint/amplitudes.csv": "4c4fd33139ea37879b59691f10063ca7098bfcc5cf429a86c0066a55fbe02247",
+    "results/followup/tic52869343/fig12/joint/analysis.json": "598cc97a66cc052de6c6dd5eb1f7f3540ea3bc54eb856bcda099355a2afabcfe",
+    "results/followup/tic52869343/fig12/joint/display_checks.json": "0e5ed5cf5cbfc78e1bbf46410200a2b192e1a0c69b377d41926967f6c8fa42fb",
+    "results/followup/tic52869343/fig12/joint/phase_draws.npz": "a3d9e5cae122005cb7c7dd228a41c16d9d1b1bcca7c0d7ca7dd82e4764581e69",
+    "results/followup/tic52869343/fig12/joint/posterior_summary.csv": "6e1963049bb0913228ee97a74cf652118d06708039f3041467dc9bb86890a129",
+    "results/followup/tic52869343/fig12/joint/tic52869343_figures.pdf": "b0b91f578be8ec31b43a5543252d0940811701dc5308390170014bbe17ac2897",
+    "results/followup/tic52869343/fig12/joint/tic52869343_figures.tex": "0d7df259302dec00fe057cd3af53581edbf600917246512fedde7ec791721ac5",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset.json": "761fd6531ffbf160b4a4a92e53e0f1a41194df3a4a05843b0e5412abc552b4b8",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset.pdf": "004451827516ec180e87b14a0bc208e0e736f9dd3cf2f3850fabf28f74dc8d71",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset.png": "8adc7adfc0a4aeeef1e97338cf4ee3f4588d71272b615dd1c19e23af3be41451",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset_display.npz": "145d73191a781b6576c67172ea7c04fb62a40c3513521093eac2614f535a6ce7",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset_sky.csv": "fa04adc25fff0796642d94eccb2a02c00d2cf787969056945f6f60cb8cbd2d28",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset_sky_constraints.csv": "b63f433da34e3d9c91e31e02ce5bf53c1e8cfc452d6decdb5fb3b1bff4d90d6e",
+    "results/followup/tic52869343/fig12/joint/tic52869343_joint_fit_orbit_inset_sky_display.npz": "3f3b0847983cf10c58e6088df6a5166a4da9e6e9650ea586b5d5a04ecda65527"
+  },
+  "start_sha256": "6010dba83137a788c66f73a70a15252e6e63d6c01703995dbe000304a151eb1c",
+  "summary": "Figure 2 uses pointwise model quantiles and medians at the actual observations. Dense checks, signed secondary amplitude replay, scan projections and exposure checks are recorded. The interpretation is conditional on the selected mode and DA model.",
+  "trial_id": "6c089a8cb7724f41aa57c4a660a30e3e"
+}

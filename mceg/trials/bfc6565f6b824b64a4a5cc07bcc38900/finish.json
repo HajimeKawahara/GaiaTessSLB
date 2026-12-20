@@ -1,0 +1,42 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:20:36.311651Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "box_2h": {
+      "unit": "ppm",
+      "value": 1636.0
+    },
+    "signed_peak": {
+      "unit": "ppm",
+      "value": 1838.46542
+    },
+    "signed_se": {
+      "unit": "ppm",
+      "value": 277.57035
+    },
+    "template_control_scatter": {
+      "unit": "ppm",
+      "value": 324.7731
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/signal/controls.json": "6262d163572bea686afd3dd0e507b646deceec164e4db1c4e3f6b5f9baf53f32",
+    "results/followup/tic63082902/signal/controls.pdf": "9cd18b9374434ff3faff0cd5cb7041603f572371888089274ea0fd2be4f5a9b1",
+    "results/followup/tic63082902/signal/controls.png": "3f8abea20f50de3ae1cf1068d9d55eae93a05ebf59488ada728e5686ac79c770",
+    "results/followup/tic63082902/signal/events.csv": "dfb9e86e90cd6ceced8593547616f66772cf8abdcdfa5bf077b8b1952c4d6da9",
+    "results/followup/tic63082902/signal/other_shifts.json": "f519bc9b47d550f1d8b1a4b9fc141dfe2783bce6b577b3e72bde69951e622aa1",
+    "results/followup/tic63082902/signal/shift_events.csv": "1ec1dc6e6b9c8e1476b3a77f301a1bb4e1f413390c0a61ed374b41b4f63aaae1",
+    "results/followup/tic63082902/signal/shifts.csv": "4b7704a763b9f19219c82672f7e7be334c23cb21c861948de28673741b804877",
+    "results/followup/tic63082902/signal/signals.csv": "c97c5bc95ba90f71700a74303e16aef79d2e87ce86fa2813d3648dde1350a58e",
+    "results/followup/tic63082902/signal/timing.csv": "172fe91acd5f60d07d6112a882dc30b85c805341de4cb2171123d87ca3ac6c1c"
+  },
+  "start_sha256": "d2b4435e3cafe657feb8364313cc61fe987e9d0b113fe75f285688ef3079acd2",
+  "summary": "All eight signed template amplitudes are positive at the null-fit ephemeris. The strongest shifted control comes from one S71 interval and collapses when it is omitted. Keep all shifts in the empirical scatter.",
+  "trial_id": "bfc6565f6b824b64a4a5cc07bcc38900"
+}

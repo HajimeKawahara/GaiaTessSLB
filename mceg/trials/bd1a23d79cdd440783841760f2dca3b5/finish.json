@@ -1,0 +1,37 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T01:48:29.617247Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "cadences": {
+      "unit": "frames",
+      "value": 28240.0
+    },
+    "literature_rvs": {
+      "unit": "observations",
+      "value": 18.0
+    },
+    "max_clock_residual": {
+      "unit": "s",
+      "value": 0.00731304026
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/measurements/rv_literature.csv": "9d68bde343baf9d4b471abfaf2417bb59dcfcf63cc329e9618a93fc74d5f1be4",
+    "results/followup/tic63082902/measurements/s1751.npz": "bec85597bc4242a62d2b9cd42158dcb4e1203939b1f0bf454be33637aea666a5",
+    "results/followup/tic63082902/measurements/s44.npz": "83e7614ffb1a16aecf78a733dc028948d076952bd658bb88cb8159b144680f94",
+    "results/followup/tic63082902/measurements/s45.npz": "91ff5852723532a2828b78488fadba990a7be212f6c3f0b158f32175a818a190",
+    "results/followup/tic63082902/measurements/s46.npz": "aebf38c863f0d0e42488b3a65ddfad3cfd34b94a086aa6934b2b9d37156481c4",
+    "results/followup/tic63082902/measurements/s71.npz": "0c9d2e8b385a5c8b5597e1aa188b924bb3184ec7942c4c3131461406e5641126",
+    "results/followup/tic63082902/measurements/s72.npz": "87d69c5270ee1b0b23ebb85ddc802ba3baadcb586e0d3729fa3d172b4a3ffdde",
+    "results/followup/tic63082902/measurements/sectors.json": "7d9c8e20419cd3be8dc135e6a778d59aa2558ded9167df10f791b04120981cd1"
+  },
+  "start_sha256": "31d602aadbe92388ef80b9b591e854fc6435bf1fceb8d301f9c9aa916682e1e5",
+  "summary": "Five regular sectors have 28,240 quality-zero FFI cadences. The S1751 eclipse falls inside a data gap. The re-extraction reproduces all eight pilot files byte for byte. PRF comparisons share exposures.",
+  "trial_id": "bd1a23d79cdd440783841760f2dca3b5"
+}

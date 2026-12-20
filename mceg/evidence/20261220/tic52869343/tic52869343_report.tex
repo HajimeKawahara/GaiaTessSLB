@@ -1,0 +1,201 @@
+% Compile with pdfLaTeX in the directory containing the pixels, joint and phase folders.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=13mm,top=11.5mm,bottom=11.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=.945]{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype,graphicx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={TIC 52869343 - A candidate self-lensing binary},
+  pdfsubject={Pulse localization, the joint TESS and Gaia orbit, Doppler beaming and parameter estimates},
+  pdfkeywords={TIC 52869343, Gaia DR4 5583084926455785728, TESS, self-lensing, white dwarf},
+  pdfdisplaydoctitle=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{HTML}{102137}
+\definecolor{accent}{HTML}{075985}
+\definecolor{muted}{HTML}{40566B}
+\definecolor{ruleblue}{HTML}{A4C2D0}
+\definecolor{wash}{HTML}{E9F3F7}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\lineacross}{\par\nointerlineskip\textcolor{ruleblue}{\rule{\linewidth}{.55pt}}\par}
+\newcommand{\startpage}[2]{%
+  \pdfbookmark[0]{#1}{#2}%
+  {\small\color{muted}\ifnum\value{page}=1%
+    \textcolor{accent}{\bfseries Gaia DR4 5583084926455785728}\hspace{3mm}$G=13.080$\quad $T=12.606$%
+    \else\textcolor{accent}{\bfseries TIC 52869343}\hspace{3mm}Gaia DR4 5583084926455785728\fi
+    \hfill 20 December 2026}\par
+  \vspace{1.7mm}\lineacross\vspace{3.2mm}
+  {\fontsize{21}{24}\selectfont\bfseries #1\par}\vspace{1.7mm}}
+\newcommand{\finishpage}[1]{%
+  \par\vfill\lineacross\vspace{1.9mm}%
+  {\footnotesize\color{muted}#1\hfill\textcolor{accent}{\bfseries\thepage\enspace/\enspace3}\par}}
+\newcommand{\sectionline}[2]{%
+  {\small\bfseries\color{accent}#1}\hspace{2.8mm}{\fontsize{12}{14}\selectfont\bfseries #2}\par\vspace{2.1mm}}
+\newcommand{\legendtext}[1]{{\small\color{muted}#1\par}}
+\newcommand{\subhead}[1]{{\bfseries\color{accent}#1}}
+\newcommand{\reference}{\href{https://arxiv.org/abs/2612.16695}{Kawahara et al. (2026), arXiv:2612.16695}}
+\newcommand{\slot}[1]{\vspace{#1mm plus 3mm}}
+\newcommand{\familyrow}[1]{\rowcolor{wash}[0pt][0pt]\multicolumn{5}{@{}l@{}}{\hspace{1.5mm}\rule[-1.05mm]{0pt}{5.1mm}\subhead{#1}}\\}
+\begin{document}
+\color{ink}\raggedright
+\startpage{TIC 52869343, a candidate self-lensing binary}{pulse}
+The star brightens by about \textbf{0.1\%} every \textbf{16.62 days}, close to foreground conjunction.
+In the self-lensing model, a $1.25\,M_\odot$ hydrogen-atmosphere white dwarf (DA) magnifies the star as it passes in front.
+A dark lens also fits the observations.\par
+\slot{3.7}
+\sectionline{FIGURE 1}{Archival field and individual pulse positions}
+\includegraphics[width=\linewidth]{pixels/tic52869343_centroid_offsets.pdf}\par
+\vspace{1.8mm}
+\legendtext{The 2MASS $J$ image spans $310''$ with north up and east to the right. The dashed square marks the central $70''$.
+Outlined triangles show 12 pulse positions relative to the mean TESS image in each sector after masking the pulses.
+Faint triangles show 804 artificial pulses, 67 per event. The purple cross marks the mean offset, $4.4''$ east and $10.2''$ north.}
+\vspace{1.7mm}
+\legendtext{All 12 positions fall within the 95th-percentile radii around their respective injection medians.
+The largest offset, $102.9''$ in sector 110, reached the fitting boundary. An unresolved blend remains possible.}
+\slot{3.8}
+\sectionline{FIGURE 2}{Joint fit to TESS photometry, Gaia astrometry and radial velocities}
+\includegraphics[width=\linewidth]{joint/tic52869343_joint_fit_orbit_inset.pdf}\par
+\vspace{1.7mm}
+\legendtext{TESS observed the system in sectors 6, 7, 33, 34, 87 and 108--110.
+The fit uses 5,425 profile-weighted TESScut measurements in 11 primary and 11 secondary windows,
+886 Gaia along-scan (AL) measurements in 101 transits and 52 radial velocities (RVs).
+The sector 7 pulse lacks enough baseline for the joint fit. The grey points retain correlated noise after removal of local quadratic trends. Black points show 20-minute bins.
+Blue curves give pointwise medians with 68\% and 95\% intervals. Residuals account for individual exposure times.
+The inset shows the photocentre orbit with east to the left. The short black lines are perpendicular to each scan. The model supplies the position across the scan.}
+\slot{3.2}
+\subhead{Pulse and eclipse}\quad
+All 11 primary windows favour a brightening. The joint model predicts a peak of
+\textbf{978 ppm} (16th--84th percentiles, 803--1,177 ppm). Fitting the pulse and eclipse amplitudes freely at fixed geometry
+and noise gives $+1{,}328\pm223$~ppm for brightening and $-157\pm184$~ppm for dimming.
+The secondary eclipse remains undetected.\par
+\finishpage{Figures 1 and 2 follow \reference.\quad Data from 2MASS, TESS and Gaia DR4.}
+
+\newpage
+\startpage{Doppler beaming over the full orbit}{beaming}
+\textbf{TESS simple aperture photometry (SAP) gives no secure beaming detection.}
+The folded amplitude has the expected sign, but the data allow both zero and the predicted signal.\par
+\slot{4}
+\sectionline{FIGURE 3}{TESS phase curve and the prediction from the joint orbit}
+\begin{minipage}[c]{.655\linewidth}
+\includegraphics[width=\linewidth]{phase/tic52869343_phasecurve_prediction.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.312\linewidth}
+\raggedright\small
+\subhead{Predicted semi-amplitudes}\par
+\vspace{1mm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+Beaming & $667^{+22}_{-21}$ ppm \\[1.0mm]
+Ellipsoidal & $36^{+15}_{-7}$ ppm
+\end{tabular*}\par
+\vspace{4mm}
+\subhead{Measured beaming}\par
+\vspace{1mm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+220-bin fold & $+335\pm311$ ppm \\[.8mm]
+All epochs & $+388\pm258$ ppm \\[.8mm]
+Masked & $+422\pm256$ ppm
+\end{tabular*}\par
+\vspace{3.5mm}
+The primary pulse sets phase zero. Gaia RVs predict that the star brightens as it approaches us near phase $+0.25$.\par
+\vspace{2.5mm}
+The prediction uses a TESS beaming coefficient of 3.22 at 5,821~K and an ellipsoidal coefficient of 1.3.\par
+\vspace{2.5mm}
+Three of five sectors give positive masked amplitudes. Under zero signal, 6 of 32 sign combinations reach the observed score or higher, assuming independent, symmetric sector noise.
+\end{minipage}\par
+\vspace{2.3mm}
+\legendtext{We use 11,742 samples from the Quick-Look Pipeline (QLP) in sectors 6, 7, 33, 34 and 87.
+We remove a linear trend from each sector and average the contributing sectors equally in 220 phase bins.
+Both conjunctions remain in the plot. Error bars show standard errors across sector residuals.
+The orange curve adds the beaming and ellipsoidal signals from 256 joint posterior draws.
+The band and the quoted prediction intervals span the 16th to 84th percentiles.
+The lower panel subtracts the fixed prediction at the observed times. Separate amplitude fits apply the same trend removal to data and templates.}
+\slot{3.4}
+\sectionline{APERTURE TEST}{How the flux extraction affects the measured amplitude}
+\includegraphics[width=\linewidth]{phase/tic52869343_phasecurve_checks.pdf}\par
+\vspace{1.7mm}
+\legendtext{The masked fits omit one day on either side of each conjunction.
+The 220-bin estimate uses a sector jackknife. Time-series errors use 20,000 bootstrap resamples of whole sectors.
+On the same 8,935 samples, QLP gives $+421\pm257$~ppm and a 1.6-pixel aperture gives $-188\pm342$~ppm.
+Adding sectors 108--110 gives $-18\pm321$~ppm with that aperture. The reductions share exposures.}
+\finishpage{Figure 3 follows \reference.\quad The SAP comparison leaves the joint posterior unchanged.}
+
+\newpage
+\startpage{Joint parameter estimates}{parameters}
+\sectionline{TABLE 1}{TIC 52869343 under the DA white dwarf model}
+\legendtext{Each row gives marginal posterior percentiles. Subscripts 1 and 2 denote the luminous star and the assumed white dwarf.
+The catalogue magnitudes are $G=13.080$ and $T=12.606$. The fit includes both signs of $\cos i$.}
+\vspace{3mm}
+\begingroup
+\fontsize{9.5}{11.4}\selectfont
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{2mm}
+\arrayrulecolor{ruleblue}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r >{\bfseries\color{accent}}r r@{}}
+\toprule
+\textbf{Parameter}&\textbf{Unit}&\textbf{16th}&Median&\textbf{84th}\\
+\midrule
+\familyrow{Orbit and astrometry}
+Orbital period, $P$ & d & 16.618605 & 16.618772 & 16.619012 \\
+Primary conjunction at cycle 0, $T_0$ & BTJD & 1469.30664 & 1469.34325 & 1469.36560 \\
+Eccentricity, $e$ & --- & 0.0088 & 0.0170 & 0.0295 \\
+Departure from edge-on, $\vert i-90^\circ\vert$ & deg & 0.086 & 0.280 & 0.566 \\
+Relative semimajor axis, $a$ & au & 0.1615 & 0.1653 & 0.1676 \\
+RV semi-amplitude, $K_1$ & km s$^{-1}$ & 61.18 & 62.04 & 62.97 \\
+Systemic velocity, $\gamma$ & km s$^{-1}$ & \ensuremath{-}14.84 & \ensuremath{-}14.10 & \ensuremath{-}13.34 \\
+Mass function, $f(M)$ & $M_\odot$ & 0.394 & 0.411 & 0.430 \\
+Photocentre semimajor axis, $\alpha$ & mas & 0.2208 & 0.2244 & 0.2280 \\
+Parallax, $\varpi$ & mas & 2.3482 & 2.3682 & 2.3885 \\
+Distance, $d$ & pc & 418.7 & 422.3 & 425.9 \\
+\familyrow{Luminous star and companion}
+Stellar mass, $M_1$ & $M_\odot$ & 0.835 & 0.926 & 0.996 \\
+Stellar radius, $R_1$ & $R_\odot$ & 0.888 & 0.970 & 1.057 \\
+Stellar effective temperature, $T_1$ & K & 5631 & 5834 & 6032 \\
+White dwarf mass, $M_2$ & $M_\odot$ & 1.196 & 1.253 & 1.286 \\
+White dwarf radius, $R_2$ & $R_\odot$ & 0.00444 & 0.00496 & 0.00571 \\
+White dwarf effective temperature, $T_2$ & K & 3939 & 6908 & 13469 \\
+White dwarf surface gravity, $\log_{10}g_2$ & cgs & 9.002 & 9.146 & 9.253 \\
+White dwarf cooling time, $t_{\rm cool}$ & Gyr & 1.66 & 4.17 & 6.82 \\
+\familyrow{Conjunctions and fluxes}
+Primary impact parameter, $b$ & --- & 0.056 & 0.180 & 0.362 \\
+Approximate crossing time & h & 3.08 & 3.41 & 3.74 \\
+Secondary conjunction phase & cycles & 0.49516 & 0.50129 & 0.50764 \\
+Lensing contribution at primary conjunction & ppm & 832 & 1013 & 1218 \\
+White dwarf transit contribution & ppm & \ensuremath{-}47.6 & \ensuremath{-}32.8 & \ensuremath{-}24.3 \\
+Net primary brightening & ppm & 803 & 978 & 1177 \\
+Predicted secondary eclipse depth & ppm & 7.8 & 44.5 & 182.6 \\
+TESS flux ratio, $F_2/F_1$ & ppm & 8.0 & 45.7 & 186.8 \\
+Gaia $G$ flux ratio, $F_2/F_1$ & ppm & 6.4 & 53.3 & 302.7 \\
+\familyrow{Noise and dilution}
+RV jitter & km s$^{-1}$ & 0.167 & 0.569 & 1.175 \\
+Additional photometric white noise & ppm & 32 & 108 & 211 \\
+Correlated photometric noise amplitude & ppm & 331 & 466 & 725 \\
+Photometric correlation time & d & 0.113 & 0.525 & 1.415 \\
+AL white jitter per CCD measurement & $\mu$as & 19.2 & 30.9 & 39.2 \\
+AL jitter shared within each transit & $\mu$as & 2.7 & 8.3 & 15.5 \\
+Third light relative to the binary flux & \% & 0.52 & 1.88 & 3.95 \\
+\bottomrule
+\end{tabular*}
+\endgroup\par
+\slot{2.2}
+\legendtext{\subhead{Timing and amplitudes}\quad
+BTJD is $\mathrm{BJD}_{\mathrm{TDB}}-2{,}457{,}000$. Distance is $1{,}000/\varpi$ for parallax in mas.
+The pulse and eclipse use 10-minute exposures centred on each draw's conjunction. Timing uncertainty reduces the
+deepest pointwise median eclipse in Figure 2 to 3.5~ppm. The 95th percentile of the predicted depth is 296~ppm. Component medians need not sum to the median net pulse.}
+\slot{1.8}
+\legendtext{\subhead{Model limits}\quad
+The priors on $M_1$ and $R_1$ have 15\% widths. Carbon--oxygen cooling tracks with thick hydrogen envelopes give $R_2$ and the cooling time, which excludes the progenitor lifetime.
+The grid ends at $1.30\,M_\odot$ and 22.7\% of draws exceed $1.28\,M_\odot$.
+The temperature prior on $T_2$ is log-uniform from 3,000 to 40,000~K. No direct far-UV or near-UV limit constrains the companion. Its temperature and cooling time remain sensitive to the prior.}
+\slot{1.8}
+\legendtext{\subhead{Fit checks}\quad
+Four NUTS chains retained 2,000 draws each. Maximum rank $\widehat R=1.0026$.
+Minimum bulk and tail effective sample sizes were 2,837 and 1,225.
+There were no divergences or tree-depth hits. These diagnostics apply to the fitted orbital mode.}
+\finishpage{The \href{https://doi.org/10.5281/zenodo.25403884}{SkyDex Candidate B report (Jimenez Alba 2026)} uses the same TESS exposures.}
+\end{document}

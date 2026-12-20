@@ -1,0 +1,78 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-19T22:54:18.234900Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "at_least_one": {
+      "unit": "1",
+      "value": 0.37030314523568786
+    },
+    "boundary_fits": {
+      "unit": "pulses",
+      "value": 1.0
+    },
+    "displayed_coverage": {
+      "unit": "1",
+      "value": 1.0
+    },
+    "events": {
+      "unit": "pulses",
+      "value": 12.0
+    },
+    "injections": {
+      "unit": "pulses",
+      "value": 804.0
+    },
+    "maximum_radius": {
+      "unit": "arcsec",
+      "value": 102.91946468112957
+    },
+    "mean_east": {
+      "unit": "arcsec",
+      "value": 4.417238792482401
+    },
+    "mean_north": {
+      "unit": "arcsec",
+      "value": 10.216050823069123
+    },
+    "mean_resample_tail": {
+      "unit": "1",
+      "value": 0.49802
+    },
+    "mock_exceedances": {
+      "unit": "pulses",
+      "value": 30.0
+    },
+    "mock_fraction": {
+      "unit": "1",
+      "value": 0.03731343283582089
+    },
+    "peak_distance": {
+      "unit": "arcsec",
+      "value": 0.7071067811865476
+    },
+    "sectors": {
+      "unit": "sectors",
+      "value": 8.0
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/fig12/pixels/centroid_summary.csv": "e07e1290a661525e5e6c5cb46b70096ff0bd7c9dae86e865ecc26062167d8bba",
+    "results/followup/tic52869343/fig12/pixels/events.json": "48336b8d76c6c4dbd2c5cd8cb1a2253a186abcc374800c7cda7a7dfbf92cb392",
+    "results/followup/tic52869343/fig12/pixels/field.json": "ed65785add4e51caf8477755e55f5c10928a882a4d80c81687fd66cd4d663415",
+    "results/followup/tic52869343/fig12/pixels/field.npz": "0ceb6dd7834498cbc0821e38c7b44aae1e64fc2959595dfca88c304a622f316f",
+    "results/followup/tic52869343/fig12/pixels/images.npz": "e46f554515bf96757dde12677050d3ae56bde7d14b4e1f81503786ddd9cc7113",
+    "results/followup/tic52869343/fig12/pixels/summary.json": "2af5e164fdbd590b8bd779afbb5ec75decacee46a68eb8e4ccace54d1fbe644e",
+    "results/followup/tic52869343/fig12/pixels/tails.json": "f39cb34b6d45eee6de70155992cc4c5a96e5230beaa3aa8492a63a8b636176a5",
+    "results/followup/tic52869343/fig12/pixels/tic52869343_centroid_offsets.pdf": "cf0f54bc4b5fb54acd6ebf2dae9a103797867004bb97916f3aa36367813090fc",
+    "results/followup/tic52869343/fig12/pixels/tic52869343_centroid_offsets.png": "da713d8a2624f38e0d21471f68870232a542c7ce9d2efe82502d6cc406a268d2"
+  },
+  "start_sha256": "b162f10e37a77f952b385db9f6c826621fa19297b432d0f83de2087aafdd3a59",
+  "summary": "The three panels reproduce byte-for-byte. All twelve complete pulses are inside their event-specific centered 95 percent injection radii. The largest offset is a boundary fit. Shared pixels limit the interpretation of mock frequencies.",
+  "trial_id": "f0065853aba047aa80e582af2d5b5ac2"
+}

@@ -1,0 +1,39 @@
+inventory_version: '0.1'
+scope: Figure trials for TIC 52869343. The trial starts freeze every declared source, input, command and setting.
+source_roots:
+- mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json
+- mceg/trials/a58930efd629413982458715f1ee417b/start.json
+- mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json
+- mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json
+contract_roots:
+- mceg/evidence/20261220/tic52869343/figures.yaml
+files:
+  mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json:
+    sha256: b162f10e37a77f952b385db9f6c826621fa19297b432d0f83de2087aafdd3a59
+    role: model
+    note: Per-event difference imaging, injections and the observed 2MASS J field.
+  mceg/trials/a58930efd629413982458715f1ee417b/start.json:
+    sha256: 4d788f6830be45ca1622f8f2807b906f4164a9b3b6a9b1a8f8a2466a69028ffc
+    role: model
+    note: Bounded timing chart, conditional DA likelihood and four-chain NUTS diagnostics.
+  mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json:
+    sha256: 6010dba83137a788c66f73a70a15252e6e63d6c01703995dbe000304a151eb1c
+    role: model
+    note: Conditional baseline, exposure and likelihood checks, transit geometry, pointwise medians and frozen phase
+      draws.
+  mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json:
+    sha256: b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a
+    role: model
+    note: QLP SAP and TESScut controls, intrinsic curves, sign and sector tests and the combined figure sheet.
+models:
+- id: tic52869343_figures
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  bindings:
+  - path: mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json
+  - path: mceg/trials/a58930efd629413982458715f1ee417b/start.json
+  - path: mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json
+  - path: mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json
+  contracts:
+  - path: mceg/evidence/20261220/tic52869343/figures.yaml
+    model_id: gaiatessslb.tic52869343.figures

@@ -1,0 +1,35 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:44:50.122338Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "pipeline_ratio_154_to_075": {
+      "unit": "1",
+      "value": 0.0684360521
+    },
+    "prf_95_areaprior": {
+      "unit": "Earth radii",
+      "value": 1.09589
+    },
+    "prf_ratio_154_to_075": {
+      "unit": "1",
+      "value": 0.00479669313
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/radius/marginal.csv": "b819fdecdea6d956d7acd9402b44f815219b300a0d7998a48b4daefb0d80861d",
+    "results/followup/tic63082902/radius/prior_checks.csv": "e438fbd9f0d9f19ccd13d9c575e18d310c68a554557125091195cefdeb2c4fbd",
+    "results/followup/tic63082902/radius/pulses.npz": "9a0f34d71bd11b83f9baa58d4f7163e32825076a43e9bc29d02f57be46234e49",
+    "results/followup/tic63082902/radius/radius.pdf": "8560a00ac54e4c6757e2ff188429271db0fdf5fa58426040514e0fcabb8febfb",
+    "results/followup/tic63082902/radius/radius.png": "a3fcfd51d9892249a88da49ffdbebe7e0f4eae84bfc6c2e7e5aa0076fec26407",
+    "results/followup/tic63082902/radius/ratios.json": "79db8f2fdc2772b7212309a1d5f478d9932e7f72482864d5dcf1f1ccb00e742a"
+  },
+  "start_sha256": "6814cb726873367b754d0522acf2d6fdd4819b007773f9e9db76aa0c24d7e5f3",
+  "summary": "Compare fixed opaque radii under identical nuisance priors. 8192 draws per extraction. Conditional and raw-draw radius quantiles agree within 0.005 Earth. The two photometric series share frames and the ratios must not be multiplied.",
+  "trial_id": "7259032adcd7460ca8fb54c6ddd28ef3"
+}

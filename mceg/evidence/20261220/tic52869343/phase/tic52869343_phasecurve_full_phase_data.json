@@ -1,0 +1,311 @@
+{
+  "target": "TIC 52869343",
+  "period_days": 16.618772368581848,
+  "primary_epoch_btjd": 1469.3432490444484,
+  "scope": "Kawahara et al. (2026) Figure 3 counterpart. A fixed intrinsic prediction against full-phase QLP SAP. A diagnostic fit is reported separately.",
+  "posterior": "NUTS",
+  "posterior_path": "fig12/joint/phase_draws.npz",
+  "photometry": {
+    "sectors": 5,
+    "binned_points": 11742,
+    "native_points": 18632,
+    "full_quality_native": 18700,
+    "selection": [
+      {
+        "sector": 6,
+        "cadence_minutes": 29.999999999999993,
+        "quality_zero_rows": 852,
+        "usable_native": 852,
+        "represented_native": 852,
+        "binned_points": 852,
+        "normalization": {
+          "sap": 1.0000198483467102
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits",
+        "sha256": "28addbac811d6e11dedfa34f09130d52cda677a0f975675a2fbeb0e6094e8db5",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.0012318756198510528,
+        "source": "mast:HLSP/qlp/s0006/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 7,
+        "cadence_minutes": 29.999999999999993,
+        "quality_zero_rows": 1012,
+        "usable_native": 1012,
+        "represented_native": 1012,
+        "binned_points": 1012,
+        "normalization": {
+          "sap": 0.9999500215053558
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits",
+        "sha256": "e53d00d1187e3b108a7e5eb28f18ccd979075b1e7cb1c6184c50443e13de467f",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.0012678421335294843,
+        "source": "mast:HLSP/qlp/s0007/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 33,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 3430,
+        "usable_native": 3430,
+        "represented_native": 3430,
+        "binned_points": 3430,
+        "normalization": {
+          "sap": 1.0000073313713074
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits",
+        "sha256": "d7eb8832b1c243b85334294adc8bac86b5f1d34ca78096bab2e201d759eab322",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.002312349621206522,
+        "source": "mast:HLSP/qlp/s0033/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 34,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 2931,
+        "usable_native": 2931,
+        "represented_native": 2931,
+        "binned_points": 2931,
+        "normalization": {
+          "sap": 0.9999533891677856
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits",
+        "sha256": "f021d3c8f092ab3ddc934054653883a23a7ca414abd4126794d55335865ce964",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "KSPSAP_FLUX_ERR",
+        "sector_scale": 0.002479355316609144,
+        "source": "mast:HLSP/qlp/s0034/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits"
+      },
+      {
+        "sector": 87,
+        "cadence_minutes": 3.3333333333333317,
+        "quality_zero_rows": 10475,
+        "usable_native": 10475,
+        "represented_native": 10407,
+        "binned_points": 3517,
+        "normalization": {
+          "sap": 1.0000718832015991
+        },
+        "path": "raw/lightcurves/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits",
+        "sha256": "dbe3e254be3316c1269c6b71e943590ae1753a388af7265f893b3ec1287d4045",
+        "flux": "SAP_FLUX",
+        "sector_scale_column": "DET_FLUX_ERR",
+        "sector_scale": 0.004133907146751881,
+        "source": "mast:HLSP/qlp/s0087/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits"
+      }
+    ]
+  },
+  "aperture_control": {
+    "sectors": 8,
+    "binned_points": 23265,
+    "native_points": 51381,
+    "full_quality_native": 51480,
+    "selection": [
+      {
+        "sector": 6,
+        "cadence_minutes": 30.0,
+        "quality_zero_rows": 981,
+        "usable_native": 980,
+        "represented_native": 980,
+        "binned_points": 980,
+        "normalization": {
+          "sap": 1139.5076370239258,
+          "tight": 868.0061340332031,
+          "wide": 1386.627571105957,
+          "profile": 1008352.0587105844
+        },
+        "path": "raw/s6.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 7,
+        "cadence_minutes": 30.0,
+        "quality_zero_rows": 1086,
+        "usable_native": 1086,
+        "represented_native": 1086,
+        "binned_points": 1086,
+        "normalization": {
+          "sap": 1113.8188819885254,
+          "tight": 530.1025428771973,
+          "wide": 1393.171184539795,
+          "profile": 966625.11405634
+        },
+        "path": "raw/s7.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 33,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 3485,
+        "usable_native": 3485,
+        "represented_native": 3485,
+        "binned_points": 3485,
+        "normalization": {
+          "sap": 1119.0759735107422,
+          "tight": 853.5125732421875,
+          "wide": 1332.5945053100586,
+          "profile": 338552.84571242327
+        },
+        "path": "raw/s33.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 34,
+        "cadence_minutes": 10.0,
+        "quality_zero_rows": 3474,
+        "usable_native": 3474,
+        "represented_native": 3474,
+        "binned_points": 3474,
+        "normalization": {
+          "sap": 1117.9432563781738,
+          "tight": 807.859977722168,
+          "wide": 1349.1756324768066,
+          "profile": 313173.943278556
+        },
+        "path": "raw/s34.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 87,
+        "cadence_minutes": 3.3333333333333117,
+        "quality_zero_rows": 11168,
+        "usable_native": 11168,
+        "represented_native": 11110,
+        "binned_points": 3733,
+        "normalization": {
+          "sap": 1129.3777465820312,
+          "tight": 791.6917343139648,
+          "wide": 1319.552734375,
+          "profile": 106182.18853690698
+        },
+        "path": "raw/s87.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 108,
+        "cadence_minutes": 3.3333333333333117,
+        "quality_zero_rows": 10999,
+        "usable_native": 10999,
+        "represented_native": 10985,
+        "binned_points": 3680,
+        "normalization": {
+          "sap": 1212.6069641113281,
+          "tight": 986.2463684082031,
+          "wide": 1350.2662506103516,
+          "profile": 97351.37709133246
+        },
+        "path": "raw/s108.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 109,
+        "cadence_minutes": 3.3333333333333117,
+        "quality_zero_rows": 11173,
+        "usable_native": 11173,
+        "represented_native": 11147,
+        "binned_points": 3740,
+        "normalization": {
+          "sap": 1155.2258758544922,
+          "tight": 991.8235778808594,
+          "wide": 1414.2993621826172,
+          "profile": 97534.82066928248
+        },
+        "path": "raw/s109.zip",
+        "aperture_pixels": 8
+      },
+      {
+        "sector": 110,
+        "cadence_minutes": 3.3333333335999997,
+        "quality_zero_rows": 9114,
+        "usable_native": 9114,
+        "represented_native": 9114,
+        "binned_points": 3087,
+        "normalization": {
+          "sap": 1000.6618576049805,
+          "tight": 823.2241668701172,
+          "wide": 1337.266700744629,
+          "profile": 93928.80017108886
+        },
+        "path": "raw/s110.zip",
+        "aperture_pixels": 8
+      }
+    ]
+  },
+  "data_selection": "All finite positive quality-zero SAP fluxes in the five QLP products. The uncertainty column provides one constant scale per sector. No flux clipping or eclipse mask in the display.",
+  "detrending": "Per-sector weighted linear baseline. Arithmetic 10-minute bins for shorter exposures. Original cadence otherwise.",
+  "folding": "Inverse variance inside each phase bin and sector. Equal weights across sectors. Residual predictions at actual epochs and exposures.",
+  "errorbars": "Standard errors of sector residual means.",
+  "model": "Photon-weighted CK04 at fixed metallicity, gravity and extinction. Opposite WD contribution with a blackbody derivative. Intrinsic curves and conditional 16 to 84 percent band. No crowding correction.",
+  "test_settings": {
+    "order": [
+      "beaming",
+      "cosine",
+      "ellipsoidal",
+      "sine_harmonic_2"
+    ],
+    "unit": "ppm",
+    "bootstrap": 20000,
+    "seed": 52869352,
+    "test": "Weighted nuisance projection of data and four templates. Default amplitude excludes one day around both conjunctions, with an exposure guard. Companion light treated consistently in the prediction.",
+    "sign_test": "Exact sign flips of whole-sector scores with the other three harmonics marginalized separately per sector. Requires symmetric independent sector noise under the null.",
+    "controls": "1.6 pixel simple aperture, 1.1 and 2.1 pixel radii, and a separate profile extraction on eight TESScut sectors. Shared TESS pixels."
+  },
+  "display": {
+    "phase_bins": 220,
+    "phase_range": [
+      -0.5,
+      0.5
+    ],
+    "primary_at_zero_bin_centre": true,
+    "title": null,
+    "main_y_limits": [
+      -2000.0,
+      2000.0
+    ],
+    "residual_y_limits": [
+      -2250.0,
+      2250.0
+    ],
+    "bin_width_days": 0.07553987440264476,
+    "bin_width_hours": 1.8129569856634744,
+    "minimum_sectors_per_bin": 3,
+    "maximum_sectors_per_bin": 5,
+    "minimum_points_per_bin": 18,
+    "central_bin_data_ppm": 662.698650996383,
+    "central_bin_error_ppm": 399.49343743789575
+  },
+  "checks": {
+    "measured_rv_intercept_sine_cosine_kms": [
+      -14.722416403610556,
+      -63.085088568947015,
+      -0.21001303006976002
+    ],
+    "midpoint_max_error_beam_ellip_ppm": [
+      0.0017291781191488553,
+      4.263256414560601e-14
+    ],
+    "all_retained_data_assigned_once": true,
+    "all_phase_bins_populated": true,
+    "no_fit_in_prediction": true
+  },
+  "inputs_sha256": {
+    "aperture_amplitudes.csv": "386a270727cb27908a604fd142c6f6d1b40f845e51ae2d1b702625a21a2fa1ca",
+    "aperture_sectors.npz": "ed37bb927e4df988f3788685b0c6f57c625327b5e3d8f495e70e66e754256d4a",
+    "aperture_tests.json": "0d46c724a41acaa604ffd14dfcda29d4e4c7e6451126055648192da77ad0e612",
+    "beaming_summary.csv": "e16897e3c50071feb31f7be181b0c5d04269c8244a16aa1f8678514e0adb58e1",
+    "matched.json": "cf7b6f2bc8e2e23f814772f75ee470fa1442bfc8b2b6234602af28410e9665f4",
+    "prediction.json": "f60b15b669bd4ec5ae09c4dd63a75f1dec452efa3271f368d7c4ebe677531a96",
+    "qlp_amplitudes.csv": "7cfd5fccec60a1f2c449249a37ef1f1a182b65b072d488fe6488a3b4fc89d9a0",
+    "qlp_sectors.npz": "3abc55bad823644cb0d15ba3331705a4bfc4463edbae3cce7e277575a5f7aa1d",
+    "qlp_series.npz": "9031211347ea1a57947e55e0b5f285d22a2bb4d2e5348b04e03500689940f80e",
+    "qlp_tests.json": "dd5440680f47355efd393cb84f3aa3ab0ff84728e7a23418e041b6defc1202c3",
+    "tic52869343_phasecurve_aperture_fold.csv": "b26196e6f6c3f155c90f31b54bbdcd67acea203792a7be21ab973e31a04d668f",
+    "tic52869343_phasecurve_aperture_fold44.csv": "d6cb2b5595a15c7e22e77e5e2b0b429c8832436b588fa133bc219c1d0b41aef8",
+    "tic52869343_phasecurve_full_phase_fold.csv": "571e92d89b61ac3e058222bc141d6be7b19c3636b937c94037831e441ec76d9a",
+    "tic52869343_phasecurve_full_phase_fold44.csv": "94f7fefd95578d52f987c75674c8095679ce08ab83d4adb2925101592a38a9ca",
+    "tic52869343_phasecurve_intrinsic_curve.csv": "e72e49d9816485516c969ebf9bc3611a321885334b69f9b7666c2c4f0d66e995"
+  }
+}

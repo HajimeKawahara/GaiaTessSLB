@@ -1,0 +1,65 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:12:44.806674Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "T2_median": {
+      "unit": "K",
+      "value": 20258.291434352643
+    },
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3917.8707934632666
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.117303572081589
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.0030270498299059
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 6461.18650192262
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 3546.1140803354915
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 0.8444493573100681
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 1349.550579395232
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298567441581898
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 0.7424122210430988
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/standard/acceptance.csv": "f391521167d5fb58b99aad8724b91e8d7bf41d2672bfcef057438a08963abf08",
+    "results/followup/tic63082902/standard/chains.npz": "20e02791bb7ad7134ea433a06abab0b23a929c21223c538b00a2a08196343142",
+    "results/followup/tic63082902/standard/diagnostics.json": "6c214d5280a3ee84b84c62b2cfb2d958abd918e8dddf50e7a41a25c4b86b6926",
+    "results/followup/tic63082902/standard/model.json": "507e6ae424aa10d6faed5093dd71c3c65f9979c43cf33d44f0101e61cbc3a48b",
+    "results/followup/tic63082902/standard/physical.npz": "f9616127cea435ed6bfa4f717b1931817c84899d3bc43c3eae608ebf6daf6bea",
+    "results/followup/tic63082902/standard/summary.csv": "e3d36bf2aed4a887271fdcc541fbb89726b10633eb7382de0dad93cfb96a22fe",
+    "results/followup/tic63082902/standard/validation.json": "138a1a77b34a7e9a7b8d3706dab573972f20002aa50b92d4ec0ccc1724fc037f",
+    "results/followup/tic63082902/standard/windows.csv": "b4f1568b8a74997ae176e1ef9303084c86dceacb646020c4e2f62ae5ea7e7f15"
+  },
+  "start_sha256": "8eac27a42b2a6a3e12c851da96da67243c105e99895c3085302dd21f33ff13ab",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. The temperature is conditional on the thick-H radius and blackbody primary. Ultraviolet data are held out.",
+  "trial_id": "db86335d1681434e9d69efe3293e8f44"
+}

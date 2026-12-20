@@ -1,0 +1,579 @@
+schema_version: '0.6'
+model:
+  id: gaiatessslb.tic52869343.figures
+  name: TIC 52869343 candidate figure review
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  implementation: &id001
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:tic52869343-figures-20261220
+    entry_points:
+    - results/followup/tic52869343/fig12/pixels.sh
+    - results/followup/tic52869343/fig12/nuts.sh
+    - results/followup/tic52869343/fig12/joint.sh
+    - results/followup/tic52869343/fig12/phase.sh
+assumptions:
+- statement: The predicted Doppler modulation uses a fixed CK04 spectrum grid and the draw-specific eccentric RV
+    waveform. The leading ellipsoidal coefficient is 1.3.
+  evidence:
+  - modulation
+- statement: The DA result conditions on a single local timing region with both signs of the inclination marginalized.
+  evidence:
+  - posterior
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  conditions:
+  - Use the registered products, model grids, ephemerides and observation selections for this source.
+  evidence:
+  - records
+limitations:
+- statement: The TESS controls share exposures and cannot supply independent detections. The companion mass depends
+    on the permitted mass range.
+  evidence:
+  - modulation
+  - earlier
+claims:
+- id: pixel_test
+  revision: '1'
+  kind: numerical_verification
+  statement: The observed positions are compatible with the same-sector injection scatter.
+  scope: Per-event centroid scatter conditional on the pulse search. The controls reuse real pixels.
+- id: conditional_fit
+  revision: '1'
+  kind: numerical_verification
+  statement: The local DA fit satisfies the recorded convergence and numerical checks.
+  scope: Local timing chart, DA fluxes and the native CO thick-H model through 1.30 solar masses.
+- id: phase_test
+  revision: '1'
+  kind: numerical_verification
+  statement: The full-phase display uses a fixed beaming prediction. The measured amplitude depends on the extraction.
+  scope: Five QLP SAP sectors and eight TESScut controls share exposures. The regression omits conjunctions and
+    allows other harmonics.
+- id: sap_detection
+  revision: '1'
+  kind: physical_validation
+  statement: TESS simple aperture photometry securely detects the predicted Doppler signal.
+  scope: The available TESS sectors at this fixed ephemeris. The Gaia photometric comparison is separate.
+- id: identity
+  revision: '1'
+  kind: physical_validation
+  statement: The source and lens are securely identified as a WD self-lensing binary.
+  scope: Existing imaging, Gaia and TESS observations, archival UV and mass sensitivity checks.
+evidence:
+- id: records
+  kind: implementation
+  summary: Trial starts, finishes, exports, object locations and reader version.
+  sources:
+  - mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json
+  - mceg/trials/f0065853aba047aa80e582af2d5b5ac2/finish.json
+  - mceg/products/tic52869343_pixels.json
+  - mceg/trials/a58930efd629413982458715f1ee417b/start.json
+  - mceg/trials/a58930efd629413982458715f1ee417b/finish.json
+  - mceg/products/tic52869343_nuts.json
+  - mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json
+  - mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/finish.json
+  - mceg/products/tic52869343_joint.json
+  - mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json
+  - mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json
+  - mceg/products/tic52869343_phase.json
+  - mceg/requirements.txt
+  - mceg/evidence/20261220/tic52869343/locations.json
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json
+    sha256: b162f10e37a77f952b385db9f6c826621fa19297b432d0f83de2087aafdd3a59
+  - source: mceg/trials/f0065853aba047aa80e582af2d5b5ac2/finish.json
+    sha256: 9bbda7d85ce6453b54dd44ed586d84204e7be2889eac38c7a0f6d1f4e89159c8
+  - source: mceg/products/tic52869343_pixels.json
+    sha256: 8b613a47150ad044143a2f21d3c11af7e3d7b32bc4e978e68322f6ef142b5410
+  - source: mceg/trials/a58930efd629413982458715f1ee417b/start.json
+    sha256: 4d788f6830be45ca1622f8f2807b906f4164a9b3b6a9b1a8f8a2466a69028ffc
+  - source: mceg/trials/a58930efd629413982458715f1ee417b/finish.json
+    sha256: 3d613a1bbe3fc1554a8b56b75246d8dbea1d2700807b314ba367f7475ba82548
+  - source: mceg/products/tic52869343_nuts.json
+    sha256: 192817607b358754140bb4c645ff7375c4e06a9059a2ca6742f22ebff531513f
+  - source: mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json
+    sha256: 6010dba83137a788c66f73a70a15252e6e63d6c01703995dbe000304a151eb1c
+  - source: mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/finish.json
+    sha256: b1d251aac580da3634907ba9fc76fb60a9955dad3a1a76a217e172cd06e2982b
+  - source: mceg/products/tic52869343_joint.json
+    sha256: 2411b842756b7614c9095911f923e8003a684cb41adc880fe6233984f5355358
+  - source: mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json
+    sha256: b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a
+  - source: mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json
+    sha256: 3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2
+  - source: mceg/products/tic52869343_phase.json
+    sha256: 56e165f97f80573e7f1435ccc05ea4410f07b092307e770912afc6fdc62d9748
+  - source: mceg/requirements.txt
+    sha256: 49b314c15eb1e7720dcf669861a1d64388bbe12a65f8ada6d3f4d536589d843d
+  - source: mceg/evidence/20261220/tic52869343/locations.json
+    sha256: 1db10e7e4baf3c0db04a71fbb256c1ab7f9d3a179422554746189fdcbd38a594
+  provenance:
+    role: primary
+    location: mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json
+    inspection: inspected
+    note: Reviewed parent references, commands and content hashes. Data and sample audits use the local MCEG object
+      store.
+- id: centroids
+  kind: observation
+  summary: Archival imaging and 12 pulse positions compared to 804 injections.
+  sources:
+  - mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf
+  - mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.png
+  - mceg/evidence/20261220/tic52869343/pixels/events.json
+  - mceg/evidence/20261220/tic52869343/pixels/summary.json
+  - mceg/evidence/20261220/tic52869343/pixels/centroid_summary.csv
+  - mceg/evidence/20261220/tic52869343/pixels/tails.json
+  - mceg/evidence/20261220/tic52869343/pixels/field.json
+  - mceg/evidence/20261220/tic52869343/pixels/field.npz
+  - mceg/evidence/20261220/tic52869343/pixels/images.npz
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf
+    sha256: cf0f54bc4b5fb54acd6ebf2dae9a103797867004bb97916f3aa36367813090fc
+  - source: mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.png
+    sha256: da713d8a2624f38e0d21471f68870232a542c7ce9d2efe82502d6cc406a268d2
+  - source: mceg/evidence/20261220/tic52869343/pixels/events.json
+    sha256: 48336b8d76c6c4dbd2c5cd8cb1a2253a186abcc374800c7cda7a7dfbf92cb392
+  - source: mceg/evidence/20261220/tic52869343/pixels/summary.json
+    sha256: 2af5e164fdbd590b8bd779afbb5ec75decacee46a68eb8e4ccace54d1fbe644e
+  - source: mceg/evidence/20261220/tic52869343/pixels/centroid_summary.csv
+    sha256: e07e1290a661525e5e6c5cb46b70096ff0bd7c9dae86e865ecc26062167d8bba
+  - source: mceg/evidence/20261220/tic52869343/pixels/tails.json
+    sha256: f39cb34b6d45eee6de70155992cc4c5a96e5230beaa3aa8492a63a8b636176a5
+  - source: mceg/evidence/20261220/tic52869343/pixels/field.json
+    sha256: ed65785add4e51caf8477755e55f5c10928a882a4d80c81687fd66cd4d663415
+  - source: mceg/evidence/20261220/tic52869343/pixels/field.npz
+    sha256: 0ceb6dd7834498cbc0821e38c7b44aae1e64fc2959595dfca88c304a622f316f
+  - source: mceg/evidence/20261220/tic52869343/pixels/images.npz
+    sha256: e46f554515bf96757dde12677050d3ae56bde7d14b4e1f81503786ddd9cc7113
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf
+    inspection: inspected
+    note: Checked image coverage, offset vectors, window selection, boundary flags, repeated windows and empirical
+      scatter.
+    derived_from:
+    - evidence: records
+      comparison: consistent
+      note: All Figure 1 products match the pixel trial.
+- id: posterior
+  kind: numerical_test
+  summary: Local DA fit and sampler checks.
+  sources:
+  - mceg/evidence/20261220/tic52869343/nuts/definition.json
+  - mceg/evidence/20261220/tic52869343/nuts/nuts_gpu_summary.json
+  - mceg/evidence/20261220/tic52869343/nuts/preflight51.json
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261220/tic52869343/nuts/definition.json
+    sha256: c4774666c0a16a3c86f09c9e6c074a573688e706974431cd521f8241c54f7519
+  - source: mceg/evidence/20261220/tic52869343/nuts/nuts_gpu_summary.json
+    sha256: cd9cab12359a5274a21d8ddfaf7204c5c00cddc6e9b07b4db8509d01b3c8f1ba
+  - source: mceg/evidence/20261220/tic52869343/nuts/preflight51.json
+    sha256: 1e68230477adf421bfae5193e9bb8e84024dafe691dc0f155977f9926318657c
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261220/tic52869343/nuts/definition.json
+    inspection: inspected
+    note: Inspected timing transform, gradients, exposure convergence, posterior dimensions and chain diagnostics.
+    derived_from:
+    - evidence: records
+      comparison: consistent
+      note: Recomputed rank statistics and checked saved posterior and state digests.
+  result: passed
+- id: orbit
+  kind: numerical_test
+  summary: Photometric and Gaia joint display, physical intervals and independent numerical checks.
+  sources:
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.png
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.json
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_display.npz
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky_display.npz
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky.csv
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky_constraints.csv
+  - mceg/evidence/20261220/tic52869343/joint/analysis.json
+  - mceg/evidence/20261220/tic52869343/joint/posterior_summary.csv
+  - mceg/evidence/20261220/tic52869343/joint/amplitudes.csv
+  - mceg/evidence/20261220/tic52869343/joint/display_checks.json
+  - mceg/evidence/20261220/tic52869343/joint/phase_draws.npz
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_figures.pdf
+  - mceg/evidence/20261220/tic52869343/joint/tic52869343_figures.tex
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf
+    sha256: 004451827516ec180e87b14a0bc208e0e736f9dd3cf2f3850fabf28f74dc8d71
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.png
+    sha256: 8adc7adfc0a4aeeef1e97338cf4ee3f4588d71272b615dd1c19e23af3be41451
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.json
+    sha256: 761fd6531ffbf160b4a4a92e53e0f1a41194df3a4a05843b0e5412abc552b4b8
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_display.npz
+    sha256: 145d73191a781b6576c67172ea7c04fb62a40c3513521093eac2614f535a6ce7
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky_display.npz
+    sha256: 3f3b0847983cf10c58e6088df6a5166a4da9e6e9650ea586b5d5a04ecda65527
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky.csv
+    sha256: fa04adc25fff0796642d94eccb2a02c00d2cf787969056945f6f60cb8cbd2d28
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset_sky_constraints.csv
+    sha256: b63f433da34e3d9c91e31e02ce5bf53c1e8cfc452d6decdb5fb3b1bff4d90d6e
+  - source: mceg/evidence/20261220/tic52869343/joint/analysis.json
+    sha256: 598cc97a66cc052de6c6dd5eb1f7f3540ea3bc54eb856bcda099355a2afabcfe
+  - source: mceg/evidence/20261220/tic52869343/joint/posterior_summary.csv
+    sha256: 6e1963049bb0913228ee97a74cf652118d06708039f3041467dc9bb86890a129
+  - source: mceg/evidence/20261220/tic52869343/joint/amplitudes.csv
+    sha256: 4c4fd33139ea37879b59691f10063ca7098bfcc5cf429a86c0066a55fbe02247
+  - source: mceg/evidence/20261220/tic52869343/joint/display_checks.json
+    sha256: 0e5ed5cf5cbfc78e1bbf46410200a2b192e1a0c69b377d41926967f6c8fa42fb
+  - source: mceg/evidence/20261220/tic52869343/joint/phase_draws.npz
+    sha256: a3d9e5cae122005cb7c7dd228a41c16d9d1b1bcca7c0d7ca7dd82e4764581e69
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_figures.pdf
+    sha256: b0b91f578be8ec31b43a5543252d0940811701dc5308390170014bbe17ac2897
+  - source: mceg/evidence/20261220/tic52869343/joint/tic52869343_figures.tex
+    sha256: 0d7df259302dec00fe057cd3af53581edbf600917246512fedde7ec791721ac5
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf
+    inspection: inspected
+    note: Reviewed the signed secondary fit, integration, individual residual identities and projected astrometric
+      constraints.
+    derived_from:
+    - evidence: posterior
+      comparison: consistent
+      note: The selected draws and derived quantities use the recorded joint posterior.
+    - evidence: centroids
+      comparison: consistent
+      note: The paired review sheet includes the unchanged Figure 1 PDF.
+  result: passed
+- id: modulation
+  kind: observation
+  summary: All-phase QLP SAP, intrinsic orbital prediction and beaming controls.
+  sources:
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.png
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_checks.pdf
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_data.json
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_provenance.json
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_fold.csv
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_fold44.csv
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_aperture_fold.csv
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_aperture_fold44.csv
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_intrinsic_curve.csv
+  - mceg/evidence/20261220/tic52869343/phase/prediction.json
+  - mceg/evidence/20261220/tic52869343/phase/beaming_summary.csv
+  - mceg/evidence/20261220/tic52869343/phase/qlp_tests.json
+  - mceg/evidence/20261220/tic52869343/phase/qlp_sectors.npz
+  - mceg/evidence/20261220/tic52869343/phase/qlp_amplitudes.csv
+  - mceg/evidence/20261220/tic52869343/phase/qlp_series.npz
+  - mceg/evidence/20261220/tic52869343/phase/aperture_tests.json
+  - mceg/evidence/20261220/tic52869343/phase/aperture_sectors.npz
+  - mceg/evidence/20261220/tic52869343/phase/aperture_amplitudes.csv
+  - mceg/evidence/20261220/tic52869343/phase/fold_checks.json
+  - mceg/evidence/20261220/tic52869343/phase/matched.json
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_figures_1-3.pdf
+  - mceg/evidence/20261220/tic52869343/phase/tic52869343_figures_1-3.tex
+  - mceg/evidence/20261220/tic52869343/phase/coverage.json
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf
+    sha256: 0a8b6db0ed84a91c1d5e72ba694e326dd79758ee1702e4dee9509cb77fb7bd47
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.png
+    sha256: b5914f330448f4ad9b400bf5ea521da39e99501c633da5fd3cf5cbfcf2a6a58c
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_checks.pdf
+    sha256: 6aa430d9efd360394d042a55c399d050a45fff441988fc72edb46eab4b544110
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_data.json
+    sha256: 50a2f4c1b265d2cd54bc9e08906f8366a876446ba5d4aab38445a3e0d3fe0c18
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_provenance.json
+    sha256: 1735e0ddaa2eec6a957da7219b94620054e9f241d61f1ecbffc31a240e4b3579
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_fold.csv
+    sha256: 571e92d89b61ac3e058222bc141d6be7b19c3636b937c94037831e441ec76d9a
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_fold44.csv
+    sha256: 94f7fefd95578d52f987c75674c8095679ce08ab83d4adb2925101592a38a9ca
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_aperture_fold.csv
+    sha256: b26196e6f6c3f155c90f31b54bbdcd67acea203792a7be21ab973e31a04d668f
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_aperture_fold44.csv
+    sha256: d6cb2b5595a15c7e22e77e5e2b0b429c8832436b588fa133bc219c1d0b41aef8
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_intrinsic_curve.csv
+    sha256: e72e49d9816485516c969ebf9bc3611a321885334b69f9b7666c2c4f0d66e995
+  - source: mceg/evidence/20261220/tic52869343/phase/prediction.json
+    sha256: f60b15b669bd4ec5ae09c4dd63a75f1dec452efa3271f368d7c4ebe677531a96
+  - source: mceg/evidence/20261220/tic52869343/phase/beaming_summary.csv
+    sha256: e16897e3c50071feb31f7be181b0c5d04269c8244a16aa1f8678514e0adb58e1
+  - source: mceg/evidence/20261220/tic52869343/phase/qlp_tests.json
+    sha256: dd5440680f47355efd393cb84f3aa3ab0ff84728e7a23418e041b6defc1202c3
+  - source: mceg/evidence/20261220/tic52869343/phase/qlp_sectors.npz
+    sha256: 3abc55bad823644cb0d15ba3331705a4bfc4463edbae3cce7e277575a5f7aa1d
+  - source: mceg/evidence/20261220/tic52869343/phase/qlp_amplitudes.csv
+    sha256: 7cfd5fccec60a1f2c449249a37ef1f1a182b65b072d488fe6488a3b4fc89d9a0
+  - source: mceg/evidence/20261220/tic52869343/phase/qlp_series.npz
+    sha256: 9031211347ea1a57947e55e0b5f285d22a2bb4d2e5348b04e03500689940f80e
+  - source: mceg/evidence/20261220/tic52869343/phase/aperture_tests.json
+    sha256: 0d46c724a41acaa604ffd14dfcda29d4e4c7e6451126055648192da77ad0e612
+  - source: mceg/evidence/20261220/tic52869343/phase/aperture_sectors.npz
+    sha256: ed37bb927e4df988f3788685b0c6f57c625327b5e3d8f495e70e66e754256d4a
+  - source: mceg/evidence/20261220/tic52869343/phase/aperture_amplitudes.csv
+    sha256: 386a270727cb27908a604fd142c6f6d1b40f845e51ae2d1b702625a21a2fa1ca
+  - source: mceg/evidence/20261220/tic52869343/phase/fold_checks.json
+    sha256: e106c698e3e60ddac9342c2a4f1ee8767d09af93e8bd0d233504b7e02c50595e
+  - source: mceg/evidence/20261220/tic52869343/phase/matched.json
+    sha256: cf7b6f2bc8e2e23f814772f75ee470fa1442bfc8b2b6234602af28410e9665f4
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_figures_1-3.pdf
+    sha256: a9831590ccdfbff338fab19774a1e1270eea4f52af6d9a20f150d8e3667bdc4c
+  - source: mceg/evidence/20261220/tic52869343/phase/tic52869343_figures_1-3.tex
+    sha256: 0288bf753e23d84f387b535d41505c90f226213ccb22b9361649f633fff3122c
+  - source: mceg/evidence/20261220/tic52869343/phase/coverage.json
+    sha256: 3326b6854cf46027f915cd4b3197efdb90723ed5ccba4a45ce0e418598556086
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf
+    inspection: inspected
+    note: Checked the RV sign, phase assignment, absence of event cuts in the main plot, independent bin calculations
+      and sector-level uncertainties.
+    derived_from:
+    - evidence: orbit
+      comparison: consistent
+      note: The predicted curve uses the frozen 256-draw subset. Amplitude tests leave the joint fit unchanged.
+- id: replay
+  kind: numerical_test
+  summary: All three display trials replayed separately in fresh directories from verified local objects.
+  sources:
+  - mceg/evidence/20261220/tic52869343/pixels/replay.json
+  - mceg/evidence/20261220/tic52869343/joint/replay.json
+  - mceg/evidence/20261220/tic52869343/phase/replay.json
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261220/tic52869343/pixels/replay.json
+    sha256: 39b62890b208f8e85e9e7259379cc7b896e49c03077c6ce3e5e32c60fd512337
+  - source: mceg/evidence/20261220/tic52869343/joint/replay.json
+    sha256: 3fb8e59dab498c2149999bdd34d5379b607664fe5d5c3e09ddca19338fb9d973
+  - source: mceg/evidence/20261220/tic52869343/phase/replay.json
+    sha256: 36de94748781d9f47231999d220b4753a3f4b282243a271fbb60067b915a6675
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261220/tic52869343/pixels/replay.json
+    inspection: inspected
+    note: The posterior itself was verified from its saved arrays. The replay test covers the dependent products.
+    derived_from:
+    - evidence: records
+      comparison: consistent
+      note: Compared every display output byte for byte with the recorded result.
+  result: passed
+- id: earlier
+  kind: observation
+  summary: Original selection, shared TESS frames, alternative mass models and UV coverage.
+  sources:
+  - mceg/evidence/20261219/tic52869343/README.md
+  - mceg/evidence/20261219/tic52869343/multiwavelength.md
+  - mceg/evidence/20261219/tic52869343/boundary.json
+  - mceg/contracts/tic52869343_followup.yaml
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/README.md
+    sha256: fa407b89c988cbbada446f29655004746bb2a76bac1778276a2223be75b8f4e0
+  - source: mceg/evidence/20261219/tic52869343/multiwavelength.md
+    sha256: 75a29aa1bd281d154232a4550287064cdb5a81711b03c8e4a1d66742f5e50762
+  - source: mceg/evidence/20261219/tic52869343/boundary.json
+    sha256: 0f5eb58ace452d1af1a3815148d4047df0cdbc9403f9b0316f7699b4d81fd6e2
+  - source: mceg/contracts/tic52869343_followup.yaml
+    sha256: 7514aa8f8eb5205c3a222e14aa93ccaf20ae580f5929ea07f9cba0d5dd9f5c33
+  provenance:
+    role: primary
+    location: mceg/evidence/20261219/tic52869343/README.md
+    inspection: inspected
+    note: The earlier exploratory assessment remains unchanged. Use its independent Gaia epoch photometry and UV
+      footprint checks with their original limitations.
+subjects:
+- id: figures_snapshot
+  implementation: *id001
+  selected_files:
+    mceg/requirements.txt: 49b314c15eb1e7720dcf669861a1d64388bbe12a65f8ada6d3f4d536589d843d
+    mceg/evidence/20261220/tic52869343/locations.json: 1db10e7e4baf3c0db04a71fbb256c1ab7f9d3a179422554746189fdcbd38a594
+    mceg/trials/f0065853aba047aa80e582af2d5b5ac2/start.json: b162f10e37a77f952b385db9f6c826621fa19297b432d0f83de2087aafdd3a59
+    mceg/trials/f0065853aba047aa80e582af2d5b5ac2/finish.json: 9bbda7d85ce6453b54dd44ed586d84204e7be2889eac38c7a0f6d1f4e89159c8
+    mceg/products/tic52869343_pixels.json: 8b613a47150ad044143a2f21d3c11af7e3d7b32bc4e978e68322f6ef142b5410
+    mceg/trials/a58930efd629413982458715f1ee417b/start.json: 4d788f6830be45ca1622f8f2807b906f4164a9b3b6a9b1a8f8a2466a69028ffc
+    mceg/trials/a58930efd629413982458715f1ee417b/finish.json: 3d613a1bbe3fc1554a8b56b75246d8dbea1d2700807b314ba367f7475ba82548
+    mceg/products/tic52869343_nuts.json: 192817607b358754140bb4c645ff7375c4e06a9059a2ca6742f22ebff531513f
+    mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/start.json: 6010dba83137a788c66f73a70a15252e6e63d6c01703995dbe000304a151eb1c
+    mceg/trials/6c089a8cb7724f41aa57c4a660a30e3e/finish.json: b1d251aac580da3634907ba9fc76fb60a9955dad3a1a76a217e172cd06e2982b
+    mceg/products/tic52869343_joint.json: 2411b842756b7614c9095911f923e8003a684cb41adc880fe6233984f5355358
+    mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json: b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a
+    mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json: 3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2
+    mceg/products/tic52869343_phase.json: 56e165f97f80573e7f1435ccc05ea4410f07b092307e770912afc6fdc62d9748
+contexts:
+- id: tic52869343_figures
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  settings:
+    tic_id: '52869343'
+    gaia_source_id: '5583084926455785728'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.2.1
+    study: gaiatessslb.tic52869343
+    manuscript_adoption: false
+assessments:
+- id: pixel_test_review
+  kind: evidence_support
+  claim: pixel_test
+  claim_revision: '1'
+  subject: figures_snapshot
+  context: tic52869343_figures
+  method:
+    id: figure_review
+    revision: '1'
+    description: Check the stored data, projection rules, numerical diagnostics and stated limits of the candidate
+      comparison.
+  status: supported
+  origin: reviewed
+  evidence:
+  - centroids
+  - records
+  - replay
+  reasons:
+  - All 12 complete events lie inside their injection radii at the 95th percentile.
+  - The largest offset is 102.92 arcsec at the S110 boundary. Thirty of 804 mock pulses reach this radius. The test
+    cannot exclude a close blend.
+- id: conditional_fit_review
+  kind: evidence_support
+  claim: conditional_fit
+  claim_revision: '1'
+  subject: figures_snapshot
+  context: tic52869343_figures
+  method:
+    id: figure_review
+    revision: '1'
+    description: Check the stored data, projection rules, numerical diagnostics and stated limits of the candidate
+      comparison.
+  status: supported
+  origin: reviewed
+  evidence:
+  - posterior
+  - orbit
+  - records
+  - replay
+  reasons:
+  - Four chains retain 2000 draws each. Maximum rank Rhat is 1.00264. There are no divergences or tree-depth hits.
+  - At 51 nodes the maximum difference from 121 nodes across all selected exposures and stress draws is 0.953 ppm.
+  - Conditional medians are 1.253 solar masses and a 978 ppm primary peak. The signed secondary depth is -157 with
+    a formal error of 184 ppm at fixed geometry.
+- id: phase_test_review
+  kind: evidence_support
+  claim: phase_test
+  claim_revision: '1'
+  subject: figures_snapshot
+  context: tic52869343_figures
+  method:
+    id: figure_review
+    revision: '1'
+    description: Check the stored data, projection rules, numerical diagnostics and stated limits of the candidate
+      comparison.
+  status: supported
+  origin: reviewed
+  evidence:
+  - orbit
+  - modulation
+  - records
+  - replay
+  reasons:
+  - The full 220-bin fold gives 335 ppm with a sector jackknife error of 311 ppm.
+  - The intrinsic beaming prediction is 667 ppm. The masked QLP estimate is 422 ppm with sector bootstrap SD 256
+    ppm.
+  - The sector sign test has 6 of 32 upper-tail configurations. A 1.6-pixel aperture gives -18 ppm with sector SD
+    321 ppm.
+- id: sap_detection_review
+  kind: evidence_support
+  claim: sap_detection
+  claim_revision: '1'
+  subject: figures_snapshot
+  context: tic52869343_figures
+  method:
+    id: figure_review
+    revision: '1'
+    description: Check the stored data, projection rules, numerical diagnostics and stated limits of the candidate
+      comparison.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - modulation
+  - earlier
+  - records
+  - replay
+  reasons:
+  - The fitted QLP amplitude changes sign across sectors. The extraction and baseline controls span a wide range.
+  - The eight-sector weighted profile gives 360 ppm. Its one-sided zero-signal fraction rises from 12/256 to 29/256
+    after fitting the background.
+  - Five sectors allow only 32 sign configurations. Agreement with the prediction and a nonzero amplitude are separate
+    tests.
+- id: identity_review
+  kind: evidence_support
+  claim: identity
+  claim_revision: '1'
+  subject: figures_snapshot
+  context: tic52869343_figures
+  method:
+    id: figure_review
+    revision: '1'
+    description: Check the stored data, projection rules, numerical diagnostics and stated limits of the candidate
+      comparison.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - centroids
+  - orbit
+  - modulation
+  - earlier
+  - records
+  - replay
+  reasons:
+  - No secure secondary eclipse, independent localization or direct UV limit.
+  - The high-mass WD grid and temperature prior affect the conditional result. A dark lens remains viable.
+decisions:
+- id: figure_interpretation
+  revision: '1'
+  question: What do the three candidate figures support?
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Exploratory counterparts of Kawahara et al. (2026) Figures
+    1 to 3. The two manuscript adoptions remain separate.
+  options:
+  - id: candidate
+    description: Retain a candidate with uncertain lens identity and inconclusive SAP beaming.
+  - id: confirmed
+    description: Claim a WD self-lensing system with a TESS beaming detection.
+  selected: candidate
+  reasons:
+  - The pulse and orbit are consistent with a massive faint companion. The signed secondary test admits zero depth.
+  - The predicted modulation has the expected sign in the combined QLP fit. Sector scatter and alternative apertures
+    limit the inference.
+  limitations:
+  - A local posterior and a sampling diagnostic cannot determine lens identity or exclude other modes.
+  - A small number of sectors and uncertain contamination limit the light-curve check.
+  reconsider_when:
+  - A resolved primary event, a secondary detection or calibrated far-UV flux constrains the companion.
+  - New sectors recover a coherent orbital signal across extractions. Independent mode and high-mass track reviews
+    support an adoption.
+  subject: figures_snapshot
+  context: tic52869343_figures
+  basis:
+  - kind: assessment
+    id: pixel_test_review
+    sha256: 7f923d9803c5f09ae6903dab4fce2c329c0530e718af3a179f5eaa47bead823a
+  - kind: assessment
+    id: conditional_fit_review
+    sha256: bb1ae2285e2ffe6ce10668f1fa21eea593ef347453578da0004c6209417d28b7
+  - kind: assessment
+    id: phase_test_review
+    sha256: 6b1184ec6b5b56acdeb7e4ab3d5a16a50b52b5e705617a511a1b7bb29820734b
+  - kind: assessment
+    id: sap_detection_review
+    sha256: 7953967e44d4b071c2cdc1ce5cdaf2c0ab42300ec4abaec72142b5ac6cdbc804
+  - kind: assessment
+    id: identity_review
+    sha256: 938def567e5c515b0e1bafdd2752c3767beae7ee32b35a185519dd13a88ac9d6

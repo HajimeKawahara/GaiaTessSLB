@@ -1,0 +1,60 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-19T14:40:13.314256Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "CO_10000_median_delta_loglike": {
+      "unit": "1",
+      "value": -0.10361202202443565
+    },
+    "CO_20000_median_delta_loglike": {
+      "unit": "1",
+      "value": -0.34194614292471215
+    },
+    "ONe_10000_median_delta_loglike": {
+      "unit": "1",
+      "value": -0.07306303206485154
+    },
+    "ONe_20000_median_delta_loglike": {
+      "unit": "1",
+      "value": -0.22125149263587218
+    },
+    "extended_mass_over_1p30": {
+      "unit": "1",
+      "value": 0.3147768395017223
+    },
+    "extended_median_mass": {
+      "unit": "Msun",
+      "value": 1.2775764063701356
+    },
+    "extended_median_temperature": {
+      "unit": "K",
+      "value": 7216.535446468828
+    },
+    "extended_weight_ess": {
+      "unit": "1",
+      "value": 30652.93197349293
+    },
+    "max_replay_difference": {
+      "unit": "1",
+      "value": 1.5279510989785194e-10
+    },
+    "native_median_mass": {
+      "unit": "Msun",
+      "value": 1.2539879817486261
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/aux/mass/boundary.json": "0f5eb58ace452d1af1a3815148d4047df0cdbc9403f9b0316f7699b4d81fd6e2",
+    "results/followup/tic52869343/aux/mass/gr.csv": "3a525b0929ad8adb88212d7de83e4ded2c5baa9c2052d816191fef34d21fec41",
+    "results/followup/tic52869343/aux/mass/importance.npz": "438f8a053ffb605ae2f0b36cd17cc735e16857968e6d41ed7bad29a25eca0b81"
+  },
+  "start_sha256": "4f7f116cfaec28988ede99ae439aca13188b11cc478e1a2fd0030b5dcbe1579b",
+  "summary": "The native DA mass is recovered from the local dark proposal. A 1.334 solar mass radius extension shifts the mass upward. Fixed-temperature GR tracks retain small likelihood differences. The RP proxy, input modes, cooling sequences and WD identity remain limits.",
+  "trial_id": "ba5b7b2b2f604dcaa351e5a934e7527f"
+}

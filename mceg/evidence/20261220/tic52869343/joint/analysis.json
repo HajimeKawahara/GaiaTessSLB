@@ -1,0 +1,646 @@
+{
+  "representative_draw_index": 5519,
+  "representative": {
+    "period": 16.618531585879325,
+    "lambda0": 1.069364013946983,
+    "h": 0.0027772050429433898,
+    "k": -0.005769061670697878,
+    "cosi": 0.005639831567694711,
+    "node": -1.493070131311416,
+    "m1": 0.9027200152024659,
+    "r1": 1.0022133246700287,
+    "t1": 5418.984314959848,
+    "m2": 1.2608693146992938,
+    "t2": 6200.951734556579,
+    "parallax": 2.3555990860364036,
+    "gamma": -14.367363971165574,
+    "q1": 0.6199813190723976,
+    "q2": 0.73437101617971,
+    "third_light": 0.008766937148369987,
+    "log_rv_jitter": -0.37650372693025247,
+    "log_phot_jitter": -8.381615017671436,
+    "log_red_amp": -7.875087577687637,
+    "log_red_tau": -1.571452189158221,
+    "log_astrom_white": -3.3647041584738915,
+    "log_astrom_transit": -7.342817018985697
+  },
+  "representative_derived": {
+    "B": 0.5827673936423716,
+    "K_kms": 62.88550521508382,
+    "a_au": 0.1648368943931269,
+    "beta_g": 4.1026593240470464e-05,
+    "duration_hours": 3.537042329429004,
+    "e": 0.006402729137708825,
+    "epoch_btjd": 1469.3697390336222,
+    "f_g": 4.102827649088141e-05,
+    "f_mass": 0.42819327641571997,
+    "f_tess": 3.6185820590060596e-05,
+    "impact": 0.20061283230778318,
+    "inclination_offset_deg": 0.323140259067072,
+    "lensing_10min_ppm": 1087.5950118399592,
+    "logg_wd": 9.173769972248026,
+    "peak_ppm": 1054.5711735974417,
+    "photocenter_mas": 0.2262666099849225,
+    "primary_btjd_cycle90": 2965.0375817627614,
+    "rwd_solar": 0.004813753698679427,
+    "secondary_btjd": 1477.7080725254011,
+    "secondary_btjd_cycle90": 2973.3759152545404,
+    "secondary_depth_10min_ppm": 35.87004083036007,
+    "secondary_depth_ppm": 35.870040830360075,
+    "secondary_impact": 0.1983114136949725,
+    "secondary_phase": 0.5017491135536895,
+    "secondary_shift_days": 0.02906769883927751,
+    "transit_10min_ppm": -33.023838242517556,
+    "cooling_Gyr": 4.6416228798929415,
+    "retrograde_prob": 0.61979985190556
+  },
+  "conjunction_btjd": {
+    "primary": 2965.0375817627614,
+    "secondary": 2973.3759152545404
+  },
+  "representative_selection": "Nearest actual draw to the six standardized physical medians within 0.2 SD of the median full secondary depth.",
+  "diagnostics_including_derived": {
+    "max_rank_rhat": 1.0026370726271254,
+    "min_bulk_ess": 2837.3967051499635,
+    "min_tail_ess": 1224.6561725637068,
+    "e_bfmi_by_chain": [
+      0.9165318215353955,
+      0.830180442598378,
+      0.9218880887256776,
+      0.8985717460346068
+    ],
+    "divergences": 0,
+    "tree_depth_limit_hits": 0,
+    "mean_accept_probability": 0.952375872384819,
+    "mean_num_steps": 124.172,
+    "passes_scoped_thresholds": true
+  },
+  "above_1p28": 0.227,
+  "negative_cosi_probability": 0.60973804624466,
+  "fraction_crossing_primary": 1.0,
+  "fraction_crossing_secondary": 1.0,
+  "duration_convention": "Straight chord across the source disk at conjunction speed, excluding the WD radius.",
+  "selected_quantiles": {
+    "period": [
+      16.61847867896214,
+      16.61860542899543,
+      16.618772368581848,
+      16.61901245591564,
+      16.619164626912365,
+      16.61922886057246
+    ],
+    "epoch_btjd": [
+      1469.2774099567807,
+      1469.3066413296544,
+      1469.3432490444484,
+      1469.3656000146773,
+      1469.3776019303343,
+      1469.3831267667285
+    ],
+    "m2": [
+      1.1261833721176935,
+      1.1959644475304552,
+      1.252590769137015,
+      1.2863957345969823,
+      1.2955786615728815,
+      1.2975188398827437
+    ],
+    "t2": [
+      3143.110312656255,
+      3939.3140260219834,
+      6907.981127062914,
+      13468.713466655383,
+      19788.520758703722,
+      22938.595929246032
+    ],
+    "peak_ppm": [
+      656.9090853998406,
+      803.0406739205729,
+      978.1427766533993,
+      1176.582556871425,
+      1324.6346409888993,
+      1395.5845798934681
+    ],
+    "secondary_depth_10min_ppm": [
+      3.339549627801408,
+      7.83446103342625,
+      44.487563161382624,
+      182.64065323312138,
+      296.4862178132805,
+      362.9498155151758
+    ],
+    "photocenter_mas": [
+      0.21725727030318592,
+      0.22081535668341187,
+      0.22439688803793478,
+      0.22799258754142113,
+      0.23049114267824442,
+      0.23165590995922072
+    ]
+  },
+  "levels": [
+    0.025,
+    0.16,
+    0.5,
+    0.84,
+    0.95,
+    0.975
+  ],
+  "representative_likelihood_components": {
+    "astrometry": 675.8403481564194,
+    "negative_cosi_probability": 0.61979985190556,
+    "phot": 25358.763744090225,
+    "phot_primary": 12673.764843303965,
+    "phot_secondary": 12684.99890078626,
+    "rv": -159.4896819197764,
+    "rv_chi2": 38.108297450996936
+  },
+  "signed_amplitudes": {
+    "primary": {
+      "all": {
+        "windows": 11,
+        "amplitude_ppm": 1328.4746769462135,
+        "error_ppm": 223.37003808468535
+      },
+      "early": {
+        "windows": 5,
+        "amplitude_ppm": 921.9022470887235,
+        "error_ppm": 332.9416923056658
+      },
+      "late": {
+        "windows": 6,
+        "amplitude_ppm": 1661.2654878304672,
+        "error_ppm": 301.2207482406391
+      },
+      "leave_out": {
+        "6": {
+          "windows": 9,
+          "amplitude_ppm": 1364.26016726826,
+          "error_ppm": 245.2523218242376
+        },
+        "33": {
+          "windows": 10,
+          "amplitude_ppm": 1367.1002089192712,
+          "error_ppm": 235.6633457903347
+        },
+        "34": {
+          "windows": 9,
+          "amplitude_ppm": 1472.7765907262665,
+          "error_ppm": 246.3721881249945
+        },
+        "87": {
+          "windows": 10,
+          "amplitude_ppm": 1305.9662186400658,
+          "error_ppm": 233.95817208516885
+        },
+        "108": {
+          "windows": 9,
+          "amplitude_ppm": 1212.4006346651995,
+          "error_ppm": 243.9188351396023
+        },
+        "109": {
+          "windows": 9,
+          "amplitude_ppm": 1204.0136829793141,
+          "error_ppm": 254.79739379190812
+        },
+        "110": {
+          "windows": 10,
+          "amplitude_ppm": 1361.2302038808948,
+          "error_ppm": 231.44570885925086
+        }
+      }
+    },
+    "secondary": {
+      "all": {
+        "windows": 11,
+        "amplitude_ppm": -157.42315479840323,
+        "error_ppm": 184.0617025763698
+      },
+      "early": {
+        "windows": 4,
+        "amplitude_ppm": 99.81914325563886,
+        "error_ppm": 312.5494578344474
+      },
+      "late": {
+        "windows": 7,
+        "amplitude_ppm": -294.0043891765144,
+        "error_ppm": 227.74197169182642
+      },
+      "leave_out": {
+        "7": {
+          "windows": 9,
+          "amplitude_ppm": -213.1720202152228,
+          "error_ppm": 198.90383765259736
+        },
+        "33": {
+          "windows": 9,
+          "amplitude_ppm": -209.47022247800055,
+          "error_ppm": 206.19190148918713
+        },
+        "87": {
+          "windows": 9,
+          "amplitude_ppm": -165.49121820993213,
+          "error_ppm": 205.57632663083908
+        },
+        "108": {
+          "windows": 10,
+          "amplitude_ppm": -126.04461807829574,
+          "error_ppm": 194.70139815781127
+        },
+        "109": {
+          "windows": 9,
+          "amplitude_ppm": -139.8991141261272,
+          "error_ppm": 203.69495964118022
+        },
+        "110": {
+          "windows": 9,
+          "amplitude_ppm": -93.55138688974338,
+          "error_ppm": 201.43382880902436
+        }
+      }
+    }
+  },
+  "amplitude_scope": "Positive values mean primary brightening or secondary dimming. Formal conditional uncertainties with fixed geometry, covariance and baseline design. The geometry uses the same data.",
+  "likelihood_differences": {
+    "primary": 1.4551915228366852e-11,
+    "secondary": -9.094947017729282e-12,
+    "astrometry_both_signs": [
+      -9.931181921274401e-08,
+      -9.889095053949859e-08
+    ],
+    "rv": -1.1084466677857563e-12
+  },
+  "reference_sign": -1,
+  "run": "fig12/nuts",
+  "samples_sha256": "eb1463bba721ac6680a883edb1cb4a2972c4edb7ed3de9dfbbf104ad0163fade",
+  "backend": "cpu",
+  "validation": {
+    "transformed_physical_max_error": 6.548361852765083e-11,
+    "logjac_max_error": 2.1316282072803006e-14,
+    "max_potential_error": 3.637978807091713e-11,
+    "conjunction_minima_and_signs": true,
+    "posterior_quadrature": {
+      "nodes": 51,
+      "reference_nodes": 121,
+      "draws": [
+        {
+          "draw_index": 0,
+          "max_ppm": 0.07990412220770793,
+          "weighted_square": 5.639300240121768e-09,
+          "standard": true
+        },
+        {
+          "draw_index": 15,
+          "max_ppm": 0.033296490231649045,
+          "weighted_square": 1.3237974750402084e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 50,
+          "max_ppm": 0.03406284232454482,
+          "weighted_square": 1.190612184198484e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 91,
+          "max_ppm": 0.0759249088044811,
+          "weighted_square": 4.23671599569606e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 127,
+          "max_ppm": 0.12201816024237644,
+          "weighted_square": 1.0092337086131052e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 180,
+          "max_ppm": 0.14336430109729292,
+          "weighted_square": 1.4731124547188184e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 186,
+          "max_ppm": 0.6385278673581851,
+          "weighted_square": 3.2132194636465704e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 272,
+          "max_ppm": 0.61586956046078,
+          "weighted_square": 5.777312155503987e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 350,
+          "max_ppm": 0.5144474887197603,
+          "weighted_square": 2.971539692770423e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 490,
+          "max_ppm": 0.4832445044122835,
+          "weighted_square": 2.1471096965357424e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 646,
+          "max_ppm": 0.2329137342993448,
+          "weighted_square": 3.933430885283298e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 724,
+          "max_ppm": 0.0575530682001002,
+          "weighted_square": 3.0305273257542293e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 905,
+          "max_ppm": 0.0285147058187718,
+          "weighted_square": 6.506666850517672e-10,
+          "standard": true
+        },
+        {
+          "draw_index": 1265,
+          "max_ppm": 0.08286113484246016,
+          "weighted_square": 8.93417752775311e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 1299,
+          "max_ppm": 0.07561318948745566,
+          "weighted_square": 6.931777654858189e-09,
+          "standard": true
+        },
+        {
+          "draw_index": 1300,
+          "max_ppm": 0.11882362793702583,
+          "weighted_square": 1.005814966410516e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 1561,
+          "max_ppm": 0.21403998351487985,
+          "weighted_square": 3.744158640048655e-08,
+          "standard": true
+        },
+        {
+          "draw_index": 1811,
+          "max_ppm": 0.49685645275854284,
+          "weighted_square": 2.1640335235374633e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 1978,
+          "max_ppm": 0.024874143522701786,
+          "weighted_square": 7.861804118106134e-10,
+          "standard": false
+        },
+        {
+          "draw_index": 2267,
+          "max_ppm": 0.06590305345888225,
+          "weighted_square": 7.663174003787625e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 2310,
+          "max_ppm": 0.20144688483991757,
+          "weighted_square": 2.5254310396648733e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 2583,
+          "max_ppm": 0.2551292391794746,
+          "weighted_square": 8.493271851311099e-08,
+          "standard": true
+        },
+        {
+          "draw_index": 2713,
+          "max_ppm": 0.10916827952733854,
+          "weighted_square": 1.2962973058043551e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 2739,
+          "max_ppm": 0.10019535112704148,
+          "weighted_square": 8.953830509897745e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 2800,
+          "max_ppm": 0.1176466354335659,
+          "weighted_square": 1.5030005825244472e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 2990,
+          "max_ppm": 0.20618771578995165,
+          "weighted_square": 2.4949170475815095e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 2997,
+          "max_ppm": 0.9530457838469175,
+          "weighted_square": 6.735642756895778e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 3287,
+          "max_ppm": 0.03163609885170615,
+          "weighted_square": 1.6387362780328767e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 3789,
+          "max_ppm": 0.1274392491534826,
+          "weighted_square": 1.801966068955463e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 3872,
+          "max_ppm": 0.0335319665367706,
+          "weighted_square": 1.1752897897939204e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 4000,
+          "max_ppm": 0.24953117006010217,
+          "weighted_square": 8.303262192176558e-08,
+          "standard": true
+        },
+        {
+          "draw_index": 4041,
+          "max_ppm": 0.5292870550732687,
+          "weighted_square": 3.266612576156092e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 4391,
+          "max_ppm": 0.03934110126557755,
+          "weighted_square": 1.6961046303521226e-09,
+          "standard": true
+        },
+        {
+          "draw_index": 4555,
+          "max_ppm": 0.155640772936394,
+          "weighted_square": 2.065870198388029e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 4589,
+          "max_ppm": 0.5571022285710825,
+          "weighted_square": 3.542264095724717e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 4723,
+          "max_ppm": 0.20293037150675985,
+          "weighted_square": 4.811326478963861e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 4869,
+          "max_ppm": 0.016858002327424515,
+          "weighted_square": 2.396125746692186e-10,
+          "standard": false
+        },
+        {
+          "draw_index": 4886,
+          "max_ppm": 0.02395190290549465,
+          "weighted_square": 4.992073994074124e-10,
+          "standard": false
+        },
+        {
+          "draw_index": 5262,
+          "max_ppm": 0.09882918095005522,
+          "weighted_square": 8.761313329631383e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 5345,
+          "max_ppm": 0.45872133891400324,
+          "weighted_square": 2.0380357502276542e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 5466,
+          "max_ppm": 0.22581841385704848,
+          "weighted_square": 5.837058077818744e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 5519,
+          "max_ppm": 0.016393922219748447,
+          "weighted_square": 6.493775720617727e-10,
+          "standard": true
+        },
+        {
+          "draw_index": 5644,
+          "max_ppm": 0.046995860536469536,
+          "weighted_square": 3.05332573639549e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 5673,
+          "max_ppm": 0.12376322211515856,
+          "weighted_square": 2.0282640887004685e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 6026,
+          "max_ppm": 0.11758182183463362,
+          "weighted_square": 1.658318769338642e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 6044,
+          "max_ppm": 0.11416699796651386,
+          "weighted_square": 1.478366255077656e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 6291,
+          "max_ppm": 0.008380437677146801,
+          "weighted_square": 6.452852421291427e-11,
+          "standard": true
+        },
+        {
+          "draw_index": 6450,
+          "max_ppm": 0.22601490079487974,
+          "weighted_square": 4.3822468677120716e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 6491,
+          "max_ppm": 0.05158755944645321,
+          "weighted_square": 4.084359323700607e-09,
+          "standard": false
+        },
+        {
+          "draw_index": 6764,
+          "max_ppm": 0.21933217642100544,
+          "weighted_square": 4.038312627016436e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 7072,
+          "max_ppm": 0.11728551374545759,
+          "weighted_square": 1.999367138594776e-08,
+          "standard": false
+        },
+        {
+          "draw_index": 7216,
+          "max_ppm": 0.4254918595236745,
+          "weighted_square": 1.0809832801808457e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 7488,
+          "max_ppm": 0.5195529899637563,
+          "weighted_square": 1.4525544397652915e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 7564,
+          "max_ppm": 0.24111140739524473,
+          "weighted_square": 1.17352567764719e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 7737,
+          "max_ppm": 0.7494570744004392,
+          "weighted_square": 3.0906703631433773e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 7836,
+          "max_ppm": 0.7515884624664793,
+          "weighted_square": 4.051108103069516e-07,
+          "standard": false
+        },
+        {
+          "draw_index": 7960,
+          "max_ppm": 0.1422002258166799,
+          "weighted_square": 2.433584436050072e-08,
+          "standard": false
+        }
+      ],
+      "passes": true,
+      "max_ppm": 0.2551292391794746,
+      "all_draws_pass": true,
+      "max_ppm_all": 0.9530457838469175,
+      "max_weighted_square_all": 6.735642756895778e-07,
+      "scope": "Standard SLB6 indices and thresholds of 3 ppm and 0.03 in summed squared error units. Stress draws also include the largest secondary depths and impacts, plus eight samples per chain."
+    },
+    "atmosphere_comparison": {
+      "atmosphere": "DA",
+      "temperature_K": 6200.951734556579,
+      "full_depth_ppm": 35.870040830360075,
+      "bb_depth_at_same_temperature_ppm": 36.04856276575205,
+      "bb_temperature_at_same_depth_K": 6191.401237553493,
+      "scope": "Flux conversion at the representative posterior draw, retaining the temperature-dependent SLB6 WD radius and fixing all other parameters. This is not a BB posterior or a refit of the primary or Gaia data."
+    }
+  },
+  "status": "complete"
+}

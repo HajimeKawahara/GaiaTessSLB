@@ -1,0 +1,34 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:55:04.442242Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "comparisons": {
+      "unit": "estimates",
+      "value": 18.0
+    },
+    "max_pareto_k": {
+      "unit": "1",
+      "value": 0.3574238558005856
+    },
+    "minimum_weight_ess": {
+      "unit": "draws",
+      "value": 2730.0877498672403
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/closure/amplitudes.csv": "6093b396d3686b1235cb80ab96f706d37b73392003a398f34e58252d1269c924",
+    "results/followup/tic63082902/closure/mass_radius.pdf": "6d032d7e00aad72276fde3efb2d0cf73f6e34c3239bcdf9e3d1eac0e0643f915",
+    "results/followup/tic63082902/closure/mass_radius.png": "1db9a2298953297042a042751df413415635933045e6ddb655971a972bfbbbb1",
+    "results/followup/tic63082902/closure/primary_flux.json": "2d70e593c232d87a4df0cf445ba4ae9ddf381c43cb9d0248a296f1718f303274",
+    "results/followup/tic63082902/closure/priors.csv": "43abbee987c961152582c315083db4d6f4186ed80d312aa2c908fe86157829df"
+  },
+  "start_sha256": "b33c8c7038f85c920c635cdba93ce3a4bf5c54dff6e421fbcac22657cc49fb37",
+  "summary": "Original weights reproduce the directly measured signed amplitudes. The tied DA radius remains near 1 Earth radius when the stellar radius prior is replaced by log gravity. The forced PRF pulse remains stronger than the model median. Shared exposures and uncertain stellar priors preclude independent significance estimates.",
+  "trial_id": "9415f65b5d2e4e7983c75739aec39d79"
+}

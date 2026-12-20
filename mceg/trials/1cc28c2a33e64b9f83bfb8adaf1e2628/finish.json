@@ -1,0 +1,35 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:56:32.299288Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "max_ratio_PRF_sector": {
+      "unit": "1",
+      "value": 0.02497139692739459
+    },
+    "max_ratio_pipeline_sector": {
+      "unit": "1",
+      "value": 0.15234333043557158
+    },
+    "maximum_Pareto_k": {
+      "unit": "1",
+      "value": 0.6019748673368865
+    },
+    "minimum_weight_ess": {
+      "unit": "draws",
+      "value": 578.1781169213302
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/leverage/leverage.json": "2775f8ea63f852959c87603bf29251b813a56f85641136d23419ab345ed79d13",
+    "results/followup/tic63082902/leverage/omit.csv": "2ee091967636fbd26f046c681442ec0b6c1b51a7e4922479554d9ce4a50497c0"
+  },
+  "start_sha256": "69c5e9494d380e54a1081e86bee2547aa787c76310d5a785bb1dce3c43fbaf05",
+  "summary": "Each omission leaves the likelihood at 1.54 Earth radii below that at 0.75 Earth radii. Upper limits change by extraction. The omitted foreground subset retains all secondary windows. Chain errors conditional on the assumed photometric model.",
+  "trial_id": "1cc28c2a33e64b9f83bfb8adaf1e2628"
+}

@@ -1,0 +1,39 @@
+{
+  "catalogue_request": "https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Cone%22%2C+%22params%22%3A+%7B%22ra%22%3A+102.07364220091273%2C+%22dec%22%3A+-33.017858286790904%2C+%22radius%22%3A+0.02%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+5000%2C+%22page%22%3A+1%7D",
+  "catalogue_sha256": "8f9c62ad2db0d55ff4da44117772fb83a4d09f2e14cd2be3f67731fd3b34abf1",
+  "result": "The MAST cone returned five QLP records for this TIC and no target-specific SPOC or TESS-SPOC light curves. The direct v01 paths were checked with S87 as a positive control.",
+  "direct_QLP_v01": [
+    {
+      "sector": 87,
+      "url": "https://archive.stsci.edu/hlsps/qlp/s0087/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits",
+      "utc": "2026-12-19",
+      "http": 200,
+      "bytes": 691200,
+      "sha256": "dbe3e254be3316c1269c6b71e943590ae1753a388af7265f893b3ec1287d4045"
+    },
+    {
+      "sector": 108,
+      "url": "https://archive.stsci.edu/hlsps/qlp/s0108/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0108-0000000052869343_tess_v01_llc.fits",
+      "utc": "2026-12-19",
+      "http": 404,
+      "bytes": 196,
+      "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+    },
+    {
+      "sector": 109,
+      "url": "https://archive.stsci.edu/hlsps/qlp/s0109/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0109-0000000052869343_tess_v01_llc.fits",
+      "utc": "2026-12-19",
+      "http": 404,
+      "bytes": 196,
+      "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+    },
+    {
+      "sector": 110,
+      "url": "https://archive.stsci.edu/hlsps/qlp/s0110/0000/0000/5286/9343/hlsp_qlp_tess_ffi_s0110-0000000052869343_tess_v01_llc.fits",
+      "utc": "2026-12-19",
+      "http": 404,
+      "bytes": 196,
+      "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+    }
+  ]
+}

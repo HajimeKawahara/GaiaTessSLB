@@ -1,0 +1,50 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T03:34:46.348582Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "embedded_fonts": {
+      "unit": "fonts",
+      "value": 19.0
+    },
+    "exact_replay": {
+      "unit": "files",
+      "value": 1.0
+    },
+    "pages": {
+      "unit": "pages",
+      "value": 3.0
+    },
+    "parameters": {
+      "unit": "parameters",
+      "value": 35.0
+    },
+    "retained": {
+      "unit": "draws",
+      "value": 8000.0
+    },
+    "signed_fits": {
+      "unit": "values",
+      "value": 8.0
+    },
+    "verified_inputs": {
+      "unit": "files",
+      "value": 25.0
+    },
+    "verified_quantiles": {
+      "unit": "values",
+      "value": 105.0
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/fig12/report_pdf/tic52869343_report.pdf": "0dd744ca6ab114acd5f6312ef25972b13fd1c75fb03c5bdfdf06a89ad2a47cdd"
+  },
+  "start_sha256": "75c60f45d1e89ed0ac4c5c3c750c030c9f776f36401955cdd47007998bbaf6d3",
+  "summary": "Three-page English report. The printed table matches the DA posterior and the signed fit comparisons match the stored results. A fresh render from archived inputs matched the PDF byte for byte. Companion identity and the SAP signal remain open.",
+  "trial_id": "1da7d460d52347609a083136b129022b"
+}

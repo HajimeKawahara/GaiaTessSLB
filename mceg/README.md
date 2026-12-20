@@ -38,6 +38,70 @@ in the pinned environment. The [maintenance guide](adoptions/README.md#keep-the-
 explains the five sections, independent result checks, the two uncontracted
 historical SLB6 cases and the scope of CI.
 
+## SLB candidates (SLC)
+
+These Selection 5 follow-ups retain their TIC identifiers and separate
+exploratory records. The adopted SLB5 and SLB6 fits are unchanged.
+
+### TIC 52869343
+
+The [English report](evidence/20261220/tic52869343/tic52869343_report.pdf)
+combines Figures 1–3 and 35 joint parameter estimates with their 16th and 84th percentiles.
+
+The [figure review](evidence/20261220/tic52869343/README.md) includes the
+[reproduction guide](evidence/20261220/tic52869343/reproduction.md),
+[two-page Figures 1–3 PDF](evidence/20261220/tic52869343/phase/tic52869343_figures_1-3.pdf),
+[four-chain DA results](evidence/20261220/tic52869343/joint/posterior_summary.csv)
+and [220-bin QLP SAP fold](evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_fold.csv).
+The repeated brightening is consistent with a massive faint companion.
+The SAP amplitude varies with sector and aperture. The
+[figure decision](evidence/20261220/tic52869343/figures.yaml) leaves both
+beaming detection in SAP and companion identity open. The
+[review checks](evidence/20261220/tic52869343/README.md#mceg-record)
+cover the four trials and their separate candidate inventory.
+
+This [exploratory candidate](evidence/20261219/tic52869343/README.md) has
+a [multiwavelength report](evidence/20261219/tic52869343/multiwavelength.md),
+a [comparison with SkyDex Candidate B](evidence/20261219/tic52869343/comparison.pdf)
+and a [provisional decision](contracts/tic52869343_followup.yaml).
+The [candidate inventory](evidence/20261219/tic52869343/models.yaml) and
+[tracking record](evidence/20261219/tic52869343/tracking.yaml) keep companion
+identification incomplete.
+
+Check the earlier follow-up from the repository root with the [pinned reader](requirements.txt).
+Its decision and inventory use the portable files. The three product audits
+also need the local objects under `results/trial-store/`.
+
+```bash
+d=mceg/evidence/20261219/tic52869343
+mceg check mceg/contracts/tic52869343_followup.yaml --decision followup_interpretation --root .
+mceg coverage . --inventory "$d/models.yaml" --tracking "$d/tracking.yaml" --stage exploration
+for product in mass multi comparison
+do
+    mceg audit "mceg/products/tic52869343_$product.json" --root . --artifact-locations "$d/locations.json"
+done
+```
+
+### TIC 63082902
+
+The [four-page English report](evidence/20261220/tic63082902/tic63082902_en.pdf)
+adds two white dwarf radius plots to the [three-page report](evidence/20261220/tic63082902/tic63082902_report.pdf).
+The first three pages follow the TIC 52869343 layout with Figures 1–3, an
+aperture comparison and [39 posterior intervals](evidence/20261220/tic63082902/comparison/posterior.csv).
+Its DA fit shares one free radius between occultation and emission.
+The [Selection 5 review](evidence/20261220/tic63082902/README.md) also links
+[Figures 1–3 with independent light fractions](evidence/20261220/tic63082902/report/tic63082902_figures_1-3.pdf)
+and the [Japanese research note](evidence/20261220/tic63082902/report/tic63082902.pdf).
+The [decision](contracts/tic63082902_followup.yaml) reports the opaque radius
+limit separately from the conditional DA radius inferred with XP and GALEX.
+The [candidate tracking record](evidence/20261220/tic63082902/tracking.yaml)
+leaves physical inflation unresolved. The [reproduction guide](evidence/20261220/tic63082902/reproduction.md)
+covers both report editions and the underlying trials.
+
+Run `bash scripts/tic63082902/audit.sh` from the repository root with the
+[pinned reader](requirements.txt). Add `--objects` for all 30 product audits
+using the local trial store.
+
 ## Current primary analyses
 
 | Analysis | Adopted evidence | Manuscript use |

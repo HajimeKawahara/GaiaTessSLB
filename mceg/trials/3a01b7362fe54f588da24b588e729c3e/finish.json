@@ -1,0 +1,56 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T03:55:29.625065Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "measured_fold": {
+      "unit": "ppm",
+      "value": 1000.965881
+    },
+    "pages": {
+      "unit": "pages",
+      "value": 3.0
+    },
+    "predicted_beaming": {
+      "unit": "ppm",
+      "value": 1023.597728
+    },
+    "retained": {
+      "unit": "draws",
+      "value": 64000.0
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/comparison/amplitudes.csv": "861ecd5840f08bad87cc88a05a5e371da2d7289569125edde095def83572e3bf",
+    "results/followup/tic63082902/comparison/beaming.json": "c8da3b92aa15e145ad7058ea27a417e864925d2ddf7867f5716f4241e3821846",
+    "results/followup/tic63082902/comparison/custom_220.csv": "265191bc5ae6f2b1725d3b67ff8b003505e5bf473d67790a32a4cab2b2ae12ec",
+    "results/followup/tic63082902/comparison/custom_44.csv": "ee4cd445e21757398b54b2a9e975580edfa0894d8197f0c1bf11aece4759cd71",
+    "results/followup/tic63082902/comparison/intrinsic.npz": "81ce564c567530168413340981c396bdac0202c30c62ba1fefb480f61da99c70",
+    "results/followup/tic63082902/comparison/joint_bins.csv": "58a23fc87cc209a5dba2550c0870710549e281bb5daf5ffe6e51be5d874499dd",
+    "results/followup/tic63082902/comparison/joint_da.npz": "05ee3e9f0ea8471289c2f152e94625c09d924de5f75cda1984539b4a2111edd9",
+    "results/followup/tic63082902/comparison/orbit.json": "d2a938b8992b81616fbd6417dfa6b17577f2a9810b8ec66a750d16f7c4ff229b",
+    "results/followup/tic63082902/comparison/positions.csv": "80838f7ccd12aa609a6e12f8a801fb44296f3a3efdf0cf16f0735d459d119962",
+    "results/followup/tic63082902/comparison/posterior.csv": "dd5f8d8bb64f9ceb926fe064baa03497f40899524d0063574b984ce052272024",
+    "results/followup/tic63082902/comparison/sap_220.csv": "3669394cf680c07c1903d5f2351366f864fccc51a19029ed97ac7f4fb3fd5a4a",
+    "results/followup/tic63082902/comparison/sap_44.csv": "8e14f385ba7dbebb4672f7a74b598cef7d33061e71c86ac3390e4245e0dc79c2",
+    "results/followup/tic63082902/comparison/selection.csv": "f87e0d1a18d9db6e985dc5c364dba3dd349b735ac40590c449e7ee6ccf384a04",
+    "results/followup/tic63082902/comparison/tic63082902_centroid_offsets.pdf": "ee014786c37a3f566ebf4878453fe43f497db7a830705517cf41c87acf71b4cf",
+    "results/followup/tic63082902/comparison/tic63082902_centroid_offsets.png": "b934428d65ef7a1cc6189968cb1f1715e8711508b8ce759ac4573145775f8e30",
+    "results/followup/tic63082902/comparison/tic63082902_joint_fit_orbit_inset.pdf": "48a1501ad4264f497e3ae97072568be7c949f083a5488f04c3859c56661145aa",
+    "results/followup/tic63082902/comparison/tic63082902_joint_fit_orbit_inset.png": "8e6c48ce2f61180ef01fdf4ff6774d9c9421f8005dee9dc55eee092d82568ce7",
+    "results/followup/tic63082902/comparison/tic63082902_phasecurve_checks.pdf": "6af9350619fdf3eb73dc48924b703b7fed4a0272efe43252717d9e53b244e994",
+    "results/followup/tic63082902/comparison/tic63082902_phasecurve_checks.png": "b14e6bc9c901e31b293f7d580420e3ba2c33182b75a070986aab089b0cdd0b7c",
+    "results/followup/tic63082902/comparison/tic63082902_phasecurve_prediction.pdf": "6e04bf048df7c542e9c09c4cfa30ef303abca1416733d267d59da15de43c12ad",
+    "results/followup/tic63082902/comparison/tic63082902_phasecurve_prediction.png": "05c1bf7796c17714da7839473365b9605a76e5ae05d0f72b5db38934da979f00",
+    "results/followup/tic63082902/comparison/tic63082902_report.pdf": "801e8f5c5b9788f6779b2b98d35f2a1f9799d14be6716fb3c3f28543fb92f61d",
+    "results/followup/tic63082902/comparison/tic63082902_report.tex": "ce4206ccb624a4e4bcbd98eb15e096e0125dced373a202a837ba0a519a7565b5"
+  },
+  "start_sha256": "4b179c1a4c8f8d587faeca163e997597989adb5a46ac25325717fc4c46a90fc7",
+  "summary": "Three-page report, four plates, posterior percentiles and matched SAP tests. 23 files independently reproduced. The common DA radius is conditional on XP and FUV, and the SAP comparisons are diagnostic.",
+  "trial_id": "3a01b7362fe54f588da24b588e729c3e"
+}

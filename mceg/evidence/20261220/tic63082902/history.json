@@ -1,0 +1,41 @@
+{
+  "note": "Closed unsuccessful runs kept locally, excluded from every selected result. The 20-step thinning attempts stopped before any draw. The terminated sensitivity run produced no table.",
+  "attempts": [
+    {
+      "trial_id": "74ce7b25fc93447eb75e7e3b1fbd200f",
+      "execution": "failed",
+      "capture": "partial",
+      "exit_code": 1,
+      "summary": "Pre-sampling validation stopped this attempt. The requested thinning interval of 20 does not divide the 250-step block. Retry with 25. No draws made.",
+      "input_check": "matched",
+      "start_sha256": "060d0b0e978e67f8390357b6474043810f1238bb0101b3267721d9bb5a136e19",
+      "finish_sha256": "2153795e0969274e8fda6ad211fcb4ba1e4b30bf7c831c9439d8d20805f95b0b",
+      "replaced_by": "97f054545dad49e7a96bde1426870769",
+      "product": "geometry"
+    },
+    {
+      "trial_id": "b49c22bc88f54923a9f8c1e08a9408ad",
+      "execution": "failed",
+      "capture": "partial",
+      "exit_code": 1,
+      "summary": "Pre-sampling validation stopped this attempt. The requested thinning interval of 20 does not divide the 250-step block. Retry with 25. No draws made.",
+      "input_check": "matched",
+      "start_sha256": "ea16cff318e2208073bf6683efdcf10c66f340e19f3c59f854b6f3fe525908d0",
+      "finish_sha256": "ec52d451f97939892dd939d51714a42a8dfe419d0a9de21986de93d7bce0a8ac",
+      "replaced_by": "db86335d1681434e9d69efe3293e8f44",
+      "product": "standard"
+    },
+    {
+      "trial_id": "d38cae0dc8ca462bb52d8ada26f67a2b",
+      "execution": "failed",
+      "capture": "partial",
+      "exit_code": 143,
+      "summary": "Process exited 143 after the first extraction. No output artifacts. Retry both extractions under the same inputs and seeds.",
+      "input_check": "matched",
+      "start_sha256": "de7c92228ea168b564dd1b1fc4a11b19ecde68b0756f4d153890f61ac218d239",
+      "finish_sha256": "811f7dab1d64dfc47c81baeaceac657fde6b7d66461fbb49acd365c3a7c55848",
+      "replaced_by": "1cc28c2a33e64b9f83bfb8adaf1e2628",
+      "product": "leverage"
+    }
+  ]
+}

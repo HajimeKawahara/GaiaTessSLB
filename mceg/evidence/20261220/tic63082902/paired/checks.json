@@ -1,0 +1,63 @@
+{
+  "original_frames": 5596,
+  "common_frames": 5107,
+  "bin_count": 2760,
+  "unmatched_foreground": 3,
+  "omitted_window": {
+    "sector": 71,
+    "cycle": -2,
+    "kind": "secondary",
+    "center": 3246.21735,
+    "n": 158,
+    "native": 468,
+    "error_ppm": 1831.1900331655547
+  },
+  "max_offset_s": 0.007290998473763466,
+  "reductions": "All native pipeline samples within the 18 windows matched to PRF before binning. Pipeline timestamps used for both.",
+  "amplitudes": "Same projection across each row, with test in ppm. Only the reference column has the stated standard error.",
+  "radius": "Same physical priors and original noise calibration. Exact photometric log likelihood ratio on the chosen samples, then self-normalized importance sampling. Monte Carlo errors are chain jackknife estimates.",
+  "controls": {
+    "count": 138,
+    "all_eight": 0,
+    "windows": {
+      "5": 36,
+      "6": 45,
+      "7": 57,
+      "8": 0
+    },
+    "difference_by_omitted_sector": {
+      "44": 522.994080768737,
+      "45": 212.9771213020081,
+      "46": 232.3312640835539,
+      "71": 171.7922697368417,
+      "72": 293.48710586472527
+    },
+    "difference_jackknife_se": 248.9590566107586,
+    "scaling": "Off-phase amplitudes divided by their pipeline errors and multiplied by the on-phase pipeline error. The shifts overlap.",
+    "prf_pipeline_r": 0.7708717442309975,
+    "rms_scatter": {
+      "prf": 240.21886295675952,
+      "pipeline": 275.3781796094494,
+      "sap_all": 274.5633859077975,
+      "difference": 177.62409535661828
+    },
+    "signed_median": {
+      "prf": 37.41706683307501,
+      "pipeline": 21.105450946674047,
+      "sap_all": 9.119038529277484,
+      "difference": 25.517773539601986
+    },
+    "n_ge_abs_difference": 16,
+    "observed": {
+      "kind": "primary",
+      "weights": "pipeline",
+      "box_h": 0.0,
+      "n": 8,
+      "prf": 1773.4579700963748,
+      "pipeline": 1496.5407094641992,
+      "sap_all": 1464.9319688858918,
+      "difference": 276.9172606321756,
+      "reference_se": 292.12059906156276
+    }
+  }
+}

@@ -1,0 +1,645 @@
+{
+  "adopted": [
+    "figure",
+    "preview",
+    "checks",
+    "full",
+    "provenance",
+    "fold",
+    "coarse",
+    "aperture",
+    "aperture_coarse",
+    "theory",
+    "prediction",
+    "summary",
+    "qlp_tests",
+    "qlp_sectors",
+    "qlp_estimates",
+    "series",
+    "aperture_tests",
+    "aperture_sectors",
+    "aperture_estimates",
+    "validation",
+    "matched",
+    "report",
+    "tex"
+  ],
+  "format": "mceg-product-v1",
+  "id": "tic52869343_phase",
+  "references": {
+    "aperture": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_aperture_fold.csv"
+    },
+    "aperture_coarse": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_aperture_fold44.csv"
+    },
+    "aperture_estimates": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/aperture_amplitudes.csv"
+    },
+    "aperture_sectors": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/aperture_sectors.npz"
+    },
+    "aperture_tests": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/aperture_tests.json"
+    },
+    "checks": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_checks.pdf"
+    },
+    "coarse": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_fold44.csv"
+    },
+    "figure": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_prediction.pdf"
+    },
+    "fold": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_fold.csv"
+    },
+    "full": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_data.json"
+    },
+    "input_1": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_6000.fits"
+    },
+    "input_10": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_6750.fits"
+    },
+    "input_11": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_7000.fits"
+    },
+    "input_12": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_7250.fits"
+    },
+    "input_13": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/wd_model/tess_response.xml"
+    },
+    "input_14": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "mceg/requirements.txt"
+    },
+    "input_15": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "paper_materials/plot_phasecurve_results.py"
+    },
+    "input_16": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/aux/analysis-environment.json"
+    },
+    "input_17": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/aux/raw/mastcaom.json"
+    },
+    "input_18": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/aux/raw/mastcaom.json.req"
+    },
+    "input_19": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/aux/reader-environment.json"
+    },
+    "input_2": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_6250.fits"
+    },
+    "input_20": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/cut.py"
+    },
+    "input_21": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig12/joint/phase_draws.npz"
+    },
+    "input_22": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig12/joint/tic52869343_figures.pdf"
+    },
+    "input_23": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig12/joint/tic52869343_figures.tex"
+    },
+    "input_24": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig12/phase.sh"
+    },
+    "input_25": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig12/rendering_environment.json"
+    },
+    "input_26": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/archive/coverage.json"
+    },
+    "input_27": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/beaming.py"
+    },
+    "input_28": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/checks.py"
+    },
+    "input_29": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/draw.py"
+    },
+    "input_3": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_6500.fits"
+    },
+    "input_30": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/from_fold.py"
+    },
+    "input_31": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/packet.py"
+    },
+    "input_32": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/fig3/sap.py"
+    },
+    "input_33": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/inspect_lc.py"
+    },
+    "input_34": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckm05_5000.fits"
+    },
+    "input_35": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckm05_5250.fits"
+    },
+    "input_36": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckm05_5500.fits"
+    },
+    "input_37": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckm05_5750.fits"
+    },
+    "input_38": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckp00_5000.fits"
+    },
+    "input_39": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckp00_5250.fits"
+    },
+    "input_4": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_6750.fits"
+    },
+    "input_40": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckp00_5500.fits"
+    },
+    "input_41": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/ckp00_5750.fits"
+    },
+    "input_42": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/epoch_rv_valid.csv"
+    },
+    "input_43": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/lightcurves/hlsp_qlp_tess_ffi_s0006-0000000052869343_tess_v01_llc.fits"
+    },
+    "input_44": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/lightcurves/hlsp_qlp_tess_ffi_s0007-0000000052869343_tess_v01_llc.fits"
+    },
+    "input_45": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/lightcurves/hlsp_qlp_tess_ffi_s0033-0000000052869343_tess_v01_llc.fits"
+    },
+    "input_46": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/lightcurves/hlsp_qlp_tess_ffi_s0034-0000000052869343_tess_v01_llc.fits"
+    },
+    "input_47": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/lightcurves/hlsp_qlp_tess_ffi_s0087-0000000052869343_tess_v01_llc.fits"
+    },
+    "input_48": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/nss_two_body_orbit.csv"
+    },
+    "input_49": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s108.zip"
+    },
+    "input_5": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_7000.fits"
+    },
+    "input_50": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s109.zip"
+    },
+    "input_51": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s110.zip"
+    },
+    "input_52": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s33.zip"
+    },
+    "input_53": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s34.zip"
+    },
+    "input_54": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s6.zip"
+    },
+    "input_55": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s7.zip"
+    },
+    "input_56": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/raw/s87.zip"
+    },
+    "input_57": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/sed.log"
+    },
+    "input_58": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "results/followup/tic52869343/sed.py"
+    },
+    "input_59": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/__init__.py"
+    },
+    "input_6": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckm05_7250.fits"
+    },
+    "input_60": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/common/__init__.py"
+    },
+    "input_61": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/common/archive.py"
+    },
+    "input_62": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/common/pulse_search.py"
+    },
+    "input_63": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/followup/__init__.py"
+    },
+    "input_64": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/followup/slb6_phasecheck/__init__.py"
+    },
+    "input_65": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/followup/slb6_phasecheck/core.py"
+    },
+    "input_66": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/followup/slb6_phasecheck/export_intrinsic.py"
+    },
+    "input_67": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "scripts/followup/slb6_phasecheck/inputs.py"
+    },
+    "input_7": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_6000.fits"
+    },
+    "input_8": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_6250.fits"
+    },
+    "input_9": {
+      "map": "/inputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/start.json",
+      "record_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+      "source": "data/raw/candidate_382044802_sed/ckp00_6500.fits"
+    },
+    "matched": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/matched.json"
+    },
+    "prediction": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/prediction.json"
+    },
+    "preview": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_prediction.png"
+    },
+    "provenance": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_provenance.json"
+    },
+    "qlp_estimates": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/qlp_amplitudes.csv"
+    },
+    "qlp_sectors": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/qlp_sectors.npz"
+    },
+    "qlp_tests": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/qlp_tests.json"
+    },
+    "report": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_figures_1-3.pdf"
+    },
+    "series": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/qlp_series.npz"
+    },
+    "summary": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/beaming_summary.csv"
+    },
+    "tex": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_figures_1-3.tex"
+    },
+    "theory": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_intrinsic_curve.csv"
+    },
+    "validation": {
+      "map": "/outputs",
+      "record": "mceg/trials/99414da4e0dc4c48815bb0831bd4c09b/finish.json",
+      "record_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+      "source": "results/followup/tic52869343/fig12/phase/fold_checks.json"
+    }
+  },
+  "regeneration": {
+    "command": "bash results/followup/tic52869343/fig12/phase.sh",
+    "requires": [
+      "input_1",
+      "input_2",
+      "input_3",
+      "input_4",
+      "input_5",
+      "input_6",
+      "input_7",
+      "input_8",
+      "input_9",
+      "input_10",
+      "input_11",
+      "input_12",
+      "input_13",
+      "input_14",
+      "input_15",
+      "input_16",
+      "input_17",
+      "input_18",
+      "input_19",
+      "input_20",
+      "input_21",
+      "input_22",
+      "input_23",
+      "input_24",
+      "input_25",
+      "input_26",
+      "input_27",
+      "input_28",
+      "input_29",
+      "input_30",
+      "input_31",
+      "input_32",
+      "input_33",
+      "input_34",
+      "input_35",
+      "input_36",
+      "input_37",
+      "input_38",
+      "input_39",
+      "input_40",
+      "input_41",
+      "input_42",
+      "input_43",
+      "input_44",
+      "input_45",
+      "input_46",
+      "input_47",
+      "input_48",
+      "input_49",
+      "input_50",
+      "input_51",
+      "input_52",
+      "input_53",
+      "input_54",
+      "input_55",
+      "input_56",
+      "input_57",
+      "input_58",
+      "input_59",
+      "input_60",
+      "input_61",
+      "input_62",
+      "input_63",
+      "input_64",
+      "input_65",
+      "input_66",
+      "input_67"
+    ]
+  },
+  "reviews": [],
+  "scope": "Figure 3 counterpart for TIC 52869343. Fixed beaming and ellipsoidal prediction compared with QLP SAP and aperture controls. Diagnostic amplitude fits do not update the joint posterior."
+}

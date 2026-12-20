@@ -22,7 +22,7 @@ have separate roles in the [evidence index](../README.md).
 
 From the repository root, install the reader once in an isolated environment.
 The [requirements](../requirements.txt) pin the implementation from
-[MCEG PR 44](https://github.com/HajimeKawahara/mceg/pull/44) including SymPy.
+[MCEG PR 52](https://github.com/HajimeKawahara/mceg/pull/52) with trial recording and the SymPy extra.
 
 ```bash
 python3.12 -m venv .venv-mceg

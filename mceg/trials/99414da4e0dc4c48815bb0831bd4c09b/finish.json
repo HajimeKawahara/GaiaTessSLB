@@ -1,0 +1,92 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:56:15.127682Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "beaming_prediction": {
+      "unit": "ppm",
+      "value": 666.8708500725938
+    },
+    "ellipsoidal_prediction": {
+      "unit": "ppm",
+      "value": 35.997159955936304
+    },
+    "fold_jackknife": {
+      "unit": "ppm",
+      "value": 310.7690421667768
+    },
+    "folded_beaming": {
+      "unit": "ppm",
+      "value": 334.823276763551
+    },
+    "full_orbit": {
+      "unit": "ppm",
+      "value": 387.86372558900854
+    },
+    "full_orbit_sd": {
+      "unit": "ppm",
+      "value": 257.6611364521105
+    },
+    "masked_aperture": {
+      "unit": "ppm",
+      "value": -17.94291641842469
+    },
+    "masked_aperture_sd": {
+      "unit": "ppm",
+      "value": 321.14677610124227
+    },
+    "masked_beaming": {
+      "unit": "ppm",
+      "value": 421.5295829757427
+    },
+    "masked_beaming_sd": {
+      "unit": "ppm",
+      "value": 256.37566677041497
+    },
+    "maximum_fold_error": {
+      "unit": "ppm",
+      "value": 4.547473508864641e-13
+    },
+    "phase_bins": {
+      "unit": "bins",
+      "value": 220.0
+    },
+    "sign_upper_tail": {
+      "unit": "1",
+      "value": 0.1875
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/fig12/phase/aperture_amplitudes.csv": "386a270727cb27908a604fd142c6f6d1b40f845e51ae2d1b702625a21a2fa1ca",
+    "results/followup/tic52869343/fig12/phase/aperture_sectors.npz": "ed37bb927e4df988f3788685b0c6f57c625327b5e3d8f495e70e66e754256d4a",
+    "results/followup/tic52869343/fig12/phase/aperture_tests.json": "0d46c724a41acaa604ffd14dfcda29d4e4c7e6451126055648192da77ad0e612",
+    "results/followup/tic52869343/fig12/phase/beaming_summary.csv": "e16897e3c50071feb31f7be181b0c5d04269c8244a16aa1f8678514e0adb58e1",
+    "results/followup/tic52869343/fig12/phase/fold_checks.json": "e106c698e3e60ddac9342c2a4f1ee8767d09af93e8bd0d233504b7e02c50595e",
+    "results/followup/tic52869343/fig12/phase/matched.json": "cf7b6f2bc8e2e23f814772f75ee470fa1442bfc8b2b6234602af28410e9665f4",
+    "results/followup/tic52869343/fig12/phase/prediction.json": "f60b15b669bd4ec5ae09c4dd63a75f1dec452efa3271f368d7c4ebe677531a96",
+    "results/followup/tic52869343/fig12/phase/qlp_amplitudes.csv": "7cfd5fccec60a1f2c449249a37ef1f1a182b65b072d488fe6488a3b4fc89d9a0",
+    "results/followup/tic52869343/fig12/phase/qlp_sectors.npz": "3abc55bad823644cb0d15ba3331705a4bfc4463edbae3cce7e277575a5f7aa1d",
+    "results/followup/tic52869343/fig12/phase/qlp_series.npz": "9031211347ea1a57947e55e0b5f285d22a2bb4d2e5348b04e03500689940f80e",
+    "results/followup/tic52869343/fig12/phase/qlp_tests.json": "dd5440680f47355efd393cb84f3aa3ab0ff84728e7a23418e041b6defc1202c3",
+    "results/followup/tic52869343/fig12/phase/tic52869343_figures_1-3.pdf": "a9831590ccdfbff338fab19774a1e1270eea4f52af6d9a20f150d8e3667bdc4c",
+    "results/followup/tic52869343/fig12/phase/tic52869343_figures_1-3.tex": "0288bf753e23d84f387b535d41505c90f226213ccb22b9361649f633fff3122c",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_aperture_fold.csv": "b26196e6f6c3f155c90f31b54bbdcd67acea203792a7be21ab973e31a04d668f",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_aperture_fold44.csv": "d6cb2b5595a15c7e22e77e5e2b0b429c8832436b588fa133bc219c1d0b41aef8",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_checks.pdf": "6aa430d9efd360394d042a55c399d050a45fff441988fc72edb46eab4b544110",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_data.json": "50a2f4c1b265d2cd54bc9e08906f8366a876446ba5d4aab38445a3e0d3fe0c18",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_fold.csv": "571e92d89b61ac3e058222bc141d6be7b19c3636b937c94037831e441ec76d9a",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_fold44.csv": "94f7fefd95578d52f987c75674c8095679ce08ab83d4adb2925101592a38a9ca",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_full_phase_provenance.json": "1735e0ddaa2eec6a957da7219b94620054e9f241d61f1ecbffc31a240e4b3579",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_intrinsic_curve.csv": "e72e49d9816485516c969ebf9bc3611a321885334b69f9b7666c2c4f0d66e995",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_prediction.pdf": "0a8b6db0ed84a91c1d5e72ba694e326dd79758ee1702e4dee9509cb77fb7bd47",
+    "results/followup/tic52869343/fig12/phase/tic52869343_phasecurve_prediction.png": "b5914f330448f4ad9b400bf5ea521da39e99501c633da5fd3cf5cbfcf2a6a58c"
+  },
+  "start_sha256": "b5811ac1506c2a51a64e6bd53706da040a573a7516d8e824ca341ae4ff18940a",
+  "summary": "Figure 3 uses all QLP SAP phases. The separate regression and sector sign tests preserve the RV phase. Aperture and matched-time comparisons quantify reduction sensitivity.",
+  "trial_id": "99414da4e0dc4c48815bb0831bd4c09b"
+}

@@ -1,0 +1,117 @@
+{
+  "sources": {
+    "scripts/tic63082902/ephem.py": {
+      "executed": "ad5051fcb49a92deebc09e95a42c5102a85932bfa9a249cb5770b7a42165ec10",
+      "reviewed": "24e7c1262afe054ae94e4dd7da0770c6a621d25e46e6c65728e283b1cdccb7d5",
+      "change": "Remove unused json import. No new archive requests.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/ephem.py.txt"
+    },
+    "scripts/tic63082902/joint_plot.py": {
+      "executed": "4f734288a13812ea4b01a14e024d662b78a77477e8995f20db736d0e221ddab3",
+      "reviewed": "79b8f807d82b6c95eb6f29c5134036ab1b50e930b5263c845d344676d8fc97cf",
+      "change": "Expose the existing prediction routine to accept DA draws in the observation coordinates. Check the original geometry figure unchanged.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/joint_plot.py.txt"
+    },
+    "scripts/tic63082902/pixels.py": {
+      "executed": "d75b5e2ae6c8bd6af58fbbe3df4ff70dd5c5a5139c4561237032c8efd02ac86b",
+      "reviewed": "1805c57bd51b04b2f1a98dd452674cf1037f4c3d13f2dc96e5a0baff4aba8d92",
+      "change": "Remove unused TIC constant import.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/pixels.py.txt"
+    },
+    "scripts/tic63082902/predict.py": {
+      "executed": "1532194e4c231af9654eedfaa754889d4047f22b1ea33fd8b2e89c63c9e4d0f7",
+      "reviewed": "91e28be868ce29cb2f72136a2d7f0f71c95a8fda990266a8581861ee04f8b995",
+      "change": "Remove unused centers import.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/predict.py.txt"
+    },
+    "scripts/tic63082902/radius.py": {
+      "executed": "92c7b9b69c4428c8dfa7be18f1f16aea9868740272226718850bd3f7f2fad99b",
+      "reviewed": "4669e8233b20d427bad998514bba648a8f0f7be8a5a9ac093489e1ef52cae892",
+      "change": "Rename the radius index.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/radius.py.txt"
+    },
+    "scripts/tic63082902/spectra.py": {
+      "executed": "c40f419f8503c92175e0119aff6a1da48030823e68709d9cb278e67233b6816b",
+      "reviewed": "a3e478b38c9f5ce8fe6003d688913416c8247289d16e99174f0fe46076870957",
+      "change": "Initialize the temperature grid from the first row, check each gravity row against it and reject empty grids explicitly.",
+      "archived": "mceg/evidence/20261220/tic63082902/trial_sources/spectra.py.txt"
+    }
+  },
+  "empty_grid_test": "passed",
+  "comparisons": {
+    "pixels": {
+      "replaced": [
+        "scripts/tic63082902/pixels.py"
+      ],
+      "outputs": {
+        "asteroid.json": "sha256",
+        "centroids.csv": "sha256",
+        "differences.npz": "sha256",
+        "field.json": "sha256",
+        "field.npz": "sha256",
+        "fig1.pdf": "sha256",
+        "fig1.png": "sha256",
+        "pixels.json": "sha256",
+        "secondary_positions.pdf": "sha256",
+        "secondary_positions.png": "sha256"
+      }
+    },
+    "joint": {
+      "replaced": [
+        "scripts/tic63082902/joint_plot.py",
+        "scripts/tic63082902/predict.py"
+      ],
+      "outputs": {
+        "bins.csv": "sha256",
+        "fig2.pdf": "identical raster at 160 dpi",
+        "fig2.png": "sha256",
+        "predictions.npz": "sha256",
+        "residuals.json": "sha256"
+      }
+    },
+    "phase": {
+      "replaced": [
+        "scripts/tic63082902/predict.py",
+        "scripts/tic63082902/spectra.py"
+      ],
+      "outputs": {
+        "fig3.pdf": "identical raster at 160 dpi",
+        "fig3.png": "sha256",
+        "periods.pdf": "identical raster at 160 dpi",
+        "periods.png": "sha256",
+        "phase.json": "sha256",
+        "phase.npz": "sha256",
+        "phase_bins.csv": "sha256",
+        "sectors.csv": "sha256"
+      }
+    },
+    "thermal": {
+      "replaced": [
+        "scripts/tic63082902/predict.py",
+        "scripts/tic63082902/spectra.py"
+      ],
+      "outputs": {
+        "colors.pdf": "identical raster at 160 dpi",
+        "colors.png": "sha256",
+        "consistency.json": "sha256",
+        "propagation.npz": "sha256",
+        "solutions.csv": "sha256",
+        "thermal.json": "sha256"
+      }
+    },
+    "radius": {
+      "replaced": [
+        "scripts/tic63082902/predict.py",
+        "scripts/tic63082902/radius.py"
+      ],
+      "outputs": {
+        "marginal.csv": "sha256",
+        "prior_checks.csv": "sha256",
+        "pulses.npz": "sha256",
+        "radius.pdf": "identical raster at 160 dpi",
+        "radius.png": "sha256",
+        "ratios.json": "sha256"
+      }
+    }
+  }
+}

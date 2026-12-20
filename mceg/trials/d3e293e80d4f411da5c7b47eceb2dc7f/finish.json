@@ -1,0 +1,65 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:12:45.872783Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "T2_median": {
+      "unit": "K",
+      "value": 23999.04607612267
+    },
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3912.387745689671
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.1086336766601725
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.003627796427735
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 5738.39887926604
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 3435.8866430546796
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 1.0361988541000438
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 1357.2215603703567
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298567291603163
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 0.6531667318768846
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/free/acceptance.csv": "c4d7b613e2b51a1c288b520c215a02b008b76faf278179a9b7291ab995a24b48",
+    "results/followup/tic63082902/free/chains.npz": "72a169d27fa488cecedd73cbf8bf351605b67e99f6f172e5a7cabd82dfda49f8",
+    "results/followup/tic63082902/free/diagnostics.json": "43f070660427d5ab30cf556efadd1768f08ce76b2ec8db0105aba1a3d40ad0b4",
+    "results/followup/tic63082902/free/model.json": "b24b20585cc51eeca0ce8bbe35689f65d03bde71801ba556aab47b35c11f6574",
+    "results/followup/tic63082902/free/physical.npz": "6f2ad58c0f3fb2f64e165f0fc61de31ad1b6eaca0bc6e1dea94aae480f98ddb1",
+    "results/followup/tic63082902/free/summary.csv": "fadb90a07b33a03778b199a504581a88634cef8b89ef603e482bb413f80921f3",
+    "results/followup/tic63082902/free/validation.json": "74e06680cfe6cf67e0beef3c1bbafa6c84e997c2fc9290aa375599a38c8e8821",
+    "results/followup/tic63082902/free/windows.csv": "b4f1568b8a74997ae176e1ef9303084c86dceacb646020c4e2f62ae5ea7e7f15"
+  },
+  "start_sha256": "98b7d944909c15c57ee6df2f5313136aa3dcd77211f2311e9647d17a5cd1a248",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. The lower radius is affected by the log g and temperature bounds. Ultraviolet data are held out.",
+  "trial_id": "d3e293e80d4f411da5c7b47eceb2dc7f"
+}

@@ -1,0 +1,41 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:15:43.241608Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "predicted_beaming": {
+      "unit": "ppm",
+      "value": 1023.55618
+    },
+    "predicted_ellipsoidal": {
+      "unit": "ppm",
+      "value": 33.57797
+    },
+    "sap_beaming_mean": {
+      "unit": "ppm",
+      "value": 953.37605
+    },
+    "sector_se": {
+      "unit": "ppm",
+      "value": 1284.09189
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/phase/fig3.pdf": "492654ccbc3647f4de794645b380957e4b5718dcb77a6c4da8251a1d01f6f161",
+    "results/followup/tic63082902/phase/fig3.png": "b6a73baeb2c15798e3024b83b7cd90ce583870ad4e9f658f860a8c3835467ea7",
+    "results/followup/tic63082902/phase/periods.pdf": "bd108f4d600979a70e128dde8f15f333ad4730d9bb66336ec9b4ebb0059f3bf0",
+    "results/followup/tic63082902/phase/periods.png": "39cdc027bc51c4bf1aaac5badca4659f739d72750450dba3fed8207133fab0bf",
+    "results/followup/tic63082902/phase/phase.json": "ed0008165e3d209a125940615e0554e07e7c7541a6f0572f378bded0967f33c5",
+    "results/followup/tic63082902/phase/phase.npz": "22965d855a636305c7c4831adba984f77798fc5a845568cd31a1562509274222",
+    "results/followup/tic63082902/phase/phase_bins.csv": "70d4a6f092f94054789d29e58df707a95877513d3e86edf2ec3c67dde50f2bb6",
+    "results/followup/tic63082902/phase/sectors.csv": "d49380fdc8a89db3b1f5bacd5d28d04457957e94e355b5f28cbf031e0bc97709"
+  },
+  "start_sha256": "402cf730b4885b4b7ca721541bc8a328c169eed4a00d5c8c5d89c4196bb516e6",
+  "summary": "Five-sector SAP is consistent with the expected sign and scale but sector variation precludes a detection. No update to the posterior. Fixed predictions and the fitted harmonic check regenerated identically.",
+  "trial_id": "7a047d57768b4744a51ac0d8a262fa00"
+}

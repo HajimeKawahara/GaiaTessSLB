@@ -1,0 +1,53 @@
+{
+  "command": "out=\"$PWD/results/followup/tic52869343/fig12/report_pdf\" && mkdir \"$out\" && cd mceg/evidence/20261220/tic52869343 && SOURCE_DATE_EPOCH=1797724800 TZ=UTC pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=\"$out\" tic52869343_report.tex",
+  "expected_outputs": [
+    "results/followup/tic52869343/fig12/report_pdf/tic52869343_report.pdf"
+  ],
+  "external_inputs": {},
+  "format": "mceg-trial-start-v1",
+  "inputs": {
+    "mceg/evidence/20261219/tic52869343/README.md": "fa407b89c988cbbada446f29655004746bb2a76bac1778276a2223be75b8f4e0",
+    "mceg/evidence/20261219/tic52869343/multiwavelength.md": "75a29aa1bd281d154232a4550287064cdb5a81711b03c8e4a1d66742f5e50762",
+    "mceg/evidence/20261220/tic52869343/figures.yaml": "9be18fb3e7165238abf97b4f9961420eef57e80997a1ee224baa1f026e1f1a0a",
+    "mceg/evidence/20261220/tic52869343/joint/amplitudes.csv": "4c4fd33139ea37879b59691f10063ca7098bfcc5cf429a86c0066a55fbe02247",
+    "mceg/evidence/20261220/tic52869343/joint/analysis.json": "598cc97a66cc052de6c6dd5eb1f7f3540ea3bc54eb856bcda099355a2afabcfe",
+    "mceg/evidence/20261220/tic52869343/joint/display_checks.json": "0e5ed5cf5cbfc78e1bbf46410200a2b192e1a0c69b377d41926967f6c8fa42fb",
+    "mceg/evidence/20261220/tic52869343/joint/posterior_summary.csv": "6e1963049bb0913228ee97a74cf652118d06708039f3041467dc9bb86890a129",
+    "mceg/evidence/20261220/tic52869343/joint/tic52869343_joint_fit_orbit_inset.pdf": "004451827516ec180e87b14a0bc208e0e736f9dd3cf2f3850fabf28f74dc8d71",
+    "mceg/evidence/20261220/tic52869343/nuts/definition.json": "c4774666c0a16a3c86f09c9e6c074a573688e706974431cd521f8241c54f7519",
+    "mceg/evidence/20261220/tic52869343/nuts/nuts_gpu_summary.json": "cd9cab12359a5274a21d8ddfaf7204c5c00cddc6e9b07b4db8509d01b3c8f1ba",
+    "mceg/evidence/20261220/tic52869343/phase/aperture_tests.json": "0d46c724a41acaa604ffd14dfcda29d4e4c7e6451126055648192da77ad0e612",
+    "mceg/evidence/20261220/tic52869343/phase/fold_checks.json": "e106c698e3e60ddac9342c2a4f1ee8767d09af93e8bd0d233504b7e02c50595e",
+    "mceg/evidence/20261220/tic52869343/phase/matched.json": "cf7b6f2bc8e2e23f814772f75ee470fa1442bfc8b2b6234602af28410e9665f4",
+    "mceg/evidence/20261220/tic52869343/phase/prediction.json": "f60b15b669bd4ec5ae09c4dd63a75f1dec452efa3271f368d7c4ebe677531a96",
+    "mceg/evidence/20261220/tic52869343/phase/qlp_tests.json": "dd5440680f47355efd393cb84f3aa3ab0ff84728e7a23418e041b6defc1202c3",
+    "mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_checks.pdf": "6aa430d9efd360394d042a55c399d050a45fff441988fc72edb46eab4b544110",
+    "mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_full_phase_data.json": "50a2f4c1b265d2cd54bc9e08906f8366a876446ba5d4aab38445a3e0d3fe0c18",
+    "mceg/evidence/20261220/tic52869343/phase/tic52869343_phasecurve_prediction.pdf": "0a8b6db0ed84a91c1d5e72ba694e326dd79758ee1702e4dee9509cb77fb7bd47",
+    "mceg/evidence/20261220/tic52869343/pixels/field.json": "ed65785add4e51caf8477755e55f5c10928a882a4d80c81687fd66cd4d663415",
+    "mceg/evidence/20261220/tic52869343/pixels/summary.json": "2af5e164fdbd590b8bd779afbb5ec75decacee46a68eb8e4ccace54d1fbe644e",
+    "mceg/evidence/20261220/tic52869343/pixels/tic52869343_centroid_offsets.pdf": "cf0f54bc4b5fb54acd6ebf2dae9a103797867004bb97916f3aa36367813090fc",
+    "mceg/evidence/20261220/tic52869343/tic52869343_report.tex": "d8bed694106a6f2ccc2dc7f1292b00df2ffb601b28c5ef19332c58ca0da350f0",
+    "mceg/requirements.txt": "49b314c15eb1e7720dcf669861a1d64388bbe12a65f8ada6d3f4d536589d843d",
+    "results/followup/tic52869343/fig12/nuts/nuts_gpu_samples.npz": "eb1463bba721ac6680a883edb1cb4a2972c4edb7ed3de9dfbbf104ad0163fade",
+    "results/followup/tic52869343/fig12/rendering_environment.json": "680e00b831e73d14452d81efae243746ed1aefbd4366180455eac0bf54d79a7c"
+  },
+  "parent": {
+    "finish_sha256": "3037d146eb29e04e9255ec6692977a97a90ac83a3dcb00791219e0cfdb06a2b2",
+    "trial_id": "99414da4e0dc4c48815bb0831bd4c09b"
+  },
+  "revision": "45cd96f2c55f43f2cc24d579095963c4d591d149",
+  "scope": "English report for TIC 52869343 with the three candidate figures, the aperture comparison and a table of joint DA posterior estimates. Existing model, data and candidate decision unchanged.",
+  "settings": {
+    "estimates": "35 marginal distributions with percentiles 16, 50 and 84. Compute the distance and all noise scales draw by draw from the 4 by 2000 NUTS samples. Convert flux ratios to ppm and third light to percent.",
+    "format": "Three A4 pages. Use the verified vector figure PDFs as supplied.",
+    "interpretation": "Local hydrogen-atmosphere WD model. Keep signed amplitude fits separate from conditional model predictions. No claim of a secure eclipse or of beaming detected in SAP.",
+    "reference": "Kawahara et al. (2026), Figures 1 to 3 and Table 1. https://arxiv.org/abs/2612.16695",
+    "source_id": "5583084926455785728",
+    "tic": "52869343",
+    "verification": "Check all 105 printed percentiles against the saved fit and derived summaries. Check quoted amplitudes, embedding, page count and reproducibility."
+  },
+  "started_at": "2026-12-20T03:34:26.071411Z",
+  "study": "gaiatessslb.tic52869343",
+  "trial_id": "1da7d460d52347609a083136b129022b"
+}

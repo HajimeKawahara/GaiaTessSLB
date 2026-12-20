@@ -1,0 +1,184 @@
+{
+  "fit": {
+    "python": "3.12.2",
+    "distributions": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "astropy": "7.0.1",
+      "matplotlib": "3.10.1",
+      "numba": "0.61.0",
+      "llvmlite": "0.44.0",
+      "pandas": "2.2.3",
+      "arviz": "0.21.0",
+      "jax": "0.10.0",
+      "jaxlib": "0.10.0",
+      "jaxoplanet": "0.2.0",
+      "numpyro": "0.21.0",
+      "equinox": "0.13.8"
+    }
+  },
+  "pixel": {
+    "python": "3.12.2",
+    "distributions": {
+      "numpy": "2.1.0",
+      "scipy": "1.17.1",
+      "astropy": "7.0.1",
+      "matplotlib": "3.10.1",
+      "TESS_PRF": "0.1.3"
+    }
+  },
+  "recovery": {
+    "measurements": {
+      "staged_inputs": 86,
+      "reproduced": [
+        {
+          "file": "rv_literature.csv",
+          "check": "sha256"
+        },
+        {
+          "file": "s1751.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "s44.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "s45.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "s46.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "s71.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "s72.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "sectors.json",
+          "check": "sha256"
+        }
+      ]
+    },
+    "pixels": {
+      "staged_inputs": 69,
+      "reproduced": [
+        {
+          "file": "asteroid.json",
+          "check": "sha256"
+        },
+        {
+          "file": "centroids.csv",
+          "check": "sha256"
+        },
+        {
+          "file": "differences.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "field.json",
+          "check": "sha256"
+        },
+        {
+          "file": "field.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "fig1.pdf",
+          "check": "sha256"
+        },
+        {
+          "file": "fig1.png",
+          "check": "sha256"
+        },
+        {
+          "file": "pixels.json",
+          "check": "sha256"
+        },
+        {
+          "file": "secondary_positions.pdf",
+          "check": "sha256"
+        },
+        {
+          "file": "secondary_positions.png",
+          "check": "sha256"
+        }
+      ]
+    },
+    "joint": {
+      "staged_inputs": 81,
+      "reproduced": [
+        {
+          "file": "bins.csv",
+          "check": "sha256"
+        },
+        {
+          "file": "fig2.pdf",
+          "check": "identical raster at 160 dpi"
+        },
+        {
+          "file": "fig2.png",
+          "check": "sha256"
+        },
+        {
+          "file": "predictions.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "residuals.json",
+          "check": "sha256"
+        }
+      ]
+    },
+    "phase": {
+      "staged_inputs": 96,
+      "reproduced": [
+        {
+          "file": "fig3.pdf",
+          "check": "identical raster at 160 dpi"
+        },
+        {
+          "file": "fig3.png",
+          "check": "sha256"
+        },
+        {
+          "file": "periods.pdf",
+          "check": "identical raster at 160 dpi"
+        },
+        {
+          "file": "periods.png",
+          "check": "sha256"
+        },
+        {
+          "file": "phase.json",
+          "check": "sha256"
+        },
+        {
+          "file": "phase.npz",
+          "check": "sha256"
+        },
+        {
+          "file": "phase_bins.csv",
+          "check": "sha256"
+        },
+        {
+          "file": "sectors.csv",
+          "check": "sha256"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "fits": 13,
+    "draws": 800000,
+    "columns": 817,
+    "max_rhat": 1.005698499063401,
+    "min_bulk": 2944.101579796257,
+    "min_tail": 1680.0896512704007
+  }
+}

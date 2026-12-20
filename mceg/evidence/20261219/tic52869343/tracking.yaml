@@ -1,0 +1,15 @@
+format: mceg-tracking-v1
+milestone: TIC 52869343 multiwavelength follow-up and external comparison on 2026-12-19 UTC
+adoption_roots:
+- mceg/evidence/20261219/tic52869343/adoptions
+models:
+  tic52869343_followup:
+    state: incomplete
+    reason: >-
+      The two reductions share all TESS frames. Independent localization and the companion
+      type remain open. The UV footprint gives no temperature limit. The mass boundary,
+      alternative modes, exposure integration and sampler convergence still need review.
+    next_review: >-
+      Revisit after a new resolved primary event, calibrated far-UV photometry or a
+      secondary eclipse constraint. Before adoption, review the high-mass tracks, repeat
+      the joint fit over alternative modes and check numerical convergence.

@@ -1,0 +1,61 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:15:34.015692Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3923.378617991442
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.138950234512543
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.0048655865635232
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 3864.206875633946
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 2080.3850847690437
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 1.598039420397472
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 989.2811421341767
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298567012160982
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 1.488264045356051
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/large/acceptance.csv": "74da0d149b352daa7f7831beaf5615575edd2f21d59d70fd851a299e1e117b9f",
+    "results/followup/tic63082902/large/chains.npz": "8eb83d09326cd97ff1e5dbd0f58de3245fbfb9b6958eb55b523b709cf7bde114",
+    "results/followup/tic63082902/large/diagnostics.json": "cb7a383247e4d2820139b80bee29a6ca7bb188b8272213cfe45f8ee01779d7f7",
+    "results/followup/tic63082902/large/model.json": "3806f9c015e488b212ebf2485363f438631aa3f541bcf06dc447c8d88511d9fe",
+    "results/followup/tic63082902/large/physical.npz": "eeb78d94b45eb10028fbdd58b9e07a49f555764913e1b77da20e10fc82456f67",
+    "results/followup/tic63082902/large/summary.csv": "226eba73a43644a9489828fced17c9abd2991b821e1fa51bc7342048316a840d",
+    "results/followup/tic63082902/large/validation.json": "f0365900f6847134a43c5e9f6eb6e7dddae705e9f628a50c3df74105c45a3b27",
+    "results/followup/tic63082902/large/windows.csv": "b4f1568b8a74997ae176e1ef9303084c86dceacb646020c4e2f62ae5ea7e7f15"
+  },
+  "start_sha256": "70fe135199d6fc760bf60558f2348bb8ff0d1b30a37b824654c159d86c368c1a",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. A deliberately large prior radius reduces the primary pulse. For comparison only, the prior is not independent evidence.",
+  "trial_id": "e9276521605b4d1e8d3a2f73b90e50fe"
+}

@@ -37,8 +37,15 @@ class AdoptedModels(unittest.TestCase):
             for p in Path("mceg/contracts").rglob("*")
             if p.suffix.lower() in {".yaml", ".yml", ".json"}
         }
-        # Independent imaging, radio and SED work has a separate scope.
+        # Keep both candidate inventories separate from the two manuscript fits.
         other = {"mceg/contracts/tic382044802_followup.yaml"}
+        for date, tic in (("20261219", "52869343"), ("20261220", "63082902")):
+            candidate = Inventory.model_validate(
+                read_document(f"mceg/evidence/{date}/tic{tic}/models.yaml")
+            )
+            self.assertEqual(set(candidate.contract_roots), {f"mceg/contracts/tic{tic}_followup.yaml"})
+            other.update(candidate.contract_roots)
+        self.assertEqual(contracts - set(self.inventory.contract_roots), other)
         self.assertEqual(contracts - other, set(self.inventory.contract_roots))
 
     def test_every_retained_fit_is_accounted_for(self):

@@ -1,0 +1,57 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:14:07.985029Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3909.3750102448457
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.0815239328322108
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.005698499063401
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 2944.101579796257
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 1716.7085258389798
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 2.6643768356943482
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298568414415083
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 1.4062919957883528
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/no_pulse/acceptance.csv": "0647a9618f49a15167dcc81d9c3f315d0dcded5a934d7b6d2fea2c0ccdc89e4b",
+    "results/followup/tic63082902/no_pulse/chains.npz": "f0971e004d568c6222eb4cfdaeda28b1d42689ee7d4274a730f90ddb51a5d95b",
+    "results/followup/tic63082902/no_pulse/diagnostics.json": "6856514242540a385d6637c6b4d11085d632d3ad270e7937f90019c74398235d",
+    "results/followup/tic63082902/no_pulse/model.json": "cb597d48b3b7b404ebf93427649a14e784b45641bb757281197fe16b50fcc3e5",
+    "results/followup/tic63082902/no_pulse/physical.npz": "cda3d5bea24dc5a480389878cc7ff11d8da294e9b7b454b27d78bdea78fed0be",
+    "results/followup/tic63082902/no_pulse/summary.csv": "c76e0bd2444ba5fad1bab4c2ac9002615ce1bafb3499d2328329dbcf40257564",
+    "results/followup/tic63082902/no_pulse/validation.json": "cadad0900eef32d2c906f5a51fc08c22c56c15006e68291085752c8da43f0c98",
+    "results/followup/tic63082902/no_pulse/windows.csv": "b4f1568b8a74997ae176e1ef9303084c86dceacb646020c4e2f62ae5ea7e7f15"
+  },
+  "start_sha256": "b4add11609b3330acd9c2d206d22ba1e574d4ee20f9ed601648a930e7bcea6b8",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. The primary windows have no pulse. The secondary event and RVs still predict the foreground passage. Shared noise may be inflated.",
+  "trial_id": "8a0f841745fc41d9b7571b301f5370d1"
+}

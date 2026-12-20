@@ -1,0 +1,31 @@
+% Compile twice with pdfLaTeX here. Keep the three audited pages and both
+% radius plots in their original locations. MCEG inputs are listed in trials.csv
+% under comparison, radius, closure, thermal, koester and signal.
+\RequirePackage{etoolbox}
+\AtBeginDocument{%
+  \let\reportpage\startpage
+  \renewcommand{\startpage}[2]{%
+    \let\startpage\reportpage
+    \reportpage{TIC 63082902, a candidate self-lensing binary}{#2}}%
+  \patchcmd{\finishpage}{\enspace3}{\enspace4}{}{\errmessage{Check the report footer}}}
+\AtEndDocument{%
+  \newpage
+  \startpage{How large is the white dwarf?}{radius}
+  At fixed mass, a larger white dwarf blocks more starlight and weakens the lensing pulse.\par
+  \slot{4}
+  \sectionline{FIGURE 4}{How the radius affects the pulse}
+  \centerline{\includegraphics[width=.94\linewidth]{radius/radius.pdf}}
+  \vspace{1.6mm}
+  \legendtext{Fitting size and brightness separately gives 95\% upper limits of $0.94\,\earth$ (PRF) and $1.22\,\earth$ (pipeline) under a uniform radius prior.
+  Green shows the radius inferred from the eclipse and far-UV flux. Magenta marks the published spectral energy distribution (SED) estimate.}
+  \slot{4}
+  \sectionline{FIGURE 5}{Comparison with the white dwarf mass--radius relation}
+  \centerline{\includegraphics[width=.94\linewidth]{closure/mass_radius.pdf}}
+  \vspace{1.6mm}
+  \legendtext{Blue contours show the fit to TESS, radial velocities and astrometry. Green and orange add Gaia XP and GALEX far-UV data. Contours enclose 68\% and 95\% of each posterior.
+  Replacing the K star's radius prior with its spectroscopic gravity constraint lowers the median $R_2/R_{\rm th}$ from 1.43 to 1.25.}
+  \slot{3}
+  \subhead{Eclipse check}\quad
+  At the published SED parameters ($1.54\,\earth$, $10{,}900$~K, $1.08\,M_\odot$), a Koester DA model predicts an undiluted eclipse of \textbf{7,892 ppm}, about twice the measured $3{,}893\pm214$~ppm.\par
+  \finishpage{Published SED parameters from \motherway, Table 2.\quad \href{https://www.astro.umontreal.ca/~bergeron/CoolingModels/}{Montr\'eal cooling models}\quad \href{https://svo2.cab.inta-csic.es/theory/newov2/index.php?models=koester2}{Koester atmospheres}}}
+\input{tic63082902_report.tex}

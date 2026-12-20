@@ -1,0 +1,33 @@
+inventory_version: '0.1'
+scope: Frozen command, settings and input hashes in the three trial starts for TIC 52869343. The local object store
+  supplies the code and data. The manuscript source inventory is separate.
+source_roots:
+- mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json
+- mceg/trials/b88c50541502430b865c14dfa2e53611/start.json
+- mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json
+contract_roots:
+- mceg/contracts/tic52869343_followup.yaml
+files:
+  mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json:
+    sha256: 4f7f116cfaec28988ede99ae439aca13188b11cc478e1a2fd0030b5dcbe1579b
+    role: model
+    note: Dark-to-DA likelihood weights, native cutoff, extra radius cell and fixed-temperature relativistic tracks.
+  mceg/trials/b88c50541502430b865c14dfa2e53611/start.json:
+    sha256: 36584aace602ff6d65f6b192dc203edf9b44d6cdc53e1de56ff9cac7a34147bc
+    role: model
+    note: Archive inputs, UV forecasts, Gaia epoch and control checks, IR, X-ray, radio, pixel and timing tests.
+  mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json:
+    sha256: bb5f1dd2baadcd3f2040431d456695912caa1c5cdba9200da0a8b52b06c3885e
+    role: model
+    note: External release, matched TESS pixels, AMRF, pulse shapes and conditional simulations.
+models:
+- id: tic52869343_followup
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Local Selection 2 reconstruction at G = 13–14, saved
+    joint draws and three exploratory follow-up trials through 2026-12-19 UTC.
+  bindings:
+  - path: mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json
+  - path: mceg/trials/b88c50541502430b865c14dfa2e53611/start.json
+  - path: mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json
+  contracts:
+  - path: mceg/contracts/tic52869343_followup.yaml
+    model_id: gaiatessslb.tic52869343.followup

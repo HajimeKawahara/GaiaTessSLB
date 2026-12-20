@@ -1,0 +1,57 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T03:30:54.804210Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "bins": {
+      "unit": "bins",
+      "value": 2760.0
+    },
+    "common_PRF": {
+      "unit": "Earth radii",
+      "value": 1.035435600662703
+    },
+    "common_pipeline": {
+      "unit": "Earth radii",
+      "value": 1.0096466828232709
+    },
+    "difference": {
+      "unit": "ppm",
+      "value": 276.9172606321756
+    },
+    "max_khat": {
+      "unit": "1",
+      "value": 0.2668513058130238
+    },
+    "native": {
+      "unit": "frames",
+      "value": 5107.0
+    },
+    "p95_PRF": {
+      "unit": "Earth radii",
+      "value": 0.8994350768408458
+    },
+    "p95_pipeline": {
+      "unit": "Earth radii",
+      "value": 1.2183052692383385
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/paired/checks.json": "ad35838b03a6b10d4ffcee5cf0eb2c6cfd5ab3b617d6c3d5db4e2d564bc7bb88",
+    "results/followup/tic63082902/paired/controls.csv": "ed33b75bfdb976d5d7d768c1862254b0e7e09ffeb3aa99675b103e753bb6d9f4",
+    "results/followup/tic63082902/paired/estimates.csv": "e72634b03d7730297ad4a33aea0bbec2c5f09e45cc94d7024945da383c966580",
+    "results/followup/tic63082902/paired/individual.csv": "df808c3f227c7a4a39213c3be3e65ca4d070f149355d0a498301882e9742da10",
+    "results/followup/tic63082902/paired/matched_windows.csv": "463cfecb4fe478d2b961237e83a2dbfced763294bd89911d1477af44846a72e3",
+    "results/followup/tic63082902/paired/paired.pdf": "aab8775cd4e40b2d711c57a9c1f39c519b12ff289e88ada19edf7e008f828c05",
+    "results/followup/tic63082902/paired/paired.png": "bcf1370f2794b8a48b083ab5949fec05fe258c021563073bfe3afc67b506da82",
+    "results/followup/tic63082902/paired/sensitivity.csv": "d06788fba5710d18841405a4518697d5bb7f6f13ddbcaf436a1f522e4e4151e7"
+  },
+  "start_sha256": "0bfcd470ea3d9e85ff81c1b26e4cb48cbb559768126751f3dd621f9bcd608e10",
+  "summary": "All 5107 exposures matched. The PRF limit remains tighter at identical coverage. The 138 overlapping shifts have 5 to 7 events each. Report no global significance. Ordinary weights determine the limits. ArviZ warned of an internal exponential overflow in its auxiliary Pareto fit. With stable softmax, all six k values agreed within 1e-8. Direct step quantiles differed by less than 0.00003 Earth radii.",
+  "trial_id": "77eb0adbb7cf4da8af3f47bf43eef0eb"
+}

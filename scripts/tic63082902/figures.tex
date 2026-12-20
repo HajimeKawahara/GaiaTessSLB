@@ -1,0 +1,32 @@
+\documentclass[10pt,a4paper,dvipdfmx]{ujarticle}
+\newcommand{\doctag}{FIGURES 1--3}
+\input{scripts/tic63082902/layout.tex}
+\begin{document}
+\hdr{01}{Where is the brightening?}
+\chart{pixels/fig1.pdf}
+\textbf{Figure 1.} The 2MASS $J$ mosaic is centered on the proper-motion-corrected target. North is up and east is right. The dashed square spans $70''$. Outlined symbols mark the difference-image PRF positions for eight foreground events relative to the masked sector means. The small symbols show 67 injections per event. The common position is $1.29''$ from the target, inside the $5.67''$ empirical 68th percentile. The displaced S46 event is retained. Another S46 passage coincides with asteroid (71543) and is excluded.
+\emphline{The 11 secondary eclipses give a common offset of $0.52''$. The recovered 68th percentile is $1.49''$ in 737 injections grouped into 67 stacks. Both signals are consistent with the target. Unresolved contamination remains possible.}
+\vfill
+\hdr{02}{The pulse, the eclipse and the orbit}
+\chart{joint/fig2.pdf}
+\textbf{Figure 2.} The joint fit treats the opaque radius, TESS eclipse depth and Gaia $G$ light fraction as independent parameters. Panels a and b show 10-minute data after removal of conditional quadratic baselines and 20-minute display bins. Correlated residuals remain. Blue curves show posterior medians. Orange and magenta isolate lensing and occultation. Panel c shows along-scan positions grouped into 77 Gaia visits. The inset anchors the cross-scan coordinates to the orbit. Panel d includes all 33 Gaia, three APOGEE and 15 NEID velocities with separate zero points. The RV residuals are divided by the jitter-adjusted uncertainties.
+\newpage
+\hdr{03}{The full orbit}
+\chart[.99]{phase/fig3.pdf}
+\textbf{Figure 3.} TESS-SPOC SAP (S44--46) and QLP SAP (S71--72) after linear detrending by sector. The 220 phase bins weight sectors equally and require at least three sectors. Both conjunctions remain in the fold. The fixed 256-draw prediction includes Doppler beaming and the leading ellipsoidal term. The curve omits the pulse and eclipse and serves as a qualitative check. The predicted semi-amplitudes are 1,024 and 34 ppm. Sector variation prevents a secure detection of either term.
+\vfill
+{\sffamily\large\bfseries\color{blue} What the pulse says about the white dwarf\par}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Quantity & Joint orbit and PRF extraction & Interpretation\\
+\midrule
+Orbital period & $10.298567\pm0.000015$ d & Keplerian orbit with light time\\
+Companion mass & $1.106^{+0.052}_{-0.054}\,\MS$ & K-star prior included\\
+Pulse and eclipse & $+1399^{+199}_{-177}$ and $-3924^{+197}_{-194}$ ppm & 600 s peak and full eclipse\\
+Opaque radius & $<0.94\,\RE$ (95\%) & Uniform in radius, 0.05--2.8 $\RE$\\
+Alternative extraction & $<1.22\,\RE$ (95\%) & Shared exposures\\
+\bottomrule
+\end{tabular*}
+\emphline{A separate fit ties the emitting and opaque radii, uses the Gaia XP total optical flux and assigns the GALEX far-UV flux to a single hydrogen-atmosphere WD. It gives $1.045\pm0.039\,\RE$ at $11\,329^{+97}_{-99}$ K. This is above the thick-H track at the inferred mass and below the published SED radius of $1.54\pm0.07\,\RE$. The near-UV flux and strong foreground pulse remain open tests.}
+\explain{Figure sequence after \linkpaper. Ground-based RVs and published comparison from \linkmw. The eight TESS pulses also appear in \linksky. All analyses here are exploratory for this system.}
+\end{document}

@@ -1,0 +1,83 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-19T15:26:23.664756Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "AMRF_check": {
+      "unit": "1",
+      "value": 0.7590213488207533
+    },
+    "archived_p_tr": {
+      "unit": "1",
+      "value": 0.00021670591785884387
+    },
+    "gaussian_tail_fixed_joint": {
+      "unit": "1",
+      "value": 0.04217529296875
+    },
+    "limb_minus_gaussian_gaia": {
+      "unit": "1",
+      "value": 2.12790917
+    },
+    "limb_minus_gaussian_joint": {
+      "unit": "1",
+      "value": 2.35926349
+    },
+    "limb_minus_gaussian_pre2026": {
+      "unit": "1",
+      "value": -0.29508753
+    },
+    "limb_minus_gaussian_published": {
+      "unit": "1",
+      "value": 1.9653291
+    },
+    "limb_minus_gaussian_search": {
+      "unit": "1",
+      "value": 2.62630844
+    },
+    "max_window_loglike_difference": {
+      "unit": "1",
+      "value": 5.115907697472721e-12
+    },
+    "overlapping_posterior_intervals": {
+      "unit": "cycles",
+      "value": 12.0
+    },
+    "profile_published_gaia_ppm": {
+      "unit": "ppm",
+      "value": 904.8103050064288
+    },
+    "profile_published_refined_ppm": {
+      "unit": "ppm",
+      "value": 1188.1053655080045
+    },
+    "published_refined_quad_ppm": {
+      "unit": "ppm",
+      "value": 1290.2624041092417
+    },
+    "shared_frames": {
+      "unit": "cadences",
+      "value": 53375.0
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/aux/comparison/comparison.csv": "21bc467f9980d73023d0ba00826cc9d5acf5dd5f88e4d0721bd9fba48add5bbf",
+    "results/followup/tic52869343/aux/comparison/comparison.json": "c18ece7f5e5613682df690b6120638a581bd9cb5ad4d259d22848ff2fb420d81",
+    "results/followup/tic52869343/aux/comparison/comparison.pdf": "e34e81ddeaff9d601a5704d742b4480446d4e2ba2bfed4929c66099874d3b30a",
+    "results/followup/tic52869343/aux/comparison/forecast_comparison.csv": "9742e84c930825da2f1948eb32682227bdfcfa3b0b1ee136a2e99233fb0e4f2d",
+    "results/followup/tic52869343/aux/comparison/paired.csv": "63a6948eb3b8dc609072dbfc4929ea3bfa697b9e2c9f6fc8594b488c1e6aac6c",
+    "results/followup/tic52869343/aux/comparison/release.json": "1bfd5e5757b636b9bdd38b15bd82e94da2fcf56fb671c57566404e9f654e629a",
+    "results/followup/tic52869343/aux/comparison/shape.csv": "7ddeb083df580925298f78610ae7b60b76c3456a087e0bf927b9e3dbc200a88d",
+    "results/followup/tic52869343/aux/comparison/shape.json": "cbd9293a8de364214a40e6dc2eab85c1c27cc28e516be4312eea4e47897f2f07",
+    "results/followup/tic52869343/aux/comparison/shape_check.json": "5c208a4184c8a7665691e9fc70e811f64ad7caae566bda47acb304a7185cad0d",
+    "results/followup/tic52869343/aux/comparison/shape_folds.csv": "810ad4569bfb6aa3c6adc478be7b2f74a7e26e2e52da62b39c0d40b20270527f"
+  },
+  "start_sha256": "bb5f1dd2baadcd3f2040431d456695912caa1c5cdba9200da0a8b52b06c3885e",
+  "summary": "The public release reports this same candidate and uses the same TESS cadences. The repeated brightening survives alternate extraction. Pulse shape preference depends on timing. The archived GAMS entry disfavors ordinary stars, with compact companion identity unresolved.",
+  "trial_id": "4e4782ea6fbb49229b21b1daf8bc43b2"
+}

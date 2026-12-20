@@ -1,0 +1,56 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:50:25.004857Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "depth_hits": {
+      "unit": "transitions",
+      "value": 0.0
+    },
+    "divergences": {
+      "unit": "transitions",
+      "value": 0.0
+    },
+    "max_rank_rhat": {
+      "unit": "1",
+      "value": 1.0026370726271254
+    },
+    "mean_steps": {
+      "unit": "steps",
+      "value": 124.172
+    },
+    "min_bulk_ess": {
+      "unit": "draws",
+      "value": 2837.3967051499635
+    },
+    "min_ebfmi": {
+      "unit": "1",
+      "value": 0.830180442598378
+    },
+    "min_tail_ess": {
+      "unit": "draws",
+      "value": 1224.6561725637068
+    },
+    "retained_per_chain": {
+      "unit": "draws",
+      "value": 2000.0
+    },
+    "seconds": {
+      "unit": "s",
+      "value": 14555.613697007298
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/fig12/nuts/definition.json": "c4774666c0a16a3c86f09c9e6c074a573688e706974431cd521f8241c54f7519",
+    "results/followup/tic52869343/fig12/nuts/nuts_gpu_samples.npz": "eb1463bba721ac6680a883edb1cb4a2972c4edb7ed3de9dfbbf104ad0163fade",
+    "results/followup/tic52869343/fig12/nuts/nuts_gpu_summary.json": "cd9cab12359a5274a21d8ddfaf7204c5c00cddc6e9b07b4db8509d01b3c8f1ba"
+  },
+  "start_sha256": "4d788f6830be45ca1622f8f2807b906f4164a9b3b6a9b1a8f8a2466a69028ffc",
+  "summary": "The local DA posterior passes two successive checkpoints. The likelihood, grid limits, selected mode and exposure operator remain conditional assumptions.",
+  "trial_id": "a58930efd629413982458715f1ee417b"
+}

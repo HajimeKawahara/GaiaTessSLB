@@ -1,0 +1,43 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:33:17.383827Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "fuv_nuv_radius": {
+      "unit": "Earth radii",
+      "value": 1.95211
+    },
+    "fuv_tess_radius": {
+      "unit": "Earth radii",
+      "value": 1.05176
+    },
+    "fuv_tess_temperature": {
+      "unit": "K",
+      "value": 11313.23
+    },
+    "nuv_unassigned": {
+      "unit": "microJy",
+      "value": 102.5668
+    },
+    "photon_check": {
+      "unit": "1",
+      "value": 1.1102230246e-15
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/thermal/colors.pdf": "ed4d9b9957ea8bb6c58530a113ff17add48c25d0be95089a04c7fbeb4dc6b2dc",
+    "results/followup/tic63082902/thermal/colors.png": "1f65db2b058aab894d22f816b762d30ddc3f480d870cde30fac1c75054eed1a3",
+    "results/followup/tic63082902/thermal/consistency.json": "19ee0f20bc44c64da08fbd649fbcd58718bebc5f30608c4b41848f107d47cf3c",
+    "results/followup/tic63082902/thermal/propagation.npz": "33c89d4cd31e8d8e3da906e20fb26ea7c2120f82e9b40db57505bcb01f56c7e6",
+    "results/followup/tic63082902/thermal/solutions.csv": "b207525c7056fc1cf0383df85a456603167e86fc0d82dd78e763d2ab24912eee",
+    "results/followup/tic63082902/thermal/thermal.json": "138d42831410d436e421d5fcc4d4a4de92d902097bea7d11d0d2e1df707937f2"
+  },
+  "start_sha256": "af9a075341536b29a3981dca6869239a1bd69132ed94f0479f23dc92e029b672",
+  "summary": "FUV plus TESS yields an emitting radius near 1.05 Earth but underpredicts the observed NUV. A single smooth DA spectrum cannot explain the nominal colors and the standard track at once. These are propagated, conditional band solutions. One FUV + g draw falls outside the solved domain.",
+  "trial_id": "ce023802c49347a9a7d483916e01a5cd"
+}

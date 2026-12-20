@@ -1,0 +1,69 @@
+{
+  "study": "gaiatessslb.tic52869343",
+  "date_utc": "2026-12-19",
+  "scope": "Offline run in a fresh temporary tree using recorded object digests, existing Python environments and an A100 for the mass step. Each child consumes the recorded parent bytes. The original survey and chains were inputs.",
+  "trials": [
+    {
+      "trial_id": "ba5b7b2b2f604dcaa351e5a934e7527f",
+      "inputs": 86,
+      "outputs": 3,
+      "identical_sha256": 1,
+      "changed": [
+        {
+          "file": "boundary.json",
+          "recorded_sha256": "0f5eb58ace452d1af1a3815148d4047df0cdbc9403f9b0316f7699b4d81fd6e2",
+          "replay_sha256": "815954eedac7f4dea963a00673b5d8e50997a588bd0a5651d3fc0178ba677e10",
+          "max_abs_difference": {
+            "replay_max_abs_loglike_AL_TESS_RV": 2.842170943040401e-14
+          }
+        },
+        {
+          "file": "importance.npz",
+          "recorded_sha256": "438f8a053ffb605ae2f0b36cd17cc735e16857968e6d41ed7bad29a25eca0b81",
+          "replay_sha256": "e8b189a1eae42cc96c67682e912ff3985c384f07613f10720b87134bcdb680a0",
+          "max_abs_difference": {
+            "delta": 5.684341886080802e-14
+          }
+        }
+      ]
+    },
+    {
+      "trial_id": "b88c50541502430b865c14dfa2e53611",
+      "inputs": 715,
+      "outputs": 32,
+      "identical_sha256": 32,
+      "changed": []
+    },
+    {
+      "trial_id": "4e4782ea6fbb49229b21b1daf8bc43b2",
+      "inputs": 111,
+      "outputs": 10,
+      "identical_sha256": 10,
+      "changed": []
+    }
+  ],
+  "distinct_input_paths": 782,
+  "outputs": 45,
+  "identical_sha256": 43,
+  "mass_replay": {
+    "order": [
+      "AL",
+      "TESS",
+      "RV"
+    ],
+    "draws": 45122,
+    "differing_draws": [
+      0,
+      0,
+      13913
+    ],
+    "maximum_abs_delta_difference": [
+      0.0,
+      0.0,
+      5.684341886080802e-14
+    ],
+    "weight_inputs_identical": true,
+    "all_case_summaries_identical": true,
+    "scope": "RV cancels between WD and dark for the same orbit. Only the AL and TESS increments enter the weights. The recorded component check uses absolute tolerance 2e-6."
+  }
+}

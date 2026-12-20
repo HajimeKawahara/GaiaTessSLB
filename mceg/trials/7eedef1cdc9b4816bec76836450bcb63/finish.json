@@ -1,0 +1,39 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T03:02:55.023667Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "columns": {
+      "unit": "quantities",
+      "value": 817.0
+    },
+    "draws": {
+      "unit": "draws",
+      "value": 800000.0
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.005698499063401
+    },
+    "min_bulk": {
+      "unit": "draws",
+      "value": 2944.101579796257
+    },
+    "min_tail": {
+      "unit": "draws",
+      "value": 1680.0896512704007
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/replication/fits.csv": "32200f1ca417b9f84e6006679dc49782ac4d1817cd89c23855a4c1ccd3b4b98f",
+    "results/followup/tic63082902/replication/recovery.json": "9a27fb160309629c7900d08e31574245884f55115e349302382df496187533d4"
+  },
+  "start_sha256": "44af5d0ba53ee08c57bab57987b51951406e1a4bb424dd0e4b8236cee9beabd1",
+  "summary": "Summary and orbital checks passed for all 13 fits. The isolated replay used the recorded import supplement. Measurement outputs, text, NPZ and PNG products matched exactly. The PDF comparison also allows exact rendered equality at 160 dpi.",
+  "trial_id": "7eedef1cdc9b4816bec76836450bcb63"
+}

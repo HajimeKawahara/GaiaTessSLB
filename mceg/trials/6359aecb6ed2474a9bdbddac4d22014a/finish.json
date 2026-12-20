@@ -1,0 +1,31 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:35:04.084259Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "fuv_tess_radius": {
+      "unit": "Earth radii",
+      "value": 1.0696
+    },
+    "koester_depth": {
+      "unit": "ppm",
+      "value": 7891.9652
+    },
+    "required_binary_fraction": {
+      "unit": "1",
+      "value": 0.49536141
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/koester/koester.csv": "636309deb8dc815fb2362400e0a28ed4290f1604ea71dcc2911b272bf8a7f344",
+    "results/followup/tic63082902/koester/koester.json": "a85e0ca088e3bf1e3987d1ee254da9ac5eecfc8b6f11b77ab3ef79f6ae97f6ad"
+  },
+  "start_sha256": "c9454aa6e34624534a4b2f1920105e4c9d9784c27fced4dfccb786271e176288",
+  "summary": "45 Koester spectra give 99.3 to 99.7 percent of sigma*T^4 over the archived wavelength range. The nominal published SED point predicts about twice the TESS deficit. S44 to S46 CROWDSAP exceeds 0.98. This is a forward check, not a joint reanalysis of the published inputs.",
+  "trial_id": "6359aecb6ed2474a9bdbddac4d22014a"
+}

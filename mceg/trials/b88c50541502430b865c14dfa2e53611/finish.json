@@ -1,0 +1,117 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-19T15:08:42.689642Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "F148W_12000K_occultation": {
+      "unit": "1",
+      "value": 0.889057155
+    },
+    "FUV_12000K_system": {
+      "unit": "AB mag",
+      "value": 24.3183147
+    },
+    "FUV_bright_24_logT": {
+      "unit": "1",
+      "value": 0.19807291666666926
+    },
+    "GALEX_FUV_finite_pixels": {
+      "unit": "pixels",
+      "value": 0.0
+    },
+    "GALEX_NUV_finite_pixels": {
+      "unit": "pixels",
+      "value": 0.0
+    },
+    "G_beaming_sine": {
+      "unit": "ppm",
+      "value": 861.3618649000964
+    },
+    "G_block_uncertainty": {
+      "unit": "ppm",
+      "value": 225.71611811780582
+    },
+    "G_pulse_differential": {
+      "unit": "ppm",
+      "value": 70.75072570244089
+    },
+    "G_pulse_formal": {
+      "unit": "ppm",
+      "value": 945.7382189534433
+    },
+    "RVS_cool_coefficient": {
+      "unit": "1",
+      "value": -0.01959414075060699
+    },
+    "SPHEREx_clean": {
+      "unit": "cutouts",
+      "value": 452.0
+    },
+    "SkyMapper_u_g_residual": {
+      "unit": "mag",
+      "value": 0.005804567913541447
+    },
+    "XP_DR4_blue_residual": {
+      "unit": "mag",
+      "value": -0.0040048862
+    },
+    "catalog_requests": {
+      "unit": "requests",
+      "value": 70.0
+    },
+    "eROSITA_UL_S": {
+      "unit": "erg cm^-2 s^-1",
+      "value": 2.2330500689120465e-14
+    },
+    "files_identical_in_isolated_replay": {
+      "unit": "files",
+      "value": 32.0
+    },
+    "full_at_median": {
+      "unit": "1",
+      "value": 0.4444791666662624
+    }
+  },
+  "outputs": {
+    "results/followup/tic52869343/aux/recorded/alternatives.json": "074fdc83f6418932c4e41398eaa98a76abed469025ed50851fc352a6ab3cb50c",
+    "results/followup/tic52869343/aux/recorded/beaming.json": "bff034d76649682a3a809d61e8285e1a751ff6209d3e50fb806d94023964cb52",
+    "results/followup/tic52869343/aux/recorded/blends.csv": "598d783397f7a7ff6250d4816fb18e14d8902fe805185f8c14c3b7c8b5cdce81",
+    "results/followup/tic52869343/aux/recorded/catalogs.json": "112a86bb69854cb5f89daef0767d03395ebcd6292e500a48dfba224256ae9f28",
+    "results/followup/tic52869343/aux/recorded/control.json": "32605fc0694db8a2fd8ed7b12f70cea787a9e12fbd2410aaec8849b0545fafb0",
+    "results/followup/tic52869343/aux/recorded/extra_lc.csv": "f4fa2bc1d79a21bba09e54476067514b624f793d795bb9975dcfb6df31cf41e5",
+    "results/followup/tic52869343/aux/recorded/extra_stacks.csv": "862a6fe976406e290391cdfe3dfe552ce25415396b6a8ea7451818904873de87",
+    "results/followup/tic52869343/aux/recorded/field.csv": "c87a4fb3c4416e0dfc26b2850c7eec821af81a11b420e81ddb133b18158f0d5f",
+    "results/followup/tic52869343/aux/recorded/gaia_phot.csv": "5614c83c5af2f7acbaaf6b19191c919d9f5bd193e23327314a9f5d766b727554",
+    "results/followup/tic52869343/aux/recorded/gaia_phot.json": "9efb55499224cb9403df234f50dff88dca666d7cc12c7a8102d86cb9d3222f13",
+    "results/followup/tic52869343/aux/recorded/mass_uv.csv": "182bd593b9e9353481d436f246895c43465e1d6943b3e2e13700f2b0ce281135",
+    "results/followup/tic52869343/aux/recorded/modulation.json": "adb96f164b8d0b6a329dd82144a8fdb2969a8f010e4c5d6a59ccd896152d54f1",
+    "results/followup/tic52869343/aux/recorded/multiwavelength.json": "0302bd60b3a3db13b507ba1c47567aa3f5672b8db7ca7ae689c12aaf97a4e80a",
+    "results/followup/tic52869343/aux/recorded/multiwavelength.pdf": "8bdb374354b2236e40b9af9edc91c8d3b6dd7e17e05e72be9e470f8cd6486a78",
+    "results/followup/tic52869343/aux/recorded/neighbors.csv": "8a1f7d7d8505ba339641ed4bcce72c79fac9258b6a09b51122094a9a21a207d8",
+    "results/followup/tic52869343/aux/recorded/neowise.csv": "b12f7e4d8edac461fc663a6ea50fb3ba848a16f47f8e7ba331877f1e06e1acb8",
+    "results/followup/tic52869343/aux/recorded/queries.csv": "66e41b30824c50efae503b55d9dcb988cebb0027c5ed0433e59e3306f5d519ec",
+    "results/followup/tic52869343/aux/recorded/rvs.csv": "a1b739b45374d63334e25d185bb595336fc9c127ad64ea16d455e585e41e7d46",
+    "results/followup/tic52869343/aux/recorded/rvs.json": "b27ddc60597dc1ee520e4c77887dd79ac49f9dabde012a400434923e3a38205f",
+    "results/followup/tic52869343/aux/recorded/secondary.csv": "63f9ad8b390d05a9b14a6e7df205af22e0840f1d3d3b09812710c317122245bc",
+    "results/followup/tic52869343/aux/recorded/spx.csv": "a0bccd6398b627e06c5055695b102224dd16451748afa8f2f10807fc7729c8df",
+    "results/followup/tic52869343/aux/recorded/spx_bands.csv": "7251dcce2bbd02f2f782ce5a05dd7967a19e2bdd82c2b11cb049fb68b89f63c8",
+    "results/followup/tic52869343/aux/recorded/survey.json": "2443e22a9462c5cc5506eb8c34a3871bc85ba230e2da80c1e0d648e5caf05734",
+    "results/followup/tic52869343/aux/recorded/thresholds.csv": "5930af8b383d6a2e4a88622f534a877138e9ab48ec2cdb80f59ce8619887fcab",
+    "results/followup/tic52869343/aux/recorded/timing.csv": "75a73b0b2804b3428201d2cccb2ff73e95f4d03d9ea154d8a1e3e3902f7f111b",
+    "results/followup/tic52869343/aux/recorded/timing.json": "110d5456060fd8813d632d38bb85f820f7ddb73a434d470565b72b2b72c40c87",
+    "results/followup/tic52869343/aux/recorded/uv.json": "50d2f9aab7ef6ff32c37467b69540b525f0a300c79a0d847bdedb4c0d874c68d",
+    "results/followup/tic52869343/aux/recorded/uv_filters.csv": "b910cd4fb28b3c53d71da912224600c5b5102f1f8799159425679fd77bff198c",
+    "results/followup/tic52869343/aux/recorded/uv_grid.csv": "e6f0dcd97a57c682565ecad01958126f419b0bb0f86c8e3cb3334e9cce92276e",
+    "results/followup/tic52869343/aux/recorded/xp.csv": "d2580c93433b1f823417e4eab8feb718c7a7ebad843aac675c4862ddba97dc07",
+    "results/followup/tic52869343/aux/recorded/xp4.csv": "c4d29f56803e1145a2caf3218a78598c5469c1537d96c927f219ac595fcd65c6",
+    "results/followup/tic52869343/aux/recorded/xp4.npz": "acf9c43840f8d7b188df19194efac3ed27a757b4b4a140dfd41020abfe62d5d4"
+  },
+  "start_sha256": "36584aace602ff6d65f6b192dc203edf9b44d6cdc53e1de56ff9cac7a34147bc",
+  "summary": "The archived GALEX footprint excludes this location. Blue colors and XP agree with controls. Gaia G follows the RV phase but lacks a secure pulse detection. Spectra, infrared flux and X-ray and radio checks leave the compact object untyped. Conditional far-UV predictions motivate a visit outside eclipse.",
+  "trial_id": "b88c50541502430b865c14dfa2e53611"
+}

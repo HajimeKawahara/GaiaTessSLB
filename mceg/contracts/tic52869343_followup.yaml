@@ -1,0 +1,634 @@
+schema_version: '0.6'
+model:
+  id: gaiatessslb.tic52869343.followup
+  name: TIC 52869343 exploratory joint and multiwavelength follow-up
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Local Selection 2 reconstruction at G = 13–14, saved
+    joint draws and three exploratory follow-up trials through 2026-12-19 UTC.
+  implementation: &id001
+    repository: local:GaiaTessSLB
+    revision: source-sha256-snapshot:tic52869343-20261219
+    entry_points:
+    - results/followup/tic52869343/aux/replay_mass.sh
+    - results/followup/tic52869343/aux/replay.sh
+    - results/followup/tic52869343/aux/replay_comparison.sh
+assumptions:
+- statement: Local joint draws use the SLB6-style DA likelihood and historical dark comparison near the selected
+    conjunction.
+  evidence:
+  - joint
+  - mass
+- statement: UV forecasts use the fitted angular scale, specified primary spectra, extinction law and WD atmospheres.
+    The nominal eclipse forecast assumes full occultation at center.
+  evidence:
+  - uv
+  - survey
+- statement: The release, local reductions and sector tests share data. The fixed timing and covariance tests are
+    conditional on selection.
+  evidence:
+  - comparison
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: TIC 52869343, Gaia DR4 5583084926455785728. Local Selection 2 reconstruction at G = 13–14, saved
+    joint draws and three exploratory follow-up trials through 2026-12-19 UTC.
+  conditions:
+  - Use the source ID, epochs, model grids, trial dependencies, cuts and units of the attached records.
+  - Use the local DA, dark and flat controls within the recorded parameter ranges. Keep the alternative high-mass
+    models separate.
+  evidence:
+  - joint
+  - trial_records
+limitations:
+- statement: Neither direct FUV nor NUV depth is available. An empty catalog cone alone gives no upper limit.
+  evidence:
+  - survey
+  - uv
+- statement: The optical localization, lensing mechanism and remnant type need independent evidence. The local fits
+    lack a global mode search and manuscript convergence review.
+  evidence:
+  - joint
+  - position
+  - mass
+  - comparison
+claims:
+- id: recurrence
+  revision: '1'
+  kind: numerical_verification
+  statement: Both extractions recover a positive signal near the predicted foreground conjunction. The shape contrast
+    depends on the ephemeris.
+  scope: Local positive templates, timing draws and sector checks on shared TESS data. No survey false alarm probability.
+- id: ultraviolet
+  revision: '1'
+  kind: numerical_verification
+  statement: The GALEX footprint excludes the target. No usable FUV or NUV measurement or calibrated limit was found
+    in the queried material.
+  scope: GALEX visit, cutout and coverage checks with observed controls, plus the additional archives in the report.
+- id: uv_forecast
+  revision: '1'
+  kind: numerical_verification
+  statement: A prospective 24 AB FUV measurement has temperature sensitivity that depends on WD radius and atmosphere.
+  scope: Illustrative band-integrated magnitudes outside eclipse and conditional timing at 422 pc. No measured UV
+    temperature bound.
+- id: orbital_diagnostics
+  revision: '1'
+  kind: numerical_verification
+  statement: The retained Gaia photometry has the expected velocity phase and shifting individual RVS spectra sharpens
+    the primary lines.
+  scope: Fixed orbital predictions, block errors and field controls. Spectra and catalog velocities share observations.
+- id: companion_light
+  revision: '1'
+  kind: numerical_verification
+  statement: The tested ordinary single-star and main-sequence pair scenarios predict excessive light. The mass
+    estimate depends on the WD grid limit.
+  scope: Dwarf sequence, recorded GAMS row and central AMRF check, Gaia, optical and IR diagnostics, and local reweighting.
+- id: high_energy
+  revision: '1'
+  kind: numerical_verification
+  statement: The specified X-ray and radio checks give no secure counterpart.
+  scope: eROSITA DR2 soft band at the assumed spectrum and distance, radio continuum and ATNF v2.9.0.
+- id: physical_identity
+  revision: '1'
+  kind: physical_validation
+  statement: The pulses are securely localized self-lensing by a white dwarf in this binary.
+  scope: Physical mechanism, localization and companion identity for this target only.
+evidence:
+- id: joint
+  kind: observation
+  summary: Local Gaia and TESS orbit, DA and dark fits, flat comparison, photometric controls, localization and
+    primary timings.
+  sources:
+  - mceg/evidence/20261219/tic52869343/README.md
+  - mceg/evidence/20261219/tic52869343/parameters.csv
+  - mceg/evidence/20261219/tic52869343/predictions.csv
+  - mceg/evidence/20261219/tic52869343/tic52869343.pdf
+  scope: Saved exploratory fits near the trigger. The survey server ledger was unavailable.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/README.md
+    sha256: fa407b89c988cbbada446f29655004746bb2a76bac1778276a2223be75b8f4e0
+  - source: mceg/evidence/20261219/tic52869343/parameters.csv
+    sha256: bca046bdbd3e6034901209001b0b1ccd3fa34d8230fd225ff78322361dc0e331
+  - source: mceg/evidence/20261219/tic52869343/predictions.csv
+    sha256: c1536610f2692a0a626f89f6fa0ff76683d906079b22465cc41c5f04ca1de624
+  - source: mceg/evidence/20261219/tic52869343/tic52869343.pdf
+    sha256: 72b2c3fd64e7718d5a467fddca6908ca21626e439fc422106422992e3b166ed2
+  provenance:
+    role: primary
+    location: mceg/evidence/20261219/tic52869343/README.md
+    inspection: inspected
+    note: Reviewed parameter ranges, convergence, exposure quadrature and the differences between template heights
+      and physical peaks.
+- id: mass
+  kind: numerical_test
+  summary: Likelihood replay, conditional mass and temperature weights, and CO and ONe sequences.
+  sources:
+  - mceg/evidence/20261219/tic52869343/boundary.json
+  - mceg/evidence/20261219/tic52869343/gr.csv
+  scope: A radius-only extension to 1.334 solar masses and separate high-gravity tests at two fixed temperatures.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/boundary.json
+    sha256: 0f5eb58ace452d1af1a3815148d4047df0cdbc9403f9b0316f7699b4d81fd6e2
+  - source: mceg/evidence/20261219/tic52869343/gr.csv
+    sha256: 3a525b0929ad8adb88212d7de83e4ded2c5baa9c2052d816191fef34d21fec41
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261219/tic52869343/boundary.json
+    inspection: inspected
+    note: Compared to the native fit and the unchanged dark proposal. The last radius cell has no assigned cooling
+      age.
+    derived_from:
+    - evidence: joint
+      comparison: consistent
+      note: The native upper cut recovers the original DA median mass to three decimal places.
+    - evidence: trial_records
+      comparison: consistent
+      note: Compared the mass sensitivity and track tables to the first finish record.
+  result: passed
+- id: survey
+  kind: observation
+  summary: Archive footprints and catalog queries, field photometry, RVS, XP, infrared cutouts, X-ray limits and
+    radio images.
+  sources:
+  - mceg/evidence/20261219/tic52869343/multiwavelength.json
+  - mceg/evidence/20261219/tic52869343/queries.csv
+  - mceg/evidence/20261219/tic52869343/spx_bands.csv
+  scope: Recorded cone sizes, cutouts, data releases, flags and spectral assumptions.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/multiwavelength.json
+    sha256: 0302bd60b3a3db13b507ba1c47567aa3f5672b8db7ca7ae689c12aaf97a4e80a
+  - source: mceg/evidence/20261219/tic52869343/queries.csv
+    sha256: 66e41b30824c50efae503b55d9dcb988cebb0027c5ed0433e59e3306f5d519ec
+  - source: mceg/evidence/20261219/tic52869343/spx_bands.csv
+    sha256: 7251dcce2bbd02f2f782ce5a05dd7967a19e2bdd82c2b11cb049fb68b89f63c8
+  provenance:
+    role: primary
+    location: mceg/evidence/20261219/tic52869343/multiwavelength.json
+    inspection: inspected
+    note: Checked UV coverage with controls. Kept field comparisons, spectral shifts, upper-limit flags and infrared
+      systematics.
+- id: survey_checks
+  kind: numerical_test
+  summary: Coverage pixel counts, off-target controls, block and field comparisons, injected cool spectra and positional
+    upper-limit checks.
+  sources:
+  - mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json
+  - mceg/evidence/20261219/tic52869343/multiwavelength.json
+  scope: The 32 outputs of the multiwavelength replay agree byte for byte with the independent run on the declared
+    inputs.
+  artifacts:
+  - source: mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json
+    sha256: 160f3f4f5630d8509152c6ea9fd39f219a55e8368ea428e31ed079377b9e4500
+  - source: mceg/evidence/20261219/tic52869343/multiwavelength.json
+    sha256: 0302bd60b3a3db13b507ba1c47567aa3f5672b8db7ca7ae689c12aaf97a4e80a
+  provenance:
+    role: implementation
+    location: mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json
+    inspection: inspected
+    note: Checked source positions, response handling, exposure masks, RVS core fluxes with and without alignment,
+      signed phase controls and the flagged soft limit.
+    derived_from:
+    - evidence: survey
+      comparison: consistent
+      note: The counts, flags and control statistics refer to the same footprints and retained transits.
+    - evidence: trial_records
+      comparison: consistent
+      note: The second trial records the isolated replay and the optical, UV, infrared and X-ray diagnostics.
+  result: passed
+- id: uv
+  kind: numerical_test
+  summary: UV filter integrals, atmosphere, dust and radius sensitivity, and conditional secondary eclipse forecasts.
+  sources:
+  - mceg/evidence/20261219/tic52869343/uv_filters.csv
+  - mceg/evidence/20261219/tic52869343/thresholds.csv
+  - mceg/evidence/20261219/tic52869343/secondary.csv
+  - mceg/evidence/20261219/tic52869343/multiwavelength.pdf
+  scope: Photon-counting responses, CK04 and scaled solar baselines, Warwick atmospheres and the local orbital samples.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/uv_filters.csv
+    sha256: b910cd4fb28b3c53d71da912224600c5b5102f1f8799159425679fd77bff198c
+  - source: mceg/evidence/20261219/tic52869343/thresholds.csv
+    sha256: 5930af8b383d6a2e4a88622f534a877138e9ab48ec2cdb80f59ce8619887fcab
+  - source: mceg/evidence/20261219/tic52869343/secondary.csv
+    sha256: 63f9ad8b390d05a9b14a6e7df205af22e0840f1d3d3b09812710c317122245bc
+  - source: mceg/evidence/20261219/tic52869343/multiwavelength.pdf
+    sha256: 8bdb374354b2236e40b9af9edc91c8d3b6dd7e17e05e72be9e470f8cd6486a78
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261219/tic52869343/uv_filters.csv
+    inspection: inspected
+    note: Forecasts are conditional on the assumed spectra. No UV flux or upper limit was included as a likelihood
+      term.
+    derived_from:
+    - evidence: survey
+      comparison: consistent
+      note: Used the calibrated primary and field checks to interpret the synthetic colors.
+    - evidence: mass
+      comparison: consistent
+      note: The extended forecast uses the recorded 1.334 solar mass sensitivity draws.
+  result: passed
+- id: position
+  kind: numerical_test
+  summary: Difference-image fits at catalog positions and near-simultaneous Gaia fluxes of neighboring sources.
+  sources:
+  - mceg/evidence/20261219/tic52869343/blends.csv
+  - mceg/evidence/20261219/tic52869343/neighbors.csv
+  scope: Tested resolved DR4 sources and injection windows. Comparisons across bands assume repeatable variability.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/blends.csv
+    sha256: 598d783397f7a7ff6250d4816fb18e14d8902fe805185f8c14c3b7c8b5cdce81
+  - source: mceg/evidence/20261219/tic52869343/neighbors.csv
+    sha256: 8a1f7d7d8505ba339641ed4bcce72c79fac9258b6a09b51122094a9a21a207d8
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261219/tic52869343/blends.csv
+    inspection: inspected
+    note: Inspected the closest faint source and the more distant bright contaminant. Unresolved sources remain
+      possible.
+    derived_from:
+    - evidence: joint
+      comparison: consistent
+      note: The sky-position tests use the same events as the difference images.
+  result: passed
+- id: comparison
+  kind: numerical_test
+  summary: SkyDex Candidate B v1.0.0, archived GAMS row, TESS pixel overlap, timing and conditional shape scores.
+  sources:
+  - mceg/evidence/20261219/tic52869343/comparison.json
+  - mceg/evidence/20261219/tic52869343/paired.csv
+  - mceg/evidence/20261219/tic52869343/shape.csv
+  - mceg/evidence/20261219/tic52869343/comparison.pdf
+  scope: Same Gaia source and TESS images. Recomputed the central AMRF and minimum mass ratio using the parallax
+    correction.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/comparison.json
+    sha256: c18ece7f5e5613682df690b6120638a581bd9cb5ad4d259d22848ff2fb420d81
+  - source: mceg/evidence/20261219/tic52869343/paired.csv
+    sha256: 63a6948eb3b8dc609072dbfc4929ea3bfa697b9e2c9f6fc8594b488c1e6aac6c
+  - source: mceg/evidence/20261219/tic52869343/shape.csv
+    sha256: 7ddeb083df580925298f78610ae7b60b76c3456a087e0bf927b9e3dbc200a88d
+  - source: mceg/evidence/20261219/tic52869343/comparison.pdf
+    sha256: e34e81ddeaff9d601a5704d742b4480446d4e2ba2bfed4929c66099874d3b30a
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261219/tic52869343/comparison.json
+    inspection: inspected
+    note: Compared both time predictions and profiled both templates at the same fixed clocks. GAMS probabilities
+      are from the release receipt.
+    derived_from:
+    - evidence: joint
+      comparison: consistent
+      note: Compared predictions cycle by cycle, including S7 in the time comparison only.
+    - evidence: trial_records
+      comparison: consistent
+      note: The third trial includes the release archive and the inputs to the fixed-clock tests.
+  result: passed
+- id: review
+  kind: observation
+  summary: Interpretation, credit to the earlier reports, caveats and proposed tests.
+  sources:
+  - mceg/evidence/20261219/tic52869343/multiwavelength.md
+  scope: Target-specific synthesis of the listed data, with the queries and numerical products identified separately.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/multiwavelength.md
+    sha256: 75a29aa1bd281d154232a4550287064cdb5a81711b03c8e4a1d66742f5e50762
+  provenance:
+    role: secondary
+    location: mceg/evidence/20261219/tic52869343/multiwavelength.md
+    inspection: inspected
+    note: Separates direct measurements, conditional limits, forecasts, third-party attributions and shared exposures.
+    derived_from:
+    - evidence: survey_checks
+      comparison: consistent
+      note: Limits and field tests retain their quality cuts and controls.
+    - evidence: uv
+      comparison: consistent
+      note: The forecast temperatures refer to assumed sensitivities.
+    - evidence: position
+      comparison: consistent
+      note: The review retains unresolved source uncertainty.
+    - evidence: comparison
+      comparison: consistent
+      note: The interpretation accounts for the shared TESS observations.
+- id: trial_records
+  kind: implementation
+  summary: Frozen commands and input digests, trial results, selected product manifests, object locations and pinned
+    MCEG reader.
+  sources:
+  - mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json
+  - mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/finish.json
+  - mceg/products/tic52869343_mass.json
+  - mceg/trials/b88c50541502430b865c14dfa2e53611/start.json
+  - mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json
+  - mceg/products/tic52869343_multi.json
+  - mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json
+  - mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/finish.json
+  - mceg/products/tic52869343_comparison.json
+  - mceg/requirements.txt
+  - mceg/evidence/20261219/tic52869343/locations.json
+  scope: Three completed, linked trials in study gaiatessslb.tic52869343. Full product audits require the local
+    object store.
+  artifacts:
+  - source: mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json
+    sha256: 4f7f116cfaec28988ede99ae439aca13188b11cc478e1a2fd0030b5dcbe1579b
+  - source: mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/finish.json
+    sha256: d4e1f6c33f180187aab504229c29b7972d84d13e304fc24c7e1277606c252249
+  - source: mceg/products/tic52869343_mass.json
+    sha256: e6902398c5bdbe5ebcc98d55c9b289eb7b60f93768aa7fae841e76375b53b242
+  - source: mceg/trials/b88c50541502430b865c14dfa2e53611/start.json
+    sha256: 36584aace602ff6d65f6b192dc203edf9b44d6cdc53e1de56ff9cac7a34147bc
+  - source: mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json
+    sha256: 160f3f4f5630d8509152c6ea9fd39f219a55e8368ea428e31ed079377b9e4500
+  - source: mceg/products/tic52869343_multi.json
+    sha256: dae268489f10a2fa7ee6f99928795d6fff7d45c3f0f48a06627107e8bf9ddda2
+  - source: mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json
+    sha256: bb5f1dd2baadcd3f2040431d456695912caa1c5cdba9200da0a8b52b06c3885e
+  - source: mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/finish.json
+    sha256: b3a6add3f80a396b0da5ac509944906b4962cf9b7bbcc8e6bb2f2edf4540ae06
+  - source: mceg/products/tic52869343_comparison.json
+    sha256: 1caa5f8f0c16914c18a390a438b26c676717cc60a7b0092eabb5af6977e276c4
+  - source: mceg/requirements.txt
+    sha256: 49b314c15eb1e7720dcf669861a1d64388bbe12a65f8ada6d3f4d536589d843d
+  - source: mceg/evidence/20261219/tic52869343/locations.json
+    sha256: e38dfd2b22d1999402d3afc459f5fb980b6e57ef618c6d92cd66feea71c25245
+  provenance:
+    role: primary
+    location: mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json
+    inspection: inspected
+    note: Verified completed captures, input matches, product audits and equality of each portable trial output
+      with its recorded SHA-256.
+- id: offline_replay
+  kind: numerical_test
+  summary: Restored all three recipes from the trial objects and compared 45 outputs in a fresh tree.
+  sources:
+  - mceg/evidence/20261219/tic52869343/replay.json
+  scope: Offline execution on the recorded host with the same Python environments. Each child consumes the exact
+    recorded inputs.
+  artifacts:
+  - source: mceg/evidence/20261219/tic52869343/replay.json
+    sha256: 56addaea439b0bc5a2a75aa33f82173b2ef8f7eea3fac79d7057001c9f2d829b
+  provenance:
+    role: implementation
+    location: mceg/evidence/20261219/tic52869343/replay.json
+    inspection: inspected
+    note: 43 hashes agree. The two CUDA files differ only in RV diagnostics by at most 5.69e-14, within the 2e-6
+      component check. Weight inputs and all case summaries agree exactly.
+    derived_from:
+    - evidence: trial_records
+      comparison: consistent
+      note: The per-file replay comparison uses the start and finish digests, including the two small RV differences.
+  result: passed
+subjects:
+- id: followup_snapshot
+  implementation: *id001
+  selected_files:
+    mceg/requirements.txt: 49b314c15eb1e7720dcf669861a1d64388bbe12a65f8ada6d3f4d536589d843d
+    mceg/evidence/20261219/tic52869343/locations.json: e38dfd2b22d1999402d3afc459f5fb980b6e57ef618c6d92cd66feea71c25245
+    mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/start.json: 4f7f116cfaec28988ede99ae439aca13188b11cc478e1a2fd0030b5dcbe1579b
+    mceg/trials/ba5b7b2b2f604dcaa351e5a934e7527f/finish.json: d4e1f6c33f180187aab504229c29b7972d84d13e304fc24c7e1277606c252249
+    mceg/products/tic52869343_mass.json: e6902398c5bdbe5ebcc98d55c9b289eb7b60f93768aa7fae841e76375b53b242
+    mceg/trials/b88c50541502430b865c14dfa2e53611/start.json: 36584aace602ff6d65f6b192dc203edf9b44d6cdc53e1de56ff9cac7a34147bc
+    mceg/trials/b88c50541502430b865c14dfa2e53611/finish.json: 160f3f4f5630d8509152c6ea9fd39f219a55e8368ea428e31ed079377b9e4500
+    mceg/products/tic52869343_multi.json: dae268489f10a2fa7ee6f99928795d6fff7d45c3f0f48a06627107e8bf9ddda2
+    mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/start.json: bb5f1dd2baadcd3f2040431d456695912caa1c5cdba9200da0a8b52b06c3885e
+    mceg/trials/4e4782ea6fbb49229b21b1daf8bc43b2/finish.json: b3a6add3f80a396b0da5ac509944906b4962cf9b7bbcc8e6bb2f2edf4540ae06
+    mceg/products/tic52869343_comparison.json: 1caa5f8f0c16914c18a390a438b26c676717cc60a7b0092eabb5af6977e276c4
+contexts:
+- id: tic52869343_followup
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Local Selection 2 reconstruction at G = 13–14, saved joint
+    draws and three exploratory follow-up trials through 2026-12-19 UTC.
+  settings:
+    tic_id: '52869343'
+    gaia_source_id: '5583084926455785728'
+    mceg_schema: '0.6'
+    mceg_core_version: 0.2.1
+    mceg_commit: 832c939696aa06c2070d97dbd6db9496c21eebf0
+    study: gaiatessslb.tic52869343
+    manuscript_adoption: false
+assessments:
+- id: recurrence_review
+  kind: evidence_support
+  claim: recurrence
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - joint
+  - position
+  - comparison
+  - trial_records
+  - offline_replay
+  reasons:
+  - The release and local cutouts agree on all 53,375 cadences. The 12 posterior timing intervals overlap pairwise.
+  - At the release grid period the local profile gives 1,188 ± 183 ppm in 11 primary windows. The nominal release
+    Gaia ephemeris gives 905 ± 182 ppm.
+  - Limb minus Gaussian log likelihood is +2.36 at the local DA medians and −0.30 at the release early-sector forecast.
+    The selection used late sectors.
+- id: ultraviolet_review
+  kind: evidence_support
+  claim: ultraviolet
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - survey
+  - survey_checks
+  - uv
+  - review
+  - trial_records
+  - offline_replay
+  reasons:
+  - Both GALEX cutouts have zero finite pixels. The observed control field yields two visits and 34 sources.
+  - The matched SkyMapper u−g residual is +5.8 mmag with 17.9 mmag scatter. Matched Gaia DR4 XP gives −4.0 mmag
+    with 12.3 mmag scatter near 350 nm.
+- id: uv_forecast_review
+  kind: evidence_support
+  claim: uv_forecast
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - uv
+  - survey
+  - mass
+  - trial_records
+  - offline_replay
+  reasons:
+  - For WD light alone a 24 AB threshold corresponds to about 12,360 K at 1.25 and 13,270 K at 1.334 solar masses
+    under the DA assumptions.
+  - The predicted fraction brighter than 24 AB changes from 19.8% to 41.3% under the two native temperature priors.
+    A single short secondary observation can miss occultation.
+- id: orbital_diagnostics_review
+  kind: evidence_support
+  claim: orbital_diagnostics
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - joint
+  - survey
+  - survey_checks
+  - review
+  - trial_records
+  - offline_replay
+  reasons:
+  - The G sine is 861 ± 226 ppm from 72 visits versus 824 ppm predicted. The field-subtracted pulse estimate is
+    71 ± 946 ppm.
+  - The 854.445 nm normalized core falls from 0.680 at fixed velocity to 0.480 after orbital alignment. The catalog
+    mean requires care for activity diagnostics.
+- id: companion_light_review
+  kind: evidence_support
+  claim: companion_light
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - joint
+  - mass
+  - survey
+  - comparison
+  - review
+  - trial_records
+  - offline_replay
+  reasons:
+  - At 1.254 solar masses an equal pair contributes 12.9% of total G and 48.6% of Ks in the dwarf model. The archived
+    AMRF is 0.7590, reproduced to 1e-8.
+  - The original DA, extended radius and dark mass medians are 1.254, 1.278 and 1.314 solar masses. The extended
+    calculation puts 31.5% above 1.30.
+  - With RP as a red-flux proxy both relativistic cores give small median likelihood changes on the selected dark
+    draws. The comparison does not yield model odds.
+- id: high_energy_review
+  kind: evidence_support
+  claim: high_energy
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: supported
+  origin: reviewed
+  evidence:
+  - survey
+  - survey_checks
+  - review
+  - trial_records
+  - offline_replay
+  reasons:
+  - The nearest DR2 main source is 51.86 arcsec away. With Flag_pos = 1, UL_S gives an observed 0.2–2.3 keV limit
+    of 4.76e29 erg/s.
+  - RACS and NVSS target pixels lie within one local rms. No radio pulse search was performed.
+- id: physical_identity_review
+  kind: evidence_support
+  claim: physical_identity
+  claim_revision: '1'
+  subject: followup_snapshot
+  context: tic52869343_followup
+  method:
+    id: followup_review
+    revision: '1'
+    description: Review the listed outputs and matched trial records against the stated tests, assumptions and numerical
+      limits.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - joint
+  - mass
+  - survey
+  - uv
+  - position
+  - comparison
+  - review
+  - trial_records
+  - offline_replay
+  reasons:
+  - The neighbor checks reduce specific blend scenarios, but the positive extractions use the same TESS exposures
+    and the shape preference is conditional.
+  - There is no secure secondary eclipse or direct UV measurement. A quiet neutron star and more complex systems
+    remain possible.
+  - The WD mass boundary, priors and local posterior sampling limit interpretation. Numerical replay cannot resolve
+    those uncertainties.
+decisions:
+- id: followup_interpretation
+  revision: '1'
+  question: How should the repeatable brightening and the companion be interpreted?
+  scope: TIC 52869343, Gaia DR4 5583084926455785728. Local Selection 2 reconstruction at G = 13–14, saved joint
+    draws and three exploratory follow-up trials through 2026-12-19 UTC.
+  options:
+  - id: provisional
+    description: Retain for high-priority follow-up with the mechanism and remnant type open.
+  - id: confirmed
+    description: Identify the system as a confirmed WD self-lensing binary.
+  selected: provisional
+  reasons:
+  - A faint massive companion and repeated brightening are consistent with a high-mass WD.
+  - Both the DA and dark models fit the existing observations. The SkyDex release reports the same candidate on
+    the same TESS pixels.
+  limitations:
+  - No direct UV constraint, secure secondary eclipse or independent pulse localization.
+  - The physical interpretation depends on the high-mass grid, temperature prior, timing and noise model. The manuscript
+    fits are outside this decision.
+  reconsider_when:
+  - Obtain resolved time-series photometry through a new primary event with baselines on both sides.
+  - Measure far-UV flux near 150 nm outside eclipse, then search for a disappearance at secondary conjunction if
+    bright.
+  - Review broader WD tracks, alternative modes and numerical convergence before selecting a physical fit.
+  subject: followup_snapshot
+  context: tic52869343_followup
+  basis:
+  - kind: assessment
+    id: recurrence_review
+    sha256: adfbe3e4ff6ecc76845294ebddef75b879516cc2cd6212766aa717de23cf1849
+  - kind: assessment
+    id: ultraviolet_review
+    sha256: 389dbdb09d275cebf3a0e5e0b93a940a2cb087b67c9440e1a48c8a30b3e0ed22
+  - kind: assessment
+    id: uv_forecast_review
+    sha256: de43a1b0914b28f2b5986bd3877db555422815a069754202d1b56a9763c10c8f
+  - kind: assessment
+    id: orbital_diagnostics_review
+    sha256: 8e4fc8461d5091f4bbb839da8ea68158cdc87c29c47855ab262a039fffc6c418
+  - kind: assessment
+    id: companion_light_review
+    sha256: 54684b73443345c27c54f3f58772ed6ab6e6aec5def8579ce1e3b345aa1486fa
+  - kind: assessment
+    id: high_energy_review
+    sha256: e9f48bebaa7ac1cc9dc40dc4fc7d72763292bc7025e103e34f1bd25e60483e73
+  - kind: assessment
+    id: physical_identity_review
+    sha256: 9429d8e6bb802b5d5a5fac71e61db8c38d9c24d59a5879fda55abf82767002aa

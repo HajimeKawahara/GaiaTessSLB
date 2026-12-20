@@ -1,0 +1,509 @@
+inventory_version: '0.1'
+scope: TIC 63082902 (2MASS J07515777+1807352, Gaia DR4 668547707285277440). Local 10.3-day mode, 2026-12-20
+  follow-up. No survey completeness statement or manuscript adoption. Covers the dedicated code and trial settings.
+  Shared repository dependencies are frozen as per-trial objects. Adopted SLB5 and SLB6 models retain their
+  own inventory.
+source_roots:
+- scripts/tic63082902
+- mceg/trials/bd1a23d79cdd440783841760f2dca3b5/start.json
+- mceg/trials/9670065ca723432a9f1695d8e5aa40c0/start.json
+- mceg/trials/d3e293e80d4f411da5c7b47eceb2dc7f/start.json
+- mceg/trials/e9276521605b4d1e8d3a2f73b90e50fe/start.json
+- mceg/trials/8a0f841745fc41d9b7571b301f5370d1/start.json
+- mceg/trials/97f054545dad49e7a96bde1426870769/start.json
+- mceg/trials/db86335d1681434e9d69efe3293e8f44/start.json
+- mceg/trials/93e7949f6c534c90bace853ca66eb0c3/start.json
+- mceg/trials/7a047d57768b4744a51ac0d8a262fa00/start.json
+- mceg/trials/58d7777dc7e1468ca2c5d411f18bceb8/start.json
+- mceg/trials/76bb90d925474433ae79d6300008c388/start.json
+- mceg/trials/2157eec6d62f43719e8833a9d29d8b87/start.json
+- mceg/trials/1f7441cca73b47f4babf69b877bbc02a/start.json
+- mceg/trials/bfc6565f6b824b64a4a5cc07bcc38900/start.json
+- mceg/trials/c396a78384464e31a6cd3d0e27525def/start.json
+- mceg/trials/ce023802c49347a9a7d483916e01a5cd/start.json
+- mceg/trials/6359aecb6ed2474a9bdbddac4d22014a/start.json
+- mceg/trials/6d42df0ccc7c4ad9a913aa997ed02001/start.json
+- mceg/trials/7259032adcd7460ca8fb54c6ddd28ef3/start.json
+- mceg/trials/04683ba3ea524a52b88ee4a7c9d6a52c/start.json
+- mceg/trials/c4d56cd0a6c14541b8e5ea9ce612c9f9/start.json
+- mceg/trials/e3f3d3e46bad4d3fabb3c7394ddf077b/start.json
+- mceg/trials/e97415d2ad964791855899148918e63f/start.json
+- mceg/trials/1cc28c2a33e64b9f83bfb8adaf1e2628/start.json
+- mceg/trials/9415f65b5d2e4e7983c75739aec39d79/start.json
+- mceg/trials/bd103a164cf24645a7bac7e6e5b8a664/start.json
+- mceg/trials/7eedef1cdc9b4816bec76836450bcb63/start.json
+- mceg/trials/ba21313061f14f858122c3a7ff740073/start.json
+- mceg/trials/77eb0adbb7cf4da8af3f47bf43eef0eb/start.json
+- mceg/trials/3a01b7362fe54f588da24b588e729c3e/start.json
+contract_roots:
+- mceg/contracts/tic63082902_followup.yaml
+files:
+  scripts/tic63082902/__init__.py:
+    sha256: 3a381636b21d236aeda85e9aeb010b761b796a0490e377907451e1040ef00465
+    role: model
+    note: Unique TIC and Gaia identifiers, field center, regular sectors and path roots.
+  scripts/tic63082902/absolute.py:
+    sha256: ba700f9cc31d595d15f34ba117974b9f182b477d717b84dbe3cec81c4f758d40
+    role: model
+    note: Shared radius, DA, XP scale, TESS depth, G flux and the single MIS FUV likelihood. Conditional or
+      thick-H radius.
+  scripts/tic63082902/absolute.sh:
+    sha256: e93487937911c60d9867fd9b877dafbe6feb6c83f3a77f3b93faeb89b4fad7c0
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/absolute_review.py:
+    sha256: e0d5e5e0be79bf8c72d55430faa95c42db70af2271aae4bfc3ef0c9d47e7ea37
+    role: model
+    note: Check radii, gravity, XP, single FUV, log density, exposure integral and determinant against a second
+      numerical route.
+  scripts/tic63082902/analysis.sh:
+    sha256: 3eb008a2ebb98f1cd8c60172b86b412d8b34ae4095d3f6968a08b0b9e458be22
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/audit.sh:
+    sha256: ffef4b258240a5e1adcbca80142825924fa56caf455c8494abe4b174ee0268a4
+    role: support
+    note: Trial bookkeeping, isolated input staging or local integrity review. No inference changes.
+  scripts/tic63082902/brief.tex:
+    sha256: 3dc8d991fd3a3638987d9320d84630084f56acaba781ae2388075d986deda25b
+    role: model
+    note: Three-page report template following the TIC 52869343 page structure with target-specific methods
+      and caveats.
+  scripts/tic63082902/brief_data.py:
+    sha256: 84a5d02cfa1922b46b61b0be65147b2fd1c9fd0246316f1f386c22534c0df7fa
+    role: model
+    note: Three-page report from common. Project 512 DA draws, verify posterior transformations, compare injections
+      and fit both full and masked harmonics with equal-sector folds.
+  scripts/tic63082902/brief_plot.py:
+    sha256: 99614eab4419200c57e7e7d617df05bbbda847879a445abb09be978ae66548ca
+    role: model
+    note: Four plates, including the eight primary offsets, the photocentre inset, pointwise intervals, fold
+      residuals and matched aperture tests.
+  scripts/tic63082902/brief_report.py:
+    sha256: 202fa3321df1e5b1e3d0a1f5b84e54bbd7b177c74915a9a52a7165b93f48dc7d
+    role: model
+    note: Bind 39 posterior intervals, radius limits, signed checks and phase diagnostics to the report text.
+      Check all three pages.
+  scripts/tic63082902/brief_report.sh:
+    sha256: 22a655ef3490d78008c01bf97e6f504dc966dff65fd63834b8b66a06687e6265
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/check_comparison.py:
+    sha256: 567c53268b32da485ed3834250ba08d364b9f6f164378a1427ebf6acf76fc6a6
+    role: support
+    note: Stage all 120 inputs, recompile the distributed plates, check all table cells and verify the phase
+      models with independent orbital and linear solvers.
+  scripts/tic63082902/check_paired.py:
+    sha256: 90c507f1fa7062a61def8675973e443f66a25b614bcf0d53e116e35236605dbb
+    role: model
+    note: Verify all six paired weight tail shapes using stable normalization and independently recompute weighted
+      empirical quantiles.
+  scripts/tic63082902/closure.py:
+    sha256: 4672906f9712414f80feb11eb753177aaa2fb4d31ddef7c853c37b19d7ea840e
+    role: model
+    note: Stellar-prior replacement including dlogg/dR, atmosphere checks, and identical GLS projections.
+  scripts/tic63082902/common.py:
+    sha256: 4cdc530f0537617224b3c3044ea2d1f64eeaa4e19ac016c640643857300c2bae
+    role: model
+    note: Window positions, sky coordinates, spacecraft light time, folds, robust scales and serialization.
+  scripts/tic63082902/ephem.py:
+    sha256: 24e7c1262afe054ae94e4dd7da0770c6a621d25e46e6c65728e283b1cdccb7d5
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/external.py:
+    sha256: 62069fbe18f02458e4be8c5699b150785d4875c5882cd2042dc0cbcb0c7ae6f0
+    role: model
+    note: Calibrate XP band totals, GALEX flags and visit times, ZTF field correction and Gaia photometry timing.
+  scripts/tic63082902/extract.py:
+    sha256: c3d9a4feb4447eacc6d516ae27df141dc51c732b24c8e80f878bd2ff447359b4
+    role: model
+    note: Mask events to define the reference location. Keep all quality-zero frames with valid 9x9 pixels,
+      use one PRF and plane per frame, parse Table 1.
+  scripts/tic63082902/fetch.py:
+    sha256: b8c227438724ecf3160a3ec7d887cb57f0221d726ebe705dc10b1793ad988577
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_aux.py:
+    sha256: 8c8ce9cd7b05748c5797668f19c3c9f0ceda3910505b4d3fa2693c4628b8b202
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_field.py:
+    sha256: b4857e77b41b5ad32e610709d7f00e1b366d4dbbff97e816978b07b431d0b9b2
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_koester.py:
+    sha256: daaa7efbebb45113d618d59c5ba3de2ddce86ae3f112780081f8498908ee187d
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_prf.py:
+    sha256: b24fb3e5bcbf95ca0ccecdd6456fab525d952af87a6eecaf379f5bbaa5be4170
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_uv.py:
+    sha256: e8ba8cdea28bb71f0a703c895504d9c9f255c10ccd53dfaffcdf475072bd110a
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/fetch_xp.py:
+    sha256: 4ba3bf73632b3bc4ad8df1ea5572afdba5fc2cccef1223aade4dcdba9c49b87b
+    role: support
+    note: Acquisition from public archives. Recorded data hashes and request metadata define the actual snapshot.
+  scripts/tic63082902/figures.tex:
+    sha256: 41deb44052ac4a3b91979926d1d12d498cd2a86db4f15b03e2321baf5d044d94
+    role: model
+    note: Two-page Figures 1 to 3 presentation with reference model and conditional estimates.
+  scripts/tic63082902/finite.py:
+    sha256: 3daaafcd56f75cf16df5f8e6af61b48215bee0193fc9a5c5e65993bdb27ab24d
+    role: model
+    note: Independent source-plane integration of two images with an opaque disc. Restricted to common draw
+      subsets.
+  scripts/tic63082902/fit.sh:
+    sha256: 51db2a4f8a229c47354a27649f8b39d1c42968204b7d329a54543817967235d3
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/forecast.py:
+    sha256: 1af1486ba388dc3481ebfb1f763ba4f5e1df200cf5aa2d195e260fd76cbf8934
+    role: model
+    note: Predict correlated centers, geometric contact times and K2. Approximate geocentric UTC.
+  scripts/tic63082902/imports.json:
+    sha256: c6fbbce5d3c19df6e1df0c0cc1a02ac2dd82cca7f6f70f8816c7b16436d7f255
+    role: support
+    note: Supplementary imports pinned for the clean stage of figure replication.
+  scripts/tic63082902/inputs.py:
+    sha256: 9aa7c32de59fd0dd406f7f1a0b092b24bc7574aa1fbc98ee37098f2229b4cc17
+    role: model
+    note: Bin contiguous cadences, apply coverage and asteroid cuts, set errors, construct RV and Gaia AL rows.
+  scripts/tic63082902/joint_plot.py:
+    sha256: 79b8f807d82b6c95eb6f29c5134036ab1b50e930b5263c845d344676d8fc97cf
+    role: model
+    note: Figure 2 projections, folding, nuisance removal, conditional branch sampling and residuals. The same
+      operator accepts independent fluxes or observed fractions from the shared DA posterior.
+  scripts/tic63082902/koester.py:
+    sha256: e6bcfb88bec0025c7cb60ec8cdcf0227f78a37a232189e1b976e02f872feb76c
+    role: model
+    note: External grid and contamination stress test at the published SED point and two-band inversions.
+  scripts/tic63082902/layout.tex:
+    sha256: a8d3de2d1b2d85bf9d7902282549d91680638560e5decfd0c985af0397805b1e
+    role: support
+    note: Shared plotting margins, fonts and literature links.
+  scripts/tic63082902/leverage.py:
+    sha256: 828f7553d8337c9febfb8c0e287fec42505e8b15b5d85eeb478bc870da127818
+    role: model
+    note: Reweight integrated radius conditionals after dropping foreground windows or sectors.
+  scripts/tic63082902/model.py:
+    sha256: 77d7ff0faab984f53c52c0fca9573731de09b07532d1ecaa3ae7bddc62ec9639
+    role: model
+    note: TESS, Gaia AL and velocities, cooling and DA emission variants, physical priors and marginal density.
+  scripts/tic63082902/note.sh:
+    sha256: 5055bbc5ac7e8617e4c94e412a7d5f15f3de1271050db3566d7a0dff0565b5c4
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/note.tex:
+    sha256: a2bc938b27d7e59e10c45877f08a62f165e3ed47997e31ec5cc54941326a8915
+    role: model
+    note: Japanese analysis with estimator definitions, model boundaries, tested scales and follow-up criteria.
+  scripts/tic63082902/orbit.py:
+    sha256: c3b68644a45fef1292a533f6fd67e86af51900aa24a6b42ef4d50a324c17309b
+    role: model
+    note: Retarded primary and secondary, Jacobian, event centers, small-lens occultations and exposure integration.
+  scripts/tic63082902/paired.py:
+    sha256: 9045886c704fdc38c4701d1f5acd5b21cf70a4542d6573f5910790e8a3077dc4
+    role: model
+    note: Restrict both reductions to 5107 common native exposures before binning. Reweight both PRF fits. Compare
+      signed estimates with matched weights.
+  scripts/tic63082902/phase.py:
+    sha256: dc62f5994fe4b2967562c322f727d05c06c222d33d9749f9122ca1eb03177940
+    role: model
+    note: Figure 3 fixed beam and ellipsoidal terms. SAP fold with sectors weighted equally and periods outside
+      events.
+  scripts/tic63082902/pixels.py:
+    sha256: 1805c57bd51b04b2f1a98dd452674cf1037f4c3d13f2dc96e5a0baff4aba8d92
+    role: model
+    note: Figure 1 difference images, common PRF offset, mock shifts and asteroid veto.
+  scripts/tic63082902/predict.py:
+    sha256: 91e28be868ce29cb2f72136a2d7f0f71c95a8fda990266a8581861ee04f8b995
+    role: model
+    note: Draw selection, noise, baselines and exposure-averaged model predictions.
+  scripts/tic63082902/radius.py:
+    sha256: 4669e8233b20d427bad998514bba648a8f0f7be8a5a9ac093489e1ef52cae892
+    role: model
+    note: Nuisance-averaged fixed-radius comparisons, prior sensitivity and pulse plots.
+  scripts/tic63082902/record.py:
+    sha256: e9182646000186deb30351d8f3f9cef95817e7634cc6eb57c9b5f80a480f488b
+    role: support
+    note: Trial bookkeeping, isolated input staging or local integrity review. No inference changes.
+  scripts/tic63082902/replay.py:
+    sha256: c618c0d76d75c8ffa1b69216c272709754cfff813dc1b4ed003663ad948111a7
+    role: support
+    note: Trial bookkeeping, isolated input staging or local integrity review. No inference changes.
+  scripts/tic63082902/replication.py:
+    sha256: 588457056791f375342b5e70166fcc0235fedb211c693df50bf3f13d1367df6f
+    role: model
+    note: Recompute 817 summary columns, mass function and flux consistency. Stage 4 recorded commands offline.
+  scripts/tic63082902/report_plot.py:
+    sha256: 39af8426f23ffbeb6fa9add6fb11315a6fe268be247861a93fdc952a3af9ce96
+    role: model
+    note: Signed signal, shifts and model projections in the note.
+  scripts/tic63082902/run.sh:
+    sha256: b594b61074f272b1ead12e8225b396750c0d861ea404d904b5674e110cc732b5
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/sample.py:
+    sha256: 29a1167fe8fd077a8bebcef29d374612c4633dfdf6a7fff9c41d4eee5ae2218b
+    role: model
+    note: Bounded parameterization and fixed post-adaptation proposal mixture.
+  scripts/tic63082902/signal_check.py:
+    sha256: 7a05d3e6c41401c99c3f6d52e2ab64861aa3a74e285de47bcdf1bb126c452e67
+    role: model
+    note: Predicted clock, signed amplitudes, alternatives and overlapping off-phase controls.
+  scripts/tic63082902/source_review.py:
+    sha256: 68854471835181de55ea6a8c63601fc028654a8b01d39d191c3b511b510ab83f
+    role: support
+    note: Compare reviewed and original scripts in separately staged measurement and prediction runs. Preserve
+      all original trial input hashes.
+  scripts/tic63082902/spectra.py:
+    sha256: a3e478b38c9f5ce8fe6003d688913416c8247289d16e99174f0fe46076870957
+    role: model
+    note: Observed-frame extinction and photon bandpasses, stellar spectra and DA/He surface fluxes.
+  scripts/tic63082902/studies.py:
+    sha256: 51db78ab69b1d7036976337f5c04ff9b6e3e6a25276f2082259a0d63ad00eccb
+    role: model
+    note: Trial settings and product selections for derived studies. Start records pin the executed settings.
+  scripts/tic63082902/summarize.py:
+    sha256: a57701285f3207fffd3a60c19937dedc925205fd105a06eac5778a2cfa756836
+    role: model
+    note: Physical posterior quantities and rank-based chain diagnostics.
+  scripts/tic63082902/temperature.py:
+    sha256: 0208781f054d52a7bac6abc6a25953db0921eec2a59f6ffd84c31781acf7232b
+    role: model
+    note: Photometric scale transfer, pairwise inversion, cooling-track comparisons and synthetic checks.
+  scripts/tic63082902/variant.sh:
+    sha256: 54be9d1b8a805f350847531d2db2a46f9691c72bc55377b5019a3620d6030ac9
+    role: model
+    note: Run the indicated fit, numerical review or rendering stage with local interpreters. Exact arguments
+      in trial starts.
+  scripts/tic63082902/verify.py:
+    sha256: 1b582361abb477f9095f3d82295f0d17e6e470adc1bdea5e1a24568c95e08a5c
+    role: model
+    note: Independent physical transformations, orbital states, dense covariance, spectral and quadrature tests.
+  mceg/trials/bd1a23d79cdd440783841760f2dca3b5/start.json:
+    sha256: 31d602aadbe92388ef80b9b591e854fc6435bf1fceb8d301f9c9aa916682e1e5
+    role: model
+    note: Selection 5, target-specific TESS photometry, timing and literature RV inputs. Preliminary extraction
+      checked before recording the offline replay.
+  mceg/trials/9670065ca723432a9f1695d8e5aa40c0/start.json:
+    sha256: 215d5f518458532309c79e17dbf1c817c5c72570c5f201880888b0a2bbf21e3b
+    role: model
+    note: Figure 1 and secondary counterpart. Recover injected and observed positions relative to the masked
+      sector means. Check the asteroid ephemeris.
+  mceg/trials/d3e293e80d4f411da5c7b47eceb2dc7f/start.json:
+    sha256: 98b7d944909c15c57ee6df2f5313136aa3dcd77211f2311e9647d17a5cd1a248
+    role: model
+    note: TIC 63082902. Independent opaque radius and DA spectrum at the corresponding gravity. Blackbody primary.
+      Log-uniform T2. No SED.
+  mceg/trials/e9276521605b4d1e8d3a2f73b90e50fe/start.json:
+    sha256: 70fe135199d6fc760bf60558f2348bb8ff0d1b30a37b824654c159d86c368c1a
+    role: model
+    note: TIC 63082902. Conditional stress test of the geometry model with Gaussian radius 1.54 +/- 0.07 Earth.
+      This is a hypothesis, not independent data.
+  mceg/trials/8a0f841745fc41d9b7571b301f5370d1/start.json:
+    sha256: b4add11609b3330acd9c2d206d22ba1e574d4ee20f9ed601648a930e7bcea6b8
+    role: model
+    note: TIC 63082902. Secondary and spectroscopic clock check. The primary windows contain a baseline and
+      noise only. No pulse prior.
+  mceg/trials/97f054545dad49e7a96bde1426870769/start.json:
+    sha256: d8c968ed4abe8aa8e08319056878d6053a2568e86cb735a0464b32b63e8369c8
+    role: model
+    note: TIC 63082902. Free opaque radius, independent full TESS eclipse depth and G light fraction. No WD
+      flux prior.
+  mceg/trials/db86335d1681434e9d69efe3293e8f44/start.json:
+    sha256: 8eac27a42b2a6a3e12c851da96da67243c105e99895c3085302dd21f33ff13ab
+    role: model
+    note: TIC 63082902. DA WD with Montreal thick-H radius and blackbody primary. T1 4400 +/- 100 K and log-uniform
+      T2. No SED.
+  mceg/trials/93e7949f6c534c90bace853ca66eb0c3/start.json:
+    sha256: 5c2ea79ce7cd64eee2edb7a1a595f8053cff7df3f18a5f52771e69ed8d823634
+    role: model
+    note: TIC 63082902. Kawahara+2026 Fig. 2 counterpart. Independent opaque radius and flux.
+  mceg/trials/7a047d57768b4744a51ac0d8a262fa00/start.json:
+    sha256: 402cf730b4885b4b7ca721541bc8a328c169eed4a00d5c8c5d89c4196bb516e6
+    role: model
+    note: TIC 63082902. Kawahara+2026 Fig. 3 counterpart. Fixed amplitudes and a separate sector-wise diagnostic.
+  mceg/trials/58d7777dc7e1468ca2c5d411f18bceb8/start.json:
+    sha256: 5196ea73dc70cb4d4341b269ce0d1518ef364f329a9e050cee3f66db17b69025
+    role: model
+    note: TIC 63082902. Unbinned 600 and 200 s PRF cadences. Free depth, G fraction and opaque radius.
+  mceg/trials/76bb90d925474433ae79d6300008c388/start.json:
+    sha256: 4417820e2724681d7196696818ecf9ba631a9e8cea185f8e17e7fb065a297c34
+    role: model
+    note: TIC 63082902. Local quadratic windows out to 1 day on each side of conjunction. Free depth, G fraction
+      and opaque radius.
+  mceg/trials/2157eec6d62f43719e8833a9d29d8b87/start.json:
+    sha256: d118e2ef20858c3a5e4774733173eb7efdd989197a854bc7c575a8ac309ff3b9
+    role: model
+    note: TIC 63082902. TESS-SPOC PDCSAP S44-46 plus QLP SAP S71-72. An extraction sensitivity check. Free depth,
+      G fraction and opaque radius.
+  mceg/trials/1f7441cca73b47f4babf69b877bbc02a/start.json:
+    sha256: b2eea50278cc43e032684ffc53ccf91d64d20b5100e431a17751415088c59a3d
+    role: model
+    note: TIC 63082902. Remove the published APOGEE and NEID RVs. Gaia DR4 AL and RV plus PRF TESS. Free depth,
+      G fraction and opaque radius.
+  mceg/trials/bfc6565f6b824b64a4a5cc07bcc38900/start.json:
+    sha256: d2b4435e3cafe657feb8364313cc61fe987e9d0b113fe75f285688ef3079acd2
+    role: model
+    note: TIC 63082902. Foreground passage predicted without a pulse. Signed photometric amplitudes.
+  mceg/trials/c396a78384464e31a6cd3d0e27525def/start.json:
+    sha256: 2ebb1b9297fe7e8e9ebdff277e92a28c350068f5852b938951cccfead5045319
+    role: model
+    note: TIC 63082902. ZTF eclipse with local reference stars, Gaia epoch check, XP total fluxes and three
+      GALEX GR6 catalogs.
+  mceg/trials/ce023802c49347a9a7d483916e01a5cd/start.json:
+    sha256: af9a075341536b29a3981dca6869239a1bd69132ed94f0479f23dc92e029b672
+    role: model
+    note: TIC 63082902. External UV and eclipse consistency experiment using Gaia DR3 XP for the optical scale.
+      No joint SED adoption.
+  mceg/trials/6359aecb6ed2474a9bdbddac4d22014a/start.json:
+    sha256: c9454aa6e34624534a4b2f1920105e4c9d9784c27fced4dfccb786271e176288
+    role: model
+    note: TIC 63082902. Independent Koester grid check of the reported SED parameters and two-band inversions.
+  mceg/trials/6d42df0ccc7c4ad9a913aa997ed02001/start.json:
+    sha256: 2e864c4714d381d460175cecc61dcdca12d94fb810b38dedef5a0d4815d619c3
+    role: model
+    note: TIC 63082902. Check the inverted-transit approximation with an independent extended-source two-image
+      integral.
+  mceg/trials/7259032adcd7460ca8fb54c6ddd28ef3/start.json:
+    sha256: 6814cb726873367b754d0522acf2d6fdd4819b007773f9e9db76aa0c24d7e5f3
+    role: model
+    note: TIC 63082902. Nuisance-marginalized likelihood at fixed opaque radii. Each extraction analyzed separately.
+  mceg/trials/04683ba3ea524a52b88ee4a7c9d6a52c/start.json:
+    sha256: 0c9be6f342254536dec9d97862b5e22b9ce3dc3389e2dee45c7fd75684f80931
+    role: model
+    note: TIC 63082902. XP-conditioned common-radius DA fit. Variant common. Hold out the NUV.
+  mceg/trials/c4d56cd0a6c14541b8e5ea9ce612c9f9/start.json:
+    sha256: 86a5114530c94e12281ca49b020ae2cdd4429eca83e22344f68d4e77cb03eb58
+    role: model
+    note: TIC 63082902. XP-conditioned common-radius DA fit. Variant common_track. Hold out the NUV.
+  mceg/trials/e3f3d3e46bad4d3fabb3c7394ddf077b/start.json:
+    sha256: b82e2b6be42686d9557845e7a0e68eed019993f935dfff54f7bcde5d531ce14b
+    role: model
+    note: TIC 63082902. XP-conditioned common-radius DA fit. Variant common_pipeline. Hold out the NUV.
+  mceg/trials/e97415d2ad964791855899148918e63f/start.json:
+    sha256: 5e1e809e9a9d963e35c9faa825ba78bf0e6b452aa13e81e288445206a69eedef
+    role: model
+    note: TIC 63082902. XP-conditioned common-radius DA fit. Variant common_flexible. Hold out the NUV.
+  mceg/trials/1cc28c2a33e64b9f83bfb8adaf1e2628/start.json:
+    sha256: 69c5e9494d380e54a1081e86bee2547aa787c76310d5a785bb1dce3c43fbaf05
+    role: model
+    note: TIC 63082902. Fixed-radius sensitivity to the eight foreground passages.
+  mceg/trials/9415f65b5d2e4e7983c75739aec39d79/start.json:
+    sha256: b33c8c7038f85c920c635cdba93ce3a4bf5c54dff6e421fbcac22657cc49fb37
+    role: model
+    note: TIC 63082902. Confront the DA radius with phase and stellar constraints, maintaining common estimators.
+  mceg/trials/bd103a164cf24645a7bac7e6e5b8a664/start.json:
+    sha256: 3067a268bfde76ca36d75b235f7230df5a5a2fffd17da6c8b558c5a3f2dd3c1f
+    role: model
+    note: TIC 63082902. Forecast both apparent conjunctions and potential UV spectroscopy diagnostics.
+  mceg/trials/7eedef1cdc9b4816bec76836450bcb63/start.json:
+    sha256: 44af5d0ba53ee08c57bab57987b51951406e1a4bb424dd0e4b8236cee9beabd1
+    role: model
+    note: TIC 63082902. Offline reproduction of measurements and the three figures. Recompute posterior summaries.
+  mceg/trials/ba21313061f14f858122c3a7ff740073/start.json:
+    sha256: 13c02b744cef40f4e6817c6bd59788dd6d2623975fa34a516fa5e7934fc86fbb
+    role: model
+    note: TIC 63082902. Exploratory Japanese research note and two-page figure sheet.
+  mceg/trials/77eb0adbb7cf4da8af3f47bf43eef0eb/start.json:
+    sha256: 0bfcd470ea3d9e85ff81c1b26e4cb48cbb559768126751f3dd621f9bcd608e10
+    role: model
+    note: TIC 63082902. Matched native TESS frames. Assess the effect of the selection differences on the pulse
+      comparison and radii.
+  mceg/trials/3a01b7362fe54f588da24b588e729c3e/start.json:
+    sha256: 4b179c1a4c8f8d587faeca163e997597989adb5a46ac25325717fc4c46a90fc7
+    role: model
+    note: TIC 63082902. Three-page report. Field and pulse positions, joint predictions, folded phase curve,
+      aperture checks and DA table.
+models:
+- id: tic63082902_followup
+  description: TIC 63082902 (2MASS J07515777+1807352, Gaia DR4 668547707285277440). Local 10.3-day mode, 2026-12-20
+    follow-up. No survey completeness statement or manuscript adoption.
+  bindings:
+  - path: scripts/tic63082902/__init__.py
+  - path: scripts/tic63082902/absolute.py
+  - path: scripts/tic63082902/absolute.sh
+  - path: scripts/tic63082902/absolute_review.py
+  - path: scripts/tic63082902/analysis.sh
+  - path: scripts/tic63082902/brief.tex
+  - path: scripts/tic63082902/brief_data.py
+  - path: scripts/tic63082902/brief_plot.py
+  - path: scripts/tic63082902/brief_report.py
+  - path: scripts/tic63082902/brief_report.sh
+  - path: scripts/tic63082902/check_paired.py
+  - path: scripts/tic63082902/closure.py
+  - path: scripts/tic63082902/common.py
+  - path: scripts/tic63082902/external.py
+  - path: scripts/tic63082902/extract.py
+  - path: scripts/tic63082902/figures.tex
+  - path: scripts/tic63082902/finite.py
+  - path: scripts/tic63082902/fit.sh
+  - path: scripts/tic63082902/forecast.py
+  - path: scripts/tic63082902/inputs.py
+  - path: scripts/tic63082902/joint_plot.py
+  - path: scripts/tic63082902/koester.py
+  - path: scripts/tic63082902/leverage.py
+  - path: scripts/tic63082902/model.py
+  - path: scripts/tic63082902/note.sh
+  - path: scripts/tic63082902/note.tex
+  - path: scripts/tic63082902/orbit.py
+  - path: scripts/tic63082902/paired.py
+  - path: scripts/tic63082902/phase.py
+  - path: scripts/tic63082902/pixels.py
+  - path: scripts/tic63082902/predict.py
+  - path: scripts/tic63082902/radius.py
+  - path: scripts/tic63082902/replication.py
+  - path: scripts/tic63082902/report_plot.py
+  - path: scripts/tic63082902/run.sh
+  - path: scripts/tic63082902/sample.py
+  - path: scripts/tic63082902/signal_check.py
+  - path: scripts/tic63082902/spectra.py
+  - path: scripts/tic63082902/studies.py
+  - path: scripts/tic63082902/summarize.py
+  - path: scripts/tic63082902/temperature.py
+  - path: scripts/tic63082902/variant.sh
+  - path: scripts/tic63082902/verify.py
+  - path: mceg/trials/bd1a23d79cdd440783841760f2dca3b5/start.json
+  - path: mceg/trials/9670065ca723432a9f1695d8e5aa40c0/start.json
+  - path: mceg/trials/d3e293e80d4f411da5c7b47eceb2dc7f/start.json
+  - path: mceg/trials/e9276521605b4d1e8d3a2f73b90e50fe/start.json
+  - path: mceg/trials/8a0f841745fc41d9b7571b301f5370d1/start.json
+  - path: mceg/trials/97f054545dad49e7a96bde1426870769/start.json
+  - path: mceg/trials/db86335d1681434e9d69efe3293e8f44/start.json
+  - path: mceg/trials/93e7949f6c534c90bace853ca66eb0c3/start.json
+  - path: mceg/trials/7a047d57768b4744a51ac0d8a262fa00/start.json
+  - path: mceg/trials/58d7777dc7e1468ca2c5d411f18bceb8/start.json
+  - path: mceg/trials/76bb90d925474433ae79d6300008c388/start.json
+  - path: mceg/trials/2157eec6d62f43719e8833a9d29d8b87/start.json
+  - path: mceg/trials/1f7441cca73b47f4babf69b877bbc02a/start.json
+  - path: mceg/trials/bfc6565f6b824b64a4a5cc07bcc38900/start.json
+  - path: mceg/trials/c396a78384464e31a6cd3d0e27525def/start.json
+  - path: mceg/trials/ce023802c49347a9a7d483916e01a5cd/start.json
+  - path: mceg/trials/6359aecb6ed2474a9bdbddac4d22014a/start.json
+  - path: mceg/trials/6d42df0ccc7c4ad9a913aa997ed02001/start.json
+  - path: mceg/trials/7259032adcd7460ca8fb54c6ddd28ef3/start.json
+  - path: mceg/trials/04683ba3ea524a52b88ee4a7c9d6a52c/start.json
+  - path: mceg/trials/c4d56cd0a6c14541b8e5ea9ce612c9f9/start.json
+  - path: mceg/trials/e3f3d3e46bad4d3fabb3c7394ddf077b/start.json
+  - path: mceg/trials/e97415d2ad964791855899148918e63f/start.json
+  - path: mceg/trials/1cc28c2a33e64b9f83bfb8adaf1e2628/start.json
+  - path: mceg/trials/9415f65b5d2e4e7983c75739aec39d79/start.json
+  - path: mceg/trials/bd103a164cf24645a7bac7e6e5b8a664/start.json
+  - path: mceg/trials/7eedef1cdc9b4816bec76836450bcb63/start.json
+  - path: mceg/trials/ba21313061f14f858122c3a7ff740073/start.json
+  - path: mceg/trials/77eb0adbb7cf4da8af3f47bf43eef0eb/start.json
+  - path: mceg/trials/3a01b7362fe54f588da24b588e729c3e/start.json
+  contracts:
+  - path: mceg/contracts/tic63082902_followup.yaml
+    model_id: gaiatessslb.tic63082902.followup

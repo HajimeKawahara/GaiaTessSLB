@@ -1,0 +1,71 @@
+{
+  "dataset": "Two Micron All Sky Survey All-Sky Release Atlas Images",
+  "dataset_doi": "https://doi.org/10.26131/IRSA121",
+  "search": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=102.07364220091273%2C-33.017858286790904&SIZE=0.14",
+  "records": [
+    {
+      "path": "ji0700127.fits.gz",
+      "sha256": "a4779bba2abb760871f66fe776d4314c1e3e99486d1c021e8ffe5ad834948289",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990124s/s070/image/ji0700127.fits.gz",
+      "metadata": {
+        "ut": "05:13:59.90",
+        "ut_date": "990124",
+        "filter": "j",
+        "skyval": 107.8708038,
+        "magzp": 20.9139,
+        "naxis1": 512,
+        "naxis2": 1024
+      }
+    },
+    {
+      "path": "ji0700139.fits",
+      "sha256": "d3f0da1e02354c6d2877c9e13552102c7411664b21b1a9f3558b5c2c8e4045ca",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990124s/s070/image/ji0700139.fits.gz?center=102.07364220091273%2C-33.017858286790904deg&size=340arcsec&gzip=false",
+      "metadata": {
+        "ut": "05:14:17.73",
+        "ut_date": "990124",
+        "filter": "j",
+        "skyval": 107.9017181,
+        "magzp": 20.9138,
+        "naxis1": 340,
+        "naxis2": 255
+      }
+    },
+    {
+      "path": "ji0710139.fits.gz",
+      "sha256": "778c5bc2fc67434d20578aca5e513d0459b4532eddb9c8bf587a2b42b6e4fae3",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990124s/s071/image/ji0710139.fits.gz",
+      "metadata": {
+        "ut": "05:21:16.73",
+        "ut_date": "990124",
+        "filter": "j",
+        "skyval": 106.3538666,
+        "magzp": 20.9113,
+        "naxis1": 512,
+        "naxis2": 1024
+      }
+    }
+  ],
+  "acquisition_date_utc": "1999-01-24T05:16:31.453",
+  "image_center_ra_deg": 102.07360829345001,
+  "image_center_dec_deg": -33.01801228435857,
+  "gaia_reference_epoch": 2017.5,
+  "pmra_mas_per_year": 5.551474686167808,
+  "pmdec_mas_per_year": 30.069310249886318,
+  "central_peak_east_north_arcsec": [
+    -0.5,
+    -0.5
+  ],
+  "maximum_wcs_roundtrip_error_arcsec": 1.2852598261555513e-10,
+  "grid_pixel_arcsec": 1,
+  "display_half_width_arcsec": 155.0,
+  "central_box_width_arcsec": 70,
+  "tess_pixel_arcsec": 21,
+  "displayed_coverage_fraction": 1.0,
+  "reference_magzp": 20.913,
+  "display_vmin": -1.0,
+  "display_vmax": 26.60579288804369,
+  "asinh_a": 0.02,
+  "orientation": "North up and east right.",
+  "processing": "Subtract SKYVAL, match MAGZP, reproject by bilinear interpolation and average covered pixels. No registration shift."
+}

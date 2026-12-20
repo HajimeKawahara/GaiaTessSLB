@@ -1,0 +1,61 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:12:43.787768Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "d_ppm_median": {
+      "unit": "ppm",
+      "value": 3924.1922907067938
+    },
+    "m2_median": {
+      "unit": "solar masses",
+      "value": 1.1058515467778416
+    },
+    "max_rhat": {
+      "unit": "1",
+      "value": 1.0032301094140015
+    },
+    "min_bulk": {
+      "unit": "1",
+      "value": 5747.1318476741035
+    },
+    "min_tail": {
+      "unit": "1",
+      "value": 3573.3390342916036
+    },
+    "opaque_radius_p95": {
+      "unit": "Earth radii",
+      "value": 0.9375149221626741
+    },
+    "peak_median": {
+      "unit": "ppm",
+      "value": 1398.7153052541073
+    },
+    "period_median": {
+      "unit": "days",
+      "value": 10.298567367279006
+    },
+    "rwd_median": {
+      "unit": "Earth radii",
+      "value": 0.37426257142730796
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/geometry/acceptance.csv": "91911ed6cdf8aef7cb249dd5c695686fd1e8f300826a0222ef6e4ad8e20a2f26",
+    "results/followup/tic63082902/geometry/chains.npz": "210eb22c90cf8257e5dee3b206fe62771931f2284ea87b82ee8a9fab9ccd6fd4",
+    "results/followup/tic63082902/geometry/diagnostics.json": "4f16cff9fe988c2f217385019000f926f94b05985edba719ae4a2e02896d6002",
+    "results/followup/tic63082902/geometry/model.json": "7720f01c85ffaf7d2d76beb81138d49eb6b65837cfc9d2465dda6fd86cda44a8",
+    "results/followup/tic63082902/geometry/physical.npz": "aaa59e63c5888efa88e851d178bb63e2376386a0588fa56da42b38c76003bb83",
+    "results/followup/tic63082902/geometry/summary.csv": "129d30659c71c697c02f6f0577ddf2efd1d85faa712c437c9928d10aa58a00d8",
+    "results/followup/tic63082902/geometry/validation.json": "d8e99228feabf92da964654896293234b7f2680fa71c87b731e20799cf66957b",
+    "results/followup/tic63082902/geometry/windows.csv": "b4f1568b8a74997ae176e1ef9303084c86dceacb646020c4e2f62ae5ea7e7f15"
+  },
+  "start_sha256": "d8c968ed4abe8aa8e08319056878d6053a2568e86cb735a0464b32b63e8369c8",
+  "summary": "All 16 chains completed. Rank diagnostics, posterior replay and independent numerical checks passed. The opaque-radius posterior reaches the lower prior boundary. Quote a one-sided limit, conditional on limb darkening, adopted stellar priors and local noise.",
+  "trial_id": "97f054545dad49e7a96bde1426870769"
+}

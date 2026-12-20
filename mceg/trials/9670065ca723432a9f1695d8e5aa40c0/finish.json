@@ -1,0 +1,87 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T01:52:38.219207Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "asteroid_distance": {
+      "unit": "pixels",
+      "value": 0.5015038555278042
+    },
+    "primary_failed": {
+      "unit": "events",
+      "value": 0.0
+    },
+    "primary_injections": {
+      "unit": "events",
+      "value": 536.0
+    },
+    "primary_mock_failed": {
+      "unit": "events",
+      "value": 0.0
+    },
+    "primary_mock_radius68": {
+      "unit": "arcsec",
+      "value": 5.665486856951385
+    },
+    "primary_mock_radius95": {
+      "unit": "arcsec",
+      "value": 14.491346620245
+    },
+    "primary_n": {
+      "unit": "events",
+      "value": 8.0
+    },
+    "primary_radius": {
+      "unit": "arcsec",
+      "value": 1.285202868282758
+    },
+    "secondary_failed": {
+      "unit": "events",
+      "value": 0.0
+    },
+    "secondary_injections": {
+      "unit": "events",
+      "value": 737.0
+    },
+    "secondary_mock_failed": {
+      "unit": "events",
+      "value": 0.0
+    },
+    "secondary_mock_radius68": {
+      "unit": "arcsec",
+      "value": 1.4877284995123499
+    },
+    "secondary_mock_radius95": {
+      "unit": "arcsec",
+      "value": 3.1793934011175855
+    },
+    "secondary_n": {
+      "unit": "events",
+      "value": 11.0
+    },
+    "secondary_radius": {
+      "unit": "arcsec",
+      "value": 0.5186485922242756
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/pixels/asteroid.json": "90fadbffe85e54fca99e1e93f673f9c0edf1c59bdcf7d69074339703d09fb7cb",
+    "results/followup/tic63082902/pixels/centroids.csv": "d99268db682e7a7218f379d2c7204e2a6eb91261c2eb1bf0cf10c9fa7fc66ce6",
+    "results/followup/tic63082902/pixels/differences.npz": "22d6d8fc5d732ed1232e8b2470213ac2918fe855706ec12bc76f4c8328141d18",
+    "results/followup/tic63082902/pixels/field.json": "2d44fc1e81f8a38bfae9faa141cf1fc7e642b2245d989d8a3bf898c108840e73",
+    "results/followup/tic63082902/pixels/field.npz": "724b15ecd9b2baaf4f528ea46c78f128d9a5c1471c041b9f64b89bae6a23f0a2",
+    "results/followup/tic63082902/pixels/fig1.pdf": "319c05df7f27d16c8b5e3d6b8cb7e8a420d99b4880bd29508cd31f5b0ac8b8a1",
+    "results/followup/tic63082902/pixels/fig1.png": "b2c788498bd52a5ce6ac7f3afe282fe7f928955938d7f0a31742f63035237079",
+    "results/followup/tic63082902/pixels/pixels.json": "f46855d52cee7eecc4c83947e33df0e7226ca17509e453b4bd74b09528c5db91",
+    "results/followup/tic63082902/pixels/secondary_positions.pdf": "356b210aa316c5a9a8d8b4bbf4c2e427c6f0048a0ee658fcd2d03a435c8f4cad",
+    "results/followup/tic63082902/pixels/secondary_positions.png": "fc1f168bc4be0e9bd010ca323f9aa9bb935d38dd55b6835e0454c7157601c891"
+  },
+  "start_sha256": "215d5f518458532309c79e17dbf1c817c5c72570c5f201880888b0a2bbf21e3b",
+  "summary": "All pilot image fits and figures reproduce. Both stacks lie inside their simulated 68% radii. Overlapping windows, image model errors and unresolved sources limit the test.",
+  "trial_id": "9670065ca723432a9f1695d8e5aa40c0"
+}

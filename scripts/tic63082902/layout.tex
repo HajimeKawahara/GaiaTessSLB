@@ -1,0 +1,43 @@
+% Shared typography for the figure sheet and the Japanese research note.
+\usepackage[a4paper,left=16mm,right=16mm,top=20mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,array,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage[scale=0.93]{tgheros}
+\usepackage[bookmarksopen=true,dvipdfmx]{hyperref}
+\usepackage{pxjahyper}
+\definecolor{ink}{HTML}{192433}
+\definecolor{blue}{HTML}{07539A}
+\definecolor{teal}{HTML}{007861}
+\definecolor{muted}{HTML}{4A6076}
+\definecolor{frost}{HTML}{EDF5F9}
+\definecolor{rulecolor}{HTML}{ADBFCE}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal,pdfauthor={GaiaTessSLB},pdftitle={TIC 63082902 / Self-lensing and the white dwarf radius}}
+\graphicspath{{results/followup/tic63082902/}{\workpath/}}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{blue} GaiaTessSLB\hspace{5mm}\textcolor{muted}{/}\hspace{5mm}TIC 63082902}
+\fancyhead[R]{\sffamily\small\color{muted}SELECTION 5\qquad\textcolor{blue}{\doctag}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Gaia DR4 668547707285277440\enspace\textbullet\enspace 2MASS J07515777+1807352}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}20 DEC 2026\hspace{6mm}\textcolor{blue}{\bfseries\thepage}}
+\renewcommand{\headrule}{{\color{rulecolor}\hrule width\headwidth height .5pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength\tabcolsep{6pt}
+\renewcommand{\arraystretch}{1.19}
+\raggedbottom
+\newcommand{\RE}{R_{\oplus}}
+\newcommand{\MS}{M_{\odot}}
+\newcommand{\RS}{R_{\odot}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\hdr}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}%
+ {\sffamily\bfseries\fontsize{18}{22}\selectfont\textcolor{teal}{#1}\hspace{4mm}#2\par}\vspace{1mm}}
+\newcommand{\subt}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\chart}[2][1]{\par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\par}
+\newcommand{\explain}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\emphline}[1]{\par\vspace{1mm}\begingroup\setlength{\fboxsep}{3mm}\colorbox{frost}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\color{ink}#1}}\par\endgroup\vspace{1mm}}
+\newcommand{\linkpaper}{\href{https://arxiv.org/html/2612.16695v1}{Kawahara et al. (2026)}}
+\newcommand{\linkmw}{\href{https://arxiv.org/html/2601.14378v2}{Motherway et al. (2026)}}
+\newcommand{\linksky}{\href{https://github.com/Belzedar94/tess-gaia-dr4-double-self-lensing-candidates/blob/v1.0.0/REPORT.md}{SkyDex v1.0.0}}
+\newcommand{\pulsename}{TIC 63082902}

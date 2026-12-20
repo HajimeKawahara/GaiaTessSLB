@@ -1,0 +1,42 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:30:21.250850Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "g_depth": {
+      "unit": "percent",
+      "value": 3.16948
+    },
+    "g_se": {
+      "unit": "percent",
+      "value": 0.74532
+    },
+    "mis_fuv": {
+      "unit": "microJy",
+      "value": 19.616255
+    },
+    "mis_nuv": {
+      "unit": "microJy",
+      "value": 200.54434
+    },
+    "xp_tess": {
+      "unit": "mJy",
+      "value": 34.779317
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/external/checks.json": "9438547d842f544b08aa709cd1afccde62cdbe70adf34874980b8d4d3ebccef6",
+    "results/followup/tic63082902/external/ztf.pdf": "f4374d9e2d79c052c8fb76ed5e05a979e9c0195ccd3a1cbcc6d04e85dab63626",
+    "results/followup/tic63082902/external/ztf.png": "3f94a4f31515203c8b5e162292dc5424c6147a78a0e3da2fc62bd4a25556cc53",
+    "results/followup/tic63082902/external/ztf_eclipse.csv": "99d0be0e8b22da4e0ad84c5aeabdd0ac451a54a8e3059914103e3380d8e300f5",
+    "results/followup/tic63082902/external/ztf_good.csv": "a794d6a85ae954ab9ef9182bc77e9d4e8cb880bf5a650308b9d98a8de5598787"
+  },
+  "start_sha256": "2ebb1b9297fe7e8e9ebdff277e92a28c350068f5852b938951cccfead5045319",
+  "summary": "Five nights with ZTF g-band eclipses. Reference-star corrections decrease the raw depth. Gaia DR3 XP fixes the total optical scale. The short unflagged GALEX MIS exposure is out of eclipse. The AIS and MISMWS FUV flags are 256.",
+  "trial_id": "c396a78384464e31a6cd3d0e27525def"
+}

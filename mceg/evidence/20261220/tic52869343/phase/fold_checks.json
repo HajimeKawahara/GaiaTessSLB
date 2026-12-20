@@ -1,0 +1,77 @@
+{
+  "checked_bins": 220,
+  "maximum_data_difference_ppm": 4.547473508864641e-13,
+  "maximum_residual_difference_ppm": 4.547473508864641e-13,
+  "retained_native": 18632,
+  "retained_binned": 11742,
+  "minimum_sectors": 3,
+  "fit_to_fold": {
+    "sectors": [
+      6,
+      7,
+      33,
+      34,
+      87
+    ],
+    "order": [
+      "beaming",
+      "cosine",
+      "ellipsoidal",
+      "sine_harmonic_2",
+      "offset"
+    ],
+    "coefficients_ppm": [
+      334.823276763551,
+      -7.181811021389862,
+      -123.07938730503828,
+      85.49295039762086,
+      40.06200588673455
+    ],
+    "sector_jackknife_sd_ppm": [
+      310.7690421667768,
+      126.43267716403294,
+      179.67764214793957,
+      113.73259079164363,
+      34.675825905464116
+    ],
+    "leave_one_out_ppm": [
+      [
+        332.0415315548943,
+        36.01415452204662,
+        -149.73438485038446,
+        38.17468516141923,
+        31.815158709809083
+      ],
+      [
+        129.09160183016925,
+        -17.73436276868471,
+        -252.58028989063595,
+        103.21558631123659,
+        23.975943579084607
+      ],
+      [
+        204.9694145014901,
+        -33.53317026968537,
+        -102.9468763462414,
+        181.05580133385445,
+        64.19020521560353
+      ],
+      [
+        546.3262108411301,
+        80.43655380939177,
+        -140.4099518547669,
+        18.870939754631287,
+        48.60527274110126
+      ],
+      [
+        464.4167168166674,
+        -105.34763621965791,
+        25.824575749830792,
+        92.83958914533848,
+        16.202722135860554
+      ]
+    ],
+    "note": "Fit the displayed data with equal bin weights after applying the same sector baselines and phase-bin operator to the templates. All phases retained. The plotted theoretical overlay stays fixed."
+  },
+  "checks_pdf_sha256": "6aa430d9efd360394d042a55c399d050a45fff441988fc72edb46eab4b544110"
+}

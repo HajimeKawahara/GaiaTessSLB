@@ -1,0 +1,30 @@
+{
+  "capture": "complete",
+  "capture_errors": {},
+  "execution": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T02:14:06.774342Z",
+  "format": "mceg-trial-finish-v1",
+  "input_check": "matched",
+  "input_issues": {},
+  "metrics": {
+    "al_rms": {
+      "unit": "mas",
+      "value": 0.03664161869248686
+    },
+    "rv_max_standardized": {
+      "unit": "1",
+      "value": 2.7211168264
+    }
+  },
+  "outputs": {
+    "results/followup/tic63082902/joint/bins.csv": "6fb244718e696e5295dc9c7f96aadbdb59462d6c429b4f104da6fe4bd2b08371",
+    "results/followup/tic63082902/joint/fig2.pdf": "c23012489be1a7c65e56eeb1e8ccc8943939f6fd92653522ccf2a88dd66db52f",
+    "results/followup/tic63082902/joint/fig2.png": "72b804e478d6759668b9406b7a8fc5bb8a7cea63e88e126e53e4320546b77c1d",
+    "results/followup/tic63082902/joint/predictions.npz": "2a20a95846574e7faedd38e2b127b49f6edadcaad54c53e2acf54e745b6ec061",
+    "results/followup/tic63082902/joint/residuals.json": "f5c909a01f97d10fb5a2e495d1980bf5764477963c45bb1f9b074de2732ca1f4"
+  },
+  "start_sha256": "5c2ea79ce7cd64eee2edb7a1a595f8053cff7df3f18a5f52771e69ed8d823634",
+  "summary": "512 draws from the independent-radius fit. All 19 windows, 77 field crossings and 51 RVs contribute. The inset uses along-scan constraints, not two-coordinate positions.",
+  "trial_id": "93e7949f6c534c90bace853ca66eb0c3"
+}
