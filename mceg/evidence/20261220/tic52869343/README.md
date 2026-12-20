@@ -1,10 +1,12 @@
 # TIC 52869343 · SLB candidate (SLC)
 
-Selection 5 · Gaia DR4 5583084926455785728 · G = 13.0802 · T = 12.606 · Study opened 20 December 2026 JST
+Selection 5 · Gaia DR4 5583084926455785728 · G = 13.0802 · T = 12.606 · 20 December 2026
 
-**[English report with Figures 1–3 and 35 parameter estimates, three-page PDF](tic52869343_report.pdf)** · [LaTeX source](tic52869343_report.tex) · [Reproduction guide](reproduction.md)
+**[English analysis note · 3 pages](tic52869343_en.pdf)** · [TeX source](tic52869343_en.tex) · [Reproduction guide](reproduction.md)
 
-[Figures 1–3 and the aperture comparison, two-page PDF](phase/tic52869343_figures_1-3.pdf)
+[SkyDex Candidate B](https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates) (same TESS exposures) · Jiménez Alba (2026), Zenodo, [DOI: 10.5281/zenodo.25403884](https://doi.org/10.5281/zenodo.25403884)
+
+[Archived report · 3 pages](tic52869343_report.pdf) · [Figures 1–3 and the aperture comparison · 2 pages](phase/tic52869343_figures_1-3.pdf)
 
 [Figure 1 PDF](pixels/tic52869343_centroid_offsets.pdf) · [PNG](pixels/tic52869343_centroid_offsets.png)
 

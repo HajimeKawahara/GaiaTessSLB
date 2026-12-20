@@ -2,9 +2,11 @@
 
 Selection 5 · TOI-6936 · 2MASS J07515777+1807352 · Gaia DR4 668547707285277440 · 20 December 2026
 
-**[English report with the white dwarf radius comparison · 4 pages](tic63082902_en.pdf)** · [TeX source](tic63082902_en.tex) · [Reproduction guide](reproduction.md)
+**[English analysis note · 4 pages](tic63082902_en.pdf)** · [TeX source](tic63082902_en.tex) · [Reproduction guide](reproduction.md)
 
-[Figures 1–3 and Table 1 · 3 pages](tic63082902_report.pdf) · [Figures with independent light fractions · 2 pages](report/tic63082902_figures_1-3.pdf) · [Technical note in Japanese](report/tic63082902.pdf) · [Matched exposures](paired/paired.pdf) · [Ephemeris through 2027](forecast/events.csv)
+[SkyDex Candidate A](https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates) (same TESS exposures) · Jiménez Alba (2026), Zenodo, [DOI: 10.5281/zenodo.25403884](https://doi.org/10.5281/zenodo.25403884)
+
+[Archived report · 3 pages](tic63082902_report.pdf) · [Figures with independent light fractions · 2 pages](report/tic63082902_figures_1-3.pdf) · [Technical note in Japanese](report/tic63082902.pdf) · [Matched exposures](paired/paired.pdf) · [Ephemeris through 2027](forecast/events.csv)
 
 **TESS shows eight brightenings at foreground conjunction and eleven secondary eclipses.** Fitting the occulting radius and the white dwarf (WD) light independently gives a one-sided 95% upper limit of 0.938 Earth radii with PRF photometry. A DA model that ties occultation, eclipse light and far-UV emission to one WD gives 1.045 Earth radii. The tension depends on the photometric extraction.
 
@@ -20,7 +22,7 @@ The [three-page report](tic63082902_report.pdf) follows the layout of `tic528693
 | 1 | [Figure 2 · Pulses, eclipses, Gaia astrometry, sky orbit and three RV series](comparison/tic63082902_joint_fit_orbit_inset.pdf) | [20-minute bins](comparison/joint_bins.csv) · [Predictions from 512 draws and residuals](comparison/joint_da.npz) · [Settings](comparison/orbit.json) |
 | 2 | [Figure 3 · TESS phase curve and fixed prediction](comparison/tic63082902_phasecurve_prediction.pdf) | [220 bins](comparison/sap_220.csv) · [Predicted curves](comparison/intrinsic.npz) · [Sector tests](comparison/beaming.json) |
 | 2 | [Aperture comparison · 44 bins and 11 amplitude estimates](comparison/tic63082902_phasecurve_checks.pdf) | [Sample counts](comparison/selection.csv) · [All 16 tests](comparison/amplitudes.csv) |
-| 3 | [Table 1 · Orbit, stars, conjunctions, flux, noise and dilution](tic63082902_report.pdf#page=3) | [Posterior intervals for 39 quantities](comparison/posterior.csv) · [Independent checks](comparison_review.json) |
+| 3 | [Table 1 · Orbit, stars, conjunctions, flux, noise and dilution](tic63082902_en.pdf#page=3) | [Posterior intervals for 39 quantities](comparison/posterior.csv) · [Independent checks](comparison_review.json) |
 | 4 | [Figures 4–5 · WD radius constraints](tic63082902_en.pdf#page=4) | [Pulse likelihoods](radius/ratios.json) · [Sensitivity to the primary prior](closure/priors.csv) |
 
 **Orbit and WD.** The period is 10.2985673 d. The WD mass is 1.119 (−0.052, +0.050) solar masses, its radius is 1.045 (−0.038, +0.039) Earth radii and its temperature is 11,329 (−99, +97) K. Table 1 gives the theoretical radius and the radius ratio. The fit leaves the primary temperature fixed and assigns no WD cooling age.

@@ -1,12 +1,12 @@
 # Reproducing the TIC 63082902 analysis
 
-[SLB candidate (SLC) review](README.md) · [Four-page report](tic63082902_en.pdf) · [Three-page report](tic63082902_report.pdf) · [Figures 1–3](report/tic63082902_figures_1-3.pdf) · [Japanese note](report/tic63082902.pdf) · [Analysis code](../../../../scripts/tic63082902)
+[SLB candidate (SLC) review](README.md) · [English analysis note](tic63082902_en.pdf) · [Archived report](tic63082902_report.pdf) · [Figures 1–3](report/tic63082902_figures_1-3.pdf) · [Japanese note](report/tic63082902.pdf) · [Analysis code](../../../../scripts/tic63082902)
 
 Run the commands from the GaiaTessSLB repository root. TIC 52869343 supplied the report layout only. All posterior draws belong to TIC 63082902. Each trial records hashes for its shared code and data dependencies.
 
-## Rebuild the English reports from the checkout
+## Rebuild the English note and archived report
 
-Both editions use the [three-page source](tic63082902_report.tex) and four PDF figures in `comparison/`. The [four-page source](tic63082902_en.tex) sets the candidate title and adds `radius/radius.pdf` and `closure/mass_radius.pdf`. Run the three-page build from `comparison/` to preserve the figure paths embedded by pdfTeX. Both builds need only Bash and pdfLaTeX.
+Both editions use the [archived report](tic63082902_report.tex) and four PDF figures in `comparison/`. The [English note](tic63082902_en.tex) sets the candidate title, updates the SkyDex citation on page 3 and adds `radius/radius.pdf` and `closure/mass_radius.pdf`. Run the three-page build from `comparison/` to preserve the figure paths embedded by pdfTeX. Both builds need only Bash and pdfLaTeX.
 
 ```bash
 p=mceg/evidence/20261220/tic63082902

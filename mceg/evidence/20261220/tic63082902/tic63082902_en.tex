@@ -3,11 +3,18 @@
 % under comparison, radius, closure, thermal, koester and signal.
 \RequirePackage{etoolbox}
 \AtBeginDocument{%
+  \hypersetup{pdftitle={TIC 63082902 - A candidate self-lensing binary}}%
   \let\reportpage\startpage
   \renewcommand{\startpage}[2]{%
     \let\startpage\reportpage
     \reportpage{TIC 63082902, a candidate self-lensing binary}{#2}}%
-  \patchcmd{\finishpage}{\enspace3}{\enspace4}{}{\errmessage{Check the report footer}}}
+  \patchcmd{\finishpage}{\enspace3}{\enspace4}{}{\errmessage{Check the report footer}}%
+  \let\reportfooter\finishpage
+  \renewcommand{\finishpage}[1]{\reportfooter{%
+    \ifnum\value{page}=3
+      \href{https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates}{SkyDex Candidate A} (same TESS exposures) \textperiodcentered\
+      Jiménez Alba (2026), Zenodo, \href{https://doi.org/10.5281/zenodo.25403884}{DOI: 10.5281/zenodo.25403884}%
+    \else#1\fi}}}
 \AtEndDocument{%
   \newpage
   \startpage{How large is the white dwarf?}{radius}

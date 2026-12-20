@@ -43,12 +43,12 @@ counts are in [MCEG](mceg/README.md#current-survey-census-and-selection-counts-2
 ## SLB candidates (SLC)
 
 These two Selection 5 candidates have separate [MCEG records](mceg/README.md#slb-candidates-slc).
-Both reports follow Figures 1–3 of Kawahara et al. (2026).
+Both notes follow Figures 1–3 of Kawahara et al. (2026).
 
-| Candidate | English report | Open question |
+| Candidate | English analysis note | Open question |
 | --- | --- | --- |
-| [TIC 52869343](mceg/evidence/20261220/tic52869343/README.md) | [Figures and joint fit](mceg/evidence/20261220/tic52869343/tic52869343_report.pdf) | Is the lens a white dwarf? |
-| [TIC 63082902](mceg/evidence/20261220/tic63082902/README.md) | [Figures, joint fit and radius comparison](mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) | Is the white dwarf inflated? |
+| [TIC 52869343](mceg/evidence/20261220/tic52869343/README.md) | [PDF · 3 pages](mceg/evidence/20261220/tic52869343/tic52869343_en.pdf) | Is the lens a white dwarf? |
+| [TIC 63082902](mceg/evidence/20261220/tic63082902/README.md) | [PDF · 4 pages](mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) | Is the white dwarf inflated? |
 
 ## Reproduce the saved figures and table
 

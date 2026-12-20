@@ -45,7 +45,7 @@ exploratory records. The adopted SLB5 and SLB6 fits are unchanged.
 
 ### TIC 52869343
 
-The [English report](evidence/20261220/tic52869343/tic52869343_report.pdf)
+The [three-page English analysis note](evidence/20261220/tic52869343/tic52869343_en.pdf)
 combines Figures 1–3 and 35 joint parameter estimates with their 16th and 84th percentiles.
 
 The [figure review](evidence/20261220/tic52869343/README.md) includes the
@@ -84,7 +84,7 @@ done
 
 ### TIC 63082902
 
-The [four-page English report](evidence/20261220/tic63082902/tic63082902_en.pdf)
+The [four-page English analysis note](evidence/20261220/tic63082902/tic63082902_en.pdf)
 adds two white dwarf radius plots to the [three-page report](evidence/20261220/tic63082902/tic63082902_report.pdf).
 The first three pages follow the TIC 52869343 layout with Figures 1–3, an
 aperture comparison and [39 posterior intervals](evidence/20261220/tic63082902/comparison/posterior.csv).

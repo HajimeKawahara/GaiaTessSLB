@@ -1,0 +1,9 @@
+% Keep the audited report intact and update the citation in the English note.
+\AtBeginDocument{%
+  \let\reportfooter\finishpage
+  \renewcommand{\finishpage}[1]{\reportfooter{%
+    \ifnum\value{page}=3
+      \href{https://skydex.org/tess-gaia-dr4-double-self-lensing-candidates}{SkyDex Candidate B} (same TESS exposures) \textperiodcentered\
+      Jiménez Alba (2026), Zenodo, \href{https://doi.org/10.5281/zenodo.25403884}{DOI: 10.5281/zenodo.25403884}%
+    \else#1\fi}}}
+\input{tic52869343_report.tex}
