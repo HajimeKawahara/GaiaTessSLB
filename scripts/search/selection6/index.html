@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Selection 6 | OpenOrbit と TESS の増光探索</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d46;--text:#28465e;--muted:#536a7d;--paper:white;--line:#d6e2ea;--fog:#f2f6f9;--sea:#006d61;--wash:#edf6f4;--clay:#9f4623;--sand:#fdf1e9;--sky:#205f98;--bg:#f6f8fb;--axis:#7891a4}
+html{scroll-padding:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.63 system-ui,"Noto Sans JP","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:28px clamp(14px,3vw,46px) 42px;margin:0 auto}
+h1,h2,h3,p,dl,dt,dd{margin:0}
+h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:.02em;line-height:1.4}
+h1{font-size:clamp(21px,2.25vw,31px)}
+h2{font-size:22px;overflow-wrap:anywhere}
+h3{font-size:16px}
+strong{color:var(--ink)}
+.muted,small,.small{font-size:12.5px;color:var(--muted)}
+.num,dd,.name,.tag,.sub,.counter{font-variant-numeric:tabular-nums}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;color:var(--sea);margin-bottom:8px;font-weight:700;font-size:12px}
+.eyebrow span{color:var(--muted)}
+a{color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--sea)}
+button,input,select{font:inherit;border:1px solid #bccfdc;color:var(--ink);border-radius:6px;background:white;min-width:0}
+select,input{padding:8px 10px;display:block;width:100%;min-height:42px;margin-top:4px}
+label{font-size:13px;font-weight:600;min-width:0}
+select,input{font-weight:400;font-size:14px}
+button{cursor:pointer;background:var(--paper);padding:6px 12px;font-size:13px}
+button:disabled{cursor:default;opacity:.45}
+button:hover:not(:disabled){border-color:#71919b;background:var(--wash)}
+:focus-visible{outline:3px solid #158ec6;outline-offset:2px;position:relative;z-index:4}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+header.row{align-items:flex-end}
+nav,.links,.actions{display:flex;align-items:center;gap:8px 17px;flex-wrap:wrap}
+nav a,.links a{font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats button{padding:13px 17px;text-align:left;border-color:var(--line);font-size:13px;line-height:1.42;color:var(--muted)}
+.stats b{display:block;font-size:25px;line-height:1.23;color:var(--ink);letter-spacing:.01em;margin-bottom:4px}
+.stats button:first-child{border-color:var(--ink);background:var(--ink);color:#dce8f1}
+.stats button:first-child b{color:white}
+.stats button:nth-child(3) b{color:var(--sea)}
+.stats button:nth-child(4) b{color:var(--clay)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;align-items:end;gap:11px}
+#clear{min-height:42px}
+#bar{margin:14px 0 12px;gap:8px}
+.counter{font-size:14px;color:var(--ink)}
+#matches{font-size:18px}
+.actions button{padding:4px 10px}
+.actions{gap:7px}
+.grid{display:grid;grid-template-columns:minmax(357px, .9fr) minmax(0,1.33fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:9px;background:var(--paper);min-width:0}
+#table{overflow:hidden}
+#detail{padding:19px 22px;overflow-wrap:anywhere}
+.col{display:grid;grid-template-columns:minmax(122px,1.5fr) minmax(70px,1fr) minmax(43px,.68fr) minmax(73px,1fr);gap:5px;align-items:center;text-align:right}
+.col>span:first-child{text-align:left}
+.col>span:last-child{text-align:right}
+.caption{padding:9px 13px;background:var(--fog);color:var(--muted);font-size:12px}
+.item{border:0;border-top:1px solid var(--line);border-radius:0;width:100%;min-height:64px;padding:9px 13px}
+.item[aria-current=true]{background:var(--wash);box-shadow:inset 4px 0 var(--sea)}
+.item .name{font-size:14px;color:var(--ink);font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.item .sub{font-size:12px;color:var(--muted);display:block;padding-top:2px;font-weight:400}
+.tag{color:var(--sea);font-size:12px;font-weight:650}
+.tag.note{color:var(--clay)}
+#pager{margin-top:9px}
+#empty{padding:25px;text-align:center}
+.pill{color:var(--sea);background:var(--wash);padding:4px 11px;border-radius:5px;font-size:13px;font-weight:650}
+.emph{background:var(--sand);color:var(--clay)}
+#source{margin:4px 0;color:var(--muted);font-size:13px}
+#meta{font-size:13px;color:var(--muted)}
+#story{background:var(--wash);padding:10px 13px;line-height:1.8;border-radius:6px;margin-top:13px}
+.links{margin-top:12px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 15px;margin-top:16px}
+dt{font-size:12px;color:var(--muted)}
+dd{font-size:16px;color:var(--ink);line-height:1.5;font-weight:620}
+dd.highlight{color:var(--sea)}
+dl span{font-size:12px;color:var(--muted);font-weight:400}
+summary{cursor:pointer;font-size:13px;color:var(--sky);padding:7px 0}
+details{margin-top:8px}
+details p{margin:.26em 0}
+#coverage{line-height:1.8;font-size:13px}
+.rule{border-top:1px solid var(--line);margin:16px 0}
+#history{margin-top:10px;line-height:1.9}
+#trial{font-size:13px}
+#sign{font-size:12px;font-weight:700}
+#marks{font-size:13px;line-height:1.8}
+.marks{margin:12px 0 4px;display:flex;gap:5px;flex-wrap:wrap}
+.marks span{background:var(--fog);font-size:12px;padding:3px 8px;border-radius:5px}
+.marks .yes{color:var(--sea);background:var(--wash)}
+.marks .no{color:var(--muted)}
+#diagram,#signal{margin-top:13px}
+#signal:empty{display:none}
+#modelNote{margin-top:12px}
+#lensNote{margin:12px 0 4px}
+#lensCode{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
+.choices{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin-top:12px}
+.choices select{font-size:13px}
+@media(max-width:650px){.choices{grid-template-columns:1fr}}
+@media(max-width:380px){.line:not(.top)>:last-child{line-height:1.35}}
+.line{display:grid;grid-template-columns:40px 78px minmax(30px,1fr) 54px 130px;gap:10px;align-items:center;text-align:right;font-size:13px;padding:4px 0}
+.line>:first-child{text-align:left}
+.line.top{font-size:12px;color:var(--muted);line-height:1.5}
+.track{height:10px;background:var(--fog);position:relative;border-radius:2px}
+.track:after{content:'';position:absolute;left:50%;top:-2px;height:14px;width:1px;background:var(--axis)}
+.track i{position:absolute;top:0;height:10px;background:var(--sea);border-radius:2px}
+.track .down{background:#b7633f}
+#clockNote{margin:13px 0 4px;border-left:3px solid var(--line);padding-left:10px}
+#trialId{display:block;margin:8px 0 0;font-size:12px;overflow-wrap:anywhere;white-space:normal}
+footer{margin-top:24px;padding:17px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.85}
+footer p{margin:5px 0}
+@media(max-width:1100px){.filters{grid-template-columns:1.23fr 1fr 1fr 1fr auto}.grid{gap:10px}#detail{padding:15px}.col{gap:3px;padding-left:10px;padding-right:10px}.line{gap:7px}.stats button{padding:12px}.actions{gap:5px}}
+@media(max-width:900px){.filters{grid-template-columns:1.35fr 1fr 1fr}.filters label:first-child{grid-column:span 2}.grid{grid-template-columns:1fr}.col{grid-template-columns:1.25fr 1fr .7fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:21px}#listing{order:2}#detail{order:1}.item{min-height:54px}#toList{display:inline}}
+@media(min-width:901px){#toList{display:none}}
+@media(max-width:550px){main{padding:16px 11px 24px}.filters{grid-template-columns:1fr 1fr;gap:9px}.filters label:first-child{grid-column:span 1}.stats{margin:13px 0;gap:7px}.stats button{font-size:12px;padding:10px}.stats b{font-size:20px}button,select,input{font-size:14px}select,input{padding:8px 6px}.actions button{font-size:12px}#clear{min-height:34px;grid-column:span 2}#detail{padding:13px 11px}dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}dd{font-size:15px}.line{grid-template-columns:32px 65px minmax(20px,1fr) 39px 87px;font-size:11px;gap:4px}.line.top{font-size:10px}.item{padding:8px 6px;font-size:12px}.item .name{font-size:12px}.tag{font-size:11px}.caption{font-size:11px}.item .sub{font-size:11px}.links{gap:8px 12px}h2{font-size:19px}#story{font-size:13px}#source,#meta{font-size:12px}#toList{margin-left:auto}}
+@media print{.stats,.filters,nav,#listing,#bar,footer,#toList{display:none}body{background:white}.grid{display:block}.panel{border:0}#detail{padding:0}details{break-inside:avoid}.line{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="row"><div><div class="eyebrow">Selection 6　<span>Gaia DR4　 /　 OpenOrbit 2.4　 /　 TESS</span></div>
+<h1>自己重力レンズ連星の増光探索</h1></div>
+<nav><a href="selection6.pdf">結果の要約</a><a href="final_candidates.csv">候補別の判定</a><a href="inspect.html">初回判定</a><a href="gaia_spectra.pdf">分光検査</a><a href="README.md">資料案内</a></nav></header>
+<noscript>このページの検索には JavaScript が必要です。集計は selection6.pdf、全標的は census.csv.gz を参照してください。</noscript>
+<div class="stats" aria-label="全体の集計から選ぶ">
+<button data-all="" type="button"><b id="total"></b>標的全体</button>
+<button data-all="observed" type="button"><b id="photometry"></b>測光あり</button>
+<button data-all="new" type="button"><b id="new"></b>Selection 1〜5 にない星</button>
+<button data-all="absent" type="button"><b id="no_nss"></b>DR4 NSS 解なし</button>
+</div>
+<div class="filters">
+<label>番号で探す<input id="query" type="search" placeholder="TIC または Gaia DR4" autocomplete="off" spellcheck="false"></label>
+<label>既出と標本<select id="historyFilter">
+<option value="">全ての標的</option><option value="new">新規標的</option><option value="prior">過去の標的</option><option value="priorLc">過去の測光あり</option>
+<option value="primary">主標本</option><option value="supplement">明るい星などの追加</option><option value="faint">暗い星の追加</option><option value="edge">選択の境界付近</option>
+</select></label>
+<label>Gaia の条件<select id="nss">
+<option value="">全ての星</option><option value="absent">NSS 解なし</option><option value="noastro">位置二体軌道なし</option><option value="has">NSS 解あり</option><option value="noFlag">OpenOrbit 警告なし</option><option value="flagged">OpenOrbit 警告あり</option>
+</select></label>
+<label>観測・検査<select id="stage">
+<option value="">全て</option><option value="observed">TESS 測光あり</option><option value="empty">TESS 測光なし</option><option value="reviewed">初回判定あり</option>
+<option value="direct">画像から再探索</option><option value="lia">Gaia 暫定分光軌道</option><option value="tests">増光・減光の再測光</option><option value="joint">2 通りで S/N 3 以上</option><option value="gaia_epoch">Gaia 時系列の再解析</option><option value="physics">7頁の軌道・画像探索</option><option value="measured">レンズ形状を測定</option><option value="baseline">反復・時刻・前後比較を通過</option><option value="scaled">さらに振幅が予想の範囲</option><option value="forecast">さらに時期別検査を通過</option><option value="opp_nss">10頁の観測機会で選択 · NSS 解なし</option><option value="additional_epoch">うち今回追加した軌道</option><option value="opp_measured">10頁でレンズ形状を測定 · 対照含む</option><option value="opp_forecast">10頁で時期別検査を通過 · 対照含む</option><option value="double_clean">10頁の 2 回の増光条件を通過</option><option value="grid">11頁の 65,536 試行 · NSS 解なし</option><option value="repeat_grid">うち反復を検査できた星</option><option value="wd">12頁の白色矮星探索 · 対照含む</option><option value="wd_forecast">12頁で時期別検査を通過 · 対照含む</option><option value="sampled">軌道別に画像を再測光 · 両符号</option><option value="sample_positive">13頁の増光 23 天体</option><option value="sample_scaled">うち反復・軌道・振幅を通過</option><option value="sample_field">うち将来 TESS の視野に入る星</option><option value="gp">Gaia 測光検査</option><option value="spectra">Ca II 線の検査</option><option value="tracks">小惑星の追加検査</option><option value="directed">軌跡の向きを確認</option><option value="attenuated">小惑星の補正で減衰</option><option value="persists">補正後も残る区間あり</option><option value="focus">個別解説あり</option><option value="control">対照 4 星</option>
+</select></label>
+<button id="clear" type="button">条件解除</button>
+</div>
+<div class="row" id="bar"><p class="counter" role="status"><span id="matches"></span> 天体　<span class="muted" id="subtitle"></span></p>
+<div class="actions"><button id="sort" type="button">並び順を変更</button><button id="save" type="button">該当する番号を保存</button><a id="toList" href="#listing">一覧へ</a></div></div>
+<div id="empty" class="panel" hidden>該当する天体はありません。番号や検索条件を確認してください。</div>
+<div class="grid" id="results">
+<section id="listing" aria-label="天体一覧">
+<div class="panel" id="table"><div class="col caption"><span>天体</span><span>周期（日）</span><span>区間数</span><span>検査</span></div><div id="list"></div></div>
+<div class="row" id="pager"><button id="prev" type="button">前へ</button><span id="range" class="muted"></span><button id="next" type="button">次へ</button></div>
+</section>
+<article class="panel" id="detail" aria-labelledby="name">
+<div class="row"><h2 id="name"></h2><span id="tag" class="pill"></span></div>
+<p id="source"></p><p id="meta"></p>
+<div id="story" hidden></div><div id="links" class="links"></div>
+<dl id="metrics"></dl>
+<details id="trackPanel" hidden><summary id="trackLabel"></summary><div id="trackText"></div></details>
+<details id="historyBox"><summary>観測範囲・軌道と探索の内訳</summary>
+<div id="coverage"></div><div id="history"></div></details>
+<section id="samplePanel" hidden><div class="rule"></div>
+<div class="row"><h3>軌道を引き直したときの増光と減光</h3><span id="sampleLabel" class="small"></span></div>
+<div class="choices">
+<label>選択した周期と時刻<select id="sampleClock"></select></label>
+<label>同じ時刻での再測光<select id="sampleMode">
+<option value="projection">星像を投影</option><option value="deblended">近接星と同時に測定</option></select></label>
+</div>
+<dl id="sampleInfo"></dl>
+<p id="sampleText" class="small"></p>
+<div id="samplePlot"></div>
+<p id="sampleEvent" class="small"></p>
+<div class="marks" id="sampleFlags"></div>
+<details id="sampleOther"><summary>時刻と振幅・周辺星・時刻をずらした結果</summary>
+<div id="sampleChecks"></div><code id="sampleKey"></code></details>
+</section>
+<section id="physical" hidden><div class="rule"></div>
+<div class="row"><h3>Gaia の軌道を使った画像探索</h3><span id="lensMark" class="small"></span></div>
+<div class="choices">
+<label>時刻・モデル<select id="branch"></select></label>
+<label>重ねる時刻<select id="held">
+<option value="full">全期間で選択</option><option value="held">外した時期で検証</option></select></label>
+</div>
+<dl id="physicalInfo"></dl>
+<p id="modelNote" class="small"></p>
+<div id="signal"></div><p class="small" id="lensNote"></p>
+<details id="detailLens"><summary>予測した振幅・他の測定・時刻をずらした結果</summary>
+<div id="lensChecks"></div><code id="lensCode"></code></details>
+</section>
+<section id="pulse"><div class="rule"></div>
+<div class="row"><h3>別の時刻での画像再測光</h3><span id="sign"></span></div>
+<label><span class="muted">同じ星で試した別の周期・時刻も選択できます</span><select id="trial"></select></label>
+<dl id="testInfo"></dl><div class="marks" id="marks"></div>
+<div id="diagram"></div><p class="small" id="clockNote"></p>
+<details><summary>時刻と検査の詳細</summary><div id="extra"></div><code id="trialId"></code></details>
+</section>
+</article>
+</div>
+<footer>
+<p><strong>読み方</strong>　一覧の周期は OpenOrbit の値。区間数は光度曲線を使えた TESS セクターの数。新規は過去の標的リストにない星。時刻・周期は同じ時間単位に換算済みです。セクター 111 は 2026 年 12 月 9 日までの部分測光です。</p>
+<p><strong>NSS 解なし</strong>　照合した DR4 の非単一星カタログに解のなかった星。位置観測の二体軌道がなくても加速度や分光などの解があれば区別しています。</p>
+<p><strong>軌道を使った画像探索</strong>　増光・減光を同じ基準で探索。絞り込みは増光側の初期格子で判定します。「反復」は最大回を除く検査、前後の区間、Gaia 時刻を含む条件。「振幅」は予想の 0.33〜3 倍。「時期別」は別の観測期を使った予測や時刻をずらした比較も含みます。通過しても SLB とは確定できません。</p>
+<p><strong>観測機会で選択</strong>　増光の有無を問わず、予想信号が 2 回以上観測でき、合計の S/N が 6 に達しうる星を再解析しました。7 頁は初回の抽出に基づく標本、10 頁は観測機会で選んだ標本です。両方にある星では、同じ時刻の測定が重なります。</p>
+<p><strong>軌道を引き直す検査</strong>　11 頁では測光と恒星情報がある NSS 解なしの 9,772 星で軌道を再抽出し、12 頁では条件を満たす 278 星と対照で白色矮星を集中的に探索しました。13 頁の 23 星は増光側で個別検査に進んだ天体です。増光・減光の両方で、選んだ時刻と比較用の時刻が確認できます。</p>
+<p><strong>検査の範囲</strong>　光度曲線を使った全体の探索に、画像から再探索した部分標本と Gaia 分光の暫定軌道を追加しました。測光値や適合度は探索後の点検用です。同じ観測を使った複数の数値を独立な検出として数えないでください。</p>
+<p><a href="census.csv.gz">全標的の表</a>　<a href="without_nss.csv">NSS 解なしの表</a>　<a href="follow_review.csv.gz">画像検査一覧</a>　<a href="follow_sensitivity.csv">基準別の天体数</a>　<a href="lens_review.csv.gz">レンズ形状の検査</a>　<a href="lens_counts.csv">段階ごとの件数</a>　<a href="lead_windows.csv">TIC 274625582 の予測</a>　<a href="highlights.csv">個別解説</a></p>
+<p><a href="opportunity_counts.csv">観測機会による選択</a>　<a href="dense_counts.csv">軌道の追加試行</a>　<a href="wd_counts.csv">白色矮星の再探索</a>　<a href="pulse_review.csv.gz">軌道別の画像検査</a>　<a href="pulse_counts.csv">判定ごとの天体数</a>　<a href="pulse_calendar_windows.csv">今後の照合時刻</a></p>
+<p id="version"></p>
+</footer>
+</main>
+<script id="payload" type="application/json">@@SOURCES@@</script>
+<script>
+"use strict";
+const $ = key=>document.getElementById(key);
+const model=JSON.parse($("payload").textContent);
+const F=Object.fromEntries(model.fields.map((k,i)=>[k,i]));
+const catalog=model.rows;
+const labels={primary:"主標本",supplement:"追加標本",edge:"境界付近",faint:"暗い星の追加"};
+const names={direct:"直接測光",stack:"長周期",lia:"Gaia 分光"};
+const methods={periodic:"周期",stack:"重ね合わせ",coherent:"位相を合わせた探索",window:"予測窓",single:"単発",weak:"単発の追加",lia:"分光軌道"};
+const quality=[[1,"一部を除いた再解析で軌道が不安定"],[2,"近接星の影響に注意"],[4,"長周期で軌道半径の精度が低い"],[8,"Gaia 走査則に近い周期"],[16,"視差精度に注意"],[32,"軌道の換算 χ² が 1.5 以上 2 未満"]];
+const titles={"followup_274625582.pdf":"詳細な追跡資料","tic274625582.pdf":"初回の周期検査","tic382302753.pdf":"181 日の検証","gaia_spectra.pdf":"分光検査","selection6.pdf":"総括","revisited.pdf":"再検出の検査","nss_repeats.pdf":"NSS 解なし","dip_masks.pdf":"食の影響"};
+const empty=Object.freeze({});
+const details=x=>model.detail[x[F.source_id]]||empty;
+const short=x=>x[F.tic_id]?"TIC "+x[F.tic_id]:"Gaia "+x[F.source_id];
+const prior=x=>x[F.previous_selection]?"Selection "+x[F.previous_selection]:"新規";
+const nss=x=>x[F.no_nss_solution]?"NSS 解なし":x[F.no_astro_two_body]?"位置二体軌道なし":"位置二体軌道あり";
+const blank=v=>v===null||v===undefined||v==="";
+const fmt=(v,d=2)=>blank(v)?"—":Number(v).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
+const n=v=>fmt(v,0);
+const decimal=(v,d=3)=>blank(v)?"—":Number(v).toFixed(d);
+const plus=(v,d=2)=>blank(v)?"—":(Number(v)>0?"+":"")+fmt(v,d);
+function el(tag,msg="",cls=""){
+  const a=document.createElement(tag);
+  if(cls)a.className=cls;
+  a.textContent=String(msg);
+  return a;
+}
+function link(div,path,msg){
+  const a=el("a",msg);
+  a.href=path;a.target="_blank";a.rel="noopener";div.append(a);
+}
+function pair(node,k,v,special=false){
+  const a=el("div");a.append(el("dt",k),el("dd",v,special?"highlight":""));$(node).append(a);
+}
+const perPage=12;
+let hits=[],selected=null,page=0,sorting=0;
+const sortText=["注目順","周期が短い順","G が明るい順","観測区間が多い順"];
+function views(d){
+  if(!d.opportunity&&!d.wd)return d.physics||[];
+  return (d.physics||[]).concat(d.opportunity||[],d.wd||[]);
+}
+function priority(x){
+  const d=details(x);
+  if(d.focus)return d.focus.rank;
+  const physical=views(d);
+  if(d.sampled&&d.sampled.some(q=>q.primary&&q.sign>0&&q.scaled))return 58;
+  if(d.sampled&&d.sampled.some(q=>q.primary&&q.sign>0))return 85;
+  if(physical.some(t=>t.sign>0&&t.forecast))return 60;
+  if(physical.some(t=>t.sign>0&&t.double_clean))return 65;
+  if(physical.some(t=>t.sign>0&&t.scaled))return 70;
+  if(physical.some(t=>t.sign>0&&t.baseline))return 80;
+  if(d.tests&&d.tests.some(t=>t.sign>0&&t.joint3&&t.repeat2&&t.clock9))return 100;
+  if(d.tests&&d.tests.some(t=>t.sign>0&&t.joint3))return 110;
+  if(d.tests)return 120;
+  if(physical.length)return 125;
+  if(d.survey)return 130;
+  if(d.gaia)return 140;
+  if(x[F.no_nss_solution]&&x[F.total_sectors])return 160;
+  if(x[F.total_sectors])return 180;
+  return 200;
+}
+const ranks=new Map(catalog.map(x=>[x,priority(x)]));
+function sortHits(){
+  const a=sorting===1?F.period_days:sorting===2?F.g_mag:F.total_sectors;
+  hits.sort((x,y)=>sorting===0?ranks.get(x)-ranks.get(y):sorting===3?y[a]-x[a]:x[a]-y[a]);
+  $("sort").textContent="順序　"+sortText[sorting];
+}
+function compatible(t,h){
+  if(!h)return true;
+  if(h==="new")return !t[F.previous_selection];
+  if(h==="prior")return !!t[F.previous_selection];
+  if(h==="priorLc")return !!t[F.prior_photometry];
+  return h===t[F.sample];
+}
+function gaiaOK(t,g){
+  if(g==="absent")return t[F.no_nss_solution];
+  if(g==="noastro")return t[F.no_astro_two_body];
+  if(g==="has")return !t[F.no_nss_solution];
+  if(g==="noFlag")return !t[F.flag_bits];
+  if(g==="flagged")return !!t[F.flag_bits];
+  return true;
+}
+function passed(t,s){
+  if(!s)return true;
+  if(s==="observed")return !!t[F.total_sectors];
+  if(s==="empty")return !t[F.total_sectors];
+  const d=details(t);
+  if(s==="gaia_epoch")return !!(d.gaia_epoch||d.added_gaia||d.wd_gaia);
+  if(s==="gp")return !!(d.gaia||d.extra_light);
+  if(s==="grid"||s==="repeat_grid")return !!(d.draws&&!d.control&&(s==="grid"||d.draws[3]>0));
+  if(s==="wd_forecast")return d.wd&&d.wd.some(q=>q.sign===1&&q.forecast);
+  if(s.startsWith("sample_"))return d.sampled&&!d.control&&d.sampled.some(q=>q.primary&&q.sign===1&&
+      (s==="sample_positive"||(s==="sample_scaled"?q.scaled:q.windows&&q.windows.length)));
+  if(s==="opp_nss")return !!d.opportunity&&!!t[F.no_nss_solution];
+  if(s==="opp_measured")return d.opportunity&&!!d.opportunity.length;
+  if(s==="opp_forecast"||s==="double_clean")return d.opportunity&&d.opportunity.some(o=>o.sign>0&&(s==="opp_forecast"?o.forecast:o.double_clean));
+  if(s==="measured")return d.physics&&!!d.physics.length;
+  if(["baseline","scaled","forecast"].includes(s))return d.physics&&d.physics.some(x=>x.sign===1&&x[s]);
+  if(["directed","attenuated","persists"].includes(s))return d.tracks&&d.tracks.some(x=>x[s]);
+  if(s==="joint")return d.tests&&d.tests.some(v=>v.sign>0&&v.joint3);
+  if(s==="lia")return d.lia&&d.lia[1];
+  if(s==="spectra")return d.spectra!==undefined;
+  return !!d[({gp:"gaia",direct:"raw",reviewed:"survey"})[s]||s];
+}
+function update(){
+  const raw=$("query").value.normalize("NFKC").trim().toLowerCase();
+  const q=raw.replace(/^(gaia(\s*dr4)?|tic)[\s:#-]*/,"").replace(/\s/g,"");
+  const onlyT=raw.startsWith("tic"),onlyG=raw.startsWith("gaia");
+  const h=$("historyFilter").value,g=$("nss").value,s=$("stage").value;
+  hits=catalog.filter(t=>(!q||(!onlyG&&t[F.tic_id].includes(q))||(!onlyT&&t[F.source_id].includes(q)))&&
+                     compatible(t,h)&&gaiaOK(t,g)&&passed(t,s));
+  sortHits();
+  if(q){
+    // A full identifier precedes incidental digits inside a different ID.
+    const i=hits.findIndex(t=>(!onlyG&&t[F.tic_id]===q)||(!onlyT&&t[F.source_id]===q));
+    if(i>0)hits.unshift(hits.splice(i,1)[0]);
+  }
+  page=0;
+  show();
+}
+function show(){
+  const l=$("list");
+  l.replaceChildren();
+  const total=hits.length;
+  $("matches").textContent=n(total);
+  $("results").hidden=!total;
+  $("empty").hidden=!!total;
+  $("save").disabled=!total;
+  $("toList").hidden=!total;
+  $("subtitle").textContent=model.preview?"集計確認用":"同じ Gaia DR4 番号は 1 行";
+  const first=perPage*page;
+  const onPage=hits.slice(first,first+perPage);
+  $("range").textContent=n(first+1)+"–"+n(first+onPage.length)+" / "+n(total);
+  $("prev").disabled=!first;
+  $("next").disabled=first+onPage.length>=total;
+  for(const t of onPage){
+    const d=details(t);
+    const b=el("button","","item col");
+    b.type="button";
+    const title=el("span",short(t),"name");
+    title.append(el("span",prior(t)+" · "+(t[F.no_nss_solution]?"NSS なし":"NSS あり"),"sub"));
+    const p=el("span",fmt(t[F.period_days],2),"num");
+    p.append(el("span","G "+fmt(t[F.g_mag],2),"sub"));
+    const z=d.focus?d.focus.label:d.sampled?"軌道別検査":d.wd?"白色矮星":d.additional_epoch?"観測機会":views(d).length?"軌道探索":d.tests?"再測光":d.survey?"初回判定":d.raw?"画像探索":d.lia&&d.lia[1]?"分光軌道":t[F.total_sectors]?"測光あり":"未測定";
+    b.append(title,p,el("span",t[F.total_sectors],"num"),el("span",z,d.focus&&!d.control?"tag note":"tag"));
+    b.addEventListener("click",()=>choose(t,b,true));
+    l.append(b);
+  }
+  selected=null;
+  if(total)choose(onPage[0],l.firstChild);
+}
+function movingSources(d){
+  const panel=$("trackPanel"),body=$("trackText");
+  body.replaceChildren();
+  panel.open=false;
+  panel.hidden=!d.tracks;
+  if(!d.tracks)return;
+  const count=flag=>new Set(d.tracks.filter(t=>!flag||t[flag]).map(t=>t.group)).size;
+  const hits=count("near");
+  const muted=count("attenuated");
+  $("trackLabel").textContent="小惑星の検査　"+count()+" 区間のうち接近 "+hits+"、補正で減衰 "+muted;
+  $("trackLabel").style.color=muted?"var(--clay)":"";
+  const hint=v=>body.append(el("p",v,"small"));
+  hint("重なる時刻窓は 1 区間に集計。選んだ "+d.tracks.length+" 件を検査し、42 秒角以内の接近が予想された窓を表示。別の周期や時刻の判定は変えません。");
+  if(!hits)return;
+  const kinds={initial:"初回",expanded:"追加",lia:"暫定分光軌道"};
+  const tests=d.tracks.filter(t=>t.near);
+  if(tests.some(t=>t.imaged))hint("S/N は補正前、軌跡の明るさを調整、位置も調整の順。移動方向は逆向きの軌跡との比較です。");
+  for(const t of tests){
+    const status=t.attenuated?"減衰":t.persists?"両補正後も残る":t.directed?"移動を確認":t.imaged?"移動は不確か":"画像で未測定";
+    body.append(el("p","S"+t.sector+"　BTJD "+decimal(t.center_btjd,4)+"　"+kinds[t.stage]+"　"+status));
+    if(t.imaged){
+      const who=t.number?"("+t.number+")":t.obj;
+      hint(who+"　S/N "+fmt(t.raw_snr)+" → "+fmt(t.variable_snr)+" / "+fmt(t.derivative_snr)+"　移動方向 "+fmt(t.direction_snr));
+    }
+    if(t.control_offset_days!=null)hint("対照の増光予測時刻との差 "+fmt(t.control_offset_days,3)+" 日");
+  }
+  const line=el("p");
+  link(line,"selection6.pdf#page=9","判定の基準と例");
+  body.append(line);
+}
+function choose(x,b,manual=false){
+  selected=x;
+  for(const child of $("list").children)child.setAttribute("aria-current",child===b?"true":"false");
+  const d=details(x);
+  $("name").textContent=short(x);
+  $("tag").textContent=d.focus?d.focus.label:labels[x[F.sample]];
+  $("tag").className=d.focus&&!d.control?"pill emph":"pill";
+  $("source").textContent="Gaia DR4 "+x[F.source_id]+"　·　G = "+fmt(x[F.g_mag],3);
+  $("meta").textContent=[labels[x[F.sample]],prior(x),nss(x)].join("　/　");
+  $("story").textContent=d.focus?d.focus.note:"";
+  $("story").hidden=!d.focus;
+  const links=$("links");links.replaceChildren();
+  if(d.focus)for(const path of d.focus.files){
+    const [file,pg]=path.split("#page=");
+    link(links,path,(titles[file]||"個別の検証図")+(pg?" "+pg+"頁":""));
+  }
+  if(d.opportunity)link(links,"selection6.pdf#page=10","観測機会からの再解析");
+  if(d.wd)link(links,"selection6.pdf#page=12","白色矮星の再探索");
+  if(d.sampled&&!d.control&&d.sampled.some(q=>q.primary&&q.sign===1))link(links,"selection6.pdf#page=13","増光の画像検査");
+  if(d.survey)link(links,"inspect.html?gaia="+x[F.source_id],"初回判定 "+d.survey.length+" 件");
+  $("metrics").replaceChildren();
+  const metric=(k,v,c=false)=>pair("metrics",k,v,c);
+  metric("OpenOrbit 周期（日）",fmt(x[F.period_days],6));
+  metric("傾斜角（度）",fmt(x[F.inclination_deg])+" ± "+fmt(x[F.inclination_error_deg]));
+  metric("測光セクター数",x[F.total_sectors],true);
+  metric("離心率",fmt(x[F.eccentricity],4));
+  metric("過去の測光",x[F.prior_photometry]?"あり":"なし");
+  metric("OpenOrbit 警告",x[F.flag_bits]?"flag_bits "+x[F.flag_bits]:"なし");
+  movingSources(d);
+  $("historyBox").open=!d.tests&&!views(d).length&&!d.sampled;
+  const cov=$("coverage");cov.replaceChildren();
+  const info=t=>cov.append(el("p",t));
+  info("赤経 "+fmt(x[F.ra],6)+"°　赤緯 "+fmt(x[F.dec],6)+"°　選択経路 "+x[F.channel]);
+  info("TIC の照合　"+["一意な照合なし","Gaia 番号一致","固有運動補正後の位置と等級が一致"][x[F.tic_match]]);
+  const earlier=x[F.previous_selection]?"　前回 "+fmt(x[F.prior_period_days],6)+" 日":"";
+  info("OpenOrbit 周期の誤差 "+fmt(x[F.period_error_days],6)+" 日"+earlier);
+  const warns=quality.filter(a=>x[F.flag_bits]&a[0]).map(a=>a[1]);
+  if(warns.length)info(warns.join("、")+"。");
+  if(x[F.nss_two_body])info("Gaia NSS　"+x[F.nss_two_body].replaceAll("|"," / "));
+  info("当初の測光セクター　"+(x[F.usable_sectors]||"なし"));
+  if(x[F.added_sectors])info("追加したセクター　"+x[F.added_sectors]);
+  if(x[F.total_sectors]){
+    const events=[x[F.blind_single]?"単発 "+x[F.positive_single]+" 件":"単発の一括探索なし",
+                  x[F.bls]?"BLS "+x[F.positive_bls]+" 件":"BLS 対象外",
+                  "重ね合わせ "+x[F.positive_stack]+" 件","予測窓 "+x[F.positive_window]+" 件"];
+    info("当初の増光側　"+events.join("　"));
+    if(x[F.additional_single])info("追加区間の単発 "+x[F.additional_single]+" 件");
+    info("上記は探索での抽出件数。個別の判定や天体数とは区別しています。");
+  }
+  if(d.control)info("対照の検出　"+fmt(d.control[0],6)+" 日　正 "+d.control[2]+" / "+d.control[1]+" 回　"+n(d.control[3])+" ± "+n(d.control[4])+" ppm");
+  if(d.raw)info("画像から再抽出した区間 "+d.raw[0]+" / "+d.raw[1]+"。残りには配布光度曲線を併用。");
+  if(d.lia)info("Gaia 分光の暫定軌道 "+fmt(d.lia[0],6)+" 日　"+(d.lia[1]?"探索済み":"利用可能な測光なし"));
+  if(d.draws)info("4,096 試行で窓を測れたモデル "+n(d.draws[0])+"（反復 "+n(d.draws[1])+"）。65,536 試行で選んだモデル "+n(d.draws[2])+"（反復 "+n(d.draws[3])+"）。");
+  if(d.extra_light)info("Gaia の追加測光　G "+d.extra_light[0]+" / BP "+d.extra_light[1]+" / RP "+d.extra_light[2]+" 点。");
+  const gaia=d.gaia_epoch||d.added_gaia||d.wd_gaia;
+  if(gaia)info("Gaia 時系列の再解析　位置 "+gaia[0]+" / 視線速度 "+gaia[1]+"（厳しい選別 "+gaia[2]+"）回。");
+  if(d.opportunity)info(d.control?"観測機会からの再解析にも対照として使用。":d.additional_epoch?"10 頁の観測機会から追加した軌道。":"7 頁の再解析と 10 頁の観測機会で重複。");
+  if(d.wd)info("白色矮星に絞った 12 頁の検査に含まれます。各軌道の時刻と、Gaia だけから予測し直した時刻の両方を点検。");
+  if((d.physics||d.opportunity||d.wd)&&!views(d).length)info("レンズ形状を比較できる範囲で、反復を測れる時刻の組がありません。");
+  if(d.gaia)info("Gaia 測光の有効点　G "+d.gaia[0]+" / BP "+d.gaia[1]+" / RP "+d.gaia[2]+"　照合した組 "+d.gaia[3]);
+  if(d.spectra!==undefined)info("Ca II 線の検査に使えたスペクトル "+d.spectra+" 本");
+  const history=$("history");history.replaceChildren();
+  if(d.survey)for(const [kind,v,path,p] of d.survey){
+    const row=el("p",kind+"　初回判定「"+v+"」　");
+    if(p)link(row,path+"#page="+p,"個別図 p. "+p);
+    history.append(row);
+  }
+  const first=$("stage").value;
+  const lead=first.startsWith("sample")||(!first&&d.sampled&&!d.control&&d.sampled.some(q=>q.primary&&q.sign===1));
+  if(lead)$("physical").before($("samplePanel"));
+  else $("physical").after($("samplePanel"));
+  sampleChoices(d);
+  physicalChoices(d);
+  $("pulse").hidden=!d.tests;
+  $("trial").replaceChildren();
+  if(d.tests){
+    d.tests.forEach((t,i)=>{
+      const cls=t.stage==="lia"?((t.branch==="opposite"?"逆向き":"登録の向き")+" "+t.clock):methods[t.kind]||t.kind;
+      const o=el("option",(i+1)+"　"+(t.sign>0?"増光":"減光")+" · "+names[t.stage]+" · "+cls+"　"+decimal(t.period_days,5)+" 日　BTJD "+decimal(t.center_btjd,3));
+      o.value=i;
+      $("trial").append(o);
+    });
+    draw(d.tests[0]);
+  }
+  if(manual&&innerWidth<=900)$("detail").scrollIntoView({block:"start"});
+}
+function renderVisits(graph,samples){
+  graph.replaceChildren();
+  const zmax=Math.ceil(Math.max(3,...samples.map(v=>Math.abs(v[5]))));
+  const row=(parent,sector,btjd,mid,snr,ppm,head=false)=>{
+    const a=el("div","",head?"line top":"line");
+    a.append(el("span",sector),el("span",btjd),mid,el("span",snr),el("span",ppm));
+    parent.append(a);
+  };
+  if(samples.length){
+    row(graph,"区間","BTJD",el("span","±"+zmax+"　 S/N"),"S/N","相対振幅（ppm）",true);
+    function point(container,v){
+      const [s,cycle,time,height,sigma,z,masked]=v;
+      const bar=el("div","","track");
+      const w=50*Math.abs(z)/zmax;
+      const i=el("i","",z<0?"down":"");
+      i.style.width=w+"%";i.style.left=(z<0?50-w:50)+"%";bar.append(i);
+      bar.title="第 "+cycle+" 周期　"+plus(z,3);
+      row(container,"S"+s+(masked?"*":""),decimal(time,3),bar,plus(z,2),n(height)+" ± "+n(sigma));
+    }
+    samples.slice(0,8).forEach(v=>point(graph,v));
+    if(samples.length>8){
+      const more=el("details");
+      more.append(el("summary","残り "+(samples.length-8)+" 回を表示"));
+      samples.slice(8).forEach(v=>point(more,v));graph.append(more);
+    }
+  }else graph.append(el("p","この条件で有効な測定はありません。","muted"));
+}
+function sampleChoices(d){
+  const panel=$("samplePanel");
+  panel.hidden=!d.sampled;
+  if(panel.hidden)return;
+  const menu=$("sampleClock");
+  menu.replaceChildren();
+  d.sampled.forEach((t,j)=>{
+    const grid={draw:"4,096",dense:"65,536",adaptive:"白色矮星の追加"}[t.grid];
+    const desc=(t.sign===1?"増光":"減光")+" · "+grid+(t.primary?"":" · 比較");
+    const opt=el("option",desc+"　"+decimal(t.period_days,5)+" 日　BTJD "+decimal(t.center_btjd,3));
+    opt.value=j;menu.append(opt);
+  });
+  const filter=$("stage").value;
+  if(filter==="sample_scaled"||filter==="sample_field"){
+    const i=d.sampled.findIndex(t=>t.primary&&t.sign===1&&(filter==="sample_scaled"?t.scaled:t.windows&&t.windows.length));
+    if(i>=0)menu.value=i;
+  }
+  $("sampleMode").value="projection";
+  $("sampleOther").open=false;
+  renderSample();
+}
+function windowMessage(v){
+  if(!v.length)return "S112〜134 で中心時刻が視野に入る予定はありません。";
+  const timing=v.map(([s,j,inset])=>"S"+s+"　"+j.slice(0,16).replace("T"," ")+(inset?"":"（境界に注意）")).join("、");
+  return "同じ軌道で視野に入る予想時刻（日本時間）　"+timing+"。時刻の誤差、欠測、計画変更は含みません。";
+}
+function renderSample(){
+  const t=details(selected).sampled[Number($("sampleClock").value)];
+  const mode=$("sampleMode").value;
+  const part=key=>t[mode+"_"+key];
+  const score=x=>blank(x)?"—":plus(t.sign*x);
+  $("sampleInfo").replaceChildren();
+  $("sampleLabel").textContent=t.primary?"個別に点検した時刻":"比較用の時刻";
+  const metric=(k,v,c=false)=>pair("sampleInfo",k,v,c);
+  metric("周期（日）",decimal(t.period_days,6));
+  metric("基準時刻（BTJD）",decimal(t.center_btjd,5));
+  metric("通過時間（時間）",fmt(24*t.duration_days,2));
+  metric("画像（ppm）",part("measured")?plus(part("ppm"),0)+" ± "+n(part("error")):"—",true);
+  metric("画像の合算 S/N",score(part("z")),true);
+  metric("最大除外後 S/N",score(part("drop1")));
+  $("sampleText").textContent=(t.model==="wd"?"白色矮星の遮光を含む":"点レンズの")+"予想振幅 "+n(t.expected)+" ppm。探索での測光は "+plus(t.ppm,0)+" ± "+n(t.error)+" ppm。元画像で同じ周期と時刻を再検査しました。増光は正、減光は負。";
+  renderVisits($("samplePlot"),t[mode]);
+  $("sampleEvent").textContent=t.windows?windowMessage(t.windows):"BTJD = BJD(TDB) − 2,457,000。S は TESS セクター。";
+  const marks=$("sampleFlags");marks.replaceChildren();
+  for(const [field,txt] of [["image_repeat","画像で反復"],["red_repeat","局所で反復"],["clock9","軌道"],["scaled","前後と振幅まで"],["stable_separated","さらに星分離"]]){
+    marks.append(el("span",(t[field]?"✓ ":"· ")+txt,t[field]?"yes":"no"));
+  }
+  const box=$("sampleChecks");box.replaceChildren();
+  const info=s=>box.append(el("p",s,"small"));
+  info("印は星像を投影した検査が基準。未測定の検査にも点を表示します。単独の検査を通過しても増光源を特定できません。");
+  info("最強回のセクターを外した S/N "+score(part("away"))+"。局所の時間相関を考慮した S/N "+score(part("local_z"))+"、最強回を除くと "+score(part("local_drop1"))+"。");
+  info("Gaia でこの周期と時刻を固定した Δχ² "+fmt(t.orbit_fixed_delta)+"、さらに中心通過を課すと "+fmt(t.orbit_central_delta)+"。");
+  if(!blank(t.loc_east))info("差分画像のピーク　東 "+plus(t.loc_east,1)+"″ / 北 "+plus(t.loc_north,1)+"″。注入試験の 90% 半径 "+fmt(t.loc_fit_r90,1)+"″。");
+  if(!blank(t.nearest_separation))info("検査した最も近い星まで "+fmt(t.nearest_separation,2)+"″。");
+  if(!blank(t.gaia_g_inside))info("時間内の Gaia G は "+n(t.gaia_g_inside)+" 点。ZTF は "+n(t.ztf_inside)+" 点。");
+  if(t.motion_hit)info(t.motion_loss?"小惑星の軌跡を考慮すると弱くなる回があります。":"小惑星の接近を確認した回があります。");
+  for(const [rule,flag,local,overall] of t.rules){
+    const kind={repeat:"反復",free:"振幅自由",all:"全通過"}[rule];
+    info(kind+(flag?"（選択）":"")+"　時刻をずらして同等以上となる割合　同じ星 "+decimal(local,5)+" / 標本のどこか "+decimal(overall,5)+"。");
+  }
+  info("各規則で試行する星・時刻の数は異なります。標本内の割合は SLB の確率ではありません。");
+  $("sampleKey").textContent=t.key;
+}
+$("sampleClock").addEventListener("change",renderSample);
+$("sampleMode").addEventListener("change",renderSample);
+function physicalChoices(d){
+  const app=$("physical");
+  const records=views(d);
+  app.hidden=!records.length;
+  if(app.hidden)return;
+  const menu=$("branch");
+  menu.replaceChildren();
+  records.forEach((t,j)=>{
+    const desc=t.model==="finite"?"増光 · 詳細な軌道":(t.sign===1?"増光":"減光")+(t.wd?" · 白色矮星の再探索":t.opportunity?" · 観測機会":" · 初期格子");
+    const opt=el("option",desc+"　"+decimal(t.period_days,5)+" 日");
+    opt.value=j;menu.append(opt);
+  });
+  const filter=$("stage").value;
+  if(filter.startsWith("opp_")||filter==="double_clean"||filter==="additional_epoch"){
+    const i=records.findIndex(q=>q.opportunity);
+    if(i>=0)menu.value=i;
+  }
+  if(filter.startsWith("wd")){
+    const i=records.findIndex(q=>q.wd);
+    if(i>=0)menu.value=i;
+  }
+  $("held").value="full";
+  renderPhysical();
+}
+function renderPhysical(){
+  const t=views(details(selected))[Number($("branch").value)];
+  const subset=$("held").value,hold=subset==="held";
+  const part=key=>t[(hold?"held_":"")+key];
+  const dense=t.model==="finite",data=t[subset],available=data.length;
+  $("physicalInfo").replaceChildren();
+  $("detailLens").open=false;
+  $("lensMark").textContent=dense?"候補を選んだ後の再解析":t.forecast?"時期を分けた検査を通過":t.double_clean?"2 回の比較を通過":t.scaled?"振幅の条件まで通過":"比較用の試行";
+  const metric=(k,v,c=false)=>pair("physicalInfo",k,v,c);
+  if(!hold){
+    metric("周期（日）",decimal(t.period_days,6));
+    metric("基準時刻（BTJD）",decimal(t.center_btjd,5));
+    metric("通過時間（時間）",fmt(24*t.duration_days,2));
+  }else{
+    metric("検証した時刻",n(available));
+    metric("セクター数",n(new Set(data.map(v=>v[0])).size));
+    metric(t.sign===1?"増光した回数":"減光した回数",n(part("positive")||0));
+  }
+  metric("ピーク（ppm）",available?plus(part("ppm"),0)+" ± "+n(part("error")):"—",true);
+  metric("合算 S/N",available?plus(t.sign*part("z")):"—",true);
+  metric("最大除外後 S/N",blank(part("drop1"))?"—":plus(t.sign*part("drop1")));
+  $("modelNote").textContent=hold?"各観測期を外し、残りの期間で時刻を選び直してから、外した期間の明るさを測定。同じ観測を使った探索後の検査です。":
+     dense?"位置・視線速度と合わせた軌道で、有限サイズの主星と白色矮星による遮光を考慮。":"Gaia の周期・時刻の誤差範囲で、"+
+       (t.model==="wd"?"白色矮星による遮光を含む":"遮光のない点レンズの")+"信号と画像を比較。";
+  renderVisits($("signal"),data);
+  $("lensNote").textContent="増光は正、減光は負。区間は TESS セクター。BTJD = BJD(TDB) − 2,457,000。"+
+    (t.sign===-1?"減光は偽信号や食を見分けるための対照です。":"最大の 1 回を除いた値も比較してください。");
+  const box=$("lensChecks");box.replaceChildren();
+  const info=s=>box.append(el("p",s,"small"));
+  info("全期間の解での予想ピーク "+n(t.expected)+" ppm。通過位置 b = "+fmt(t.impact)+"。暗い伴星を仮定した質量 "+fmt(t.fixed_mass)+" 太陽質量。");
+  info("Gaia 単独の解からの Δχ² "+fmt(t.fixed_delta)+"。"+(dense?"ここでは中心通過も固定。":"中心通過をさらに課すと "+fmt(t.central_delta)+"。"));
+  if(!dense){
+    info("同じ星の時刻をずらしたときの上側割合　反復 "+decimal(t.tail,5)+" / 他の観測期で予測 "+decimal(t.gain_tail,5)+"。");
+    if(!blank(t.forecast_group_tail))info("対照 4 星を除いた検査での予測順位 "+n(t.forecast_rank)+" / "+n(t.forecast_members)+"。標本内最大値での上側割合 "+decimal(t.forecast_group_tail,5)+"。");
+    info("別の相関雑音モデルでの S/N　星像を投影 "+fmt(t.projected_z)+" / 近接星を同時に推定 "+fmt(t.separated_z)+"。こちらの S/N は試した向きを正とします。");
+    if(!blank(t.image_period_days))info("振幅を固定しない画像探索　周期 "+decimal(t.image_period_days,6)+" 日 / 投影の S/N "+fmt(t.image_projected_z)+"。");
+    if(t.opportunity){
+      if(!blank(t.binned_matching))info("時間平均した測光と時刻が一致したのは "+n(t.binned_matching)+" / "+n(t.number)+" 回。上側割合は時間平均で "+decimal(t.binned_tail,5)+"、両側順位で "+decimal(t.rank_family_tail,5)+"。");
+      if(!blank(t.fixed_snr))info("Gaia で時刻を固定した窓のうち、最強回除外も考慮して選んだ窓の S/N は "+fmt(t.fixed_snr)+"。試した向きを正とします。");
+    }
+    if(t.wd)info("追加の軌道で探した時刻との一致　反復 "+n(t.sampled_matching)+" 回 / 振幅自由 "+n(t.free_matching)+" 回。");
+    if(t.windows)info(windowMessage(t.windows));
+    info("詳細な判定は "+(t.wd?"wd_review":t.opportunity?"opportunity_review":"lens_review")+".csv.gz に記録。上側割合は時刻をずらしたときに同等以上の統計量が出る頻度の推定であり、全探索の誤警報確率や発見の確率を表しません。");
+  }else info("予測時刻と前後の振幅、共通変動、近接星、条件付きの対照試験は「詳細な追跡資料」を参照。");
+  $("lensCode").textContent=t.key;
+}
+$("branch").addEventListener("change",renderPhysical);
+$("held").addEventListener("change",renderPhysical);
+function draw(t){
+  $("testInfo").replaceChildren();
+  $("pulse").querySelector("details").open=false;
+  const metric=(k,v,c=false)=>pair("testInfo",k,v,c);
+  $("sign").textContent=t.sign===1?"増光側の試行":"減光側の比較";
+  $("sign").style.color=t.sign===1?"var(--sea)":"var(--clay)";
+  metric("試した周期（日）",fmt(t.period_days,6));
+  metric("基準時刻（BTJD）",decimal(t.center_btjd,5));
+  metric("幅（時間）",fmt(24*t.duration_days,2));
+  metric("合算振幅（ppm）",t.available?n(t.amplitude)+" ± "+n(t.uncertainty):"—");
+  metric("合算 S/N",fmt(t.snr),true);
+  metric("最大除外後 S/N",fmt(t.drop1),true);
+  const marks=$("marks");
+  marks.replaceChildren();
+  function flag(test,copy){marks.append(el("span",(test?"✓ ":"· ")+copy,test?"yes":"no"))}
+  flag(t.joint3,"2 通りで S/N 3 以上");
+  flag(t.other2,"除外後 2 以上");
+  flag(t.both2,"前後比較 2 以上");
+  if(t.comparable)flag(t.clock9,"周期・時刻固定 Δχ² 9 以下");
+  else marks.append(el("span",t.constraint==="fixed_epoch"?"単一時刻のみ":"周期・時刻は比較外","no"));
+  renderVisits($("diagram"),t.epochs);
+  $("clockNote").textContent="各周期から1回の測光を使用。時間相関を含む局所測光で "+t.positive+" / "+t.available+" 回が"+(t.sign===1?"正。":"減光側。表示の符号は反転済み。")+
+    (t.epochs.some(v=>v[6])?" * は付近の減光を除外。":"")+" 縦線はゼロ。BTJD は BJD(TDB) − 2,457,000。";
+  $("trialId").textContent=t.test_id;
+  const extra=$("extra");extra.replaceChildren();
+  const more=v=>extra.append(el("p",v,"small"));
+  more("近傍星を同時に測光。局所基準光度を変えた場合の S/N "+fmt(t.mask_pc4_snr)+"、その最大回を除くと "+fmt(t.mask_pc4_other)+"。");
+  more("前後それぞれと比較した S/N の小さい方を表示。近く "+fmt(t.near_pc4_lower_snr)+"、遠く "+fmt(t.far_pc4_lower_snr)+"。");
+  more("Gaia 固定時の Δχ² "+fmt(t.fixed_delta)+"、中心通過の Δχ² "+fmt(t.central_delta)+"。収束と制約が比較条件を満たすときのみ上の判定に使用。");
+  more("同じ検出器の比較星に増光側の偏り　"+t.detector_bright+" / "+t.detector_checked+" 回。");
+  more("各印はその項目だけの点検値です。集計表では上から順に条件を課しています。印はレンズ現象の確定を意味しません。");
+}
+function clearAll(){
+  for(const id of ["query","historyFilter","nss","stage"])$(id).value="";
+  sorting=0;
+}
+$("trial").addEventListener("change",()=>draw(details(selected).tests[Number($("trial").value)]));
+$("prev").addEventListener("click",()=>{page--;show()});
+$("next").addEventListener("click",()=>{page++;show()});
+$("query").addEventListener("input",update);
+for(const id of ["historyFilter","nss","stage"])$(id).addEventListener("change",update);
+$("clear").addEventListener("click",()=>{clearAll();update()});
+$("sort").addEventListener("click",()=>{sorting=(sorting+1)%sortText.length;update()});
+for(const b of document.querySelectorAll("button[data-all]"))b.addEventListener("click",()=>{
+  clearAll();
+  const v=b.dataset.all;
+  if(v)$(v==="absent"?"nss":v==="new"?"historyFilter":"stage").value=v;
+  update();
+});
+$("save").addEventListener("click",()=>{
+  // JSON keeps 64-bit identifiers intact when reloaded in the browser.
+  const obj=hits.map(t=>({source_id:t[F.source_id],tic_id:t[F.tic_id]}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));
+  const a=el("a");a.href=url;a.download="selection6_ids_"+hits.length+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+});
+for(const k of ["total","photometry","new","no_nss"])$(k).textContent=n(model.stats[k]);
+$("version").textContent="OpenOrbit v2.4　 /　 セクターと天体の組 "+n(model.stats.sectors)+"　 /　 オフライン版　 /　 外部通信なし";
+const query=new URLSearchParams(location.search);
+if(/^\d+$/.test(query.get("gaia")||""))$("query").value="Gaia DR4 "+query.get("gaia");
+else if(/^\d+$/.test(query.get("tic")||""))$("query").value="TIC "+query.get("tic");
+if(query.get("scope")==="none")$("nss").value="absent";
+if(query.get("scope")==="opportunity")$("stage").value="opp_nss";
+if(query.get("scope")==="sampled")$("stage").value="sample_positive";
+if(query.get("scope")==="wd")$("stage").value="wd";
+if(query.get("scope")==="planned")$("stage").value="sample_field";
+if(query.get("scope")==="additional")$("stage").value="additional_epoch";
+update();
+</script>
+</body>
+</html>
