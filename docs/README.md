@@ -16,6 +16,16 @@ python3.12 -m venv .venv-docs
 
 Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target sources under `docs/objects/`. The catalog, illustrated FP events, moving sources, full Selection 4 review, centroid and Sector 105 CSV files are in `docs/_build/html/_static/`. Identifiers are decimal strings. The index filters and sorts locally. Do not edit generated pages or CSV files by hand.
 
+## Selections 1–6 and TIC 274625582
+
+Catalog v0.5.2 groups the six searches at [selection.html](selection.rst).
+Each entry links to the filtered catalog and the original selection criteria.
+The [Selection 6 follow-up](../catalogs/tic274625582/README.md) adds an eclipse
+test, pixel maps, measurements and a six-page report at
+`objects/274625582.html#eclipse`. The build verifies these files against the
+[dated record](../mceg/evidence/20261225/tic274625582_eclipses.json).
+The source count and the three provisional SLCs are unchanged.
+
 ## Selection 6
 
 GaiaTessSLB v1.1.1 reproduces the [v0.5.1 English site](../mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json).

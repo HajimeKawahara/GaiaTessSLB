@@ -1,6 +1,6 @@
 <div class="lede">
   <p><strong>75,951 unique targets across Selections 1–6</strong> · 2 self-lensing binaries, <a href="index.html?type=SLC">3 candidates</a> and 74,620 OpenOrbit targets, including 570 shared sources.</p>
-  <div class="buttons"><a class="primary" href="_static/catalog-all.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a><a class="button" href="motion.html">Moving sources</a></div>
+  <div class="buttons"><a class="primary" href="_static/catalog-all.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a><a class="button" href="motion.html">Moving sources</a><a class="button" href="sector105.html">Sector 105 · {{shared|length}} stars</a></div>
 </div>
 <nav class="topics" aria-label="Catalog highlights">
   <a href="slb56.html"><strong>SLB5 &amp; SLB6</strong><span>Paper and NUTS model trees</span></a>
@@ -9,10 +9,7 @@
   <a href="objects/{{r.tic_id}}.html"><strong>SLC: TIC {{r.tic_id}}</strong><span>SkyDex Candidate {{r.skydex_candidate}}</span></a>
   {% endfor %}
   <a href="objects/274625582.html"><strong>SLC: TIC 274625582</strong><span>Selection 6 · OpenOrbit</span></a>
-  <a href="selection4.html"><strong>Selection 4</strong><span>60,157 SB1 stars with TESS data</span></a>
-  <a href="selection5.html"><strong>Selection 5</strong><span>Faint extension with two SLCs</span></a>
-  <a href="selection6.html"><strong>Selection 6</strong><span>OpenOrbit · {{'{:,}'.format(six.counts.targets)}} targets</span></a>
-  <a href="sector105.html"><strong>Sector 105</strong><span>{{shared|length}} stars brightened together</span></a>
+  <a href="selection.html"><strong>Selections 1–6</strong><span>Search results, targets and criteria</span></a>
 </nav>
 <details class="guide"><summary>Types and column definitions</summary>
 <p><b>SLB</b> marks a self-lensing binary. <b>SLC</b> marks a provisional self-lensing candidate. Selection 5 uses joint fit medians. TIC 274625582 uses a TESS-selected central crossing model. <b>Stellar variables</b> include heartbeat-like signals and eclipses. <b>On hold</b> marks a possible repeat sensitive to photometric extraction or background. <b>FP</b> marks a particular false-positive event on the target.</p>

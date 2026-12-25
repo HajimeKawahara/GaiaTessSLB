@@ -1,13 +1,21 @@
-Gaia–TESS selection criteria
-============================
+Selections 1–6
+==============
 
-We started with Gaia DR4 binary orbits and looked for brief brightenings
-in TESS light curves. The selection number identifies a search channel.
-Targets can enter more than one search. The companion masses used for selection were hypotheses.
-For example, SLB6 entered through the neutron-star channel in Selection 2.
+The six searches cover 142,547 distinct Gaia DR4 sources. The online catalog
+lists 75,951 of them, including 570 sources shared by the illustrated sample
+and OpenOrbit. Each selection below links to its catalog entries and criteria.
 
 .. raw:: html
    :file: _generated/selections.html
+
+.. _criteria:
+
+Selection criteria
+------------------
+
+We searched TESS light curves for brief brightenings. The companion masses
+used for selection were hypotheses. For example, SLB6 entered through the
+neutron-star channel in Selection 2.
 
 Selections 1 and 2 account for the 14,344 light curves in
 `Kawahara et al. (2026) <https://arxiv.org/abs/2612.16695>`__.

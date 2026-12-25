@@ -6,8 +6,11 @@
 
 ## [Gaia DR4–TESS pulse catalog](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
 
-[GaiaTessSLB v1.1.1](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
-includes the [offline build](docs/README.md) for the English catalog v0.5.1.
+The [offline catalog v0.5.2](docs/README.md) includes a
+[guide to Selections 1–6](docs/selection.rst) and the
+[TIC 274625582 eclipse and pixel checks](catalogs/tic274625582/README.md).
+The [v1.1.1 release](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
+preserves the earlier v0.5.1 site sources.
 The table and CSV cover 75,951 distinct Gaia DR4 sources across Selections 1–6.
 The three provisional self-lensing candidates are TIC 52869343, TIC 63082902
 and TIC 274625582. SLB5 and SLB6 remain the two adopted systems.

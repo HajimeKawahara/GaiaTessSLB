@@ -1,0 +1,299 @@
+{
+  "record_type": "exploratory_photometry_followup",
+  "date": "2026-12-25",
+  "tic_id": "274625582",
+  "source_id": "1419782601691058304",
+  "base_commit": "845ff9a3310c49330b88fd051c46a89cd6f164c2",
+  "parents": {
+    "mceg/evidence/20261225/pulse_catalog.json": "e488c0bb6c49031298ea35b4a0a47e2325f3cdd31c9cb63b2abb7ff6329c5517",
+    "mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json": "48b33251dc6641d9344eb254c77bfdb03b324da543d4b855abf7e4b38dae3b59",
+    "catalogs/selection6/lead_orbits.csv": "95e64ca92232d7962eb9089d6cbdc41a9010e0936693c7165472809254318273",
+    "mceg/evidence/20261223/selection6/validation.json": "bfe70f69768360580451ef5e3b5d5f3afeb764672766d60e6b4ac8f1c83a0525"
+  },
+  "question": "Do the TESS exposures support a 200 ppm eclipse in TIC 274625582?",
+  "classification": "SLC",
+  "physical_identification": "incomplete",
+  "archived_timing_search": [
+    {
+      "sign": 1.0,
+      "period_days": 40.755636133738484,
+      "center_btjd": 835.6746743046832,
+      "duration_days": 0.28632219252709756,
+      "ppm": 318.63788165291606,
+      "error": 57.69732316774263
+    },
+    {
+      "sign": -1.0,
+      "period_days": 40.756331316678036,
+      "center_btjd": 835.428127857705,
+      "duration_days": 0.1717933155162585,
+      "ppm": -227.18530317157365,
+      "error": 62.04380488838016
+    }
+  ],
+  "archived_held_seasons": [
+    {
+      "method": "union",
+      "sign": "1",
+      "matching": "12",
+      "near_original": "12",
+      "seasons": "3",
+      "gain": "7.856879778127157",
+      "measured": "12",
+      "ppm": "237.26687040931148",
+      "error": "57.563760143151136",
+      "z": "4.121809795247387",
+      "chi2": "9.560935261293144",
+      "positive": "10",
+      "peak": "2.8468383899533056",
+      "best": "53",
+      "sectors": "12",
+      "drop1": "3.2706637647341394",
+      "drop2": "2.7138186047768174",
+      "away": "3.27066376473414"
+    },
+    {
+      "method": "union",
+      "sign": "-1",
+      "matching": "4",
+      "near_original": "4",
+      "seasons": "3",
+      "gain": "-13.277051079275562",
+      "measured": "11",
+      "ppm": "55.80527575785429",
+      "error": "63.750189060945736",
+      "z": "-0.8753742785688676",
+      "chi2": "6.11574660341323",
+      "positive": "4",
+      "peak": "0.8432718842490227",
+      "best": "84",
+      "sectors": "11",
+      "drop1": "-1.2939520196769905",
+      "drop2": "-1.593468164746499",
+      "away": "-1.2939520196769907"
+    }
+  ],
+  "reference": {
+    "model": "valid.dense.chord",
+    "period_days": 40.755636133738484,
+    "pulse_btjd": 835.6746743046832,
+    "rear_btjd": 856.0676816,
+    "phase": 0.50037269,
+    "nominal_eps": 15039.313068703661
+  },
+  "observations": {
+    "sectors": [
+      20,
+      23,
+      24,
+      25,
+      26,
+      40,
+      50,
+      51,
+      52,
+      53,
+      57,
+      73,
+      77,
+      78,
+      79,
+      80,
+      84
+    ],
+    "retained_frames": 89457,
+    "frames": 89601,
+    "bins": 19008,
+    "pixel_shape": [
+      9,
+      9
+    ]
+  },
+  "results": {
+    "pulse": {
+      "sectors": [
+        23,
+        24,
+        26,
+        50,
+        53,
+        57,
+        78,
+        80,
+        84
+      ],
+      "drop_sector": 53,
+      "ppm": 275.9692939391,
+      "error": 50.6649192545,
+      "z": 5.446950237,
+      "drop_ppm": 245.542095678,
+      "drop_error": 56.2701630539
+    },
+    "early": {
+      "sectors": [
+        23,
+        24,
+        26,
+        50,
+        53,
+        57,
+        78,
+        80,
+        84
+      ],
+      "drop_sector": 80,
+      "ppm": -148.0838033948,
+      "error": 55.5248496691,
+      "z": -2.6669825182,
+      "drop_ppm": -108.6919852475,
+      "drop_error": 60.348576856
+    },
+    "rear": {
+      "sectors": [
+        24,
+        50,
+        73,
+        79,
+        80,
+        84
+      ],
+      "drop_sector": 24,
+      "ppm": -8.8416916338,
+      "error": 61.5737346018,
+      "z": -0.1435951821,
+      "drop_ppm": 28.3846885862,
+      "drop_error": 65.5820949254
+    }
+  },
+  "nearby_sources": [
+    {
+      "source_id": "1419782601690326144",
+      "ra": "255.5811514809751",
+      "dec": "53.165971447992035",
+      "ref_epoch": "2017.5",
+      "pmra": "-18.178308068476202",
+      "pmdec": "12.641610561440544",
+      "phot_g_mean_mag": "18.220493",
+      "phot_bp_mean_mag": "19.48385",
+      "phot_rp_mean_mag": "16.82869",
+      "separation_deg": "0.0023136160421907926"
+    },
+    {
+      "source_id": "1419782597394903552",
+      "ra": "255.57879821365705",
+      "dec": "53.170104092264616",
+      "ref_epoch": "2017.5",
+      "pmra": "10.804519337713634",
+      "pmdec": "-5.347229116661467",
+      "phot_g_mean_mag": "17.336033",
+      "phot_bp_mean_mag": "18.464815",
+      "phot_rp_mean_mag": "16.180573",
+      "separation_deg": "0.0030974230852696366"
+    }
+  ],
+  "rear_timing_profile": {
+    "max_delta_chi2": 9,
+    "grid_points": 73,
+    "most_negative": {
+      "product": "PRF4",
+      "index": "19",
+      "delta_chi2": "2.5006669258",
+      "phase": "0.5039486246",
+      "shift_h": "3.4977474742",
+      "n": "7",
+      "sectors": "24 25 50 73 79 80 84",
+      "ppm": "-79.4166032626",
+      "error": "60.9381081671",
+      "z": "-1.3032338163",
+      "delta_chi2_200": "2.2171705513"
+    }
+  },
+  "trial_checks": [
+    {
+      "product": "PRF4",
+      "width_h": "4.0000000000",
+      "n_grid": "1956",
+      "n_tested": "1956",
+      "phase": "0.0286298569",
+      "n": "9",
+      "ppm": "-273.4690200730",
+      "error": "58.9904375873",
+      "z": "-4.6358194863",
+      "rotations": "4096",
+      "rotation_tail": "0.1764705882"
+    },
+    {
+      "product": "PRF4",
+      "width_h": "7.0000000000",
+      "n_grid": "1956",
+      "n_tested": "1956",
+      "phase": "0.2663599182",
+      "n": "10",
+      "ppm": "-263.7987614065",
+      "error": "47.2846664888",
+      "z": "-5.5789493930",
+      "rotations": "4096",
+      "rotation_tail": "0.0187942397"
+    }
+  ],
+  "rear_injection": {
+    "n": "6",
+    "trials": "4096",
+    "injection": "-200.0000000000",
+    "median": "-199.9743672378",
+    "p16": "-273.5623233383",
+    "p84": "-128.8560923877",
+    "frac_below_minus3": "0.5913085938",
+    "tail_at_observed": "0.0124481328"
+  },
+  "assessment": "The earlier dip is tentative and is distinct from the predicted occultation. No eclipse is established. No SLB adoption or survey disposition changes.",
+  "reason": "Dimming times selected on all exposures fail the seasonal prediction check. The nominal rear window has little contrast. The target and two nearby stars have correlated pixel responses. Other minima vary across reductions.",
+  "next_review": "Obtain resolved photometry before and during a fresh brightening and near the opposite conjunction. Test any independent ephemeris and include off-event baselines before interpreting a flux ratio.",
+  "limitations": [
+    "All reductions share TESS exposures. The quoted errors condition on chosen templates and timing.",
+    "The timing grid follows the archived central crossing. The phase scan fixes the pulse period.",
+    "The field comparison and injection tests are diagnostics. The result supplies no population completeness or physical exclusion."
+  ],
+  "web_files": [
+    "profiles.png",
+    "pixels.png",
+    "phases.png",
+    "tic274625582_eclipses.pdf",
+    "contrasts.csv",
+    "visits.csv",
+    "locations.csv"
+  ],
+  "files": {
+    "catalogs/tic274625582/README.md": "869ee29a1fdbf3ef5a71b206ac4dddf9864e4b09d38b70d25677247088acf68a",
+    "catalogs/tic274625582/contrasts.csv": "12f86d0c55c04b5c201b85d32fb2c35fbf69ea49362c89eba59401c724bc89a2",
+    "catalogs/tic274625582/detector_peers.csv": "a24212109beba3d660c4dcbb4892df31ed40cf394f424c4af693547d9a3872cc",
+    "catalogs/tic274625582/hourly.csv": "cb6f67c78307f11a397800df287eeb8fb8aa181145e61079b6aeda6bb1fc310e",
+    "catalogs/tic274625582/injection.csv": "4c13c651f1108e6733813b277684c519a3ca2be8e41e580dcedf2377a1af054e",
+    "catalogs/tic274625582/inputs.json": "2bea062995ccb65a10d90b1509f825fde8ed32dfc351cfab3a2283374cf10910",
+    "catalogs/tic274625582/instrument.csv": "4fded003b0709de5c1e60909c152ac9876c77c314ddc490ae4be4edab2f376b0",
+    "catalogs/tic274625582/instrument_visits.csv": "e0cf4c9df7217ea228352f9871557c0141ae0b27d5391b18e5c34486d3a7a69c",
+    "catalogs/tic274625582/location_checks.csv": "e9d6690340a8ab1b84d2eccbccb3aaa3ba742a69175ff2e1a3d6eb67e6a1c7e1",
+    "catalogs/tic274625582/locations.csv": "d958744e4efc70ca905fb7aa05596cb051e81ddbda5d963d7e2400dedebbcf68",
+    "catalogs/tic274625582/maps.csv": "a9956077229eef48227427943f6f1016ab107d84afe96cbefa59a2478960116e",
+    "catalogs/tic274625582/phase_scan.csv": "08c1706393cf02233ade07f9e169251e3450078cd3aeef09fe71ba506cc77220",
+    "catalogs/tic274625582/phase_tests.csv": "eb7254f9e8a5de54a1933aa41385e2af5c4102aee5366ebe0dc4e9f650fe6c6d",
+    "catalogs/tic274625582/phases.png": "b51be4b6f680bcbd0c14169d7c2dce615393758b3dc7c2fba12c0b36beabe34e",
+    "catalogs/tic274625582/pixels.png": "55f79205c960104911ef386baa812a08e08f4356b6d4a37588e07a8d0427ed0f",
+    "catalogs/tic274625582/profiles.png": "a7ae106d0dbb33af8499944fb99c50a24e34f21d656d43dbdb055d2037a5d470",
+    "catalogs/tic274625582/quality.csv": "d4334ac2f4aaab2f8b85f8f2d071e701451f3d7d7070c3a1875400cd8a3aefe1",
+    "catalogs/tic274625582/rear_profile.csv": "79087c681f1690a46006251f03733a8dff30fdf30f69c851fab8684bba57ba15",
+    "catalogs/tic274625582/scan_comparisons.csv": "abff78bc6a57ce16a311c7b4e5f6d310415e30b8df110712308536822b913d4f",
+    "catalogs/tic274625582/scan_visits.csv": "e1e89dd797bd153b99ab9750d8bfd0e168d1fe614488fb953c6fe038cff82e8b",
+    "catalogs/tic274625582/sensitivity.csv": "1cfff8c9085faf4e854a05aa58c8dd786317fb6cc5ad17c1d3d4ee9b2277cadf",
+    "catalogs/tic274625582/series.npz": "a4e3f2726405c9bce9f191d49f238bc331aaab2f77dd36a5dd6a10d79d2a6b43",
+    "catalogs/tic274625582/tic274625582_eclipses.pdf": "3ed6c12e4a177aa4bf7570edb0d1780ef8788735bd0cc3a32d4e292c899ed19c",
+    "catalogs/tic274625582/visits.csv": "298201891c35dcc23103d857c6aa29687fe62c010f764657d7e4b28233567a6f",
+    "scripts/followup/tic274625582/checks.py": "44619cd25f52337026a250b1efe2e799fe9a19ec48978feb7821af0806719dca",
+    "scripts/followup/tic274625582/detector.py": "65e3b21665810104118bb824c30685652c5cfb5621ce540af4dbb147600627b9",
+    "scripts/followup/tic274625582/diagnostics.py": "67630baa3ecbe36126b35ecb2a95d61cf3b4b41bc510fda83f17a3c851929c6e",
+    "scripts/followup/tic274625582/extract.py": "3c3ce70870b1bde1dacecaabfcf1f3d906369cbbe77b3cb4f328cffba5f86f7a",
+    "scripts/followup/tic274625582/figures.py": "14d345c509a3544d5c6f086b13005e5441e5f407cfe6d268916a8297fbe690b7",
+    "scripts/followup/tic274625582/measure.py": "6d273aa23370cccb09e38fcae6aa0c0ee9a09a05786d07375abb911613b563ea",
+    "scripts/followup/tic274625582/verify.py": "208aabf24b698d95065463eab3597d9b793c3aacd95033b370c2d8624ae0a53b"
+  }
+}

@@ -1,0 +1,884 @@
+{
+  "tic_id": "274625582",
+  "source_id": "1419782601691058304",
+  "epochs": [
+    {
+      "sign": 1.0,
+      "period_days": 40.755636133738484,
+      "center_btjd": 835.6746743046832,
+      "duration_days": 0.28632219252709756,
+      "ppm": 318.63788165291606,
+      "error": 57.69732316774263
+    },
+    {
+      "sign": -1.0,
+      "period_days": 40.756331316678036,
+      "center_btjd": 835.428127857705,
+      "duration_days": 0.1717933155162585,
+      "ppm": -227.18530317157365,
+      "error": 62.04380488838016
+    }
+  ],
+  "pulse": {
+    "model_id": "valid.dense.chord",
+    "source_id": "1419782601691058304",
+    "tic_id": "274625582",
+    "velocity": "valid",
+    "clock": "dense",
+    "prescription": "chord",
+    "fixed_b": "0.0",
+    "u": "0.6",
+    "wd_ratio": "1.0",
+    "period_days": "40.755636133738484",
+    "center_btjd": "835.6746743046832",
+    "lag_s": "-31.417026017396616",
+    "periastron_btjd": "834.5844119862173",
+    "h": "0.000557296548496957",
+    "k": "0.003261227010302988",
+    "e": "0.0033085013307684167",
+    "omega": "1.4015456261235208",
+    "ci": "0.0",
+    "inclination_deg": "90.0",
+    "node": "2.5533747777549696",
+    "K": "27.505588561020208",
+    "gamma": "-10.77568860521199",
+    "al": "73",
+    "rv": "29",
+    "chi2_al": "117.02251800513511",
+    "chi2_rv": "22.0017591244867",
+    "chi2": "139.02427712962182",
+    "plx": "5.301818668203158",
+    "plx_bias": "-0.053119856864213943",
+    "axis": "0.5463105327380067",
+    "offset_ra": "12.765055764702396",
+    "offset_dec": "-10.25730112450622",
+    "pmra": "-126.33051791027916",
+    "pmdec": "101.86103087952245",
+    "primary_mass": "0.9677922",
+    "primary_radius": "1.2817745",
+    "companion_mass": "0.5999931128439553",
+    "wd_radius": "0.012445206429586205",
+    "orbit_au": "0.2692495772303791",
+    "projected_a1": "0.10304210063132112",
+    "b": "1.652047018388086e-15",
+    "los": "0.2683714080571298",
+    "einstein_rsun": "0.017145378122212156",
+    "early": "-0.1431462301254668",
+    "late": "0.14314640851860108",
+    "width": "0.28629263864406784",
+    "evaluations": "5",
+    "dof": "92",
+    "reference": "133.38163535271684",
+    "delta": "5.642641776904981",
+    "measured": "12",
+    "positive": "12",
+    "ppm": "317.6520253104578",
+    "error": "57.87010815283098",
+    "expected": "329.3419476550336",
+    "ratio": "0.9645052128105455",
+    "ratio_err": "0.17571435574749958",
+    "z": "5.4890518689123695",
+    "drop": "4.744822209382824",
+    "strongest": "84",
+    "chi2_scale": "7.104748970649149",
+    "chi2_fixed": "7.145554091115648",
+    "raw_z": "5.491166751520993",
+    "improvement": "30.088885299143875",
+    "improvement_less_orbit": "24.446243522238895"
+  },
+  "rear_columns": [
+    "index",
+    "delta",
+    "phase",
+    "period",
+    "front",
+    "back",
+    "first",
+    "second",
+    "third",
+    "last"
+  ],
+  "stars": [
+    {
+      "source_id": "1419782601691058304",
+      "ra": "255.57775535116772",
+      "dec": "53.16707041322211",
+      "ref_epoch": "2017.5",
+      "pmra": "-126.32665914539507",
+      "pmdec": "101.85757850676757",
+      "phot_g_mean_mag": "10.40765",
+      "phot_bp_mean_mag": "10.691262",
+      "phot_rp_mean_mag": "9.946313",
+      "separation_deg": "0.0"
+    },
+    {
+      "source_id": "1419782601690326144",
+      "ra": "255.5811514809751",
+      "dec": "53.165971447992035",
+      "ref_epoch": "2017.5",
+      "pmra": "-18.178308068476202",
+      "pmdec": "12.641610561440544",
+      "phot_g_mean_mag": "18.220493",
+      "phot_bp_mean_mag": "19.48385",
+      "phot_rp_mean_mag": "16.82869",
+      "separation_deg": "0.0023136160421907926"
+    },
+    {
+      "source_id": "1419782597394903552",
+      "ra": "255.57879821365705",
+      "dec": "53.170104092264616",
+      "ref_epoch": "2017.5",
+      "pmra": "10.804519337713634",
+      "pmdec": "-5.347229116661467",
+      "phot_g_mean_mag": "17.336033",
+      "phot_bp_mean_mag": "18.464815",
+      "phot_rp_mean_mag": "16.180573",
+      "separation_deg": "0.0030974230852696366"
+    }
+  ],
+  "sectors": {
+    "20": {
+      "cadence": 0.02083333395421505,
+      "frames": 1183,
+      "bins": 1183,
+      "source_rates": [
+        15039.313068703661,
+        14820.995699914292
+      ],
+      "counts": {
+        "TESS-SPOC_PDC": [
+          1171,
+          1171
+        ],
+        "TESS-SPOC_SAP": [
+          1171,
+          1171
+        ],
+        "QLP_SAP": [
+          1122,
+          1122
+        ],
+        "QLP_corrected": [
+          1122,
+          1122
+        ],
+        "TARS_flux": [
+          1183,
+          1183
+        ]
+      }
+    },
+    "23": {
+      "cadence": 0.02083333395421505,
+      "frames": 1235,
+      "bins": 1235,
+      "source_rates": [
+        15039.313068703661,
+        15292.331439219326
+      ],
+      "counts": {
+        "TESS-SPOC_PDC": [
+          951,
+          951
+        ],
+        "TESS-SPOC_SAP": [
+          951,
+          951
+        ],
+        "QLP_SAP": [
+          956,
+          956
+        ],
+        "QLP_corrected": [
+          956,
+          956
+        ],
+        "TARS_flux": [
+          1235,
+          1235
+        ]
+      }
+    },
+    "24": {
+      "cadence": 0.02083333395421505,
+      "frames": 1224,
+      "bins": 1224,
+      "source_rates": [
+        15039.313068703661,
+        16506.122808050666
+      ],
+      "counts": {
+        "SPOC_PDC": [
+          15204,
+          1068
+        ],
+        "SPOC_SAP": [
+          15204,
+          1068
+        ],
+        "TESS-SPOC_PDC": [
+          1126,
+          1126
+        ],
+        "TESS-SPOC_SAP": [
+          1126,
+          1126
+        ],
+        "QLP_SAP": [
+          1152,
+          1152
+        ],
+        "QLP_corrected": [
+          1152,
+          1152
+        ],
+        "TARS_flux": [
+          1224,
+          1224
+        ]
+      }
+    },
+    "25": {
+      "cadence": 0.02083333395421505,
+      "frames": 1167,
+      "bins": 1167,
+      "source_rates": [
+        15039.313068703661,
+        16109.771100166903
+      ],
+      "counts": {
+        "SPOC_PDC": [
+          17241,
+          1170
+        ],
+        "SPOC_SAP": [
+          17241,
+          1170
+        ],
+        "TESS-SPOC_PDC": [
+          1157,
+          1157
+        ],
+        "TESS-SPOC_SAP": [
+          1157,
+          1157
+        ],
+        "QLP_SAP": [
+          839,
+          839
+        ],
+        "QLP_corrected": [
+          839,
+          839
+        ],
+        "TARS_flux": [
+          1167,
+          1167
+        ]
+      }
+    },
+    "26": {
+      "cadence": 0.02083333395421505,
+      "frames": 1146,
+      "bins": 1146,
+      "source_rates": [
+        15039.313068703661,
+        16385.62375616067
+      ],
+      "counts": {
+        "SPOC_PDC": [
+          16465,
+          1115
+        ],
+        "SPOC_SAP": [
+          16465,
+          1115
+        ],
+        "TESS-SPOC_PDC": [
+          1076,
+          1076
+        ],
+        "TESS-SPOC_SAP": [
+          1076,
+          1076
+        ],
+        "QLP_SAP": [
+          895,
+          895
+        ],
+        "QLP_corrected": [
+          895,
+          895
+        ],
+        "TARS_flux": [
+          1146,
+          1146
+        ]
+      }
+    },
+    "40": {
+      "cadence": 0.006944444444444444,
+      "frames": 3917,
+      "bins": 1307,
+      "source_rates": [
+        15039.313068703661,
+        16343.905641782025
+      ],
+      "counts": {
+        "TESS-SPOC_PDC": [
+          3916,
+          1306
+        ],
+        "TESS-SPOC_SAP": [
+          3916,
+          1306
+        ],
+        "QLP_SAP": [
+          3792,
+          1275
+        ],
+        "QLP_corrected": [
+          3792,
+          1275
+        ],
+        "TARS_flux": [
+          3917,
+          1307
+        ]
+      }
+    },
+    "50": {
+      "cadence": 0.006944444444444444,
+      "frames": 3346,
+      "bins": 1114,
+      "source_rates": [
+        15039.313068703661,
+        17887.284651124344
+      ],
+      "counts": {
+        "TESS-SPOC_PDC": [
+          2428,
+          811
+        ],
+        "TESS-SPOC_SAP": [
+          2428,
+          811
+        ],
+        "QLP_SAP": [
+          2458,
+          874
+        ],
+        "QLP_corrected": [
+          2458,
+          874
+        ],
+        "TARS_flux": [
+          3346,
+          1114
+        ]
+      }
+    },
+    "51": {
+      "cadence": 0.006944444444444444,
+      "frames": 2821,
+      "bins": 940,
+      "source_rates": [
+        15039.313068703661,
+        17057.63218976675
+      ],
+      "counts": {
+        "TESS-SPOC_PDC": [
+          1760,
+          587
+        ],
+        "TESS-SPOC_SAP": [
+          1760,
+          587
+        ],
+        "QLP_SAP": [
+          1862,
+          687
+        ],
+        "QLP_corrected": [
+          1862,
+          687
+        ],
+        "TARS_flux": [
+          2821,
+          940
+        ]
+      }
+    },
+    "52": {
+      "cadence": 0.006944444444444444,
+      "frames": 3343,
+      "bins": 1115,
+      "source_rates": [
+        15039.313068703661,
+        16185.033713429919
+      ],
+      "counts": {
+        "QLP_SAP": [
+          3166,
+          1062
+        ],
+        "QLP_corrected": [
+          3166,
+          1062
+        ],
+        "TESS-SPOC_PDC": [
+          3343,
+          1115
+        ],
+        "TESS-SPOC_SAP": [
+          3343,
+          1115
+        ],
+        "TARS_flux": [
+          3343,
+          1115
+        ]
+      }
+    },
+    "53": {
+      "cadence": 0.006944444444444444,
+      "frames": 3454,
+      "bins": 1152,
+      "source_rates": [
+        15039.313068703661,
+        16397.39654092488
+      ],
+      "counts": {
+        "QLP_SAP": [
+          3375,
+          1135
+        ],
+        "QLP_corrected": [
+          3375,
+          1135
+        ],
+        "TESS-SPOC_PDC": [
+          3454,
+          1152
+        ],
+        "TESS-SPOC_SAP": [
+          3454,
+          1152
+        ],
+        "TARS_flux": [
+          3454,
+          1152
+        ]
+      }
+    },
+    "57": {
+      "cadence": 0.002314814814815,
+      "frames": 10791,
+      "bins": 1199,
+      "source_rates": [
+        15039.313068703661,
+        15813.463315398818
+      ],
+      "counts": {
+        "QLP_SAP": [
+          10289,
+          1144
+        ],
+        "QLP_corrected": [
+          10289,
+          1144
+        ],
+        "TESS-SPOC_PDC": [
+          10788,
+          1199
+        ],
+        "TESS-SPOC_SAP": [
+          10788,
+          1199
+        ],
+        "TARS_flux": [
+          10791,
+          1199
+        ]
+      }
+    },
+    "73": {
+      "cadence": 0.0023148148148148,
+      "frames": 10340,
+      "bins": 1150,
+      "source_rates": [
+        15039.313068703661,
+        16250.121553020517
+      ],
+      "counts": {
+        "QLP_SAP": [
+          8771,
+          979
+        ],
+        "QLP_corrected": [
+          8771,
+          979
+        ],
+        "TESS-SPOC_PDC": [
+          6850,
+          762
+        ],
+        "TESS-SPOC_SAP": [
+          6850,
+          762
+        ],
+        "TARS_flux": [
+          10340,
+          1150
+        ]
+      }
+    },
+    "77": {
+      "cadence": 0.0023148148148148,
+      "frames": 6524,
+      "bins": 725,
+      "source_rates": [
+        15039.313068703661,
+        16264.21313615368
+      ],
+      "counts": {
+        "QLP_SAP": [
+          6452,
+          719
+        ],
+        "QLP_corrected": [
+          6452,
+          719
+        ],
+        "TESS-SPOC_PDC": [
+          3639,
+          405
+        ],
+        "TESS-SPOC_SAP": [
+          3639,
+          405
+        ],
+        "TARS_flux": [
+          6524,
+          726
+        ]
+      }
+    },
+    "78": {
+      "cadence": 0.0023148148148148,
+      "frames": 5995,
+      "bins": 667,
+      "source_rates": [
+        15039.313068703661,
+        15850.430158976458
+      ],
+      "counts": {
+        "QLP_SAP": [
+          5895,
+          656
+        ],
+        "QLP_corrected": [
+          5895,
+          656
+        ],
+        "TESS-SPOC_PDC": [
+          4597,
+          512
+        ],
+        "TESS-SPOC_SAP": [
+          4597,
+          512
+        ],
+        "TARS_flux": [
+          5995,
+          667
+        ]
+      }
+    },
+    "79": {
+      "cadence": 0.0023148148148148,
+      "frames": 11440,
+      "bins": 1271,
+      "source_rates": [
+        15039.313068703661,
+        16120.825104078785
+      ],
+      "counts": {
+        "QLP_SAP": [
+          11259,
+          1254
+        ],
+        "QLP_corrected": [
+          11259,
+          1254
+        ],
+        "TESS-SPOC_PDC": [
+          9616,
+          1068
+        ],
+        "TESS-SPOC_SAP": [
+          9616,
+          1068
+        ],
+        "TARS_flux": [
+          11440,
+          1271
+        ]
+      }
+    },
+    "80": {
+      "cadence": 0.0023148148148148,
+      "frames": 11120,
+      "bins": 1238,
+      "source_rates": [
+        15039.313068703661,
+        16397.95435856552
+      ],
+      "counts": {
+        "QLP_SAP": [
+          11088,
+          1236
+        ],
+        "QLP_corrected": [
+          11088,
+          1236
+        ],
+        "TESS-SPOC_PDC": [
+          8818,
+          983
+        ],
+        "TESS-SPOC_SAP": [
+          8818,
+          983
+        ],
+        "TARS_flux": [
+          11120,
+          1238
+        ]
+      }
+    },
+    "84": {
+      "cadence": 0.0023148148148148,
+      "frames": 10555,
+      "bins": 1175,
+      "source_rates": [
+        15039.313068703661,
+        16924.646509167967
+      ],
+      "counts": {
+        "QLP_SAP": [
+          10042,
+          1116
+        ],
+        "QLP_corrected": [
+          10042,
+          1116
+        ],
+        "TESS-SPOC_PDC": [
+          8538,
+          951
+        ],
+        "TESS-SPOC_SAP": [
+          8538,
+          951
+        ],
+        "TARS_flux": [
+          10555,
+          1175
+        ]
+      }
+    }
+  },
+  "held": [
+    {
+      "method": "union",
+      "sign": "1",
+      "matching": "12",
+      "near_original": "12",
+      "seasons": "3",
+      "gain": "7.856879778127157",
+      "measured": "12",
+      "ppm": "237.26687040931148",
+      "error": "57.563760143151136",
+      "z": "4.121809795247387",
+      "chi2": "9.560935261293144",
+      "positive": "10",
+      "peak": "2.8468383899533056",
+      "best": "53",
+      "sectors": "12",
+      "drop1": "3.2706637647341394",
+      "drop2": "2.7138186047768174",
+      "away": "3.27066376473414"
+    },
+    {
+      "method": "union",
+      "sign": "-1",
+      "matching": "4",
+      "near_original": "4",
+      "seasons": "3",
+      "gain": "-13.277051079275562",
+      "measured": "11",
+      "ppm": "55.80527575785429",
+      "error": "63.750189060945736",
+      "z": "-0.8753742785688676",
+      "chi2": "6.11574660341323",
+      "positive": "4",
+      "peak": "0.8432718842490227",
+      "best": "84",
+      "sectors": "11",
+      "drop1": "-1.2939520196769905",
+      "drop2": "-1.593468164746499",
+      "away": "-1.2939520196769907"
+    }
+  ],
+  "aux_columns": [
+    "TESS_SPOC_good_fraction",
+    "SAP_BKG",
+    "POS_CORR1",
+    "POS_CORR2",
+    "MOM_CENTR1",
+    "MOM_CENTR2"
+  ],
+  "series_sha256": "a4e3f2726405c9bce9f191d49f238bc331aaab2f77dd36a5dd6a10d79d2a6b43",
+  "inputs": {
+    "catalogs/selection6/census.csv.gz": "bdf3c65c56dbcf007d03e4713beca76abc90dd094f57276160a804d39f81e1e2",
+    "catalogs/selection6/lead_grid_choices.csv.gz": "db76c35a3b501544a5ca817b1aef540898dd77bff8218261cc30b81e4d310d8e",
+    "catalogs/selection6/lead_grid_held.csv.gz": "305699ac8c30cc708a6ba28b17e5059736da64e0047a9d6d6534de9082a50a17",
+    "catalogs/selection6/lead_orbits.csv": "95e64ca92232d7962eb9089d6cbdc41a9010e0936693c7165472809254318273",
+    "catalogs/selection6/lead_rear_models.csv.gz": "808d9c589542b5e2b98a4e8aaab632aba21bcb93ba68fd0da927347362f44f3a",
+    "catalogs/selection6/rank_assets.csv.gz": "0db5ba5bc7ef85a82174eceef89c27ee7dc0f5a81ac9cf5bb58924206819406c",
+    "catalogs/selection6/rank_coverage.csv.gz": "79d45c489156976124675a81aa5b5ac42351c08fd98c99febf75df0696ce2703",
+    "catalogs/selection6/rank_orbits.csv": "51f8856b8152cc3cd74c624a45afec13b7b044c34c860f8ddb093eccbdc609c1",
+    "catalogs/selection6/rank_scene_visits.csv.gz": "2c63d3e89b5e823b7f5d7f2eb65e504e72fad0630315cc84426e363fba84a81e",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0020-0000000274625582_tess_v01_llc.fits": "44b2bba434fb1d10e3c8becbd8ab0d616e01f4def31094db606f5b97a31dba27",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0023-0000000274625582_tess_v01_llc.fits": "f09dd4bcd6dcd330d0de8b8b14f5d888500be3fb8a0436dbc8f64c218e41a304",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0024-0000000274625582_tess_v01_llc.fits": "8432cc63ca83fe0654b34d7810f6c3d160485724dcf7faf08b226086d3fcc7dc",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0025-0000000274625582_tess_v01_llc.fits": "8930da1e78312d981a332fe812f00e2e888eab3f239b6e4813ceceb0e7b20085",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0026-0000000274625582_tess_v01_llc.fits": "153c95cc3dbf45e56e6590e186b5b065c853dbb7c47c2af77f0b7d693554732e",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0040-0000000274625582_tess_v01_llc.fits": "6ea23c7b768577824f7ac767a5967587009b7eb314ea9d6b3e595da9890fa9fa",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0050-0000000274625582_tess_v01_llc.fits": "d64fa42ecd758651f58545d178e6fafe837baa4b1daff5d8db572099b10e3d57",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0051-0000000274625582_tess_v01_llc.fits": "eb755bdf058c67c65c98a8363838f517a2749ba86a683051b0b32d49a1082f36",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0052-0000000274625582_tess_v01_llc.fits": "ffcb61202adacfbf35916f4688d5e0f173229fe5f9f65e94261bec925ebfd4f0",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0053-0000000274625582_tess_v01_llc.fits": "177d5ece0608e0dcefca5f7f2e8f61976ff0bc6b06e4cf6ccf1536ec08832b81",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0057-0000000274625582_tess_v01_llc.fits": "92ee8dbcbf7307d8413246a603238eefa6450e751228faaa1c9391460e68f4a3",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0073-0000000274625582_tess_v01_llc.fits": "2488f6832036511c031373be3d7952a75ab4556b49a4668584720374f122b8e6",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0077-0000000274625582_tess_v02_llc.fits": "8cb53a01ffbbb749cdd032229b29a214ddc80c46258c198f9cb83415b3306358",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0078-0000000274625582_tess_v02_llc.fits": "f7d71a5496946a2008c55dc4b513ed5f874ecfe7635658e6eaa26b682c50cfec",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0079-0000000274625582_tess_v02_llc.fits": "7929795b5df17be91a72c4a52318eed238ba75994acec8d2daec5e7d6ad333c0",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0080-0000000274625582_tess_v01_llc.fits": "40d4638160fba0859111a8e67e9abf7828c106bccd707f543b38fc5a2a95111f",
+    "data/raw/lightcurves/hlsp_qlp_tess_ffi_s0084-0000000274625582_tess_v01_llc.fits": "ee0673235d2e1f6b6fae17b4859d97c101d904087b050a99dc5d8fab0d2064ba",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0020-0000000274625582_tess_v01_lc.fits": "282aaec6efaeb38d12519a43db52014b498649bf4c7ac8ec156d0b737ff84d21",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0023-0000000274625582_tess_v01_lc.fits": "b6d1f1f2a61e0f8b19bfb4e92f36599bf93d9ebf0398e348f35d3fba7c1c70bc",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0024-0000000274625582_tess_v01_lc.fits": "cce36e8b728a4344ce35530b99cc502e422571fc34754b670c12fb30040c9f2c",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0025-0000000274625582_tess_v01_lc.fits": "98879d40871b67c796cb71b2748c7a0a1b9c57e99bcc87c06372418d2bf68ac3",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0026-0000000274625582_tess_v01_lc.fits": "f0cdffafbff22bb4a1acbe5bb113cf07e64759b622cf736b2515fa40e9afe393",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0040-0000000274625582_tess_v01_lc.fits": "f8034aed43d382e78b9d8de9e241b06572b2752aab60bbfff8b49689adb3e658",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0050-0000000274625582_tess_v01_lc.fits": "e020d6d5063151c666690ad09d84750a1eac9def0f7f6df0a23ded756bdee31a",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0051-0000000274625582_tess_v01_lc.fits": "d0875599fa00beaf33054893f76c23cd57b0dcfc3cad9b9890998e2023579250",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0052-0000000274625582_tess_v01_lc.fits": "346923aa24eb6624984dc48c1262ad61d71eabef02850821c82165b106fcc78b",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0053-0000000274625582_tess_v01_lc.fits": "16585dee70df4708f0401e26469046af623d826fe1aa25905ec912d806f6d2c6",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0057-0000000274625582_tess_v01_lc.fits": "e6152a916499bab28d88e19d6b5135e08ee1b5a18ee77b9c4b7eaa56a9ca3cde",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0073-0000000274625582_tess_v01_lc.fits": "d850831d8a1ff529a05ad1df44d43da5037270d30bd9bb6c7638292c9da210f7",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0077-0000000274625582_tess_v01_lc.fits": "5ca6792f4cc648ca2f3c06e7f0c5cd688f8de03b14e7789be87984835c8bf0c8",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0078-0000000274625582_tess_v01_lc.fits": "32761962a06b3543215609947cce9b74819ca814d4e73f79a547c7599274981e",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0079-0000000274625582_tess_v01_lc.fits": "6c85009b568ee3a02c769c19a86587a84efd44409511a2cdf91d06ff350ebe1d",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0080-0000000274625582_tess_v01_lc.fits": "f7a49ba44b769c82acf51daa79de30a689509ac7e55f6fa9937616b74a943d4f",
+    "data/raw/lightcurves/hlsp_tars_tess_ffi_s0084-0000000274625582_tess_v01_lc.fits": "b5b134339159014c5d0078fa599122a6733793a95c76ff470361a8ec9d8c9ce6",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0020_tess_v1_lc.fits": "473adcf39a834fd674634d2f79444dc60b5ca205df1baf68aaea90fc9f55e341",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0023_tess_v1_lc.fits": "d3a3b9ce3c1a7dd373ee2e3a3d16a254102f7290fe3e0832831159dab3d6298c",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0024_tess_v1_lc.fits": "70f831805ac1a2ed46947451c859d0d5ac1bc8163712c22ac43607f99519d697",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0025_tess_v1_lc.fits": "52617a1c2ff18af7cc090953499414deeebb18f8fbc45401c7e4460a46889510",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0026_tess_v1_lc.fits": "b7e8adf6f855ce763cb0f181c636f9bb3d1c754d640df321e259104f774bfe0c",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0040_tess_v1_lc.fits": "234ecbbc07242f661f1bde7dfb9a6c8c7c3d71184a853aa5f7ecb4328685dc13",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0050_tess_v1_lc.fits": "36c461a93e5136dc0ff156c28c7556fb308e2c806299c2eb320bb90fbdb3b407",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0051_tess_v1_lc.fits": "cc01d5e46c126f8aa668c6f100ebd7e3f191de1423ceebbbdca610fe998308ad",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0052_tess_v1_lc.fits": "3dbe95874514d02a40e8ca6e23ec65f1f1c01418bf5316221901a70486d435b9",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0053_tess_v1_lc.fits": "d36542cfec8df621bf1e7c0f161fcdab174962adee33a8e4785d9a68ad68747c",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0057_tess_v1_lc.fits": "10666c2a7aa9ec479bd2be51e7914350b2526496a9b6f3f3a698e29064973f15",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0073_tess_v1_lc.fits": "3131c1dd59badba88d0abdd64053b6232ace4ec5196336b1b7db4154ad802ca3",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0077_tess_v1_lc.fits": "d081a21d2eb6b302e48c093d2f056fe014e373e73dfc353049800d1b20c22316",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0078_tess_v1_lc.fits": "6273962b036c0d3b141665912d9ef1bad849cd2aa438d64872a2ad6a4c10fa73",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0079_tess_v1_lc.fits": "70335d9d554c854892c9fe1b66661e6b044e192c034006f0af5b31c945e8b8c1",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0080_tess_v1_lc.fits": "8a09372d8487df9c41749e585691750cdbd77d583823aeceee1a58425e9f7721",
+    "data/raw/lightcurves/hlsp_tess-spoc_tess_phot_0000000274625582-s0084_tess_v1_lc.fits": "d5fe503f2f410f4d0d07663943b29e6c6eb493c060b9193fd1a02b65e838d7eb",
+    "data/raw/lightcurves/tess2020106103520-s0024-0000000274625582-0180-s_lc.fits": "002c8ae3678e642e6a0b05d6e85c66463f20d1d2b7e3e9d1b8433066ec89af69",
+    "data/raw/lightcurves/tess2020133194932-s0025-0000000274625582-0182-s_lc.fits": "90f57447c86a74f5013b5dc77edc719f074578a2092613ff0fe8f9fdcc345095",
+    "data/raw/lightcurves/tess2020160202036-s0026-0000000274625582-0188-s_lc.fits": "0c8a3bdc037daa415bed447b33d32b56d446bdf644085a15198b513118d810e9",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1025-col0557.fits": "8e21c364b99b140e5323caf1dc94e7ea29554af2594dafdd916791c2e2025226",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1025-col1069.fits": "f90f7766bd50aa69c898aabfda84b74c9e9b20b3848a645e4dd38af1c7f36f65",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1025-col1580.fits": "aef2021d6adfe00745af51a4f4f283a09482e298ec4a478fcecce5188e506592",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1025-col2092.fits": "25c79d5c02c8e478ec9c85da920a78472681f91827becc4690135a87e13234ce",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1536-col0557.fits": "cbdcba0c9f359d580eac0235a5adac6a0696eee322775d4aaa035a35a3835eb3",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1536-col1069.fits": "be7a2332aafc7d48dfc3d2b774d88f9de779473ed6f38c93e3223c49be1c7008",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1536-col1580.fits": "9053dc3496384945082ccf6e60b21274729b9d2f0cf2733c6c35cf53c8dfc117",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row1536-col2092.fits": "9227ba71eaab7ef1e1730939ee3379eed4df4a38956dfdfbff9660eb868b7a5b",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row2048-col1069.fits": "62eb44f500cc2e67a328a94b2acc7c84c9fc807683206443ebf8684b14dbe491",
+    "data/raw/prf/start_s0004/cam2_ccd1/tess2019107181901-prf-2-1-row2048-col1580.fits": "0f8b8f0c8cb0d8c4c209beb92dfe6c9cc9d9f84e428eafd029e4ae313d174b62",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row0513-col1580.fits": "a178a3a4e76b760d6be2fcd40f3b459bd537e895f3ef2254d8bf86ff7fbf249c",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row0513-col2092.fits": "96a646bfaebae4f41b0a316eaf413d7a315fe5cb854eba0d8aec959c64e934c3",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1025-col0557.fits": "3c4b1294fcb60e002a3dfab01315e5c6f69c77b1bddc3d7099c29997ff44aeac",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1025-col1069.fits": "738cf1b4e72aede175c3d3ae7d51e473da46d66198d4d90cb7040b40094f675a",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1025-col1580.fits": "567617d98c2273e3aa4c5ed9bd075c0a6e6871f40e467f20b6b2e5a2333942da",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1025-col2092.fits": "b762e1d61d0b837cb019b0c8f93a312bfba81bb13952847f0d3b3eabdae55dc0",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1536-col0045.fits": "67e2f082da15bb29d510e56c9bd2ec2d69fb21995a59217abca7d250ed0e6cd0",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1536-col0557.fits": "4eb725be3f911f6626e5fdc352135dde5e4f408766cb5878050b4132cd9fbc42",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1536-col1069.fits": "861bbfab12a7d4da246b4aad13f521de5c7db9d42ffe05d066da62fd0a06fb79",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1536-col1580.fits": "a24e59c7375e3966ffa15b3546c32bcd9de021afc998f6742faccd71c6ddbd04",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row1536-col2092.fits": "922a972af38a805cb9bf2aea2e75b623e761a4730ea516ae4a289ee88e235ff6",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row2048-col0045.fits": "164d14888c56dbf7a4beec21fd967c41d3c786f023246be608dd1dddc4555397",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row2048-col0557.fits": "a424696221c94490c4b11b328ef07f6bd1ff9f96e595ae4a7264742023b4a16c",
+    "data/raw/prf/start_s0004/cam2_ccd2/tess2019107181901-prf-2-2-row2048-col1069.fits": "8edd0498e7ed9697605735ddcc0e36a93e593545d0b6c234d8125efb63c17a1d",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0001-col0557.fits": "2516a01f34f6508d3fb7fc7ad24c91327bf860ffb5b8f4f54baa134695df677f",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0001-col1069.fits": "47d242792723299b384b592971d86dbcfe555d012eda9eb3c18d70b27ec62164",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0513-col0557.fits": "514373c81e3b2d22a30ed6a0999044c5befc82ea8babaad998aee4dc4640b6af",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0513-col1069.fits": "76085f675dc32f17936291c09cab0435c3ba72e681952e589b1e9b721a7831b5",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0513-col1580.fits": "7abb3baca99c79baf7757d3e3364b6b37b120102de4e4fc658fc08acb22301d4",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row0513-col2092.fits": "d2cc488e235e3663b6b206912c2fef4ca9590d9414be2d76cb601031aae62f89",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col1580.fits": "718aaf033dded158e1bcef0e681a1a86740e455342e63e4226930ba0a490a4fb",
+    "data/raw/prf/start_s0004/cam3_ccd3/tess2019107181902-prf-3-3-row1025-col2092.fits": "e97f0cd31e1f39a4118de1cc32e74327272ddfc3c7b726c610d1cfa10334022b",
+    "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col1580.fits": "eb129c28a82bf439200bd35ee1f56115cc4cd410a9dbb9611422dff0029fdb25",
+    "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0001-col2092.fits": "cc283ce146846b526a2d0a070de6e711b3353b26baa9af90fde249ce3f3d284b",
+    "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col1580.fits": "5204d6618b416c1ad518d4ef694ea1674f9de5d72ee18fb2142ddf512eff0f3d",
+    "data/raw/prf/start_s0004/cam3_ccd4/tess2019107181902-prf-3-4-row0513-col2092.fits": "63e9c2561684bdeb1a18cd97ceddc734b206682d9cdd9821dc8149c31f264b81",
+    "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col1580.fits": "e0e8d3a4f77416c8c1ed860fc608fea8ff220c5b7378ba90e5f495e2d4118e05",
+    "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0001-col2092.fits": "88c7296faa2ecf7ebf37e26d115a284fec093d782f1d8bef9e316b9722bb9854",
+    "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col1580.fits": "ef6491b0960ec9829477ec2c9138d611c8d7651b6d371678df74120ca8de2f74",
+    "data/raw/prf/start_s0004/cam4_ccd2/tess2019107181902-prf-4-2-row0513-col2092.fits": "677af28a9e1220996bdfd4dc0d445fc498b757883596c1d6417c1543f0039f95",
+    "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col0045.fits": "5773bbea8de02baaa26d6d64df171bb369863f015724b916bb8a163de7639701",
+    "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0001-col0557.fits": "1d052b673acd8f52b661c770e37f2b6bc7da8acce7aa90ca6236cc925f7c525c",
+    "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col0045.fits": "a7462932bd620b0feaa43ac3f9d5327a59beb86b7a86d59be578ffe8bcebc6d8",
+    "data/raw/prf/start_s0004/cam4_ccd3/tess2019107181902-prf-4-3-row0513-col0557.fits": "98ed156c02ccf4b116c97616c2e3cb7bf16b5d3d487b2f1bd4ad6436925a4d74",
+    "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col1069.fits": "0a0f12963b8a7d34620fc55f6af27e7139d07e3e4bd1ab0b20dfb2da67a5b017",
+    "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0001-col1580.fits": "b8e7264ad07abaf6205393c20b37bd703117faf37abf74a859e814e9938aaf02",
+    "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col1069.fits": "e90805238d43a54cf4f017eb4c016c3d98aad54d047fa36584d3c6db0fd768f4",
+    "data/raw/prf/start_s0004/cam4_ccd4/tess2019107181902-prf-4-4-row0513-col1580.fits": "4fb212ffee0e56fac9ab79320579ea764ed21d9ed4e7e99312ebf717c6fb8c9e",
+    "data/raw/prf/start_s0004_cam2_ccd1.html": "ae8abaed4e34bad6ca3be1f0fd743c7a60f6f0ee30ac1b9c11e607aa2b9ac0e4",
+    "data/raw/prf/start_s0004_cam2_ccd2.html": "5fd8f48167d3d1ecb7ce38deb353745c4d7783719e5737a72d0b3537194936c3",
+    "data/raw/prf/start_s0004_cam3_ccd3.html": "8ef461ff833c70fb16ab3adcec3cb4da92f5f418ad40ebaf322ca880e225bc84",
+    "data/raw/prf/start_s0004_cam3_ccd4.html": "c38374714f9287f1985de3af60f729311c57f1d3307d6f065f013fa05863acfe",
+    "data/raw/prf/start_s0004_cam4_ccd2.html": "91b58c7b983edb95ef6080d517314e9c28a3522d8fc614acd34178cb32aaf540",
+    "data/raw/prf/start_s0004_cam4_ccd3.html": "8cd41eb597a137689d37a5c39bb30f671aa68e8db29d1fd9395e3c46accd66ec",
+    "data/raw/prf/start_s0004_cam4_ccd4.html": "852acf3184667fa56c63acb2480918aecc63220d9799cf0ea2779f2487787f13",
+    "data/raw/tesscut/tess-s0024-2-1_255.577755_53.167070_9x9_astrocut.fits": "cc9f5252e6110fb32c4964d1f73cfbe2796343d3ce9fb0cdb74ad3e819134ad7",
+    "data/raw/tesscut/tess-s0026-2-2_255.577755_53.167070_9x9_astrocut.fits": "d34cd4bcfe9cd021fde1b7dd57e551bf5e8b79f1ad9b8523062f6bcfae375b80",
+    "data/raw/tesscut/tess-s0053-2-2_255.577755_53.167070_9x9_astrocut.fits": "0038c89c6488a03caf9d1185ad644e5ebd1c168e596137996e826b1613255477",
+    "data/raw/tesscut/tess-s0057-4-4_255.577755_53.167070_9x9_astrocut.fits": "3678ca921391e14340fc782c4b45e2caa766f4a425d290bc4f56e42bef9586b8",
+    "data/raw/tesscut/tess-s0080-3-4_255.577755_53.167070_9x9_astrocut.fits": "c3b7f76784b1f0979fad40865e6072c52613d85aa5b891d2ca36f0c62319343f",
+    "data/raw/tesscut/tess-s0084-4-4_255.577755_53.167070_9x9_astrocut.fits": "33558b6c23d12de21b6b71b4d9aa647888bfc5cd9bb454be27fad34491b132ce",
+    "results/selection6_search_20261223/imaging/1419782601691058304/field.csv": "fafb7bb8aceb9dd5d3c7ce08b7973fb4a5339632c760bf24d253b5f2b5bb5b5e",
+    "results/selection6_search_20261223/imaging/1419782601691058304/field.json": "64f8bfcf07dad6537b050b640264a5f75f74136ab6bd9f998c942f2f8fffc563",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0020-4-3_255.577755_53.167070_9x9_astrocut.fits": "37ea1e98cf44098e5be99c2715314d33411d2d1b33f70b534c929bfbdbb949f1",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0023-4-2_255.577755_53.167070_9x9_astrocut.fits": "6f7f3cd32c7b193f232acc839b022271b8b0180725d8419ecfdade898afb19a9",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0025-2-2_255.577755_53.167070_9x9_astrocut.fits": "271aa375866f550fb6a36be0c0d7ab71265d868ab45f9646a9cd586114865657",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0040-2-2_255.577755_53.167070_9x9_astrocut.fits": "b7ba0ec87985248c48b35259da452950aa5e2a7c1cb4aa97d44a8764e9a812a9",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0050-3-3_255.577755_53.167070_9x9_astrocut.fits": "04b84f8c97f71e05bf26328f82eb3fb2c582f6292fd96c77c98aded39d02c917",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0051-3-3_255.577755_53.167070_9x9_astrocut.fits": "8410caeaaf05375341fcdf4cc1c1c2961f660311a70c44bc7d2839f7aa8f2eb6",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0052-2-2_255.577755_53.167070_9x9_astrocut.fits": "587c05be94b1e91936b4ceae95e91f6e078bf91683c3f8891a7888167e9488c4",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0073-4-3_255.577755_53.167070_9x9_astrocut.fits": "3494c08a98efd731dd8755af213fa3068df28ffded0a05358f91f2fa48fc6ecb",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0077-2-1_255.577755_53.167070_9x9_astrocut.fits": "eff89bc5d7695f54ba826e51285f98b5dc8ae59e9495005807ea43bf3bea2d87",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0078-2-1_255.577755_53.167070_9x9_astrocut.fits": "8e9a3b403d41a2e6a967b8d7cacf41a2fcb22170acf5313f7584c4a99affe741",
+    "results/selection6_search_20261223/imaging/1419782601691058304/tess-s0079-2-2_255.577755_53.167070_9x9_astrocut.fits": "70ae61074a865e0588389de4f70029a4e9c38f6d29973dd4b8dd07db66603daa",
+    "results/selection6_search_20261223/prf/1419782601691058304_periodic/result.json": "9cf084319baa77c67cbfdce39ebc54bfa4aa73b157ba8de3338623ca63a56649",
+    "results/selection6_search_20261223/variants/1419782601691058304/products.csv": "afc63d1bb42031c916bc9e9e46ca7303c0e3c544598d4b38cb4d43d4c537311a"
+  }
+}

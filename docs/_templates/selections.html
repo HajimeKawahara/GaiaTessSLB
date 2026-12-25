@@ -1,3 +1,25 @@
+{% set sections = [
+  ('White dwarfs', 'Bright binaries with astrometric orbits', 'objects/272090787.html', 'SLB5'),
+  ('Massive companions', 'Neutron star and black hole search', 'objects/382044802.html', 'SLB6'),
+  ('Matched orbits', 'Spectroscopic and astrometric periods in agreement', '#matching-and-coverage', 'Review coverage'),
+  ('RV-only binaries', 'Single-lined systems without an astrometric orbit', 'selection4.html', 'Results'),
+  ('Faint extension', 'Fainter targets and two SkyDex candidates', 'selection5.html', 'Results'),
+  ('OpenOrbit', 'OpenOrbit v2.4 and TESS photometry', 'selection6.html', 'Results')
+] %}
+<nav class="selection-guide" aria-label="Results by selection">
+{% for name, description, link, label in sections %}
+{% set i = loop.index %}
+{% set count = rows[loop.index0].listed if i < 6 else six.counts.targets %}
+<div>
+  <h2><a href="{{link}}"><span>Selection {{i}}</span> {{name}}</a></h2>
+  <p>{{description}}</p>
+  <div class="selection-actions"><a href="index.html?selection={{i}}">{{'{:,}'.format(count)}} listed</a>
+  <a href="#selection-{{i}}">Criteria</a><a href="{{link}}">{{label}} →</a></div>
+</div>
+{% endfor %}
+</nav>
+<p class="caption">Selection 6 follow-up · <a href="objects/274625582.html#eclipse">TIC 274625582 eclipse and pixel checks</a></p>
+<h2 id="selection-counts">Search coverage</h2>
 <div class="scroll"><table>
 <thead><tr><th>Selection</th><th>Gaia sources</th><th>With TESS data</th><th>Original review</th><th>Listed targets</th><th>FP events</th></tr></thead>
 <tbody>{% for r in rows %}

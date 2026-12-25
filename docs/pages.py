@@ -1,6 +1,7 @@
 """Render one Sphinx source per TIC, with one row per physical target."""
 import csv
 import json
+from shutil import copyfile
 from collections import Counter
 from pathlib import Path
 from statistics import median
@@ -59,6 +60,31 @@ def breakdown(rec, objects, events):
                 recovered=sum(counts['flag_recovery']),add_tics=len({e['tic_id'] for e in added}))
 
 
+ECLIPSE = EVIDENCE/'20261225/tic274625582_eclipses.json'
+
+
+def eclipse_check():
+    """Keep the follow-up separate from the original OpenOrbit inputs."""
+    record = json.loads(ECLIPSE.read_text())
+    assert record['tic_id']=='274625582' and record['source_id']=='1419782601691058304'
+    destination = STATIC/'tic274625582'
+    destination.mkdir(exist_ok=True)
+    for name in record['web_files']:
+        src = ROOT/'catalogs/tic274625582'/name
+        assert digest(src)==record['files'][src.relative_to(ROOT).as_posix()],name
+        copyfile(src,destination/name)
+    with (destination/'contrasts.csv').open() as f:
+        rows = {r['event']:r for r in csv.DictReader(f) if r['product']=='PRF4'}
+    result = []
+    for event,label,offset in [('early','Earlier dip','4.8–5.5 h before'),
+                               ('pulse','Brightening','At pulse'),
+                               ('rear','Predicted occultation','20.39 d after')]:
+        r = rows[event]
+        contrast = f"{float(r['ppm']):+.0f} ± {float(r['error']):.0f}".replace('-','−')
+        result.append(dict(label=label,offset=offset,n=r['n'],contrast=contrast))
+    return result
+
+
 def openorbit_catalog(six, table):
     """Build the combined index while retaining the earlier event catalog."""
     import pymupdf as pdf
@@ -68,7 +94,7 @@ def openorbit_catalog(six, table):
         for name, page, clip in [('pulse', 0, (31,225,595,665)), ('orbit', 2, (31,138,595,390))]:
             report[page].get_pixmap(matrix=pdf.Matrix(2,2), clip=clip).save(folder / (name+'.png'))
             six['downloads'].append(name+'.png')
-    body = env.get_template('openorbit_slc.html').render(**six)
+    body = env.get_template('openorbit_slc.html').render(eclipse=eclipse_check(),**six)
     title = 'TIC 274625582'
     write(DOC/'objects/274625582.rst', title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n')
     payload = json.loads((folder/'sources.js').read_text().partition('=')[2].strip()[:-1])
@@ -191,6 +217,8 @@ def generate(app):
     write(STATIC/'provenance.json',json.dumps(dict(release=app.config.release,date=rec['date'],
           record=RECORD.relative_to(ROOT).as_posix(),
           record_sha256=digest(RECORD),parents=rec['parents'],paper=rec['paper'],
+          followup={ECLIPSE.relative_to(ROOT).as_posix():digest(ECLIPSE)},
           outputs={f.relative_to(STATIC).as_posix():digest(f) for f in
                    sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png'),
+                           *(STATIC/'tic274625582'/f for f in json.loads(ECLIPSE.read_text())['web_files']),
                            *(STATIC/'selection6'/f for f in [*six['downloads'],'sources.js'])])}),indent=2)+'\n')

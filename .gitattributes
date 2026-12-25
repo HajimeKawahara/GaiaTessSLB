@@ -36,3 +36,7 @@
 /scripts/search/selection12_single_*.csv -text whitespace=cr-at-eol
 /scripts/search/selection3_single_decisions.csv -text whitespace=cr-at-eol
 /scripts/search/lc_lookalikes_review.csv -text whitespace=cr-at-eol
+
+# Preserve the input and output hashes of the TIC 274625582 follow-up.
+/catalogs/tic274625582/** -text
+/scripts/followup/tic274625582/*.py text eol=lf

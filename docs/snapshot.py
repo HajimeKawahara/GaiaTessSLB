@@ -20,7 +20,7 @@ FP_REVIEW = ROOT/'catalogs/selection4/false_positives.csv'
 PRIOR_FP = FP_REVIEW.with_name('false_positives_v0.2.0.csv')
 MOTION = ROOT/'catalogs/moving_sources/false_positives.csv'
 REVIEW = MOTION.with_name('review.csv')
-RELEASE = '0.5.1'
+RELEASE = '0.5.2'
 
 
 def digest(path):

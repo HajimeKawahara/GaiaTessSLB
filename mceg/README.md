@@ -603,3 +603,15 @@ English catalog in GaiaTessSLB v1.1.1. The combined table counts 75,951
 distinct DR4 sources. It lists TIC 274625582 as a provisional SLC alongside
 the two Selection 5 candidates. The archived review retains its original
 follow-up priority for TIC 274625582.
+
+### TIC 274625582 · eclipse and pixel checks
+
+The [25 December follow-up](evidence/20261225/tic274625582_eclipses.json)
+records a possible dip 4.8–5.5 hours before the pulse. Fitting the two windows
+together gives −148 ± 56 ppm for the dip. The archived seasonal prediction
+test gives +56 ± 64 ppm. At the predicted occultation 20.39 days after the
+pulse, six usable windows give −9 ± 62 ppm. The
+[difference images and controls](../catalogs/tic274625582/README.md)
+leave the source of the light uncertain. The SLC classification remains
+provisional. Review independent timings and resolved photometry before
+interpreting a companion flux ratio.

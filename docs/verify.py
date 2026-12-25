@@ -275,12 +275,32 @@ def check():
     home=HTML/'index.html'
     binaries=HTML/'slb56.html'
     kepler=HTML/'kepler.html'
-    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection4.html', 'selection5.html', 'selection6.html', 'sector105.html'):
+    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection.html', 'sector105.html'):
         assert urlsplit(topic) in pages[home].links, topic
     highlights=[link.path for link in pages[home].links]
     start=highlights.index('slb56.html')
-    assert highlights[start:start+9]==['slb56.html','kepler.html','objects/52869343.html',
-                                       'objects/63082902.html','objects/274625582.html','selection4.html','selection5.html','selection6.html','sector105.html']
+    assert highlights[start:start+6]==['slb56.html','kepler.html','objects/52869343.html',
+                                       'objects/63082902.html','objects/274625582.html','selection.html']
+    guide = pages[HTML/'selection.html']
+    for i in range(1,7):
+        assert urlsplit(f'index.html?selection={i}') in guide.links
+        assert urlsplit(f'#selection-{i}') in guide.links
+        if i>=4:
+            assert urlsplit(f'selection{i}.html') in guide.links
+    candidate = pages[HTML/'objects/274625582.html']
+    assert {'pixels','eclipse'} <= candidate.ids
+    for section in (guide,pages[HTML/'selection6.html']):
+        assert urlsplit('objects/274625582.html#eclipse') in section.links
+    evidence = 'mceg/evidence/20261225/tic274625582_eclipses.json'
+    assert prov['followup'][evidence] == sha(ROOT/evidence)
+    review = json.loads((ROOT/evidence).read_text())
+    for name in review['web_files']:
+        asset = 'tic274625582/'+name
+        assert urlsplit('../_static/'+asset) in candidate.links
+        assert prov['outputs'][asset]==review['files']['catalogs/'+asset]
+    with pdf.open(STATIC/'tic274625582/tic274625582_eclipses.pdf') as report:
+        assert len(report)==6
+    print('Verified the six selection links, eclipse measurements, pixel maps and six-page report.')
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
