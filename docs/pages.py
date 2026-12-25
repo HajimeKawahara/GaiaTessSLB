@@ -8,6 +8,7 @@ from textwrap import indent
 
 from jinja2 import Environment, FileSystemLoader
 
+import selection6
 from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, RECORD, digest, display_file, load_catalog
 
 DOC = Path(__file__).resolve().parent
@@ -64,6 +65,8 @@ def generate(app):
     rec=load_catalog()
     app.config.html_context['catalog_date']=rec['date']
     objects=rec['objects']
+    six=selection6.prepare(rec['six'],objects,STATIC)
+    app.config.html_context['selection6_index']=six['index_hash']
     members=rec['shared_events']
     shared={r['tic_id'] for r in members}
     def order(o):
@@ -91,7 +94,7 @@ def generate(app):
                                   **{k:v for k,v in m.items() if k!='offset'},east_arcsec=xy[0],north_arcsec=xy[1]))
         title='TIC '+tic
         body=env.get_template('star.html').render(r=r,loc=[m for m in r['centroids'] if 'offset' in m],
-                                                  note=notes['systems'].get(tic),
+                                                  note=notes['systems'].get(tic), in_openorbit=r['gaia_dr4_source_id'] in six['overlap'],
                                                   prev=objects[i-1] if i else None,following=objects[i+1] if i+1<len(objects) else None)
         text=title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n'
         write(DOC/'objects'/(tic+'.rst'),text)
@@ -109,7 +112,7 @@ def generate(app):
     stats['rows'].append(r5)
     for key in ('listed','fp'):
         stats['total'][key]+=r5[key]
-    write(DOC/'_generated/selections.html',env.get_template('selections.html').render(**stats))
+    write(DOC/'_generated/selections.html',env.get_template('selections.html').render(**stats, six=six))
     for name in rec['ledgers']:
         (STATIC/('selection5-'+name)).write_bytes((FIVE/name).read_bytes())
     (STATIC/'selection5-review.pdf').write_bytes((FIVE/'review.pdf').read_bytes())
@@ -136,7 +139,8 @@ def generate(app):
     write(DOC/'_generated/selection4.html',env.get_template('selection4.html').render(
         variables=s4variables,listed=listed,broad=counts,broad_tics=len({r['tic_id'] for r in broad}),
         listed_tics=sum(o['category']=='FP' for o in s4),added=stats['rows'][3]['added']))
-    src=env.get_template('catalog.html').render(objects=objects)
+    write(DOC/'_generated/selection6.html',env.get_template('selection6.html').render(**six))
+    src=env.get_template('catalog.html').render(objects=objects,six=six)
     write(DOC/'_generated/catalog.html',src)
     systems=[r for r in objects if r['category']=='SLB']
     write(DOC/'_generated/slb56.html',env.get_template('slb56.html').render(systems=systems))
@@ -151,4 +155,5 @@ def generate(app):
           record=RECORD.relative_to(ROOT).as_posix(),
           record_sha256=digest(RECORD),parents=rec['parents'],paper=rec['paper'],
           outputs={f.relative_to(STATIC).as_posix():digest(f) for f in
-                   sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png')])}),indent=2)+'\n')
+                   sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png'),
+                           *(STATIC/'selection6'/f for f in [*six['downloads'],'sources.js'])])}),indent=2)+'\n')

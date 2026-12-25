@@ -1,0 +1,135 @@
+/* Styles for the separate OpenOrbit sample. */
+.selection6{--teal:#006b68;--rust:#ab501d}
+.selection6 [hidden]{display:none!important}
+.selection6 :is(h2,section,output){scroll-margin-top:1rem}
+.selection6 h1{margin-bottom:20px}
+.selection6 section :is(h2,h3){margin-top:0}
+.selection6 :is(.six-feature,.six-missing,#sources,#downloads){
+  border-top:1px solid var(--line);margin-top:30px;padding-top:26px
+}
+.six-intro,.six-feature,.six-missing,.six-downloads{display:grid;gap:clamp(24px,4vw,60px);align-items:start}
+.six-intro{grid-template-columns:1.34fr 1fr}
+.six-feature{grid-template-columns:1fr 1.2fr}
+.six-missing{grid-template-columns:1fr 1.2fr}
+.six-stages{margin:0;border-top:3px solid var(--teal);padding-top:12px}
+.six-stages figcaption{font-size:17px;font-weight:700}
+.six-stages ol{list-style:none;padding:0;max-width:none;margin:12px 0}
+.six-stages li{display:grid;grid-template-columns:minmax(155px,1.5fr) minmax(60px,1fr) 2ch;align-items:center;gap:12px;font-size:14px;line-height:1.35;margin-bottom:9px}
+.six-stages b{text-align:right}
+.six-bar{height:9px;background:#e3eded}
+.six-bar i{display:block;background:var(--teal);height:100%}
+.six-stages .caption{line-height:1.45}
+.six-downloads{grid-template-columns:repeat(3,1fr);gap:28px}
+.six-downloads ul{margin:6px 0;padding-left:18px}
+.six-downloads li{font-size:15px}
+.six-eyebrow{color:var(--teal);letter-spacing:.065em;font-size:13px;font-weight:700;text-transform:uppercase;margin:0 0 8px}
+.six-summary{font-size:clamp(17px,1.55vw,21px);line-height:1.48;margin:0 0 20px;text-wrap:pretty}
+.six-intro .buttons{font-size:14px}
+.six-intro .buttons>a:last-child{margin-left:5px}
+.selection6 :is(.six-counts,.six-story,.six-figure) th[scope=row]{
+  background:transparent;position:static;font-weight:550;font-size:inherit;color:var(--ink)
+}
+.selection6 :is(.six-counts,.six-story,.six-figure) :is(td,th){padding:7px 10px;border-bottom:1px solid var(--line)}
+.selection6 :is(.six-counts,.six-story,.six-figure) :is(td,th):last-child{font-weight:600}
+.six-counts .caption,.six-story .caption,.six-figure .caption{line-height:1.5;margin:10px 0 0}
+.six-story p:last-child,.six-missing p:last-child{margin-bottom:0}
+.six-missing p:first-child{margin-top:0}
+.six-story h2 a{text-decoration:none}
+.six-story h2 a:hover{text-decoration:underline}
+.six-links,.six-key,.six-tools{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+.six-links a{font-weight:600}
+.six-figure{margin:0;background:#f3f6f9;border-radius:10px;padding:20px 22px 16px;min-width:0}
+.six-figure figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;line-height:1.3}
+.six-figure figcaption span{font-size:13px;color:var(--muted)}
+.six-figure details{margin-top:6px;font-size:14px}
+.six-figure summary{color:var(--accent)}
+.six-figure table{margin-top:12px}
+.six-key{margin-top:10px;line-height:1.3}
+.six-key span{display:inline-flex;align-items:center;gap:6px}
+.six-key span::before,.six-point::before{content:"";display:block;background:var(--teal);border-radius:50%;width:9px;height:9px}
+.six-key span+span::before,.six-point.gaia-orbit::before{background:white;border:2px solid var(--rust);border-radius:1px;box-sizing:border-box}
+.six-chart{position:relative;display:flex;height:202px;margin:24px 0 32px 36px;border-bottom:1px solid #bdc9d1}
+.six-axis{position:absolute;left:0;right:0;border-top:1px solid #ced9df;line-height:1}
+.six-axis.baseline{border-color:#677e8e}
+.six-axis span,.six-sector>span:first-child{position:absolute;color:var(--muted);font-size:12px}
+.six-axis span{right:calc(100% + 6px);transform:translateY(-50%)}
+.six-sector{position:relative;flex:1}
+.six-sector>span:first-child{top:calc(100% + 3px);left:50%;transform:translateX(-50%)}
+.six-point{position:absolute;left:34%;width:2px;transform:translateX(-50%);background:var(--teal)}
+.six-point.gaia-orbit{left:66%;background:var(--rust)}
+.six-point::before{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#six-filters{display:grid;grid-template-columns:minmax(210px,1.5fr) auto repeat(3,1fr) auto;gap:10px;align-items:end}
+#six-filters label{display:grid;gap:5px;color:#304d63;font-size:13px;font-weight:650;min-width:0}
+#six-filters :is(select,input){width:100%;min-width:0;font-weight:400;background:white;color:var(--ink)}
+#six-filters button{min-height:39px;background:white}
+.six-tools{justify-content:space-between;margin:14px 0}
+#six-count{margin:0;font-weight:600}
+#six-export,.six-id{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#six-export:hover,.six-id:hover{color:var(--teal)}
+.selection6 button:disabled{opacity:.5;cursor:default}
+#six-grid{max-height:70vh}
+#six-list td,.six-examples td{border-top:1px solid #e4e8ec}
+#six-list :is(th,td):not(:nth-child(5)),.six-examples :is(th,td){text-align:left}
+#six-list td:first-child{font-weight:600}
+#six-list tr.selected td{background:#eef4fa}
+#six-list .badge{background:#eaf0f5;color:#34506a}
+#six-list .priority,#six-list .reference{background:#d9eeea;color:#005d58}
+#six-list .hold,#six-list .partial{background:#fff0d9;color:#85420f}
+#six-list .six-expanded td{white-space:normal;font-weight:400;background:#f4f7fa;padding:0}
+.six-detail{padding:12px 16px 16px;border-left:3px solid var(--accent);overflow-wrap:anywhere}
+.six-detail p{max-width:105ch;margin:0 0 10px;line-height:1.7}
+.six-detail p[lang=ja]{font-size:15px}
+.six-examples a+a{margin-left:10px}
+#highlights summary{font-size:15px}
+#highlights .scroll{margin-top:12px;max-height:60vh}
+@media(max-width:1070px){
+  #six-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .six-intro,.six-feature{gap:24px;grid-template-columns:1fr 1fr}
+  .six-figure{padding:16px}
+  .six-key{font-size:13px}
+}
+@media(max-width:850px){
+  .six-intro,.six-feature,.six-missing,.six-downloads{grid-template-columns:minmax(0,1fr);gap:18px}
+  .six-missing h2{margin-bottom:0}
+  .six-figure{width:100%}
+  .six-summary{max-width:64ch}
+}
+/* Keep the assessment visible with both IDs on narrow screens. */
+@media(max-width:825px){
+  #six-list,#six-list thead,#six-list tbody{display:block;white-space:normal}
+  #six-list thead{position:sticky;top:0;z-index:2;background:#edf1f7;padding:5px 10px}
+  #six-list thead tr{display:flex;flex-wrap:wrap;gap:0 14px}
+  #six-list th{position:static;padding:0;font-size:12px}
+  #six-list th button{padding:6px 0}
+  #six-list tbody tr{display:grid;grid-template-columns:1.25fr 1fr .8fr;align-items:baseline;border-top:1px solid var(--line);padding:11px 12px;gap:4px 12px;background:white}
+  #six-list tbody tr.selected{background:#eef4fa}
+  #six-list tbody td{border:0;padding:0;font-size:13px;text-align:left;background:transparent}
+  #six-list tbody td:first-child,#six-list tbody td:nth-child(2),#six-list tbody td:last-child{grid-column:1/-1}
+  #six-list tbody td:nth-child(5){text-align:left}
+  #six-list tbody td:nth-child(6){grid-row:3;margin:2px 0}
+  #six-list tbody td:not(:last-child)::before{content:attr(data-label);font-weight:500;font-size:12px;color:var(--muted);margin-right:6px}
+  #six-list tbody td:nth-child(n+3):not(:last-child)::before{display:block}
+  #six-list tbody .six-expanded{padding:0}
+  #six-list .badge{white-space:normal}
+  .six-detail{padding:10px 12px 16px}
+  .six-detail .caption{font-size:13px}
+}
+@media(max-width:620px){
+  #six-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #six-filters :is(input,select){padding-inline:6px;font-size:13px}
+  #six-grid{max-height:76vh}
+  .six-tools{gap:8px;font-size:13px}
+  .six-tools .button{padding:6px 8px;font-size:13px}
+  .six-figure{padding:16px 12px}
+  .six-key{gap:6px 12px;font-size:12px}
+  .six-figure figcaption{font-size:15px}
+  .six-key span::before,.six-point::before{width:7px;height:7px}
+  .six-chart{margin-left:30px}
+  .six-axis span,.six-sector>span:first-child{font-size:11px}
+  .selection6 :is(.six-counts,.six-story,.six-figure) :is(td,th){font-size:13px;padding:7px 5px;white-space:normal}
+  .selection6 :is(.six-counts,.six-story,.six-figure) td{white-space:nowrap}
+}
+@media(max-width:410px){
+  #six-filters .six-search,#six-filters label:nth-child(2){grid-column:1/-1}
+  .six-figure figcaption strong{max-width:80%}
+}

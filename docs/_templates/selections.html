@@ -3,5 +3,9 @@
 <tbody>{% for r in rows %}
 <tr><td><a href="#selection-{{r.selection}}">{{r.selection}} · {{['White dwarfs','Massive companions','Matched orbits','RV-only SB1','Faint extension'][loop.index0]}}</a></td>
 {% for k in ('sources','usable','reviewed','listed','fp') %}<td>{{'{:,}'.format(r[k])}}</td>{% endfor %}</tr>
-{% endfor %}</tbody></table></div>
-<p class="caption">The original reviews count selected single triggers. The <a href="motion.html">moving-source search</a> independently screened {{'{:,}'.format(total.triggers)}} single triggers across Selections 1–4. The <a href="selection5.html">Selection 5 snapshot</a> counts targets with resolved photometry. The catalog lists {{'{:,}'.format(total.listed)}} targets and {{'{:,}'.format(total.fp)}} FP events.</p>
+{% endfor %}
+<tr><td><a href="#selection-6">6 · OpenOrbit</a></td>
+<td>{{'{:,}'.format(six.counts.targets)}}</td><td>{{'{:,}'.format(six.counts.usable)}}</td>
+<td colspan="3"><a href="selection6.html#sources">{{'{:,}'.format(six.counts.assessments)}} source assessments</a></td></tr>
+</tbody></table></div>
+<p class="caption">The original reviews count selected single triggers. The <a href="motion.html">moving-source search</a> independently screened {{'{:,}'.format(total.triggers)}} single triggers across Selections 1–4. The <a href="selection5.html">Selection 5 snapshot</a> counts targets with resolved photometry. The illustrated catalog for Selections 1–5 lists {{'{:,}'.format(total.listed)}} targets and {{'{:,}'.format(total.fp)}} FP events.</p>

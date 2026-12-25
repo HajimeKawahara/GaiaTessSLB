@@ -16,6 +16,14 @@ python3.12 -m venv .venv-docs
 
 Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target sources under `docs/objects/`. The catalog, illustrated FP events, moving sources, full Selection 4 review, centroid and Sector 105 CSV files are in `docs/_build/html/_static/`. Identifiers are decimal strings. The index filters and sorts locally. Do not edit generated pages or CSV files by hand.
 
+## Selection 6
+
+The [v0.5.0 snapshot](../mceg/evidence/20261225/pulse_catalog.json) adds a separate [OpenOrbit source list](selection6.rst). Its data come from [GaiaTessSLB v1.1.0](https://doi.org/10.5281/zenodo.25619780). The site and software have separate version numbers.
+
+The Sphinx build verifies the [public input files](../catalogs/selection6/README.md) and prepares the downloads and a local search index in `_static/selection6/`. Only `selection6.html` loads the index. It works over `file://` as well as HTTP. Search with `selection6.html?tic=274625582#sources`, `selection6.html?gaia=3184594834100108160#sources` or `selection6.html?nss=missing&prior=new#sources`. The illustrated catalog for Selections 1–5 keeps its original rows. Use Gaia DR4 source IDs as text to join the catalogs.
+
+Publish the contents of `docs/_build/html/`, including `_static/`, `_images/` and `objects/`. Sphinx's hidden build cache is unnecessary. The repository holds the generators, versioned records and original inputs. Rebuild the HTML and search index locally.
+
 ## Inputs
 
 - The [v0.4.2 candidate pages](../mceg/evidence/20261220/selection5_slc_notes.json) use [TIC 63082902](../mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) and [TIC 52869343](../mceg/evidence/20261220/tic52869343/tic52869343_en.pdf). Each page includes the original SkyDex identification, an English note, its figures and a downloadable Table 1. Include the [rendered plots](_static/slc/) in offline builds. The current record identifies the exact older README and PDF digests replaced by the new citations.

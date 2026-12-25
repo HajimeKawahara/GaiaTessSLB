@@ -1,0 +1,156 @@
+{% set files = '_static/selection6/' %}
+{% macro search(query, text) %}<a href="selection6.html?{{query}}#sources">{{text}}</a>{% endmacro %}
+{% macro figure_link(ref) -%}
+<a href="{{files}}{{ref}}">{{figure_labels[ref]}}</a>
+{%- endmacro %}
+<div class="six-intro">
+  <div>
+    <p class="six-eyebrow">OpenOrbit v2.4 &nbsp; / &nbsp; Gaia DR4</p>
+    <p class="six-summary"><strong>{{ '{:,}'.format(counts.new) }} stars</strong> were outside the first five search lists. We recovered {{ search('view=controls','SLB5, SLB6 and the two Selection 5 candidates') }}. <strong>No additional self-lensing binary was confirmed.</strong></p>
+    <div class="buttons">
+      <a class="primary" href="#sources">Search all {{ '{:,}'.format(counts.targets) }} stars</a>
+      <a class="button" href="{{files}}selection6.pdf">Summary PDF · 日本語</a>
+      <a href="#downloads">Data files</a>
+    </div>
+  </div>
+  <div class="six-counts">
+    <table aria-label="OpenOrbit sources and TESS coverage">
+      <thead><tr><th scope="col">Sample</th><th scope="col">Sources</th><th scope="col">Usable TESS</th></tr></thead>
+      <tbody>
+      {% for key, query, desc in [('all','','All targets'),('new','prior=new','New targets'),('previously_listed','prior=previous','Earlier targets'),('no_nss_solution','nss=missing','No NSS match')] %}
+      <tr><th scope="row">{{ search(query, desc) if query else desc }}</th><td>{{ '{:,}'.format(groups[key].targets) }}</td><td>{{ '{:,}'.format(groups[key].with_data) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="caption">All 9,920 stars without an NSS match are in the new sample.</p>
+  </div>
+</div>
+
+<section class="six-feature" aria-labelledby="timing">
+  <div class="six-story">
+    <p class="six-eyebrow">Follow-up priority &nbsp; / &nbsp; NSS orbit</p>
+    <h2 id="timing">{{ search('tic=274625582','TIC 274625582') }}</h2>
+    <p>A {{lead.period}} d period selected using TESS gives positive amplitudes in all 12 measured windows. The best Gaia-only orbit gives five positives in ten. The signal depends on the timing model.</p>
+    <table aria-label="Timing choices for TIC 274625582">
+      <thead><tr><th scope="col">Timing</th><th scope="col">Positive</th><th scope="col">Amplitude (ppm)</th></tr></thead>
+      <tbody>{% for stat in lead.stats %}
+        <tr><th scope="row">{{stat.label}}</th><td>{{stat.positive}} / {{stat.count}}</td><td>{{stat.ppm}} ± {{stat.error}}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p class="caption">Holding out each season tests the timing prediction. The original target selection still uses these exposures. A star 11.15″ north leaves the source of the light uncertain.</p>
+    <p class="six-links"><a href="{{files}}followup_274625582.pdf">Follow-up PDF</a><a href="{{files}}lead_orbit_visits.csv">Measurements CSV</a></p>
+  </div>
+  <figure class="six-figure">
+    <figcaption><strong>Pulse amplitude by TESS sector</strong> <span>ppm</span></figcaption>
+    <div class="six-key"><span>TESS-selected timing</span><span>Gaia-only timing</span></div>
+    <div class="six-chart" role="img" aria-label="Sector amplitudes in parts per million. The TESS-selected timing gives twelve positive measurements. The Gaia-only timing has two gaps and gives five positive and five negative measurements. Exact values follow below.">
+      {% for tick in [1200,800,400,0,-400] %}
+      <div class="six-axis{% if tick==0 %} baseline{% endif %}" style="bottom:{{(tick+600)/18}}%"><span>{{tick}}</span></div>
+      {% endfor %}
+      {% for sector, tess, gaia in lead['values'] %}
+      <div class="six-sector">
+        <span>{{sector}}</span>
+        {% for point in [tess,gaia] %}
+        {% if point %}
+        <span class="six-point {{'tess' if loop.first else 'gaia-orbit'}}" style="bottom:{{(point[0]-point[1]+600)/18}}%;height:{{2*point[1]/18}}%"></span>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <p class="caption">Whiskers show the reported errors. Sectors are equally spaced. The Gaia-only prediction falls in a gap in Sectors 51 and 77.</p>
+    <details><summary>Values for each sector</summary>
+      <table aria-label="Pulse measurements in ppm">
+        <thead><tr><th scope="col">Sector</th><th scope="col">TESS-selected</th><th scope="col">Gaia-only</th></tr></thead>
+        <tbody>{% for sector, tess, gaia in lead['values'] %}
+        <tr><th scope="row">{{sector}}</th>{% for v in [tess,gaia] %}<td>{{'%+.0f ± %.0f'|format(v[0],v[1]) if v else 'Gap'}}</td>{% endfor %}</tr>
+        {% endfor %}</tbody>
+      </table>
+    </details>
+  </figure>
+</section>
+<section class="six-missing" aria-labelledby="wide">
+  <div>
+    <h2 id="wide">Beyond the Gaia NSS tables</h2>
+    <p>Of 9,920 targets without a match in the inspected Gaia non-single-star (NSS) tables, 9,795 have usable TESS data. Another 72 have no observed sector and 53 have no usable measurements.</p>
+    <p>The wide search flagged {{ search('view=wide','19 of these stars') }}. Only {{ search('tic=56033923','TIC 56033923') }} passed the combined image, amplitude and comparison-star checks. OpenOrbit flag value 17 and the time-shift tests keep it on hold.</p>
+    <p>Follow-up is incomplete for {{ search('view=pending','116 triggers with NSS matches') }}. The physical interpretation remains open.</p>
+    <p class="six-links"><a href="{{files}}selection6.pdf#page=16">Comparison PDF · p. 16</a><a href="{{files}}rise_sources.csv">Source checks CSV</a></p>
+  </div>
+  <figure class="six-stages">
+    <figcaption>How many no-NSS triggers remained?</figcaption>
+    <ol>{% for stage in stages %}
+      <li><span>{{stage.label}}</span><span class="six-bar" aria-hidden="true"><i style="width:{{100 * stage.count / counts.wide_no_nss}}%"></i></span><b>{{stage.count}}</b></li>
+    {% endfor %}</ol>
+    <p class="caption">Each step uses the same pulse windows as the previous step. The counts refer to distinct stars.</p>
+  </figure>
+</section>
+
+<section id="sources" aria-labelledby="source-heading">
+  <h2 id="source-heading">Look up a source</h2>
+  <p class="caption">Search all 74,620 sources by TIC or Gaia DR4 ID. The 1,750 assessments include controls and rejected signals. Choose an ID to see its record.</p>
+  <div id="six-browser" hidden>
+    <form id="six-filters" role="search" aria-label="OpenOrbit sources">
+      <label class="six-search">Identifier<input id="six-query" type="search" placeholder="TIC or Gaia DR4 ID" autocomplete="off" spellcheck="false"></label>
+      <label>Review<select id="six-view">
+        <option value="">All sources</option>
+        <option value="highlights">35 highlights</option>
+        <option value="assessed">1,750 assessments</option>
+        <option value="wide">19 no-NSS triggers</option>
+        <option value="pending">116 incomplete checks</option>
+        <option value="controls">4 references</option>
+        <option value="hold">On hold</option>
+        <option value="catalog">Illustrated catalog</option>
+      </select></label>
+      <label>DR4 NSS<select id="six-nss"><option value="">Any</option><option value="missing">No match</option><option value="match">Matched</option></select></label>
+      <label>Earlier lists<select id="six-prior"><option value="">Any</option><option value="new">New targets</option><option value="previous">Earlier targets</option>{% for n in range(1,6) %}<option value="{{n}}">Selection {{n}}</option>{% endfor %}</select></label>
+      <label>TESS<select id="six-tess"><option value="">Any coverage</option><option value="usable">Usable data</option><option value="missing">No usable data</option></select></label>
+      <button type="reset" class="button">Reset</button>
+    </form>
+    <div class="six-tools">
+      <output id="six-count" aria-live="polite"></output>
+      <button id="six-export" type="button">Download filtered CSV</button>
+    </div>
+    <p id="six-empty" hidden>No matching source. Check the identifier or reset the filters.</p>
+    <div class="scroll six-grid" id="six-grid">
+      <table aria-label="Selection 6 source search" id="six-list">
+        <thead><tr>{% for label in ['TIC','Gaia DR4 source ID','Earlier list','NSS','Sectors','Review'] %}<th scope="col"><button type="button">{{label}}</button></th>{% endfor %}</tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="six-nav" class="six-tools">
+      <button type="button" class="button" id="six-prev">← Previous</button>
+      <span id="six-page"></span>
+      <button type="button" class="button" id="six-next">Next →</button>
+    </div>
+  </div>
+  <p id="six-fallback">If the interactive search is unavailable, use the tables below. All source IDs are in the <a href="{{files}}membership.csv.gz">membership table</a> and the <a href="{{files}}final_candidates.csv">assessment table</a> lists the decisions.</p>
+  <p class="caption">The earlier list follows the manuscript search channel. For 6,382 sources the historical batch differs. A dash in the TIC column denotes an unassigned identifier. The sector count includes only usable photometry.</p>
+  <details class="guide" id="highlights"><summary>Figures for the 35 highlighted sources</summary>
+    <div class="scroll"><table class="six-examples"><thead><tr><th scope="col">TIC</th><th scope="col">Review</th><th scope="col">Figures (PDF)</th></tr></thead>
+    <tbody>{% for row in examples %}<tr><td>{{ search('gaia=' ~ row.sid,row.tic) }}</td><td>{{row.label}}</td><td>{% for ref in row.figures %}{{figure_link(ref)}} {% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+  </details>
+</section>
+
+<section id="downloads" aria-labelledby="data-heading">
+  <h2 id="data-heading">Data and methods</h2>
+  <div class="six-downloads">
+    <div><h3>Source lists</h3>
+      <ul><li><a href="{{files}}membership.csv.gz">All 74,620 sources</a> · CSV.gz</li>
+      <li><a href="{{files}}final_candidates.csv">1,750 assessments</a> · CSV</li>
+      <li><a href="{{files}}nss_status.csv.gz">9,920 without NSS matches</a> · CSV.gz</li>
+      <li><a href="{{files}}census_groups.csv">Coverage by group</a> · CSV</li></ul></div>
+    <div><h3>Review tables</h3>
+      <ul><li><a href="{{files}}highlights.csv">Highlights</a> and <a href="{{files}}controls.csv">controls</a></li>
+      <li><a href="{{files}}rise_sources.csv">19 sources</a> and <a href="{{files}}rise_checks.csv">28 rule checks</a></li>
+      <li><a href="{{files}}nss_followup.csv">137 follow-ups</a> and <a href="{{files}}nss_reversals.csv">sign checks</a></li>
+      <li>Initial events in <a href="{{files}}dispositions.csv">main</a>, <a href="{{files}}faint/dispositions.csv">faint</a> and <a href="{{files}}edge/dispositions.csv">boundary</a> samples</li></ul></div>
+    <div><h3>Interpretation</h3>
+      <ul><li><a href="selection.html#selection-6">Selection cuts</a> and <a href="methods.html#openorbit-review">review methods</a></li>
+      <li><a href="{{files}}lead_orbits.csv">Orbit choices</a> and <a href="{{files}}lead_orbit_held.csv">held-out seasons</a></li>
+      <li><a href="{{files}}census.json">Census JSON</a> · <a href="_static/provenance.json">File hashes</a></li>
+      <li><a href="https://github.com/HajimeKawahara/GaiaTessSLB/tree/v1.1.0/mceg/evidence/20261223/selection6">MCEG evidence</a> · <a href="https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.0">Software v1.1.0</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25619780">Zenodo · 10.5281/zenodo.25619780</a></li></ul></div>
+  </div>
+  <p class="caption">Measurements closed on 24 December 2026 at 22:46 UTC. Preserve Gaia IDs as text. The source notes and the 18-page report are in Japanese.</p>
+</section>

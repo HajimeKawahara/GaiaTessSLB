@@ -10,6 +10,7 @@
 <span>Gaia DR4 <strong>{{r.gaia_dr4_source_id}}</strong></span>
 {% if note %}<span>G = {{note.g_mag}} &nbsp;·&nbsp; T = {{note.t_mag}}</span>{% endif %}
 <a href="../{{'selection' ~ r.selection ~ '.html' if r.selection in (4,5) else 'selection.html#selection-' ~ r.selection}}">Selection {{r.selection}} →</a>
+{% if in_openorbit %}<a href="../selection6.html?gaia={{r.gaia_dr4_source_id}}#sources">Selection 6 record →</a>{% endif %}
 {% if r.category=='SLB' %}<a href="../slb56.html">SLB5 &amp; SLB6 paper and model trees →</a>{% endif %}
 </div>
 {% if note %}

@@ -138,6 +138,46 @@ arise from variability, as in TIC 31916092. The `atlas <_static/selection5-perio
 shows the original survey windows, including the contaminated Sector 46
 window for TIC 63082902. Its joint analysis excludes that crossing.
 
+.. _openorbit-method:
+
+OpenOrbit review
+----------------
+
+:doc:`selection6` provides the full target list for the OpenOrbit search.
+The illustrated catalog on the home page has a different inclusion rule.
+It retains 1,901 targets from Selections 1–5. Of those, 570 also have an
+OpenOrbit entry. The two views link to one another by **Gaia DR4 source
+ID**. Use this key in the `membership table <_static/selection6/membership.csv.gz>`__.
+Eighteen targets have no TIC. The historical batch (``previous_selection``)
+and the search channel in the paper (``catalog_selection``) differ for
+6,382 white dwarf targets in the second batch. The search filter uses
+the paper's definition. Zero means the target was outside the earlier lists.
+
+We used the OpenOrbit period and covariance for the overlaps as well as
+the new targets. The final 455,353 usable target–sector pairs cover
+73,567 sources. Data for Sector 111 end at the acquisition cutoff. The
+remaining 1,053 sources have no usable photometry. A gap cannot rule
+out a pulse.
+
+The wide search applied the same tests to brightening and dimming.
+Excluding the four reference systems, 200 positive and 340 negative
+rule matches correspond to 135 and 190 distinct stars, respectively.
+For the 19 positive triggers without an NSS match, 28 rule matches led
+to 19 distinct sets of windows. We checked repeated signals, time
+correlations, local baselines, nearby stars, positions, motion, orbit
+consistency, amplitude and comparison stars. TIC 56033923 passed these
+checks but has orbit and parallax warnings. Follow-up was incomplete for
+116 positive triggers with an NSS match. These counts describe the wide
+search alone. The `1,750 individual assessments <_static/selection6/final_candidates.csv>`__
+also cover other tests, rejected signals, archival observations and controls.
+
+For TIC 274625582, fitting the timing to TESS improves the signal
+relative to a prediction from Gaia alone. The season tests omit the
+season being predicted when choosing its timing. The original search
+already used the same data. The source of the excess light is uncertain.
+The two confirmed systems and two earlier candidates remain the
+reference set. No new binary was confirmed in Selection 6.
+
 Figures and limitations
 -----------------------
 
@@ -201,6 +241,11 @@ snapshot, the full periodic tables and the atlas. The
 ``mceg/evidence/20261220/selection5_slc_notes.json`` record links both
 candidate pages to the English notes, the original figures and all 74
 parameter intervals in their two tables.
+The Selection 6 record in ``mceg/evidence/20261225/pulse_catalog.json``
+pins the published tables and figures from
+`GaiaTessSLB v1.1.0 (Zenodo) <https://doi.org/10.5281/zenodo.25619780>`__.
+The `OpenOrbit catalog <https://arxiv.org/abs/2612.30798>`__ supplies the
+astrometric orbits used in that selection.
 The compact arrays in ``catalogs/pulse_catalog/`` reproduce the
 display without survey-wide caches. The
 `provenance file <_static/provenance.json>`__ lists the MCEG record and

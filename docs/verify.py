@@ -1,5 +1,6 @@
 """Check the offline catalog against the frozen MCEG records."""
 import csv
+import gzip
 from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -9,7 +10,7 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, PRIOR_FP, RECORD, REVIEW, display_file, load_catalog
+from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, PRIOR_FP, RECORD, REVIEW, SIX, display_file, load_catalog
 
 DOC = Path(__file__).resolve().parent
 ROOT = DOC.parent
@@ -166,6 +167,72 @@ def check_candidate(obj,d,page,rec):
         assert f'../_static/plots/{t}-track.png' in page.images
 
 
+def check_six(rec, objects, pages, prov):
+    """Read the built search index and check every row against its public inputs."""
+    record = rec['six']
+    counts = record['counts']
+    folder = STATIC / 'selection6'
+    home = HTML / 'selection6.html'
+    links = pages[home].links
+    assert {'sources', 'downloads', 'timing', 'highlights', 'six-browser'} <= pages[home].ids
+    assert urlsplit('https://doi.org/' + record['software_doi']) in links
+    for name, digest in record['catalog_sha256'].items():
+        assert sha(folder / name) == digest == sha(SIX / name), name
+        assert prov['outputs']['selection6/' + name] == digest
+        assert any(link.path == '_static/selection6/' + name for link in links), name
+    for file in ['selection6.css', 'selection6.js', 'filter.js']:
+        assert sha(STATIC / file) == sha(DOC / '_static' / file)
+    index = folder / 'sources.js'
+    script = '_static/selection6/sources.js'
+    assert {p for p, page in pages.items() if any(k.path == script for k in page.links)} == {home}
+    assert urlsplit(script + '?v=' + sha(index)[:12]) in links
+    assert prov['outputs']['selection6/sources.js'] == sha(index)
+    content = index.read_text(encoding='utf-8')
+    prefix = 'window.openOrbitCatalog='
+    assert content.startswith(prefix) and content.endswith(';\n')
+    payload = json.loads(content[len(prefix):-2])
+    members = {row[0]: row for row in payload['members']}
+    reviews = payload['reviews']
+    assert len(members) == len(payload['members']) == counts['targets']
+    assert sum(not row[1] for row in members.values()) == 18
+    illustrated = {r['gaia_dr4_source_id']: r for r in objects}
+    seen = set()
+    with gzip.open(folder / 'membership.csv.gz', 'rt', encoding='utf-8', newline='') as stream:
+        for r in csv.DictReader(stream):
+            sid = r['source_id']
+            assert sid not in seen
+            seen.add(sid)
+            assert members[sid] == [
+                sid, r['tic_id'], r['sample'], int(r['previous_selection']), int(r['catalog_selection']),
+                int(r['total_sectors']), int(r['no_nss_solution'] == 'True'), int(sid in illustrated)
+            ], sid
+    assert members.keys() == seen
+    overlap = seen & illustrated.keys()
+    assert len(overlap) == counts['illustrated_overlap']
+    for sid, row in illustrated.items():
+        url = urlsplit('../selection6.html?gaia=' + sid + '#sources')
+        assert (url in pages[HTML / row['page']].links) == (sid in overlap), sid
+    decisions = table('selection6/final_candidates.csv')
+    assert len(reviews) == len(decisions) == counts['assessments']
+    assert reviews.keys() == {d['source_id'] for d in decisions}
+    for r in decisions:
+        d = reviews[r['source_id']]
+        assert (d['reason'], d['code'], d['wide'], d['period'], d['flags']) == (
+            r['reason_ja'], r['assessment'], r['wide_status'], r['period_days'], r['flag_bits'])
+    controls = {k for k, v in reviews.items() if v['code'] == 'reference'}
+    assert controls == {sid for sid, r in illustrated.items() if r['category'] in {'SLB', 'SLC'}}
+    highlights = table('selection6/highlights.csv')
+    assert len(highlights) == sum('figures' in d for d in reviews.values()) == counts['highlights']
+    for r in highlights:
+        sid = r['source_id']
+        assert urlsplit('selection6.html?gaia=' + sid + '#sources') in links
+        assert r['files'].split() == reviews[sid]['figures']
+        assert all(payload['figureLabels'][ref] for ref in reviews[sid]['figures'])
+        assert all(urlsplit('_static/selection6/' + ref) in links for ref in r['files'].split())
+    print(f"Verified Selection 6, {len(seen)} sources, {len(overlap)} cross-links, "
+          f"{len(decisions)} assessments and {len(highlights)} highlights.")
+
+
 def check():
     rec=load_catalog()
     raw=ROOT/rec['display_directory']
@@ -181,12 +248,12 @@ def check():
     home=HTML/'index.html'
     binaries=HTML/'slb56.html'
     kepler=HTML/'kepler.html'
-    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection4.html', 'selection5.html', 'sector105.html'):
+    for topic in ('slb56.html', 'motion.html', 'kepler.html', 'selection4.html', 'selection5.html', 'selection6.html', 'sector105.html'):
         assert urlsplit(topic) in pages[home].links, topic
     highlights=[link.path for link in pages[home].links]
     start=highlights.index('slb56.html')
-    assert highlights[start:start+7]==['slb56.html','kepler.html','objects/52869343.html',
-                                       'objects/63082902.html','selection4.html','selection5.html','sector105.html']
+    assert highlights[start:start+8]==['slb56.html','kepler.html','objects/52869343.html',
+                                       'objects/63082902.html','selection4.html','selection5.html','selection6.html','sector105.html']
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
@@ -214,7 +281,13 @@ def check():
                 continue
             dest=(path.parent/link.path).resolve() if link.path else path
             assert dest.is_relative_to(HTML) and dest.is_file(),(path,link)
-            if link.fragment:
+            if link.fragment and dest.suffix == '.pdf':
+                # The PDF digests and page counts are pinned in the snapshot.
+                key, sep, number = link.fragment.partition('=')
+                name = dest.relative_to(STATIC / 'selection6').as_posix()
+                assert key == 'page' and sep and number.isdecimal()
+                assert 1 <= int(number) <= rec['six']['pdf_pages'][name], (path, link)
+            elif link.fragment:
                 assert link.fragment in pages[dest].ids,(path,link)
     objects=table('catalog.csv')
     assert len(objects)==len({r['tic_id'] for r in objects})==len(rec["objects"])
@@ -287,6 +360,7 @@ def check():
     moves=table('moving-sources.csv')
     counts=rec['motion_counts']
     check_five(rec,objects,events,pages)
+    check_six(rec, objects, pages, prov)
     previous=[e for e in events if e['selection']!='5']
     assert len(previous)==219+len(moves) and len(moves)==sum(counts['added'])
     review={r['event_id']:r for r in csv.DictReader(REVIEW.open())}
