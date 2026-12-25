@@ -1,0 +1,11 @@
+{% for p in note.parameters %}
+{% if loop.changed(p.section) %}
+{% if not loop.first %}</tbody></table></div></details>{% endif %}
+<details class="slc-expand"{% if loop.first %} open{% endif %}>
+<summary>{{p.section}}</summary>
+<div class="scroll"><table class="slc-parameters" aria-label="{{p.section}}">
+<thead><tr><th>Parameter</th><th>Unit</th><th>16th</th><th>Median</th><th>84th</th></tr></thead><tbody>
+{% endif %}
+<tr><td>{{p.parameter}}</td><td>{{p.unit}}</td><td>{{p.p16|replace('-','−')}}</td><td><strong>{{p.median|replace('-','−')}}</strong></td><td>{{p.p84|replace('-','−')}}</td></tr>
+{% endfor %}
+</tbody></table></div></details>

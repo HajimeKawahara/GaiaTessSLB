@@ -118,6 +118,28 @@ using the local trial store.
 
 ### TIC 274625582
 
+The [26 December joint fit](../catalogs/tic274625582/joint/README.md) uses
+11 TESS primary and six secondary windows, 645 Gaia along-scan positions
+and 29 radial velocities. Its [conditional estimates](../catalogs/tic274625582/joint/parameters.csv)
+and [sampling checks](../catalogs/tic274625582/joint/diagnostics.json)
+apply to a local crossing model. The
+[tracking record](evidence/20261226/tic274625582/tracking.yaml) leaves
+the companion and the source of the brightening unresolved.
+
+Run the [pinned reader](requirements.txt) from the repository root.
+Expect a pending exploration record and an unknown identity assessment.
+The numerical checks and the decision pins can be verified offline.
+
+```bash
+d=mceg/evidence/20261226/tic274625582
+mceg coverage . --inventory "$d/models.yaml" --tracking "$d/tracking.yaml" --stage exploration
+mceg check "$d/joint.yaml" --decision interpretation --root . --no-trial-guidance
+for review in conditional_fit_review identity_review
+do
+    mceg check "$d/joint.yaml" --assessment "$review" --require-handling --root . --no-trial-guidance
+done
+```
+
 The [Selection 6 candidate](../catalogs/tic274625582/pulse/README.md) has a
 [three-page English note](../catalogs/tic274625582/pulse/tic274625582_en.pdf)
 and a [pulse position record](evidence/20261225/tic274625582_pulse.json).

@@ -8,11 +8,11 @@
   {% for r in objects|selectattr('category','equalto','SLC')|sort(attribute='tic_id') %}
   <a href="objects/{{r.tic_id}}.html"><strong>SLC: TIC {{r.tic_id}}</strong><span>SkyDex Candidate {{r.skydex_candidate}}</span></a>
   {% endfor %}
-  <a href="objects/274625582.html"><strong>SLC: TIC 274625582</strong><span>Selection 6 · Pulse positions and SAP</span></a>
+  <a href="objects/274625582.html"><strong>SLC: TIC 274625582</strong><span>Selection 6 · Joint fit and pulse positions</span></a>
   <a href="selection.html"><strong>Selections 1–6</strong><span>Search results, targets and criteria</span></a>
 </nav>
 <details class="guide"><summary>Types and column definitions</summary>
-<p><b>SLB</b> marks a self-lensing binary. <b>SLC</b> marks a provisional self-lensing candidate. Selection 5 uses joint fit medians. TIC 274625582 uses a TESS-selected central crossing model. <b>Stellar variables</b> include heartbeat-like signals and eclipses. <b>On hold</b> marks a possible repeat sensitive to photometric extraction or background. <b>FP</b> marks a particular false-positive event on the target.</p>
+<p><b>SLB</b> marks a self-lensing binary. <b>SLC</b> marks a provisional self-lensing candidate. All three SLCs use joint fit medians under the white dwarf hypothesis. Peaks refer to 10-minute exposures and counts give primary windows. <b>Stellar variables</b> include heartbeat-like signals and eclipses. <b>On hold</b> marks a possible repeat sensitive to photometric extraction or background. <b>FP</b> marks a particular false-positive event on the target.</p>
 <p><b>Moving source</b> indicates a track across the image. <b>Shared signal</b> appears in multiple stars. <b>Off target</b> indicates a displaced source. <b>Extraction</b>, <b>background</b> and <b>image shift</b> flag sensitivity to aperture choice, the sky or image motion.</p>
 <p><b>P</b> gives the fitted or adopted period. For FP rows it belongs to the Gaia binary. <b>Peak</b> is the highest retained amplitude for FP rows. <b>Pulses</b> counts retained windows or events. <b>Star</b> gives an approximate temperature class. WD masses assume a white dwarf. <a href="methods.html">Measurement details</a></p>
 </details>
@@ -31,7 +31,8 @@
 <tr data-cat="SLC" data-sel="6" data-tags="" data-note="OpenOrbit">
 <td><a class="tic" href="objects/274625582.html">274625582</a></td><td class="gaia">1419782601691058304</td>
 <td><span class="badge SLC">SLC</span></td><td><a href="selection6.html#candidates">6</a></td>
-<td>{{six.lead.period}}</td><td>318</td><td>12</td><td>—</td><td>0.600</td>
+{% set fit=six.joint.catalog %}
+<td data-value="{{fit.period_days}}">{{num(fit.period_days,6)}}</td><td data-value="{{fit.height_ppm}}">{{six.joint.peak}}</td><td>{{six.joint.primary_windows}}</td><td>{{six.joint.star_type}}</td><td>{{num(fit.wd_mass_msun,3)}}</td>
 </tr>
 {% endif %}
 <tr data-cat="{{r.category}}" data-sel="{{r.selection}}{{' 6' if r.gaia_dr4_source_id in six.overlap else ''}}" data-tags="{{r.events|map(attribute='pattern')|join(' ')}}" data-note="{% if r.gaia_dr4_source_id in six.overlap %}OpenOrbit {% endif %}{% if r.tic_id in shared %}Sector 105{% endif %}">

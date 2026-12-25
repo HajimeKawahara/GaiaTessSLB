@@ -8,7 +8,7 @@
 
 The [offline catalog v0.5.3](docs/README.md) includes a
 [guide to Selections 1–6](docs/selection.rst) and the
-[TIC 274625582 pulse positions and TESS photometry](catalogs/tic274625582/pulse/README.md).
+[TIC 274625582 joint fit](catalogs/tic274625582/joint/README.md) with [pulse positions and TESS photometry](catalogs/tic274625582/pulse/README.md).
 The [v1.1.1 release](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
 preserves the earlier v0.5.1 site sources.
 The table and CSV list 1,994 distinct Gaia DR4 sources. Selection 6 lists
@@ -66,7 +66,7 @@ The two Selection 5 candidates and the Selection 6 candidate have separate
 | --- | --- | --- |
 | [TIC 52869343](mceg/evidence/20261220/tic52869343/README.md) | [PDF · 3 pages](mceg/evidence/20261220/tic52869343/tic52869343_en.pdf) | Is the lens a white dwarf? |
 | [TIC 63082902](mceg/evidence/20261220/tic63082902/README.md) | [PDF · 4 pages](mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) | Is the white dwarf inflated? |
-| [TIC 274625582](catalogs/tic274625582/pulse/README.md) | [PDF · 3 pages](catalogs/tic274625582/pulse/tic274625582_en.pdf) | Does the 40.76-day pulse come from the target? |
+| [TIC 274625582](catalogs/tic274625582/joint/README.md) | [Joint fit · 2 pages](catalogs/tic274625582/joint/tic274625582_joint.pdf) · [Positions · 3 pages](catalogs/tic274625582/pulse/tic274625582_en.pdf) | Does the 40.75-day pulse come from the target? |
 
 ## Reproduce the saved figures and table
 

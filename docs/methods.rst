@@ -32,14 +32,12 @@ Definitions
   Counts are primary windows in the joint fit. The pixel analysis used
   10 and 35 primary events, respectively. The CSV includes the lower
   and upper differences from the posterior median for 16–84% intervals.
-* **SLC** labels three provisional self-lensing candidates. For
-  `TIC 274625582 <objects/274625582.html>`__ in :doc:`selection6`, the
-  period and amplitude use TESS-selected timing. The mass assumes a
-  central white dwarf crossing. The two other candidates are in
-  :doc:`selection5`. Each report gives an exploratory joint fit for a
-  hydrogen-atmosphere white dwarf. The main table uses its median period,
-  10-minute peak, conditional mass and number of primary windows. The
-  ``search_`` columns preserve the survey ephemeris and retained fit mean.
+* **SLC** labels three provisional self-lensing candidates. All three have
+  exploratory joint fits for a hydrogen-atmosphere white dwarf. The
+  main table gives the median period, 10-minute peak and conditional
+  white dwarf mass, plus the number of fitted primary windows.
+  For the two :doc:`selection5` candidates the ``search_`` columns
+  in ``catalog.csv`` preserve the survey ephemeris and retained fit mean.
   David Jiménez Alba first identified
   `TIC 63082902 <objects/63082902.html>`__ (Candidate A) and
   `TIC 52869343 <objects/52869343.html>`__ (Candidate B) as self-lensing
@@ -200,6 +198,19 @@ season being predicted when choosing its timing. The original search
 already used the same data. The source of the excess light is uncertain.
 The two confirmed systems and two earlier candidates remain the
 reference set. TIC 274625582 is classified as an SLC in this site edition. No new binary was confirmed in Selection 6.
+
+The `joint fit for TIC 274625582 <objects/274625582.html#joint-fit>`__
+uses 11 primary and six secondary windows within one day of the
+survey conjunctions. Sector 20 lacks enough baseline. Each exposure
+contributes once. A common eccentric orbit links the finite-source
+pulse, white dwarf transit, secondary eclipse, Gaia along-scan
+positions and radial velocities. We integrate over a quadratic baseline
+in each TESS window and allow time-correlated noise. The fit assumes
+a foreground crossing and a local range of ±0.6 days at cycle 47.
+The timing distribution reaches the early limit. Its weights depend
+on the chosen range. See the
+`joint analysis note <_static/tic274625582/joint/tic274625582_joint.pdf>`__
+and `parameter estimates <_static/tic274625582/joint/parameters.csv>`__.
 
 Figures and limitations
 -----------------------

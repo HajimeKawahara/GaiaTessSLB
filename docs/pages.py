@@ -64,6 +64,30 @@ ECLIPSE = EVIDENCE/'20261225/tic274625582_eclipses.json'
 PULSE = EVIDENCE/'20261225/tic274625582_pulse.json'
 
 
+JOINT = EVIDENCE/'20261226/tic274625582/site.json'
+FOLLOWUP = (ECLIPSE, PULSE, JOINT)
+
+
+def joint_fit():
+    base = ROOT/'catalogs/tic274625582/joint'
+    record = json.loads(JOINT.read_text())
+    assert record['tic_id']=='274625582' and record['source_id']=='1419782601691058304'
+    for name in record['web_files']:
+        src = base.parent/name
+        assert digest(src)==record['files'][src.relative_to(ROOT).as_posix()],name
+        dst = STATIC/'tic274625582'/name
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        copyfile(src,dst)
+    with (base/'parameters.csv').open() as f:
+        params = list(csv.DictReader(f))
+    d = json.loads((base/'diagnostics.json').read_text())
+    by_name = {r['parameter']:r for r in params}
+    return dict(d, parameters=params, by_name=by_name,
+                peak=by_name['Net primary brightening']['median'],
+                eclipse=by_name['Predicted secondary eclipse depth'],
+                star_type=record['star_type'])
+
+
 def pulse_check():
     """Verify both observational records. Keep previous download URLs usable."""
     base = ROOT/'catalogs/tic274625582'
@@ -99,6 +123,7 @@ def openorbit_catalog(six, table):
         for name, page, clip in [('pulse', 0, (31,225,595,665)), ('orbit', 2, (31,138,595,390))]:
             report[page].get_pixmap(matrix=pdf.Matrix(2,2), clip=clip).save(folder / (name+'.png'))
             six['downloads'].append(name+'.png')
+    six['joint'] = joint_fit()
     body = env.get_template('openorbit_slc.html').render(pulse=pulse_check(),**six)
     title = 'TIC 274625582'
     write(DOC/'objects/274625582.rst', title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n')
@@ -120,8 +145,10 @@ def openorbit_catalog(six, table):
             combined[sid] = row
             if tag == 'SLC':
                 assert tic == '274625582'
-                row.update(period_days=six['lead']['period'],height_ppm=318,count=12,
-                           wd_mass_msun='0.600',page='objects/274625582.html')
+                fit = six['joint']
+                row.update(period_days=fit['catalog']['period_days'], page='objects/274625582.html',
+                           height_ppm=fit['catalog']['height_ppm'], count=fit['primary_windows'],
+                           wd_mass_msun=fit['catalog']['wd_mass_msun'])
 
         row.update(openorbit_review=review['label'], usable_sectors=sectors, no_nss_solution=missing)
         if tag == 'FP':
@@ -137,6 +164,8 @@ def openorbit_catalog(six, table):
             selected.append(row)
     assert len(combined) == six['total'] and len(selected) == six['listed']
     six['fp_rows'] = [r for r in selected if r['category']=='FP']
+    # Retain the historical Selection 6 CSV column order.
+    combined['1419782601691058304']['star_type'] = six['joint']['star_type']
     export('catalog-all.csv',list(combined.values()))
     export('selection6/listed.csv',selected)
     six['downloads'].append('listed.csv')
@@ -238,8 +267,8 @@ def generate(app):
     write(STATIC/'provenance.json',json.dumps(dict(release=app.config.release,date=rec['date'],
           record=RECORD.relative_to(ROOT).as_posix(),
           record_sha256=digest(RECORD),parents=rec['parents'],paper=rec['paper'],
-          followup={p.relative_to(ROOT).as_posix():digest(p) for p in (ECLIPSE,PULSE)},
+          followup={p.relative_to(ROOT).as_posix():digest(p) for p in FOLLOWUP},
           outputs={f.relative_to(STATIC).as_posix():digest(f) for f in
                    sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png'),
-                           *(STATIC/'tic274625582'/f for p in (ECLIPSE,PULSE) for f in json.loads(p.read_text())['web_files']),
+                           *(STATIC/'tic274625582'/f for p in FOLLOWUP for f in json.loads(p.read_text())['web_files']),
                            *(STATIC/'selection6'/f for f in [*six['downloads'],'sources.js'])])}),indent=2)+'\n')

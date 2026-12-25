@@ -125,16 +125,7 @@
 <a class="button" href="../_static/selection5-{{r.tic_id}}-parameters.csv" download>Download Table 1 (CSV)</a>
 <a class="button" href="{{other}}.html">View TIC {{other}} →</a>
 </div>
-{% for p in note.parameters %}
-{% if loop.changed(p.section) %}
-{% if not loop.first %}</tbody></table></div></details>{% endif %}
-<details class="slc-expand"{% if loop.first %} open{% endif %}>
-<summary>{{p.section}}</summary>
-<div class="scroll"><table class="slc-parameters" aria-label="{{p.section}}">
-<thead><tr><th>Parameter</th><th>Unit</th><th>16th</th><th>Median</th><th>84th</th></tr></thead><tbody>
-{% endif %}
-<tr><td>{{p.parameter}}</td><td>{{p.unit}}</td><td>{{p.p16|replace('-','−')}}</td><td><strong>{{p.median|replace('-','−')}}</strong></td><td>{{p.p84|replace('-','−')}}</td></tr>
-{% endfor %}
-</tbody></table></div></details>
+{% include 'slc_parameters.html' %}
+
 <p class="fine">{% if a %}Sixteen Metropolis chains retained 4,000 draws each. The largest rank R̂ was 1.0027.{% else %}Four NUTS chains retained 2,000 draws each. The largest rank R̂ was 1.0026, with no divergences or tree-depth hits in the fitted orbital mode.{% endif %} Figures 1–3 follow <a href="{{paper}}">Kawahara et al. (2026)</a>. Figure numbers and parameter values follow the 20 December 2026 analysis note.</p>
 </article>

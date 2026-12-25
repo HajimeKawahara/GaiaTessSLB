@@ -1,0 +1,61 @@
+inventory_version: '0.1'
+scope: Local DA white dwarf crossing model for TIC 274625582 and Gaia DR4 1419782601691058304. No manuscript
+  adoption.
+source_roots:
+- scripts/followup/tic274625582/joint
+contract_roots:
+- mceg/evidence/20261226/tic274625582/joint.yaml
+files:
+  scripts/followup/tic274625582/joint/__init__.py:
+    sha256: 2b6be727b0c1d3a74bbb036cb3b30e7a70531884f78b2946227d0376e066f723
+    role: model
+    note: Conditional DA orbit for the Selection 6 candidate.
+  scripts/followup/tic274625582/joint/figures.py:
+    sha256: 13b9e16b11f67aa650c97896afa3d62777f31ec438179010b4e96be3fd82bab6
+    role: model
+    note: Replay the SLC panels using saved draws, observation times and exposures.
+  scripts/followup/tic274625582/joint/mixture.py:
+    sha256: b0eb2e9fd26efc9505a6233c97eb200d61816162236b96db65a70150b1ef3524
+    role: model
+    note: Final independent Metropolis chains with a frozen mixture proposal.
+  scripts/followup/tic274625582/joint/model.py:
+    sha256: f8497f7a6b461cfb26f41886eec46aa0d60c114625a7bf13eea088e1f62abf95
+    role: model
+    note: SLC epoch likelihood in the TIC 63082902 orbit convention, anchored on the pulse.
+  scripts/followup/tic274625582/joint/note.py:
+    sha256: d6a752fb4b6480539151eb23e6b7eb9ca1e2f0e1ab06b1b043609cf0d4531ee3
+    role: model
+    note: Two-page English analysis note generated from the published numerical tables.
+  scripts/followup/tic274625582/joint/prepare.py:
+    sha256: fc2ff7346aa7b9c0da7cfbda957ef6a74984000a48a9700cb10acc2dce04d82a
+    role: model
+    note: Reduce the frozen survey archive to the joint-fit observations.
+  scripts/followup/tic274625582/joint/sample.py:
+    sha256: 356b8bc3635dcb614e6a969d55a0dc731cbeb7c632eb080305757b175d1f5663
+    role: model
+    note: Adaptive warm-up and independent fixed-proposal chains as in TIC 63082902.
+  scripts/followup/tic274625582/joint/summarize.py:
+    sha256: 9b0ff7450b97269279cb0e3b9d7645b88f230292f260fb328174c2d5343253cb
+    role: model
+    note: Summarize every retained draw. Keep only a small, balanced plotting subset.
+  scripts/followup/tic274625582/joint/validate.py:
+    sha256: 7a1025b59d9b44bc8a190ebb5f0ad9dda452903fa75df72486218ddb003d0510
+    role: model
+    note: Independent likelihood checks at posterior draws, including both AL reflections.
+models:
+- id: tic274625582_joint
+  description: Local DA white dwarf crossing model for TIC 274625582 and Gaia DR4 1419782601691058304.
+    No manuscript adoption.
+  bindings:
+  - path: scripts/followup/tic274625582/joint/__init__.py
+  - path: scripts/followup/tic274625582/joint/figures.py
+  - path: scripts/followup/tic274625582/joint/mixture.py
+  - path: scripts/followup/tic274625582/joint/model.py
+  - path: scripts/followup/tic274625582/joint/note.py
+  - path: scripts/followup/tic274625582/joint/prepare.py
+  - path: scripts/followup/tic274625582/joint/sample.py
+  - path: scripts/followup/tic274625582/joint/summarize.py
+  - path: scripts/followup/tic274625582/joint/validate.py
+  contracts:
+  - path: mceg/evidence/20261226/tic274625582/joint.yaml
+    model_id: gaiatessslb.tic274625582.joint
