@@ -18,7 +18,14 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 
 ## Selection 6
 
-The v0.5.1 site combines the [OpenOrbit snapshot](../mceg/evidence/20261225/pulse_catalog.json) with the earlier illustrated catalog. The input release remains [v1.1.0](https://doi.org/10.5281/zenodo.25619780). The home page and `catalog-all.csv` cover 75,951 distinct DR4 IDs. The original `catalog.csv` retains the 1,901 illustrated targets from Selections 1–5. Shared sources have two selection numbers. The 74,620 OpenOrbit records remain separately searchable at `selection6.html`. Both pages use the same local index.
+GaiaTessSLB v1.1.1 reproduces the [v0.5.1 English site](../mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json).
+The [OpenOrbit snapshot](../mceg/evidence/20261225/pulse_catalog.json) uses the
+[v1.1.0 input archive](https://doi.org/10.5281/zenodo.25619780).
+The home page and `catalog-all.csv` cover 75,951 distinct DR4 IDs. The original
+`catalog.csv` retains the 1,901 illustrated targets from Selections 1–5. Of these,
+570 also appear among the 74,620 OpenOrbit sources. Each shared source has one
+row with both selection numbers. The home page and `selection6.html` use the
+same local search index.
 
 TIC 274625582 is a provisional SLC in this site edition. Its 40.755636 d period and 318 ppm amplitude refer to the TESS-selected central crossing model. The archived priority decision and the four historical controls are preserved in the input release.
 

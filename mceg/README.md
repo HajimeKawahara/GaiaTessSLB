@@ -596,3 +596,10 @@ records the full local scope. Physical identification remains open. The scoped
 [inventory](evidence/20261223/selection6/models.yaml) and
 [tracking record](evidence/20261223/selection6/tracking.yaml) preserve
 the existing manuscript model scope.
+
+The [v0.5.1 build record](evidence/20261225/pulse_catalog_site_v0.5.1.json)
+links the [OpenOrbit snapshot](evidence/20261225/pulse_catalog.json) to the
+English catalog in GaiaTessSLB v1.1.1. The combined table counts 75,951
+distinct DR4 sources. It lists TIC 274625582 as a provisional SLC alongside
+the two Selection 5 candidates. The archived review retains its original
+follow-up priority for TIC 274625582.

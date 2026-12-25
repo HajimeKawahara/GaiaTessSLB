@@ -4,14 +4,20 @@
 
 <img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
 
-[Gaia DR4-TESS pulse catalog is here!](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
+## [Gaia DR4–TESS pulse catalog](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
 
-[Selection 6](catalogs/selection6/README.md) is a separate exploratory review
-of OpenOrbit v2.4 and TESS. The [English summary](mceg/evidence/20261223/selection6/README.md)
-links the coverage table, candidate decisions and verification records.
-No additional SLB is adopted. The [catalog build](docs/README.md#selection-6)
-includes a searchable index of all 74,620 sources in the
-[v1.1.0 archive](https://doi.org/10.5281/zenodo.25619780).
+[GaiaTessSLB v1.1.1](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
+includes the [offline build](docs/README.md) for the English catalog v0.5.1.
+The table and CSV cover 75,951 distinct Gaia DR4 sources across Selections 1–6.
+The three provisional self-lensing candidates are TIC 52869343, TIC 63082902
+and TIC 274625582. SLB5 and SLB6 remain the two adopted systems.
+
+The [Selection 6 review](mceg/evidence/20261223/selection6/README.md) covers
+74,620 OpenOrbit v2.4 sources, including 570 in the illustrated catalog for
+Selections 1–5. The [v1.1.0 archive](https://doi.org/10.5281/zenodo.25619780)
+preserves the input tables and original assessments.
+
+## Manuscript
 
 Code and retained inputs for reproducing the WD-MS self-lensing binaries SLB6/SLB5 analyses in [Kawahara et al. arXiv:2612.16695](https://arxiv.org/abs/2612.16695).
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
@@ -96,8 +102,7 @@ JAX_PLATFORMS=cpu .venv-figures/bin/python -m scripts.figures.pointwise_medians 
 JAX_PLATFORMS=cpu .venv-figures/bin/python -m scripts.figures.pointwise_medians slb5 --outdir results/median_check/slb5
 ```
 
-The code and retained reproducibility products are planned for public release
-at manuscript submission. [MCEG](mceg/README.md) records the model assumptions,
+[MCEG](mceg/README.md) records the model assumptions,
 evidence, analysis decisions, and their limitations using schema version 0.6.
 The [SLB5 and SLB6 model guide](mceg/adoptions/README.md) connects the
 adopted physical and statistical equations to the saved fits. It includes
