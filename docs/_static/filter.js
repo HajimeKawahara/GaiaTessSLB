@@ -9,6 +9,15 @@
   function filter() {
     const [text, type, sel] = controls.map(el => el.value)
     const word = norm(text).replace(/^(tic|gaia(dr4)?)\s*(?=\d)/, '')
+    const query = /^\d+$/.test(word) ? '?q=' + encodeURIComponent(text.trim()) : ''
+    const openOrbit = 'selection6.html' + query + '#sources'
+    q('openorbit-search').href = openOrbit
+    if (sel === '6') {
+      q('sel').value = ''
+      if (new URLSearchParams(location.search).get('selection') === '6') location.replace(openOrbit)
+      else location.assign(openOrbit)
+      return
+    }
     let n = 0
     rows.forEach((r,i) => {
       const d = r.dataset
@@ -43,6 +52,7 @@
     table.parentNode.scrollTop = 0
   })
   const params = new URLSearchParams(window.location.search)
+  if (params.get('q')) q('query').value = params.get('q')
   for (const [key, id] of [['selection', 'sel'], ['type', 'kind']]) {
     const value = params.get(key)
     if (value && Array.from(q(id).options).some(o => o.value === value)) q(id).value = value

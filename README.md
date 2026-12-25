@@ -1,6 +1,6 @@
 # Gaia DR4 – TESS self-lensing binaries 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.16695-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.16695)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073659.svg)](https://doi.org/10.5281/zenodo.25073659)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25619780.svg)](https://doi.org/10.5281/zenodo.25619780)
 
 <img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
 
@@ -9,7 +9,9 @@
 [Selection 6](catalogs/selection6/README.md) is a separate exploratory review
 of OpenOrbit v2.4 and TESS. The [English summary](mceg/evidence/20261223/selection6/README.md)
 links the coverage table, candidate decisions and verification records.
-No additional SLB is adopted.
+No additional SLB is adopted. The [catalog build](docs/README.md#selection-6)
+includes a searchable index of all 74,620 sources in the
+[v1.1.0 archive](https://doi.org/10.5281/zenodo.25619780).
 
 Code and retained inputs for reproducing the WD-MS self-lensing binaries SLB6/SLB5 analyses in [Kawahara et al. arXiv:2612.16695](https://arxiv.org/abs/2612.16695).
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.

@@ -12,13 +12,15 @@ FOUR = EVIDENCE/'20261215/pulse_catalog.json'
 MOTION_RECORD = EVIDENCE/'20261215/moving_sources.json'
 FIVE_RECORD = EVIDENCE/'20261220/pulse_catalog.json'
 PERIODIC = EVIDENCE/'20261220/selection5_periodic_review.json'
-RECORD = EVIDENCE/'20261220/selection5_slc_notes.json'
+NOTES = EVIDENCE/'20261220/selection5_slc_notes.json'
+RECORD = EVIDENCE/'20261225/pulse_catalog.json'
+SIX = ROOT/'catalogs/selection6'
 FIVE = ROOT/'catalogs/selection5'
 FP_REVIEW = ROOT/'catalogs/selection4/false_positives.csv'
 PRIOR_FP = FP_REVIEW.with_name('false_positives_v0.2.0.csv')
 MOTION = ROOT/'catalogs/moving_sources/false_positives.csv'
 REVIEW = MOTION.with_name('review.csv')
-RELEASE = '0.4.2'
+RELEASE = '0.5.0'
 
 
 def digest(path):
@@ -35,12 +37,15 @@ def load_catalog():
     extra = json.loads(MOTION_RECORD.read_text())
     five = json.loads(FIVE_RECORD.read_text())
     periodic = json.loads(PERIODIC.read_text())
-    notes = json.loads(RECORD.read_text())
+    notes = json.loads(NOTES.read_text())
+    six = json.loads(RECORD.read_text())
     assert new['selection']==4 and new['status']=='Catalog v0.2.0'
     assert extra['status']=='Catalog v0.3.0'
     assert five['selection']==5 and five['status']=='Catalog v0.4.0'
     assert periodic['selection']==5 and periodic['status']=='Catalog v0.4.1'
-    assert notes['selection']==5 and notes['status']=='Catalog v'+RELEASE
+    assert notes['selection']==5 and notes['status']=='Catalog v0.4.2'
+    assert six['selection']==6 and six['status']=='Catalog v'+RELEASE
+    assert six['parents'][NOTES.relative_to(EVIDENCE).as_posix()]==digest(NOTES)
     assert notes['parents'][PERIODIC.relative_to(EVIDENCE).as_posix()]==digest(PERIODIC)
     assert periodic['parents'][FIVE_RECORD.relative_to(EVIDENCE).as_posix()]==digest(FIVE_RECORD)
     # The English notes update the citations in three files pinned by v0.4.0.
@@ -50,7 +55,7 @@ def load_catalog():
     for path,old in replaced.items():
         assert five['parents'][path]==old and notes['parents'][path]!=old
         five['parents'][path]=notes['parents'][path]
-    for record in (new,extra,five,periodic,notes):
+    for record in (new,extra,five,periodic,notes,six):
         for path,h in record['parents'].items():
             assert digest(EVIDENCE/path)==h, path
         base['parents'].update(record['parents'])
@@ -89,7 +94,7 @@ def load_catalog():
                 and abs(float(e['center_btjd'])-4231.42)<.1]
     assert len(members)==len(selected) and members=={e['tic_id'] for e in selected}
     base['shared_events'] = sorted(selected,key=lambda r:(r['camera'],r['ccd'],int(r['tic_id'])))
-    review=json.loads(RECORD.with_name('selection5_review.json').read_text())
+    review=json.loads(NOTES.with_name('selection5_review.json').read_text())
     for name,h in five['ledgers'].items():
         assert digest(FIVE/name)==h==review['sha256']['catalogs/selection5/'+name], name
     assert digest(FIVE/'review.pdf')==five['atlas_sha256']==review['sha256']['catalogs/selection5/review.pdf']
@@ -123,6 +128,6 @@ def load_catalog():
     assert periodic['review_complete'] and not periodic['new_candidates'] and periodic['singles_added']==0
     for name,h in periodic['outputs'].items():
         assert digest(FIVE/'periodic_review'/name)==h, name
-    base.update(date=notes['date'],status=notes['status'],scope=five['scope'],five=review,
+    base.update(date=six['date'],status=six['status'],scope=six['scope'],five=review,six=six,
                 ledgers=five['ledgers'],periodic_review=periodic,slc_notes=notes)
     return base

@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title|striptags }}{% if pagename != 'index' %} · Gaia DR4 – TESS{% endif %}</title>
 <link rel="stylesheet" href="{{ pathto('_static/pulse.css',1) }}?v={{ pulse_css_version }}">
-{% if pagename=='index' %}<script defer src="{{ pathto('_static/filter.js',1) }}"></script>{% endif %}
+{% if pagename=='index' %}<script defer src="{{ pathto('_static/filter.js',1) }}?v={{ release }}"></script>{% endif %}
+{% if pagename=='selection6' %}
+<link rel="stylesheet" href="{{ pathto('_static/selection6.css',1) }}?v={{ release }}">
+<script defer src="{{ pathto('_static/selection6/sources.js',1) }}?v={{ selection6_index }}"></script>
+<script defer src="{{ pathto('_static/selection6.js',1) }}?v={{ release }}"></script>
+{% endif %}
 </head>
 <body class="{{ 'object' if pagename.startswith('objects/') else pagename }}">
 {% set edition %}v{{ release }} &nbsp;·&nbsp; <time datetime="{{ catalog_date }}">{{ catalog_date }}</time>{% endset %}
@@ -19,7 +24,7 @@
     {% endif %}
     <nav aria-label="Main">
       {% if pagename=='index' %}
-      <a href="{{ pathto('selection') }}">Selection criteria (1–5)</a>
+      <a href="{{ pathto('selection') }}">Selection criteria (1–6)</a>
       <a href="{{ pathto('methods') }}">Methods &amp; data</a>
       {% elif pagename=='slb56' %}
       <a href="{{ pathto('index') }}">← Catalog</a>
@@ -27,7 +32,7 @@
       <a href="#observations">Observations</a>
       <a href="{{ pathto('methods') }}">Methods &amp; data</a>
       {% else %}
-      {% for page, name in [('index','← Catalog'),('selection','Selections'),('sector105','Sector 105'),('methods','Methods & data')] %}
+      {% for page, name in [('index','← Catalog'),('selection','Selections'),('selection6','OpenOrbit'),('sector105','Sector 105'),('methods','Methods & data')] %}
       <a href="{{ pathto(page) or page+'.html' }}"{% if pagename==page %} aria-current="page"{% endif %}>{{ name }}</a>
       {% endfor %}
       {% endif %}

@@ -2,8 +2,8 @@ Gaia–TESS selection criteria
 ============================
 
 We started with Gaia DR4 binary orbits and looked for brief brightenings
-in TESS light curves. The selection number tells you which search found
-a target. The companion masses used for selection were hypotheses.
+in TESS light curves. The selection number identifies a search channel.
+Targets can enter more than one search. The companion masses used for selection were hypotheses.
 For example, SLB6 entered through the neutron-star channel in Selection 2.
 
 .. raw:: html
@@ -101,6 +101,36 @@ astrometric solutions had lower priority. The white dwarf search supplied
 search 165. The broad RV-only sample in Selection 4
 falls outside this extension. The :doc:`Selection 5 review <selection5>`
 reports coverage gaps and distinguishes candidates from confirmed systems.
+
+Selection 6
+-----------
+
+We used the 4,141,690 Gaia DR4 sources in
+`OpenOrbit v2.4 by El-Badry et al. <https://arxiv.org/abs/2612.30798>`__
+to look for systems missed by the earlier cuts. Our
+:doc:`OpenOrbit search <selection6>` includes 51,765 primary targets,
+18,454 supplementary targets, 4,021 faint stars and 380 boundary cases.
+These four groups are disjoint. The earlier lists contained 96,513 distinct
+sources. With 28,586 in common, the six searches cover 142,547 sources.
+
+The standard primary channels required log *g* ≥ 3.5 and
+0.5 ≤ *P* < 3,000 days. The narrow cut used 80° < *i* < 100° with
+an uncertainty below 5°. Bright stars with well measured parallaxes
+and photocentre orbits could enter through a wider cut. The short-period
+branch allowed a larger inclination uncertainty. We tested possible
+crossings using orbital samples and stellar masses and radii.
+The supplement also admitted bright, nearly edge-on orbits without a
+two-body astrometric solution, including some with orbit warnings.
+See the `selection code and full cuts
+<https://github.com/HajimeKawahara/GaiaTessSLB/tree/v1.1.0/scripts/search/selection6#sample-and-clocks>`__.
+
+Of the 74,620 selected stars, 31,219 lack a Gaia two-body astrometric
+solution. The stricter **no NSS match** group contains 9,920. We checked
+the main and supplementary tables for two-body, acceleration and multiple
+orbits, nonlinear spectroscopy, variability-induced motion and both
+components of resolved pairs. The non-single-star flag alone gives a
+different count. All 9,920 were outside Selections 1–5.
+See :ref:`openorbit-method` for the photometry and review.
 
 Matching and coverage
 ---------------------
