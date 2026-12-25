@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-12T10:29:11.429669+00:00",
+  "reason": "Classify an exact empty-results TESScut missing-sector response as unavailable photometry.",
+  "patch": {
+    "file": "scripts/search/search_compact.py",
+    "old_sha256": "8fd4cd1fce1d688fcb3e8470a93a84cd35088441c0d096573346f78d502cb868",
+    "new_sha256": "0e95512167fd2dc3606eb172d6ed63a70029ad7c0de77bdb0241de2e5deb5a13",
+    "exact_new_message": "Missing sector information for input target. Cutout not performed.",
+    "scope": "Recognize one exact JSON empty-results response as the existing unavailable coverage-gap classification. No photometric, quality, orbital, or search math changes."
+  },
+  "previous_manifest_sha256": "923efa0b7a4be84c2f78b368589f8e115aada4e61c828804aed4c779781ffa55",
+  "validation": "audit/diagnosis_and_validation.json",
+  "scope": "No quality selection, photometry, orbit samples or detector mathematics changed. Existing successful target-sector checkpoints remain valid. Sector34 remains a coverage gap, not a nondetection."
+}

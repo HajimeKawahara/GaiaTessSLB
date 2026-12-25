@@ -1,0 +1,90 @@
+{
+  "recorded_utc": "2026-12-12T08:25:41.777085+00:00",
+  "commands": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "scripts.search.selection3_review",
+        "--workers",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "scripts.search.review_compact_periodic"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Automated diagnostic products; no manual candidate decision or completeness claim.",
+  "progress": {
+    "batch": "selection3_search_20261212",
+    "updated_utc": "2026-12-12T08:21:06.839258+00:00",
+    "targets": 2122,
+    "resolved_targets": 2121,
+    "pending_targets": 1,
+    "attempted_unresolved": 1,
+    "resolved_with_photometry": 2088,
+    "resolved_without_photometry": 33,
+    "searched_target_sectors": 17270,
+    "single_triggers": 2291,
+    "periodic_triggers": 508,
+    "capped_periodic_grids": 0,
+    "search_complete": false,
+    "vetting_complete": false,
+    "note": "Sector counts include in-progress targets; triggers are unvetted. Missing data are not nondetections."
+  },
+  "trigger_diagnostics": {
+    "recorded_utc": "2026-12-12T08:21:42.242275+00:00",
+    "frozen_targets": 2122,
+    "trigger_targets_in_snapshot": 1142,
+    "processed_trigger_targets": 1142,
+    "errors": [],
+    "expected_single_triggers": 2291,
+    "single_triggers": 2291,
+    "expected_periodic_triggers": 508,
+    "periodic_triggers": 508,
+    "single_priorities": {
+      "high": 137,
+      "standard": 2154
+    },
+    "periodic_priorities": {
+      "high": 20,
+      "standard": 488
+    },
+    "single_unknown_compact_geometry": 1502,
+    "periodic_unknown_compact_geometry": 78,
+    "capped_periodic_grids": 0,
+    "automated_diagnostics_complete": true,
+    "scientific_vetting_complete": false,
+    "physical_exclusions": 0,
+    "thresholds": {
+      "single_score": 6.0,
+      "periodic_snr": 6.0,
+      "local_snr": 4.0,
+      "timing_fraction": 0.01,
+      "repeat_cycles": 3,
+      "positive_fit_fraction": 0.8,
+      "repeat_chi2_per_dof": 3.0,
+      "shape_rms_sigma": 3.0,
+      "duration_ratio_min": 0.4,
+      "duration_ratio_max": 2.2,
+      "amplitude_ratio_max": 8.0
+    },
+    "scope": "Snapshot of all recorded triggers; priority flags do not establish physical exclusion or survey completeness.",
+    "raw_flux_definition": "Prepared flux before orbital-harmonic removal, not native pixels or necessarily SAP.",
+    "repeat_error_scope": "Local white-noise fit errors and fixed ephemerides; period uncertainty and correlated noise not marginalized.",
+    "input_sha256": {
+      "results/selection3_search_20261212/targets.csv": "b72f42259d811af7298495b391579bf4083786a643d73d29013c2d9c9b48e410",
+      "review_implementation": "6f7b71232f6d5b3e938e25fbd221d0ae038461b76b8b915c3cc1c00be6285c9b",
+      "pulse_search_implementation": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7"
+    }
+  },
+  "manual_review_record": "vetting/summary.json",
+  "scientific_vetting_complete": false,
+  "publishing": "Local only; no commit or push."
+}

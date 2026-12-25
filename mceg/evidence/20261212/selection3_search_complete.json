@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-12-12T10:33:13.310870+00:00",
+  "record_type": "automatic_search_completion_with_scientific_vetting_pending",
+  "batch": "selection3_search_20261212",
+  "progress": {
+    "batch": "selection3_search_20261212",
+    "updated_utc": "2026-12-12T10:29:17.490641+00:00",
+    "targets": 2122,
+    "resolved_targets": 2122,
+    "pending_targets": 0,
+    "attempted_unresolved": 0,
+    "resolved_with_photometry": 2089,
+    "resolved_without_photometry": 33,
+    "searched_target_sectors": 17270,
+    "single_triggers": 2291,
+    "periodic_triggers": 508,
+    "capped_periodic_grids": 0,
+    "search_complete": true,
+    "vetting_complete": false,
+    "note": "Sector counts include in-progress targets; triggers are unvetted. Missing data are not nondetections."
+  },
+  "target_sector_accounting": {
+    "searched": 17270,
+    "requested": 18225,
+    "terminal_coverage_gaps": 955,
+    "gap_reasons": {
+      "Target lies outside the CCD science region": 940,
+      "No usable TESScut cadences after QUALITY == 0 and finite-data selection": 14,
+      "TESScut unavailable for this target and sector": 1
+    }
+  },
+  "all_recorded_trigger_diagnostics_complete": true,
+  "additional_high_priority_targets": {
+    "single": 100,
+    "periodic": 5,
+    "unique": 105
+  },
+  "scientific_vetting_complete": false,
+  "previous_reviewed_targets": 24,
+  "scope": "All 2122 targets have resolved data availability and automatic searches of usable sectors. This is not a full scientific vetting or a statement that the sample contains no SLB. Coverage gaps and absent usable photometry are not nondetections.",
+  "last_sector": {
+    "source_id": "602123113178145152",
+    "tic_id": "396743088",
+    "sector": 34,
+    "disposition": "No usable public photometry: all supplied QLP fluxes NaN and repeat TESScut requests report missing sector information.",
+    "other_sectors_searched": 5,
+    "raw_data_audit": "results/selection3_search_20261212/runtime_revision_002/audit/diagnosis_and_validation.json"
+  },
+  "runtime_transition": "results/selection3_search_20261212/runtime_revision_002/transition.json",
+  "artifact_sha256": {
+    "results/selection3_search_20261212/completion/run_manifest.json": "927c08419a6b3a033729692acd65c0e527df7558d284fe8307f3112b8e0a25d1",
+    "results/selection3_search_20261212/completion/progress.json": "fd2448fde09b501c1e480f8b1e2e022ac877e919b9d268f9cc84372a3f94fc5e",
+    "results/selection3_search_20261212/completion/summary.json": "e878ca43bbf47cd25659d91cfb018c7351f9c45cbcb6f5bba06a6caf21ae6da4"
+  },
+  "publishing": {
+    "committed": false,
+    "pushed": false,
+    "doc_SLB6_modified": false
+  }
+}
