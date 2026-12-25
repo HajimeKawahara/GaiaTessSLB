@@ -20,7 +20,7 @@ FP_REVIEW = ROOT/'catalogs/selection4/false_positives.csv'
 PRIOR_FP = FP_REVIEW.with_name('false_positives_v0.2.0.csv')
 MOTION = ROOT/'catalogs/moving_sources/false_positives.csv'
 REVIEW = MOTION.with_name('review.csv')
-RELEASE = '0.5.0'
+RELEASE = '0.5.1'
 
 
 def digest(path):
@@ -44,7 +44,7 @@ def load_catalog():
     assert five['selection']==5 and five['status']=='Catalog v0.4.0'
     assert periodic['selection']==5 and periodic['status']=='Catalog v0.4.1'
     assert notes['selection']==5 and notes['status']=='Catalog v0.4.2'
-    assert six['selection']==6 and six['status']=='Catalog v'+RELEASE
+    assert six['selection']==6 and six['status']=='Catalog v0.5.0'
     assert six['parents'][NOTES.relative_to(EVIDENCE).as_posix()]==digest(NOTES)
     assert notes['parents'][PERIODIC.relative_to(EVIDENCE).as_posix()]==digest(PERIODIC)
     assert periodic['parents'][FIVE_RECORD.relative_to(EVIDENCE).as_posix()]==digest(FIVE_RECORD)

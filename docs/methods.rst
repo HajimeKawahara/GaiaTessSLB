@@ -1,6 +1,13 @@
 Reading the catalog
 ===================
 
+The `combined catalog <_static/catalog-all.csv>`__ contains 75,951 sources.
+The table includes 74,620 OpenOrbit targets and groups the 570 shared
+sources under both selections. Use the Gaia DR4 identifier for joins.
+Selections 1–5 retain their published measurements on shared rows.
+Selection 6 uses OpenOrbit periods where available, except for the
+TESS-selected SLC ephemeris. Blank measurements indicate missing data.
+
 The `target table <_static/catalog.csv>`__ has one row per TIC. The
 `FP event table <_static/events.csv>`__ has one row per retained
 brightening. Match an event using TIC, sector and time. A different
@@ -21,7 +28,10 @@ Definitions
   Counts are primary windows in the joint fit. The pixel analysis used
   10 and 35 primary events, respectively. The CSV includes the lower
   and upper differences from the posterior median for 16–84% intervals.
-* **SLC** labels the two provisional self-lensing candidates in
+* **SLC** labels three provisional self-lensing candidates. For
+  `TIC 274625582 <objects/274625582.html>`__ in :doc:`selection6`, the
+  period and amplitude use TESS-selected timing. The mass assumes a
+  central white dwarf crossing. The two other candidates are in
   :doc:`selection5`. Each report gives an exploratory joint fit for a
   hydrogen-atmosphere white dwarf. The main table uses its median period,
   10-minute peak, conditional mass and number of primary windows. The
@@ -144,8 +154,7 @@ OpenOrbit review
 ----------------
 
 :doc:`selection6` provides the full target list for the OpenOrbit search.
-The illustrated catalog on the home page has a different inclusion rule.
-It retains 1,901 targets from Selections 1–5. Of those, 570 also have an
+The combined table retains 1,901 illustrated targets from Selections 1–5. Of those, 570 also have an
 OpenOrbit entry. The two views link to one another by **Gaia DR4 source
 ID**. Use this key in the `membership table <_static/selection6/membership.csv.gz>`__.
 Eighteen targets have no TIC. The historical batch (``previous_selection``)
@@ -176,7 +185,7 @@ relative to a prediction from Gaia alone. The season tests omit the
 season being predicted when choosing its timing. The original search
 already used the same data. The source of the excess light is uncertain.
 The two confirmed systems and two earlier candidates remain the
-reference set. No new binary was confirmed in Selection 6.
+reference set. TIC 274625582 is classified as an SLC in this site edition. No new binary was confirmed in Selection 6.
 
 Figures and limitations
 -----------------------
@@ -212,7 +221,7 @@ and epoch of the corresponding photometric test. The CSV keeps the Gaia
 orbital period separate from the adopted phase period.
 
 For Selection 5 the individual field panel shows one illustrative window.
-The two SLC reports give the multi-event localization tests. The survey
+The two Selection 5 SLC reports give the multi-event localization tests. The survey
 window diagrams show formal fit errors and an inverse-variance mean.
 In TIC 63082902 one window coincides with a moving object. Its red marker
 remains visible. The survey mean excludes it, and the displayed folds

@@ -8,7 +8,7 @@ from snapshot import SIX, digest
 
 # The downloads retain the original labels. The browser also shows the assessment text.
 LABELS = {
-    '追観測を優先': 'Follow-up priority', '軌道警告・保留': 'Hold · orbit warning',
+    '追観測を優先': 'SLC', '軌道警告・保留': 'Hold · orbit warning',
     '少数回・保留': 'Hold · few events', '測光依存・保留': 'Hold · extraction sensitive',
     '長周期・保留': 'Hold · long period', '近傍星に注意': 'Possible blend',
     '補助判定のみ': 'Secondary check only', '速度不一致': 'Velocity mismatch',
@@ -107,18 +107,59 @@ def figure_label(ref):
     return f'{title} p. {page}' if page else title
 
 
-def prepare(record, objects, static):
-    """Freeze local downloads and a small search index, keeping Gaia IDs as text."""
-    destination = static / 'selection6'
-    counts = record['counts']
+def translate_downloads(destination, record):
+    """Keep raw evidence immutable. Localize site copies using the released English captions."""
+    from hashlib import sha256
+    from pathlib import Path
+    import io
+    from english_reports import translate_report, CJK
+
+    notes = json.loads(Path(__file__).with_name('english_notes.json').read_text())
+    captions = {r['rationale_ja']: r['caption'] for name in record['catalog_sha256']
+                if name.endswith('dispositions.csv') for r in rows(name)}
+
+    def english(text):
+        if not text or not CJK.search(text):
+            return text
+        if text in LABELS:
+            return LABELS[text]
+        if text in captions:
+            return captions[text]
+        if ' ／ ' in text:
+            return ' '.join(english(part) for part in text.split(' ／ '))
+        return notes[sha256(text.encode()).hexdigest()[:16]]
+
     for name, sha in record['catalog_sha256'].items():
         assert digest(SIX / name) == sha, name
         output = destination / name
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes((SIX / name).read_bytes())
+        if name.endswith('.pdf'):
+            translate_report(SIX / name, output, record['pdf_pages'][name])
+        elif name.endswith(('dispositions.csv', 'highlights.csv', 'final_candidates.csv', 'nss_status.csv.gz')):
+            buffer = io.StringIO(newline='')
+            writer = csv.writer(buffer)
+            for i, row in enumerate(rows(name)):
+                if not i:
+                    writer.writerow(k.replace('_ja', '_en') for k in row)
+                if row.get('tic_id') == '274625582' and row.get('assessment') == 'priority':
+                    row['assessment'] = 'SLC'
+                writer.writerow(english(v) for v in row.values())
+            assert not CJK.search(buffer.getvalue())
+            blob = buffer.getvalue().encode()
+            output.write_bytes(gzip.compress(blob, mtime=0) if name.endswith('.gz') else blob)
+        else:
+            output.write_bytes((SIX / name).read_bytes())
+
+
+def prepare(record, objects, static):
+    """Freeze local downloads and a small search index, keeping Gaia IDs as text."""
+    destination = static / 'selection6'
+    counts = record['counts']
+    translate_downloads(destination, record)
 
     membership = keyed('membership.csv.gz')
-    decisions = keyed('final_candidates.csv')
+    with (destination / 'final_candidates.csv').open(encoding='utf-8', newline='') as stream:
+        decisions = {r['source_id']: r for r in csv.DictReader(stream)}
     examples = keyed('highlights.csv')
     controls = keyed('controls.csv')
     missing = keyed('nss_status.csv.gz')
@@ -158,8 +199,8 @@ def prepare(record, objects, static):
                         int(sid in missing), int(sid in overlap)])
     review = {}
     for sid, r in decisions.items():
-        review[sid] = dict(label=LABELS[r['label_ja']], code=r['assessment'],
-                           reason=r['reason_ja'], period=r['period_days'], flags=r['flag_bits'],
+        review[sid] = dict(label=r['label_en'], code=r['assessment'],
+                           reason=r['reason_en'], period=r['period_days'], flags=r['flag_bits'],
                            wide=r['wide_status'])
     for sid, row in examples.items():
         refs = row['files'].split()

@@ -59,6 +59,42 @@ def breakdown(rec, objects, events):
                 recovered=sum(counts['flag_recovery']),add_tics=len({e['tic_id'] for e in added}))
 
 
+def openorbit_catalog(six, table):
+    """Build the combined index while retaining the earlier event catalog."""
+    import pymupdf as pdf
+
+    folder = STATIC / 'selection6'
+    with pdf.open(folder / 'followup_274625582.pdf') as report:
+        for name, page, clip in [('pulse', 0, (31,225,595,665)), ('orbit', 2, (31,138,595,390))]:
+            report[page].get_pixmap(matrix=pdf.Matrix(2,2), clip=clip).save(folder / (name+'.png'))
+            six['downloads'].append(name+'.png')
+    body = env.get_template('openorbit_slc.html').render(**six)
+    title = 'TIC 274625582'
+    write(DOC/'objects/274625582.rst', title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n')
+    payload = json.loads((folder/'sources.js').read_text().partition('=')[2].strip()[:-1])
+    reviews = payload['reviews']
+    keys = ['tic_id','gaia_dr4_source_id','category','selection','period_days','height_ppm',
+            'count','star_type','wd_mass_msun','page']
+    combined = {r['gaia_dr4_source_id']:{k:r.get(k,'') for k in keys} for r in table}
+    for sid, tic, _, _, _, sectors, missing, _ in payload['members']:
+        review = reviews.get(sid,{})
+        label = review.get('label','Unassessed' if sectors else 'No usable data')
+        if sid in combined:
+            row = combined[sid]
+            row['selection'] = str(row['selection']) + ',6'
+        else:
+            row = dict(tic_id=tic, gaia_dr4_source_id=sid, category=label, selection='6',
+                       period_days=review.get('period',''), page=f'selection6.html?gaia={sid}#sources')
+            combined[sid] = row
+        row.update(openorbit_review=label, usable_sectors=sectors, no_nss_solution=missing)
+        if tic == '274625582':
+            assert label == 'SLC'
+            row.update(period_days=six['lead']['period'],height_ppm=318,count=12,
+                       wd_mass_msun='0.600',page='objects/274625582.html')
+    assert len(combined) == 75951
+    export('catalog-all.csv',list(combined.values()))
+
+
 def generate(app):
     # The catalog has its own offline filter. No separate full-text search page.
     app.builder.search = False
@@ -99,6 +135,7 @@ def generate(app):
         text=title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n'
         write(DOC/'objects'/(tic+'.rst'),text)
     export('catalog.csv',table)
+    openorbit_catalog(six,table)
     events=[e for r in objects for e in r['events']]
     export('events.csv',events)
     (STATIC/'moving-sources.csv').write_bytes(MOTION.read_bytes())

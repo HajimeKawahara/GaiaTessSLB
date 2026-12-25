@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title|striptags }}{% if pagename != 'index' %} · Gaia DR4 – TESS{% endif %}</title>
 <link rel="stylesheet" href="{{ pathto('_static/pulse.css',1) }}?v={{ pulse_css_version }}">
+{% if pagename in ('index','selection6') %}
+<script defer src="{{ pathto('_static/selection6/sources.js',1) }}?v={{ selection6_index }}"></script>
+{% endif %}
 {% if pagename=='index' %}<script defer src="{{ pathto('_static/filter.js',1) }}?v={{ release }}"></script>{% endif %}
 {% if pagename=='selection6' %}
 <link rel="stylesheet" href="{{ pathto('_static/selection6.css',1) }}?v={{ release }}">
-<script defer src="{{ pathto('_static/selection6/sources.js',1) }}?v={{ selection6_index }}"></script>
 <script defer src="{{ pathto('_static/selection6.js',1) }}?v={{ release }}"></script>
 {% endif %}
 </head>

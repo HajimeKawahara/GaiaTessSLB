@@ -8,18 +8,16 @@
   <h2 id="model-trees">NUTS model trees</h2>
   <p>We generated these interactive model trees with <a href="https://github.com/HajimeKawahara/mceg">MCEG (Model Contracts and Evidence Graphs)</a> from the two fits in Figure 2 and Table 1. Each tree traces the physical model through the three likelihoods to the potential used by the No-U-Turn Sampler (NUTS).</p>
   <table class="model-trees" aria-labelledby="model-trees">
-    <thead><tr><th scope="col">System</th><th scope="col">English</th><th scope="col" lang="ja">日本語</th></tr></thead>
+    <thead><tr><th scope="col">System</th><th scope="col">English</th></tr></thead>
     <tbody>
       <tr>
         <th scope="row">Both systems</th>
         <td><a href="_static/model-trees/en/nuts-model-tree.pdf" hreflang="en" type="application/pdf">Overview <span>(PDF)</span></a></td>
-        <td lang="ja"><a href="_static/model-trees/ja/nuts-model-tree.pdf" hreflang="ja" type="application/pdf">全体図 <span>(PDF)</span></a></td>
       </tr>
       {% for r in systems %}
       <tr>
         <th scope="row">{{r.kind}}</th>
         <td><a href="_static/model-trees/en/{{r.kind|lower}}-model-tree.html" hreflang="en"><span class="sr">{{r.kind}} </span>Model tree <span>(HTML)</span></a></td>
-        <td lang="ja"><a href="_static/model-trees/ja/{{r.kind|lower}}-model-tree.html" hreflang="ja"><span class="sr">{{r.kind}} </span>モデルツリー <span>(HTML)</span></a></td>
       </tr>
       {% endfor %}
     </tbody>

@@ -1,0 +1,32 @@
+<div class="identity">
+<span class="badge SLC">Self-lensing candidate</span>
+<span>Gaia DR4 <strong>1419782601691058304</strong></span>
+<span>G = 10.41</span><a href="../selection6.html">Selection 6 →</a>
+</div>
+<article class="slc-note">
+<p class="slc-lead">TESS shows a shallow brightening roughly every 41 days. A white dwarf passing in front of the primary could produce a pulse of this size. The timing and source of the light remain uncertain.</p>
+<dl class="slc-estimates">
+<div><dt>Orbital period (d)</dt><dd>{{lead.period}}<span>TESS-selected</span></dd></div>
+<div><dt>Pulse amplitude (ppm)</dt><dd>+318<span>± 58</span></dd></div>
+<div><dt>WD mass (M☉)</dt><dd>0.600<span>Central crossing</span></dd></div>
+<div><dt>Duration (h)</dt><dd>6.87<span>Model prediction</span></dd></div>
+</dl>
+<p class="fine">The central crossing model predicts a 329 ppm peak. It assumes a dark companion, a primary mass of 0.968 M☉ and a radius of 1.282 R☉. These are conditional model values. The SLC classification is provisional.</p>
+<div class="buttons"><a class="primary" href="../_static/selection6/followup_274625582.pdf">Analysis note (PDF, 10 pages)</a>
+<a class="button" href="../_static/selection6/lead_orbit_visits.csv">Pulse measurements (CSV)</a>
+<a class="button" href="../selection6.html?tic=274625582#sources">Survey record</a></div>
+<h2>Pulse profile</h2>
+<p>The upper curve uses all 12 windows to select the timing. In the lower curve, the other two seasons predict the timing in each season. Both curves use the same TESS data.</p>
+<a class="slc-plot" href="../_static/selection6/pulse.png"><img src="../_static/selection6/pulse.png" alt="TESS pulse profile with all data and with timing predicted from other seasons"></a>
+<h2>Timing and orbital constraints</h2>
+<div class="scroll"><table>
+<thead><tr><th>Timing</th><th>Positive windows</th><th>Amplitude (ppm)</th></tr></thead>
+<tbody>{% for r in lead.stats %}<tr><td>{{r.label}}</td><td>{{r.positive}} / {{r.count}}</td><td>{{r.ppm}} ± {{r.error}}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p>Gaia measures an orbital velocity semi-amplitude near 27.5 km/s. The Gaia-only ephemeris misses the signal. Imposing the TESS-selected central crossing increases Gaia χ² by 5.64. The OpenOrbit catalog period of 40.750360 d and the fitted period above describe different timing choices.</p>
+<a class="slc-plot" href="../_static/selection6/orbit.png"><img loading="lazy" src="../_static/selection6/orbit.png" alt="Gaia radial velocities and constraints on the orbital period and pulse times"></a>
+<h2>Where does the light come from?</h2>
+<p>A neighbor 11.15″ north would need to brighten by about 10%. ZTF r observations disfavor that explanation, but the primary saturates. The TESS pixels alone cannot separate the stars. Resolved photometry during a predicted event could identify the source.</p>
+<p class="fine">The original target selection used all seasons. Local signal-to-noise values do not establish survey-wide significance.</p>
+</article>
+<div class="pager"><a href="63082902.html">← TIC 63082902</a><a href="../index.html?type=SLC">All SLCs</a><a href="../selection6.html#timing">Sector measurements →</a></div>
