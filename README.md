@@ -1,6 +1,6 @@
 # Gaia DR4 – TESS self-lensing binaries 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.16695-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.16695)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25619780.svg)](https://doi.org/10.5281/zenodo.25619780)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629275.svg)](https://doi.org/10.5281/zenodo.25629275)
 
 <img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
 
