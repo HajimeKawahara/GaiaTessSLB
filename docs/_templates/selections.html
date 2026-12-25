@@ -9,7 +9,7 @@
 <nav class="selection-guide" aria-label="Results by selection">
 {% for name, description, link, label in sections %}
 {% set i = loop.index %}
-{% set count = rows[loop.index0].listed if i < 6 else six.counts.targets %}
+{% set count = rows[loop.index0].listed if i < 6 else six.listed %}
 <div>
   <h2><a href="{{link}}"><span>Selection {{i}}</span> {{name}}</a></h2>
   <p>{{description}}</p>
@@ -18,7 +18,7 @@
 </div>
 {% endfor %}
 </nav>
-<p class="caption">Selection 6 follow-up · <a href="objects/274625582.html#eclipse">TIC 274625582 eclipse and pixel checks</a></p>
+<p class="caption">Selection 6 follow-up · <a href="objects/274625582.html#positions">TIC 274625582 pulse positions</a></p>
 <h2 id="selection-counts">Search coverage</h2>
 <div class="scroll"><table>
 <thead><tr><th>Selection</th><th>Gaia sources</th><th>With TESS data</th><th>Original review</th><th>Listed targets</th><th>FP events</th></tr></thead>
@@ -28,6 +28,6 @@
 {% endfor %}
 <tr><td><a href="#selection-6">6 · OpenOrbit</a></td>
 <td>{{'{:,}'.format(six.counts.targets)}}</td><td>{{'{:,}'.format(six.counts.usable)}}</td>
-<td><a href="selection6.html#sources">1,750 sources</a></td><td><a href="index.html?selection=6">74,620</a></td><td>—</td></tr>
+<td><a href="selection6.html#downloads">1,750 assessments</a></td><td><a href="index.html?selection=6">{{six.listed}}</a></td><td>{{six.fp_events}} triggers</td></tr>
 </tbody></table></div>
-<p class="caption">The original reviews count selected single triggers. The <a href="motion.html">moving-source search</a> independently screened {{'{:,}'.format(total.triggers)}} single triggers across Selections 1–4. The <a href="selection5.html">Selection 5 snapshot</a> counts targets with resolved photometry. The illustrated catalog for Selections 1–5 lists {{'{:,}'.format(total.listed)}} targets and {{'{:,}'.format(total.fp)}} FP events.</p>
+<p class="caption">The Selection 6 listing contains 3 candidates and {{six.fp_targets}} FP targets. Multiple triggers can refer to one brightening. The original reviews for Selections 1–5 count selected single triggers. The <a href="motion.html">moving-source search</a> independently screened {{'{:,}'.format(total.triggers)}} single triggers across Selections 1–4. The <a href="selection5.html">Selection 5 snapshot</a> counts targets with resolved photometry. The illustrated catalog for Selections 1–5 lists {{'{:,}'.format(total.listed)}} targets and {{'{:,}'.format(total.fp)}} FP events.</p>

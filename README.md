@@ -6,12 +6,13 @@
 
 ## [Gaia DR4–TESS pulse catalog](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
 
-The [offline catalog v0.5.2](docs/README.md) includes a
+The [offline catalog v0.5.3](docs/README.md) includes a
 [guide to Selections 1–6](docs/selection.rst) and the
-[TIC 274625582 eclipse and pixel checks](catalogs/tic274625582/README.md).
+[TIC 274625582 pulse positions and TESS photometry](catalogs/tic274625582/pulse/README.md).
 The [v1.1.1 release](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
 preserves the earlier v0.5.1 site sources.
-The table and CSV cover 75,951 distinct Gaia DR4 sources across Selections 1–6.
+The table and CSV list 1,994 distinct Gaia DR4 sources. Selection 6 lists
+three candidates and 95 targets with false-positive signals.
 The three provisional self-lensing candidates are TIC 52869343, TIC 63082902
 and TIC 274625582. SLB5 and SLB6 remain the two adopted systems.
 
@@ -58,13 +59,14 @@ counts are in [MCEG](mceg/README.md#current-survey-census-and-selection-counts-2
 
 ## SLB candidates (SLC)
 
-These two Selection 5 candidates have separate [MCEG records](mceg/README.md#slb-candidates-slc).
-Both notes follow Figures 1–3 of Kawahara et al. (2026).
+The two Selection 5 candidates and the Selection 6 candidate have separate
+[MCEG records](mceg/README.md#slb-candidates-slc).
 
 | Candidate | English analysis note | Open question |
 | --- | --- | --- |
 | [TIC 52869343](mceg/evidence/20261220/tic52869343/README.md) | [PDF · 3 pages](mceg/evidence/20261220/tic52869343/tic52869343_en.pdf) | Is the lens a white dwarf? |
 | [TIC 63082902](mceg/evidence/20261220/tic63082902/README.md) | [PDF · 4 pages](mceg/evidence/20261220/tic63082902/tic63082902_en.pdf) | Is the white dwarf inflated? |
+| [TIC 274625582](catalogs/tic274625582/pulse/README.md) | [PDF · 3 pages](catalogs/tic274625582/pulse/tic274625582_en.pdf) | Does the 40.76-day pulse come from the target? |
 
 ## Reproduce the saved figures and table
 

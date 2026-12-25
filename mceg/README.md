@@ -40,7 +40,7 @@ historical SLB6 cases and the scope of CI.
 
 ## SLB candidates (SLC)
 
-These Selection 5 follow-ups retain their TIC identifiers and separate
+These Selection 5 and 6 follow-ups retain their TIC identifiers and separate
 exploratory records. The adopted SLB5 and SLB6 fits are unchanged.
 
 The [Selection 5 catalog review](#selection-5-catalog-review-2026-12-20)
@@ -115,6 +115,17 @@ covers both report editions and the underlying trials.
 Run `bash scripts/tic63082902/audit.sh` from the repository root with the
 [pinned reader](requirements.txt). Add `--objects` for all 30 product audits
 using the local trial store.
+
+### TIC 274625582
+
+The [Selection 6 candidate](../catalogs/tic274625582/pulse/README.md) has a
+[three-page English note](../catalogs/tic274625582/pulse/tic274625582_en.pdf)
+and a [pulse position record](evidence/20261225/tic274625582_pulse.json).
+Ten of twelve measured offsets lie within the 95th percentile of the
+same-sector injection offsets. The physical source remains uncertain.
+The note includes the two SAP folds and the light curves at the predicted
+secondary eclipse. The [earlier timing checks](evidence/20261225/tic274625582_eclipses.json)
+remain available separately.
 
 ## Current primary analyses
 

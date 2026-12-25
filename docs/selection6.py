@@ -151,6 +151,59 @@ def translate_downloads(destination, record):
             output.write_bytes((SIX / name).read_bytes())
 
 
+# The online catalog uses the same FP families as Selections 1–5.
+# A rejected period or a missing detection does not identify an FP cause.
+FP_PATTERNS = {'asteroid': 'MOVE', 'common_event': 'COMMON', 'displaced': 'OFF',
+               'blend': 'OFF', 'extraction': 'REDUCTION'}
+FP_LABELS = {'MOVE': 'Moving source', 'COMMON': 'Shared signal',
+             'OFF': 'Off target', 'REDUCTION': 'Extraction'}
+
+
+def listed_sources(destination, decisions, objects):
+    """Select at event level and then group by Gaia ID. Keep the archive intact."""
+    from collections import defaultdict
+
+    candidates = {r['gaia_dr4_source_id'] for r in objects if r['category'] == 'SLC'}
+    candidates |= {sid for sid, d in decisions.items() if d['assessment'] == 'SLC'}
+    assert len(candidates) == 3
+    reasons = defaultdict(list)
+    for batch in ('', 'faint/', 'edge/'):
+        # Use the original caption and raw values in the English copy.
+        with (destination / batch / 'dispositions.csv').open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                sid = row['source_id']
+                if row['decision'] not in FP_PATTERNS:
+                    continue
+                # Require the final review to uphold the initial disposition.
+                # A contaminated visit of a control is not a new FP target.
+                if decisions[sid]['assessment'] != 'initial':
+                    continue
+                assert row['tic_id'] == decisions[sid]['tic_id'] and sid not in candidates
+                reasons[sid].append({**row, 'sample': decisions[sid]['sample'],
+                                     'pattern': FP_PATTERNS[row['decision']]})
+    events = [event for group in reasons.values() for event in group]
+    assert len(events) == len({r['event_id'] for r in events})
+    assert all(r['caption'] and float(r['fit_ppm']) > 0 for r in events)
+    with (destination / 'fp.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for e in events for k in e)), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(events)
+    sources = {}
+    for sid, d in decisions.items():
+        if sid not in candidates and sid not in reasons:
+            continue
+        hits = reasons.get(sid, [])
+        patterns = list(dict.fromkeys(e['pattern'] for e in hits))
+        label = 'FP · ' + ' / '.join(FP_LABELS[p] for p in patterns) if hits else 'SLC'
+        sources[sid] = dict(label=label, code='FP' if hits else 'SLC',
+                            assessment=d['assessment'], reason=d['reason_en'] if not hits else '',
+                            period=d['period_days'], flags=d['flag_bits'], wide=d['wide_status'],
+                            patterns=patterns, peak=max((float(r['fit_ppm']) for r in hits), default=None),
+                            events=[dict(key=e['event_id'], kind=e['kind'], decision=e['decision'],
+                                         btjd=e['center_btjd'], caption=e['caption']) for e in hits])
+    return sources, len(events)
+
+
 def prepare(record, objects, static):
     """Freeze local downloads and a small search index, keeping Gaia IDs as text."""
     destination = static / 'selection6'
@@ -188,34 +241,31 @@ def prepare(record, objects, static):
     assert sum(sectors) == counts['sectors'] and sum(n > 0 for n in sectors) == counts['usable']
     assert sum(int(row['total_sectors']) > 0 for row in missing.values()) == counts['no_nss_usable']
 
-    # The search page works from file://. Load this script only on that page.
-    # Priority examples come first. No concatenation of disjoint catalog counts.
-    ordered = dict.fromkeys([*examples, *decisions, *membership])
+    reviews, n_events = listed_sources(destination, decisions, objects)
+    for sid, row in examples.items():
+        refs = row['files'].split()
+        assert all(ref.partition('#')[0] in record['catalog_sha256'] for ref in refs)
+        if sid in reviews:
+            reviews[sid]['figures'] = refs
+    labels = {ref: figure_label(ref) for d in reviews.values() for ref in d.get('figures', [])}
+    # Only catalog rows enter the browser. The full cohort remains a research download.
     members = []
-    for sid in ordered:
+    for sid in reviews:
         r = membership[sid]
         members.append([sid, r['tic_id'], r['sample'], int(r['previous_selection']),
                         int(r['catalog_selection']), int(r['total_sectors']),
                         int(sid in missing), int(sid in overlap)])
-    review = {}
-    for sid, r in decisions.items():
-        review[sid] = dict(label=r['label_en'], code=r['assessment'],
-                           reason=r['reason_en'], period=r['period_days'], flags=r['flag_bits'],
-                           wide=r['wide_status'])
-    for sid, row in examples.items():
-        refs = row['files'].split()
-        assert all(ref.partition('#')[0] in record['catalog_sha256'] for ref in refs)
-        review[sid]['figures'] = refs
-    labels = {ref: figure_label(ref) for d in review.values() for ref in d.get('figures', [])}
-    payload = dict(members=members, reviews=review, figureLabels=labels)
+    payload = dict(members=members, reviews=reviews, figureLabels=labels)
     index = destination / 'sources.js'
     index.write_text('window.openOrbitCatalog=' +
                      json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n',
                      encoding='utf-8')
     groups = json.loads((SIX / 'census.json').read_bytes())['groups']
     assert groups['no_nss_solution']['new_source'] == counts['no_nss']
-    return dict(counts=counts, groups=groups, lead=lead_panel(), overlap=overlap,
-                stages=wide_summary(reviewed), figure_labels=labels,
-                downloads=sorted(record['catalog_sha256']), index_hash=digest(index)[:12],
-                examples=[dict(tic=r['tic_id'], sid=sid, label=review[sid]['label'],
-                               figures=review[sid]['figures']) for sid, r in examples.items()])
+    shared = {sid: overlap[sid] for sid in reviews if sid in overlap}
+    return dict(counts=counts, groups=groups, lead=lead_panel(), overlap=shared,
+                sources=payload, listed=len(reviews), fp_events=n_events,
+                fp_targets=sum(d['code']=='FP' for d in reviews.values()),
+                total=len(objects) + len(reviews) - len(shared),
+                stages=wide_summary(reviewed), downloads=[*sorted(record['catalog_sha256']), 'fp.csv'],
+                index_hash=digest(index)[:12])

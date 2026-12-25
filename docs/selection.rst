@@ -2,8 +2,9 @@ Selections 1–6
 ==============
 
 The six searches cover 142,547 distinct Gaia DR4 sources. The online catalog
-lists 75,951 of them, including 570 sources shared by the illustrated sample
-and OpenOrbit. Each selection below links to its catalog entries and criteria.
+lists 1,994 of them. Selection 6 contributes three candidates and 95 targets
+with false-positive signals. Five of these stars also have illustrated
+entries in Selections 1–5.
 
 .. raw:: html
    :file: _generated/selections.html

@@ -1,29 +1,25 @@
 {% set files = '_static/selection6/' %}
-{% macro search(query, text) %}<a href="selection6.html?{{query}}#sources">{{text}}</a>{% endmacro %}
-{% macro figure_link(ref) -%}
-<a href="{{files}}{{ref}}">{{figure_labels[ref]}}</a>
-{%- endmacro %}
 <div class="lede">
-<p><strong>74,620 Gaia sources from OpenOrbit v2.4</strong> · 73,567 with searched TESS photometry · 1,053 without usable data</p>
+<p><strong>{{listed}} listed targets</strong> · 3 self-lensing candidates and {{fp_targets}} targets with false-positive signals</p>
 <div class="buttons">
-<a class="primary" href="index.html?selection=6">Browse 74,620 targets</a>
+<a class="primary" href="index.html?selection=6">Browse {{listed}} catalog entries</a>
 <a class="button" href="{{files}}selection6.pdf">Survey report (PDF)</a>
 <a class="button" href="selection.html#selection-6">Selection criteria</a>
 </div>
 </div>
 <h2 id="candidates">One new self-lensing candidate</h2>
-<p>We identified <a href="objects/274625582.html">TIC 274625582</a> as a provisional <span class="badge SLC">SLC</span>. This target has a Gaia DR4 NSS orbit and was outside the earlier search lists. We also recovered {{ search('view=controls','SLB5, SLB6 and both Selection 5 candidates') }}. No new binary was confirmed.</p>
+<p>We identified <a href="objects/274625582.html">TIC 274625582</a> as a provisional <span class="badge SLC">SLC</span>. This target has a Gaia DR4 NSS orbit and was outside the earlier search lists. We also recovered <a href="slb56.html">SLB5 and SLB6</a> and <a href="selection5.html#candidates">both Selection 5 candidates</a>. No new binary was confirmed.</p>
 <div class="scroll"><table>
 <thead><tr><th>TIC</th><th>Period (d)</th><th>Amplitude (ppm)</th><th>WD mass (M☉)</th><th>Primary windows</th><th>Analysis</th></tr></thead>
-<tbody><tr><td><a class="tic" href="objects/274625582.html">274625582</a></td><td>{{lead.period}}</td><td>+318 ± 58</td><td>0.600</td><td>12</td><td><a href="{{files}}followup_274625582.pdf">Analysis note (PDF)</a></td></tr></tbody>
+<tbody><tr><td><a class="tic" href="objects/274625582.html">274625582</a></td><td>{{lead.period}}</td><td>+318 ± 58</td><td>0.600</td><td>12</td><td><a href="_static/tic274625582/pulse/tic274625582_en.pdf">Analysis note (PDF)</a></td></tr></tbody>
 </table></div>
 <p class="caption">The period and amplitude use the TESS-selected timing. The mass assumes a central crossing by a dark white dwarf. A star 11.15″ north complicates localization.</p>
 <h2>Search coverage</h2>
-<p>Of the 74,620 targets, 46,034 were new and 28,586 appeared in earlier searches. The 9,920 sources without an NSS match are a subset of the new targets.</p>
+<p>We selected 74,620 targets from OpenOrbit v2.4. Of these, 46,034 were new and 28,586 appeared in earlier searches. The 9,920 sources without an NSS match are a subset of the new targets.</p>
 <div class="scroll"><table>
 <thead><tr><th>Sample</th><th>Gaia sources</th><th>With TESS data</th><th>Without usable data</th><th>Source–sector pairs</th></tr></thead>
-<tbody>{% for key,query,label in [('all','','All targets'),('new','prior=new','New targets'),('previously_listed','prior=previous','Earlier targets'),('no_nss_solution','nss=missing','No NSS match')] %}
-{% set g=groups[key] %}<tr><td>{{ search(query,label) if query else label }}</td>
+<tbody>{% for key,label in [('all','All targets'),('new','New targets'),('previously_listed','Earlier targets'),('no_nss_solution','No NSS match')] %}
+{% set g=groups[key] %}<tr><td>{{label}}</td>
 {% for n in (g.targets,g.with_data,g.targets-g.with_data,g.total_sectors) %}<td>{{'{:,}'.format(n)}}</td>{% endfor %}</tr>
 {% endfor %}</tbody></table></div>
 <h2>Periodic review</h2>
@@ -40,7 +36,7 @@
       {% endfor %}</tbody>
     </table>
     <p class="caption">Holding out each season tests the timing prediction. The original target selection still uses these exposures. A star 11.15″ north leaves the source of the light uncertain.</p>
-    <p>The <a href="objects/274625582.html#eclipse">eclipse and pixel checks</a> show a possible dip about five hours before the pulse. The predicted occultation 20.39 days later remains undetected.</p>
+    <p><a href="objects/274625582.html#positions">Pulse positions and difference images</a> · <a href="objects/274625582.html#eclipse">Folded light curves and SAP</a></p>
     <p class="six-links"><a href="{{files}}followup_274625582.pdf">Follow-up PDF</a><a href="{{files}}lead_orbit_visits.csv">Measurements CSV</a></p>
   </div>
   <figure class="six-figure">
@@ -76,8 +72,7 @@
   <div>
     <h2 id="wide">Review of targets without NSS matches</h2>
     <p>Of 9,920 targets without a match in the inspected Gaia non-single-star (NSS) tables, 9,795 have usable TESS data. Another 72 have no observed sector and 53 have no usable measurements.</p>
-    <p>The wide search flagged {{ search('view=wide','19 of these stars') }}. Only {{ search('tic=56033923','TIC 56033923') }} passed the combined image, amplitude and comparison-star checks. OpenOrbit flag value 17 and the time-shift tests keep it on hold.</p>
-    <p>Follow-up is incomplete for {{ search('view=pending','116 triggers with NSS matches') }}. The physical interpretation remains open.</p>
+    <p>The wide search flagged 19 of these stars. One passed the combined image, amplitude and comparison-star checks but remains on hold. Follow-up is incomplete for 116 triggers with NSS matches.</p>
     <p class="six-links"><a href="{{files}}selection6.pdf#page=16">Comparison PDF · p. 16</a><a href="{{files}}rise_sources.csv">Source checks CSV</a></p>
   </div>
   <figure class="six-stages">
@@ -90,24 +85,22 @@
 </section>
 
 <section id="sources" aria-labelledby="source-heading">
-  <h2 id="source-heading">Individual assessments</h2>
-  <p class="caption">Search all 74,620 sources by TIC or Gaia DR4 ID. The 1,750 assessments include controls and rejected signals. Choose an ID to see its record.</p>
+  <h2 id="source-heading">Self-lensing candidates and false positives</h2>
+  <p class="caption">The catalog lists <strong>3 candidates and {{fp_targets}} FP targets</strong>. Select an identifier to see the evidence. The {{fp_events}} FP triggers can overlap in time. <a href="methods.html#openorbit-review">Inclusion criteria</a></p>
   <div id="six-browser" hidden>
     <form id="six-filters" role="search" aria-label="OpenOrbit sources">
       <label class="six-search">Identifier<input id="six-query" type="search" placeholder="TIC or Gaia DR4 ID" autocomplete="off" spellcheck="false"></label>
       <label>Review<select id="six-view">
-        <option value="">All sources</option>
-        <option value="highlights">35 highlights</option>
-        <option value="assessed">1,750 assessments</option>
-        <option value="wide">19 no-NSS triggers</option>
-        <option value="pending">116 incomplete checks</option>
-        <option value="controls">4 references</option>
-        <option value="hold">On hold</option>
-        <option value="catalog">Illustrated catalog</option>
+        <option value="">All results</option>
+        <option value="SLC">SLC</option>
+        <option value="FP">False positives</option>
+        <option value="MOVE">Moving source</option>
+        <option value="COMMON">Shared signal</option>
+        <option value="OFF">Off target</option>
+        <option value="REDUCTION">Extraction</option>
       </select></label>
       <label>DR4 NSS<select id="six-nss"><option value="">Any</option><option value="missing">No match</option><option value="match">Matched</option></select></label>
       <label>Earlier lists<select id="six-prior"><option value="">Any</option><option value="new">New targets</option><option value="previous">Earlier targets</option>{% for n in range(1,6) %}<option value="{{n}}">Selection {{n}}</option>{% endfor %}</select></label>
-      <label>TESS<select id="six-tess"><option value="">Any coverage</option><option value="usable">Usable data</option><option value="missing">No usable data</option></select></label>
       <button type="reset" class="button">Reset</button>
     </form>
     <div class="six-tools">
@@ -127,16 +120,15 @@
       <button type="button" class="button" id="six-next">Next →</button>
     </div>
   </div>
-  <p id="six-fallback">If the interactive search is unavailable, use the tables below. All source IDs are in the <a href="{{files}}membership.csv.gz">membership table</a> and the <a href="{{files}}final_candidates.csv">assessment table</a> lists the decisions.</p>
-  <p class="caption">The earlier list follows the manuscript search channel. For 6,382 sources the historical batch differs. A dash in the TIC column denotes an unassigned identifier. The sector count includes only usable photometry.</p>
-  <details class="guide" id="highlights"><summary>Figures for the 35 highlighted sources</summary>
-    <div class="scroll"><table class="six-examples"><thead><tr><th scope="col">TIC</th><th scope="col">Review</th><th scope="col">Figures (PDF)</th></tr></thead>
-    <tbody>{% for row in examples %}<tr><td>{{ search('gaia=' ~ row.sid,row.tic) }}</td><td>{{row.label}}</td><td>{% for ref in row.figures %}{{figure_link(ref)}} {% endfor %}</td></tr>{% endfor %}</tbody></table></div>
-  </details>
+  <p id="six-fallback"><a href="index.html?selection=6">Browse the listed targets in the main catalog</a></p>
+  <div class="buttons"><a class="button" href="{{files}}listed.csv" download>Catalog entries (CSV)</a>
+  <a class="button" href="{{files}}fp.csv" download>FP triggers and explanations (CSV)</a></div>
 </section>
 
 <section id="downloads" aria-labelledby="data-heading">
   <h2 id="data-heading">Data and methods</h2>
+  <details class="guide"><summary>Original search archive and review tables</summary>
+  <p>These research files cover the full survey, including stars without a detected signal. The catalog above uses the published event reviews.</p>
   <div class="six-downloads">
     <div><h3>Source lists</h3>
       <ul><li><a href="{{files}}membership.csv.gz">All 74,620 sources</a> · CSV.gz</li>
@@ -155,5 +147,7 @@
       <li><a href="https://github.com/HajimeKawahara/GaiaTessSLB/tree/v1.1.0/mceg/evidence/20261223/selection6">MCEG evidence</a> · <a href="https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.0">Software v1.1.0</a></li>
       <li><a href="https://doi.org/10.5281/zenodo.25619780">Zenodo · 10.5281/zenodo.25619780</a></li></ul></div>
   </div>
+  <p>Archived figures (PDF) · {% for name in downloads if name.endswith('.pdf') %}<a href="{{files}}{{name}}">{{name}}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </details>
   <p class="caption">Measurements closed on 24 December 2026 at 22:46 UTC. Preserve Gaia IDs as text. The tables and figures use English descriptions of the archived measurements.</p>
 </section>

@@ -53,7 +53,7 @@
 .six-point{position:absolute;left:34%;width:2px;transform:translateX(-50%);background:var(--teal)}
 .six-point.gaia-orbit{left:66%;background:var(--rust)}
 .six-point::before{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-#six-filters{display:grid;grid-template-columns:minmax(210px,1.5fr) auto repeat(3,1fr) auto;gap:10px;align-items:end}
+#six-filters{display:grid;grid-template-columns:minmax(210px,1.5fr) auto repeat(2,1fr) auto;gap:10px;align-items:end}
 #six-filters label{display:grid;gap:5px;color:#304d63;font-size:13px;font-weight:650;min-width:0}
 #six-filters :is(select,input){width:100%;min-width:0;font-weight:400;background:white;color:var(--ink)}
 #six-filters button{min-height:39px;background:white}

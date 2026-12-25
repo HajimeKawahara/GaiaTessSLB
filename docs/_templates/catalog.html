@@ -1,6 +1,6 @@
 <div class="lede">
-  <p><strong>75,951 unique targets across Selections 1–6</strong> · 2 self-lensing binaries, <a href="index.html?type=SLC">3 candidates</a> and 74,620 OpenOrbit targets, including 570 shared sources.</p>
-  <div class="buttons"><a class="primary" href="_static/catalog-all.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events CSV</a><a class="button" href="motion.html">Moving sources</a><a class="button" href="sector105.html">Sector 105 · {{shared|length}} stars</a></div>
+  <p><strong>{{'{:,}'.format(six.total)}} targets across Selections 1–6</strong> · 2 self-lensing binaries, <a href="index.html?type=SLC">3 candidates</a> · <a href="index.html?selection=6">Selection 6 ({{six.listed}})</a>.</p>
+  <div class="buttons"><a class="primary" href="_static/catalog-all.csv" download>↓ &nbsp;Catalog CSV</a><a class="button" href="_static/events.csv" download>FP events · 1–5</a><a class="button" href="_static/selection6/fp.csv" download>FP triggers · 6</a><a class="button" href="motion.html">Moving sources</a><a class="button" href="sector105.html">Sector 105 · {{shared|length}} stars</a></div>
 </div>
 <nav class="topics" aria-label="Catalog highlights">
   <a href="slb56.html"><strong>SLB5 &amp; SLB6</strong><span>Paper and NUTS model trees</span></a>
@@ -8,7 +8,7 @@
   {% for r in objects|selectattr('category','equalto','SLC')|sort(attribute='tic_id') %}
   <a href="objects/{{r.tic_id}}.html"><strong>SLC: TIC {{r.tic_id}}</strong><span>SkyDex Candidate {{r.skydex_candidate}}</span></a>
   {% endfor %}
-  <a href="objects/274625582.html"><strong>SLC: TIC 274625582</strong><span>Selection 6 · OpenOrbit</span></a>
+  <a href="objects/274625582.html"><strong>SLC: TIC 274625582</strong><span>Selection 6 · Pulse positions and SAP</span></a>
   <a href="selection.html"><strong>Selections 1–6</strong><span>Search results, targets and criteria</span></a>
 </nav>
 <details class="guide"><summary>Types and column definitions</summary>
@@ -21,7 +21,7 @@
   <label><span class="sr">Type</span><select id="kind"><option value="">All types</option><option value="SLB">Self-lensing binaries</option><option value="SLC">Self-lensing candidates</option><option value="Variable">Stellar variables</option><option value="Hold">On hold</option><option value="FP">All false positives</option>
   {% for code,label in names.items() %}<option value="{{code}}">FP · {{label}}</option>{% endfor %}</select></label>
   <label><span class="sr">Selection</span><select id="sel"><option value="">Selections 1–6</option>{% for s in selections %}<option value="{{s}}">Selection {{s}}</option>{% endfor %}<option value="6">Selection 6 · OpenOrbit</option></select></label>
-  <button id="reset" type="button">Reset</button><output aria-live="polite" id="total">1,902 illustrated targets</output>
+  <button id="reset" type="button">Reset</button><output aria-live="polite" id="total">{{'{:,}'.format(six.total)}} targets</output>
 </div>
 <div class="scroll catalog"><table id="stars">
 <thead><tr>{% for name in ['TIC','Gaia DR4 source ID','Type','Selection','P (d)','Peak (ppm)','Pulses','Star','M<sub>WD</sub> (M☉)'] %}<th scope="col"><button type="button">{{ name|safe }}</button></th>{% endfor %}</tr></thead>
@@ -34,7 +34,7 @@
 <td>{{six.lead.period}}</td><td>318</td><td>12</td><td>—</td><td>0.600</td>
 </tr>
 {% endif %}
-<tr data-cat="{{r.category}}" data-sel="{{r.selection}}{{' 6' if r.gaia_dr4_source_id in six.overlap else ''}}" data-tags="{{r.events|map(attribute='pattern')|join(' ')}}" data-note="{% if r.tic_id in shared %}Sector 105{% endif %}">
+<tr data-cat="{{r.category}}" data-sel="{{r.selection}}{{' 6' if r.gaia_dr4_source_id in six.overlap else ''}}" data-tags="{{r.events|map(attribute='pattern')|join(' ')}}" data-note="{% if r.gaia_dr4_source_id in six.overlap %}OpenOrbit {% endif %}{% if r.tic_id in shared %}Sector 105{% endif %}">
 <td><a class="tic" href="objects/{{r.tic_id}}.html">{{r.tic_id}}</a></td>
 <td class="gaia">{{r.gaia_dr4_source_id}}</td>
 <td><span class="badge {{r.category}}">{% if r.category=='FP' %}FP · {% endif %}{{r.kind}}</span></td>
@@ -44,8 +44,19 @@
 <td>{{'—' if r.category=='Hold' else r.count}}</td><td>{{r.star_type}}</td><td>{{num(r.get('wd_mass_msun'),3)}}</td>
 </tr>
 {% endfor %}
+{% for r in six.fp_rows %}
+{% set shared_fp = r.gaia_dr4_source_id in six.overlap %}
+{% if shared_fp %}<template data-variant="{{r.gaia_dr4_source_id}}">{% endif %}
+{% set d=six.sources.reviews[r.gaia_dr4_source_id] %}
+<tr data-cat="FP" data-sel="6" data-tags="{{d.patterns|join(' ')}}" data-note="OpenOrbit">
+<td><a class="tic" href="{{r.page}}">{{r.tic_id}}</a></td><td class="gaia">{{r.gaia_dr4_source_id}}</td>
+<td><span class="badge FP">{{d.label}}</span></td><td><a href="selection6.html#sources">6</a></td>
+<td data-value="{{r.period_days}}">{{num(r.period_days,3)}}</td><td data-value="{{r.height_ppm}}">{{'{:,.0f}'.format(r.height_ppm)}}</td>
+<td>{{r.count}}</td><td>{{r.star_type or '—'}}</td><td>—</td></tr>
+{% if shared_fp %}</template>{% endif %}
+{% endfor %}
 </tbody></table></div>
 <div class="pager" hidden id="catalog-nav"><button class="button" id="catalog-prev">← Previous</button><span id="catalog-range"></span><button class="button" id="catalog-next">Next →</button></div>
-<noscript>Showing illustrated targets only. Download the catalog CSV for all six selections.</noscript>
+
 <p hidden id="empty">No matching targets. Change the filters or reset the search.</p>
-<p class="fine">OpenOrbit rows without individual assessments show survey coverage only. Missing values are marked with a dash. FP periods refer to the Gaia orbit. Each linked TIC explains how the height and count were measured. Read Gaia IDs as text when importing a CSV.</p>
+<p class="fine">Selection 6 lists self-lensing candidates and reviewed false positives. Missing values are marked with a dash. FP periods refer to the Gaia orbit. Selection 6 counts triggers, which can overlap in time. Read Gaia IDs as text when importing a CSV.</p>

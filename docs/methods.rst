@@ -1,16 +1,20 @@
 Reading the catalog
 ===================
 
-The `combined catalog <_static/catalog-all.csv>`__ contains 75,951 sources.
-The table includes 74,620 OpenOrbit targets and groups the 570 shared
-sources under both selections. Use the Gaia DR4 identifier for joins.
+The `combined catalog <_static/catalog-all.csv>`__ contains 1,994 sources.
+It groups the five entries listed in both Selection 6 and the earlier
+catalog under their respective selections. Use the Gaia DR4 identifier for joins.
 Selections 1–5 retain their published measurements on shared rows.
+For shared FP targets the Selection 6 filter shows the corresponding
+OpenOrbit triggers. The combined CSV stores these measurements in
+the ``openorbit_`` columns.
 Selection 6 uses OpenOrbit periods where available, except for the
 TESS-selected SLC ephemeris. Blank measurements indicate missing data.
 
-The `target table <_static/catalog.csv>`__ has one row per TIC. The
+For Selections 1–5, the `target table <_static/catalog.csv>`__ has one row per TIC. The
 `FP event table <_static/events.csv>`__ has one row per retained
-brightening. Match an event using TIC, sector and time. A different
+brightening in those selections. See the separate `Selection 6 FP triggers
+<_static/selection6/fp.csv>`__ for OpenOrbit. Match an event using TIC, sector and time. A different
 event on the same star requires its own assessment. Read both catalog
 identifiers as **text** to preserve all Gaia digits. The target CSV
 lists the HTML file relative to the catalog root. In the event CSV,
@@ -153,10 +157,20 @@ window for TIC 63082902. Its joint analysis excludes that crossing.
 OpenOrbit review
 ----------------
 
-:doc:`selection6` provides the full target list for the OpenOrbit search.
-The combined table retains 1,901 illustrated targets from Selections 1–5. Of those, 570 also have an
-OpenOrbit entry. The two views link to one another by **Gaia DR4 source
-ID**. Use this key in the `membership table <_static/selection6/membership.csv.gz>`__.
+:doc:`selection6` lists the new candidate and the two recovered Selection 5
+candidates, together with 95 FP targets. The two confirmed SLBs keep their
+original catalog entries. We include an FP trigger when the final review
+retains the initial decision and the event review records an asteroid,
+a shared signal, an offset source, a blend or an extraction effect.
+The 114 triggers include overlapping windows and repeated tests of the same
+event. Each link shows the original evidence. We exclude weak signals and
+unresolved cases from this list. For new FP rows the peak is the largest
+reported search fit and the count is the number of qualifying triggers.
+
+The `survey membership table <_static/selection6/membership.csv.gz>`__ contains
+all 74,620 selected Gaia DR4 sources. Of these, 570 also appear among the 1,901
+illustrated entries in Selections 1–5. Overlap in the search lists alone
+does not give a star a Selection 6 catalog entry.
 Eighteen targets have no TIC. The historical batch (``previous_selection``)
 and the search channel in the paper (``catalog_selection``) differ for
 6,382 white dwarf targets in the second batch. The search filter uses
@@ -189,6 +203,14 @@ reference set. TIC 274625582 is classified as an SLC in this site edition. No ne
 
 Figures and limitations
 -----------------------
+
+For TIC 274625582, the `12 pulse positions <_static/tic274625582/pulse/positions.csv>`__
+use the same difference-image test with a local reference fit. A brighter
+star 137″ away can dominate the full stamp. We use a 2.5-pixel radius for
+the reference star and the full stamp for the observed and artificial
+pulses. The `hourly profiles <_static/tic274625582/pulse/profiles.csv>`__
+give per-sector means at both conjunctions. The SAP panels use SAP_FLUX
+from QLP and TESS-SPOC. Reductions of the same exposures are correlated.
 
 The `centroid table <_static/centroids.csv>`__ includes individual offsets,
 coverage flags and injection counts. We followed the difference-image

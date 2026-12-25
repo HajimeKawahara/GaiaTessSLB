@@ -54,11 +54,14 @@ def cutout(star, sec):
     return path
 
 
-def fit(params):
+def fit(params, *, reference_radius=None):
     star, (tic, key, sec, c, w, ppm, archive) = params
     out = DIR/(key+'.json')
-    if out.exists() and len(json.loads(out.read_text()).get('mocks',[]))==67:
-        return
+    if out.exists():
+        cache = json.loads(out.read_text())
+        if (len(cache.get('mocks', [])) == 67 and cache.get('reference_radius') == reference_radius
+                and (reference_radius is None or 'difference' in cache)):
+            return
     try:
         path = ROOT/archive if archive else cutout(star,sec)
         with fits.open(path) as h:
@@ -99,10 +102,22 @@ def fit(params):
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 prf, files, _ = get_prf(cam,ccd,sec,col,row)
             fit = Fitter(prf,noise).fit
-            ref = fit(cube[abs(t-c)>w].mean(axis=0),xy)
+            # A brighter star near the edge can capture the reference fit.
+            # Only the reference may use a local mask. Search the full stamp
+            # for the observed excess and for every simulated excess.
+            reference_fit = fit
+            if reference_radius is not None:
+                near = np.hypot(xx-xy[0], yy-xy[1]) <= reference_radius
+                reference_fit = Fitter(prf, np.where(near, noise, np.inf)).fit
+                meta['reference_radius'] = reference_radius
+            ref = reference_fit(cube[abs(t-c)>w].mean(axis=0),xy)
             xy0 = ref['xy']
             jac = sky_matrix(wcs,xy0)
-            obs = fit(np.sign(ppm)*difference(cube,masks),xy0)
+            delta = np.sign(ppm)*difference(cube,masks)
+            obs = fit(delta,xy0)
+            if reference_radius is not None:
+                meta.update(reference_xy=xy0.tolist(), excess_xy=obs['xy'].tolist(),
+                            difference=delta.tolist())
             source = prf.locate(*xy0,(9,9))
             align = supplemental or w < 4*cadence
             test = matching if align else lambda v: windows(t,v,w,cadence)

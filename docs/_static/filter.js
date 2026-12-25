@@ -5,67 +5,26 @@
   const headings = Array.from(table.tHead.rows[0].cells)
   const controls = ['query','kind','sel'].map(get)
   const normalize = s => s.toLowerCase().replace(/[\s,]/g,'')
-  const original = Array.from(body.rows).map(row => ({
+  const record = row => ({
     row, id: row.cells[1].textContent, tic: row.cells[0].textContent,
     types: [row.dataset.cat, ...row.dataset.tags.split(' ')],
     selections: row.dataset.sel.split(' '),
     terms: normalize(row.textContent + row.dataset.note),
     values: Array.from(row.cells, c => c.dataset.value ?? c.textContent.trim())
-  }))
-  const data = window.openOrbitCatalog
-  const records = original.filter(r => ['SLB','SLC'].includes(r.types[0]))
-  const byId = new Map(original.map(r => [r.id,r]))
-  const added = new Set(records.map(r => r.id))
-  const remaining = []
-  if (data) {
-    for (const [id,tic,,,,sectors] of data.members) {
-      if (added.has(id)) continue
-      const review = data.reviews[id]
-      const label = review?.label || (sectors ? 'Unassessed' : 'No usable data')
-      const type = review?.code === 'hold' ? 'Hold' : 'OpenOrbit'
-      const period = review?.period ? Number(review.period).toFixed(6) : ''
-      const row = byId.get(id) || {id,tic,types:[type],selections:['6'],
-        terms:normalize([tic,id,label,period,'OpenOrbit'].join('/')),
-        values:[tic,id,label,'6',period,'','','','']}
-      if (review?.figures) {
-        records.push(row)
-        added.add(id)
-      } else if (!byId.has(id)) remaining.push(row)
-    }
-  }
-  records.push(...original.filter(r => !added.has(r.id)))
-  for (const row of remaining) records.push(row)
+  })
+  const records = Array.from(body.rows, record)
+  // Repeated stars can have different events in the two selections.
+  const variants = new Map(Array.from(body.querySelectorAll('template[data-variant]'),
+    t => [t.dataset.variant, record(t.content.querySelector('tr'))]))
+  const six = records.filter(r => r.selections.includes('6')).map(r => variants.get(r.id) || r)
   const limit = 100
   const fmt = n => n.toLocaleString('en-US')
   const compare = new Intl.Collator('en',{numeric:true})
   let page = 0, order = -1, ascending = true, results = []
 
-  function renderRow(item) {
-    if (item.row) return item.row
-    const row = document.createElement('tr')
-    row.dataset.sel = '6'
-    row.dataset.cat = item.types[0]
-    item.values.forEach((value,i) => {
-      const cell = row.insertCell()
-      if (i === 0 || i === 1 || i === 3) {
-        const a = document.createElement('a')
-        a.href = i === 3 ? 'selection6.html' : 'selection6.html?gaia=' + item.id + '#sources'
-        a.textContent = value || '—'
-        if (!i) a.className = 'tic'
-        if (i === 1) cell.className = 'gaia'
-        cell.append(a)
-      } else if (i === 2) {
-        const tag = document.createElement('span')
-        tag.className = 'badge ' + item.types[0]
-        tag.textContent = value
-        cell.append(tag)
-      } else cell.textContent = value || '—'
-    })
-    return row
-  }
   function render() {
     const start = page * limit, total = results.length
-    body.replaceChildren(...results.slice(start,start+limit).map(renderRow))
+    body.replaceChildren(...results.slice(start,start+limit).map(item => item.row))
     table.parentNode.scrollTop = 0
     get('total').textContent = fmt(total) + (total === 1 ? ' target' : ' targets')
     get('empty').hidden = !!total
@@ -78,7 +37,7 @@
     const [query,type,sel] = controls.map(el => el.value)
     const term = normalize(query)
     const match = term.match(/^(tic|gaia(?:dr4)?)?(\d+)$/)
-    results = records.filter(r => {
+    results = (sel === '6' ? six : records).filter(r => {
       if ((type && !r.types.includes(type)) || (sel && !r.selections.includes(sel))) return false
       if (!match) return r.terms.includes(term)
       return (match[1] !== 'tic' && r.id.includes(match[2])) ||

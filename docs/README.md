@@ -18,24 +18,27 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 
 ## Selections 1–6 and TIC 274625582
 
-Catalog v0.5.2 groups the six searches at [selection.html](selection.rst).
-Each entry links to the filtered catalog and the original selection criteria.
-The [Selection 6 follow-up](../catalogs/tic274625582/README.md) adds an eclipse
-test, pixel maps, measurements and a six-page report at
-`objects/274625582.html#eclipse`. The build verifies these files against the
-[dated record](../mceg/evidence/20261225/tic274625582_eclipses.json).
-The source count and the three provisional SLCs are unchanged.
+The [v0.5.3 catalog](selection.rst) lists 1,994 distinct Gaia DR4 IDs.
+The original `catalog.csv` still contains all 1,901 illustrated targets in
+Selections 1–5. Selection 6 lists 3 SLCs and 95 FP targets. Five overlap
+with the earlier entries. The combined `catalog-all.csv` keeps the earlier
+measurements on shared rows. The Selection 6 filter displays that search's
+own measurements. The two Selection 6 downloads are `selection6/listed.csv`
+for 98 targets and `selection6/fp.csv` for 114 triggers.
+
+The [TIC 274625582 page](../catalogs/tic274625582/pulse/README.md) opens
+with the twelve pulse positions and includes the predicted eclipse,
+two SAP folds and an English note. See the
+[position record](../mceg/evidence/20261225/tic274625582_pulse.json)
+and the separate [earlier timing tests](../mceg/evidence/20261225/tic274625582_eclipses.json).
 
 ## Selection 6
 
-GaiaTessSLB v1.1.1 reproduces the [v0.5.1 English site](../mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json).
 The [OpenOrbit snapshot](../mceg/evidence/20261225/pulse_catalog.json) uses the
-[v1.1.0 input archive](https://doi.org/10.5281/zenodo.25619780).
-The home page and `catalog-all.csv` cover 75,951 distinct DR4 IDs. The original
-`catalog.csv` retains the 1,901 illustrated targets from Selections 1–5. Of these,
-570 also appear among the 74,620 OpenOrbit sources. Each shared source has one
-row with both selection numbers. The home page and `selection6.html` use the
-same local search index.
+[v1.1.0 input archive](https://doi.org/10.5281/zenodo.25619780). Full survey
+coverage remains available separately in the downloads. The
+[v0.5.1 build](../mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json)
+in GaiaTessSLB v1.1.1 records the earlier, full-cohort presentation.
 
 TIC 274625582 is a provisional SLC in this site edition. Its 40.755636 d period and 318 ppm amplitude refer to the TESS-selected central crossing model. The archived priority decision and the four historical controls are preserved in the input release.
 

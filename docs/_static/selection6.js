@@ -6,20 +6,11 @@
   const byId = name => document.getElementById('six-' + name)
   const table = byId('list'), body = table.tBodies[0]
   const headings = Array.from(table.tHead.rows[0].cells)
-  const form = byId('filters'), fields = ['query', 'view', 'nss', 'prior', 'tess']
+  const form = byId('filters'), fields = ['query', 'view', 'nss', 'prior']
   const params = new URLSearchParams(location.search)
   const perPage = 20, fmt = n => n.toLocaleString('en-US')
   let matches, page = 0, column = -1, ascending = true
 
-  const views = {
-    highlights: (r, d) => !!d?.figures,
-    assessed: (r, d) => !!d,
-    wide: (r, d) => d?.wide === 'reviewed',
-    pending: (r, d) => d?.wide === 'follow_up_incomplete',
-    controls: (r, d) => d?.code === 'reference',
-    hold: (r, d) => d?.code === 'hold',
-    catalog: r => !!r[7]
-  }
   const wideLabels = {
     reviewed: 'Reviewed without NSS match', reference: 'Reference system',
     follow_up_incomplete: 'Follow-up incomplete', no_data: 'No data',
@@ -49,19 +40,20 @@
       info.push('Wide search · ' + wideLabels[d.wide])
     }
     detail.append(element('p', info.join('   /   '), 'caption'))
-    if (d) {
+    if (d.reason) {
       const note = element('p', d.reason)
       note.lang = 'en'
       detail.append(note)
     } else {
-      detail.append(element('p', sectors
-        ? 'Usable TESS photometry. No entry in the individual assessment table.'
-        : 'No usable TESS photometry. This source contributes to the target list only.'))
+      for (const event of d.events) {
+        const title = event.kind + ' · BTJD ' + Number(event.btjd).toFixed(5)
+        detail.append(element('strong', title), element('p', event.caption))
+      }
     }
     const actions = element('div', '', 'six-links')
     actions.append(link('selection6.html?gaia=' + id + '#sources', 'Link to source'))
     if (d?.code === 'SLC') actions.append(link('objects/' + tic + '.html', 'Candidate page'))
-    if (illustrated) actions.append(link('objects/' + tic + '.html', 'Selection ' + prior + ' plots'))
+    if (illustrated && d.code !== 'SLC') actions.append(link('objects/' + tic + '.html', 'Selection ' + prior + ' plots'))
     if (missing) actions.append(link('_static/selection6/nss_status.csv.gz', 'No-NSS table'))
     for (const ref of d?.figures || []) {
       actions.append(link('_static/selection6/' + ref, figureLabels[ref] + ' (PDF)'))
@@ -73,7 +65,7 @@
   function addRow(row) {
     const [id, tic, , , prior, sectors, missing] = row
     const d = reviews[id], tr = body.insertRow(), buttons = []
-    const label = d?.label || (sectors ? 'No assessment' : 'No usable data')
+    const label = d.label
     const values = [tic || '—', id, prior ? 'Selection ' + prior : 'New', missing ? 'No match' : 'Matched', sectors, label]
     values.forEach((value, i) => {
       const cell = tr.insertCell()
@@ -137,7 +129,7 @@
   }
 
   function filter(updateURL = true) {
-    const [q, view, nss, prior, tess] = fields.map(k => byId(k).value.trim())
+    const [q, view, nss, prior] = fields.map(k => byId(k).value.trim())
     const clean = q.toLowerCase().replace(/[\s,]/g, '')
     const prefix = clean.match(/^(tic|gaia(?:dr4)?)(?=\d)/)?.[1]
     const number = prefix ? clean.slice(prefix.length) : clean
@@ -147,10 +139,11 @@
       const [id, tic, , , earlier, sectors, missing] = row
       if (number && !((prefix !== 'tic' && compare(id)) ||
                        (!prefix?.startsWith('gaia') && compare(tic)))) return false
-      if (view && !views[view](row, reviews[id])) return false
+      const d = reviews[id]
+      if (view && d.code !== view && !d.patterns.includes(view)) return false
       if (nss && (nss === 'missing') !== !!missing) return false
       if (prior && !(prior === 'new' ? !earlier : prior === 'previous' ? earlier : +prior === earlier)) return false
-      return !tess || (tess === 'usable') === !!sectors
+      return true
     })
     if (number && !prefix) {
       const precise = matches.filter(r => r[0] === number || r[1] === number)
@@ -175,7 +168,7 @@
                    'no_nss_solution,illustrated,assessment,review,wide_status,period_days,flag_bits,reason_en']
     for (const r of matches) {
       const d = reviews[r[0]]
-      lines.push([...r, d?.code, d?.label, d?.wide, d?.period, d?.flags, d?.reason].map(quote).join(','))
+      lines.push([...r, d?.code, d?.label, d?.wide, d?.period, d.flags, d.reason || d.events.map(e => e.key + ' · ' + e.caption).join(' / ')].map(quote).join(','))
     }
     const url = URL.createObjectURL(new Blob([lines.join('\r\n'), '\r\n'], {type: 'text/csv;charset=utf-8'}))
     const a = link(url, 'CSV')

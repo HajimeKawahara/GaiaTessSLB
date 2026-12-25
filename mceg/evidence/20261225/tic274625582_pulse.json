@@ -1,0 +1,105 @@
+{
+  "record_type": "exploratory_pulse_photometry",
+  "date": "2026-12-25",
+  "tic_id": "274625582",
+  "source_id": "1419782601691058304",
+  "tmag": 9.99693,
+  "tmag_input": {
+    "results/selection6_search_20261223/tess_matches.csv": "57c9108e1082d873429f3b8c99c054eed3f040165f5ab5d711c16256724fb05e"
+  },
+  "classification": "SLC",
+  "physical_identification": "incomplete",
+  "reason": "The wide-field positions include strong edge residuals. Two close neighbors remain unresolved.",
+  "next_review": "Check independent, spatially resolved pulse photometry and an independently predicted timing.",
+  "model_id": "valid.dense.chord",
+  "parent_eclipse": "mceg/evidence/20261225/tic274625582_eclipses.json",
+  "reference_radius_pixels": 2.5,
+  "stamp_pixels": [
+    9,
+    9
+  ],
+  "sectors": 12,
+  "controls_per_sector": 67,
+  "supplementary": [
+    20,
+    23,
+    24,
+    51,
+    77
+  ],
+  "beyond_injection_p95": [
+    26,
+    57
+  ],
+  "boundary": [
+    57
+  ],
+  "sensitivity": {
+    "omitted": [
+      23,
+      57,
+      84
+    ],
+    "reason": "Offsets toward the bright star at the stamp edge",
+    "estimator": "Fixed-epoch inverse-variance mean of retained peak fits",
+    "ppm": 281.6270788808185,
+    "error": 65.11512412226888
+  },
+  "profiles": {
+    "PRF4": [
+      9,
+      6
+    ],
+    "QLP_SAP": [
+      9,
+      6
+    ],
+    "TESS-SPOC_SAP": [
+      6,
+      2
+    ]
+  },
+  "sap_phase": {
+    "bins": 220,
+    "QLP": 17101,
+    "TESS_SPOC": 16327
+  },
+  "web_files": [
+    "pulse/274625582-field.png",
+    "pulse/conjunctions.png",
+    "pulse/positions.csv",
+    "pulse/profiles.csv",
+    "pulse/sap_phase.csv",
+    "pulse/sap_phase.png",
+    "pulse/stamps.png",
+    "pulse/tic274625582_en.pdf"
+  ],
+  "files": {
+    "mceg/evidence/20261225/tic274625582_eclipses.json": "07ccddf402056a0449d5e962f9bc97cfd2444ab1ba6e106691f6a025ce3c9c3c",
+    "catalogs/tic274625582/series.npz": "a4e3f2726405c9bce9f191d49f238bc331aaab2f77dd36a5dd6a10d79d2a6b43",
+    "catalogs/tic274625582/inputs.json": "2bea062995ccb65a10d90b1509f825fde8ed32dfc351cfab3a2283374cf10910",
+    "catalogs/selection6/lead_orbit_visits.csv": "f4d1df09749e5647f1381a8781a7a55ba53296c5615803410384d0bd8757b8b3",
+    "docs/localize.py": "4b63fbb99d37a0d32a9bb051888a3a7f43c07b336bf72330093b9443ad692f10",
+    "docs/fields.py": "db3879c3c704c21ba28cfcd294ed656b117ddc8e8b6e87cb1a8a7ec4b675dfd7",
+    "docs/freeze.py": "83ebb027a9d86a1f734e4c5b9227e3db54a4ddab0548807f8fc986b72ff867a8",
+    "docs/charts.py": "dff71654317736f86b31683fed729416c00e7557b89c0e1281861ab0b1c3d154",
+    "scripts/pixels/inspect_prf_centroids.py": "6bc22dc15cc38a50b3c177fe99dafb041d71fc6677198415344a6dd411b52654",
+    "scripts/pixels/inspect_382044802_pixels.py": "29b5edd62afd8185dba7606ef63f1578a39f0fc0c9c73948c3f6099f77bcf915",
+    "scripts/common/pulse_search.py": "36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7",
+    "scripts/followup/tic274625582/measure.py": "6d273aa23370cccb09e38fcae6aa0c0ee9a09a05786d07375abb911613b563ea",
+    "scripts/followup/tic274625582/pulse_figures.py": "555967ed0a66c24b9ba8aeaa7de4b475cb6f9dc5e02861618706467a4625bb04",
+    "scripts/followup/tic274625582/pulse_note.py": "6b004b67c691d7c7570eb7f36a5273707c01746d203a5fcc8923003cd1982a7a",
+    "scripts/followup/tic274625582/pulse_positions.py": "47a0d635969c43422bfaa21bebb968359d92ec87ae6268731c5e33c018dd63af",
+    "catalogs/tic274625582/pulse/274625582-field.png": "bfea7867a70899e4816e22bd25d98f3313652c575567e199589bc29fc7ec6e6f",
+    "catalogs/tic274625582/pulse/README.md": "a53aee0f5ce23f99373fa062d2052bfbc2162a2e93b546898653adc8614d013f",
+    "catalogs/tic274625582/pulse/conjunctions.png": "6324c579ed98b9524ba450f4c5801a823e8344c5b7d4890406d41ffaefe2be0e",
+    "catalogs/tic274625582/pulse/positions.csv": "87701edead4efcd6e8862bc70bd427f8d38d4ebb36379f975d2e3e4db2f3bf5a",
+    "catalogs/tic274625582/pulse/positions.npz": "032c1413d8312ae49ba5c72c6670bbf57d1bcd2a8d894f25bdce95977463bb1c",
+    "catalogs/tic274625582/pulse/profiles.csv": "da44fb016696230c494523646cfdb055b01400413f81ceff71578ca77d99545f",
+    "catalogs/tic274625582/pulse/sap_phase.csv": "714e4334b9594efee804f97f4b679ed2ec742f6def798fd309aacdf7dba6843b",
+    "catalogs/tic274625582/pulse/sap_phase.png": "7151697e47ad3938c0127cbd22678850e88fdb31d413c34ca5e268bc751c0617",
+    "catalogs/tic274625582/pulse/sources.json": "abf2aa25ecce3385e1f60d77c20a9c31fb8bd17503e907de4a5147642b9d3b5e",
+    "catalogs/tic274625582/pulse/stamps.png": "8df85e0ff540335725503910a8bc5667467348bc289ab5909076b22557238e64",
+    "catalogs/tic274625582/pulse/tic274625582_en.pdf": "683bd6de5da8e68a424c7834b9b3010aa2cb39b4c5998c743a5d92bd3849e8e7"
+  }
+}

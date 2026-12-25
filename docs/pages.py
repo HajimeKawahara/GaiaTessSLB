@@ -61,28 +61,33 @@ def breakdown(rec, objects, events):
 
 
 ECLIPSE = EVIDENCE/'20261225/tic274625582_eclipses.json'
+PULSE = EVIDENCE/'20261225/tic274625582_pulse.json'
 
 
-def eclipse_check():
-    """Keep the follow-up separate from the original OpenOrbit inputs."""
-    record = json.loads(ECLIPSE.read_text())
-    assert record['tic_id']=='274625582' and record['source_id']=='1419782601691058304'
+def pulse_check():
+    """Verify both observational records. Keep previous download URLs usable."""
+    base = ROOT/'catalogs/tic274625582'
     destination = STATIC/'tic274625582'
-    destination.mkdir(exist_ok=True)
-    for name in record['web_files']:
-        src = ROOT/'catalogs/tic274625582'/name
-        assert digest(src)==record['files'][src.relative_to(ROOT).as_posix()],name
-        copyfile(src,destination/name)
-    with (destination/'contrasts.csv').open() as f:
-        rows = {r['event']:r for r in csv.DictReader(f) if r['product']=='PRF4'}
-    result = []
-    for event,label,offset in [('early','Earlier dip','4.8–5.5 h before'),
-                               ('pulse','Brightening','At pulse'),
-                               ('rear','Predicted occultation','20.39 d after')]:
-        r = rows[event]
-        contrast = f"{float(r['ppm']):+.0f} ± {float(r['error']):.0f}".replace('-','−')
-        result.append(dict(label=label,offset=offset,n=r['n'],contrast=contrast))
-    return result
+    for evidence in (ECLIPSE, PULSE):
+        record = json.loads(evidence.read_text())
+        assert record['tic_id']=='274625582' and record['source_id']=='1419782601691058304'
+        for name in record['web_files']:
+            src = base/name
+            assert digest(src)==record['files'][src.relative_to(ROOT).as_posix()],name
+            (destination/name).parent.mkdir(exist_ok=True, parents=True)
+            copyfile(src,destination/name)
+    with (base/'pulse/positions.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    with (ROOT/'catalogs/selection6/lead_orbit_visits.csv').open() as f:
+        visits = [r for r in csv.DictReader(f) if r['model_id']=='valid.dense.chord']
+    assert [r['sector'] for r in visits] == [r['sector'] for r in rows]
+    omit = record['sensitivity']['omitted']
+    keep = [r for r in visits if int(r['sector']) not in omit]
+    weights = [float(r['error'])**-2 for r in keep]
+    mean = sum(float(r['ppm'])*w for r,w in zip(keep,weights))/sum(weights)
+    return dict(rows=rows, tmag=record['tmag'], inside=sum(int(r['inside_p95']) for r in rows),
+                url=json.loads((base/'pulse/sources.json').read_text())['url'],
+                reduced=round(mean), error=round(sum(weights)**-.5))
 
 
 def openorbit_catalog(six, table):
@@ -94,31 +99,47 @@ def openorbit_catalog(six, table):
         for name, page, clip in [('pulse', 0, (31,225,595,665)), ('orbit', 2, (31,138,595,390))]:
             report[page].get_pixmap(matrix=pdf.Matrix(2,2), clip=clip).save(folder / (name+'.png'))
             six['downloads'].append(name+'.png')
-    body = env.get_template('openorbit_slc.html').render(eclipse=eclipse_check(),**six)
+    body = env.get_template('openorbit_slc.html').render(pulse=pulse_check(),**six)
     title = 'TIC 274625582'
     write(DOC/'objects/274625582.rst', title+'\n'+'='*len(title)+'\n\n.. raw:: html\n\n'+indent(body,'   ')+'\n')
-    payload = json.loads((folder/'sources.js').read_text().partition('=')[2].strip()[:-1])
-    reviews = payload['reviews']
+    payload = six['sources']
     keys = ['tic_id','gaia_dr4_source_id','category','selection','period_days','height_ppm',
             'count','star_type','wd_mass_msun','page']
     combined = {r['gaia_dr4_source_id']:{k:r.get(k,'') for k in keys} for r in table}
+    selected = []
     for sid, tic, _, _, _, sectors, missing, _ in payload['members']:
-        review = reviews.get(sid,{})
-        label = review.get('label','Unassessed' if sectors else 'No usable data')
+        review = payload['reviews'][sid]
+        tag = review['code']
         if sid in combined:
             row = combined[sid]
+            assert row['category'] == tag
             row['selection'] = str(row['selection']) + ',6'
         else:
-            row = dict(tic_id=tic, gaia_dr4_source_id=sid, category=label, selection='6',
-                       period_days=review.get('period',''), page=f'selection6.html?gaia={sid}#sources')
+            row = dict(tic_id=tic, gaia_dr4_source_id=sid, category=tag, selection='6',
+                       period_days=review['period'], page=f'selection6.html?gaia={sid}#sources')
             combined[sid] = row
-        row.update(openorbit_review=label, usable_sectors=sectors, no_nss_solution=missing)
-        if tic == '274625582':
-            assert label == 'SLC'
-            row.update(period_days=six['lead']['period'],height_ppm=318,count=12,
-                       wd_mass_msun='0.600',page='objects/274625582.html')
-    assert len(combined) == 75951
+            if tag == 'SLC':
+                assert tic == '274625582'
+                row.update(period_days=six['lead']['period'],height_ppm=318,count=12,
+                           wd_mass_msun='0.600',page='objects/274625582.html')
+
+        row.update(openorbit_review=review['label'], usable_sectors=sectors, no_nss_solution=missing)
+        if tag == 'FP':
+            # A shared star can have a different FP trigger in each search.
+            # Preserve earlier measurements in the merged view.
+            fp = dict(period_days=review['period'], height_ppm=review['peak'],
+                      count=len(review['events']), page=f'selection6.html?gaia={sid}#sources')
+            row.update({'openorbit_'+k:v for k,v in fp.items()})
+            if sid not in six['overlap']:
+                row.update(fp)
+            selected.append({**row, **fp})
+        else:
+            selected.append(row)
+    assert len(combined) == six['total'] and len(selected) == six['listed']
+    six['fp_rows'] = [r for r in selected if r['category']=='FP']
     export('catalog-all.csv',list(combined.values()))
+    export('selection6/listed.csv',selected)
+    six['downloads'].append('listed.csv')
 
 
 def generate(app):
@@ -217,8 +238,8 @@ def generate(app):
     write(STATIC/'provenance.json',json.dumps(dict(release=app.config.release,date=rec['date'],
           record=RECORD.relative_to(ROOT).as_posix(),
           record_sha256=digest(RECORD),parents=rec['parents'],paper=rec['paper'],
-          followup={ECLIPSE.relative_to(ROOT).as_posix():digest(ECLIPSE)},
+          followup={p.relative_to(ROOT).as_posix():digest(p) for p in (ECLIPSE,PULSE)},
           outputs={f.relative_to(STATIC).as_posix():digest(f) for f in
                    sorted([*STATIC.glob('*.csv'),*STATIC.glob('selection5-*.pdf'),*STATIC.glob('slc/*.png'),
-                           *(STATIC/'tic274625582'/f for f in json.loads(ECLIPSE.read_text())['web_files']),
+                           *(STATIC/'tic274625582'/f for p in (ECLIPSE,PULSE) for f in json.loads(p.read_text())['web_files']),
                            *(STATIC/'selection6'/f for f in [*six['downloads'],'sources.js'])])}),indent=2)+'\n')

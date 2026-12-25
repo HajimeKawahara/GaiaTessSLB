@@ -178,7 +178,7 @@ def check_six(rec, objects, pages, prov):
     folder = STATIC / 'selection6'
     home = HTML / 'selection6.html'
     links = pages[home].links
-    assert {'sources', 'downloads', 'timing', 'highlights', 'six-browser'} <= pages[home].ids
+    assert {'sources', 'downloads', 'timing', 'six-browser'} <= pages[home].ids
     assert urlsplit('https://doi.org/' + record['software_doi']) in links
     for name, digest in record['catalog_sha256'].items():
         assert digest == sha(SIX / name), name
@@ -211,7 +211,7 @@ def check_six(rec, objects, pages, prov):
         assert sha(STATIC / file) == sha(DOC / '_static' / file)
     index = folder / 'sources.js'
     script = '_static/selection6/sources.js'
-    assert {p for p, page in pages.items() if any(k.path == script for k in page.links)} == {home, HTML/'index.html'}
+    assert {p for p, page in pages.items() if any(k.path == script for k in page.links)} == {home}
     assert urlsplit(script + '?v=' + sha(index)[:12]) in links
     assert prov['outputs']['selection6/sources.js'] == sha(index)
     content = index.read_text(encoding='utf-8')
@@ -220,44 +220,125 @@ def check_six(rec, objects, pages, prov):
     payload = json.loads(content[len(prefix):-2])
     members = {row[0]: row for row in payload['members']}
     reviews = payload['reviews']
-    assert len(members) == len(payload['members']) == counts['targets']
-    assert sum(not row[1] for row in members.values()) == 18
+    assert len(members) == len(payload['members']) == 98
+    assert members.keys() == reviews.keys()
+    assert Counter(d['code'] for d in reviews.values()) == {'FP':95, 'SLC':3}
     illustrated = {r['gaia_dr4_source_id']: r for r in objects}
     seen = set()
+    without_tic = 0
     with gzip.open(folder / 'membership.csv.gz', 'rt', encoding='utf-8', newline='') as stream:
         for r in csv.DictReader(stream):
             sid = r['source_id']
             assert sid not in seen
             seen.add(sid)
-            assert members[sid] == [
-                sid, r['tic_id'], r['sample'], int(r['previous_selection']), int(r['catalog_selection']),
-                int(r['total_sectors']), int(r['no_nss_solution'] == 'True'), int(sid in illustrated)
-            ], sid
-    assert members.keys() == seen
-    overlap = seen & illustrated.keys()
-    assert len(overlap) == counts['illustrated_overlap']
+            without_tic += not r['tic_id']
+            if sid in members:
+                assert members[sid] == [
+                    sid, r['tic_id'], r['sample'], int(r['previous_selection']), int(r['catalog_selection']),
+                    int(r['total_sectors']), int(r['no_nss_solution']=='True'), int(sid in illustrated)
+                ], sid
+    assert members.keys() <= seen and len(seen) == counts['targets'] and without_tic == 18
+    assert len(seen & illustrated.keys()) == counts['illustrated_overlap']
+    overlap = members.keys() & illustrated.keys()
+    assert len(overlap) == 5
     for sid, row in illustrated.items():
         url = urlsplit('../selection6.html?gaia=' + sid + '#sources')
         assert (url in pages[HTML / row['page']].links) == (sid in overlap), sid
-    decisions = table('selection6/final_candidates.csv')
-    assert len(reviews) == len(decisions) == counts['assessments']
-    assert reviews.keys() == {d['source_id'] for d in decisions}
-    for r in decisions:
-        d = reviews[r['source_id']]
-        assert (d['reason'], d['code'], d['wide'], d['period'], d['flags']) == (
-            r['reason_en'], r['assessment'], r['wide_status'], r['period_days'], r['flag_bits'])
-    controls = {k for k, v in reviews.items() if v['code'] == 'reference'}
-    assert controls == {sid for sid, r in illustrated.items() if r['category'] in {'SLB', 'SLC'}}
+    decisions = {r['source_id']:r for r in table('selection6/final_candidates.csv')}
+    assert len(decisions) == counts['assessments']
+    assert {sid for sid,d in decisions.items() if d['assessment']=='reference'} == {
+        sid for sid, r in illustrated.items() if r['category'] in {'SLB','SLC'}}
+    fp = table('selection6/fp.csv')
+    expected = {r['event_id']:r for branch in ('', 'edge/', 'faint/')
+                for r in table('selection6/'+branch+'dispositions.csv')
+                if r['decision'] in {'asteroid','common_event','blend','displaced','extraction'}
+                and decisions[r['source_id']]['assessment']=='initial'}
+    assert len(fp) == len(expected) == 114 and {r['event_id'] for r in fp} == expected.keys()
+    for r in fp:
+        assert expected[r['event_id']].items() <= r.items()
+    assert {r['source_id'] for r in fp} == {k for k,v in reviews.items() if v['code']=='FP'}
+    listed = {r['gaia_dr4_source_id']:r for r in table('selection6/listed.csv')}
+    assert listed.keys() == members.keys()
+    assert {r['tic_id'] for r in listed.values() if r['category']=='SLC'} == {
+        '52869343','63082902','274625582'}
+    for sid, d in reviews.items():
+        r = decisions[sid]
+        assert (d['assessment'], d['wide'], d['period'], d['flags']) == (
+            r['assessment'], r['wide_status'], r['period_days'], r['flag_bits'])
+        assert listed[sid]['category'] == d['code'] and listed[sid]['tic_id'] == members[sid][1]
+        if d['code']=='SLC':
+            assert not d['events'] and d['reason']==r['reason_en']
+        else:
+            hits = [v for v in fp if v['source_id']==sid]
+            assert {e['key']:e['caption'] for e in d['events']} == {v['event_id']:v['caption'] for v in hits}
+            assert {v['pattern'] for v in hits} == set(d['patterns'])
+            assert max(float(v['fit_ppm']) for v in hits) == float(listed[sid]['height_ppm'])
+            assert len(hits) == int(listed[sid]['count'])
     highlights = table('selection6/highlights.csv')
-    assert len(highlights) == sum('figures' in d for d in reviews.values()) == counts['highlights']
+    assert len(highlights) == counts['highlights']
     for r in highlights:
-        sid = r['source_id']
-        assert urlsplit('selection6.html?gaia=' + sid + '#sources') in links
-        assert r['files'].split() == reviews[sid]['figures']
-        assert all(payload['figureLabels'][ref] for ref in reviews[sid]['figures'])
-        assert all(urlsplit('_static/selection6/' + ref) in links for ref in r['files'].split())
-    print(f"Verified Selection 6, {len(seen)} sources, {len(overlap)} cross-links, "
-          f"{len(decisions)} assessments and {len(highlights)} highlights.")
+        refs = r['files'].split()
+        assert all(ref.partition('#')[0] in record['catalog_sha256'] for ref in refs)
+        if r['source_id'] in reviews:
+            assert refs == reviews[r['source_id']]['figures']
+            assert all(payload['figureLabels'][ref] for ref in refs)
+    print(f"Verified {len(members)} Selection 6 entries, {len(fp)} FP triggers, "
+          f"{len(seen)} archived sources and {len(decisions)} original assessments.")
+
+
+def pulse_checks(candidate, prov):
+    base = ROOT/'catalogs/tic274625582/pulse'
+    for kind in ['eclipses','pulse']:
+        name = f'mceg/evidence/20261225/tic274625582_{kind}.json'
+        assert prov['followup'][name] == sha(ROOT/name)
+        note = json.loads((ROOT/name).read_text())
+        for path,digest in note['files'].items():
+            assert sha(ROOT/path) == digest, path
+        for file in note['web_files']:
+            asset = 'tic274625582/'+file
+            assert prov['outputs'][asset]==note['files']['catalogs/'+asset]
+            assert (urlsplit('../_static/'+asset) in candidate.links) == (kind=='pulse')
+    with pdf.open(STATIC/'tic274625582/tic274625582_eclipses.pdf') as report:
+        assert len(report)==6
+    with pdf.open(base/'tic274625582_en.pdf') as report:
+        assert len(report)==3 and all(not CJK.search(p.get_text()) for p in report)
+    rows = table('tic274625582/pulse/positions.csv')
+    visits = [r for r in table('selection6/lead_orbit_visits.csv') if r['model_id']==note['model_id']]
+    assert len(rows)==12
+    with np.load(base/'positions.npz', allow_pickle=False) as z:
+        assert z['field'].shape==(320,320)
+        for i,(r,v) in enumerate(zip(rows, visits, strict=True)):
+            assert (r['sector'], r['center_btjd']) == (v['sector'], v['btjd'])
+            mock = z['mock'+str(i)]
+            assert mock.shape == (67,2) and z['difference'+str(i)].shape == (9,9)
+            assert len(set(z['epochs'+str(i)]))==67
+            q = np.quantile(np.linalg.norm(mock, axis=1), .95)
+            assert np.isclose(q,float(r['injection_p95_arcsec']))
+            radius = np.hypot(float(r['east_arcsec']),float(r['north_arcsec']))
+            assert np.isclose(radius,float(r['radius_arcsec']))
+            assert int(radius<=q)==int(r['inside_p95'])
+            assert np.hypot(float(r['reference_east_arcsec']),float(r['reference_north_arcsec']))<4
+    for field,key,value in [('boundary','boundary','1'),('supplemental','supplementary','1'),
+                            ('inside_p95','beyond_injection_p95','0')]:
+        assert [int(r['sector']) for r in rows if r[field]==value]==note[key]
+    omit = note['sensitivity']
+    v = [r for r in visits if int(r['sector']) not in omit['omitted']]
+    w = [float(r['error'])**-2 for r in v]
+    assert np.isclose(np.average([float(r['ppm']) for r in v], weights=w),omit['ppm'])
+    assert np.isclose(sum(w)**-.5,omit['error'])
+    curves = table('tic274625582/pulse/profiles.csv')
+    for product, counts in note['profiles'].items():
+        assert [len({r['sector'] for r in curves if r['product']==product and r['center']==event})
+                for event in ('pulse','rear')]==counts
+    def profile_key(r):
+        return r['center'],r['sector'],r['hours'],r['n'],r['ppm']
+    assert {profile_key(r) for r in curves if r['product']=='PRF4'} == {
+        profile_key(r) for r in csv.DictReader((base.parent/'hourly.csv').read_text().splitlines())
+        if abs(float(r['hours']))<12}
+    for key, n in [('QLP_SAP',17101), ('TESS-SPOC_SAP',16327)]:
+        fold=[r for r in table('tic274625582/pulse/sap_phase.csv') if r['product']==key]
+        assert {int(r['bin']) for r in fold} == set(range(220)) and sum(int(r['n']) for r in fold)==n
+    print('Verified 12 pulse positions, 804 injections, conjunction profiles and two SAP folds.')
 
 
 def check():
@@ -288,19 +369,10 @@ def check():
         if i>=4:
             assert urlsplit(f'selection{i}.html') in guide.links
     candidate = pages[HTML/'objects/274625582.html']
-    assert {'pixels','eclipse'} <= candidate.ids
+    assert {'positions','pixels','eclipse','phase','timing','survey'} <= candidate.ids
     for section in (guide,pages[HTML/'selection6.html']):
-        assert urlsplit('objects/274625582.html#eclipse') in section.links
-    evidence = 'mceg/evidence/20261225/tic274625582_eclipses.json'
-    assert prov['followup'][evidence] == sha(ROOT/evidence)
-    review = json.loads((ROOT/evidence).read_text())
-    for name in review['web_files']:
-        asset = 'tic274625582/'+name
-        assert urlsplit('../_static/'+asset) in candidate.links
-        assert prov['outputs'][asset]==review['files']['catalogs/'+asset]
-    with pdf.open(STATIC/'tic274625582/tic274625582_eclipses.pdf') as report:
-        assert len(report)==6
-    print('Verified the six selection links, eclipse measurements, pixel maps and six-page report.')
+        assert urlsplit('objects/274625582.html#positions') in section.links
+    pulse_checks(candidate,prov)
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
@@ -345,12 +417,16 @@ def check():
     assert len({r['gaia_dr4_source_id'] for r in objects})==len(rec["objects"])
     assert len(list((HTML/'objects').glob('*.html')))==len(rec["objects"])+1
     combined = table('catalog-all.csv')
-    assert len(combined) == len({r['gaia_dr4_source_id'] for r in combined}) == 75951
-    assert sum(not r['tic_id'] for r in combined) == 18
-    assert sum('6' in r['selection'].split(',') for r in combined)==74620
+    assert len(combined) == len({r['gaia_dr4_source_id'] for r in combined}) == 1994
+    assert all(r['tic_id'] for r in combined)
+    current = {r['gaia_dr4_source_id']:r for r in combined if '6' in r['selection'].split(',')}
+    assert set(current)=={r['gaia_dr4_source_id'] for r in table('selection6/listed.csv')}
+    assert Counter(r['category'] for r in current.values())=={'FP':95,'SLC':3}
+    assert {r['gaia_dr4_source_id'] for r in combined if r['selection']!='6'}=={
+        r['gaia_dr4_source_id'] for r in objects}
     assert {r['tic_id'] for r in combined if r['category']=='SLC'}=={'52869343','63082902','274625582'}
     assert {HTML/urlsplit(r['page']).path for r in combined} <= pages.keys()
-    print('Verified 75,951 distinct catalog rows and three SLCs.')
+    print('Verified 1,994 distinct catalog rows and three SLCs.')
     assert [r['category'] for r in objects]==['SLB']*2+['SLC']*2+['Hold']*2+['Variable']*20+['FP']*(len(objects)-26)
     assert 'value="SLC"' in home.read_text()
     index={r['tic_id']:r for r in rec['objects']}
