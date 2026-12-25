@@ -584,3 +584,15 @@ For TIC 178968052, all five comparison stars brighten during the Sector 108
 event. The sensitivity to background subtraction and the changing location
 favor a shared systematic. The source of any residual flux remains open.
 Neither review changes a survey disposition or an adopted joint fit.
+
+## Selection 6 · OpenOrbit and TESS, December 2026
+
+The [frozen results](../catalogs/selection6/README.md) and
+[exploratory evidence](evidence/20261223/selection6/README.md) cover
+74,620 distinct Gaia DR4 sources. The four references are recovered.
+No additional SLB is adopted. The [public contract](contracts/selection6.yaml)
+records checks available from this checkout. The [original review](evidence/20261223/selection6/full/verification.json)
+records the full local scope. Physical identification remains open. The scoped
+[inventory](evidence/20261223/selection6/models.yaml) and
+[tracking record](evidence/20261223/selection6/tracking.yaml) preserve
+the existing manuscript model scope.

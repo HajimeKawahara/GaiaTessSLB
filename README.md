@@ -6,6 +6,11 @@
 
 [Gaia DR4-TESS pulse catalog is here!](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
 
+[Selection 6](catalogs/selection6/README.md) is a separate exploratory review
+of OpenOrbit v2.4 and TESS. The [English summary](mceg/evidence/20261223/selection6/README.md)
+links the coverage table, candidate decisions and verification records.
+No additional SLB is adopted.
+
 Code and retained inputs for reproducing the WD-MS self-lensing binaries SLB6/SLB5 analyses in [Kawahara et al. arXiv:2612.16695](https://arxiv.org/abs/2612.16695).
 SLB6 is TIC 382044802; SLB5 is TIC 272090787.
 Analysis decisions, dated results, validation receipts and limitations belong

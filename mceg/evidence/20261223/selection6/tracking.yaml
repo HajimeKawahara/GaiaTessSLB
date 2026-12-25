@@ -1,0 +1,11 @@
+format: mceg-tracking-v1
+milestone: OpenOrbit 2.4 and TESS · Selection 6 starting 2026-12-23 UTC
+adoption_roots:
+- mceg/evidence/20261223/selection6/adoptions
+models:
+  selection6_openorbit:
+    state: incomplete
+    reason: The signal checks share TESS exposures. The physical identity remains open. The archived cutoff excludes
+      unfinished image and orbit follow-up of the wider set and further gap data.
+    next_review: Review new independently localized events and the competing orbit and variability models before
+      any physical adoption. Reassess coverage when additional TESS sectors become available.

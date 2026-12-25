@@ -1,0 +1,7 @@
+# Preserve the source bytes referenced by the Selection 6 inventory.
+selection6/** -text
+selection6_sources.py -text
+selection6_release.py text eol=lf
+
+# The archived source hash includes its last empty line.
+selection6/extra.py whitespace=-blank-at-eof
