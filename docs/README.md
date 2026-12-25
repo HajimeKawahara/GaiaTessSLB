@@ -26,9 +26,11 @@ measurements on shared rows. The Selection 6 filter displays that search's
 own measurements. The two Selection 6 downloads are `selection6/listed.csv`
 for 98 targets and `selection6/fp.csv` for 114 triggers.
 
-The [TIC 274625582 page](../catalogs/tic274625582/pulse/README.md) opens
-with the twelve pulse positions and includes the predicted eclipse,
-two SAP folds and an English note. See the
+The [TIC 274625582 page](../catalogs/tic274625582/joint/README.md) opens
+with the 26 December joint fit, a [two-page English note](../catalogs/tic274625582/joint/tic274625582_joint.pdf)
+and a timing distribution. Its 11 primary windows exclude Sector 20.
+The original twelve pulse positions, eclipse checks, SAP folds and
+[earlier note](../catalogs/tic274625582/pulse/README.md) remain available. See the
 [position record](../mceg/evidence/20261225/tic274625582_pulse.json)
 and the separate [earlier timing tests](../mceg/evidence/20261225/tic274625582_eclipses.json).
 
@@ -40,7 +42,7 @@ coverage remains available separately in the downloads. The
 [v0.5.1 build](../mceg/evidence/20261225/pulse_catalog_site_v0.5.1.json)
 in GaiaTessSLB v1.1.1 records the earlier, full-cohort presentation.
 
-TIC 274625582 is a provisional SLC in this site edition. Its 40.755636 d period and 318 ppm amplitude refer to the TESS-selected central crossing model. The archived priority decision and the four historical controls are preserved in the input release.
+TIC 274625582 is a provisional SLC in this site edition. The combined and Selection 6 tables use joint medians. The survey panels retain the TESS-selected central crossing at 40.755636 d and +318 ± 58 ppm. The catalog version dates the underlying survey snapshot. The candidate page and its provenance record date the follow-up separately. The archived priority decision and the four historical controls are preserved in the input release.
 
 Sphinx checks archived hashes before generating English downloads. The site uses the English event captions from the original tables and additional English notes keyed by the first 16 hexadecimal digits of each source text's SHA-256 digest. The report translator replaces the text on 48 PDF pages and retains the measurements and page order. English model trees also occupy the old alternate-language URLs so an in-place upload serves English to existing bookmarks.
 

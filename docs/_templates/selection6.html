@@ -10,10 +10,10 @@
 <h2 id="candidates">One new self-lensing candidate</h2>
 <p>We identified <a href="objects/274625582.html">TIC 274625582</a> as a provisional <span class="badge SLC">SLC</span>. This target has a Gaia DR4 NSS orbit and was outside the earlier search lists. We also recovered <a href="slb56.html">SLB5 and SLB6</a> and <a href="selection5.html#candidates">both Selection 5 candidates</a>. No new binary was confirmed.</p>
 <div class="scroll"><table>
-<thead><tr><th>TIC</th><th>Period (d)</th><th>Amplitude (ppm)</th><th>WD mass (M☉)</th><th>Primary windows</th><th>Analysis</th></tr></thead>
-<tbody><tr><td><a class="tic" href="objects/274625582.html">274625582</a></td><td>{{lead.period}}</td><td>+318 ± 58</td><td>0.600</td><td>12</td><td><a href="_static/tic274625582/pulse/tic274625582_en.pdf">Analysis note (PDF)</a></td></tr></tbody>
+<thead><tr><th>TIC</th><th>Period (d)</th><th>10-min peak (ppm)</th><th>WD mass (M☉)</th><th>Primary windows</th><th>Analysis</th></tr></thead>
+<tbody><tr><td><a class="tic" href="objects/274625582.html">274625582</a></td><td>{{num(joint.catalog.period_days,5)}}</td><td>+{{joint.peak}}</td><td>{{num(joint.catalog.wd_mass_msun,3)}}</td><td>{{joint.primary_windows}}</td><td><a href="objects/274625582.html#joint-fit">Joint fit</a> · <a href="_static/tic274625582/joint/tic274625582_joint.pdf">PDF</a></td></tr></tbody>
 </table></div>
-<p class="caption">The period and amplitude use the TESS-selected timing. The mass assumes a central crossing by a dark white dwarf. A star 11.15″ north complicates localization.</p>
+<p class="caption">Medians from the joint TESS and Gaia fit assuming a white dwarf crossing. Several pulse times remain possible. A star 11.15″ north complicates localization.</p>
 <h2>Search coverage</h2>
 <p>We selected 74,620 targets from OpenOrbit v2.4. Of these, 46,034 were new and 28,586 appeared in earlier searches. The 9,920 sources without an NSS match are a subset of the new targets.</p>
 <div class="scroll"><table>
@@ -28,7 +28,7 @@
   <div class="six-story">
 
     <h2 id="timing"><a href="objects/274625582.html">TIC 274625582</a></h2>
-    <p>A {{lead.period}} d period selected using TESS gives positive amplitudes in all 12 measured windows. The best Gaia-only orbit gives five positives in ten. The signal depends on the timing model.</p>
+    <p>In the original survey, a {{lead.period}} d period selected using TESS gives positive amplitudes in all 12 measured windows. The best Gaia-only orbit gives five positives in ten. The signal depends on the timing model.</p>
     <table aria-label="Timing choices for TIC 274625582">
       <thead><tr><th scope="col">Timing</th><th scope="col">Positive</th><th scope="col">Amplitude (ppm)</th></tr></thead>
       <tbody>{% for stat in lead.stats %}

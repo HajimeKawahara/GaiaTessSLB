@@ -286,6 +286,43 @@ def check_six(rec, objects, pages, prov):
           f"{len(seen)} archived sources and {len(decisions)} original assessments.")
 
 
+def joint_checks(candidate, prov):
+    name = 'mceg/evidence/20261226/tic274625582/site.json'
+    assert prov['followup'][name] == sha(ROOT/name)
+    note = json.loads((ROOT/name).read_text())
+    assert note['classification']=='SLC' and note['physical_identification']=='incomplete'
+    for path, digest in note['files'].items():
+        assert sha(ROOT/path)==digest, path
+    for file in note['web_files']:
+        asset = 'tic274625582/'+file
+        assert prov['outputs'][asset]==note['files']['catalogs/'+asset]
+        assert urlsplit('../_static/'+asset) in candidate.links
+    folder = STATIC/'tic274625582/joint'
+    with pdf.open(folder/'tic274625582_joint.pdf') as report:
+        assert len(report)==2 and all(not CJK.search(p.get_text()) for p in report)
+        pdf_table = report[1].get_text()
+    d = json.loads((folder/'diagnostics.json').read_text())
+    assert d['max_rhat'] < 1.01 and d['min_ess'] > 400
+    assert d['independent_check']['draws']==d['chains']==24
+    assert d['primary_windows']==11 and d['secondary_windows']==6
+    counts = table('tic274625582/joint/timing.csv')
+    assert sum(int(v['draws']) for v in counts) == d['chains']*d['retained']
+    rows = table('tic274625582/joint/parameters.csv')
+    assert len(rows)==34 and all(float(r['p16'])<=float(r['median'])<=float(r['p84']) for r in rows)
+    tic = note['tic_id']
+    assert {'parameters','joint-fit','pulse-time'} <= candidate.ids
+    for name in ('catalog-all.csv','selection6/listed.csv'):
+        row, = [r for r in table(name) if r['tic_id']==tic]
+        assert row['category']=='SLC' and int(row['count'])==d['primary_windows']
+        assert row['star_type']==note['star_type'] and row['gaia_dr4_source_id']==note['source_id']
+        assert all(float(row[k])==v for k,v in d['catalog'].items())
+    for i, (key, places) in {0:('period_days',5), 14:('wd_mass_msun',3), 23:('height_ppm',0)}.items():
+        value = format(d['catalog'][key],f'.{places}f')
+        assert value == rows[i]['median'] and value in pdf_table
+        for page in ('index.html','selection6.html','objects/274625582.html'):
+            assert value in (HTML/page).read_text(),(page,value)
+
+
 def pulse_checks(candidate, prov):
     base = ROOT/'catalogs/tic274625582/pulse'
     for kind in ['eclipses','pulse']:
@@ -373,6 +410,7 @@ def check():
     for section in (guide,pages[HTML/'selection6.html']):
         assert urlsplit('objects/274625582.html#positions') in section.links
     pulse_checks(candidate,prov)
+    joint_checks(candidate,prov)
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links

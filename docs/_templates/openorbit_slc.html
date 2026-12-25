@@ -8,28 +8,51 @@
 <span>G = 10.41 &nbsp;·&nbsp; T = {{num(pulse.tmag,2)}}</span><a href="../selection6.html">Selection 6 →</a>
 </div>
 <article class="slc-note">
-<p class="slc-lead">TESS recorded a brightening in all 12 windows selected at a period of 40.76 days. The pulse could come from gravitational lensing by a white dwarf. Its source is still uncertain.</p>
+{% set data = '../_static/tic274625582/joint/' %}
+{% macro estimate(label, key) -%}
+{% set q=joint.by_name[key] %}
+<div><dt>{{label}} ({{q.unit}})</dt><dd>{{q.median}}<span>{{q.p16}} – {{q.p84}}</span></dd></div>
+{%- endmacro %}
+<p class="slc-lead">TESS shows a possible brightening every 40.75 days. A white dwarf crossing the star could produce it, but the observations allow several pulse times and leave the source of the light uncertain.</p>
 <dl class="slc-estimates">
-<div><dt>Orbital period (d)</dt><dd>{{lead.period}}<span>TESS-selected</span></dd></div>
-<div><dt>Pulse peak (ppm)</dt><dd>+318<span>± 58</span></dd></div>
-<div><dt>WD mass (M☉)</dt><dd>0.600<span>Central crossing</span></dd></div>
-<div><dt>Duration (h)</dt><dd>6.87<span>Model prediction</span></dd></div>
+{{ estimate('Orbital period','Orbital period, P') }}
+{{ estimate('10-min peak','Net primary brightening') }}
+{{ estimate('WD mass','White dwarf mass, M2') }}
+{{ estimate('WD radius','White dwarf radius, R2') }}
 </dl>
-<p class="fine">The central crossing model predicts a 329 ppm peak for a dark white dwarf passing in front of a star of 0.968 M☉ and 1.282 R☉. The mass depends on this geometry.</p>
+<p class="fine">Medians and 16th–84th percentiles from the <time datetime="2026-12-26">26 December 2026</time> joint fit. The model assumes a hydrogen-atmosphere white dwarf (DA) that crosses the stellar disc. The cooling tracks set the white dwarf radius.</p>
 <div class="buttons">
-<a class="primary" href="{{files}}tic274625582_en.pdf">Analysis note (PDF, 3 pages)</a>
-<a class="button" href="{{files}}positions.csv">Pulse positions (CSV)</a>
+<a class="primary" href="{{data}}tic274625582_joint.pdf">Joint analysis (PDF, 2 pages)</a>
+<a class="button" href="#parameters">All {{joint.parameters|length}} parameters</a>
 <a class="button" href="../index.html?type=SLC">Compare candidates</a>
 </div>
 <div class="slc-links">
-<a href="#positions">Pulse positions</a><a href="#eclipse">Pulse and secondary eclipse</a>
-<a href="#phase">Orbital phase · SAP</a><a href="#timing">Timing and Gaia orbit</a><a href="#survey">Survey data</a>
+<a href="#joint-fit">Joint fit</a><a href="#pulse-time">Pulse timing</a><a href="#positions">Pulse positions</a>
+<a href="#eclipse">Eclipse check</a><a href="#phase">Orbital phase · SAP</a><a href="#survey">Survey data</a>
 </div>
+
+<h2 id="joint-fit">The pulse and the secondary eclipse</h2>
+<p>One orbit links the TESS light curves to Gaia’s measurements of position and radial velocity. At primary conjunction, lensing adds more light than the white dwarf blocks. The model predicts a net peak of <strong>+{{joint.peak}} ppm</strong> in a 10-minute exposure. Half an orbit later, the predicted eclipse depth is {{joint.eclipse.median}} ppm ({{joint.eclipse.p16}}–{{joint.eclipse.p84}} ppm). <strong>TESS shows no secure secondary eclipse.</strong></p>
+<figure>
+<a class="slc-plot" href="{{data}}fit.png" title="Open full-size plot"><img src="{{data}}fit.png" width="2100" height="885" alt="TESS pulse and eclipse, Gaia along-scan positions and radial velocities with joint model predictions and residuals"></a>
+<figcaption><b>Fig. 1</b> Black points average 20 minutes of TESS data after we remove the fitted quadratic baselines. A representative orbit sets the fold and residuals. Blue curves and bands show medians and 68% and 95% intervals. Each model curve is centred on its own conjunction, so the bands show uncertainty in shape and amplitude. Open circles mark the predicted orbital motion at Gaia transits. The inset shows one orientation of the photocentre orbit.</figcaption>
+</figure>
+<div class="slc-data">
+<p><strong>TESS</strong> contributes 2,385 measurements in 11 primary windows and 1,519 in six secondary windows. We fit the pixel response function and a background plane to each image. Sector 20 lacks enough baseline for this fit. The <a href="#survey">survey measurement</a> used 12 primary windows and fixed the timing.</p>
+<p><strong>Gaia DR4</strong> contributes 645 along-scan measurements in 73 transits and 29 radial velocities. We allow both signs of cos <i>i</i>. We use the individual Gaia observations without adding the catalog orbit as a separate constraint.</p>
+</div>
+<h2 id="pulse-time">How well do we know the pulse time?</h2>
+<p>At cycle 47, the survey predicted a pulse at BTJD {{num(joint.ref_tess_btjd,5)}}. The joint fit puts {{num(100*joint.within_3p6h,1)}}% of its draws within 3.6 hours of that time. A second group extends to the early edge of the fitted interval. The relative weights depend on the ±0.6-day timing range. They cannot tell us how likely the system is to be a self-lensing binary.</p>
+<figure>
+<a class="slc-plot" href="{{data}}timing.png"><img loading="lazy" src="{{data}}timing.png" width="1500" height="382" alt="Distribution of pulse times with a peak about two hours after the survey prediction and a group over ten hours earlier"></a>
+<figcaption><b>Fig. 2</b> Each bar covers 15 minutes. The dashed line marks the original survey prediction. BTJD is BJD (TDB) minus 2,457,000. <a href="{{data}}timing.csv">Draw counts (CSV)</a></figcaption>
+</figure>
 <h2 id="positions"><span id="pixels"></span>Where do the pulses come from?</h2>
 <p>For <strong>{{pulse.inside}} of {{pulse.rows|length}} pulses</strong>, the measured offset is within the 95th percentile of the offsets from artificial pulses in the same sector. Sectors 26 and 57 fall outside this range. The fit reaches the image boundary in Sector 57.</p>
+<p class="fine">The following position and aperture checks use the original survey timing and the same TESS exposures. <a href="{{files}}tic274625582_en.pdf">Position analysis (PDF, 3 pages)</a> · <a href="{{files}}positions.csv">Pulse positions (CSV)</a></p>
 <figure>
 {{ plot('274625582-field','2MASS J field, twelve pulse positions and the scatter of 804 artificial pulses, with a close view of the central 70 arcseconds',true) }}
-<figcaption><b>Fig. 1</b> North is up and east is right. The bar spans one TESS pixel (21″). Outlined triangles show the pulse positions relative to the star outside the pulse. Small dots show 67 artificial pulses per sector. The right panel enlarges the dashed square. <a href="{{pulse.url}}">2MASS J image (FITS)</a></figcaption>
+<figcaption><b>Fig. 3</b> North is up and east is right. The bar spans one TESS pixel (21″). Outlined triangles show the pulse positions relative to the star outside the pulse. Small dots show 67 artificial pulses per sector. The right panel enlarges the dashed square. <a href="{{pulse.url}}">2MASS J image (FITS)</a></figcaption>
 </figure>
 <p>The offsets in Sectors 23, 57 and 84 point toward a bright star near the edge of the image. Omitting these three sectors leaves a fitted peak of <strong>+{{pulse.reduced}} ± {{pulse.error}} ppm</strong> at the same timing. The images cannot cleanly separate the target from its two closest neighbors at 8.33″ and 11.15″.</p>
 <details class="slc-expand">
@@ -48,23 +71,34 @@
 {% endfor %}</tbody></table></div>
 <p class="fine">We fit the reference star within 2.5 pixels of its catalog position. We searched the full 9 × 9 stamp for each brightening and each injected 318 ppm pulse. Supplementary tests reproduce gaps in the image sequence. Bold offsets exceed the sector’s 95th percentile. This test measures positional scatter, not the probability of a false detection.</p>
 </details>
-<h2 id="eclipse">The pulse and the secondary eclipse</h2>
-<p>The orbit predicts a secondary eclipse 20.39 days after the pulse, at phase 0.50037. <strong>No eclipse is detected</strong> at that time (−9 ± 62 ppm in the pixel fit).</p>
+<h2 id="eclipse">Eclipse check at the survey timing</h2>
+<p>The original survey orbit places the secondary eclipse 20.39 days after the pulse, at phase 0.50037. <strong>No eclipse is detected</strong> at that time (−9 ± 62 ppm in the pixel fit).</p>
 <figure>
 {{ plot('conjunctions','Folded light curves centered on the pulse and predicted eclipse using TESS pixels, QLP SAP and TESS-SPOC SAP') }}
-<figcaption><b>Fig. 2</b> Shading marks the predicted windows. Pale points show hourly means for each sector after local baseline removal. Dark points give their mean and standard error. The pixel response function (PRF) fit and the two simple aperture photometry (SAP) products share exposures. Coverage cuts leave different numbers of sectors. <a href="{{files}}profiles.csv">Hourly light curves (CSV)</a></figcaption>
+<figcaption><b>Fig. 4</b> Shading marks the predicted windows. Pale points show hourly means for each sector after local baseline removal. Dark points give their mean and standard error. The pixel response function (PRF) fit and the two simple aperture photometry (SAP) products share exposures. Coverage cuts leave different numbers of sectors. <a href="{{files}}profiles.csv">Hourly light curves (CSV)</a></figcaption>
 </figure>
 <h2 id="phase">Simple aperture photometry over the full orbit</h2>
 <figure>
 {{ plot('sap_phase','QLP and TESS-SPOC simple aperture photometry from 17 sectors folded into 220 bins with phase zero at the pulse') }}
-<figcaption><b>Fig. 3</b> Each panel shows 220 phase bins across 17 sectors after removing a linear trend in each sector. Phase zero is the pulse at BTJD 835.67467. <a href="{{files}}sap_phase.csv">Phase means and sample counts (CSV)</a></figcaption>
+<figcaption><b>Fig. 5</b> Each panel shows 220 phase bins across 17 sectors after removing a linear trend in each sector. Phase zero is the pulse at BTJD 835.67467. <a href="{{files}}sap_phase.csv">Phase means and sample counts (CSV)</a></figcaption>
 </figure>
 <h2 id="timing">Timing and the Gaia orbit</h2>
 <p>The best Gaia-only orbit misses the brightening. Fixing the central crossing at the TESS-selected timing increases Gaia χ² by 5.64. Gaia measures a velocity semi-amplitude near 27.5 km/s.</p>
 <figure>
 <a class="slc-plot" href="../_static/selection6/orbit.png"><img loading="lazy" src="../_static/selection6/orbit.png" alt="Gaia radial velocities and constraints on the orbital period and pulse times"></a>
-<figcaption><b>Fig. 4</b> The OpenOrbit period is 40.750360 d. The pulse profiles above use the 40.755636 d period selected with TESS.</figcaption>
+<figcaption><b>Fig. 6</b> The OpenOrbit period is 40.750360 d. The survey profiles in Figs. 4 and 5 use the 40.755636 d period selected with TESS.</figcaption>
 </figure>
+<h2 id="parameters">Joint parameter estimates</h2>
+<p>Table 1 gives marginal posterior percentiles. The peak and eclipse depth use 10-minute exposures centred on each conjunction. A positive model depth follows from the assumed white dwarf spectrum and orbit. The earlier <a href="#eclipse">signed flux check</a> allows zero.</p>
+<div class="buttons">
+<a class="button" href="{{data}}parameters.csv" download>Download Table 1 (CSV)</a>
+<a class="button" href="{{data}}diagnostics.json">Sampling checks (JSON)</a>
+<a class="button" href="https://github.com/HajimeKawahara/GaiaTessSLB/tree/main/catalogs/tic274625582/joint">Data and methods</a>
+</div>
+{% with note=joint %}
+{% include 'slc_parameters.html' %}
+{% endwith %}
+<p class="fine">{{joint.chains}} Metropolis chains retained {{'{:,}'.format(joint.retained)}} draws each. The largest rank R̂ was {{num(joint.max_rhat,4)}}. The smallest bulk or tail effective sample size was {{'{:,}'.format(joint.min_ess|int)}}. These checks apply to the local crossing model.</p>
 </article>
 <details id="survey" class="slc-more">
 <summary>Survey photometry and additional diagnostics</summary>
@@ -73,7 +107,7 @@
 <tbody>{% for r in lead.stats %}<tr><td>{{r.label}}</td><td>{{r.positive}} / {{r.count}}</td><td>{{r.ppm}} ± {{r.error}}</td></tr>{% endfor %}</tbody>
 </table></div>
 <a class="slc-plot" href="../_static/selection6/pulse.png"><img loading="lazy" src="../_static/selection6/pulse.png" alt="TESS pulses with all data and with timing predicted from other seasons"></a>
-<p class="fine">The upper curve uses all 12 visits to choose the timing. In the lower curve, the other two seasons predict the timing for each season. The original selection used the same exposures. The 12-window peak fit and the local profiles in Fig. 2 have different coverage requirements.</p>
+<p class="fine">The upper curve uses all 12 visits to choose the timing. In the lower curve, the other two seasons predict the timing for each season. The original selection used the same exposures. The 12-window peak fit and the local profiles in Fig. 4 have different coverage requirements.</p>
 <div class="buttons"><a class="button" href="../_static/selection6/lead_orbit_visits.csv">Pulse measurements (CSV)</a>
 <a class="button" href="../selection6.html?tic=274625582#sources">Survey record</a>
 <a class="button" href="https://github.com/HajimeKawahara/GaiaTessSLB/tree/main/catalogs/tic274625582/pulse">Data and methods</a></div>
