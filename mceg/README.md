@@ -390,6 +390,40 @@ residuals. It and the background-affected single event TIC 364539931 remain
 low-priority unresolved cases, not promoted candidates. The full search and
 most trigger vetting remain in progress.
 
+## Single-event reviews and Selection 3 completion (2026-12-12)
+
+The [Selections 1 and 2 review](evidence/20261212/selection12_single_review.json)
+covers 3,310 archived triggers. The [review table and guide](../catalogs/selection12_singles/guide.md)
+retain the original batch labels. The manuscript moves 177 WD triggers
+from batch S2 into Selection 1. This accounts for the two different
+breakdowns of the same 3,310 events.
+
+For Selection 3 the [launch](evidence/20261212/selection3_search_launch.json),
+[execution receipt](evidence/20261212/selection3_execution_finish.json)
+and [completion record](evidence/20261212/selection3_search_complete.json)
+account for 2,122 new sources. Of these, 2,089 have usable photometry in
+17,270 target–sector pairs. The other 33 are coverage gaps. Paths in the
+execution receipt are relative to the repository. This interim record
+had one pending target. Use the [final progress](../results/selection3_search_20261212/completion/progress.json)
+for counts. The [first](../results/selection3_search_20261212/runtime_revision_001/transition.json)
+and [second](../results/selection3_search_20261212/runtime_revision_002/transition.json)
+runtime updates account for the [final source hashes](../results/selection3_search_20261212/completion/run_manifest.json).
+Publication flags refer to the time of execution. The full runtime
+archive remains local.
+
+The [first review](evidence/20261212/selection3_search_review_001.json)
+and [second review](evidence/20261212/selection3_search_review_002.json)
+precede the [final high-priority single-event review](evidence/20261212/selection3_search_review_003.json).
+The [137 events on 101 stars](../catalogs/selection3_singles/guide.md)
+include 103 FPs, 33 likely FPs and one unresolved brightening on TIC 396367534.
+Lower-priority and periodic triggers remain outside this single-event table.
+No additional robust SLB was identified in these reviews.
+
+The [light-curve review](evidence/20261212/lc_lookalikes.json) selects
+[123 pulse-like FPs on 118 stars](../catalogs/lc_lookalikes/guide.md)
+from the three batches. The review receipts cover the original local
+archive, including large figures and duplicates omitted here.
+
 ## Gaia DR4 – TESS pulse search catalog (2026-12-13)
 
 The [v0.1.0 snapshot](evidence/20261213/pulse_catalog.json) records

@@ -23,6 +23,19 @@ SLB candidates; 203 sources without usable photometry and 16 failed sectors
 remain missing data. The [final vetting record](../../mceg/evidence/20261210/parent_search_vetting_007.json)
 describes the review scope.
 
+## Single-event reviews for Selections 1–3
+
+The [Selection 1 and 2 guide](../../catalogs/selection12_singles/guide.md)
+explains how the batch IDs map to the manuscript channels. The
+[Selection 3 search](selection3.md) links the nearly edge-on parent
+to its [high-priority singles](../../catalogs/selection3_singles/guide.md).
+The [pulse-like false positives](../../catalogs/lc_lookalikes/guide.md)
+are a subset of these reviews. Use `event_id` for joins across tables.
+
+Run `python -m scripts.search.check_single_reviews` from the repository root
+to check the receipts, dispositions, event links and channel counts offline.
+Rebuilding the observations and full atlases requires the original caches.
+
 ## Final parent batch and rerun commands
 
 `complete_parent` freezes and searches all **10,568** previously unassessed

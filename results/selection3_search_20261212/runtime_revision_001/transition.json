@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-12T06:12:59.111642+00:00",
+  "reason": "Classify empty strict-quality TESScut masks as terminal missing-data coverage gaps.",
+  "previous_manifest_sha256": "90a6d8f484c3037c49d7ad8e259c432e1c5915cc0b0084269d0fb8c2fd486325",
+  "patch_sha256": "f90e363665b64db255a26e7eff2b41a81f6507f3262a025f1b247bf789beb540",
+  "validation_sha256": "2f5a3aa6692b396e69f2467809323419fa90db089ae8813bce547eaf6bd1518c",
+  "compatibility": "Unchanged selection, orbit samples, quality mask, photometry, and detector. Successful control arrays and metadata are bitwise identical. Successful checkpoints remain valid; old empty-data errors retry once to receive the explicit terminal reason.",
+  "original_sha256": {
+    "ffi_remaining.py": "f81c110eb27d72568dc517ab40f078ca0087c80c0795fad75cf2bb7781063c48",
+    "search_compact.py": "eebbad784cf1d2ba36707ba65fbe9633b018da20cc36d769f656b1bcebc768d9"
+  },
+  "patched_sha256": {
+    "ffi_remaining.py": "0a4d1f90282010a1e22f15dfe79990a4f10aa11cde222262adcc12901e4eb5c3",
+    "search_compact.py": "8fd4cd1fce1d688fcb3e8470a93a84cd35088441c0d096573346f78d502cb868"
+  }
+}

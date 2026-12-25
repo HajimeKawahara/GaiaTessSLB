@@ -28,3 +28,11 @@
 /slc6/*.py text eol=lf
 /joint_slb/*.py text eol=lf
 /scripts/fitting/run_slb6_secondary.py text eol=lf
+
+# Preserve byte-for-byte review tables from the December 12 receipts.
+/catalogs/selection12_singles/*.csv -text whitespace=cr-at-eol
+/catalogs/selection3_singles/*.csv -text whitespace=cr-at-eol
+/catalogs/lc_lookalikes/*.csv -text whitespace=cr-at-eol
+/scripts/search/selection12_single_*.csv -text whitespace=cr-at-eol
+/scripts/search/selection3_single_decisions.csv -text whitespace=cr-at-eol
+/scripts/search/lc_lookalikes_review.csv -text whitespace=cr-at-eol
