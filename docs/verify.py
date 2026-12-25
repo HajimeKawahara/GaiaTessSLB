@@ -9,6 +9,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import numpy as np
+import pymupdf as pdf
+
+from english_reports import CJK
+from english_viewers import english_viewer
 
 from snapshot import EVIDENCE, FIVE, FP_REVIEW, MOTION, PRIOR_FP, RECORD, REVIEW, SIX, display_file, load_catalog
 
@@ -177,14 +181,37 @@ def check_six(rec, objects, pages, prov):
     assert {'sources', 'downloads', 'timing', 'highlights', 'six-browser'} <= pages[home].ids
     assert urlsplit('https://doi.org/' + record['software_doi']) in links
     for name, digest in record['catalog_sha256'].items():
-        assert sha(folder / name) == digest == sha(SIX / name), name
-        assert prov['outputs']['selection6/' + name] == digest
+        assert digest == sha(SIX / name), name
+        assert prov['outputs']['selection6/' + name] == sha(folder / name)
+        if name.endswith('.pdf'):
+            with pdf.open(folder / name) as report:
+                assert len(report) == record['pdf_pages'][name]
+                assert not any(CJK.search(p.get_text()) for p in report), name
+        elif name.endswith(('.csv','.gz')):
+            opener = gzip.open if name.endswith('.gz') else open
+            with opener(folder / name, 'rt', encoding='utf-8') as f:
+                assert not CJK.search(f.read()), name
+            translated = name.endswith(('dispositions.csv', 'highlights.csv', 'final_candidates.csv', 'nss_status.csv.gz'))
+            if translated:
+                with opener(SIX/name, 'rt', encoding='utf-8') as source, opener(folder/name, 'rt', encoding='utf-8') as out:
+                    for before, after in zip(csv.DictReader(source), csv.DictReader(out), strict=True):
+                        for k, v in before.items():
+                            if k.endswith('_ja') or k in ('wide_reasons', 'label'):
+                                continue
+                            if k == 'assessment' and before['tic_id'] == '274625582':
+                                assert after[k] == 'SLC'
+                            else:
+                                assert v == after[k], (name,k)
+            else:
+                assert sha(folder/name) == digest
+        else:
+            assert sha(folder/name) == digest
         assert any(link.path == '_static/selection6/' + name for link in links), name
     for file in ['selection6.css', 'selection6.js', 'filter.js']:
         assert sha(STATIC / file) == sha(DOC / '_static' / file)
     index = folder / 'sources.js'
     script = '_static/selection6/sources.js'
-    assert {p for p, page in pages.items() if any(k.path == script for k in page.links)} == {home}
+    assert {p for p, page in pages.items() if any(k.path == script for k in page.links)} == {home, HTML/'index.html'}
     assert urlsplit(script + '?v=' + sha(index)[:12]) in links
     assert prov['outputs']['selection6/sources.js'] == sha(index)
     content = index.read_text(encoding='utf-8')
@@ -218,7 +245,7 @@ def check_six(rec, objects, pages, prov):
     for r in decisions:
         d = reviews[r['source_id']]
         assert (d['reason'], d['code'], d['wide'], d['period'], d['flags']) == (
-            r['reason_ja'], r['assessment'], r['wide_status'], r['period_days'], r['flag_bits'])
+            r['reason_en'], r['assessment'], r['wide_status'], r['period_days'], r['flag_bits'])
     controls = {k for k, v in reviews.items() if v['code'] == 'reference'}
     assert controls == {sid for sid, r in illustrated.items() if r['category'] in {'SLB', 'SLC'}}
     highlights = table('selection6/highlights.csv')
@@ -252,19 +279,23 @@ def check():
         assert urlsplit(topic) in pages[home].links, topic
     highlights=[link.path for link in pages[home].links]
     start=highlights.index('slb56.html')
-    assert highlights[start:start+8]==['slb56.html','kepler.html','objects/52869343.html',
-                                       'objects/63082902.html','selection4.html','selection5.html','selection6.html','sector105.html']
+    assert highlights[start:start+9]==['slb56.html','kepler.html','objects/52869343.html',
+                                       'objects/63082902.html','objects/274625582.html','selection4.html','selection5.html','selection6.html','sector105.html']
     assert urlsplit(rec['paper']) in pages[binaries].links
     assert urlsplit(rec['paper']) not in pages[home].links
     assert urlsplit('https://github.com/HajimeKawahara/mceg') in pages[binaries].links
     assert '_images/period-mass.png' in pages[kepler].images
     assert urlsplit('selection.html') in pages[home].links
-    for lang in ('en', 'ja'):
+    for lang in ('en',):
         for name in ('nuts-model-tree.pdf', 'slb5-model-tree.html', 'slb6-model-tree.html'):
             asset=Path('_static/model-trees')/lang/name
             assert urlsplit(asset.as_posix()) in pages[binaries].links, asset
             assert urlsplit(asset.as_posix()) not in pages[home].links, asset
-            assert sha(HTML/asset)==sha(DOC/asset), asset
+            data = (DOC/asset).read_bytes()
+            if asset.suffix == '.html':
+                data = english_viewer(data.decode()).encode()
+            assert (HTML/asset).read_bytes() == data
+            assert (STATIC/'model-trees/ja'/name).read_bytes() == data
             if asset.suffix=='.html':
                 assert f'<html lang="{lang}">' in (HTML/asset).read_text(), asset
     assert prov['date']==rec['date'] and 'v'+prov['release'] in home.read_text()
@@ -292,7 +323,14 @@ def check():
     objects=table('catalog.csv')
     assert len(objects)==len({r['tic_id'] for r in objects})==len(rec["objects"])
     assert len({r['gaia_dr4_source_id'] for r in objects})==len(rec["objects"])
-    assert len(list((HTML/'objects').glob('*.html')))==len(rec["objects"])
+    assert len(list((HTML/'objects').glob('*.html')))==len(rec["objects"])+1
+    combined = table('catalog-all.csv')
+    assert len(combined) == len({r['gaia_dr4_source_id'] for r in combined}) == 75951
+    assert sum(not r['tic_id'] for r in combined) == 18
+    assert sum('6' in r['selection'].split(',') for r in combined)==74620
+    assert {r['tic_id'] for r in combined if r['category']=='SLC'}=={'52869343','63082902','274625582'}
+    assert {HTML/urlsplit(r['page']).path for r in combined} <= pages.keys()
+    print('Verified 75,951 distinct catalog rows and three SLCs.')
     assert [r['category'] for r in objects]==['SLB']*2+['SLC']*2+['Hold']*2+['Variable']*20+['FP']*(len(objects)-26)
     assert 'value="SLC"' in home.read_text()
     index={r['tic_id']:r for r in rec['objects']}
@@ -411,7 +449,7 @@ def check():
             assert r['evidence']==e['evidence']
     print(f'Verified {len(objects)} targets, {len(events)} FP events, {len(moves)} additional tracks and 41 Sector 105 targets.')
     print(f'Verified {len(broader)} Selection 4 FP explanations, 10 heartbeat candidates and one hold.')
-    print('Verified the SLB5 and SLB6 page, paper link, MCEG link and six bilingual model resources.')
+    print('Verified the SLB5 and SLB6 page, paper link, MCEG link and three English model resources.')
     print('Internal references checked',sum(len(p.links) for p in pages.values()))
 
 

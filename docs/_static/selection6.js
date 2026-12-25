@@ -51,7 +51,7 @@
     detail.append(element('p', info.join('   /   '), 'caption'))
     if (d) {
       const note = element('p', d.reason)
-      note.lang = 'ja'
+      note.lang = 'en'
       detail.append(note)
     } else {
       detail.append(element('p', sectors
@@ -60,6 +60,7 @@
     }
     const actions = element('div', '', 'six-links')
     actions.append(link('selection6.html?gaia=' + id + '#sources', 'Link to source'))
+    if (d?.code === 'SLC') actions.append(link('objects/' + tic + '.html', 'Candidate page'))
     if (illustrated) actions.append(link('objects/' + tic + '.html', 'Selection ' + prior + ' plots'))
     if (missing) actions.append(link('_static/selection6/nss_status.csv.gz', 'No-NSS table'))
     for (const ref of d?.figures || []) {
@@ -171,7 +172,7 @@
   function exportRows() {
     const quote = cell => '"' + String(cell ?? '').replaceAll('"', '""') + '"'
     const lines = ['source_id,tic_id,sample,previous_selection,catalog_selection,total_sectors,' +
-                   'no_nss_solution,illustrated,assessment,review,wide_status,period_days,flag_bits,reason_ja']
+                   'no_nss_solution,illustrated,assessment,review,wide_status,period_days,flag_bits,reason_en']
     for (const r of matches) {
       const d = reviews[r[0]]
       lines.push([...r, d?.code, d?.label, d?.wide, d?.period, d?.flags, d?.reason].map(quote).join(','))

@@ -3,33 +3,35 @@
 {% macro figure_link(ref) -%}
 <a href="{{files}}{{ref}}">{{figure_labels[ref]}}</a>
 {%- endmacro %}
-<div class="six-intro">
-  <div>
-    <p class="six-eyebrow">OpenOrbit v2.4 &nbsp; / &nbsp; Gaia DR4</p>
-    <p class="six-summary"><strong>{{ '{:,}'.format(counts.new) }} stars</strong> were outside the first five search lists. We recovered {{ search('view=controls','SLB5, SLB6 and the two Selection 5 candidates') }}. <strong>No additional self-lensing binary was confirmed.</strong></p>
-    <div class="buttons">
-      <a class="primary" href="#sources">Search all {{ '{:,}'.format(counts.targets) }} stars</a>
-      <a class="button" href="{{files}}selection6.pdf">Summary PDF · 日本語</a>
-      <a href="#downloads">Data files</a>
-    </div>
-  </div>
-  <div class="six-counts">
-    <table aria-label="OpenOrbit sources and TESS coverage">
-      <thead><tr><th scope="col">Sample</th><th scope="col">Sources</th><th scope="col">Usable TESS</th></tr></thead>
-      <tbody>
-      {% for key, query, desc in [('all','','All targets'),('new','prior=new','New targets'),('previously_listed','prior=previous','Earlier targets'),('no_nss_solution','nss=missing','No NSS match')] %}
-      <tr><th scope="row">{{ search(query, desc) if query else desc }}</th><td>{{ '{:,}'.format(groups[key].targets) }}</td><td>{{ '{:,}'.format(groups[key].with_data) }}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    <p class="caption">All 9,920 stars without an NSS match are in the new sample.</p>
-  </div>
+<div class="lede">
+<p><strong>74,620 Gaia sources from OpenOrbit v2.4</strong> · 73,567 with searched TESS photometry · 1,053 without usable data</p>
+<div class="buttons">
+<a class="primary" href="index.html?selection=6">Browse 74,620 targets</a>
+<a class="button" href="{{files}}selection6.pdf">Survey report (PDF)</a>
+<a class="button" href="selection.html#selection-6">Selection criteria</a>
 </div>
-
+</div>
+<h2 id="candidates">One new self-lensing candidate</h2>
+<p>We identified <a href="objects/274625582.html">TIC 274625582</a> as a provisional <span class="badge SLC">SLC</span>. This target has a Gaia DR4 NSS orbit and was outside the earlier search lists. We also recovered {{ search('view=controls','SLB5, SLB6 and both Selection 5 candidates') }}. No new binary was confirmed.</p>
+<div class="scroll"><table>
+<thead><tr><th>TIC</th><th>Period (d)</th><th>Amplitude (ppm)</th><th>WD mass (M☉)</th><th>Primary windows</th><th>Analysis</th></tr></thead>
+<tbody><tr><td><a class="tic" href="objects/274625582.html">274625582</a></td><td>{{lead.period}}</td><td>+318 ± 58</td><td>0.600</td><td>12</td><td><a href="{{files}}followup_274625582.pdf">Analysis note (PDF)</a></td></tr></tbody>
+</table></div>
+<p class="caption">The period and amplitude use the TESS-selected timing. The mass assumes a central crossing by a dark white dwarf. A star 11.15″ north complicates localization.</p>
+<h2>Search coverage</h2>
+<p>Of the 74,620 targets, 46,034 were new and 28,586 appeared in earlier searches. The 9,920 sources without an NSS match are a subset of the new targets.</p>
+<div class="scroll"><table>
+<thead><tr><th>Sample</th><th>Gaia sources</th><th>With TESS data</th><th>Without usable data</th><th>Source–sector pairs</th></tr></thead>
+<tbody>{% for key,query,label in [('all','','All targets'),('new','prior=new','New targets'),('previously_listed','prior=previous','Earlier targets'),('no_nss_solution','nss=missing','No NSS match')] %}
+{% set g=groups[key] %}<tr><td>{{ search(query,label) if query else label }}</td>
+{% for n in (g.targets,g.with_data,g.targets-g.with_data,g.total_sectors) %}<td>{{'{:,}'.format(n)}}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<h2>Periodic review</h2>
+<p>We tested the timing of TIC 274625582 against Gaia alone and held out each season in turn. The original search used the same TESS exposures.</p>
 <section class="six-feature" aria-labelledby="timing">
   <div class="six-story">
-    <p class="six-eyebrow">Follow-up priority &nbsp; / &nbsp; NSS orbit</p>
-    <h2 id="timing">{{ search('tic=274625582','TIC 274625582') }}</h2>
+
+    <h2 id="timing"><a href="objects/274625582.html">TIC 274625582</a></h2>
     <p>A {{lead.period}} d period selected using TESS gives positive amplitudes in all 12 measured windows. The best Gaia-only orbit gives five positives in ten. The signal depends on the timing model.</p>
     <table aria-label="Timing choices for TIC 274625582">
       <thead><tr><th scope="col">Timing</th><th scope="col">Positive</th><th scope="col">Amplitude (ppm)</th></tr></thead>
@@ -71,7 +73,7 @@
 </section>
 <section class="six-missing" aria-labelledby="wide">
   <div>
-    <h2 id="wide">Beyond the Gaia NSS tables</h2>
+    <h2 id="wide">Review of targets without NSS matches</h2>
     <p>Of 9,920 targets without a match in the inspected Gaia non-single-star (NSS) tables, 9,795 have usable TESS data. Another 72 have no observed sector and 53 have no usable measurements.</p>
     <p>The wide search flagged {{ search('view=wide','19 of these stars') }}. Only {{ search('tic=56033923','TIC 56033923') }} passed the combined image, amplitude and comparison-star checks. OpenOrbit flag value 17 and the time-shift tests keep it on hold.</p>
     <p>Follow-up is incomplete for {{ search('view=pending','116 triggers with NSS matches') }}. The physical interpretation remains open.</p>
@@ -87,7 +89,7 @@
 </section>
 
 <section id="sources" aria-labelledby="source-heading">
-  <h2 id="source-heading">Look up a source</h2>
+  <h2 id="source-heading">Individual assessments</h2>
   <p class="caption">Search all 74,620 sources by TIC or Gaia DR4 ID. The 1,750 assessments include controls and rejected signals. Choose an ID to see its record.</p>
   <div id="six-browser" hidden>
     <form id="six-filters" role="search" aria-label="OpenOrbit sources">
@@ -152,5 +154,5 @@
       <li><a href="https://github.com/HajimeKawahara/GaiaTessSLB/tree/v1.1.0/mceg/evidence/20261223/selection6">MCEG evidence</a> · <a href="https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.0">Software v1.1.0</a></li>
       <li><a href="https://doi.org/10.5281/zenodo.25619780">Zenodo · 10.5281/zenodo.25619780</a></li></ul></div>
   </div>
-  <p class="caption">Measurements closed on 24 December 2026 at 22:46 UTC. Preserve Gaia IDs as text. The source notes and the 18-page report are in Japanese.</p>
+  <p class="caption">Measurements closed on 24 December 2026 at 22:46 UTC. Preserve Gaia IDs as text. The tables and figures use English descriptions of the archived measurements.</p>
 </section>

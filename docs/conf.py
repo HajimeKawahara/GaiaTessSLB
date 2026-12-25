@@ -14,7 +14,7 @@ html_theme = 'basic'
 templates_path = ['_templates']
 html_static_path = ['_static']
 html_context = {'pulse_css_version': digest(Path(__file__).parent/'_static/pulse.css')[:12]}
-exclude_patterns = ['_build','_generated','README.md']
+exclude_patterns = ['_build','_generated','README.md','model-trees/ja','model-trees/ja/**','_static/model-trees/ja/**']
 html_copy_source = False
 html_show_sourcelink = False
 html_show_sphinx = False
@@ -23,4 +23,6 @@ html_permalinks = False
 
 
 def setup(app):
+    from english_viewers import publish_viewers
     app.connect('builder-inited',generate)
+    app.connect('build-finished',publish_viewers)
