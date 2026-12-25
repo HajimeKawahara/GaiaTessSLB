@@ -1,0 +1,2673 @@
+inventory_version: '0.1'
+scope: Public Selection 6 release for candidate review. Checks cover the DR4 source list, TESS coverage, review
+  tables, trial index and original decision metadata. The raw measurements and trial store remain local.
+source_roots:
+- scripts/search/selection6
+- scripts/common/archive.py
+- scripts/common/pulse_search.py
+- scripts/fitting/fetch_candidate_epochs.py
+- scripts/pixels/inspect_382044802_pixels.py
+- scripts/pixels/inspect_prf_centroids.py
+- scripts/pixels/pixel_vet.py
+- scripts/pixels/selection5_pair.py
+- scripts/pixels/tic52869343.py
+- scripts/search/download_lcs.py
+- scripts/search/expand_compact.py
+- scripts/search/expand_coverage.py
+- scripts/search/fetch_tess.py
+- scripts/search/ffi_remaining.py
+- scripts/search/finish_sample.py
+- scripts/search/lc_lookalikes.py
+- scripts/search/search_compact.py
+- scripts/search/selection12_single_frames.py
+- scripts/search/selection12_single_images.py
+- scripts/search/selection12_single_metrics.py
+- scripts/search/selection3_orbits.py
+- scripts/search/selection3_review.py
+- scripts/search/selection4_epoch.py
+- scripts/search/selection4_parent.py
+- scripts/search/selection5_periodic.py
+- scripts/search/selection6_sources.py
+- scripts/search/selection6_release.py
+contract_roots:
+- mceg/contracts/selection6.yaml
+files:
+  scripts/common/archive.py:
+    sha256: 9691a34283fcb9c64e574194ae3d51f2f5c370d7939757194cbb04c27e0c5a01
+    role: model
+    note: Shared implementation used by the search.
+  scripts/common/pulse_search.py:
+    sha256: 36a1778ee91484c967dafa36a3910cc6be6d16653ba1f9ebd395ccbdc5f843d7
+    role: model
+    note: Shared implementation used by the search.
+  scripts/fitting/fetch_candidate_epochs.py:
+    sha256: 9754f6293681eb887555c9eb70bb47bb0811561d2e4db3cee5d27efe7f747e6a
+    role: model
+    note: Shared implementation used by the search.
+  scripts/pixels/inspect_382044802_pixels.py:
+    sha256: 29b5edd62afd8185dba7606ef63f1578a39f0fc0c9c73948c3f6099f77bcf915
+    role: model
+    note: Shared implementation used by the search.
+  scripts/pixels/inspect_prf_centroids.py:
+    sha256: 6bc22dc15cc38a50b3c177fe99dafb041d71fc6677198415344a6dd411b52654
+    role: model
+    note: Shared implementation used by the search.
+  scripts/pixels/pixel_vet.py:
+    sha256: 7bb811a22b21d23b93f2c54544c2339424b07d96805cdc39b6278a4ddcbf14bf
+    role: model
+    note: Shared implementation used by the search.
+  scripts/pixels/selection5_pair.py:
+    sha256: 0a79be00890d2a668a91b2bbb7e15094a7be19aa00e001c857969c46c22582e8
+    role: model
+    note: Shared implementation used by the search.
+  scripts/pixels/tic52869343.py:
+    sha256: 119a2d05c9adae8caffee70e207a9bb8710798eae79c971e25d0f6ebf403ce61
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/download_lcs.py:
+    sha256: 6995e9d264f11eae5f64cbba227e10ff916bd530dc9c592510edc3a142c7c804
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/expand_compact.py:
+    sha256: 050bdee4bd570728aae344b06e4948da2d9ef0428e2d355a41c9d618a1df1b9b
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/expand_coverage.py:
+    sha256: 487f3d7133985eaebeb1f30dc9a6f1ef7e96dcc748c67964abd0b4a2f9da8619
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/fetch_tess.py:
+    sha256: c6e16ce13254517807e7ce2c0540c6651c9c2f73fbb8fb5dca7bf64c301dcc7b
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/ffi_remaining.py:
+    sha256: 0a4d1f90282010a1e22f15dfe79990a4f10aa11cde222262adcc12901e4eb5c3
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/finish_sample.py:
+    sha256: a46cb91388918b46a4acde91bd1305d7a7d0d5beb048292d701ba367e659f26d
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/lc_lookalikes.py:
+    sha256: 3faa39fb60891ed711db9b9624ec2faac7e7b5559ef0ca32742574404d70d85a
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/search_compact.py:
+    sha256: 0e95512167fd2dc3606eb172d6ed63a70029ad7c0de77bdb0241de2e5deb5a13
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection12_single_frames.py:
+    sha256: b4088747918f3e1d632dad686a9d7b41f71beebddd4d2484e50972e968420b0d
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection12_single_images.py:
+    sha256: 166523819edf9b91093004f9f9a3038622a963e634c11d12cc26c2db34bd1f71
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection12_single_metrics.py:
+    sha256: 216f2299bc010c8a566c2ce8383ca22d88f7dff4f1bf2744b73968fc2ac6ee1c
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection3_orbits.py:
+    sha256: 10615ca2459b6b015c910443e5171c0eb188eed03cf5e5eeaa7d0be9282b916d
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection3_review.py:
+    sha256: 6f7b71232f6d5b3e938e25fbd221d0ae038461b76b8b915c3cc1c00be6285c9b
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection4_epoch.py:
+    sha256: eb0d04df24607a1c179332a2b4d6d4c992f697a9d11a402d094114feaed8a500
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection4_parent.py:
+    sha256: 2a6bd360fc2883e31a089b5d7ce3f30eaea5db1f4538b417b48df119bc34ddc6
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection5_periodic.py:
+    sha256: 761918d465b729bf35e84f7ec20d63004213e4f3cf4265d94e1269263ca1099a
+    role: model
+    note: Shared implementation used by the search.
+  scripts/search/selection6/ARCHIVE.md:
+    sha256: e7469d2b0114047813c381b615cc10294c71faf27c41f399d5a4d137aa87297e
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/FOLLOWUP.md:
+    sha256: ccd90f386c6cfe001d533c6466a5522cdfd2befe27c7fffe3af153dd045b2cbb
+    role: support
+    note: Documents the distributed tables and local archive requirements.
+  scripts/search/selection6/README.md:
+    sha256: 3cfdc47ae271a02b35521a56c8998d61a56ae16220ec15c4c28b009d9da56fdc
+    role: support
+    note: Documents the distributed tables and local archive requirements.
+  scripts/search/selection6/WIDE.md:
+    sha256: 2b5e5e182931917193b921e8550b0e277df869731be117b31ad3077b1eb5e6f6
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/__init__.py:
+    sha256: ea26e6171479f9cd05164155cabb7f37034e6cc4d5f5a94a7c7936b73563815c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/additional_fields.py:
+    sha256: a46619464626ad2f49ffd90511a67b2ce2d682e1e45ec94e876aecbd42a7727f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/aligned_orbits.py:
+    sha256: fd604f3ac7ad6434a4cb3db34086d3e69c3bf2411f49c74084d1066e5a5376ab
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/aligned_spectra.py:
+    sha256: 418004c429bf3f49cd125248b3015885d51c8e273b10f66bfe5d6a5bb3d05d81
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/alternate_checks.py:
+    sha256: c34d30ee3e082070c140dbad7eb96448bb500cce2ebb05e9b05c45b1cc2bdc8b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/alternate_inputs.py:
+    sha256: c27594cc778e23cb0d8fbde78f6f10a016f96baba09dd4d2356620d1f4c6974e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/alternate_margin.py:
+    sha256: a5fb233428e146953a8ea5048b5b9fa70738820aaba62d1977b68ccf15f512e0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/alternate_s96.py:
+    sha256: 4ecf0d1314ee8d49f125cc6cc356f192759955f6a5237e34160a18473552e152
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/alternative_summary.py:
+    sha256: 59424fc62a4913ea6aa5de9c816c64e2d7beb8ae14c18a0afe4f88164c5b039e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/amplitude_tests.py:
+    sha256: 4147d3682a1f7cfb8b27b918322d12f45cc3e0c06e852802a032148059f0bf9b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/anchor_clocks.py:
+    sha256: 8c9e3e8edefb7775b46ce79d9dc20ad3554d2ae2cee0609c6bcb7dce08f053ef
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/anchor_frames.py:
+    sha256: a3c67b6899121d7ee27c4b6127afef3cad1ebee63742d72660131e20bb59efee
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/anchor_results.py:
+    sha256: b98b0546b93ba2a30c81e91cd15cd8718b4f6fdd5b9ee1bf5766427f0f903ca5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/anchor_scan.py:
+    sha256: b53dc7e6e2a1777781e58e0afbba32d1520c791f4e62374eb7f7b15e7bce6216
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/anchor_stats.py:
+    sha256: 761016b56e1a8386811ab96bc59dd235186a45c2d287ec416c95fd798258c22e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/aperture_levels.py:
+    sha256: afa72bdc2bc0c91fb63559aa6cd838e7d5041442efd8654165d77ac5bcd43a08
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/apertures.py:
+    sha256: 424e9e9cc760a6681361db9323a44bc0a8b2900cfec70c9cecea3a123abae18f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_frames.py:
+    sha256: f74e7a725ac00bb64d7c34122a927dbb33a80e1a373241255b864fba72e063e7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_ground.py:
+    sha256: ac33876030f58394fb77fe2dd7c56418acd7dea47c621c2190a749bdf23cef89
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_leakage.py:
+    sha256: 2aaff8b427e7b99ced20ba3205d0095bd8ac93f6819ff27392a6d485796a8aea
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_math.py:
+    sha256: 9afdabded24dade2d09a7e95ae8c321427743b482a3a89276d443f5b89eea603
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_orbits.py:
+    sha256: 7f695446cf58de1658b42bb8b9e4d64de96aa1c2e8f7e0c65259380a207014be
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_pairs.py:
+    sha256: f37816893c993827cbc754800fd7b554f4a9b18f3db803cd63377d1cb170645c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_rates.py:
+    sha256: 810f0fcde57452a214ba6dc7cacaaff17dccc7556eef12223801d8cf95632346
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_review.py:
+    sha256: d4afd9d67857058ba143d0fa106a4b93c5e3a1ce75548a99e388100ccc6595ac
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_scan.py:
+    sha256: 329c76111ea8e99e29ffb7715fc92d343ce6612f6e9a833e3fa72df8c1d0e837
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_shapes.py:
+    sha256: c0477e0ea9f26037aa0e41fa4df0e145dff5e0163f62893ad8929613141a7c0d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/arc_spectra.py:
+    sha256: 1d22bad760d65e554fcfbef738194c26c7dfb12b190a037b15df5869b4dc6c4f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/archive_ground.py:
+    sha256: 59f746dc67defc5fcdb068066b7da71d005f4f51ac9732d1b0e305adf226b992
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/archive_periods.py:
+    sha256: 843ae3a2bfc9adbd6e3ab9ceaa7918785dfc8f456c20f5736ef20a96bcee98a5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/atlas.py:
+    sha256: b59d2edd4d3e21289995f530342e1c2398260cf08fba0e9369224fe2d59aca88
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/audit.py:
+    sha256: 8a1ddc2e7b3b4aa588601f79d1f0101753daf9e7c12b2986bd716c690573ac39
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/baseline_checks.py:
+    sha256: fd1630c6fe44afc02bc7e1a7038419cb593a432db99614a4abcf5ce48def7784
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/beam_fit.py:
+    sha256: d2b651430c807b040d5ad0f3c7274a95d0ce316837818039272c42db7812807a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/beam_math.py:
+    sha256: 44d585eb826da18fe9dbbc61ca3e8b4dd77055398309a7898f0759551afdd7f6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/bh_only.py:
+    sha256: 94128d628422bca9b44fe3556ddcc94fbb38e29658f16608d874f631f386fc84
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/bls_controls.py:
+    sha256: 0730429876e23d05a0fe55d7946a58751c6eaaa567856b841cd3d18de679c51a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/bls_partitions.py:
+    sha256: cbd61deb4bca83b6d9a5b4ad43af66d20a7433c21985c14e4b1e25cf9d1bfcfa
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/bls_series.py:
+    sha256: ef2a664177a764bb4f555646983a9ee3bc8d5ba1b06db62bab2867a72b4681f5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/boundaries.py:
+    sha256: 9472ce50dd8d6acc67925c10d34bde761c0b2337a281232c6c000d64e1d5dc1b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/bright_boundary.py:
+    sha256: dd337e07a6e541da42277854a727661b5e9e47d21378f697a878c13c296131b0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ca_panel.py:
+    sha256: 1a3d7e8aae0d5768b2ddf4f19c7a679e67b35781cf184a16681455828f379fad
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ca_spectra.py:
+    sha256: ad0e1c7d2e189baf0bb3192a0eba8ed8bac86d60fe6294c8a574b998f4f10956
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/camera.py:
+    sha256: 36715eead204c936bba89f75e3ffe570c66dbb7bca7d5db4adbb249243e7b318
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/catalog.py:
+    sha256: 1c8ca4874ac1f4504584245820aedf94614adc176f9f6b4a7256b2ee60e9d537
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ccd.py:
+    sha256: c362908174b4f274e143e854a47522275b6c2347bbea0a2db6b28b9dc0a93ceb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/census.py:
+    sha256: fc6446ed493a036a483c327064628f605d9a92766cbb46dd910ee3f7aa8ff0ed
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/check_arc.py:
+    sha256: 0b7458911778630596f0f7a9eaa1249f363ee8a7d61e460578a92b57d6fe22c8
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_archives.py:
+    sha256: 224dde8ca2d89c746bb94e552305c4ae18d3c0606c3959b7e4f05e6b6b04b671
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_dense.py:
+    sha256: 1047dacfb8dca99c2f47ca879d9c7f379ab3a7343a7ebb2f02077d58438a7f7c
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_draws.py:
+    sha256: 9816d0f6615268f72fc87ce9eba35967cc2d3426717276ee8a93868f346c366e
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_earlier.py:
+    sha256: e1a55eb433270c7272a4337dec5db3443d7a4506e3854aa1553c1bec99c24aee
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_external.py:
+    sha256: 66ebd8d75f55020c1c58f565231fad6b9477f76f9846bbf72254b516e2f89328
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_follow.py:
+    sha256: eb6b3e753cb2bec3a7c449eb1b692408b40fe03b5ea815d2530c6fa77503bdca
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_kepler.py:
+    sha256: 5b7eda8999063bead33b027c3be17d44b993a00bf4a4e980c60e553d6bb26cba
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_lead.py:
+    sha256: 6f269a439cabe7040ebeaa95c4a05a1be22f49237b1be1f5f6727bcc01fb7eb6
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_lens.py:
+    sha256: 3db45b775d85d49c2be72af191118e0e1979bc26662f824458e5f1696ad600ec
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_opportunity.py:
+    sha256: 5a709eef93c0f7a95dc6f82173de07fbd2edc93b7398306d42e8e19efefb0d81
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_pairs.py:
+    sha256: e6115ea469805275038110fc5d2823b03214781d816f89ebbaca0bbd77b215ca
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_phase.py:
+    sha256: 327488f236571a9608ea10f57abb0dae6c4c091f46cc03d718dd60d363eae72b
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_pipeline.py:
+    sha256: b49cad711c48c7180b30fb3824036dac51461abd4a0da3bafbba71fcec148ebc
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_pixels.py:
+    sha256: 7e4db65dc9be2f6a90d7e6b178c4d6c7672a65e8c4dbe99be8c65bf0eae88e88
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_pulse.py:
+    sha256: 0e9b6ada2459d7b543710e84b613a0d08e62cbe1c87bf426ab3516833e97d259
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_ranks.py:
+    sha256: 802563cbfa5ef395749ec9f1a4e5ed493f55097eb32cb61bdff32751a07c719d
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_review.py:
+    sha256: a5ee787dde705845e3084355bfd27071367d064d06322d21b00d3968d88a61b8
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_transfer.py:
+    sha256: 3abb07c7bac26a16a82826f4aa1b0f2922b9589eebe2fd2a6517a73403b5aa25
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_wd.py:
+    sha256: c4ec369ce69447a97cf42f529250ae3865070fd4b25b5ec166e4aefb9cba1045
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/check_wide.py:
+    sha256: 98b0b1d5dc3d492a9d41f7a4969e6401dc5a6734a44f1762de657a1a5aefaf8f
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/chord_activity.py:
+    sha256: 40d91339cdcaaa3942f173880d5b9ccbc9da392b4a1c20175492ca1ef8fa5487
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_controls.py:
+    sha256: 7819205f00bbd14c5215ee934b2bc996ec5beb970e6a1568d9b13608d606c088
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_field.py:
+    sha256: bf704e69b3374245fe8354a3f39f48e98e965dedba46d2b246218b2157a9ddf3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_frames.py:
+    sha256: c5089726ac8ad57796546e17d8e1046b2270ec2bcd797fb14f88cedf962fe225
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_report.py:
+    sha256: 211b4c3f73f9812d4bdf801cdcad4cdb36f6a553d2bc5df48ad40d9c83dde518
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_test.py:
+    sha256: a69fb90fdd6a52a9bd51ac317c752acb835d740fa389dbebff518272bddaa297
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/chord_timing.py:
+    sha256: df069bc5d5b3f820012c698e7988136275a694dc65afc5b4da8c88fc65a39907
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/clock_ranks.py:
+    sha256: e8b70365b1b5f8d8b4814e85b0074ebb59799dbad08f9ea545931cf2eea06b3e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/clock_scan.py:
+    sha256: 1cfc78e9927f47209f54d5db2d74536971ad5c88c8c445b84a738a877bffc949
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/clock_test.py:
+    sha256: 5bc33fccd97c3e0a065029de7250bcd499b901bec03c49dd4f48fe04a92fc948
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coeval.py:
+    sha256: ed6484aa044906aa7efa224bbfbbc1bab32fc2a55590f2b71e5c75144d36f8b4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coherent.cpp:
+    sha256: bd2303332b8a8168fad7262c6c19ff7f8c32017f538ec8451bb2405f8f328810
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coherent.py:
+    sha256: fc03ad37fab6c1153dd38d4d727351ad27e47cf16fb9f5e8c7e4898f6bdf02cb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coherent_orbits.py:
+    sha256: ce639b596093d9a4185160916e468511ca1fe36bd29f9f7cf21ef6b4d04d9a0d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coherent_review.py:
+    sha256: 69c7fbe03a29d236761880d001df2538f657bb95ed72f4f0442e6492945a6714
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/conditional.py:
+    sha256: 2061a557df6e80c9f4f825a090d91279fd4106eb3e6a5e4815dde1b30ac0a248
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/context.py:
+    sha256: b3cdf3e021afceb06ed9ac6865a142412dae66a896e2c3433b73ff5e85fbeee9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/continuum.py:
+    sha256: 17b9cc31c728c690ae52b6dfc5f5252fc484d634fdd847c05cb4026b9d2341ce
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/control.py:
+    sha256: ee5d13af05e710672ef12fe2bdc54a5b316b02c5dfefd13abd2571c27d2ab841
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coverage_light.py:
+    sha256: 80156d8bd39def3cd741ae5823a0d0325366d1e465ee26ebf42d27eca2bfae76
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/coverage_windows.py:
+    sha256: c3045ce7b3c90fd42b8b8eaae69380ea9e6615e3c3f449bbeac97d1a34ed368c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/crosscheck.py:
+    sha256: c0e99d095cdddfe9ede5c4a3cd4509799e0d43d406475a7eac3b97a872ac60ca
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/crossing_images.py:
+    sha256: 584821654f4c1fbff007eaf1f2bc0797a03ac4798262e195a0978b66c03af787
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/crossings.py:
+    sha256: 38a6f26c0ea96357f1a7259385697153c3ae24bdf97cbfadd267e537973cce06
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/crowded.py:
+    sha256: 4a813e63423bcf7312014ba052768b282766e3de19fe127520edb27e967f15c4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dashboard.py:
+    sha256: 4aa4c96f48e6950dbb6bd489f823877bc8c625567d49b302e892adade07990cc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/deep_eclipses.py:
+    sha256: 7b62259194a2b0cb4d9c737e181bd5c9556a37eb26ffe856d09f75ce4e7dcc1a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/delivery.py:
+    sha256: fa5e96478087be49e6c5929fc0531dd1f96e38927071256a8edd0abe1e6645c2
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dense_grid.py:
+    sha256: b5e64f8efa3ad9c92de5730f40f4a4dd55796dee2569ce06ca40013bead8e245
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dense_injections.py:
+    sha256: 5aa541a86dec305595df4c22583c231a7a47f30309c71bafd530495541233aae
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dense_review.py:
+    sha256: a7a9750e4066b019561e390499a09d6aca2f576f76fa5d280610b5108392670e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dense_search.py:
+    sha256: 71a65a07ca41e0d20e0ae210898728bfcf578ea639a5516b01406fc31db02d18
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/detector_inputs.py:
+    sha256: e9f63aa230d2adaab06120805cccacac9c5c4ecefb8251eaf7ee7d5edf1ba060
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/detector_search.py:
+    sha256: 7296d3d39ebd595a8ce2c14d20ff23246829fe12a82fba4af447796d8b4bc194
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/detector_series.py:
+    sha256: e684e0088524011401f97fec51aa6eebe0f5c186070cd8b7a30544bed66d8441
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/diagnose.py:
+    sha256: 20436c0d29c9b263e9530c66b056119e493faaf047ec34d6b462c2fd5279ccc5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/diagnostic_checks.py:
+    sha256: 80477534a0d21786789b9b688dbd8e94bb1ba7b1800a98165498887e4809591c
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/difference_map.py:
+    sha256: a36c21388f85d6a9f10b2e734ed01291f1eb04044a0bd96678e88e23739f2b7a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/differential.py:
+    sha256: d7fd1b91a29169835ddaa1c0990d8538b51b3212bdd9ee90e1b8906ab7a95067
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dip_ephemeris.py:
+    sha256: f087bf279cf5c6800f95521f46a639afba90db00e725283e5103238018fae2d9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dip_masks.py:
+    sha256: 4ee18db5b9d8cfd78a0814d76edb348e69e744c362974ff971f2e5dee24b5010
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dip_report.py:
+    sha256: 287747cd1b4da0ee234eb14be4cc38ef2446c77fbacade5f225c37a90fe6dbc3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_checks.py:
+    sha256: 9d59ac127d09dfe8a17c9b5c05f2fe775cbc67aceb6a246ba4c6a997d14e9a72
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_coverage.py:
+    sha256: b98c8a1f428d0bed3fad639ca34bf3590745954ab3d138cb53ad4566ef81eefc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_fields.py:
+    sha256: 88c8d52c3bf1b424b23487efe2a923c226401b6bf07ca7b86dbc37d02bf8f30c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_images.py:
+    sha256: 83cdab343a33f73ef476a141f0aef6b34efa6bb09221802260226ff38dc97e8f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_inputs.py:
+    sha256: 9645ecbfaa4488f8ca057ac1a764334abba90a79edaf00d136303490280a889f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_more.py:
+    sha256: 81dce5f24b8a66330b9fa9dd9cfdb83441b12920383955b9198c4cbc63a5c35c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_null.py:
+    sha256: 546ae4bdc09fb951423105c051dd28c796ea1e99eb645e970c7a2d295c05ee4f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_objects.py:
+    sha256: 60026b6639bb20aff2a95c89b0507fa60f34af5805202e754d565ee073f12683
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_orbits.py:
+    sha256: ed21c57bd53c7446072a35386d1702613e856a489aba4393e22668a1d3ff5065
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_scene.py:
+    sha256: e9375afc0a53d063bbf1107297373d692de20dd432c5182befa73d61bb6c4937
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_targets.py:
+    sha256: dc2de6f37a2550ad95d0f1707657be024008f513e76f7123c279afe9bb4228ea
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/direct_tracks.py:
+    sha256: 568a6901092bd39b82d992d8c0eaab5ecd71244ff30f1bbbdb90259cce471f7a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dispositions.py:
+    sha256: cf509e4ed73bf7479bc30e56fa6b61e4b12618057a34b1bff9276921f42266e1
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_check.py:
+    sha256: 73ad9ecf5738edf2128e8d322370f204ea44508418bd2167a398913158eeea07
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_efficiency.py:
+    sha256: 7c8f8f96034e89180920d4282a873010f82e8e32c894c9578c33d845e501d774
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_injections.py:
+    sha256: 3d302adfa478b6a83ae2d50a42a33554ea7f774343c7d3b6e3af4449a7101e45
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_kernel.py:
+    sha256: ec0dcb4e4cdb4c0537a71e6381f9692e99c0fcf3506299c0db91c55accb5f8d9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_peaks.cpp:
+    sha256: 1ad004b73191edbf74f42c7a4a780902037de135894059917c712de3eb51c81c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_review.py:
+    sha256: a73c922a835b342f253d55c2b78dfd2c9638c0aac77ef7ec97c07919fec45eaf
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/draw_search.py:
+    sha256: 8181b89636fb7ed4eebe0416e19603414784ce5a707a27c98940377faa86d355
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/dynamics.py:
+    sha256: 7b4da096b4b352fd034e8a66160aaeea7c9c028460f327bf865eb23f1336c1a4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/earlier_difference.py:
+    sha256: f88f14a0b3764f054669d03fb49e3f79d906e5a978323da0f3f579e3c624ad58
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/earlier_findings.py:
+    sha256: d28b10707a04e27f1472c3d0934d71a17ef6668cc958b4a47d6d327e0f72e218
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/earlier_frames.py:
+    sha256: fe037012303a533818eedbce0ce3f9d8ff6c3a5eb3952d9aebda27c1c42b2652
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/earlier_gaia.py:
+    sha256: c5bf4fd06b0c2d6d9d7f280cb83af78444ca8008402cb8f980ca7a0412275566
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/earlier_native.py:
+    sha256: 3984008c8347367a15599883c0fc2343876da1691d1a7a442738f75e83fc3b1a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/earlier_panel.py:
+    sha256: 19ec8e74f9065200755ae2201b09cfbfcf52f8bbefb98d90096c5eabf4fef4a7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/eccentric.py:
+    sha256: 127fa587852384ef3e0db2265de552f941d58fca88b1e1f927c5e8a1c92c61cd
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/eclipse_report.py:
+    sha256: 2234c48eab01574eacfa461212f7e04abff9cac1000c00bcb4af60c21b9ed3fd
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_audit.py:
+    sha256: 8d059164098fa107c24677e907e8100805366b741a50481a2f4cad3ea076557c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_catalog.py:
+    sha256: e1bc8a99c75e049242a5389d3468791175140253cdb64291dbe9bd3ae035813e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_checks.py:
+    sha256: c09bcbe296cca81d81775614f989a009de6c232983a42371dd6bd09621eb11ce
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_context.py:
+    sha256: 3a9d04359455e4de7ab935f28a9645b5489bebe6a3f5c9332bdf8c282c71270e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_field.py:
+    sha256: ca3f44db5ba8df41840b6422e3db11da7d16013c16b1c1f96f07c7eefdc5ffc0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_notes.csv:
+    sha256: a33c43cd84c5436f38896461cc36aa086e889f797c206e81c767b893888cef40
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_repeats.py:
+    sha256: 00de89f71f11cfc62fbd73d1a9b7650c7e466486895699fb1ad5eb8753f34fc2
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_scores.py:
+    sha256: 45bb2f8b6884811b2f50e43bbcfbe16746cfeca691af56d59e8b832da200a29e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_targets.py:
+    sha256: 970b40ca26679e59f92103d68a9c9a7a86d75f8a2bbc754302388180d0cde1d7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/edge_visit.py:
+    sha256: 0b15c3ded5d31cf71bb6888a5d276ce0ff31e81c8dbfef53db4eab933c724568
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/epoch_bundles.py:
+    sha256: 1d962d955f45e2ed60924ef90da11dc16bb1a830b0a8801ff6ff7c29a45f555d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/epoch_checks.py:
+    sha256: 417650d4472799236efb4d4bed25773ef26300fcadaf6d71d3179f4660d85f2f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/epoch_contrast.py:
+    sha256: 7d2e079af6c4af2fd55b828ddeabda329d6933d2eba3418c0cc66ebdc7c0d2f4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/epoch_inputs.py:
+    sha256: cadc9427776bbdf6883713f3264f1323ab522873b316cef1ae1338f9ae229cd7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/epoch_prediction.py:
+    sha256: 793c622ac9369bfe5f9d06fea3e0cafbb571ef81cea55c493ee4466c27f366ed
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_continuum.py:
+    sha256: 98142571831eb141053b18cefa8309d9334f86c7485d120064eca68e78318747
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_eclipses.py:
+    sha256: 121d4f5c12c009ddba12f1519633bf1870bc0621d6f2a9e55ff73414638f6fb8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_fields.py:
+    sha256: 2753089474a674a108db7d57ed1356847eefd1f2351bf0d6fd2ec7bc9977432a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_masks.py:
+    sha256: 566743ffd4ab34bde9478dcb3afef8b52f977d2d96c81f0b2e1445c0b2ce9938
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_notes.py:
+    sha256: 502bce3f334106eabdd953024185c53aece4111483213bd782a67f57707b7359
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_objects.py:
+    sha256: b98577cd8b64e6dd1b3f087caa7b32eb2d876291c92761af0eba25d2e9f70aea
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_singles.py:
+    sha256: a58d38bd9210e39810c4f434b67a8318f5b3ac038d0a482f6179db7cd6bcce35
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extension_tracks.py:
+    sha256: 44d5fea2f104a795be7fb79b9b4c1aa87d004b050f821514fc2251bdc73418be
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_catalogs.py:
+    sha256: f6f49d6b01d14d6eb3e204cf07e79448739e7417f3a878ed65b13f91dc918817
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_galah.py:
+    sha256: a640f96368a4acf90ccee656ed41673732f3d0b3f263aa7bed037025cd03fda9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_lrs.py:
+    sha256: bbe9ef2684af4adf2ab3a6ee0851c344cccba0c8a325eda46ecbdb1c1c98b7f2
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_nodes.py:
+    sha256: 74a105f12a237a649055bcf8d3babeaf16e4b5148fc8d97aa5b7a6eb1fa4fdcd
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_times.py:
+    sha256: db50384823bfaf8fc76197f3370b27fe0f7d6e8c4abd6f6cd9dceaa912cf7c21
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_velocity.py:
+    sha256: cacac118a2df1ba8936ab7460e04495534abe4d2926121dad80c7b2fe0f8e563
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/external_visits.py:
+    sha256: eca22906ab3de26fb60732090abd67d8f6c11d70326838ffc7ed12761d12fa5b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extra.py:
+    sha256: 8094af15da0c5853080bafbadfdfd1006d60beb2801b2f5073fdf93f68197cba
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extra_light.py:
+    sha256: 7bbd97cd050bb32451d6aca7144d3562867ffcd98e8c6eedc7bdc9d530e78967
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/extra_targets.py:
+    sha256: 2104a7ca47a2a969437c09fa05f6f985d504b514de112ba10b477b5c449b50f4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_audit.py:
+    sha256: faf46124fee7d66606f3a02c98aaedabe61e20600d2d61013fd2405fb795b057
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_cases.py:
+    sha256: 61ea055ad173ff3d67fdc2f0f798daa44398fd03c6e052a72de01f7bd3f818a1
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_catalog.py:
+    sha256: 5cccfdee28a315651608effc1442c294f37fdf1badf2d1dcf86e9e768dcc1a68
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_checks.py:
+    sha256: e9de6db356d8968710067b282266581736b6b6e545e468c04a2951d76c0f8a50
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_context.py:
+    sha256: 30945fb52ac1fb50b7040946ed6f6b2d10d04a1ef78cab720bede85e36aa9617
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_epochs.py:
+    sha256: 7323db55988e53c8a2da3518d15b3bb08f381bf03bf92c8fcb2f431dbabd420f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_notes.csv:
+    sha256: f23fe81a3aa34401db4454d1af552aba8902926bebdeb2618e24020b10ceacad
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_positions.py:
+    sha256: 52bcfe28bab4c1e151d73ce027b94d41586dba806f94e0e6b5627d4fce125936
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_repeats.py:
+    sha256: e8022052e2c44ddf8d0391df7f44853856bc5c20b54882e43f50f3b973a5af39
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_scores.py:
+    sha256: 013ec63414f8e0c755e1049fafceeb58ce66e9b6bb7294c8f73e2bea79e0c909
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_singles.py:
+    sha256: a61488cdd8f76fca9e042124271d0a7d59bd23c0a251a504e28161d404d7c22d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/faint_targets.py:
+    sha256: b11a74b0a659ce3c51ccb72625cc9a60f8e614015e6eb75245a7e72f83f34512
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/fast.py:
+    sha256: 24b9e352eadbf220afe160e273665871cc30c8fbb023c0bda2d662144e30c149
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/fetch.py:
+    sha256: fd2c4a4722fb2d32c84733bda05dbb345be0ab229e0a8e4321f7293965ef07d6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_cubes.py:
+    sha256: 438671ffb5bd60d667390f72e8b325f45fac382eebc9f77d1ee4c04840870d89
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_data.py:
+    sha256: 68b6d47c41e1ee820ca5234f02a6e69bc1773671894dd4126c8c2dfee99f283a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_follow.py:
+    sha256: eb75ebbe1128646ce6f8d953e4f23cd274ff2477d2a79762faa80713b861528c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_levels.py:
+    sha256: cc02d0c984a8bb2cbf90c5b283c078534227f6c697da20d6a672f53504fdaafa
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_margin.py:
+    sha256: b032763e886851ebeffffcb4835b8a838b7c22dbd1701fe4ea499f5011750fac
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_search.py:
+    sha256: c1a3070cb19ebb2dd5191f10122febccc09e589ba0d1b614252d79de8bf6d9ae
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/field_series.py:
+    sha256: 07675548b056f921aa2e445cbe36f7dcf512b61f73ffbae9611ea485258942ba
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/final_review.py:
+    sha256: 8c25846e02365f23d3c40f852eda26a11b6c09c44964763d8bcbd476a840d174
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/flags.py:
+    sha256: 3acf9f27bb02772b952057995f4b8e4722b427d2cbd0f1897a1c0b98459079dc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/flanks.py:
+    sha256: 9e39d4b5cee4085e7c969174f063246096e6ce3eacc6c951ec89d1f0e68dd7ce
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/flux_scale.py:
+    sha256: a13e4255d242a301d2203a93ac07aecae88df18a5f179b0865dd7aa611d3bc8a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/focal.py:
+    sha256: 1d08eceb79fb60f905717a5882739a0c62b5f3cc2d3b1649a11abec1e3b0f330
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/follow.py:
+    sha256: 4a139820395931a7d2f54464e428bd7a1450eedc1e8e87c922171205a549c438
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/follow_review.py:
+    sha256: d8e7531904bda9d3c01e1278c44c142f6da1b18305737c01e44dd243070914c8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/footprint.py:
+    sha256: e594a07b418c5421d70d9a57d184e0365b994e3260d1876a1fa5f4a9f74300c9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gaia_light.py:
+    sha256: 232782af972c3b4cd5da322e33b73a8e3ed834b7d762ded4bf88f8e74fd81720
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gaia_phase.py:
+    sha256: 347e3be40855922141b07fd80f3b425cb855d24565ad9eb3ec1c025cc027c606
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gaia_rvs.py:
+    sha256: 55c812be10bb250b10ade43870a0f4501373ee60d5d81daf7095055f739e781d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gaia_windows.py:
+    sha256: aa6fd4e589870ea5c305412d310e587ae2a975847a73fd49f2d5b9a395e4c24b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gap_light.py:
+    sha256: a8d4af90e1eca992ace4fadd94289e161296029977ce645102493a37d7854bb7
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/gap_scan.py:
+    sha256: cf33d2fa849dc8c11395d1411b43ba55d238ba06405b3abb23cfa37cc33b46ac
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/gap_sweep.cpp:
+    sha256: 59bc3d41e7025bed7a87fb63382dc4062448197e404cc3706c3d98ed079b1312
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/gravity_extra.py:
+    sha256: 7b91d9a13bf2447a194b91224d1f87e83635f2ee2820e39305b8743787e2479f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/gravity_grid.py:
+    sha256: 1ce8d06408f772cd7482dc36430f67479284d5f516708a8b5f5df9f02413c725
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ground_check.py:
+    sha256: 14e0eb5a16090acfcd22f4b0768ed1a9df80d063a128c70a2c3a4d252167dda4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ground_fetch.py:
+    sha256: 9a3b48a6645fc2e95140165afd7c6a77224d42ca716a3864242ab455f27fc958
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/ground_parquet.py:
+    sha256: 87e91b48261d70af07354c5e48e1d65090101cc6f51a20615c549e7ce313aca9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_apertures.py:
+    sha256: 955fba2892b506cee95fb82a0ca67e7060180cf020ea2de19d2a4ad2220ad930
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_context.py:
+    sha256: 9a6368814e2fed42442e8eab74198af7b44d4eb83ef30312f3c0524434341569
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_detector.py:
+    sha256: 15826778a7631f082cc8958b41a6e991f438dc4dbc5fbf7fd7d21afee59ed787
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_ensemble.py:
+    sha256: 068c8cf54e47eefff7e28286869aac7d9edcdd7e5e8992d208d7f548bcc05e90
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_ground.py:
+    sha256: 98e5584c5fe79dc110f64948f3f178dac17217b1a2c19d593523309878b10bcd
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_location.py:
+    sha256: 27962a5480b1441ba41acf4ed4b14bd33e41e96d57535c63a6d299684a941080
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/held_motion.py:
+    sha256: 0351f1b6be3cd5fbebd7b8fca648ae9a56e081fbf6e1ab73c4042b2be0c29d19
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/highlights.py:
+    sha256: fdc4293832baa090bbd21e2a32070cd8b260a5f5f6a0665753abef2dd837ef81
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/history.py:
+    sha256: d272b834bdf42c1f6c50f23b08f004d10a97e24f7c2990d8dffe49e6a83af5e1
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/image_ensemble.py:
+    sha256: 2e8e8c27eeb55bb133eca4e4a9f8f35bc52473f049c86ce5767ae6a8a5b1c3a3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/image_gaps.py:
+    sha256: 621e7fa94828f2580ca673c2100c461b555bd96646f600055b1024c6cd4f5da9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/image_visits.py:
+    sha256: 30d5d440c02f71015b0f9a3b3715d12f2f85037cae2049cfcbdfc73ee5969286
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/imaging.py:
+    sha256: bba12bfd7f4733537f5c76e0828924de73912fbca28253598af6b845ac46bf47
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/index.html:
+    sha256: f56b4ce11e0aead86a38008241cc0284049af21ca3ab1b3a3662a46aec0a17b8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/injections.py:
+    sha256: 07a4517935d227c6865480e3643ff5fe02ecf8bc49042c73e177d671f029abb5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/inverted.py:
+    sha256: 7e613db90d59c853602a53d601c414be61c3e5f319e1b3daa70e546a74658e6f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/inverted_masks.py:
+    sha256: 216e0dd2b24bc3568f02aba6ea7cead33f6ff7edfd4bf73ac76c1b10e64dd451
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/kepler_events.py:
+    sha256: 97858a25aa77c79d12e5551c1a5633470dbaf754be846bbf22f10b8c6d5a940c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/kepler_light.py:
+    sha256: 88e7e06fd43eebde824972f7f2128233b3df424b07b09f06f37cbad1c692fbbb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/kepler_orbits.py:
+    sha256: d5a7ec72639fc6b806681e5c96d4f6c187bcc6c5630bca5fa06bd85d9e6dbf7d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/kepler_raw.py:
+    sha256: c3bb9346520670c71e0e59acbafad05a6fb6756c5e6ce69a83443149fc238dbc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/kepler_targets.py:
+    sha256: 74fbe0758a978cc9ad6b251390bcdfca86ada5608f9ab24c5c0378876add3c17
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead.py:
+    sha256: 580773c8b53f938afffe5603ad32bc2737693f58f21acca203732d91bd5b1c63
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_binary.py:
+    sha256: 9c91162645f148414de5e6efd402a692bbcc0f50d88a74ff1d189bddc8221d54
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_blend.py:
+    sha256: cbb9a954acc68275287efd37bbd759ffb7fd7ce96b32935aa1101d3942a5eda1
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_detector.py:
+    sha256: 54a9945b4e3a207fc6ccf410e725bd7e46d0376df42adfa0d08f08d503fcce03
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_dynamics.py:
+    sha256: 00ef8241f7f87c5a9f0c17fc6f9b0e24e194d463af47dac66a7afd2e86c3e213
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_flips.py:
+    sha256: 8aa30a9aa80e91baa7b1bd5babd238b9acddb8b33d1a843bbf0e6937f13ac2c4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_folds.py:
+    sha256: 3b443ac1948924a92e38d36384254df932346f14dbfa4694eed93ffa0edde63d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_grid.py:
+    sha256: 6fc3bd7aa2c987bc5f405167f6a274066c944eab16dc91aa118a67614cc588e9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_joint.py:
+    sha256: c386fc9458d6db952dbe2dc5e67b44964987ca9c635b61f20a2aad21887b51be
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_lines.py:
+    sha256: fc6bed022943e9859a894c72f1e8d951c6d23f1991a03548d55ab25ff68d0662
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_location.py:
+    sha256: 70e67a8bd8ad8087bc8a59e3eae24a508aba0cfa0601023965edfcd1bfd217a8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_map.py:
+    sha256: 921f117ef221e670d519087d1d9ac790305957e4205789380cf62679ab47a7ca
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_neighbor.py:
+    sha256: e958cccbd672ef99eacf7ed1e5ff8484ab4b317caaef2dece8d5f59aa9179096
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_products.py:
+    sha256: c10fc94966c17a0b78263886a819e30ce00572d182f232f1e44c1e6a398a7415
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_profile.py:
+    sha256: eb332532decbf15efed392eae00b9ef7f99d9b212a438d92cd1b35cf0bbef524
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_rear.py:
+    sha256: 60f19d66f4d7813a4ee5f9ffa0e15535e4745c6199e95a09fa92325c3da5f771
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_recovery.py:
+    sha256: e243b91d7b00dd05d87adb4a9993d4443d895454c840131bd7918054019c803f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_report.py:
+    sha256: c8fc1275ce61b8e96ae6e5be4b42dc548733883de220acf9b2889adbe015396c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_resolve.py:
+    sha256: 8bcde4c1a082a9f7a52365a5dd493a8f86bacc93e7bf5b23e7b8a807adbfe0e0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_rotations.py:
+    sha256: 815bd33dc781c51eb4434035d6a67a8459e67b4ed2851fe4ac0615e1643859f3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_two.py:
+    sha256: a54ce985c581fc6b5cceb02bd5734d576d77fdaf57e1953bff221a7e183d8edc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lead_windows.py:
+    sha256: c97ee8bd0d9bb9b4833e37d68e2597aec96126fb5dac32c965ee4cc90d96cd3a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_curve.py:
+    sha256: f1e28764ffe733de0764d0f33387ec1a62c6135ad849db6e84ce39adb1f88de4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_forecast.py:
+    sha256: 95b41cb380757ea6dba9b62f3a09b149963dd98a66d9883a159566c19d884fb8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_image.py:
+    sha256: 0678e3a5923bc11829d27b567b8334c980e9d65adc7f3057f5f5c398091a240b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_kernel.py:
+    sha256: 0230073bf2b914b8eb87a3eb138a72156ac94d9a40e4b77d46102b5bfb60ecd0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_maxima.cpp:
+    sha256: 7c67b253b774b4d34fc296449ceab30ef350af5292d55d15dd62c4e6fb425751
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_orbits.py:
+    sha256: 7232325e0d67b6c772b163eca16bb144c85608ee910cac2b175cbf7244bdaaeb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_population.py:
+    sha256: d6375d7060af16959213c4d22d6b7e1565f0e40efc531149596084cea9cb2b1c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_review.py:
+    sha256: b88579347d998dbb9f856465a9a212dec8fd5e4d9ff1c54282dfc87526b4ba9e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_search.py:
+    sha256: 71ac0f87e711b5e07dae67d31778590e09835afbad8eb03082f1981ed50460c6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lens_shapes.py:
+    sha256: dd81ed5c330db5a77c5363668d07773ce3cc5c96a04bf53326381658841d5c30
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lia_archive.py:
+    sha256: 26b69dee05d34511ac5cda172f0e696826cdb1b63ec708241a5c7d29c74e0b8e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lia_images.py:
+    sha256: 13856359a968c523e196060e353350127bcbb7126190b011bdae0515a0785487
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lia_search.py:
+    sha256: 8f924910eb501c1aa979686e220c24c196af85b8f67f9c39e68675c75e25ddb3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/lia_sides.py:
+    sha256: 35b1f3014ef167d9fad1f2ae7dd2ec81e52cdad5cc59a454f8c80f985a174d69
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/local_contrasts.py:
+    sha256: 6ac24d2f2889bf3f8f7dbba8f9cec67ad470580dc04935e42afc428c3a5b3b95
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/local_snr.cpp:
+    sha256: ffa35037f090f65723c75cc6ad8ac6ec8cf2c69b89ffb3f2cdd1e595b62953d3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/long_blend.py:
+    sha256: d8046065139f8ff43961b29c5fd175b5ca6278620bc7ed94bc8f40cd6e41c9d4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/long_profiles.py:
+    sha256: bbca6e555274883075d051e353b2e40735e624dfdc061c8ae9642ac4a1cc6e67
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/long_report.py:
+    sha256: 2e995ca52cea2f32c6b31324bcc5f8352767e03b93cb01752985612238c25a7e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/long_stability.py:
+    sha256: db437181884b8fcb37f6189b4c8d9b40f817808275f190bba1eb5d499c93160b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/long_timing.py:
+    sha256: 8ed69ad61912f6a41ef30411ec13c435ea439b4e9104e6bda0e1e1b91604d916
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/mission_kernel.py:
+    sha256: 5b62832aecdf1887220a8b631626ee87042a9adff2170c85daacdd8af5a70c2b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/mission_scan.cpp:
+    sha256: a12bce39a4b08e924deb20ee81658ccef7dbe2b62a39698cf52be532de932534
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/mission_search.py:
+    sha256: d28564ec88d110f17828fcbb145a4c0586302f08df9b33b9b2d875771fcd8254
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/mission_transfer.py:
+    sha256: dc2d013571b7720314ce8b5dde67965727683e9ed97b78ff32a4c8ce7e09c730
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/more_ground.py:
+    sha256: ea7936bd0f36e92bd3bb4c451fcb5f081fe3961d974ff158dfe87f451b3a2a3a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/motion.py:
+    sha256: a18ede846fb036ddb8abfba30ce20ee242bc18eb068637b98d52145925171f15
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/moving_flux.py:
+    sha256: 844c8228a66851f8234641242273961b23e2738fa99ce4ae0b01fb24567d4d22
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/moving_report.py:
+    sha256: d1f1bfbe9920d195db7f5d60bf41197eb38a30ba3a8d2f34b5c9e559a6c99f11
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/nearby.py:
+    sha256: d0b168daafda49c373f296d79baf3e4f75f632af4256395343cd19a5f8c41878
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/nearby_inputs.py:
+    sha256: 5fea40d7fcd8c6c2ef0237078fe82c6b03c2578bf5d85d790c3fc124e68914b9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/neighbor_frames.py:
+    sha256: 64b737913736bcfc9b0558adcb5c478d8debc09208fda9240fd7d3ab45ad79f4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/neighbor_psf.py:
+    sha256: 882fee97161327049b00701975fbdca98b984c13c9898655d7f257c3afa30875
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/nss_follow.py:
+    sha256: 013f99f69dacc02e4c3c5f7958c011678638e49f24676866e2ad3d74dfba1e09
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/nss_subset.py:
+    sha256: 265f5ab0544b3f843b80e6232cb818dc90d372fc2e2029fa9b9102e4efaacfb4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/occultation.py:
+    sha256: 04b5ebf1f9f08a3f8b0a912f241311eb6bc0dcbffcd9f2bf80331dd0002c04d5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_epochs.py:
+    sha256: cf938e4e9106b6cb460929911da7abc512d3c9764bcfa0ad20edc6381ae826c6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_flux.py:
+    sha256: 1341a36f5b54253eae2d45e0a11f2933fea3d03ed6135bcdea1d988d6cae1a44
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_forecast.py:
+    sha256: e0c78903fc4cb1b8c8a6d6050044606c7f1528f0376b453be1c441e7e4ac9345
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_images.py:
+    sha256: 987b989c65e428398cdb0ffe5fca8e61e47e81eedf688a923d4a330c506ecd9c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_input.py:
+    sha256: a725090afb775bb991feabf3ada1284dc222b18d3e910a4a722ce65d32fa82ff
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_lens.py:
+    sha256: 710d24c7df75e0f6cc06feb403c85e3293d6f54b94b783f694f82bde015018ba
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_native.py:
+    sha256: f2ca467006b47e96f97a435b2654334b2cc514b4ce5eda90f3413c99879ee7ca
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_orbits.py:
+    sha256: 6dcf4a8c84f26ad52800a7663790560117f965fc04a9c8629cf400a64dabde0d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_population.py:
+    sha256: 5b7ad616c86937c1798de1b4783caa90d0e14b77eb4645a821b87f5e9c53dc04
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_ranks.py:
+    sha256: dfc270f055dbd77ce2d9d5a6824d97c5fa037978efcf81903823d0eabc756134
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_rates.py:
+    sha256: 32af6ab50d52b5caf92a20ae00d39d2ea73cb08284f4724e2d8bdbd4f0598a3c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_review.py:
+    sha256: ebdb73daf8b5b98b9b07442b9242cce3b1f72d43adaf4071431005e30aa2bece
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opportunity_shapes.py:
+    sha256: 666f630b316f878efe9dfbd63854a912a3ded46a0278430d0f534a293b9a3f3a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/opposition.py:
+    sha256: 3dcccbf94887f7048cb7f9126b6588d735801ff946b3fb880fa620b287e6bc5f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/orbit_refine.py:
+    sha256: fbfc8c8774e396a97741fc63bf01381a302aa52228751619c77505d276651422
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/orbits.py:
+    sha256: 3eabf2714e2a344c908803c7dfef3978a92b2aedb6246548bebc0fe81c7f4fb7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/other_nss.py:
+    sha256: 77f19058ca136670b7641f8068b147236cab3c84048ef57b59c235df281cb54f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/overview.py:
+    sha256: 29b2a1dac1f6e15b812911594d17eca7329563e0c7fcc7a5cba23d32f39e68d4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_data.py:
+    sha256: d55efa4ec8a9c1ba315d364ef8d7db44f42e314cc09806b6a45448d27b927ff3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_findings.py:
+    sha256: 8afa52e90b8fb2e357d255b2a762dc7054c903cf67bc709fce79d50004bb07a5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_kernel.py:
+    sha256: a2cc8aa4dcfa6bb2dc998e0e41fea5e48f850bcfdf065d1f8d86e1ee6169f761
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_match.py:
+    sha256: 61e30300a6d84ac0da2d508afb94d94608581eca35f5f0c00dc6ca6fe849bb69
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_motion.py:
+    sha256: 358a7159468def44306c2c5e1ddf41efb3f4215b19ad1d4efd95dde2c59d2072
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_native.py:
+    sha256: 81853ff20a161bae126623e990c895f7e339f82c7ca813691f13cab3193354a8
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_panel.py:
+    sha256: a9f63296ef0608b3da510d8497f6ffdc8e9b3d0ac2b483a94d55bcbcefd2ce3f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_review.py:
+    sha256: d6b4aa55a76bba96ec82bf51394cac39f3ca26769b75917d3175544f7342edaa
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_scan.cpp:
+    sha256: cb22180c3f80a370b20a4ef77bf88af0ba41719e4417aa76fce74e0981c36b15
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pair_search.py:
+    sha256: d031779b58aefbe0c370eeda85e78dbcff07843405a73b74e880f72dd24791b6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/paired.py:
+    sha256: a63d95aa8791afd56956826ba055ffab4f21daa3cda5bc95720d2e0e4926f4ea
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/paired_eclipses.py:
+    sha256: 309387b310f49e06e396bee1ff0cdc6d7a8af209a0b7d556e0fdf6fdce276fc3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/partial_frames.py:
+    sha256: 73d2dee239ea779fc078cf4d24bafa8296645fdafca6bc0294151c0a32347202
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/partial_math.py:
+    sha256: 7acc20fc9d73f1e1ff8902cabebdbe88172f731b47e3a1ad7cee80cd7ec68bee
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/passbands.py:
+    sha256: aadca4888029fee41276fd9404f867cd92a0180a7fc1438575dcbbcec1b23419
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/period_tables.py:
+    sha256: 3867d7702fae834eb357d8dd0706f38fcd8f5fe5ad42ee9bfc1b61507d399c48
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/phase_control.py:
+    sha256: aa21c1d5a98db25ff7053aec093498037aaa7256fdc7db767ba6be760b8f32b9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pilot.py:
+    sha256: c1639db5b47ddf6c81ca2b965940c22b351466b6fd31b034871a0a5290f9d467
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pipeline_common.py:
+    sha256: fe518f8874f799c31866fa36b67c577226160b96696c19123ba43dbac19d597d
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pipeline_data.py:
+    sha256: 95e9e0a8dbbaa4a5cc1901d2c7afc4535211a2f9d7a73b6a37cb5aec1d027012
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pipeline_photometry.py:
+    sha256: aa8e09184bd565610db3f98f4126a0d0e3d960dd881ffe344fa011a3347013e6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pixel_injections.py:
+    sha256: 97ab9ac8f9cc3eafd77be5a7844cd2c1fa5cef21ce022af0c5b9da63dd908aea
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pixels.py:
+    sha256: e76a48e836bb3c017d3b21bc376a1300849a57ea2e95e4063c9c1c2ebec5e6e6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pointing.py:
+    sha256: 10a8e9a42fbef40104f94cbaed841492c0e6a30563ed36741a7492e4c28d706b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/polarity.py:
+    sha256: ea6cf9c96585f4f3f7cd3daf03fdd65866660ab7d80a7508c3cacfc598d2acda
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/polarity_images.py:
+    sha256: 2acc395c559d2bc9a321f48447a6bc72d26ceaeb56837dab61ff0c476304940e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/polarity_profiles.py:
+    sha256: 52941038f85a0dd34155d7602fae13c2de5901b0c55f24728afca547cb301436
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/predict_epochs.py:
+    sha256: 3f0410726f0dabdbf8ba3003bf515ba50a18ad96d5269d6748a8740b6b890ef3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/predicted_flux.py:
+    sha256: 35ff70aad0b61e6c517fe0905dfc76db0a0cd9cf14528012976d1e25cada5693
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/prepare.py:
+    sha256: 4bcb03d139c1eae4a25a817f501871a0fbbaa756e187e844dfccf5499e33378f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/prf.py:
+    sha256: 22c9337ced2142054dbf35925f502474c18d5b8aad75d1c02548b128c639801a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/prior.py:
+    sha256: 14cb8ad96b8a0cb03224d9f1ff3b87881b5153acbf78290c03c9bee3c219e10f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/prior_events.py:
+    sha256: e8236674be5235ce84a6bf82216decb56c7af76aff393beeb53281a726101372
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/profile_follow.py:
+    sha256: 1a7ed3a1e4922bccbd5fd23b6129fc29bb5fb774809ba47e747e0ba390198ff2
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/profile_math.py:
+    sha256: 19b1d7e0a1b3376ef48272bb0ea21d5f4225ae8e1d614a7a5682042bbe41b473
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_calendar.py:
+    sha256: 93fc5e6e6bf506ff8a7c10283231d8cb74ef1cf4daf5bd0051891d4d3edf3040
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_ground.py:
+    sha256: 1ceac1a32270fb0f8d8b686db3ecee62ac5fbb1173c8db36006c723d5e0e1704
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_images.py:
+    sha256: 1d962314b5b1000a2f9bba13540a90bf9bf087130bdbb63f592b3bfa466700ed
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_input.py:
+    sha256: 523b781963aea1725dfebea06aee0233ae1249df34a4876a455d83359341e883
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_location.py:
+    sha256: 2622a2402161581d564f8723dde523a47598dec1c51443ba9a9b4ee4a9baa7d6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_motion.py:
+    sha256: 8fbe63a0e84e09602f34f39b37b74f3aeebdd1e6351e627ef167f629baa4c55b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_orbits.py:
+    sha256: 81e7b6fa5d7b60c7aa66181771832194af9b9a9586aeb06c6851149b82973669
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_panel.py:
+    sha256: b8fe855c813bac2fccf1fbbd16fb2033ea56b0b1122daf26af536aeffa286d5e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_profiles.py:
+    sha256: 9f9405638526f09dbcb8035d333a4b7bcaa402a11183e5b72ad9424ebf7cfbb4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/pulse_review.py:
+    sha256: 029f15379da914e71959cdd9fc33dca99c2cb1fbab825f117707a6fe05fc9489
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/queued_fields.py:
+    sha256: 0517b05b5c7b0d03fdf8002ef474ac7a10d6372dcef2cab91b62e3dc04e4ce3b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_follow.py:
+    sha256: 29d04ce451b316e78e68d79edab16b5bf12f8f0538566789d1f2bf4850259d06
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_frames.py:
+    sha256: 1c49b4efd46b5517af5da2a55915d4a65dddd029130a3cdd6c56670438cb2ba7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_kernel.py:
+    sha256: 17dbacc39778932b3ff50c4ffc243f59db0fd528cebc87f1db584dc3a252c9d6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_peaks.cpp:
+    sha256: 79fe4d9be2e06ba5694f90043fcdc461169dd8768359738cacdeb6026059fdb0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_review.py:
+    sha256: 0146e9dfc4130c212654abf62d348bb6b379d4aac986251ed88b0ff41b9ffd5e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rank_scene.py:
+    sha256: 5c510a2babbdd2ca1b8f70e2296db4018830e34218e0531e6f111f7d9bc1e1cb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rechecks.py:
+    sha256: ef5c77664d78b9c09e855ce2d7a0cf54d108beef8c9d70cd65bf981662e6810e
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/records.py:
+    sha256: c0734eebbfd9a6ac16d5760d9a65d3c8b8e3a9c7a952f8ddfdae3c819f0a1b93
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/recurrence.py:
+    sha256: c40e2723f6f12f58d3aaae26ed96f34b6e18535de831f01ffa37c50f7c6a776f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/red_checks.py:
+    sha256: f3541064653f6d96819ea8758a5d4f61279bffd250088d7cd011cf4837f92797
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/red_model.py:
+    sha256: 87cb91b93f8147d87ef8b416e69ce28400ab9a50d94975b80036ca419741196b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/release.py:
+    sha256: 8a449668ab153bc299d94f70386d84463d2785253a83281e2d6c342d6eeaf948
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_images.py:
+    sha256: f69e90c7d9b124c2fd75d0c855fe0cb49c5edc8f1e59ee094a65373546a46af3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_objects.py:
+    sha256: 84b1dc003cc427f69a9b343503be290c909627362d01acb8609a18d4b59db6f5
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_orbits.py:
+    sha256: dee137dd6530b174a2b7dd1120439b6fc206c2190816049e6f53a163a17d8c95
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_support.py:
+    sha256: f8f826b88cde5d5c26461985b96e5a1e6e7709d6f0bafa93e059f914a0ce86e4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_test.py:
+    sha256: 4c9e8b5ae8933cf5a91780e2d532b0794f0fc4c9553db0d76bb57ce270f7f0d4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/repeat_variability.py:
+    sha256: edc9d2eb7ca73867e4ccbf92dfb938c8e0888ebb7cb4d20b66aabfd8cb2aaff3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/reselect.py:
+    sha256: 7fcfacc1ee3e0312e7ef2b8545e81089de2d4380bd460af49467e4ce95290a58
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/resolved_light.py:
+    sha256: 9a37737930334394790a9fe5bc53698aef3896edd230719193c04be3c2109c89
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/resolved_sources.py:
+    sha256: 5c783cb07e339f51b7b4e3504e0467ba1669ae2e7656b97e8782e3ba8ba9da08
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/review.py:
+    sha256: fb04d9c34bb7922d5258eda758037e45a170a5a00540069ff3f6f38511671766
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/review_notes.csv:
+    sha256: e2dcaf4ec7650ac0b400229c666ead30a8b2ee37ea48bfcae49b918b79130bb0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/revisited.py:
+    sha256: ede2f53d59666d750aab579a37538da247643bc1f90246ed6e10e2ac104c7adb
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rise_checks.py:
+    sha256: d5bfb98b3b4e98ddce6f8cd6c7d093f2202cbd9a03b7ca036289832053f27671
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rise_detector.py:
+    sha256: ce04a2458f46c3a84d1136a21660fe8dfb1d0dc23ea2aa6c678c32040a60e24e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/roster.py:
+    sha256: adb47427541dfd69cd821d4f615cce18064839cc5237e4d786d098a012dc6978
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rv.py:
+    sha256: 663d57fff6eba29dd61a5a3f63163efc219f8f88e0456b5f2d669b4917985945
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rvs_score.py:
+    sha256: 7e56caa4cdeb48de7a6a8a2ea68fab275265b95ed0ca2a6d1b2544903853c04f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/rvs_templates.py:
+    sha256: 509c5ee68a95757bddb88cdd07f8e891892a4278e5499ca54a46ba5418c759e7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/scan_models.py:
+    sha256: 31067ddc9bee577a23f1bfc8b1906d802bb2ac7932582f551419e6ab37b070a6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/scan_tests.py:
+    sha256: d647574ddc546ff380720b660d94cc20c35e3201f8bda4c4244b20f3f6b7d747
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/scene_fit.py:
+    sha256: e1e4ab72d4802c0aa33cb945dd2705f9e3cf39efa94e2e1f5ea7c5ad8f410a53
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/scene_recheck.py:
+    sha256: 88b1f65d227c611e807e956f79559470fbd2deed0b5f6d708f5020815dfcb1cc
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/seal.py:
+    sha256: 6271153331690174916670ceea55c074e48139575c0f8ac4ada81ffec358e825
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/season_recovery.py:
+    sha256: f8a8dba7b37c9466d1378e0875e580624896dcbdc24688a0b3a7ea4ed1085c14
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/season_test.py:
+    sha256: df68989cba148df0929fb2773a95077514f1c2516a037ea72055cffdd75461d6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/short_report.py:
+    sha256: e49bafc6a85be9448d5ed59b4b24ccdda5180dd409bddc6c9e36add2f25c5334
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/short_single.py:
+    sha256: 10ee11fa53151914e57fcb086b1760772ccc6c009e5e5b2845cb78af68e61081
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/signed_positions.py:
+    sha256: 428af2c9b72d7d3b5a800cb0fc6d98a0f7f459c2835accc4a6499f4454c74409
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/signed_report.py:
+    sha256: 6e24731f246e3029b9c13b69a2f6308ff7de1dc079489db4c57b84023ac9b68e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/signed_windows.py:
+    sha256: ac9373386fba32be71be8b306b78d5a2e2f88a73a86d5a36bd28b9d648c7386a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/single_context.py:
+    sha256: 7cc4a737bb3d1478c50092c1d8b2423c71876a8af76d5de94435b6af27bd7a0e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/single_extra.py:
+    sha256: 36523854f45e451c9d437b5acca7788a45540e1ffcc1ca04c79bbeed9392594a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/single_fields.py:
+    sha256: e6f239cb04e657cc9b1fd6b2d907285d5ddf05a3c372a6130498096973346ab7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/single_images.py:
+    sha256: 330e6204ff505191a4b1dfbfb6c80de68d3cba9344591d8e041b2857778cee31
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/single_pair.py:
+    sha256: d005461f83c966a3f93ca337cc4e1743943f537f28c96137b376c13387c82d1f
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/six_visits.py:
+    sha256: 25b2d432c116db2cb0de65e76ba8c8a86f980dd85dc6d94bf87d39e19108e9ed
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/sky_stability.py:
+    sha256: 31226bc1ed7bf3c7b187c8839c56985d94418e0a52102a01b000fd4e33ab55d9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/solo.py:
+    sha256: 4ee714282a290d722ed2d0eb730d4ce23240fa81cbedf91a02279b819f649966
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/spectra_report.py:
+    sha256: d7b8577f6d890a69ea9fcd82fdd93169a0e5472285ad6ce52d103a01452f6339
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/stable_fields.py:
+    sha256: 4c7347b68432a15d623173941a1160c523ab44eb8213f4aa61e9bc301acba1fa
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/stack.py:
+    sha256: 9db11c2fe79beaa09bbe2548fd775ef18008df07811b0e5f0509299b9cde6ebd
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/stack_frames.py:
+    sha256: b053d48f4710d0eb62c7de1ca81543fd907a19e803201acfe5bbeebdd06fd8b6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/stack_holdout.py:
+    sha256: 9f183cc75df158a656526129961a1e4667b52decddfa76d50db1268a211ac62c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/summary_report.py:
+    sha256: 4757e374c4e870b076205d487164aec3d1e73b98f8f511a97c0cb826e2849082
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/survey.py:
+    sha256: bf9e68444440e3060725e055ef940f61c93a4b459e2a0c900b2aff90d2354790
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/swept.py:
+    sha256: 0d0ab0e8910e7b7455071a81a44aafceeba9732e3dff497a5b9ed68aa302eced
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/swept_tracks.py:
+    sha256: 8cf4d4f02131b328c3a2c116cb0dcef0d5de63b277f89ba88f134e223865ee16
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/test_amplitudes.py:
+    sha256: 47b7550da6dd0b4f8fa5b4be6667bd829a9700fdba77928b5949f64c74ec46a6
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_anchor_stats.py:
+    sha256: b71861ab645bed237f33821e62bae0db738183264684f9d82cbfe4fa1787e1b5
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_anchors.py:
+    sha256: e48ec88db4b3dbf98dc466d7914018df52a133831608462f5452526071b25544
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_arc_border.py:
+    sha256: 47eb3d5cc13aaead205f3a316d1d6513a173870548262d7ba623b5cf676f7a42
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_arc_pairs.py:
+    sha256: ebe715cca2f996ab1fded5dd2d56e9ffeb29b4b56184c35d40f6f87c8397185a
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_arc_scan.py:
+    sha256: f3d1954ec95f322d99b59a34e0e0b2cbd8deed288ec2b435ccff238d5c59cb47
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_archival_pairs.py:
+    sha256: 88adacb55312d314ea157480d92a46feeba9ebcf2b742541d38f5d3c8b9fe82b
+    role: support
+    note: Original numerical assertions with availability guards for local data or the optional C++ scanner.
+  scripts/search/selection6/test_archive_transfer.py:
+    sha256: 37fdb19e6a9982691424786b570ec62470b68875e4f7e690a9bc2f00f54e1c31
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_audit_names.py:
+    sha256: 7e84993789b53a03170ce554a00ef46d14518525493f790ac14dc8733b8385be
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_beam_fit.py:
+    sha256: 6588b6be04e77aad194bcd9e4b98e3bd6a8cce33e5884f31e61f535394a31bee
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_bls_controls.py:
+    sha256: 5d8eff0c78dc86555742b2f2f248145aaeb2516ed319d98d8dd547bfd09aa037
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_ca_spectra.py:
+    sha256: 7a2db90ea9ba1cafdc5cbbf25b03120d758f8e7a18619cf369a36cbc6ea477ff
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_catalog.py:
+    sha256: e17fe13033745275951553c5e52dba7cb0b6fb6744a2d49f8e00e2e75fcbae2c
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_checks.py:
+    sha256: 62f503551f4d9d1a4e020dc48964a37c7368e250d548915a8148c2537f33654e
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_coherent.py:
+    sha256: cc19e9734b7ae4cd012b35f1f69d5ee8e5d09cd52e1b61b77c762e98d200c3e6
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_coverage_search.py:
+    sha256: c3e59281f7bcc77fb61128ce22a84d9ba0306791dfc48cb5bf0862f82fc74386
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_crossings.py:
+    sha256: e6178e8771b15881bba9244ac5f2b861772f8861ad984e0a0e7e585697f41e55
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_difference_map.py:
+    sha256: ec7f2f288ce01540af082c936f4d54bb072bcb166f79e9aadac4b7bec0ae221d
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_differential.py:
+    sha256: 22fee73ee0e7579b071d338c45cf22e78fdb67ce1f2406ff52b8ac9eaef44f0f
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_draw_efficiency.py:
+    sha256: 221c4a130aeb26fb3d56440ea6d7bb4fd0120247dbe556ae9e8200d5ba85faa9
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_draw_injections.py:
+    sha256: 8c223cce1c4e2c6fe3042fe50ccd82bdadbcbc71d4a943a58d6a9b06ab5193c8
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_draw_kernel.py:
+    sha256: f2faf2b5c9f796b8b4047ac891fc27608ebc12b6b5a869d6ff67ce2dea88ceab
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_epoch_contrast.py:
+    sha256: 4e419b628754409c64ba54bb8565441e598db37367433b56c9fe572d302222dd
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_epoch_prediction.py:
+    sha256: 4fd547ce16fb779f75a8c1515912409036337d7d5893578c5d27e45d5b458d92
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_extensions.py:
+    sha256: e7ab42116c811582cc9073f6c9bbeda15b2c1301b1c300bf5992e86486bad59e
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_external.py:
+    sha256: d4fa27ce7336980526f055629b4ca8e2b957fb173351b62227080ed8cc99cae1
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_flanks.py:
+    sha256: fa0340ad9ff3293dfb127bf419d04bdb186811825a916c77db2cab14c5ced9e9
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_follow_review.py:
+    sha256: e2e0f9fbd32c00e3b1aa7847a4a1b0d5b9e34ef76050ad14feb493463ba80432
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_followup.py:
+    sha256: eb318425a426d546714d7dbc3ebf48a5ef5e88c5d17f1a15e476af654900304a
+    role: support
+    note: Original numerical assertions with availability guards for local data or the optional C++ scanner.
+  scripts/search/selection6/test_gaia_light.py:
+    sha256: 71c7ec78132d41635b05d553ad59fdd6b163c98f25c73138c678f5e6c3133171
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_gap_scan.py:
+    sha256: 563aee7c10ddf8ebfc1c5831a6ad1f6d02257b3b4b091f8c04dbf7bad0ddcbca
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/test_held_ensemble.py:
+    sha256: 664c524ead9c858de8d3901b3ad9ad9376fb72e908674367e1a1d0e117789eb5
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_history.py:
+    sha256: 22ddb2fd953ed5c8f9a5f201f5bd116eca6e7985d38b859dd9bcbad11d58c301
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_binary.py:
+    sha256: 7800408b4d39f8ea42a6fc5844552a467ba8b22be9bcf523eb6dd12f1ec7e112
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_blend.py:
+    sha256: cff8228a3db8fe8534c094beea32f9268d415e406af3c6cfa2357c3039673165
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_lines.py:
+    sha256: 1a8f0419992e1d69d4fc06e111be5b61615ecc426f39008a5eb4aa1cc43e03d4
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_neighbor.py:
+    sha256: 31fac59674a2a13e24507a4fa859ceb87756d0f86c4294477b4545cfd4b966db
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_recovery.py:
+    sha256: 02979ebc9f25bb8e45d77632221ae1014c6361b167695d587217c0582f8fe6de
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lead_two.py:
+    sha256: c06b050f209aa0e6bcbc26f06a885c78758d28eab12ed0ea4d25914e4209cdbe
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lens_curve.py:
+    sha256: 93c8407c67f634a0dcdd9029009549b5c22d030bb05b5425d6a2901bde585139
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lens_image.py:
+    sha256: 1e0f5e0b445a4ce9119111334b5fe4abaf73b45654ece6a4c8860e8eaec64459
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_lens_kernel.py:
+    sha256: 70ebbd42572d50eed6aa422134332e4950384327e7fe3d7fdc266b7482296911
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_local_contrasts.py:
+    sha256: d91b91e498ca9949b6e6c9ceb8deedd8162a18b59bd98184b1779146eda14e82
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_mission_clocks.py:
+    sha256: 955e8f69b41b0956538cb3bfe75b75f2499f5bbb0b8e88f05f14d7fb82f05d42
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_moving_flux.py:
+    sha256: bf8f4dd5d0b01cde1e50f3455be026864cf782bd6bd72a071b7688c9bdd2b986
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_nss_subset.py:
+    sha256: e2366ff0889fcdd1959fa7b53ccbc12c2fee70721c379dd27dcb7e873c2658be
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_occultation.py:
+    sha256: 6f45a9efeef09ca1a8967a73409c51bdf702d9adf5d9b9d00c988b4aac4f6726
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_partial_math.py:
+    sha256: 0a460b994db5515bb95339d0ebe99c486360d3f5b12bac52015cb4ad692004af
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_profiles.py:
+    sha256: 0ac9f51a9aabf96021e223b33292b3f84c0c5bed62d582c5c683a955fa375bdc
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_rank_kernel.py:
+    sha256: 846fc4165d226dbcfc9770dde53272745ed48d89a7fe7af7a2a4b64d24cd156c
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_red_model.py:
+    sha256: aa0c5e9146fc6b62982b2aeec6de6c2cb6a5d70b2a67075c00f89b13ba7a4109
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_repeat_images.py:
+    sha256: f5dc454b135e63fadf06bb8f6cf0e4be84c76bdc9479fd7b23cb81afa490ac92
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_repeat_variability.py:
+    sha256: aeb1320cf96b3de5f6461a19d7ded65cd550ba127a1a10c6a5b2be7efa5e3f91
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_scan_models.py:
+    sha256: bcffd649a56bcaff8253a979d0056b3d98ce4f191903cfd91eabd726792ab50c
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_season.py:
+    sha256: eb1affc2447de3b91c1c5ad50de8cbcb651f673b9cc95cd5f4f0c3fccbc51173
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_season_recovery.py:
+    sha256: 871bf6ef89190a94b27d1b60c8dbc08e973ac640742af0134b4e98c6e699d55a
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_selection6.py:
+    sha256: 6e25a1fecefbb703de9c6d60d44737342156e10865053966dd0c051a41aaa86b
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_sky_stability.py:
+    sha256: 19bcf8c3c73c45e76dcf78287bf803e55c3bdd083eb9bca0ca043cbef9b3d38d
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_transfer_seasons.py:
+    sha256: 96bc46ae947827e2743f85edc5755bad4818142375c381a2f0ac6824bbfc89ed
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_validation.py:
+    sha256: 3198961ca68f4e3d7f0bcec6a078b910494a18bb5c468933459fc74ad9e71a10
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_variability.py:
+    sha256: 670cfbe2ce2ba69a38da78bae36369298e7c7df94f7dc01461bb0395de289115
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/test_wide_search.py:
+    sha256: 52218eef450cef3915055bef18cdff92730eec97a8554b15fafdcdfb3f41befe
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/tidal.py:
+    sha256: ddecc0e5748e1e34b2cb722f930817a2ef55d47fb6f6d765992e46e2e581f0d3
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/tidal_report.py:
+    sha256: faec4f85a39d8e6643956ac25d6ae1d5aa8736cabb8001ea9b83421c2d26ca49
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/track_review.py:
+    sha256: b76e8ae1ea0b5dbf230a200be19d9e89ac03d9f8c412509551cdf6624d04ffc7
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/transfer_math.py:
+    sha256: b0d927342c83ba45bf86636091c1696518c8cbc0667a74940412133e8635c8c4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/transfer_seasons.py:
+    sha256: d63d5dbce0dc9ad0bda8f93488d264a1c2fac4d69d1d16845394b124bd26506e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/triage.py:
+    sha256: d83fb8c95dd0c9df482e02e0c6cd3db2b14871db9a3aa036e40c5d441b9f4259
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/validate.py:
+    sha256: 5e89dbdac322a096b2ccdad8017d949e34fd0fed51a838ebcc7f333d53d4a6d8
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/variability.py:
+    sha256: 85f6d27e709e7497c8c5dbbd991a8308af282e7937e1820523c0060c43b08512
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/variants.py:
+    sha256: 6cab3e1242f8e35cc82ea9b75c907451ce749bb2b557a86d3dd873eac2b66db4
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/verify_followup.py:
+    sha256: 91eff13add1952fab68bcd97600a30654e775fe1a7c8fb6b807619ead48ff951
+    role: support
+    note: Numerical tests, verification or documentation.
+  scripts/search/selection6/viewer.html:
+    sha256: e0cd90dcdff4674731ebe51a5dc5b47d66b509d7d3736bb55b7f0f15e8ea8893
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/viewer.py:
+    sha256: 38e0c72edc01382f22a4331f12c1af4df386a2aa4d4448d85d2afc599204674b
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/waveforms.py:
+    sha256: e2b6c7f9702a16a09977e3499c95e588dc30c0caf37a755ec20632f9f0279064
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_clocks.py:
+    sha256: cda84008cdddafee782f0d282c82f8c7fc5119cd3601f7e907c96a683a2d8bad
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_follow.py:
+    sha256: a376a83511f5dc55e68d03cd9bf72c4a39d95743b15d6560947a297e2026ec83
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_grid.py:
+    sha256: 7047848ee91295ba21f35a54d2b1ea9d2f93d3a015c52c5f393a94997ad8cff9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_ground.py:
+    sha256: f6ebfaa68ff90b2b14649683d8ae7099ec63bd64971cc15befcc72ae3cbc9083
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_injections.py:
+    sha256: 1729ac7644c4397404541f515165161984924b9e0ee02517b821acca39d9f9b9
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_panel.py:
+    sha256: 454dacfaa221ca414bc2232aeca20226574a7c10765a601092be020636c0916a
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_recovery.py:
+    sha256: 54c1b2be21e5623e21faaad9e1d97a206beb168adb690e9bd56cf2d2870aa549
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_scan.py:
+    sha256: 07d622398aaa05938dff98694bfcaa1d80c59beae825f1d1dd39bfc9d329c875
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wd_spectra.py:
+    sha256: 328c1278a9d2c2ed6a05bf806a4f63d9f46aa2b34c02a2976f9ea077b586b164
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/weak_checks.py:
+    sha256: f580ccaa00b451a0fa15692ef4eb787a2240205b041cd30e02f0006059c9257e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/weak_planets.py:
+    sha256: a9e483888c58e09af4c06728f93a8c83d6224d7a94d9edea96850909a21143a6
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/weak_singles.py:
+    sha256: 243b023977bd1f2dcda36aadc1999bb49b4941e507c4cdde50b8b69dba0df030
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/weak_track.py:
+    sha256: e46009266208d4aeb0e6860874d1219b07240ab06f77d49a9276988bf88f60d0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_bias.py:
+    sha256: 1cdb0ddae311a39895094ae19b9818bcbcb3ee90f4fe33e1c394348a1610584e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_data.py:
+    sha256: cbf2ed319b568f56e7b868af1cc6275f7a4811d3c5a95b2354aace1b69edaed1
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/wide_edge.py:
+    sha256: b4690994d4f65b149766b4b32b6b7139514f01928872e6b8a6fa0536f5907068
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_findings.py:
+    sha256: eb2d5e5c6066ba21fc211b22a30d5248de248d2608803acc87498d08e6910b9c
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_motion.py:
+    sha256: ed6d84984bbca3abf5d757189bba285b45dceddc7605972db4889125ee3147e8
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/wide_native.py:
+    sha256: 09976dcac5364fb3746b17d2887e772c13364712b3161d48b3c0662f102002c2
+    role: support
+    note: Code retained at cutoff. No final results from the unfinished stages are used.
+  scripts/search/selection6/wide_panel.py:
+    sha256: ae7b0f8a05fc731f3e881764753076a04dd125f34061540dc79c0f38dfbde055
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_review.py:
+    sha256: b0f4f663b20d76d6d9ffd898e875362a3aaaeb831371b1278a6a390ae0b3502e
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wide_scan.py:
+    sha256: b63b179daef6b5626696c6bcae6f856c28dc998cb4cc9e850fe4b93f3f8eb718
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/wider_periods.py:
+    sha256: f36fe6cbcc937f5dcfbc6d802cc886fab48ea49d1b8bf07ccf97b43656fa3ce0
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/window_rv.py:
+    sha256: 157d723b12db24966af45d4e7dd30e19e24f5f14290089c3245ad1a36e439008
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/windows.py:
+    sha256: 0c19fccc0714968f1b7cb5d277c2a1e38b976a1943faa56a50434a3d1a5f2515
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6/without_rv.py:
+    sha256: 38834b7cdb74d65308154c84f03c65d9bb3933630a34e5b81b84d53fed80ed20
+    role: model
+    note: Selection 6 implementation or individual review table.
+  scripts/search/selection6_sources.py:
+    sha256: 150d831d76cb76de3cef821303f8034aab55ef54b5b83cb2484185226d830619
+    role: support
+    note: Post-validation comparison of the numerical evidence with the recorded primary file hashes.
+  scripts/search/selection6_release.py:
+    sha256: d23e25f7867d32e0aace4839bd50d61b20016b42fd66cae9c3afdf81c79b5147
+    role: support
+    note: Verifies membership, cross-matches, trial index and the archived contracts without retrieving survey
+      data.
+models:
+- id: selection6_openorbit
+  description: Public Selection 6 release for candidate review. Checks cover the DR4 source list, TESS coverage,
+    review tables, trial index and original decision metadata. The raw measurements and trial store remain local.
+  bindings:
+  - path: scripts/common/archive.py
+  - path: scripts/common/pulse_search.py
+  - path: scripts/fitting/fetch_candidate_epochs.py
+  - path: scripts/pixels/inspect_382044802_pixels.py
+  - path: scripts/pixels/inspect_prf_centroids.py
+  - path: scripts/pixels/pixel_vet.py
+  - path: scripts/pixels/selection5_pair.py
+  - path: scripts/pixels/tic52869343.py
+  - path: scripts/search/download_lcs.py
+  - path: scripts/search/expand_compact.py
+  - path: scripts/search/expand_coverage.py
+  - path: scripts/search/fetch_tess.py
+  - path: scripts/search/ffi_remaining.py
+  - path: scripts/search/finish_sample.py
+  - path: scripts/search/lc_lookalikes.py
+  - path: scripts/search/search_compact.py
+  - path: scripts/search/selection12_single_frames.py
+  - path: scripts/search/selection12_single_images.py
+  - path: scripts/search/selection12_single_metrics.py
+  - path: scripts/search/selection3_orbits.py
+  - path: scripts/search/selection3_review.py
+  - path: scripts/search/selection4_epoch.py
+  - path: scripts/search/selection4_parent.py
+  - path: scripts/search/selection5_periodic.py
+  - path: scripts/search/selection6/__init__.py
+  - path: scripts/search/selection6/additional_fields.py
+  - path: scripts/search/selection6/aligned_orbits.py
+  - path: scripts/search/selection6/aligned_spectra.py
+  - path: scripts/search/selection6/alternate_checks.py
+  - path: scripts/search/selection6/alternate_inputs.py
+  - path: scripts/search/selection6/alternate_margin.py
+  - path: scripts/search/selection6/alternate_s96.py
+  - path: scripts/search/selection6/alternative_summary.py
+  - path: scripts/search/selection6/amplitude_tests.py
+  - path: scripts/search/selection6/anchor_clocks.py
+  - path: scripts/search/selection6/anchor_frames.py
+  - path: scripts/search/selection6/anchor_results.py
+  - path: scripts/search/selection6/anchor_scan.py
+  - path: scripts/search/selection6/anchor_stats.py
+  - path: scripts/search/selection6/aperture_levels.py
+  - path: scripts/search/selection6/apertures.py
+  - path: scripts/search/selection6/arc_frames.py
+  - path: scripts/search/selection6/arc_ground.py
+  - path: scripts/search/selection6/arc_leakage.py
+  - path: scripts/search/selection6/arc_math.py
+  - path: scripts/search/selection6/arc_orbits.py
+  - path: scripts/search/selection6/arc_pairs.py
+  - path: scripts/search/selection6/arc_rates.py
+  - path: scripts/search/selection6/arc_review.py
+  - path: scripts/search/selection6/arc_scan.py
+  - path: scripts/search/selection6/arc_shapes.py
+  - path: scripts/search/selection6/arc_spectra.py
+  - path: scripts/search/selection6/archive_ground.py
+  - path: scripts/search/selection6/archive_periods.py
+  - path: scripts/search/selection6/atlas.py
+  - path: scripts/search/selection6/audit.py
+  - path: scripts/search/selection6/baseline_checks.py
+  - path: scripts/search/selection6/beam_fit.py
+  - path: scripts/search/selection6/beam_math.py
+  - path: scripts/search/selection6/bh_only.py
+  - path: scripts/search/selection6/bls_controls.py
+  - path: scripts/search/selection6/bls_partitions.py
+  - path: scripts/search/selection6/bls_series.py
+  - path: scripts/search/selection6/boundaries.py
+  - path: scripts/search/selection6/bright_boundary.py
+  - path: scripts/search/selection6/ca_panel.py
+  - path: scripts/search/selection6/ca_spectra.py
+  - path: scripts/search/selection6/camera.py
+  - path: scripts/search/selection6/catalog.py
+  - path: scripts/search/selection6/ccd.py
+  - path: scripts/search/selection6/census.py
+  - path: scripts/search/selection6/chord_activity.py
+  - path: scripts/search/selection6/chord_controls.py
+  - path: scripts/search/selection6/chord_field.py
+  - path: scripts/search/selection6/chord_frames.py
+  - path: scripts/search/selection6/chord_report.py
+  - path: scripts/search/selection6/chord_test.py
+  - path: scripts/search/selection6/chord_timing.py
+  - path: scripts/search/selection6/clock_ranks.py
+  - path: scripts/search/selection6/clock_scan.py
+  - path: scripts/search/selection6/clock_test.py
+  - path: scripts/search/selection6/coeval.py
+  - path: scripts/search/selection6/coherent.cpp
+  - path: scripts/search/selection6/coherent.py
+  - path: scripts/search/selection6/coherent_orbits.py
+  - path: scripts/search/selection6/coherent_review.py
+  - path: scripts/search/selection6/conditional.py
+  - path: scripts/search/selection6/context.py
+  - path: scripts/search/selection6/continuum.py
+  - path: scripts/search/selection6/control.py
+  - path: scripts/search/selection6/coverage_light.py
+  - path: scripts/search/selection6/coverage_windows.py
+  - path: scripts/search/selection6/crossing_images.py
+  - path: scripts/search/selection6/crossings.py
+  - path: scripts/search/selection6/crowded.py
+  - path: scripts/search/selection6/dashboard.py
+  - path: scripts/search/selection6/deep_eclipses.py
+  - path: scripts/search/selection6/delivery.py
+  - path: scripts/search/selection6/dense_grid.py
+  - path: scripts/search/selection6/dense_injections.py
+  - path: scripts/search/selection6/dense_review.py
+  - path: scripts/search/selection6/dense_search.py
+  - path: scripts/search/selection6/detector_inputs.py
+  - path: scripts/search/selection6/detector_search.py
+  - path: scripts/search/selection6/detector_series.py
+  - path: scripts/search/selection6/diagnose.py
+  - path: scripts/search/selection6/difference_map.py
+  - path: scripts/search/selection6/differential.py
+  - path: scripts/search/selection6/dip_ephemeris.py
+  - path: scripts/search/selection6/dip_masks.py
+  - path: scripts/search/selection6/dip_report.py
+  - path: scripts/search/selection6/direct_checks.py
+  - path: scripts/search/selection6/direct_coverage.py
+  - path: scripts/search/selection6/direct_fields.py
+  - path: scripts/search/selection6/direct_images.py
+  - path: scripts/search/selection6/direct_inputs.py
+  - path: scripts/search/selection6/direct_more.py
+  - path: scripts/search/selection6/direct_null.py
+  - path: scripts/search/selection6/direct_objects.py
+  - path: scripts/search/selection6/direct_orbits.py
+  - path: scripts/search/selection6/direct_scene.py
+  - path: scripts/search/selection6/direct_targets.py
+  - path: scripts/search/selection6/direct_tracks.py
+  - path: scripts/search/selection6/dispositions.py
+  - path: scripts/search/selection6/draw_check.py
+  - path: scripts/search/selection6/draw_efficiency.py
+  - path: scripts/search/selection6/draw_injections.py
+  - path: scripts/search/selection6/draw_kernel.py
+  - path: scripts/search/selection6/draw_peaks.cpp
+  - path: scripts/search/selection6/draw_review.py
+  - path: scripts/search/selection6/draw_search.py
+  - path: scripts/search/selection6/dynamics.py
+  - path: scripts/search/selection6/earlier_difference.py
+  - path: scripts/search/selection6/earlier_frames.py
+  - path: scripts/search/selection6/earlier_native.py
+  - path: scripts/search/selection6/earlier_panel.py
+  - path: scripts/search/selection6/eccentric.py
+  - path: scripts/search/selection6/eclipse_report.py
+  - path: scripts/search/selection6/edge_audit.py
+  - path: scripts/search/selection6/edge_catalog.py
+  - path: scripts/search/selection6/edge_checks.py
+  - path: scripts/search/selection6/edge_context.py
+  - path: scripts/search/selection6/edge_field.py
+  - path: scripts/search/selection6/edge_notes.csv
+  - path: scripts/search/selection6/edge_repeats.py
+  - path: scripts/search/selection6/edge_scores.py
+  - path: scripts/search/selection6/edge_targets.py
+  - path: scripts/search/selection6/edge_visit.py
+  - path: scripts/search/selection6/epoch_bundles.py
+  - path: scripts/search/selection6/epoch_checks.py
+  - path: scripts/search/selection6/epoch_contrast.py
+  - path: scripts/search/selection6/epoch_inputs.py
+  - path: scripts/search/selection6/epoch_prediction.py
+  - path: scripts/search/selection6/extension_continuum.py
+  - path: scripts/search/selection6/extension_eclipses.py
+  - path: scripts/search/selection6/extension_fields.py
+  - path: scripts/search/selection6/extension_masks.py
+  - path: scripts/search/selection6/extension_notes.py
+  - path: scripts/search/selection6/extension_objects.py
+  - path: scripts/search/selection6/extension_singles.py
+  - path: scripts/search/selection6/extension_tracks.py
+  - path: scripts/search/selection6/external_catalogs.py
+  - path: scripts/search/selection6/external_galah.py
+  - path: scripts/search/selection6/external_lrs.py
+  - path: scripts/search/selection6/external_nodes.py
+  - path: scripts/search/selection6/external_times.py
+  - path: scripts/search/selection6/external_velocity.py
+  - path: scripts/search/selection6/external_visits.py
+  - path: scripts/search/selection6/extra.py
+  - path: scripts/search/selection6/extra_light.py
+  - path: scripts/search/selection6/extra_targets.py
+  - path: scripts/search/selection6/faint_audit.py
+  - path: scripts/search/selection6/faint_cases.py
+  - path: scripts/search/selection6/faint_catalog.py
+  - path: scripts/search/selection6/faint_checks.py
+  - path: scripts/search/selection6/faint_context.py
+  - path: scripts/search/selection6/faint_epochs.py
+  - path: scripts/search/selection6/faint_notes.csv
+  - path: scripts/search/selection6/faint_positions.py
+  - path: scripts/search/selection6/faint_repeats.py
+  - path: scripts/search/selection6/faint_scores.py
+  - path: scripts/search/selection6/faint_singles.py
+  - path: scripts/search/selection6/faint_targets.py
+  - path: scripts/search/selection6/fast.py
+  - path: scripts/search/selection6/fetch.py
+  - path: scripts/search/selection6/field_cubes.py
+  - path: scripts/search/selection6/field_data.py
+  - path: scripts/search/selection6/field_follow.py
+  - path: scripts/search/selection6/field_levels.py
+  - path: scripts/search/selection6/field_margin.py
+  - path: scripts/search/selection6/field_search.py
+  - path: scripts/search/selection6/field_series.py
+  - path: scripts/search/selection6/final_review.py
+  - path: scripts/search/selection6/flags.py
+  - path: scripts/search/selection6/flanks.py
+  - path: scripts/search/selection6/flux_scale.py
+  - path: scripts/search/selection6/focal.py
+  - path: scripts/search/selection6/follow.py
+  - path: scripts/search/selection6/follow_review.py
+  - path: scripts/search/selection6/footprint.py
+  - path: scripts/search/selection6/gaia_light.py
+  - path: scripts/search/selection6/gaia_phase.py
+  - path: scripts/search/selection6/gaia_rvs.py
+  - path: scripts/search/selection6/gaia_windows.py
+  - path: scripts/search/selection6/gravity_extra.py
+  - path: scripts/search/selection6/gravity_grid.py
+  - path: scripts/search/selection6/ground_check.py
+  - path: scripts/search/selection6/ground_fetch.py
+  - path: scripts/search/selection6/ground_parquet.py
+  - path: scripts/search/selection6/held_apertures.py
+  - path: scripts/search/selection6/held_context.py
+  - path: scripts/search/selection6/held_detector.py
+  - path: scripts/search/selection6/held_ensemble.py
+  - path: scripts/search/selection6/held_ground.py
+  - path: scripts/search/selection6/held_location.py
+  - path: scripts/search/selection6/highlights.py
+  - path: scripts/search/selection6/history.py
+  - path: scripts/search/selection6/image_ensemble.py
+  - path: scripts/search/selection6/image_gaps.py
+  - path: scripts/search/selection6/image_visits.py
+  - path: scripts/search/selection6/imaging.py
+  - path: scripts/search/selection6/index.html
+  - path: scripts/search/selection6/injections.py
+  - path: scripts/search/selection6/inverted.py
+  - path: scripts/search/selection6/inverted_masks.py
+  - path: scripts/search/selection6/kepler_events.py
+  - path: scripts/search/selection6/kepler_light.py
+  - path: scripts/search/selection6/kepler_orbits.py
+  - path: scripts/search/selection6/kepler_raw.py
+  - path: scripts/search/selection6/kepler_targets.py
+  - path: scripts/search/selection6/lead.py
+  - path: scripts/search/selection6/lead_binary.py
+  - path: scripts/search/selection6/lead_blend.py
+  - path: scripts/search/selection6/lead_detector.py
+  - path: scripts/search/selection6/lead_dynamics.py
+  - path: scripts/search/selection6/lead_flips.py
+  - path: scripts/search/selection6/lead_folds.py
+  - path: scripts/search/selection6/lead_grid.py
+  - path: scripts/search/selection6/lead_joint.py
+  - path: scripts/search/selection6/lead_lines.py
+  - path: scripts/search/selection6/lead_location.py
+  - path: scripts/search/selection6/lead_map.py
+  - path: scripts/search/selection6/lead_neighbor.py
+  - path: scripts/search/selection6/lead_products.py
+  - path: scripts/search/selection6/lead_profile.py
+  - path: scripts/search/selection6/lead_rear.py
+  - path: scripts/search/selection6/lead_recovery.py
+  - path: scripts/search/selection6/lead_report.py
+  - path: scripts/search/selection6/lead_resolve.py
+  - path: scripts/search/selection6/lead_rotations.py
+  - path: scripts/search/selection6/lead_two.py
+  - path: scripts/search/selection6/lead_windows.py
+  - path: scripts/search/selection6/lens_curve.py
+  - path: scripts/search/selection6/lens_forecast.py
+  - path: scripts/search/selection6/lens_image.py
+  - path: scripts/search/selection6/lens_kernel.py
+  - path: scripts/search/selection6/lens_maxima.cpp
+  - path: scripts/search/selection6/lens_orbits.py
+  - path: scripts/search/selection6/lens_population.py
+  - path: scripts/search/selection6/lens_review.py
+  - path: scripts/search/selection6/lens_search.py
+  - path: scripts/search/selection6/lens_shapes.py
+  - path: scripts/search/selection6/lia_archive.py
+  - path: scripts/search/selection6/lia_images.py
+  - path: scripts/search/selection6/lia_search.py
+  - path: scripts/search/selection6/lia_sides.py
+  - path: scripts/search/selection6/local_contrasts.py
+  - path: scripts/search/selection6/local_snr.cpp
+  - path: scripts/search/selection6/long_blend.py
+  - path: scripts/search/selection6/long_profiles.py
+  - path: scripts/search/selection6/long_report.py
+  - path: scripts/search/selection6/long_stability.py
+  - path: scripts/search/selection6/long_timing.py
+  - path: scripts/search/selection6/mission_kernel.py
+  - path: scripts/search/selection6/mission_scan.cpp
+  - path: scripts/search/selection6/mission_search.py
+  - path: scripts/search/selection6/mission_transfer.py
+  - path: scripts/search/selection6/more_ground.py
+  - path: scripts/search/selection6/motion.py
+  - path: scripts/search/selection6/moving_flux.py
+  - path: scripts/search/selection6/moving_report.py
+  - path: scripts/search/selection6/nearby.py
+  - path: scripts/search/selection6/nearby_inputs.py
+  - path: scripts/search/selection6/neighbor_frames.py
+  - path: scripts/search/selection6/neighbor_psf.py
+  - path: scripts/search/selection6/nss_follow.py
+  - path: scripts/search/selection6/nss_subset.py
+  - path: scripts/search/selection6/occultation.py
+  - path: scripts/search/selection6/opportunity_epochs.py
+  - path: scripts/search/selection6/opportunity_flux.py
+  - path: scripts/search/selection6/opportunity_forecast.py
+  - path: scripts/search/selection6/opportunity_images.py
+  - path: scripts/search/selection6/opportunity_input.py
+  - path: scripts/search/selection6/opportunity_lens.py
+  - path: scripts/search/selection6/opportunity_native.py
+  - path: scripts/search/selection6/opportunity_orbits.py
+  - path: scripts/search/selection6/opportunity_population.py
+  - path: scripts/search/selection6/opportunity_ranks.py
+  - path: scripts/search/selection6/opportunity_rates.py
+  - path: scripts/search/selection6/opportunity_review.py
+  - path: scripts/search/selection6/opportunity_shapes.py
+  - path: scripts/search/selection6/opposition.py
+  - path: scripts/search/selection6/orbit_refine.py
+  - path: scripts/search/selection6/orbits.py
+  - path: scripts/search/selection6/other_nss.py
+  - path: scripts/search/selection6/overview.py
+  - path: scripts/search/selection6/pair_data.py
+  - path: scripts/search/selection6/pair_findings.py
+  - path: scripts/search/selection6/pair_kernel.py
+  - path: scripts/search/selection6/pair_match.py
+  - path: scripts/search/selection6/pair_motion.py
+  - path: scripts/search/selection6/pair_native.py
+  - path: scripts/search/selection6/pair_panel.py
+  - path: scripts/search/selection6/pair_review.py
+  - path: scripts/search/selection6/pair_scan.cpp
+  - path: scripts/search/selection6/pair_search.py
+  - path: scripts/search/selection6/paired.py
+  - path: scripts/search/selection6/paired_eclipses.py
+  - path: scripts/search/selection6/partial_frames.py
+  - path: scripts/search/selection6/partial_math.py
+  - path: scripts/search/selection6/passbands.py
+  - path: scripts/search/selection6/period_tables.py
+  - path: scripts/search/selection6/phase_control.py
+  - path: scripts/search/selection6/pilot.py
+  - path: scripts/search/selection6/pipeline_common.py
+  - path: scripts/search/selection6/pipeline_data.py
+  - path: scripts/search/selection6/pipeline_photometry.py
+  - path: scripts/search/selection6/pixel_injections.py
+  - path: scripts/search/selection6/pixels.py
+  - path: scripts/search/selection6/pointing.py
+  - path: scripts/search/selection6/polarity.py
+  - path: scripts/search/selection6/polarity_images.py
+  - path: scripts/search/selection6/polarity_profiles.py
+  - path: scripts/search/selection6/predict_epochs.py
+  - path: scripts/search/selection6/predicted_flux.py
+  - path: scripts/search/selection6/prepare.py
+  - path: scripts/search/selection6/prf.py
+  - path: scripts/search/selection6/prior.py
+  - path: scripts/search/selection6/prior_events.py
+  - path: scripts/search/selection6/profile_follow.py
+  - path: scripts/search/selection6/profile_math.py
+  - path: scripts/search/selection6/pulse_calendar.py
+  - path: scripts/search/selection6/pulse_ground.py
+  - path: scripts/search/selection6/pulse_images.py
+  - path: scripts/search/selection6/pulse_input.py
+  - path: scripts/search/selection6/pulse_location.py
+  - path: scripts/search/selection6/pulse_motion.py
+  - path: scripts/search/selection6/pulse_orbits.py
+  - path: scripts/search/selection6/pulse_panel.py
+  - path: scripts/search/selection6/pulse_profiles.py
+  - path: scripts/search/selection6/pulse_review.py
+  - path: scripts/search/selection6/queued_fields.py
+  - path: scripts/search/selection6/rank_follow.py
+  - path: scripts/search/selection6/rank_frames.py
+  - path: scripts/search/selection6/rank_kernel.py
+  - path: scripts/search/selection6/rank_peaks.cpp
+  - path: scripts/search/selection6/rank_review.py
+  - path: scripts/search/selection6/rank_scene.py
+  - path: scripts/search/selection6/recurrence.py
+  - path: scripts/search/selection6/red_checks.py
+  - path: scripts/search/selection6/red_model.py
+  - path: scripts/search/selection6/release.py
+  - path: scripts/search/selection6/repeat_images.py
+  - path: scripts/search/selection6/repeat_objects.py
+  - path: scripts/search/selection6/repeat_orbits.py
+  - path: scripts/search/selection6/repeat_support.py
+  - path: scripts/search/selection6/repeat_test.py
+  - path: scripts/search/selection6/repeat_variability.py
+  - path: scripts/search/selection6/reselect.py
+  - path: scripts/search/selection6/resolved_light.py
+  - path: scripts/search/selection6/resolved_sources.py
+  - path: scripts/search/selection6/review.py
+  - path: scripts/search/selection6/review_notes.csv
+  - path: scripts/search/selection6/revisited.py
+  - path: scripts/search/selection6/rise_checks.py
+  - path: scripts/search/selection6/rise_detector.py
+  - path: scripts/search/selection6/roster.py
+  - path: scripts/search/selection6/rv.py
+  - path: scripts/search/selection6/rvs_score.py
+  - path: scripts/search/selection6/rvs_templates.py
+  - path: scripts/search/selection6/scan_models.py
+  - path: scripts/search/selection6/scan_tests.py
+  - path: scripts/search/selection6/scene_fit.py
+  - path: scripts/search/selection6/scene_recheck.py
+  - path: scripts/search/selection6/season_recovery.py
+  - path: scripts/search/selection6/season_test.py
+  - path: scripts/search/selection6/short_report.py
+  - path: scripts/search/selection6/short_single.py
+  - path: scripts/search/selection6/signed_positions.py
+  - path: scripts/search/selection6/signed_report.py
+  - path: scripts/search/selection6/signed_windows.py
+  - path: scripts/search/selection6/single_context.py
+  - path: scripts/search/selection6/single_extra.py
+  - path: scripts/search/selection6/single_fields.py
+  - path: scripts/search/selection6/single_images.py
+  - path: scripts/search/selection6/single_pair.py
+  - path: scripts/search/selection6/six_visits.py
+  - path: scripts/search/selection6/sky_stability.py
+  - path: scripts/search/selection6/solo.py
+  - path: scripts/search/selection6/spectra_report.py
+  - path: scripts/search/selection6/stable_fields.py
+  - path: scripts/search/selection6/stack.py
+  - path: scripts/search/selection6/stack_frames.py
+  - path: scripts/search/selection6/stack_holdout.py
+  - path: scripts/search/selection6/summary_report.py
+  - path: scripts/search/selection6/survey.py
+  - path: scripts/search/selection6/swept.py
+  - path: scripts/search/selection6/swept_tracks.py
+  - path: scripts/search/selection6/tidal.py
+  - path: scripts/search/selection6/tidal_report.py
+  - path: scripts/search/selection6/track_review.py
+  - path: scripts/search/selection6/transfer_math.py
+  - path: scripts/search/selection6/transfer_seasons.py
+  - path: scripts/search/selection6/triage.py
+  - path: scripts/search/selection6/variability.py
+  - path: scripts/search/selection6/variants.py
+  - path: scripts/search/selection6/viewer.html
+  - path: scripts/search/selection6/viewer.py
+  - path: scripts/search/selection6/waveforms.py
+  - path: scripts/search/selection6/wd_clocks.py
+  - path: scripts/search/selection6/wd_follow.py
+  - path: scripts/search/selection6/wd_grid.py
+  - path: scripts/search/selection6/wd_ground.py
+  - path: scripts/search/selection6/wd_injections.py
+  - path: scripts/search/selection6/wd_panel.py
+  - path: scripts/search/selection6/wd_recovery.py
+  - path: scripts/search/selection6/wd_scan.py
+  - path: scripts/search/selection6/wd_spectra.py
+  - path: scripts/search/selection6/weak_checks.py
+  - path: scripts/search/selection6/weak_planets.py
+  - path: scripts/search/selection6/weak_singles.py
+  - path: scripts/search/selection6/weak_track.py
+  - path: scripts/search/selection6/wide_bias.py
+  - path: scripts/search/selection6/wide_edge.py
+  - path: scripts/search/selection6/wide_findings.py
+  - path: scripts/search/selection6/wide_panel.py
+  - path: scripts/search/selection6/wide_review.py
+  - path: scripts/search/selection6/wide_scan.py
+  - path: scripts/search/selection6/wider_periods.py
+  - path: scripts/search/selection6/window_rv.py
+  - path: scripts/search/selection6/windows.py
+  - path: scripts/search/selection6/without_rv.py
+  contracts:
+  - path: mceg/contracts/selection6.yaml
+    model_id: gaiatessslb.selection6.public

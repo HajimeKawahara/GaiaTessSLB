@@ -1,0 +1,126 @@
+{
+  "verification_time_utc": "2026-12-25T01:18:02+00:00",
+  "measurements_cutoff_utc": "2026-12-24T22:46:36Z",
+  "mceg": "0.2.4",
+  "revision": "b511d0026f75b4ae94b29b83b36a82f34e9a6ba2",
+  "scope": "Selection 6 at cutoff. Physical identification is unknown. No manuscript adoption.",
+  "schema": "0.6",
+  "contract_valid": true,
+  "decision": "explore",
+  "decision_checks": {
+    "PASS": 6,
+    "FAIL": 0,
+    "UNKNOWN": 0
+  },
+  "physical_identity": "unknown",
+  "scoped_exploration": "PENDING",
+  "scoped_inventory": {
+    "source_files": 1022,
+    "current_files": 1022,
+    "files_needing_review": 0,
+    "models": 1,
+    "registered_models": 1,
+    "uncontracted_models": 0,
+    "invalid_models": 0,
+    "discovered_contracts": 1,
+    "issues": 0
+  },
+  "review_reason": "The signal checks share TESS exposures. The physical identity remains open. The archived cutoff excludes unfinished image and orbit follow-up of the wider set and further gap data.",
+  "check_details": {
+    "structure": "v0.6 structure and local references are consistent",
+    "source_audit": "19/19 evidence records have complete declared source traces",
+    "decision_basis": "Decision selection6_use@1: 15/15 basis snapshots match",
+    "selected_files": "2492/2492 recorded hashes match",
+    "artifact_hashes": "392/392 recorded hashes match"
+  },
+  "source_trace_update": {
+    "script": "scripts/search/selection6_sources.py",
+    "verified_links": 16,
+    "evidence_records": 19,
+    "assessments_unchanged": true,
+    "before_contract": "86cfbac7a3a1a81e9ad52b177d4bd797aa3c0798d997fcc6190866e9d8dba185",
+    "before_inventory": "c228e573daac8eab2701568910873a02b165f4d7d34cc1ca7911adc93dd64445",
+    "scope": "Numerical checks traced to the validation inputs and their producing runs. No measurement was altered."
+  },
+  "joint_inventory": {
+    "exploration": "PASS",
+    "publication": "PASS"
+  },
+  "source_audit": "PASS",
+  "files_audited": 2492,
+  "trial_graph": {
+    "completed": 476,
+    "edges": 2707,
+    "open": 0,
+    "invalid": 0,
+    "failed_attempts_excluded": 4,
+    "historical_comparisons": 6,
+    "unexplained_changes": 0
+  },
+  "catalog_products": 988,
+  "project_inputs": {
+    "count": 236500,
+    "bytes": 120882042253
+  },
+  "independent_checks": 199,
+  "selection6_unit_tests": 284,
+  "joint_tests": 7,
+  "final_review": {
+    "stars": 1750,
+    "missing": 9920,
+    "exposures": 83,
+    "rise_rules": 28,
+    "rise_stars": 19,
+    "remaining": 116,
+    "stages": [
+      11,
+      5,
+      4,
+      1,
+      1,
+      1,
+      0
+    ],
+    "paired_checks": 274,
+    "forecast": 0,
+    "reverse": 1
+  },
+  "report": {
+    "pages": 18,
+    "wide_rows": 19,
+    "documents": 24,
+    "pages_all": 247,
+    "checked_links": 395
+  },
+  "evidence_sha256": {
+    "mceg/requirements.txt": "5b6358eb01f9146241b741b5506acd80bc2ea28e67115f18a29b0466939f4838",
+    "scripts/search/selection6_sources.py": "150d831d76cb76de3cef821303f8034aab55ef54b5b83cb2484185226d830619",
+    "scripts/model_records/tests.py": "363c8b101e491323be6385d877e4bbd868c05e4fe934a8d13b82e7fbb3922b5c",
+    "mceg/contracts/selection6.yaml": "24dd2be844dd533563285b85dc3be55919cadcb2fc4105dad606b4188733eb56",
+    "mceg/evidence/20261223/selection6/models.yaml": "0907e1a39c1a2d836810b4607e9c22a82680b843f52290b14c23835d7241bfaa",
+    "mceg/evidence/20261223/selection6/tracking.yaml": "77ed2c32a7dee77e3bc016dd8db1c8a0c15b71a2b299a64617b9d96e83684d34",
+    "mceg/evidence/20261223/selection6/selection.json": "4dc459758936a293f76fab076e2814de034824228d7e51ef38ce02a1b3645b20",
+    "mceg/evidence/20261223/selection6/trials.json": "0f2e32fb0f885220df9d36985a80a6798913c0fc1efec348aa5ddb5986d71502",
+    "mceg/evidence/20261223/selection6/validation.json": "bfe70f69768360580451ef5e3b5d5f3afeb764672766d60e6b4ac8f1c83a0525",
+    "catalogs/selection6/README.md": "fab712ffb4c60843c5459fa30fb3deb15b71f127d32d41b20df57a9f5e7e1495",
+    "catalogs/selection6/selection6.pdf": "9675ef144f9d3ec3eaa3fe8b79a0c8d38d8f7246f9fb6753ff1e0591e1fea444",
+    "catalogs/selection6/index.html": "7928d87289b7945f72c0d4702915dc32a8e5874b9a5ed83b58694d6ff44d49e4",
+    "catalogs/selection6/final_candidates.csv": "6a00ebc4f79633fdc83a274d63bdc472ef0b8428a9a22d901b99857125a1b3aa",
+    "catalogs/selection6/nss_status.csv.gz": "c18012881da38a341b94343b38a68d4e30dd7f16322827f9fe7a903d1f44c055",
+    "catalogs/selection6/rise_sources.csv": "21ff60e1f49efbe15e1fb528af470e026c367cac68da6851c02b1952137bd45b",
+    "catalogs/selection6/rise_checks.csv": "7eb1ef84e00b812b976e540239ec402071373df1fc0729377edea94812af9694",
+    "catalogs/selection6/nss_followup.csv": "fa142e1970b0483e644b898d1569f3dfccab8ec6e1ffe72354dace1e3e504385",
+    "catalogs/selection6/nss_reversals.csv": "57a332a9b615bb00b15d6a6c045007eb289f8a1dee2e0cb7f13357973798d1a3"
+  },
+  "local_audit_files": {
+    "results/selection6_search_20261223/unit_freeze.log": "07e572a1f55f221bc67662fa714b587eedc2cb79281ddadbb14fe45566c8c0b1",
+    "results/selection6_search_20261223/release_records.log": "1d2e8cd57dd7f493e74068d05464ed2c440b81236678b803d0432919b0caa5eb",
+    "results/selection6_search_20261223/release_checks/joint_tests.log": "861dfedee29e0dda93c16332da50606e9310edc43c0fa44f145e9e462b48fffd",
+    "results/selection6_search_20261223/release_checks/decision.json": "4a28fa8e02557fe1d67361e64158e9900be99f99947ecdabe66d43845a0cdc1e",
+    "results/selection6_search_20261223/release_checks/files.json": "3db8a22a1ef6f8af5847c42a010278c2571bcfeba4b920c7864b6f9c99eace7a",
+    "results/selection6_search_20261223/release_checks/joint_exploration.json": "0a7e4406f1ec73e77eda265bba0bfd6c1eef58b44b9bce1234c17109d1c3c5b5",
+    "results/selection6_search_20261223/release_checks/joint_publication.json": "e7d8af6ab84afdaa2b57211b9b37ca74a6130ef11e071631bd0132437e3034bb",
+    "results/selection6_search_20261223/release_checks/lineage.json": "10ec5d85576266ec45d819b263b5e4f00b90b5b5f35e732501b5b7ae53b6852d",
+    "results/selection6_search_20261223/release_checks/survey.json": "b4b072ffabf9851f729df7151c5264725e573c32e5692eb1d4fb11208b3ac3a4"
+  }
+}

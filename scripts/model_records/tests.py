@@ -45,6 +45,16 @@ class AdoptedModels(unittest.TestCase):
             )
             self.assertEqual(set(candidate.contract_roots), {f"mceg/contracts/tic{tic}_followup.yaml"})
             other.update(candidate.contract_roots)
+        # The OpenOrbit survey has a separate source inventory and no joint adoption.
+        base = Path("mceg/evidence/20261223/selection6")
+        survey = Inventory.model_validate(read_document(base / "models.yaml"))
+        status = Tracking.model_validate(read_document(base / "tracking.yaml"))
+        self.assertEqual(set(survey.contract_roots), {"mceg/contracts/selection6.yaml"})
+        self.assertIn("scripts/search/selection6", survey.source_roots)
+        self.assertEqual(set(status.models), {"selection6_openorbit"})
+        self.assertEqual(status.models["selection6_openorbit"].state, "incomplete")
+        self.assertNotIn("selection6_openorbit", self.tracking.models)
+        other.update(survey.contract_roots)
         self.assertEqual(contracts - set(self.inventory.contract_roots), other)
         self.assertEqual(contracts - other, set(self.inventory.contract_roots))
 
