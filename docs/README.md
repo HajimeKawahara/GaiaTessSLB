@@ -19,6 +19,8 @@ Open `docs/_build/html/index.html` in a web browser. Sphinx generates the target
 ## Selections 1–6 and TIC 274625582
 
 The [v0.5.3 catalog](selection.rst) lists 1,994 distinct Gaia DR4 IDs.
+The [v1.1.2 build record](../mceg/evidence/20261226/pulse_catalog_site_v0.5.3.json)
+includes the 26 December follow-up, page checksums and verification results.
 The original `catalog.csv` still contains all 1,901 illustrated targets in
 Selections 1–5. Selection 6 lists 3 SLCs and 95 FP targets. Five overlap
 with the earlier entries. The combined `catalog-all.csv` keeps the earlier

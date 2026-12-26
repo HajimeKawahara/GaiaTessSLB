@@ -1,16 +1,17 @@
 # Gaia DR4 – TESS self-lensing binaries 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.16695-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.16695)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629275.svg)](https://doi.org/10.5281/zenodo.25629275)
+[![Zenodo DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25073658.svg)](https://doi.org/10.5281/zenodo.25073658)
 
 <img width="1738" height="450" alt="slb6_sap" src="https://github.com/user-attachments/assets/56cdad94-719f-42ae-a857-f1d82510fe4c" />
 
 ## [Gaia DR4–TESS pulse catalog](https://secondearths.sakura.ne.jp/GaiaTessSLB/)
 
-The [offline catalog v0.5.3](docs/README.md) includes a
+GaiaTessSLB [v1.1.2](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.2)
+includes the [verified offline catalog v0.5.3](docs/README.md), a
 [guide to Selections 1–6](docs/selection.rst) and the
 [TIC 274625582 joint fit](catalogs/tic274625582/joint/README.md) with [pulse positions and TESS photometry](catalogs/tic274625582/pulse/README.md).
-The [v1.1.1 release](https://github.com/HajimeKawahara/GaiaTessSLB/releases/tag/v1.1.1)
-preserves the earlier v0.5.1 site sources.
+The [v1.1.1 archive](https://doi.org/10.5281/zenodo.25629275) preserves
+the earlier v0.5.1 site sources and its full OpenOrbit listing.
 The table and CSV list 1,994 distinct Gaia DR4 sources. Selection 6 lists
 three candidates and 95 targets with false-positive signals.
 The three provisional self-lensing candidates are TIC 52869343, TIC 63082902
