@@ -630,6 +630,14 @@ records the full local scope. Physical identification remains open. The scoped
 [tracking record](evidence/20261223/selection6/tracking.yaml) preserve
 the existing manuscript model scope.
 
+The [v0.5.3 build record](evidence/20261226/pulse_catalog_site_v0.5.3.json)
+for GaiaTessSLB v1.1.2 covers 1,994 distinct Gaia DR4 sources. The
+Selection 6 list contains three candidates and 95 targets with false-positive
+signals. Five of the 98 targets also appear in Selections 1–5. The
+[archived survey](evidence/20261223/selection6/README.md) retains the full
+sample. The [joint fit](evidence/20261226/tic274625582/joint.yaml)
+leaves TIC 274625582 at candidate status.
+
 The [v0.5.1 build record](evidence/20261225/pulse_catalog_site_v0.5.1.json)
 links the [OpenOrbit snapshot](evidence/20261225/pulse_catalog.json) to the
 English catalog in GaiaTessSLB v1.1.1. The combined table counts 75,951
